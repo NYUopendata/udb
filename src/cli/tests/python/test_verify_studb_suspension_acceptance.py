@@ -26,3 +26,10 @@ class SuspensionOracleTests(unittest.TestCase):
         row=['公立','一般大學','0001','學校','未知','0','0','0','0','0','0','0','0']
         self.assertEqual('',oracle.project(row,113,0,{'0001':'U'}, {})['educationSystemId'])
         self.assertEqual('NOT_RUN',oracle.reference_status('simulated',{'博士班'},{'博士班':'SIM1'})['realReferenceAcceptance'])
+
+    def test_source_reader_preserves_outer_whitespace(self):
+        import tempfile
+        from openpyxl import Workbook
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'source.xlsx';workbook=Workbook();sheet=workbook.active;sheet.title='data';sheet.append(['header']);sheet.append([' 0012 ',' 20 ']);workbook.save(path)
+            self.assertEqual(oracle.rows(path,'data',1),[[' 0012 ',' 20 ']])

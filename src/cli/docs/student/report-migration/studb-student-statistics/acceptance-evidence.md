@@ -11,3 +11,5 @@ QA三項補明後validred31cases（25unit/2integration/4functional）、oracle3r
 Roslyn37Seedpaths／259bindings與main11／77為接線事實，其他舊slice未因此宣稱業務role全審。No newhelper/engine/query，Apply只schoolDTO+8counts，Shape展八target，Prepare單plan、Commit既有SEQ/Bulk同transaction。
 
 正式SQL到位仍以新container/newDB按[重播流程](real-schema-replay.md)重驗13schema與actualschoolkeys／source/数值/zero/sequence/rollback；當前真實source acceptance，無學位模擬。Raw/temp/credential保留本地不提交；rootlegacyLinuxhook限制見COE，不宣稱legacyfullsolution／remoteCI。Finalreview PASS。
+
+完整實作與finalreview commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa`，未push。

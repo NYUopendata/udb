@@ -13,7 +13,7 @@ public sealed class JsonStudbSuspensionPersistence : IStudbSuspensionPersistence
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
         var result = new StudbSuspensionPersistenceResult("json", plan.Rows.Count, plan.Rows.Count, false, outputPath);
         File.WriteAllText(outputPath, JsonSerializer.Serialize(new {
-            schema = "ipweb.student.stat-accommodation-status.persistence-artifact.v1",
+            schema = "ipweb.student.studb-suspension-status.persistence-artifact.v1",
             persistence = result, writePlan = plan }, JsonOptions));
         return result;
     }

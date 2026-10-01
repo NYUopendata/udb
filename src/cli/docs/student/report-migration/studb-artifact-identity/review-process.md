@@ -1,0 +1,13 @@
+# 休退學JSONartifact標識修正
+
+2026-10-01；在學生a2afc643d已完整SOP commit後才進獨立fix。檢查JsonPersistence發現休退學都用住宿schema，目標與數值正確但artifactreport識別錯誤。contract0.2.0明示各自身份，QA兩案serializedschema/noDB已有效red（原住宿字串不相等），尚未fill。
+
+此批不改Stage DTO/roles/lookup/MSSQL，自身兩privateJsonOptions與既有commitport模式。獨立oracle新增artifact.schemaassert，兩真實source只重做JSON後再次完整原DB parity證明不改MSSQL。既有mockdegree realNOT_RUN不升格。
+
+Contract/QA reviewer PASS，兩案effective red後只修改兩個JSON schema字串，oracle加exactartifact.schema驗證。freshRoslyn與完整green／JSON/DB重驗進行中；舊role與數值無變更，不重做MSSQLINSERT破壞既有兩輪ledger。
+
+兩個serializedschema修正後freshRoslyn兩slice各9checksPASS、fullCLI708含analyzer、Python84／build0err。真實JSON重播631／633，DB与SEQ分別保持1262／1266，新的exactartifact.schemaassert通過；source／17schema／8桶／subtotals／原actualfailedBulkledger完整oracle再次PASS。
+
+Reviewer對同一lexical reader缺口准予補guard，兩oracle新增各1case有效red後讀取只str(v)保留空白，數字轉換與reference trim仍各自business projection，沒有runtime改動。原source實際無外層空白、舊numeric無錯；新reader完整parity重驗與Python84PASS。Finalreview PASS。
+
+第二人完整review PASS；main/raw graph/source hashes／两serializedschema与lexicalguards／全列数值sourceoracle均核对。手動hook SQL/secret PASS，rootlegacyLinux限制FAIL沿用COE，CLI708/Python84/buildgreen，僅本次commit程序停用legacyhook。

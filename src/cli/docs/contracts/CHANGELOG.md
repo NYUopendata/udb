@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.86.0
+- Version: 1.87.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
+  - 1.87.0 / 2026-10-01: Corrected suspension/dropout JSON artifact identity and added regression coverage.
+  - 1.86.0 / 2026-10-01: Added in-student contract with faithful converter defaults, fixed eight legacy codes and zero-row preservation.
   - 1.85.0 / 2026-10-01: Added STUDB dropout contract after explicit source-header typo and broken alternate-entry supersession decisions; full eight-count canonical path reuses existing HEIP query port.
   - 1.84.0 / 2026-10-01: Added STUDB suspension contract with source-year113 metadata, strict counts, SYS_HEIP education lookup, explicit legacy sequence collision correction and user-authorized simulated-reference scope.
   - 1.83.0 / 2026-10-01: Accommodation 0.2 explicitly records user-authorized simulated CITY acceptance through existing bootstrap input; real-reference signoff remains NOT_RUN, with rebuild/replay migration boundary.
@@ -1178,3 +1180,7 @@ Change type: initial contract baseline.
 ## student.studb_student_statistics.import
 
 2026-10-01 0.1.0：固定八legacycodes、147校→1176細列、TypeDescriptor空值預設及hex忠實語意、13欄／SEQ交易；contract/QA先行。
+
+## 2026-10-01 休退學 artifact identity 修正
+
+0.2.0：JSON輸出標識應各自是studb-suspension-status／studb-dropout-status，不得誤用住宿標識；無輸入／數值／stage／MSSQL變更，補兩項regression與重播。

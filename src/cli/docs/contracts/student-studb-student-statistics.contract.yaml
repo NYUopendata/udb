@@ -86,6 +86,6 @@ acceptance_db:
     required_by_callsite: true
     ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_STUDENT_STATISTICS.md
 quality:
-  acceptance_status: pending
+  acceptance_status: source_JSON_MSSQL_schema_rollback_PASS
   full_source_tests: 147schools12cells_JSON1176_DB1176_second2352_13cols8degreebuckets_zeros_keys_sequencerollback
   formal_reference_note: no_degree_mock_or_degree_query_required_fixedcodes_are_legacy_contract_universitykeys_from_actual_snapshot

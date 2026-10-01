@@ -2,9 +2,9 @@ schema: ipweb.contract.v1
 id: student.studb_suspension_status.import
 kind: cli_import_contract
 metadata:
-  version: "0.1.0"
+  version: 0.2.0
   status: acceptance-complete-reference-simulated
-  created_date: "2026-10-01"
+  created_date: '2026-10-01'
   changelog_ref: CHANGELOG.md#studentstudb_suspension_statusimport
 bindings:
   narrative_ref: narratives/student-studb-suspension-status.md
@@ -17,7 +17,14 @@ source:
   academic_year: explicit_request_113_from_source_total_header_not_next_tracking_year114
   normalization: original_data_cells_preserved_no_synthetic_YEAR_column
 pipeline:
-  stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  stages:
+  - ReadSource
+  - Validate
+  - ApplyBusinessRules
+  - ShapeTarget
+  - PrepareWrite
+  - Commit
+  - ProjectResult
   responsibility:
     ReadSource: one_normalized_workbook_plus_explicit_academic_year_metadata
     Validate: required_headers_nonempty_source_positive_academic_year
@@ -40,8 +47,12 @@ persistence:
   columns: 17
   year: original_suspension_year113_not_following_tracking_year114
   sequence_decision: legacy_local_DataTable_AutoIncrement_resets_each_import_and_collides_existing_PK_after_first_run_production_DDL_has_no_identity_use_existing_SEQ_RPT_service_for_transactional_continuity_no_new_allocator
-  audit: {active: N, user: Robot, serial: 1}
+  audit:
+    active: N
+    user: Robot
+    serial: 1
   exclusions: no_HAVE_DATA_no_RPT_MST_KEY_no_business_hex_KEY_no_STATUS_column_no_TAB_in_DB_table_name
+  json_artifact_schema: ipweb.student.studb-suspension-status.persistence-artifact.v1
 acceptance_db:
   bootstrap_contract_ref: shared.acceptance_db.bootstrap
   evidence_tier: B
@@ -49,15 +60,28 @@ acceptance_db:
   university_key_prefix: UNI-
   isolated_acceptance_database: IPWEB_STUDB_SUSPENSION_SOP_20261001
   actual_callsite_dependencies:
-    - {object_name: SYS_B_UNIVERSITY, object_role: university_lookup, required_by_callsite: true, ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md}
-    - {object_name: SYS_HEIP_EDU_SYSTEM, object_role: education_system_lookup, required_by_callsite: true, ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_HEIP_EDU_SYSTEM.md, seed_source: explicitly_simulated_eight_source_degree_names}
-    - {object_name: SYS_SEQ, object_role: key_sequence, required_by_callsite: true, ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md}
-    - {object_name: STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT, object_role: target_report_raw_table, required_by_callsite: true, ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT.md}
+  - object_name: SYS_B_UNIVERSITY
+    object_role: university_lookup
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+  - object_name: SYS_HEIP_EDU_SYSTEM
+    object_role: education_system_lookup
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_HEIP_EDU_SYSTEM.md
+    seed_source: explicitly_simulated_eight_source_degree_names
+  - object_name: SYS_SEQ
+    object_role: key_sequence
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+  - object_name: STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT
+    object_role: target_report_raw_table
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT.md
   reference_mode: simulated
   real_reference_acceptance: NOT_RUN
   bootstrap_policy: existing_shared_contract_input_local_baseline_adds_ERD_reference_DDL_apply_explicit_fixture_seed_after_schema_no_shared_runtime_extension
 quality:
-  acceptance_status: passed_reference_simulated
+  acceptance_status: source_and_simulated_reference_PASS_real_reference_NOT_RUN
   full_source_tests: source631_normalized631_JSON631_DB631_second1262_all17_columns_eight_counts_degree_buckets_and_SEQ_parity
   real_replay: new_DB_real_SQL_same_sources_actual_university_and_education_system_snapshot_keys_coverage_gate_missing_INCOMPLETE
   transaction_rollback: failed_Bulk_target_and_SEQ_joint_rollback_passed

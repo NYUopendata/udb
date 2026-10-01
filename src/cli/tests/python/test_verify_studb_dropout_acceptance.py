@@ -35,3 +35,10 @@ class DropoutOracleTests(unittest.TestCase):
         with self.assertRaises(ValueError):oracle.require_source_decision(decision, 'changed-sha', '原始表頭')
         oracle.require_source_decision(decision, 'expected-sha', '原始表頭')
         with self.assertRaises(ValueError):oracle.require_source_decision(decision, 'expected-sha', '改過的表頭')
+
+    def test_source_reader_preserves_outer_whitespace(self):
+        import tempfile
+        from openpyxl import Workbook
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'source.xlsx';workbook=Workbook();sheet=workbook.active;sheet.title='data';sheet.append(['header']);sheet.append([' 0012 ',' 20 ']);workbook.save(path)
+            self.assertEqual(oracle.rows(path,'data',1),[[' 0012 ',' 20 ']])

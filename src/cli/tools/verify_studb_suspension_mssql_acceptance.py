@@ -31,8 +31,8 @@ def legacy_int(raw):
 
 
 def project(row,year,index,universities,degrees):
-    return dict(rptSeq=index,year=year,dataSource='STUDB',universityKey=universities[row[2].zfill(4)],
-        educationSystemId=degrees.get(row[4],''),**dict(zip(NUMERIC,[legacy_int(x) for x in row[5:13]])),
+    return dict(rptSeq=index,year=year,dataSource='STUDB',universityKey=universities[row[2].strip().zfill(4)],
+        educationSystemId=degrees.get(row[4].strip(),''),**dict(zip(NUMERIC,[legacy_int(x) for x in row[5:13]])),
         active='N',transactionUserKey='Robot',transactionUserSerialKey=1)
 
 
@@ -44,7 +44,7 @@ def reference_status(mode,names,degrees):
 
 def rows(path,sheet,skip):
     workbook=load_workbook(path,read_only=True,data_only=True)
-    try:return [['' if v is None else str(v).strip() for v in row] for row in list(workbook[sheet].values)[skip:] if any(v is not None for v in row)]
+    try:return [['' if v is None else str(v) for v in row] for row in list(workbook[sheet].values)[skip:] if any(v is not None for v in row)]
     finally:workbook.close()
 
 
@@ -80,13 +80,14 @@ def main():
         assert degrees=={r['heip_edu_system_name']:r['heip_edu_system'] for r in fixture['rows']}
     snapshot=dict(referenceMode=args.reference_mode,educationSystems=degrees_raw,universities=university_raw)
     (args.run_dir/'reference-snapshot.json').write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n')
-    coverage=reference_status(args.reference_mode,{r[4] for r in original},degrees)
+    coverage=reference_status(args.reference_mode,{r[4].strip() for r in original},degrees)
     expected=[project(row,year,i,universities,degrees) for i,row in enumerate(original)]
     for row in expected:
         assert row['totalSuspensionByYear']==row['originalSchool']+row['otherSchool']+row['notStudying']
         assert row['originalSchool']==row['originalSameDegree']+row['originalDifferentDegree']
         assert row['otherSchool']==row['otherSameDegree']+row['otherDifferentDegree']
     artifact=json.loads((args.run_dir/'write-plan.json').read_text())
+    assert artifact['schema']=='ipweb.student.studb-suspension-status.persistence-artifact.v1'
     assert artifact['writePlan']['rows']==expected
     assert artifact['persistence']['hasDatabaseSideEffects'] is False
     for label in ['full-json','full-mssql','second-mssql']:

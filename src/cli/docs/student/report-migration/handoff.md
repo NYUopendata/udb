@@ -201,4 +201,8 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 ## Suggested Next Work
 
-學生in-scope migration入口待辦已清空。在學生完整驗收完成待commit；下一個獨立fix為休退學JSONartifact schema標识複製錯誤及regression。正式CITY／SYS_HEIPreference及SQL到位後依packet新庫重播（當前realNOT_RUN），既有全域stage職責補審獨立follow-up。在學生固定八code沒有degreelookup；四SIRD排除與兩superseded按使用者裁定。
+學生in-scope migration入口待辦已清空。在學生完整驗收與commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa` 已完成；休退學JSONartifact schema標識與oracle lexical守則修正已通過完整驗收，待commit。正式CITY／SYS_HEIPreference及SQL到位後依packet新庫重播（當前realNOT_RUN），既有全域stage職責補審獨立follow-up。在學生固定八code沒有degreelookup；四SIRD排除與兩superseded按使用者裁定。
+
+在學生實作commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa`；四排除與兩取代維持使用者決策，in-scope pending0。
+
+休退學artifact identity與oracle原空白保留收尾：[修正packet](studb-artifact-identity/)，完整CLI708／Python84／source重播PASS，正式reference NOT_RUN。

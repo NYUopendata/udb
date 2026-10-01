@@ -40,3 +40,7 @@ CLI642/642、Python73/73、build0error、freshRoslyn9checks、source631→DB兩�
 ## 在學生批次
 
 完整CLI706含analyzer／Python82／build0error／Roslyn9、147source→2352／13schema／8桶／1062zero／actualBulk與SEQ回滾PASS。rootlegacyLinux不適用限制沿用，SQL/secret/stageddiff實際檢查，不變更sharedhook／legacyproject／不宣稱remoteCI。
+
+## 休退學artifact標識／oracle守則修正批次
+
+兩identity＋兩lexical有效red後修正；freshRoslyn兩slice各9／CLI708／Python84／build0error／真實JSON重播631與633／兩DB全欄與numericoraclePASS，DB/SEQ無變。rootlegacyLinux限制沿用，SQL／secret／stageddiff實際檢查，不更改sharedhook，不宣稱遠端CI。
