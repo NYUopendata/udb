@@ -1,0 +1,64 @@
+{
+  "sourcePath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx",
+  "sourceSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "sheet": "退學(全)",
+  "sourceRows": 633,
+  "columns": 13,
+  "materializedHeaderMatrix": [
+    [
+      "設立別",
+      "學校類別",
+      "學校統計處代碼",
+      "學校名稱",
+      "學位班別",
+      "113學年度至學期底總休學人數",
+      "114學年度第1學期",
+      "114學年度第1學期",
+      "114學年度第1學期",
+      "114原校在學",
+      "114原校在學",
+      "114他校在學",
+      "114他校在學"
+    ],
+    [
+      "設立別",
+      "學校類別",
+      "學校統計處代碼",
+      "學校名稱",
+      "學位班別",
+      "113學年度至學期底總休學人數",
+      "原校在學",
+      "他校在學",
+      "未在學者",
+      "同學位",
+      "不同學位",
+      "同學位",
+      "不同學位"
+    ]
+  ],
+  "numericTotals": [
+    77148,
+    6712,
+    18679,
+    51757,
+    3108,
+    3604,
+    14212,
+    4467
+  ],
+  "sourceConflict": {
+    "sheetMeaning": "退學",
+    "literalTotalHeader": "113學年度至學期底總休學人數",
+    "legacyRequiredHeader": "該學年度至學期底總退學人數",
+    "state": "AWAITING_USER_SOURCE_DECISION"
+  },
+  "alternateLegacy": {
+    "form": "FrmStudbChineseDegreeDropOutStatus",
+    "initialThrowsNotImplemented": true,
+    "writesMissingColumn": "ACADEMIC_YEAR",
+    "dataTableActuallyDefines": "YEAR",
+    "missingFourRequiredTrackingColumns": true,
+    "degreeMode": "direct學制代碼_not_name_lookup",
+    "state": "AWAITING_USER_SUPERSESSION_DECISION"
+  }
+}
