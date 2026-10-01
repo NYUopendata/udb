@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.102.0
+- Version: 1.103.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
   - 1.101.0 / 2026-10-02: STUDB dropout0.3.0 moves typed-source year invariant to Rules and adds Shape key capacity plus checked allocator before fill.
   - 1.100.0 / 2026-10-02: Foreign0.5.0 amends private business grammar, internal source header utility, signed legacy numbers, Shape capacity/representation, unsorted master and checked key before implementation.
@@ -1253,3 +1254,7 @@ Validate結構/metadata枚舉、Rules原period業務、Shape目標decimal10,4rou
 ### student.studb_student_statistics.import 0.2.0 / 2026-10-02
 
 Source program名稱保留於Rules、fixed-code target對應歸Shape；原numeric/query/year/output语意保持，新增真capacity/checked sequence。
+
+### student.studb_suspension_status.import 0.3.0 / 2026-10-02
+
+保原signed strict parser／sharedreadonlyHEIP／1:1flatten八counts，最小Yearrole、真capacity與checkedsequence修正。

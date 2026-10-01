@@ -1,0 +1,175 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "ad2a56cb813cda30bdbe0747ed49c7fc9071db70",
+  "rawGraphSha256": "48f74786697d3b0d51d1d43554a764c5fb34a7074a18b6f5dccb7315c76ee094",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 465,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+            "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Accounting.WorksheetRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionSourceWorkbook",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionValidatedSource",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 28,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionValidatedSource",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionValidatedSource",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRuledRow>",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 55,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionCounts",
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRuledRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Queries.IStudbSuspensionReferenceQueryService.GetEducationSystemId(System.String)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionShapeTargetStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRuledRow>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRow>",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 88,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionPrepareWriteStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRow>",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 105,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionWriteRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 122,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionCommitResult",
+            "System.InvalidOperationException"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs",
+          "line": 136,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "23a9a02c7b544eff24cd6f703ee7b0c03007077783162bfbbec76b779c2fb756"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict.",
+  "baselineHead": "454b2495a"
+}

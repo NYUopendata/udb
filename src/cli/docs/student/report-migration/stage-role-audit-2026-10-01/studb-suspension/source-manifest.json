@@ -1,0 +1,39 @@
+{
+  "schema": "ipweb.student.normalized-sheet.v1",
+  "configId": "student-studb-suspension-status",
+  "generatedUtc": "2026-10-01T21:08:16.560194+00:00",
+  "sourcePath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx",
+  "sourceSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "sourceSheet": "休學(全)",
+  "sourceHeaderRows": [
+    1,
+    2
+  ],
+  "sourceDataStartRow": 3,
+  "sourceDataEndRow": 633,
+  "sourceDataChecksum": "14f8e18b24aa835387325ef2973c14cb39869f351103711fc16b936a2f8e62d1",
+  "outputPath": "/tmp/student-studb-suspension-role-20261002/normalized/學基庫-學生類-休學狀態追蹤-休學_全_-student-studb-suspension-status-14f8e18b24aa.normalized.xlsx",
+  "outputSha256": "9ad12c3ab8f5b85e3ee20b661955c95c7652741bc1d45e73c3b38bbe511b73aa",
+  "outputFileNamePrefix": "學基庫-學生類",
+  "outputReportName": "休學狀態追蹤",
+  "headers": [
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "學位",
+    "該學年度至學期底總休學人數",
+    "次學年度第1學期原校在學",
+    "次學年度第1學期他校在學",
+    "次學年度第1學期未在學者",
+    "原校在學同學位",
+    "原校在學不同學位",
+    "他校在學同學位",
+    "他校在學不同學位"
+  ],
+  "dataRowCount": 631,
+  "dataChecksum": "14f8e18b24aa835387325ef2973c14cb39869f351103711fc16b936a2f8e62d1",
+  "expectedDataChecksum": "14f8e18b24aa835387325ef2973c14cb39869f351103711fc16b936a2f8e62d1",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": []
+}

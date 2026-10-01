@@ -71,7 +71,7 @@ public sealed class StudbSuspensionTests
     [InlineData(0)]
     [InlineData(-1)]
     public void Invalid_year_is_rejected(int year)
-        => Assert.Contains(Assert.Throws<AccountingImportException>(() => new StudbSuspensionValidateStage().Execute(Source(year: year))).Issues, i => i.Code == "InvalidYear");
+        => Assert.Contains(Assert.Throws<AccountingImportException>(() => Rules(Source(year: year))).Issues, i => i.Code == "InvalidYear");
     [Fact]
     public void Missing_required_header_is_rejected()
     {
