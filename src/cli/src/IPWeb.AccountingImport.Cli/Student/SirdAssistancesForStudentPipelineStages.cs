@@ -49,21 +49,10 @@ public sealed class SirdAssistancesForStudentValidateStage(SirdAssistancesForStu
         foreach (var header in RequiredHeaders)
             if (!headers.ContainsKey(header)) issues.Add(new("MissingRequiredHeader", $"Missing header {header}.", null, header));
         if (issues.Count > 0) throw new AccountingImportException(issues);
-        string? firstPeriod = null;
         foreach (var row in input.Rows)
         {
             if (RequiredHeaders.Any(h => headers[h] >= row.Cells.Count))
-            {
                 issues.Add(new("MissingCell", "Required cell is missing.", row.RowNumber, null));
-                continue;
-            }
-            var year = row.Cells[headers["學年度"]].Trim();
-            var semester = row.Cells[headers["學期"]].Trim() switch { "上" => "1", "下" => "2", var raw => raw };
-            if (!int.TryParse(year, out var parsedYear) || parsedYear <= 0 || semester is not ("1" or "2"))
-                issues.Add(new("InvalidPeriod", "A valid year and semester are required.", row.RowNumber, "Year"));
-            var period = $"{year}/{semester}";
-            firstPeriod ??= period;
-            if (period != firstPeriod) issues.Add(new("MixedPeriod", "All rows must use the same report period.", row.RowNumber, "Year"));
         }
         if (issues.Count > 0) throw new AccountingImportException(issues);
         return new(input, headers);
@@ -81,6 +70,7 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
 {
     public IReadOnlyList<SirdAssistancesForStudentRuledRow> Execute(SirdAssistancesForStudentValidatedSource input)
     {
+        ValidatePeriods(input);
         var rows = new List<SirdAssistancesForStudentRuledRow>();
         foreach (var row in input.Source.Rows)
         {
@@ -106,6 +96,22 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
                 new(ParseLegacyInt(Cell("補助人數(次)女")), ParseLegacyInt(Cell("教育部補助經費(A)女")), ParseLegacyInt(Cell("學校自籌經費(B)女")))));
         }
         return rows;
+    }
+    private static void ValidatePeriods(SirdAssistancesForStudentValidatedSource input)
+    {
+        var issues = new List<ValidationIssue>();
+        string? firstPeriod = null;
+        foreach (var row in input.Source.Rows)
+        {
+            var year = row.Cells[input.Headers["學年度"]].Trim();
+            var semester = row.Cells[input.Headers["學期"]].Trim() switch { "上" => "1", "下" => "2", var raw => raw };
+            if (!int.TryParse(year, out var parsedYear) || parsedYear <= 0 || semester is not ("1" or "2"))
+                issues.Add(new("InvalidPeriod", "A valid year and semester are required.", row.RowNumber, "Year"));
+            var period = $"{year}/{semester}";
+            firstPeriod ??= period;
+            if (period != firstPeriod) issues.Add(new("MixedPeriod", "All rows must use the same report period.", row.RowNumber, "Year"));
+        }
+        if (issues.Count > 0) throw new AccountingImportException(issues);
     }
     private static int ParseLegacyInt(string value)
         => int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) ? result : 0;

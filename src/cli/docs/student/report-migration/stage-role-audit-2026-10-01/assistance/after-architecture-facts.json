@@ -1,0 +1,172 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "e9a1ce10da10bad9a6459cb6c4166be4ab9c6894",
+  "rawGraphSha256": "c878244260ed6c03eb22e860dc20f94c9df162fb99eceedab4ff4a36f0e38608",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 466,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+            "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Accounting.WorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 31,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow>",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 67,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValues",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Queries.ISirdAssistancesForStudentReportMasterQueryService.GetKey(System.String,System.String)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentShapeTargetStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow>",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 125,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentPrepareWriteStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow>",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 146,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWriteRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 162,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+            "System.InvalidOperationException"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "line": 175,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "82773f0fc681d82a85fb3196da67c3047f8c560833617b4a2f44bf0aa92636c8"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

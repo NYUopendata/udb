@@ -1,0 +1,106 @@
+{
+  "sourceRows": 303,
+  "rowsPerRun": 606,
+  "dbRows": 1212,
+  "phases": [
+    "before",
+    "after"
+  ],
+  "wholeLexical": "PASS",
+  "wholePlan": "PASS",
+  "all16DbFields": "PASS",
+  "schema": "PASS",
+  "sequence": "PASS",
+  "sourceTotals": 606,
+  "formalReferences": "NOT_RUN",
+  "hedbSource": "DEFERRED",
+  "database": "IPWEB_ASSISTANCE_ROLES_20261002",
+  "workdir": "/tmp/student-assistance-role-20261002",
+  "afterSnapshots": {
+    "db": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+    "schema": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+    "sequence": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+  },
+  "negativeCases": [
+    {
+      "case": "actualBulkFailure",
+      "error": null,
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+      }
+    },
+    {
+      "case": "missingSchool",
+      "error": "UniversityKeyNotFound",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+      }
+    },
+    {
+      "case": "missingMaster",
+      "error": "ReportMasterLookupNotFound",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+      }
+    },
+    {
+      "case": "unavailableMaster",
+      "error": "ReportMasterLookupUnavailable",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+      }
+    },
+    {
+      "case": "actualLateSequenceOverflow",
+      "error": "UnexpectedImportError",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "c637157e7e695ebafdf361b77d3e15596cedbe95d6a38f8cdaf2eded1f3e3d32"
+      },
+      "temporarySequenceFixture": 2147483647
+    },
+    {
+      "case": "invalidPeriod",
+      "error": "InvalidPeriod",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+      }
+    },
+    {
+      "case": "mixedPeriod",
+      "error": "MixedPeriod",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db.json": "c6ddc53fd756b1b42fb26a04608c9ebcddee5f4bac2b61e5606a7a27e059abb9",
+        "schema.json": "bdfd99350cf1d8216297f8470d97ccbe0bcea13e113d5edf281524a61c6eeedc",
+        "sequence.json": "7bf6ae21d0950158c89dab56e4c7f236f766030bdc972f89956da58b72ab0e59"
+      }
+    }
+  ],
+  "reference": {
+    "schools": 150,
+    "masters": 1,
+    "fullSchoolRestoredSha256": "1af555faa901b8be17357f69cdd72391bee840aaaf1fa4b576571a7c90935821",
+    "fullMasterRestoredSha256": "2fea35c05b6a9e156086595340a111f57875755be625769171f16da7c919891c",
+    "tier": "source-derived plus explicit113/1 fixture",
+    "formal": "NOT_RUN"
+  },
+  "sequenceReadiness": "NOW_VALUE>MAX(target RPT_SEQ); wide minus one then checked; legalkey1..2147483648; no runtime MAX repair"
+}

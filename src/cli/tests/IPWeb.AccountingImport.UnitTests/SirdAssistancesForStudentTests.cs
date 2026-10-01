@@ -98,7 +98,7 @@ public sealed class SirdAssistancesForStudentTests
     {
         var input = Source("工讀助學金");
         input = input with { Rows = [input.Rows[0], input.Rows[0] with { Cells = ["113", "2", .. input.Rows[0].Cells.Skip(2)] }] };
-        var ex = Assert.Throws<AccountingImportException>(() => new SirdAssistancesForStudentValidateStage().Execute(input));
+        var ex = Assert.Throws<AccountingImportException>(() => Rules(input));
         Assert.Contains(ex.Issues, i => i.Code == "MixedPeriod");
     }
     /// <summary>測試目標：period lookup缺失保留來源欄列。</summary>

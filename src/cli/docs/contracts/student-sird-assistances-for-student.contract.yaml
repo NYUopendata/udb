@@ -3,7 +3,7 @@ id: student.sird_assistances_for_student.import
 kind: cli_import_contract
 display_key: student_sird_assistances_for_student_import
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   created_date: "2026-10-01"
   status: acceptance-complete
   reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
@@ -79,3 +79,18 @@ behavior:
   negative_values: preserve
   verification_only_columns: [經費總和(C=A+B)男, 經費總和(C=A+B)女, 學校名稱]
   shape_order: all_male_source_order_then_all_female_source_order
+
+role_amendment:
+  date: "2026-10-02"
+  validates: [unique_headers, required_headers_present, nonempty_workbook_rows, required_cell_positions_present]
+  cell_contents: numeric_blank_zero_and_kind_blank_preserved
+  rules_period: original_positive_year_semester_and_single_normalized_period_validation_before_any_lookup
+  preserves: [numeric_signed_int32_per_cell_fallback_zero, exact_kind_mapping, negative_values, male_major_order, original_top1_active_unsorted_master_sql, existing_readonly_query_port, original_shape_expansion, prepare_technical_only, one_transaction]
+  sequence: checked_int32_of_allocated_hex_int64_minus_one_nonnegative_all_materialized_before_bulk
+  legal_allocated_keys: "1..2147483648 -> RPT_SEQ0..2147483647"
+  invalid_allocated_keys: zero_invalidoperation_or_overflow_zero_bulk_zero_commit
+  readiness: "existing NOW_VALUE > MAX(target RPT_SEQ); no runtime MAX repair"
+  exception_scope: period_error_stage_moves_to_Apply_preserving_code_row_field_and_period_aggregation_only_for_structural_clean_input
+  mixed_error_priority: Validate_structural_errors_failstop_before_Rules_so_period_issues_are_not_combined_with_MissingCell
+  formal_reference: NOT_RUN
+  hedb_source: DEFERRED

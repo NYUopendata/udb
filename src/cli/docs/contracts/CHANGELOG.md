@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.97.0
+- Version: 1.98.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.98.0 / 2026-10-02: Assistance0.2.0 moves business period validation to Rules and adds checked allocated-key bounds before implementation.
   - 1.97.0 / 2026-10-02: Registration three-slice role, readonly period queries, numeric/text capacity and repeat-import sequence amendment before implementation.
   - 1.96.0 / 2026-10-02: Four existing SIRD contracts amend role/query boundaries, checked offsets and exact COUNT schema; only study department target text uses pinned NFKC.
   - 1.95.0 / 2026-10-02: Internship institution/situation contract1.2.0 role, query, capacity and materialization amendment.
@@ -1228,3 +1229,7 @@ Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape
 ## 2026-10-02 註冊率三份職責修訂
 
 系所0.3.0／學制與全校0.2.0：核准合法identity Shape，privateparser／readonly PeriodDTO QueryService，Int32count與decimal10,4及escapedtext容量，原numeric-only HTML decode／namedliteral、百分比rounding與查詢語意保留。MSSQL RPT_SEQ使用已配SEQ_RPT key checked減一，SystemFOREIGN_REGISTER_COUNT model nullable對齊DDL；以同來源两輪、全欄、actualBulkjointrollback驗收。正式reference NOT_RUN。
+
+## 2026-10-02 student.sird_assistances_for_student.import 0.2.0
+
+角色修訂先於red/fill：Validate結構、Apply原期間業務檢查；既有私有parser／readonly query／Shape／Prepare及numeric保持，Commit wide subtraction checked bound。正式references與HEDB仍待補。
