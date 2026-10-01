@@ -1,6 +1,6 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成21，尚待5。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成22，尚待4。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
@@ -16,7 +16,7 @@
 | SirdJointDualDegreeStudentsStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
 | SirdParticipationStatistics | PASS | PASS：來源粒度／Shape4／private parser／QueryDTO／完整驗收及finalreview | two-run DB6872／17648／18202全欄與rollback；commit9c28cd398 |
 | SirdStudySituationStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
-| StatAccommodationStatus | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| StatAccommodationStatus | PASS | PASS：Rules期間／Shape百分比容量／Prepare技術／checked序號／全驗收finalreview | 同329源two-run658全21欄／8actualnegative；commit8ca4b59f6；下一境外生 |
 | StatDepartmentRegistrationRateStatistics | PASS | PASS：合法1:1／private parser／QueryDTO／容量及PK／完整驗收finalreview | two-run17742全欄／9negative rollback；commit39b829983；下一助學 |
 | StatDropOutStudentStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | two-run DB 1091792／全欄／secondBulk rollback；commit 097a2ca1a；下一MOE三份 |
 | StatForeignStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
