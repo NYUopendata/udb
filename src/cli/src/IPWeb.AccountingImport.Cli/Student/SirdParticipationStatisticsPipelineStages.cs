@@ -1,9 +1,12 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using IPWeb.AccountingImport.Contracts.Student;
+
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -79,17 +82,17 @@ public sealed class SirdParticipationStatisticsApplyBusinessRulesStage(
 {
     public SirdParticipationStatisticsBusinessRulesResult Execute(SirdParticipationStatisticsValidatedSourceWorkbook input)
     {
-        var rows = new List<SirdParticipationStatisticsRow>();
+        var rows = new List<SirdParticipationStatisticsRuledRow>();
         var issues = new List<SirdParticipationStatisticsValidationIssue>();
-        var dataSource = SirdParticipationStatisticsValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdParticipationStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = SirdParticipationStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -100,19 +103,18 @@ public sealed class SirdParticipationStatisticsApplyBusinessRulesStage(
                 }
 
                 var rptMstKey = rptMstKeyResolver.Resolve(year, 2, raw.SourceRowNumber);
-                var educationSystemName = SirdParticipationStatisticsValueParser.NormalizeEducationSystemName(raw.EducationSystemName, raw.SourceRowNumber);
+                var educationSystemName = NormalizeEducationSystemName(raw.EducationSystemName, raw.SourceRowNumber);
                 var resolvedEduSystem = eduSystemResolver.Resolve(raw.EducationSystemCode, educationSystemName, raw.SourceRowNumber);
-                var departmentId = SirdParticipationStatisticsValueParser.NormalizeDepartmentId(raw.DepartmentId);
-                var departmentName = SirdParticipationStatisticsValueParser.NormalizeDepartmentName(raw.DepartmentName);
-                var inSchool = SirdParticipationStatisticsValueParser.NormalizeInSchoolStatus(raw.InSchool, raw.SourceRowNumber);
+                var departmentId = NormalizeDepartmentId(raw.DepartmentId);
+                var departmentName = NormalizeDepartmentName(raw.DepartmentName);
+                var inSchool = NormalizeInSchoolStatus(raw.InSchool, raw.SourceRowNumber);
 
-                rows.AddRange(
-                [
-                    CreateRow(raw, year, rptMstKey, dataSource, universityId, universityKey, departmentId, departmentName, resolvedEduSystem.Key, inSchool, SirdParticipationStatisticsValueParser.CompetitionItem, SirdParticipationStatisticsValueParser.DefaultArea, SirdParticipationStatisticsValueParser.DefaultArticles, raw.CompetitionCount, SirdParticipationStatisticsField.CompetitionCount),
-                    CreateRow(raw, year, rptMstKey, dataSource, universityId, universityKey, departmentId, departmentName, resolvedEduSystem.Key, inSchool, SirdParticipationStatisticsValueParser.ThesisItem, SirdParticipationStatisticsValueParser.DefaultArea, SirdParticipationStatisticsValueParser.ThesisArticles, raw.ThesisArticlesCount, SirdParticipationStatisticsField.ThesisArticlesCount),
-                    CreateRow(raw, year, rptMstKey, dataSource, universityId, universityKey, departmentId, departmentName, resolvedEduSystem.Key, inSchool, SirdParticipationStatisticsValueParser.ThesisItem, SirdParticipationStatisticsValueParser.DefaultArea, SirdParticipationStatisticsValueParser.ThesisPublishing, raw.ThesisPublishingCount, SirdParticipationStatisticsField.ThesisPublishingCount),
-                    CreateRow(raw, year, rptMstKey, dataSource, universityId, universityKey, departmentId, departmentName, resolvedEduSystem.Key, inSchool, SirdParticipationStatisticsValueParser.InternationalConferenceItem, SirdParticipationStatisticsValueParser.DefaultArea, SirdParticipationStatisticsValueParser.DefaultArticles, raw.InternationalConferenceCount, SirdParticipationStatisticsField.InternationalConferenceCount),
-                ]);
+                rows.Add(new SirdParticipationStatisticsRuledRow(
+                    raw.SourceRowNumber, year, rptMstKey, dataSource, universityId, universityKey, departmentId, departmentName, resolvedEduSystem.Key, inSchool,
+                    ParseCount(raw.CompetitionCount, raw.SourceRowNumber, SirdParticipationStatisticsField.CompetitionCount),
+                    ParseCount(raw.ThesisArticlesCount, raw.SourceRowNumber, SirdParticipationStatisticsField.ThesisArticlesCount),
+                    ParseCount(raw.ThesisPublishingCount, raw.SourceRowNumber, SirdParticipationStatisticsField.ThesisPublishingCount),
+                    ParseCount(raw.InternationalConferenceCount, raw.SourceRowNumber, SirdParticipationStatisticsField.InternationalConferenceCount)));
             }
             catch (SirdParticipationStatisticsImportException ex)
             {
@@ -140,37 +142,121 @@ public sealed class SirdParticipationStatisticsApplyBusinessRulesStage(
             rptMstKeyResolver.Mode);
     }
 
-    private static SirdParticipationStatisticsRow CreateRow(
-        SirdParticipationStatisticsRawRow raw,
-        int year,
-        string rptMstKey,
-        string dataSource,
-        string universityId,
-        string universityKey,
-        string departmentId,
-        string departmentName,
-        string systemId,
-        string inSchool,
-        string item,
-        string area,
-        string articles,
-        string rawCount,
-        SirdParticipationStatisticsField countField)
-        => new(
-            raw.SourceRowNumber,
-            year,
-            rptMstKey,
-            dataSource,
-            universityId,
-            universityKey,
-            departmentId,
-            departmentName,
-            systemId,
-            inSchool,
-            item,
-            area,
-            articles,
-            SirdParticipationStatisticsValueParser.ParseCount(rawCount, raw.SourceRowNumber, countField));
+
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdParticipationStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdParticipationStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdParticipationStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdParticipationStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeEducationSystemName(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdParticipationStatisticsImportException(
+        [
+            new("MissingEducationSystemName", "Education system name is required.", rowNumber, SirdParticipationStatisticsField.EducationSystemName.ToString()),
+        ]);
+    }
+
+    private static string NormalizeInSchoolStatus(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdParticipationStatisticsImportException(
+            [
+                new("MissingInSchoolStatus", "In-school status is required.", rowNumber, SirdParticipationStatisticsField.InSchool.ToString()),
+            ]);
+        }
+
+        return normalized switch
+        {
+            "在學學生" => "INSTUDY",
+            "當學年度畢業生" => "GRADUATE",
+            _ when string.Equals(normalized, "INSTUDY", StringComparison.OrdinalIgnoreCase) => "INSTUDY",
+            _ when string.Equals(normalized, "GRADUATE", StringComparison.OrdinalIgnoreCase) => "GRADUATE",
+            _ => normalized,
+        };
+    }
+
+    private static int ParseCount(string rawValue, int rowNumber, SirdParticipationStatisticsField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdParticipationStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string NormalizeDepartmentId(string rawValue)
+        => string.IsNullOrWhiteSpace(rawValue) ? "-" : rawValue.Trim();
+
+    private static string NormalizeDepartmentName(string rawValue)
+        => string.IsNullOrWhiteSpace(rawValue) ? "-" : rawValue.Trim();
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        if (normalized.Contains("統計處", StringComparison.OrdinalIgnoreCase))
+        {
+            return "STAT";
+        }
+
+        throw new SirdParticipationStatisticsImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
 
     private static SirdParticipationStatisticsRawRow ReadRawRow(
         SirdParticipationStatisticsWorksheetRow row,
@@ -232,11 +318,19 @@ public sealed class SirdParticipationStatisticsShapeTargetStage(SirdParticipatio
     : IShapeTargetStage<SirdParticipationStatisticsBusinessRulesResult, SirdParticipationStatisticsBatch>
 {
     public SirdParticipationStatisticsBatch Execute(SirdParticipationStatisticsBusinessRulesResult input)
-        => new(
-            input.Rows,
-            input.UniversityResolutionMode,
-            input.EducationSystemResolutionMode,
-            input.ReportMasterResolutionMode);
+    {
+        var rows = input.Rows.SelectMany(static row => new[]
+        {
+            CreateTargetRow(row, "Competition", "-", "-", row.CompetitionCount),
+            CreateTargetRow(row, "Thesis", "-", "ARTICLES", row.ThesisArticlesCount),
+            CreateTargetRow(row, "Thesis", "-", "PUBLISHING", row.ThesisPublishingCount),
+            CreateTargetRow(row, "InternationalConference", "-", "-", row.InternationalConferenceCount),
+        }).ToArray();
+        return new(rows, input.UniversityResolutionMode, input.EducationSystemResolutionMode, input.ReportMasterResolutionMode);
+    }
+
+    private static SirdParticipationStatisticsRow CreateTargetRow(SirdParticipationStatisticsRuledRow row, string item, string area, string articles, int count)
+        => new(row.SourceRowNumber, row.Year, row.ReportMasterKey, row.DataSource, row.UniversityId, row.UniversityKey, row.DepartmentId, row.DepartmentName, row.SystemId, row.InSchool, item, area, articles, count);
 
     ErrorCollection<SirdParticipationStatisticsBatch> IStage<SirdParticipationStatisticsBusinessRulesResult, ErrorCollection<SirdParticipationStatisticsBatch>>.Execute(SirdParticipationStatisticsBusinessRulesResult input)
         => SirdParticipationStatisticsSeedStageExecution.Execute(
@@ -362,7 +456,7 @@ public sealed class SirdParticipationStatisticsProjectResultStage(SirdParticipat
 }
 
 public sealed record SirdParticipationStatisticsBusinessRulesResult(
-    IReadOnlyList<SirdParticipationStatisticsRow> Rows,
+    IReadOnlyList<SirdParticipationStatisticsRuledRow> Rows,
     string UniversityResolutionMode,
     string EducationSystemResolutionMode,
     string ReportMasterResolutionMode);

@@ -1,9 +1,14 @@
+using System.Text;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using IP.Report.Domain.Shared;
+using IPWeb.AccountingImport.Contracts.Student;
+
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -75,7 +80,7 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoValidateStage(
 }
 
 [Stage("ApplyBusinessRules", StageBoundary.Effect)]
-public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRulesStage(
+public sealed partial class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     ISirdCollegeGrandPeopleStatisticsAndDegreeInfoEduSystemResolver eduSystemResolver,
     SirdCollegeGrandPeopleStatisticsAndDegreeInfoSeedPipelineContext? context = null)
@@ -86,15 +91,15 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRu
     {
         var rows = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow>();
         var issues = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoValidationIssue>();
-        var dataSource = SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -111,16 +116,16 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRu
                     dataSource,
                     universityId,
                     universityKey,
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeRequiredText(raw.CollegeName, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.CollegeName),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.DepartmentId),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.DepartmentName),
+                    NormalizeRequiredText(raw.CollegeName, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.CollegeName),
+                    NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.DepartmentId),
+                    NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.DepartmentName).Normalize(NormalizationForm.FormKC),
                     resolvedSystem.Key,
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeTextOrDash(raw.DepartmentGroup),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeTextOrDash(raw.DegreeChineseName),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeTextOrDash(raw.DegreeEnglishName),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.NormalizeDegreeShortNameOrDash(raw.DegreeEnglishShortName),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.ParseCount(raw.MaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.MaleCount),
-                    SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.ParseCount(raw.FemaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.FemaleCount)));
+                    NormalizeTextOrDash(raw.DepartmentGroup),
+                    NormalizeTextOrDash(raw.DegreeChineseName).Normalize(NormalizationForm.FormKC),
+                    NormalizeTextOrDash(raw.DegreeEnglishName).Normalize(NormalizationForm.FormKC),
+                    NormalizeDegreeShortNameOrDash(raw.DegreeEnglishShortName),
+                    ParseCount(raw.MaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.MaleCount),
+                    ParseCount(raw.FemaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.FemaleCount)));
             }
             catch (SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException ex)
             {
@@ -146,6 +151,108 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRu
             universityKeyResolver.Mode,
             eduSystemResolver.Mode);
     }
+
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        SirdCollegeGrandPeopleStatisticsAndDegreeInfoField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string NormalizeTextOrDash(string rawValue)
+        => string.IsNullOrWhiteSpace(rawValue)
+            ? "-"
+            : rawValue.Trim();
+
+    private static string NormalizeDegreeShortNameOrDash(string rawValue)
+    {
+        var normalized = string.IsNullOrWhiteSpace(rawValue)
+            ? string.Empty
+            : WhiteSpacePattern().Replace(rawValue.Trim(), string.Empty);
+        return string.IsNullOrWhiteSpace(normalized) ? "-" : normalized;
+    }
+
+    private static int ParseCount(string rawValue, int rowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
+    [GeneratedRegex(@"\s+", RegexOptions.CultureInvariant)]
+    private static partial Regex WhiteSpacePattern();
 
     private static SirdCollegeGrandPeopleStatisticsAndDegreeInfoRawRow ReadRawRow(
         SirdCollegeGrandPeopleStatisticsAndDegreeInfoWorksheetRow row,

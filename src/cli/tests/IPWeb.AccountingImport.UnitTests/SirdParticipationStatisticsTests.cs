@@ -40,7 +40,7 @@ public sealed class SirdParticipationStatisticsTests
     }
 
     /// <summary>
-    /// 測試目標：business rule 會正規化在學狀態、補預設系所欄位，並展開四筆 participation 明細。
+    /// 測試目標：Rules正規化在學狀態與預設系所欄位，Shape展開四筆 participation 明細。
     /// </summary>
     [Fact]
     public void Apply_business_rules_canonicalizes_status_and_expands_four_detail_rows()
@@ -81,7 +81,8 @@ public sealed class SirdParticipationStatisticsTests
             new StubEduSystemResolver(),
             new StubRptMstResolver()).Execute(validated);
 
-        Assert.Equal(4, business.Rows.Count);
+        Assert.Single(business.Rows);
+        var shaped = new SirdParticipationStatisticsShapeTargetStage().Execute(business);
         Assert.Equal(
         [
             ("RPTMST1132", "TVEDB", "UNI-0001", "-", "-", "SYSDET-RD1", "GRADUATE", "Competition", "-", "-", 6),
@@ -89,7 +90,7 @@ public sealed class SirdParticipationStatisticsTests
             ("RPTMST1132", "TVEDB", "UNI-0001", "-", "-", "SYSDET-RD1", "GRADUATE", "Thesis", "-", "PUBLISHING", 42),
             ("RPTMST1132", "TVEDB", "UNI-0001", "-", "-", "SYSDET-RD1", "GRADUATE", "InternationalConference", "-", "-", 0),
         ],
-        business.Rows.Select(static row => (
+        shaped.Rows.Select(static row => (
             row.ReportMasterKey,
             row.DataSource,
             row.UniversityKey,
@@ -112,7 +113,7 @@ public sealed class SirdParticipationStatisticsTests
     [InlineData("INSTUDY", "INSTUDY")]
     [InlineData("graduate", "GRADUATE")]
     public void Normalize_in_school_status_canonicalizes_supported_literals(string rawValue, string expected)
-        => Assert.Equal(expected, SirdParticipationStatisticsValueParser.NormalizeInSchoolStatus(rawValue, 5));
+        => Assert.Equal(expected, ParsingRules(ParsingSource("/tmp/高教/input.xlsx", rawValue)).Rows[0].InSchool);
 
     /// <summary>
     /// 測試目標：data source inference 依完整路徑辨識高教/技專來源，並拒絕模糊檔名。
@@ -120,11 +121,11 @@ public sealed class SirdParticipationStatisticsTests
     [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
-        Assert.Equal("HEDB", SirdParticipationStatisticsValueParser.InferDataSource("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx"));
-        Assert.Equal("TVEDB", SirdParticipationStatisticsValueParser.InferDataSource("/mnt/openinfo/114/技專/學生類.xlsx"));
+        Assert.Equal("HEDB", ParsingRules(ParsingSource("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx")).Rows[0].DataSource);
+        Assert.Equal("TVEDB", ParsingRules(ParsingSource("/mnt/openinfo/114/技專/學生類.xlsx")).Rows[0].DataSource);
 
         var ex = Assert.Throws<SirdParticipationStatisticsImportException>(
-            () => SirdParticipationStatisticsValueParser.InferDataSource("學生類.xlsx"));
+            () => ParsingRules(ParsingSource("學生類.xlsx")).Rows[0].DataSource);
         Assert.Equal("UnsupportedDataSource", ex.Issues.Single().Code);
     }
 
@@ -349,6 +350,8 @@ public sealed class SirdParticipationStatisticsTests
                     TransactionUserSerialKey: 1),
             ]);
 
+    private static SirdParticipationStatisticsSourceWorkbook ParsingSource(string path, string status="在學學生")=>new(path,"Sheet1",["學年度","學校代碼","學制名稱","學生在學情況","參與競賽獲獎人次","學生論文出版及展演活動-篇數(場數)","學生論文出版及展演活動-人次","在學學生出席國際會議人次"],[new(9,["113","0001","博士班",status,"0","17","42","99"])],"importexcel_flat_headers");
+    private static SirdParticipationStatisticsBusinessRulesResult ParsingRules(SirdParticipationStatisticsSourceWorkbook s)=>new SirdParticipationStatisticsApplyBusinessRulesStage(new StubUniversityResolver(), new StubEduSystemResolver(), new StubRptMstResolver()).Execute(new SirdParticipationStatisticsValidateStage().Execute(s));
     private sealed class StubUniversityResolver : IUniversityKeyResolver
     {
         public string Mode => "Legacy";

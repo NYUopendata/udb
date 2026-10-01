@@ -44,10 +44,10 @@ public sealed class SirdInternationalUniversityCooperationTests
     [InlineData("42.9", 42)]
     [InlineData("17", 17)]
     public void Parse_count_accepts_whole_number_like_decimal_strings(string rawValue, int expected)
-        => Assert.Equal(expected, SirdInternationalUniversityCooperationValueParser.ParseCount(rawValue, 1, SirdInternationalUniversityCooperationField.ExchangeProgrammeAmount));
+        => Assert.Equal(expected, ParseAmountViaRules(rawValue));
 
     /// <summary>
-    /// 測試目標：business rules 會把單筆來源列展開成四種 ITEM_TYPE target rows。
+    /// 測試目標：ShapeTarget 會把單筆來源列展開成四種 ITEM_TYPE target rows。
     /// </summary>
     [Fact]
     public void Apply_business_rules_expands_one_source_row_into_four_item_rows()
@@ -87,14 +87,16 @@ public sealed class SirdInternationalUniversityCooperationTests
         var business = new SirdInternationalUniversityCooperationApplyBusinessRulesStage(
             new StubUniversityResolver(new Dictionary<string, string> { ["0022"] = "UNI-0022" })).Execute(validated);
 
+        Assert.Single(business.Rows);
+        var shaped = new SirdInternationalUniversityCooperationShapeTargetStage().Execute(business);
         Assert.Equal(
             [
-                (SirdInternationalUniversityCooperationValueParser.PartnerItemType, 7, "TVEDB", "UNI-0022", "009"),
-                (SirdInternationalUniversityCooperationValueParser.DualDegreeItemType, 6, "TVEDB", "UNI-0022", "009"),
-                (SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeCountItemType, 17, "TVEDB", "UNI-0022", "009"),
-                (SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeAmountItemType, 12503226, "TVEDB", "UNI-0022", "009"),
+                ("Partner", 7, "TVEDB", "UNI-0022", "009"),
+                ("DualDegree", 6, "TVEDB", "UNI-0022", "009"),
+                ("ExchangeProgrammeCount", 17, "TVEDB", "UNI-0022", "009"),
+                ("ExchangeProgrammeAmount", 12503226, "TVEDB", "UNI-0022", "009"),
             ],
-            business.Rows.Select(static row => (row.ItemType, row.Count, row.DataSource, row.UniversityKey, row.NationId)).ToArray());
+            shaped.Rows.Select(static row => (row.ItemType, row.Count, row.DataSource, row.UniversityKey, row.NationId)).ToArray());
     }
 
     /// <summary>
@@ -151,7 +153,7 @@ public sealed class SirdInternationalUniversityCooperationTests
                 TRX_DATE: "2026/05/28 10:00:00",
                 TRX_USER_KEY: "Robot",
                 TRX_USER_SERIAL_KEY: 1,
-                ITEM_TYPE: SirdInternationalUniversityCooperationValueParser.PartnerItemType),
+                ITEM_TYPE: "Partner"),
         ]);
 
         Assert.Equal("dbo.SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION", table.TableName);
@@ -176,6 +178,12 @@ public sealed class SirdInternationalUniversityCooperationTests
         Assert.Equal(50, table.Columns["ITEM_TYPE"].MaxLength);
     }
 
+    private static int ParseAmountViaRules(string raw) {
+        var s=ParsingSource("/tmp/高教/input.xlsx");var c=s.Rows[0].Cells.ToArray();c[6]=raw;
+        return new SirdInternationalUniversityCooperationShapeTargetStage().Execute(ParsingRules(s with {Rows=[new(9,c)]})).Rows[3].Count;
+    }
+    private static SirdInternationalUniversityCooperationSourceWorkbook ParsingSource(string path, string status="在學學生")=>new(path,"Sheet1",["學年度","學校代碼","國別代碼","姊妹校數","雙聯學制學校數","交流計畫件數","交流計畫金額"],[new(9,["113","0001","009","0","17","42","99.9"])],"importexcel_flat_headers");
+    private static SirdInternationalUniversityCooperationBusinessRulesResult ParsingRules(SirdInternationalUniversityCooperationSourceWorkbook s)=>new SirdInternationalUniversityCooperationApplyBusinessRulesStage(new StubUniversityResolver(new Dictionary<string,string>{["0001"]="UNI-0001"})).Execute(new SirdInternationalUniversityCooperationValidateStage().Execute(s));
     private sealed class StubUniversityResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver
     {
         public string Mode => "Legacy";

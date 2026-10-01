@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.92.0
+- Version: 1.93.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1206,3 +1206,7 @@ Rules sourcegrain→Shape detail與universitysummary→Prepare technicalplan；p
 ## 2026-10-01 MOE assistant family role amendment 1.92.0
 
 學17／18／19 contracts1.1.0：Rules source grain、Shape固定2／5／12、private parsing、Prepare technical projection；既有MAX offset保留且Int32 checked。學18明示decimal(10,0)/(10,2)round後上限診斷。兩source current full-field／two-round／actualrollback驗收；formal reference NOT_RUN。
+
+## 1.93.0 / 2026-10-01 SIRD source role amendment
+
+Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape四列或忠實1:1，stage-private parser，readonly QueryService exactSQL，checkedMAXoffset／nullablemodel對齊及cooperation Int32邊界structuredissue。Contract及QA先行，未填充或驗收前不簽PASS。

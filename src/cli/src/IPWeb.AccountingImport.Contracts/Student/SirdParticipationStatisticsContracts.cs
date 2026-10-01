@@ -51,6 +51,23 @@ public sealed record SirdParticipationStatisticsRawRow(
     string ThesisPublishingCount,
     string InternationalConferenceCount);
 
+[DataContract("student.sird_participation_statistics.ruled_source_row")]
+public sealed record SirdParticipationStatisticsRuledRow(
+    int SourceRowNumber,
+    int Year,
+    string ReportMasterKey,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string DepartmentId,
+    string DepartmentName,
+    string SystemId,
+    string InSchool,
+    int CompetitionCount,
+    int ThesisArticlesCount,
+    int ThesisPublishingCount,
+    int InternationalConferenceCount);
+
 [DataContract("student.sird_participation_statistics.normalized_row")]
 public sealed record SirdParticipationStatisticsRow(
     int SourceRowNumber,

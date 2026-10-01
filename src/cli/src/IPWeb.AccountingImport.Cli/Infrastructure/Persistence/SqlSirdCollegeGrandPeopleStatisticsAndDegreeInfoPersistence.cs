@@ -18,7 +18,7 @@ public sealed class SqlSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence(
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
         var rows = writePlan.Rows.Select(row => new SirdCollegeGrandPeopleStatisticsAndDegreeInfoDataModel(
-            RPT_SEQ: row.RptSeq + rptSeqOffset,
+            RPT_SEQ: checked(row.RptSeq + rptSeqOffset),
             ACADEMIC_YEAR: row.Year,
             UNIVERSITY_KEY: row.UniversityKey,
             COLLEGE_NAME: row.CollegeName,

@@ -7,7 +7,7 @@ public sealed record SirdParticipationStatisticsDataModel(
     string RPT_MST_KEY,
     string DATA_SOURCE,
     string UNIVERSITY_KEY,
-    string ISCED_ID,
+    string? ISCED_ID,
     string DEPARTMENT_NAME,
     string SYSTEM_ID,
     string IN_SCHOOL,

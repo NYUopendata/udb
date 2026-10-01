@@ -1,0 +1,150 @@
+[
+  {
+    "kind": "participation",
+    "profiles": [
+      {
+        "mode": "hedb",
+        "rawSha256": "17ebd7304cb0693a88d0e0914edab1612f02ff9986ff961d2ffc12baebe2e72a",
+        "normalizedSha256": "93a4b41b545b9f735c4042b563ce680a65a362c229bb4b3eee17b7bab8f926b0",
+        "dataChecksum": "817199322e9f05437881f6f7eaab861401dd8ad0887b8ffea997d9953f582a2b",
+        "normalizedRows": 451,
+        "acceptedSourceRows": 451,
+        "targetRows": 1804,
+        "columns": 10,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      },
+      {
+        "mode": "tvedb",
+        "rawSha256": "564c72c1b71841da009a9fc70d11d05525b900ec2a671ed5ca0a87ded2632460",
+        "normalizedSha256": "f48aee195c4b9db7b3cb8f3cd8ad0781e08cf1ee8912a9566376b9df48fb0603",
+        "dataChecksum": "79e21fc08623c9036ae5633b231ce0505089e3d668c23542df07235d8b5cb851",
+        "normalizedRows": 408,
+        "acceptedSourceRows": 408,
+        "targetRows": 1632,
+        "columns": 9,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      }
+    ],
+    "beforeRows": 3436,
+    "twoRunRows": 6872,
+    "columns": 19,
+    "allSourcePlanDbFields": "PASS",
+    "schema": "PASS",
+    "formalReference": "NOT_RUN",
+    "approvedNameFieldChanges": {},
+    "negative": {
+      "kind": "participation",
+      "actualBulkFailureJointRollback": "PASS",
+      "missingSchoolFailStop": "PASS",
+      "allFieldAndSequenceUnchanged": "PASS",
+      "snapshotSha256": {
+        "db": "01448f1c36ce92cca3ad6af9374b69b24cccff25d6e885d547fc301dc96d72dc",
+        "metadata": "8c1b93600e6229ee71997787d4d34c7170b2148042f3e715454dd328b20f46dd",
+        "db-schema": "65760f398d65014aa846f5f9c3cde7f77187eb83590910f636fe0a0821d01313"
+      },
+      "schoolIssues": 5
+    }
+  },
+  {
+    "kind": "cooperation",
+    "profiles": [
+      {
+        "mode": "hedb",
+        "rawSha256": "17ebd7304cb0693a88d0e0914edab1612f02ff9986ff961d2ffc12baebe2e72a",
+        "normalizedSha256": "7a55564b011c442147079c03a6aeeedee7f69bf3690c8a83fd0655b14155710a",
+        "dataChecksum": "f58d46b25eb9af307f05e7dd088daf15cbc6c98cee76e653862cd622d45194db",
+        "normalizedRows": 1858,
+        "acceptedSourceRows": 1858,
+        "targetRows": 7432,
+        "columns": 9,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      },
+      {
+        "mode": "tvedb",
+        "rawSha256": "564c72c1b71841da009a9fc70d11d05525b900ec2a671ed5ca0a87ded2632460",
+        "normalizedSha256": "004ef96b317bd0cd21d556bce5d7ee154c4a14c0036fc40de26206cdaf3086d7",
+        "dataChecksum": "9b380e793ca855c061ecce203084720d0c6ee77fcba75d7130f6517542750835",
+        "normalizedRows": 348,
+        "acceptedSourceRows": 348,
+        "targetRows": 1392,
+        "columns": 9,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      }
+    ],
+    "beforeRows": 8824,
+    "twoRunRows": 17648,
+    "columns": 14,
+    "allSourcePlanDbFields": "PASS",
+    "schema": "PASS",
+    "formalReference": "NOT_RUN",
+    "approvedNameFieldChanges": {},
+    "negative": {
+      "kind": "cooperation",
+      "actualBulkFailureJointRollback": "PASS",
+      "missingSchoolFailStop": "PASS",
+      "allFieldAndSequenceUnchanged": "PASS",
+      "snapshotSha256": {
+        "db": "29177e107e4451dba8cee6cd39ae2e2a54bc0ab9fe2053e6bc47d568da4438f6",
+        "metadata": "12db223082060ba27e63fd54916aaea4beef7cd8634f72071ff31d5d99415b66",
+        "db-schema": "49cd92dc98ccda3bda308ca0b86e66461d0ddfdbe93d2bd29350a3e884034cc9"
+      },
+      "schoolIssues": 65
+    }
+  },
+  {
+    "kind": "college",
+    "profiles": [
+      {
+        "mode": "hedb",
+        "rawSha256": "17ebd7304cb0693a88d0e0914edab1612f02ff9986ff961d2ffc12baebe2e72a",
+        "normalizedSha256": "37c144d4120a649da87cdfdb94be160010a6f33d042d95dd2c9d906167807ca3",
+        "dataChecksum": "e040b4b05ba8a086909b6d6ce53319d11ba73bb65ef29890ea47bd96dab121f7",
+        "normalizedRows": 5720,
+        "acceptedSourceRows": 5720,
+        "targetRows": 5720,
+        "columns": 17,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      },
+      {
+        "mode": "tvedb",
+        "rawSha256": "564c72c1b71841da009a9fc70d11d05525b900ec2a671ed5ca0a87ded2632460",
+        "normalizedSha256": "a12248eba0c6a71bb6ff062bcfa063258e911a35128d96edb0e8cf24fb7dbd32",
+        "dataChecksum": "fe7effe66ee271a4224ad128daaebe579eadbe11c6026ff65959e92324aa3337",
+        "normalizedRows": 3381,
+        "acceptedSourceRows": 3381,
+        "targetRows": 3381,
+        "columns": 14,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      }
+    ],
+    "beforeRows": 9101,
+    "twoRunRows": 18202,
+    "columns": 19,
+    "allSourcePlanDbFields": "PASS",
+    "schema": "PASS",
+    "formalReference": "NOT_RUN",
+    "approvedNameFieldChanges": {
+      "departmentName": 4,
+      "degreeEnglishName": 7,
+      "degreeChineseName": 33
+    },
+    "negative": {
+      "kind": "college",
+      "actualBulkFailureJointRollback": "PASS",
+      "missingSchoolFailStop": "PASS",
+      "allFieldAndSequenceUnchanged": "PASS",
+      "snapshotSha256": {
+        "db": "4a248126121a5e8ca0494d642500a71ea27356190a76bccc63d19ca2945b03e3",
+        "metadata": "94b6966051fabb6d059eed1cfbe176f06f101aee0461c8c51cb1064d455935cb",
+        "db-schema": "ad87c79c2dffd3e720326184feaa696acdb306ecc8948f772685893407d2712a"
+      },
+      "schoolIssues": 160
+    }
+  }
+]

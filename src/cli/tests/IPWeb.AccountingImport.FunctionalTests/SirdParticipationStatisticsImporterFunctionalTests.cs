@@ -43,6 +43,10 @@ public sealed class SirdParticipationStatisticsImporterFunctionalTests
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        var rulesTrace=Assert.Single(outcome.StageTraces, t=>t.Stage=="ApplyBusinessRules");
+        var shapeTrace=Assert.Single(outcome.StageTraces, t=>t.Stage=="ShapeTarget");
+        Assert.Equal((2,2),(rulesTrace.InputCount,rulesTrace.OutputCount));
+        Assert.Equal((2,8),(shapeTrace.InputCount,shapeTrace.OutputCount));
         var writePlan = persistence.LastWritePlan!;
         Assert.Equal("SIRD_PARTICIPATION_STATISTICS", writePlan.TableName);
         Assert.Equal(8, writePlan.Rows.Count);

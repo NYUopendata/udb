@@ -1,9 +1,9 @@
 # SirdParticipationStatistics narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-05-27
+- Last updated: 2026-10-02
 - Contract binding: `../student-sird-participation-statistics.contract.yaml`
 - Changelog:
   - 1.0.0 / 2026-05-27: Added the student participation CLI slice contract for `學15 -> SIRD_PARTICIPATION_STATISTICS`.
@@ -112,3 +112,7 @@ Target raw table 是 `SIRD_PARTICIPATION_STATISTICS`。JSON artifact 先保留 d
 ## 2026-10-01 Stage effect amendment 1.0.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## 2026-10-01 職責 amendment 1.1.0
+
+Rules 保留來源粒度、型別轉換與既有lookup；四項目展列移至Shape，院系學位保持原1:1 identity Shape。單一owner parser收回stage private；reader及Validate共用HeaderMap保留必要性。學制／master SQL從resolver移入report-owned readonly QueryService，SQL、排序、code優先與錯誤順序保持。Prepare只技術plan；Commit沿用原MAXoffset、同transaction及原SEQ策略，補checked防止晚列整數溢位。Nullable model按原DDL對齊；business來源要求不放寬。合作數值原向零截斷保持，上界改在原row／field回InvalidCount，不留Unexpected。現在來源hash另保manifest，舊provenance不覆寫；全欄、兩輪DB與實際Bulk回滾後才finalreview。正式reference NOT_RUN。

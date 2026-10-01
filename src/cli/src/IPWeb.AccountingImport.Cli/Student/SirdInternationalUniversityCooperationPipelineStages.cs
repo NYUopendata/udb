@@ -1,9 +1,12 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using IPWeb.AccountingImport.Contracts.Student;
+
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -77,17 +80,17 @@ public sealed class SirdInternationalUniversityCooperationApplyBusinessRulesStag
 {
     public SirdInternationalUniversityCooperationBusinessRulesResult Execute(SirdInternationalUniversityCooperationValidatedSourceWorkbook input)
     {
-        var rows = new List<SirdInternationalUniversityCooperationRow>();
+        var rows = new List<SirdInternationalUniversityCooperationRuledRow>();
         var issues = new List<SirdInternationalUniversityCooperationValidationIssue>();
-        var dataSource = SirdInternationalUniversityCooperationValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdInternationalUniversityCooperationValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = SirdInternationalUniversityCooperationValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -97,18 +100,17 @@ public sealed class SirdInternationalUniversityCooperationApplyBusinessRulesStag
                     ]);
                 }
 
-                var nationId = SirdInternationalUniversityCooperationValueParser.NormalizeRequiredText(
+                var nationId = NormalizeRequiredText(
                     raw.NationId,
                     raw.SourceRowNumber,
                     SirdInternationalUniversityCooperationField.NationId);
 
-                rows.AddRange(
-                [
-                    CreateRow(raw, year, dataSource, universityId, universityKey, nationId, SirdInternationalUniversityCooperationValueParser.PartnerItemType, raw.PartnerCount, SirdInternationalUniversityCooperationField.PartnerCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, nationId, SirdInternationalUniversityCooperationValueParser.DualDegreeItemType, raw.DualDegreeCount, SirdInternationalUniversityCooperationField.DualDegreeCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, nationId, SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeCountItemType, raw.ExchangeProgrammeCount, SirdInternationalUniversityCooperationField.ExchangeProgrammeCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, nationId, SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeAmountItemType, raw.ExchangeProgrammeAmount, SirdInternationalUniversityCooperationField.ExchangeProgrammeAmount),
-                ]);
+                rows.Add(new SirdInternationalUniversityCooperationRuledRow(
+                    raw.SourceRowNumber, year, dataSource, universityId, universityKey, nationId,
+                    ParseCount(raw.PartnerCount, raw.SourceRowNumber, SirdInternationalUniversityCooperationField.PartnerCount),
+                    ParseCount(raw.DualDegreeCount, raw.SourceRowNumber, SirdInternationalUniversityCooperationField.DualDegreeCount),
+                    ParseCount(raw.ExchangeProgrammeCount, raw.SourceRowNumber, SirdInternationalUniversityCooperationField.ExchangeProgrammeCount),
+                    ParseCount(raw.ExchangeProgrammeAmount, raw.SourceRowNumber, SirdInternationalUniversityCooperationField.ExchangeProgrammeAmount)));
             }
             catch (SirdInternationalUniversityCooperationImportException ex)
             {
@@ -132,25 +134,106 @@ public sealed class SirdInternationalUniversityCooperationApplyBusinessRulesStag
         return new SirdInternationalUniversityCooperationBusinessRulesResult(rows, universityKeyResolver.Mode);
     }
 
-    private static SirdInternationalUniversityCooperationRow CreateRow(
-        SirdInternationalUniversityCooperationRawRow raw,
-        int year,
-        string dataSource,
-        string universityId,
-        string universityKey,
-        string nationId,
-        string itemType,
-        string rawCount,
-        SirdInternationalUniversityCooperationField countField)
-        => new(
-            raw.SourceRowNumber,
-            year,
-            dataSource,
-            universityId,
-            universityKey,
-            nationId,
-            itemType,
-            SirdInternationalUniversityCooperationValueParser.ParseCount(rawCount, raw.SourceRowNumber, countField));
+
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdInternationalUniversityCooperationImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdInternationalUniversityCooperationField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdInternationalUniversityCooperationImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdInternationalUniversityCooperationField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        SirdInternationalUniversityCooperationField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdInternationalUniversityCooperationImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static int ParseCount(
+        string rawValue,
+        int rowNumber,
+        SirdInternationalUniversityCooperationField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        if (decimal.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out var decimalValue) &&
+            decimalValue >= 0 &&
+            decimal.Truncate(decimalValue) <= int.MaxValue)
+        {
+            return decimal.ToInt32(decimal.Truncate(decimalValue));
+        }
+
+        throw new SirdInternationalUniversityCooperationImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new SirdInternationalUniversityCooperationImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
 
     private static SirdInternationalUniversityCooperationRawRow ReadRawRow(
         SirdInternationalUniversityCooperationWorksheetRow row,
@@ -210,7 +293,19 @@ public sealed class SirdInternationalUniversityCooperationShapeTargetStage(SirdI
     : IShapeTargetStage<SirdInternationalUniversityCooperationBusinessRulesResult, SirdInternationalUniversityCooperationBatch>
 {
     public SirdInternationalUniversityCooperationBatch Execute(SirdInternationalUniversityCooperationBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = input.Rows.SelectMany(static row => new[]
+        {
+            CreateTargetRow(row, "Partner", row.PartnerCount),
+            CreateTargetRow(row, "DualDegree", row.DualDegreeCount),
+            CreateTargetRow(row, "ExchangeProgrammeCount", row.ExchangeProgrammeCount),
+            CreateTargetRow(row, "ExchangeProgrammeAmount", row.ExchangeProgrammeAmount),
+        }).ToArray();
+        return new(rows, input.UniversityResolutionMode);
+    }
+
+    private static SirdInternationalUniversityCooperationRow CreateTargetRow(SirdInternationalUniversityCooperationRuledRow row, string itemType, int count)
+        => new(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.NationId, itemType, count);
 
     ErrorCollection<SirdInternationalUniversityCooperationBatch> IStage<SirdInternationalUniversityCooperationBusinessRulesResult, ErrorCollection<SirdInternationalUniversityCooperationBatch>>.Execute(SirdInternationalUniversityCooperationBusinessRulesResult input)
         => SirdInternationalUniversityCooperationSeedStageExecution.Execute(
@@ -329,7 +424,7 @@ public sealed class SirdInternationalUniversityCooperationProjectResultStage(Sir
 }
 
 public sealed record SirdInternationalUniversityCooperationBusinessRulesResult(
-    IReadOnlyList<SirdInternationalUniversityCooperationRow> Rows,
+    IReadOnlyList<SirdInternationalUniversityCooperationRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record SirdInternationalUniversityCooperationPrepareWriteInput(

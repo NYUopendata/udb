@@ -33,14 +33,18 @@ public sealed class SirdInternationalUniversityCooperationImporterFunctionalTest
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        var rulesTrace=Assert.Single(outcome.StageTraces, t=>t.Stage=="ApplyBusinessRules");
+        var shapeTrace=Assert.Single(outcome.StageTraces, t=>t.Stage=="ShapeTarget");
+        Assert.Equal((1,1),(rulesTrace.InputCount,rulesTrace.OutputCount));
+        Assert.Equal((1,4),(shapeTrace.InputCount,shapeTrace.OutputCount));
         var writePlan = persistence.LastWritePlan!;
         Assert.Equal("SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION", writePlan.TableName);
         Assert.Equal(
         [
-            (0, SirdInternationalUniversityCooperationValueParser.PartnerItemType, 7, "TVEDB", "UNI-0022", "009"),
-            (1, SirdInternationalUniversityCooperationValueParser.DualDegreeItemType, 6, "TVEDB", "UNI-0022", "009"),
-            (2, SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeCountItemType, 17, "TVEDB", "UNI-0022", "009"),
-            (3, SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeAmountItemType, 12503226, "TVEDB", "UNI-0022", "009"),
+            (0, "Partner", 7, "TVEDB", "UNI-0022", "009"),
+            (1, "DualDegree", 6, "TVEDB", "UNI-0022", "009"),
+            (2, "ExchangeProgrammeCount", 17, "TVEDB", "UNI-0022", "009"),
+            (3, "ExchangeProgrammeAmount", 12503226, "TVEDB", "UNI-0022", "009"),
         ],
             writePlan.Rows.Select(static row => (row.RptSeq, row.ItemType, row.Count, row.DataSource, row.UniversityKey, row.NationId)).ToArray());
     }
@@ -74,10 +78,10 @@ public sealed class SirdInternationalUniversityCooperationImporterFunctionalTest
         Assert.Equal(4, outcome.PreparedRowCount);
         Assert.Equal(
         [
-            (SirdInternationalUniversityCooperationValueParser.PartnerItemType, 11, "HEDB", "UNI-0001"),
-            (SirdInternationalUniversityCooperationValueParser.DualDegreeItemType, 2, "HEDB", "UNI-0001"),
-            (SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeCountItemType, 0, "HEDB", "UNI-0001"),
-            (SirdInternationalUniversityCooperationValueParser.ExchangeProgrammeAmountItemType, 0, "HEDB", "UNI-0001"),
+            ("Partner", 11, "HEDB", "UNI-0001"),
+            ("DualDegree", 2, "HEDB", "UNI-0001"),
+            ("ExchangeProgrammeCount", 0, "HEDB", "UNI-0001"),
+            ("ExchangeProgrammeAmount", 0, "HEDB", "UNI-0001"),
         ],
             persistence.LastWritePlan!.Rows.Select(static row => (row.ItemType, row.Count, row.DataSource, row.UniversityKey)).ToArray());
     }
@@ -105,6 +109,25 @@ public sealed class SirdInternationalUniversityCooperationImporterFunctionalTest
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == SirdInternationalUniversityCooperationField.ExchangeProgrammeAmount.ToString());
         Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
+    }
+
+    [Theory]
+    [InlineData("2147483648")]
+    [InlineData("2147483648.1")]
+    public void Late_numeric_overflow_is_source_attributed_and_never_committed(string raw)
+    {
+        var path=TestWorkbookFactory.CreateWorkbook("高教-cooperation-bounds.xlsx","Sheet1",
+        [
+            ["學年度","學校代碼","國別代碼","姊妹校數","雙聯學制學校數","交流計畫件數","交流計畫金額"],
+            ["113","0001","101","0","17","42","99"],
+            ["113","0001","101","0","17","42",raw],
+        ]);
+        var persistence=new RecordingSirdInternationalUniversityCooperationPersistence();
+        var outcome=SirdInternationalUniversityCooperationImporter.CreateDefault(persistence,new ResolvedUniversityKeyResolver(new Dictionary<string,string>{["0001"]="UNI-0001"}))
+            .Import(new(path,"Sheet1",true,"json",SirdInternationalUniversityCooperationPersistenceTarget.Json));
+        Assert.False(outcome.Success);var issue=Assert.Single(outcome.Issues);
+        Assert.Equal("InvalidCount",issue.Code);Assert.Equal(3,issue.SourceRowNumber);Assert.Equal("ExchangeProgrammeAmount",issue.Field);
+        Assert.Null(persistence.LastWritePlan);Assert.DoesNotContain(outcome.StageTraces,x=>x.Stage is "ShapeTarget" or "PrepareWrite" or "Commit");
     }
 
     private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver

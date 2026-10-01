@@ -119,11 +119,11 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoTests
     [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
-        Assert.Equal("HEDB", SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.InferDataSource("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx"));
-        Assert.Equal("TVEDB", SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.InferDataSource("/mnt/openinfo/114/技專/學生類.xlsx"));
+        Assert.Equal("HEDB", ParsingRules(ParsingSource("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx")).Rows[0].DataSource);
+        Assert.Equal("TVEDB", ParsingRules(ParsingSource("/mnt/openinfo/114/技專/學生類.xlsx")).Rows[0].DataSource);
 
         var ex = Assert.Throws<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException>(
-            () => SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser.InferDataSource("學生類.xlsx"));
+            () => ParsingRules(ParsingSource("學生類.xlsx")).Rows[0].DataSource);
         Assert.Equal("UnsupportedDataSource", ex.Issues.Single().Code);
     }
 
@@ -324,6 +324,8 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoTests
                     TransactionUserSerialKey: 1),
             ]);
 
+    private static SirdCollegeGrandPeopleStatisticsAndDegreeInfoSourceWorkbook ParsingSource(string path, string status="在學學生")=>new(path,"Sheet1",["學年度","學校代碼","學院","單位代碼","單位名稱","學制名稱","畢業授予學位中文名稱","畢業授予學位英文名稱全稱","畢業授予學位英文名稱簡稱","畢業總人數男","畢業總人數女","學籍分組"],[new(9,["113","0001","學院","ISCED","系所","博士班","學位","degree","P h.\tD.","0","17",""])],"importexcel_flat_headers");
+    private static SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult ParsingRules(SirdCollegeGrandPeopleStatisticsAndDegreeInfoSourceWorkbook s)=>new SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRulesStage(new StubUniversityResolver(), new StubEduSystemResolver()).Execute(new SirdCollegeGrandPeopleStatisticsAndDegreeInfoValidateStage().Execute(s));
     private sealed class StubUniversityResolver : IUniversityKeyResolver
     {
         public string Mode => "Legacy";

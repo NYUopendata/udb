@@ -49,6 +49,19 @@ public sealed record SirdInternationalUniversityCooperationRawRow(
     string ExchangeProgrammeCount,
     string ExchangeProgrammeAmount);
 
+[DataContract("student.sird_international_university_cooperation.ruled_source_row")]
+public sealed record SirdInternationalUniversityCooperationRuledRow(
+    int SourceRowNumber,
+    int Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string NationId,
+    int PartnerCount,
+    int DualDegreeCount,
+    int ExchangeProgrammeCount,
+    int ExchangeProgrammeAmount);
+
 [DataContract("student.sird_international_university_cooperation.normalized_row")]
 public sealed record SirdInternationalUniversityCooperationRow(
     int SourceRowNumber,

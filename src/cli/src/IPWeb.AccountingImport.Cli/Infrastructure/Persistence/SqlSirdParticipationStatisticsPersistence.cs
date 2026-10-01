@@ -20,7 +20,7 @@ public sealed class SqlSirdParticipationStatisticsPersistence(
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
         var rows = writePlan.Rows.Select((row, index) => new SirdParticipationStatisticsDataModel(
-            RPT_SEQ: row.RptSeq + rptSeqOffset,
+            RPT_SEQ: checked(row.RptSeq + rptSeqOffset),
             STUDENT_PARTICIPATE_KEY: keys[index],
             STUDENT_PARTICIPATE_SERIAL_KEY: row.StudentParticipateSerialKey,
             RPT_MST_KEY: row.ReportMasterKey,
