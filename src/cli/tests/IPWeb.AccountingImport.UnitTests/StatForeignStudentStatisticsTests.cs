@@ -43,7 +43,9 @@ public sealed class StatForeignStudentStatisticsTests
             "陸生女",
         };
 
-        var map = StatForeignStudentStatisticsHeaderMapBuilder.Build(headers);
+        var map = new StatForeignStudentStatisticsValidateStage().Execute([new(
+            "source.xlsx", "學3-1~4", headers,
+            [new(4, headers.Select(static _ => "").ToArray())], "flat")]).Single().HeaderMap;
 
         Assert.Equal(0, map[StatForeignStudentStatisticsField.Year]);
         Assert.Equal(1, map[StatForeignStudentStatisticsField.UniversityId]);
@@ -91,7 +93,9 @@ public sealed class StatForeignStudentStatisticsTests
             "備註",
         };
 
-        var map = StatForeignStudentStatisticsHeaderMapBuilder.Build(headers);
+        var map = new StatForeignStudentStatisticsValidateStage().Execute([new(
+            "source.xlsx", "學3-1~4", headers,
+            [new(4, headers.Select(static _ => "").ToArray())], "flat")]).Single().HeaderMap;
 
         Assert.Equal(14, map[StatForeignStudentStatisticsField.Foreign]);
         Assert.Equal(15, map[StatForeignStudentStatisticsField.ForeignMale]);
@@ -108,12 +112,12 @@ public sealed class StatForeignStudentStatisticsTests
     [Fact]
     public void Parse_optional_percent_accepts_scientific_notation()
     {
-        var value = StatForeignStudentStatisticsValueParser.ParseOptionalPercent(
-            "7.0000000000000007E-2",
-            9597,
-            StatForeignStudentStatisticsField.ForeignPercent);
-
-        Assert.Equal(0.07m, value);
+        var cells = new[] { "114", "0001", "01111001", "教育學系", "D", "B", "3", "1", "2", "100", "7.0000000000000007E-2", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" };
+        var validated = new StatForeignStudentStatisticsValidateStage().Execute([new(
+            "source.xlsx", "學3-1~4", CurrentStudentHeaders, [new(9597, cells)], "flat")]);
+        var ruled = new StatForeignStudentStatisticsApplyBusinessRulesStage(new StubUniversityResolver(), new StubReportMasterResolver()).Execute(validated);
+        var target = new StatForeignStudentStatisticsShapeTargetStage().Execute(ruled);
+        Assert.All(target.Rows, static row => Assert.Equal(0.07m, row.ForeignPercent));
     }
 
     /// <summary>

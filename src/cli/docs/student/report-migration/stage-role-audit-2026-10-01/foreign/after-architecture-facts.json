@@ -1,0 +1,169 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "ca6b16a8245172fcd3d5c5ce1cd5678b27f6651a",
+  "rawGraphSha256": "9533cfff2331748477afed63e26cf1a421d453ea92e9e6dc5ec6a6cd4b282de1",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 465,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsImportRequest",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsSourceWorkbook>",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 12,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.KeyValuePair<TKey, TValue>",
+            "System.Collections.Generic.List<T>",
+            "System.Text.StringBuilder"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsValidateStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsSourceWorkbook>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidatedSourceWorkbook>",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 34,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.KeyValuePair<TKey, TValue>",
+            "System.Collections.Generic.List<T>",
+            "System.Text.StringBuilder"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidatedSourceWorkbook>",
+          "output": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 138,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.ForeignStudentCommonValues",
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsCounts",
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException",
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsRuledRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 501,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsBatch",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 613,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 679,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs",
+          "line": 704,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatForeignStudentStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "ad867a276dff33408dfef1cc47e0b3f7451fe29ef08adcc97baecf820bfe9d23"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

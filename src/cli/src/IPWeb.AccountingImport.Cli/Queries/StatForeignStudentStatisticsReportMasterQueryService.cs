@@ -20,7 +20,6 @@ public sealed class DapperStatForeignStudentStatisticsReportMasterQueryService(I
             SELECT TOP 1 RPT_MST_KEY
             FROM SYS_RPT_MST
             WHERE YEAR = @Year AND SEMESTER = @Semester AND ACTIVE = 'Y'
-            ORDER BY RPT_MST_KEY
             """,
             new { Year = year, Semester = semester });
         return key is null ? null : new(key);

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.99.0
+- Version: 1.100.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.100.0 / 2026-10-02: Foreign0.5.0 amends private business grammar, internal source header utility, signed legacy numbers, Shape capacity/representation, unsorted master and checked key before implementation.
   - 1.99.0 / 2026-10-02: Accommodation0.3.0 amends period role, Shape-owned target percent quantization/capacity and checked allocated sequence before implementation.
   - 1.98.0 / 2026-10-02: Assistance0.2.0 moves business period validation to Rules and adds checked allocated-key bounds before implementation.
   - 1.97.0 / 2026-10-02: Registration three-slice role, readonly period queries, numeric/text capacity and repeat-import sequence amendment before implementation.
@@ -1238,3 +1239,7 @@ Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape
 ## 2026-10-02 student.stat_accommodation_status.import 0.3.0
 
 Validate結構/metadata枚舉、Rules原period業務、Shape目標decimal10,4round/capacity、Preparetechnical，adapterwidechecked序號。保campus/grade/order/numeric/query與simulatedCITY限制；先contract/QA才red/fill。
+
+## student.stat_foreign_student_statistics.import — 0.5.0
+
+2026-10-02：正式red及填充前鎖定必要性/role/signednumeric/schema/query/allocator修訂，既有多profileSeed組合不擴充；參見narrative0.5.0及foreign QA packet。

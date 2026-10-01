@@ -57,5 +57,9 @@ public sealed class SqlStatForeignStudentStatisticsPersistence(
     }
 
     private static int DeriveRptSeq(string allocatedKey)
-        => Convert.ToInt32(allocatedKey, 16) - 1;
+    {
+        var sequence = checked((int)(Convert.ToInt64(allocatedKey, 16) - 1L));
+        if (sequence < 0) throw new InvalidOperationException("Allocated report sequence must be nonnegative.");
+        return sequence;
+    }
 }

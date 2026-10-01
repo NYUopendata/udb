@@ -182,6 +182,66 @@ public sealed class StatForeignStudentStatisticsImporterIntegrationTests
         Assert.Null(outcome.Persistence);
     }
 
+    /// <summary>後段 profile 目標容量失敗時，整份來源不得產生 write plan 或 Commit。</summary>
+    [Theory]
+    [InlineData(true, "DepartmentId")]
+    [InlineData(false, "Grade")]
+    public void Late_Shape_capacity_failure_prevents_entire_plan(bool department, string field)
+    {
+        string[] late = [.. GraduateRow.Take(7), "191", .. GraduateRow.Skip(7)];
+        late[department ? 2 : 7] = department ? new string('X', 13) : "1234";
+        var path = TestWorkbookFactory.CreateWorkbook([
+            ("學3-5", [GraduateHeaders, GraduateRow]),
+            ("學3-7", [GradeHeaders, late]),
+        ], "late-shape.xlsx");
+        var persistence = new RecordingPersistence();
+        var outcome = CreateImporter(persistence).Import(CreateRequest(path));
+        Assert.False(outcome.Success);
+        Assert.Equal(["ReadSource", "Validate", "ApplyBusinessRules"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.Contains(outcome.Issues, issue => issue.Code == "FieldTooLong" && issue.Field == field && issue.SourceRowNumber == 2);
+        Assert.Null(outcome.Persistence);
+        Assert.Null(persistence.CapturedWritePlan);
+        Assert.Equal(0, persistence.CommitCount);
+    }
+
+    /// <summary>跨 sheet 結構錯誤優先於規則錯誤，Validate 失敗時不查任何對照。</summary>
+    [Fact]
+    public void Late_structural_empty_sheet_precedes_rules_and_lookup()
+    {
+        var early = GraduateRow.ToArray();
+        early[0] = "invalid-year";
+        var path = TestWorkbookFactory.CreateWorkbook([
+            ("學3-5", [GraduateHeaders, early]),
+            ("學3-7", [GradeHeaders]),
+        ], "late-structural.xlsx");
+        var university = new CountingUniversityResolver();
+        var master = new CountingMasterResolver();
+        var persistence = new RecordingPersistence();
+        var outcome = new StatForeignStudentStatisticsImporter(new(), university, master, persistence).Import(CreateRequest(path));
+        Assert.False(outcome.Success);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.Contains(outcome.Issues, static issue => issue.Code == "MissingDataRows" && issue.Field == null && issue.SourceRowNumber == null);
+        Assert.DoesNotContain(outcome.Issues, static issue => issue.Code == "InvalidYear");
+        Assert.Equal(0, university.Calls);
+        Assert.Equal(0, master.Calls);
+        Assert.Null(outcome.Persistence);
+        Assert.Null(persistence.CapturedWritePlan);
+        Assert.Equal(0, persistence.CommitCount);
+    }
+
+    private sealed class CountingUniversityResolver : IUniversityKeyResolver
+    {
+        public string Mode => "Stub";
+        public int Calls { get; private set; }
+        public string Resolve(string universityId, int sourceRowNumber) { Calls++; return "UNI"; }
+    }
+
+    private sealed class CountingMasterResolver : IStatForeignStudentStatisticsRptMstKeyResolver
+    {
+        public int Calls { get; private set; }
+        public string Resolve(string year, string semester, int sourceRowNumber) { Calls++; return "MST"; }
+    }
+
     private static readonly string[] GraduateHeaders =
     [
         "學年度", "學校代碼", "科系代碼", "科系名稱", "日夜別", "等級別", "國別代碼",

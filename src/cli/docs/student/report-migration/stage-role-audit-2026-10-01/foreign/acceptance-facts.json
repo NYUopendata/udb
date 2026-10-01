@@ -1,0 +1,1389 @@
+{
+  "sourceRows": 45378,
+  "rowsPerRun": 488766,
+  "dbRows": 977532,
+  "wholeLexical": "PASS",
+  "normalizedBundleCells": "PASS",
+  "sourcePins": "PASS",
+  "phases": [
+    {
+      "phase": "before",
+      "wholeJson": "PASS",
+      "all25DbFields": "PASS",
+      "schema": "PASS",
+      "sequence": "PASS"
+    },
+    {
+      "phase": "after",
+      "wholeJson": "PASS",
+      "all25DbFields": "PASS",
+      "schema": "PASS",
+      "sequence": "PASS"
+    }
+  ],
+  "groupedBuckets": 113,
+  "numericTotals": [
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 46,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 67,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 130,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 136,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 48,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 42,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 57,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 9,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 237,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 50,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 72,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 152,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 120,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 55,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 42,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 50,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 5,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 249,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 9667,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 4597,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 8210,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 5047,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 4635,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 272,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 131,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 119,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 1112,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 4294,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 8057,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 3484,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 6408,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 3668,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 3305,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 313,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 153,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 157,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 954,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 3314,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 13670,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 4614,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 11499,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 7937,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 7714,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 453,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 247,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 190,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 1902,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 12016,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 3506,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 9775,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 6527,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 6379,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 468,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 258,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 233,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 2244,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 477,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 496,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 616,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 800,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 39,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 19,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 5,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 330,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1144,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 565,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 592,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 638,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 935,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 41,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 25,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 10,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 603,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1116,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 3480,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 17,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 2726,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 2144,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 2143,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 94,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 55,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 9,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 451,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1738,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 3344,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 22,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 2703,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 2069,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 2019,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 59,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 38,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 16,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 682,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1618,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "China",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 1081,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "China",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 535,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "China",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 546,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Foreign",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 60289,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Foreign",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 33790,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Foreign",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 26499,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "ForeignTotal",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 48226,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "ForeignTotal",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 41406,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Hk",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 6191,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Hk",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 2782,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Hk",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 3409,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "NormalTotal",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 1057361,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Overseas",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 22071,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Overseas",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 11119,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Overseas",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 10952,
+      "foreignPercentSum": "128508.89"
+    }
+  ],
+  "referenceMode": "source-derived_plus_master_fixture",
+  "formalReferences": "NOT_RUN",
+  "database": "IPWEB_FOREIGN_ROLES_20261002",
+  "workdir": "/tmp/student-foreign-role-20261002",
+  "afterSnapshots": {
+    "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+    "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+    "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+  },
+  "negativeCases": [
+    {
+      "case": "actualBulkFailure",
+      "error": null,
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 3,
+      "actualSavedOutcomeSourceCountVerified": true
+    },
+    {
+      "case": "missingSchool",
+      "error": "UniversityKeyNotFound",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 3,
+      "actualSavedOutcomeSourceCountVerified": true
+    },
+    {
+      "case": "missingMaster",
+      "error": "ReportMasterLookupNotFound",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 3,
+      "actualSavedOutcomeSourceCountVerified": true
+    },
+    {
+      "case": "unavailableMaster",
+      "error": "ReportMasterLookupUnavailable",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 3,
+      "actualSavedOutcomeSourceCountVerified": true
+    },
+    {
+      "case": "actualLateSequenceOverflow",
+      "error": "UnexpectedImportError",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "c637157e7e695ebafdf361b77d3e15596cedbe95d6a38f8cdaf2eded1f3e3d32"
+      },
+      "sourceRows": 3,
+      "temporarySequenceFixture": 2147483647,
+      "actualSavedOutcomeSourceCountVerified": true,
+      "actualTemporarySnapshotsArchived": "overflow-current-{db.jsonl,schema.json,sequence.json}; all3 exact with overflow-baseline"
+    },
+    {
+      "case": "invalidYear",
+      "error": "InvalidYear",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 3,
+      "actualSavedOutcomeSourceCountVerified": true
+    },
+    {
+      "case": "lateShapeCapacity",
+      "error": "FieldTooLong",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 3,
+      "actualSavedOutcomeSourceCountVerified": true
+    },
+    {
+      "case": "lateEmptyProfile",
+      "error": "MissingDataRows",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "4a8291b00220ea27af7bf276346ebf0c81e25b698c61b5d4d15abadeee5221c5",
+        "schema": "0c1296bef05552615d9069e082923c718e8ffc87d371703a895a2444cb1f9e1b",
+        "sequence": "4d63f313d8cd2169e73f96659deb4ed1f2829837512790911cb91592eb760c40"
+      },
+      "sourceRows": 2,
+      "actualSavedOutcomeSourceCountVerified": true
+    }
+  ],
+  "reference": {
+    "schools": 150,
+    "masters": 1,
+    "fullSchoolRestoredSha256": "a32f23b97fb810428035a0a68d5035cdd8b5f8de69c3780642f85c43ddc839d0",
+    "fullMasterRestoredSha256": "c17e35d7d156ed91802b0dc4bd685584dfec5ed80597abd897584ee635fc86da",
+    "tier": "source-derived schools plus master fixture",
+    "formal": "NOT_RUN"
+  },
+  "sequenceReadiness": "NOW_VALUE>MAX(target RPT_SEQ); wide minus one then checked; legalkey1..2147483648; no runtime MAX repair",
+  "bundleScope": "acceptance-only lexical-identical packaging uses existing ReadAll and original generic Seed; production separate singleprofile requests remain separate transactions"
+}

@@ -1,0 +1,15 @@
+# 境外生：獨立 architecture／tool gate
+
+2026-10-02。**PASS，0阻擋 findings**；可fullgreen／afterDB，未簽finalacceptance。唯讀runtime／tests／freshRoslyn，只寫本檔，未DBmutation、不再重跑已核before全集。
+
+- 原Seed七角色／ReadAll組合不變；Validate六commonrequiredcell位置、每row原first-missing code/message/row/field移入，跨selectedsheet structural-first明示。實檔reader原PadOrTrim保留，因此integration以lateemptyProfile驗structural-first／零lookup，六直接Validate width cases覆缺位置，沒有改reader為測試配合。
+- PublicValueParser已刪、Rulesprivate原sourcegrammar保trim/year/optional/default/scientific/commacompat，signedcount及rawpercent/rawgrade恢復；Int32兩側bound structuredInvalidCount、total-nullskip、有total用long mathematicalsum。Common無targetDataType。NoNFKC／沒有未批准strictnumeric或positiveyear政策。
+- Shape負責15/8/10及optionalrow省略、G／DataType、Round2AwayFromZero後signedDECIMAL(10,2)容量、實際DDL的12/50/100/Grade3 targetlimits；Prepare只投影typed值。ShapeprivateQuantizePercent／ValidateTargetCapacity等只target能力，非新public旁路。
+- HeaderMapBuilder internal，CommonRequiredFields為Array.AsReadOnly不可變描述；reader rawgrouped與Validate normalized共享原aliasgrammar，內部utility只結構映射，能力必要性由兩actualcallers證實。Query DTO／resolver原邊界不擴；SQL僅去ORDER復原legacy ACTIVE/year/semester TOP1unsorted，原參數與error mapping保留。
+- AdapterprivateDeriveRptSeq只Commit技術能力，Int64hex−1後checkedInt32/nonnegative，原DataTable.Create全枚舉才Bulk、原allocatortransaction／key／audit／schema不改，legalkey2147483648／invalid0與overflow／latefailure守則正確；無MAXrepair、新engine／accounting變更。
+
+Fresh `/tmp/student-foreign-role-20261002/execution-raw.json` SHA與after-role-facts相符：3compile0errors/no diagnostics、student26/182／accountingcontrol11/77、wrapper4原College＋Registration不變。**Apply.queryCalls空不是無lookup證明**：原ApplyRowRules傳resolver方法群作Func，ResolveCommonValues實際呼叫delegates；已直接讀call／definition補核Roslyn方法群／deferred限制，Effect保持正確。Canonical scopedfacts須於closeout保存本批節點，不改原raw證據。
+
+Actual formalTRX64=46 Assert.*fail＋18pass獨立核；focusedunit86依log；integration-green16PASS含2lateShape零Plan/Commit以及lateemptyProfile零兩lookup、structural-first原invalidyear不混合。既有alias／scientificassert入口改publicstages，沒有反射privateparser／fakeDTOcopy。Essentialrootbuild**62既有＋1新Role xUnit2031 warnings／0errors**如實記；新warning已以predicate Assert.Single等價修正，不聲稱0warnings。
+
+工具5adversarial獨立再PASS；before全sourcelexical／fixturebundle／488766JSON／977532DB／25schema/probe／113bucket等沿design獨立PASS，不重跑。Oracle明示固定pin tokenprofile非universalgrammar，source-derived150school/masterfixture非正式reference。後續fullsuite／same-sourceafter／actualnegative/rollback/reference還原及stagedindependentreview仍必須完成；formalreference及Linuxlegacy完整方案NOT_RUN維持。

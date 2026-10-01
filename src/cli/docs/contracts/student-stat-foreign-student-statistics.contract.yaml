@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_stat_foreign_student_statistics_import
 metadata:
   created_date: "2026-05-30"
-  version: "0.4.0"
+  version: "0.5.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentstat_foreign_student_statisticsimport
   changelog:
+    - version: "0.5.0"
+      date: "2026-10-02"
+      category: architecture_and_legacy_fix
+      change_set: private_rules_grammar_shape_target_representation_capacity_signed_values_and_unsorted_master
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-050
     - version: "0.4.0"
       date: "2026-10-01"
       category: architecture_fix
@@ -235,3 +240,52 @@ quality:
   integration_tests_importer: 9
   python_normalization_tests: 2
   acceptance_status: production_equivalent_passed
+
+role_amendment:
+  date: "2026-10-02"
+  source_alias_utility:
+    visibility: internal_existing_header_decoder_only
+    consumers: [WorksheetReader, Validate]
+    necessity: shared_alias_and_grouped_header_grammar_for_existing_raw_compatibility_and_normalized_validation_no_duplicate_tables_no_new_runtime_port
+    excludes: [business_numeric_parser, target_mapping, orchestration, persistence]
+  business_parser: Apply_private_original_numeric_text_defaults_year_university_and_required_text_no_public_ValueParser_entry
+  validate: original_headers_nonempty_sheets_and_six_common_required_cell_positions_before_business
+  missing_positions: preserve_original_MissingRequiredHeader_code_row_field_message_move_Validate
+  mixed_error_priority: structural_first_across_selected_sheets_no_cross_stage_aggregate_engine
+  rules: one_source_grain_typed_object_original_optional_counts_and_total_invariants_parse_raw_percent_and_grade_no_target_DataType_or_G_code
+  counts: original_legacy_signed_Int32_keep_existing_comma_percent_integral_decimal_compatibility_structured_InvalidCount_on_overflow
+  totals: mathematical_Int64_gender_sum_preserve_optional_total_and_original_TotalMismatch_code_row_field
+  percent_parse: original_legacy_signed_decimal_keep_existing_float_scientific_percent_comma_compatibility_no_source_quantization
+  shape: original_15_8_10_and_optional_row_omission_target_DataType_grade_and_percent_round2_capacity_strings
+  target_percent: "round2 AwayFromZero then -99999999.99..99999999.99; no 0..100 cap"
+  target_text_max_utf16:
+    ReportMasterKey: 12
+    DataSource: 12
+    UniversityKey: 12
+    DepartmentId: 12
+    DepartmentName: 100
+    Level: 12
+    Dns: 12
+    Nation: 12
+    AreaName: 50
+    Admission: 12
+    Class: 100
+    Grade: 3
+  capacity_error: original_FieldTooLong_or_InvalidPercent_sourceRow_and_field_before_Prepare_no_truncate_no_NFKC
+  prepare: technical_projection_only_no_round_parse_or_target_business_decision
+  master_query: original_parameterized_TOP1_ACTIVE_year_semester_no_ORDER_no_added_policy
+  sequence: original_transaction_Int64_allocated_hex_minus_one_checked_Int32_nonnegative_all_DataTable_before_Bulk
+  legal_allocated_keys: "1..2147483648 -> RPT_SEQ0..2147483647"
+  readiness: "NOW_VALUE > MAX(target RPT_SEQ); no MAX repair"
+  composition: original_ReadAll_source_collection_Rules_source_rows_Shape_profile_expansion_one_combined_plan_and_one_port_commit_per_request
+  acceptance:
+    database: IPWEB_FOREIGN_ROLES_20261002
+    source_sha256: 91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045
+    schools: 150_source_derived_existing_shared_fixture
+    master: 114_1_one_explicit_fixture
+    normalized_profile_rows: [9642, 6612, 29124]
+    profile_target_rows: [144630, 52896, 291240]
+    two_combined_runs: 977532
+    bundle: documented_acceptance_fixture_packaging_three_existing_normalized_sheets_exact_lexical_cells_existing_multi_sheet_reader_no_runtime_extension
+    production_single_profile: existing_separate_normalized_invocations_remain_independent_requests_not_atomic_whole_family_claim
+    references: formal_NOT_RUN

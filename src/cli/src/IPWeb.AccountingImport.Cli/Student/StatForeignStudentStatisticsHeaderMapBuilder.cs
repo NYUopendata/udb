@@ -3,7 +3,7 @@ using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
-public static class StatForeignStudentStatisticsHeaderMapBuilder
+internal static class StatForeignStudentStatisticsHeaderMapBuilder
 {
     private static readonly IReadOnlyDictionary<StatForeignStudentStatisticsField, string[]> Aliases =
         new Dictionary<StatForeignStudentStatisticsField, string[]>
@@ -38,7 +38,7 @@ public static class StatForeignStudentStatisticsHeaderMapBuilder
             [StatForeignStudentStatisticsField.ChinaFemale] = ["陸生女", "陸生-女", "大陸地區來臺學位生女", "畢業大陸地區來臺學位生女"],
         };
 
-    private static readonly StatForeignStudentStatisticsField[] CommonRequiredFields =
+    internal static IReadOnlyList<StatForeignStudentStatisticsField> CommonRequiredFields { get; } = Array.AsReadOnly<StatForeignStudentStatisticsField>(
     [
         StatForeignStudentStatisticsField.Year,
         StatForeignStudentStatisticsField.UniversityId,
@@ -46,9 +46,9 @@ public static class StatForeignStudentStatisticsHeaderMapBuilder
         StatForeignStudentStatisticsField.DepartmentName,
         StatForeignStudentStatisticsField.Dns,
         StatForeignStudentStatisticsField.Level,
-    ];
+    ]);
 
-    public static IReadOnlyDictionary<StatForeignStudentStatisticsField, int> Build(IReadOnlyList<string> headers)
+    internal static IReadOnlyDictionary<StatForeignStudentStatisticsField, int> Build(IReadOnlyList<string> headers)
     {
         if (TryBuild(headers, out var headerMap, out var failureReason))
         {
@@ -61,7 +61,7 @@ public static class StatForeignStudentStatisticsHeaderMapBuilder
         ]);
     }
 
-    public static bool TryBuild(
+    internal static bool TryBuild(
         IReadOnlyList<string> headers,
         out IReadOnlyDictionary<StatForeignStudentStatisticsField, int> headerMap,
         out string? failureReason)
@@ -111,7 +111,7 @@ public static class StatForeignStudentStatisticsHeaderMapBuilder
         return true;
     }
 
-    public static string CombineGroupedHeader(string? groupHeader, string? subHeader)
+    internal static string CombineGroupedHeader(string? groupHeader, string? subHeader)
     {
         var normalizedGroup = NormalizeHeader(groupHeader);
         var normalizedSub = NormalizeHeader(subHeader);
@@ -128,7 +128,7 @@ public static class StatForeignStudentStatisticsHeaderMapBuilder
         return normalizedGroup + normalizedSub;
     }
 
-    public static string NormalizeHeader(string? header)
+    private static string NormalizeHeader(string? header)
     {
         if (string.IsNullOrWhiteSpace(header))
         {
