@@ -1,0 +1,171 @@
+{
+  "sourceBaseRevision": "ec124855f45a76aa0bfd7ef4fd87346e6b849d2e",
+  "worktreeIdentity": "sourceSha256 pins the uncommitted source snapshot",
+  "mainSnapshotRevision": "5721e860781df84e69cd148a3e68ab864658c24d",
+  "rawGraphSha256": "df5fc4eff75e5fcd0017d606dd7afade6e2572e16d68d9c0ab9049f4eb2c28f5",
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "checks": {
+    "report_master_preserves_unsorted_first_key": true,
+    "no_semantic_errors": true,
+    "importer_delegates_to_seed": true,
+    "rules_do_not_construct_target_rows": true,
+    "shape_constructs_target_rows": true,
+    "shape_does_not_parse_numeric": true,
+    "rules_use_query_port": true,
+    "stages_do_not_execute_dapper": true,
+    "no_cross_role_public_business_helper": true
+  },
+  "verdict": "PASS",
+  "importer": {
+    "importer": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentImporter",
+    "entryMethod": "M:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentImporter.Import(IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest)",
+    "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentImporter.cs",
+    "line": 11,
+    "expectedPipelines": [
+      "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline"
+    ],
+    "candidateMapping": "constructor-wiring",
+    "executorPathFound": true,
+    "executorPaths": [
+      [
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentImporter.Import(IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest)",
+          "target": "M:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentImporter.cs",
+          "line": 11,
+          "deferred": false,
+          "receiverType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+          "stageTraceLabel": null,
+          "definitionArgument": null
+        },
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest)",
+          "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+          "line": 34,
+          "deferred": false,
+          "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+          "stageTraceLabel": null,
+          "definitionArgument": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition"
+        }
+      ]
+    ],
+    "activePipelineTypes": [
+      "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline"
+    ],
+    "configuredRoleCount": 7,
+    "resolvedExecutorDefinitions": [
+      "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition"
+    ],
+    "roles": [
+      "ReadSource",
+      "Validate",
+      "ApplyBusinessRules",
+      "ShapeTarget",
+      "PrepareWrite",
+      "Commit",
+      "ProjectResult"
+    ],
+    "roleBindings": [
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "ReadSource",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentReadSourceStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest",
+        "outputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 22
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "Validate",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 23
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "ApplyBusinessRules",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentApplyBusinessRulesStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 24
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "ShapeTarget",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentShapeTargetStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow>",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 25
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "PrepareWrite",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentPrepareWriteStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow>",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 26
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "Commit",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentCommitStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 27
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline.Definition",
+        "role": "ProjectResult",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentProjectResultStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportOutcome",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+        "line": 28
+      }
+    ],
+    "directRoleBypasses": [],
+    "manualTraceSites": [],
+    "rules": []
+  },
+  "snapshotCounts": {
+    "student": {
+      "importerCount": 33,
+      "executorPathCount": 33,
+      "configuredRoleBindings": 231,
+      "flaggedImporterCount": 0
+    },
+    "main": {
+      "importerCount": 11,
+      "executorPathCount": 11,
+      "configuredRoleBindings": 77,
+      "flaggedImporterCount": 0
+    }
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentImporter.cs": "55644b5b09c023b4c0665b3e937ba92a40d1b64f77bd34486c2531284fa2edf8",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs": "c15a7f3e11318bb50c3aff3eedaecebd5cf465a0aef5db336716398a7eb66cf4",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs": "a5a2cd398d364e7888371b8b57684fd42319953f56ba2a82454491ba1d595717",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipelineSupport.cs": "b12618c2fb9c1e6b38ae4139e8988dedaee1a2024ed60664530f4aa96d897b4d",
+    "src/cli/src/IPWeb.AccountingImport.Contracts/Student/SirdAssistancesForStudentContracts.cs": "74c41683c450d446cb59549723587bf9517dfefdf26fc89387f9cad728652aea",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Queries/SirdAssistancesForStudentReportMasterQueryService.cs": "395196cfa99dfe9d995013c60ea32521b8283b36b46cbce737e596effd961933"
+  },
+  "limitations": "Resolved calls/constructors and definition bindings; interface runtime dispatch and per-stage business semantics require tests/review. Other slices are not newly role-reviewed."
+}

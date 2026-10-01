@@ -1,0 +1,182 @@
+{
+  "columns": [
+    {
+      "name": "RPT_SEQ",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    },
+    {
+      "name": "ASSISTANCES_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "ASSISTANCES_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    },
+    {
+      "name": "DATA_SOURCE",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "MEASURES_KIND",
+      "clrType": "String",
+      "nullable": true,
+      "maxLength": 100
+    },
+    {
+      "name": "GENDER",
+      "clrType": "String",
+      "nullable": true,
+      "maxLength": 40
+    },
+    {
+      "name": "COUNT",
+      "clrType": "Int32",
+      "nullable": true,
+      "maxLength": -1
+    },
+    {
+      "name": "MOE_DOLLAR",
+      "clrType": "Decimal",
+      "nullable": true,
+      "maxLength": -1
+    },
+    {
+      "name": "SCHOOL_DOLLAR",
+      "clrType": "Decimal",
+      "nullable": true,
+      "maxLength": -1
+    },
+    {
+      "name": "HAVE_DATA",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 1
+    },
+    {
+      "name": "ACTIVE",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 1
+    },
+    {
+      "name": "TRX_DATE",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 19
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    }
+  ],
+  "model": [
+    {
+      "name": "RPT_SEQ",
+      "clrType": "Int32",
+      "nullable": false
+    },
+    {
+      "name": "ASSISTANCES_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "ASSISTANCES_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "MEASURES_KIND",
+      "clrType": "String",
+      "nullable": true
+    },
+    {
+      "name": "GENDER",
+      "clrType": "String",
+      "nullable": true
+    },
+    {
+      "name": "COUNT",
+      "clrType": "Int32",
+      "nullable": true
+    },
+    {
+      "name": "MOE_DOLLAR",
+      "clrType": "Decimal",
+      "nullable": true
+    },
+    {
+      "name": "SCHOOL_DOLLAR",
+      "clrType": "Decimal",
+      "nullable": true
+    },
+    {
+      "name": "HAVE_DATA",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false
+    }
+  ]
+}

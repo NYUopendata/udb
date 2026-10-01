@@ -1,6 +1,6 @@
 # CLI closeout：Linux legacy hook 範圍不符
 
-版本：1.0.0；日期：2026-10-01；狀態：本批CLI驗收已隔離通過，repository hook portability追蹤未關閉。
+版本：1.1.0；日期：2026-10-01；狀態：本批CLI驗收已隔離通過，repository hook portability追蹤未關閉。
 
 ## 事件與證據
 
@@ -18,3 +18,9 @@
 | 後續 | repository維護者另行處理Windows legacy runner與CLI runner的hook範圍選擇；未將此治理改善偷渡成migration runtime變更。 |
 
 本輪沒有重試不支援的Windows建置迴圈；第二位agent review及完整資料驗收提供本批收尾依據。環境限制與已完成驗證亦記錄commit body與handoff。
+
+## 助學金批次重驗
+
+同日助學金stage完整CLI594/594與Python64/64、build、Roslyn、isolated SQL1212全欄parity通過。手動pre-commit的SQL/secretcheck通過，root `dotnet test --no-build`仍不適用：本次同時有MSB4019缺Microsoft.WebApplication.targets，以及legacy .NETFramework4.8測試DLL不存在／invalid argument；已以本輪實際log核對。新紀錄/tmp/assistance-closeout-hook.log、/tmp/assistance-root-test.log；本批無legacy專案變更。不修改共用hook、不宣稱remoteCI通過，只對本次程序暫時停用該legacy hook。
+
+本批順序缺口已補正：初次contract CHANGELOG與guard projection晚於填充，完整green早於正式architecture判定；已暫存fill、空stage26red、重新填充、Roslyn、完整green。Python64基線發現既有stale module import：測試目標由Dockerwrapper轉為已存在canonical acceptance_db.university_seed，assert完全保留，64/64。

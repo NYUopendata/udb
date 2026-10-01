@@ -1,0 +1,256 @@
+{
+  "schema": "ipweb.student.sird-assistances-for-student.acceptance.v1",
+  "success": true,
+  "sourceRows": 303,
+  "preparedRowsPerRun": 606,
+  "mssqlImports": 2,
+  "databaseRows": 1212,
+  "sequenceNowValue": 1212,
+  "normalizedSourceParity": "PASS",
+  "sourceJsonDbRowParity": "PASS",
+  "schemaProductionDdlParity": "PASS",
+  "fullSourceCTotalChecks": 606,
+  "groupedBucketCount": 10,
+  "groupedNumericParity": "PASS",
+  "database": "IPWEB_ASSISTANCE_SOP_20261001",
+  "ledger": [
+    {
+      "label": "full-json",
+      "before": "0\t0\t-1",
+      "after": "0\t0\t-1",
+      "sourceRows": 303,
+      "preparedRows": 606
+    },
+    {
+      "label": "full-mssql",
+      "before": "0\t0\t-1",
+      "after": "606\t606\t605",
+      "sourceRows": 303,
+      "preparedRows": 606
+    },
+    {
+      "label": "second-mssql",
+      "before": "606\t606\t605",
+      "after": "1212\t1212\t1211",
+      "sourceRows": 303,
+      "preparedRows": 606
+    }
+  ],
+  "schemaColumns": [
+    {
+      "name": "RPT_SEQ",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ASSISTANCES_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ASSISTANCES_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "MEASURES_KIND",
+      "sqlType": "varchar",
+      "maxLength": 100,
+      "precision": 0,
+      "scale": 0,
+      "nullable": true
+    },
+    {
+      "name": "GENDER",
+      "sqlType": "varchar",
+      "maxLength": 40,
+      "precision": 0,
+      "scale": 0,
+      "nullable": true
+    },
+    {
+      "name": "COUNT",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": true
+    },
+    {
+      "name": "MOE_DOLLAR",
+      "sqlType": "decimal",
+      "maxLength": 9,
+      "precision": 18,
+      "scale": 2,
+      "nullable": true
+    },
+    {
+      "name": "SCHOOL_DOLLAR",
+      "sqlType": "decimal",
+      "maxLength": 9,
+      "precision": 18,
+      "scale": 2,
+      "nullable": true
+    },
+    {
+      "name": "HAVE_DATA",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "sqlType": "varchar",
+      "maxLength": 19,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    }
+  ],
+  "provenance": {
+    "/home/cys/core/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+    "/tmp/ipweb-assistance-sop-20261001/normalized/技專校務-校11-學生助學金額-工作表1-student-sird-assistances-for-student-tvedb-765c5a167615.normalized.xlsx": "93f04e1138f255534cdf06b3b93d0c5ffe99c73cd27159d090b2199d27f1649f",
+    "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md": "6dffdb9b01d0164f2d0505145ef860d54c1f42eee82737ea40bc6b28b95ec7d7"
+  },
+  "totals": [
+    {
+      "kind": "B",
+      "gender": "Female",
+      "rows": 144,
+      "count": 14308,
+      "moeDollar": "113052268",
+      "schoolDollar": "128256788"
+    },
+    {
+      "kind": "B",
+      "gender": "Male",
+      "rows": 144,
+      "count": 8510,
+      "moeDollar": "63591982",
+      "schoolDollar": "88398170"
+    },
+    {
+      "kind": "C",
+      "gender": "Female",
+      "rows": 138,
+      "count": 1998,
+      "moeDollar": "1988848",
+      "schoolDollar": "18714056"
+    },
+    {
+      "kind": "C",
+      "gender": "Male",
+      "rows": 138,
+      "count": 1460,
+      "moeDollar": "884000",
+      "schoolDollar": "16040716"
+    },
+    {
+      "kind": "E",
+      "gender": "Female",
+      "rows": 124,
+      "count": 24468,
+      "moeDollar": "121162700",
+      "schoolDollar": "541392096"
+    },
+    {
+      "kind": "E",
+      "gender": "Male",
+      "rows": 124,
+      "count": 21506,
+      "moeDollar": "134746714",
+      "schoolDollar": "387903562"
+    },
+    {
+      "kind": "F",
+      "gender": "Female",
+      "rows": 82,
+      "count": 10734,
+      "moeDollar": "21244306",
+      "schoolDollar": "188994518"
+    },
+    {
+      "kind": "F",
+      "gender": "Male",
+      "rows": 82,
+      "count": 19266,
+      "moeDollar": "39727062",
+      "schoolDollar": "320580814"
+    },
+    {
+      "kind": "校內住宿優惠",
+      "gender": "Female",
+      "rows": 118,
+      "count": 11472,
+      "moeDollar": "60243928",
+      "schoolDollar": "22377644"
+    },
+    {
+      "kind": "校內住宿優惠",
+      "gender": "Male",
+      "rows": 118,
+      "count": 4064,
+      "moeDollar": "23298890",
+      "schoolDollar": "12606042"
+    }
+  ]
+}

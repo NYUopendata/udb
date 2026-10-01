@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.23.0
+- Version: 1.24.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.24.0 / 2026-10-01: Closed assistance TVEDB113/1 and applied user migration scope decision; next target STAT accommodation.
   - 1.22.0 / 2026-06-05: Closed `學16 / STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance, container run-dir override, and returned the next recommendation to accommodation source revalidation.
   - 1.21.0 / 2026-06-05: Landed the in-flight `學16 / STAT_STUDENT_RETENTION_RATE_STATISTICS` implementation, recorded the lookup-auth blocker, and changed the next recommendation to finish `學16` acceptance closeout before resuming accommodation source revalidation.
   - 1.20.0 / 2026-06-04: Closed `學2-1` / derived `學2-2` with shared bootstrap acceptance, `113/2` period convergence, and returned the next recommendation to accommodation source revalidation.
@@ -42,6 +43,16 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
   - 0.2.0 / 2026-05-21: Added student migration checklist and updated first-slice recommendation to internship `學20` / `學21`.
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 最新closeout與範圍決策
+
+- 助學金TVEDB113/1scope已完成完整SOP與第二人finalreview PASS；303來源→606 target，two runs1212、10桶COUNT/兩money sums、16欄schema/fullorderedparity、keyscontinuous。CLI594／Python64與build／Roslyn全通過。
+- Query主檔新增排序P2已移除並重跑驗收，保留legacy無排序first key。HEDB未真实source驗收；不宣稱雙方校庫完整closeout。
+- 初次治理步驟未齐已空stage26red重跑；過程與guard記錄[助學金packet](student-sird-assistances-for-student/review-process.md)，[第二人review](../../../../../plan/reviews/migration-batch-closeout/2026-10-01-sird-assistances-for-student-second-agent-review.md)。Linux legacy hook限制在[COE](../../../../../Docs/COE/2026-10-01-cli-closeout-linux-legacy-hook-scope.md)，本批未變更legacy，無remoteCI聲稱。
+- 使用者決策：新生來源／校外實習／輔導／程式設計學程不用migration；原SIRD住宿退出，新增STAT_ACCOMMODATION_STATUS採統計處校8/校9。
+- commit reference：本批成功提交後回填。
+- 下一批STAT住宿，然後STUDB休學→退學／alternative路徑→在學生；[序列](migration-sequence-2026-10-01.md)。剩5待辦legacy entries，逐一完整SOP，沒有同時開多批。
+- 本地驗收database IPWEB_ASSISTANCE_SOP_20261001與foreign DB保留，source/secrets/tmp不提交。以下舊closeout內容為歷史紀錄，最新建議以上述與activeboard為準。
 
 ## 2026-10-01 境外生架構修正與 SOP closeout
 
@@ -86,7 +97,7 @@ Student migration 目前已完成二十二張 slices：
 
 `student-migration-checklist.md` 已將 `STAT_STUDENT_STATISTICS`、`StatGraduateStudent`、`StudentInternshipInstitution`、`StudentInternshipSituation`、`MoePartTimeStudentAssistant`、`MoePartTimeStudentAssistantImplementation`、`MoePartTimeStudentAssistantAvgSalary`、`SirdParticipationStatisticscs`、`SirdCollegeGrandPeopleStatisticsAndDegreeInfo`、`SirdGraudatedMasterAndDoctorateThesis`、`SirdContinuingEducationAndExchangeStudentsStatistics`、`SirdJointDualDegreeStudentsStatistics`、`SirdInternationalUniversityCooperation`、`SirdStudySituationStatistics`、`SirdDelayGraduationStatistics`、`STAT_FOREIGN_STUDENT_STATISTICS`、`STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS`、`STAT_SYSTEM_REGISTRATION_RATE_STATISTICS`、`STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS`、`STAT_SUSPEND_STUDENT_STATISTICS`、`STAT_DROP_OUT_STUDENT_STATISTICS` 與 `STAT_STUDENT_RETENTION_RATE_STATISTICS` 標記為 `CLI_DONE`；伴隨的 `StatUniversityGraduateStudent`、`STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS` / `STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS` rows 已註明為同 slice derive output。二十二張 slices 都以 production-equivalent acceptance DB sign-off 關閉。
 
-目前 student board 沒有 in-flight implementation slice；最新 closeout slice 為 `學16 / StatStudentRetentionRateStatistics`。
+截至2026-06歷史清單；最新closeout與待辦以本文件開頭與activeboard為準。
 
 最新 closeout slice facts：
 
@@ -157,34 +168,12 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 ## Current Acceptance Gate Reference
 
-最新 closeout slice 的 gate source of truth 是 `student-stat-student-retention-rate-statistics.contract.yaml` 與 `narratives/student-stat-student-retention-rate-statistics.md`：
-
-- final gate：Production-equivalent acceptance DB sign-off completed
-- source shape：`學16` 4-row grouped-header block，data row 自 row `5` 開始
-- shared bootstrap replay：`147 -> 301`
-- workbook semantics：single-period `114/1` replay、five-system expansion、blank-metric schools remain verification-only
-- final acceptance DB：`IPWEB_STAT_STUDENT_RETENTION_RATE_IT`
-- final parity：single-table ordered parity passed
+最新助學金gate source：student-sird-assistances-for-student.contract.yaml、packet architecture／acceptance facts／review-process；TVEDB113/1，303→606，two runs1212，全欄、numeric、schema、JSON sideeffect、keys PASS；第二人review PASS。
 
 ## Recently Closed Slice
 
-`學16 / StatStudentRetentionRateStatistics` 是最新一張已完成 closeout 的 slice：
-
-- command：`student-stat-student-retention-rate-statistics import`
-- normalized source：`學16` 一份 normalized workbook
-- final acceptance：`301` rows、`139` distinct `UNIVERSITY_KEY`、`RPT_SEQ=0..300`、`SEQ_RPT.NOW_VALUE=301`
-- legacy equivalence：shared bootstrap replay confirms `DATA_SOURCE=STUDB`、`SEMESTER=1`、五系統 expansion 與 blank-metric school skip semantics
-- row parity：single-table persisted business columns與 JSON write plan ordered parity 通過
+student-sird-assistances-for-student import；TVEDB完整來源scope已關閉，HEDB真實source驗收仍未完成。
 
 ## Suggested Next Work
 
-目前建議優先順序：
-
-- `SIRD_ACCOMMODATION_STATUS` 繼續維持 source revalidation backlog，先找出真正符合 `FrmSirdAccommodationStatus` flat schema 的 source，再決定是否進 implementation。
-- 其餘 `CLI_PENDING` / `SOURCE_NEEDS_CONFIRMATION` rows 可在 accommodation source ownership 釐清後，再依 checklist 重新排序。
-
-理由：
-
-- `學16` 已用 shared bootstrap container DB 關閉，當前沒有其他 in-flight implementation slice。
-- graduate family 的 legacy entry、raw source ownership、shared importer implementation、shared bootstrap acceptance 與 `學2-2` derived parity 都已完成，不再是當前阻塞點。
-- `校8` / `校9` 目前只對齊 school-level `STAT_ACCOMMODATION_STATUS`；如果 source ownership 沒先釐清，會直接把錯的 row grain 與欄位語意做進 CLI。
+STAT_ACCOMMODATION_STATUS（統計處校8/校9），再STUDB休學、退學雙路徑釐清、在學生。四项SIRD不用migration、SIRD住宿SUPERSEDED_BY_STAT；不再等待它們的來源。每批SOP完整commit後才下一批，詳見migration-sequence-2026-10-01.md。

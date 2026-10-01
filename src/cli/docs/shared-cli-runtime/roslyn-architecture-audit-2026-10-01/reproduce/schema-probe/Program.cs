@@ -3,7 +3,9 @@ using System.Reflection;
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
-var table = StatForeignStudentStatisticsDataTable.Create([]);
+var assistance = args.Contains("--assistance");
+var table = assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
+var modelType = assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
 var nullability = new NullabilityInfoContext();
 var columns = table.Columns.Cast<DataColumn>().Select(column => new
 {
@@ -12,7 +14,7 @@ var columns = table.Columns.Cast<DataColumn>().Select(column => new
     nullable = column.AllowDBNull,
     maxLength = column.MaxLength,
 }).ToArray();
-var model = typeof(StatForeignStudentStatisticsDataModel).GetProperties().Select(property => new
+var model = modelType.GetProperties().Select(property => new
 {
     name = property.Name,
     clrType = (Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType).Name,

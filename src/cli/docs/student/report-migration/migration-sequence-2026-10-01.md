@@ -1,0 +1,19 @@
+# 學生待辦：來源釐清與逐批 SOP 遷移
+
+Version: 1.1.0；2026-10-01；使用者授權：釐清後逐一依 SOP 遷移。
+
+來源範圍：本地core/plan-work/匯入資料實體副本，114清單800 worksheets；live核對候選前12列header及source hash。不是只看worksheet名稱，也不是宣稱全世界沒有其他來源。舊openinfo mount目前No such device；本地實體來源可讀，無需變更mount。
+
+| 批次 | 項目 | 狀態／前置條件 |
+| --- | --- | --- |
+| 1 | SIRD_ASSISTANCES_FOR_STUDENT | 新找到正式114提供之113學年度技專明細，原始13欄、legacy10必需欄皆對上；學期113/1、TVEDB、303來源列。完整SOP／review PASS，先commit再下一批。 |
+| 2 | STAT_ACCOMMODATION_STATUS | 使用者明示住宿採統計處STAT；候選校8／校9，下一批先reverse source grain與contract，七階段忠實實作。 |
+| 3 | STUDB 休學學生狀態追蹤 | 正式1141205實體來源可讀；須先確認學位lookup、header、table YEAR／schema及來源粒度。 |
+| 4 | STUDB 退學學生狀態追蹤／ChineseDegreeDropOutStatus | 同一正式source可讀，但兩legacy路徑的schema／mapping需核對後裁定共用或不同profile，不能只因同表就稱duplicate。 |
+| 5 | STUDB 在學生統計 | 1141205來源可讀；先還原degree寬表與row-grain、相關lookup。 |
+| excluded | SIRD新生來源、校外實習、輔導、程式設計學程 | 使用者2026-10-01明示不用migration；OUT_OF_SCOPE。 |
+| superseded | SIRD_ACCOMMODATION_STATUS | 使用者住宿採STAT數據，本路徑SUPERSEDED_BY_STAT；由新增STAT住宿slice承接。 |
+
+[來源事實](source-revalidation-2026-10-01.json)。每批：reverse → contract／QA → red → implementation → Roslyn架構 → green → schema → bootstrap → normalized source／JSON／MSSQL／numeric parity → review → checklist/evidence → commit/handoff。
+
+已完成報表的全域stage職責補審另列follow-up，不與這次新slice完成度混同。來源／credential／巨大輸出不提交，符合原temp規則。

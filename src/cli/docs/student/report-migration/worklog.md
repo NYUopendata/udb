@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.23.0
+- Version: 1.24.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.24.0 / 2026-10-01: Closed assistance TVEDB113/1 and applied user migration scope decision; next target STAT accommodation.
   - 1.22.0 / 2026-06-05: Closed `STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance, container run-dir override, and ordered write-plan / DB parity; returned the next work to accommodation source revalidation.
   - 1.21.0 / 2026-06-05: Landed the in-flight `STAT_STUDENT_RETENTION_RATE_STATISTICS` implementation for `學16`, added normalization / tests / contract coverage, and changed the next work to lookup-auth repair plus acceptance closeout.
   - 1.20.0 / 2026-06-04: Closed the graduate shared slice with shared bootstrap acceptance, corrected `113/2` period seeding, and exact `學2-2` derived parity.
@@ -42,6 +43,16 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 最新closeout與範圍決策
+
+- 助學金TVEDB113/1scope已完成完整SOP與第二人finalreview PASS；303來源→606 target，two runs1212、10桶COUNT/兩money sums、16欄schema/fullorderedparity、keyscontinuous。CLI594／Python64與build／Roslyn全通過。
+- Query主檔新增排序P2已移除並重跑驗收，保留legacy無排序first key。HEDB未真实source驗收；不宣稱雙方校庫完整closeout。
+- 初次治理步驟未齐已空stage26red重跑；過程與guard記錄[助學金packet](student-sird-assistances-for-student/review-process.md)，[第二人review](../../../../../plan/reviews/migration-batch-closeout/2026-10-01-sird-assistances-for-student-second-agent-review.md)。Linux legacy hook限制在[COE](../../../../../Docs/COE/2026-10-01-cli-closeout-linux-legacy-hook-scope.md)，本批未變更legacy，無remoteCI聲稱。
+- 使用者決策：新生來源／校外實習／輔導／程式設計學程不用migration；原SIRD住宿退出，新增STAT_ACCOMMODATION_STATUS採統計處校8/校9。
+- commit reference：本批成功提交後回填。
+- 下一批STAT住宿，然後STUDB休學→退學／alternative路徑→在學生；[序列](migration-sequence-2026-10-01.md)。剩5待辦legacy entries，逐一完整SOP，沒有同時開多批。
+- 本地驗收database IPWEB_ASSISTANCE_SOP_20261001與foreign DB保留，source/secrets/tmp不提交。以下舊closeout內容為歷史紀錄，最新建議以上述與activeboard為準。
 
 ## 2026-10-01 境外生架構修正與 SOP closeout
 
@@ -819,6 +830,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 回到 `SIRD_ACCOMMODATION_STATUS` 的 source revalidation backlog；在真正 source ownership 釐清前，不進 implementation。
-2. 重新盤點目前仍是 `CLI_PENDING` / `SOURCE_NEEDS_CONFIRMATION` 的 STUDB / SIRD rows，確認 accommodation 後的下一張候選 slice。
-3. 延續 shared SOP / STAT gates 的 apply-or-skip discipline，不要把 graduate closeout 的 run-dir override 或 `113/2` period seed 盲目套到其他 slices。
+1. 助學金本批commit並回填reference，下一張STAT_ACCOMMODATION_STATUS。
+2. 依序STUDB休學、退學雙入口釐清、在學生；不要把candidate可讀當作完整source acceptance。
+3. 四项SIRD使用者明示不migration；SIRD住宿退出改STAT。每批重新conditionalguard，既有全域stage職責補審另列follow-up。

@@ -3511,6 +3511,59 @@
         "備註",
         "資料來源"
       ]
+    },
+    {
+      "id": "student-sird-assistances-for-student-tvedb",
+      "fileNamePattern": ".*技專校11.*助學金額.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "學校以自籌經費提供學生助學金額",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "TVEDB",
+        "yearType": "SY"
+      },
+      "output": {
+        "fileNamePrefix": "技專校務",
+        "reportName": "校11-學生助學金額"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)男",
+          "補助人數(次)女",
+          "教育部補助經費(A)男",
+          "教育部補助經費(A)女",
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女",
+          "經費總和(C=A+B)男",
+          "經費總和(C=A+B)女"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "經費總和(C=A+B)男",
+        "經費總和(C=A+B)女"
+      ],
+      "stopBefore": [
+        "統計說明",
+        "備註",
+        "資料來源"
+      ]
     }
   ]
 }
