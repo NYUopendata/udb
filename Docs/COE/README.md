@@ -11,3 +11,5 @@ This folder contains COE records, models, and reusable process guidance.
 - [2026-10-01-cli-closeout-linux-legacy-hook-scope.md](2026-10-01-cli-closeout-linux-legacy-hook-scope.md) - CLI closeout與Linux legacy hook範圍限制及實際驗證。
 
 - [2026-10-02-financial-situation-existing-log-date-overflow.md](2026-10-02-financial-situation-existing-log-date-overflow.md) - FinancialSituation既有LOG日期投影長度錯誤，角色重構與完整驗收界線。
+
+- [2026-10-02-accounting-append-rpt-seq-collision.md](2026-10-02-accounting-append-rpt-seq-collision.md) - 全會計來源驗收發現五個寫入器第二輪主鍵衝突與網址驗收器型別缺陷，尚待修復。

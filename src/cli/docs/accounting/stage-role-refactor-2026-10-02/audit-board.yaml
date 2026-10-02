@@ -16,10 +16,19 @@ counts:
 policy:
   historical_migration_status: unchanged
   whole_architecture_signoff: NOT_COMPLETE
-  open_followup: all_accounting_source_replay_pending
+  open_followup: five_append_writers_rpt_seq_collision_and_web_oracle_fix
   production_operations: forbidden_in_this_batch
   previous_uncommitted_review_fixes: excluded
 batches:
+  - id: FULL_SOURCE_REPLAY
+    status: FAILED
+    scope: ten_commands_thirteen_implemented_source_profiles
+    evidence: full-source-facts.json
+    acceptance: JSON_13_FIRST_SQL_13_SECOND_SQL_7_PASS_6_PK_FAILURE
+    failure_rollback: all_six_complete_state_unchanged
+    affected_writers: [CashFlows, TuitionsFeesIncome, BalanceSheet, WebAddress, BalanceOfPayments]
+    remaining_tool_fix: standalone_web_address_year_numeric_sum
+    coe: ../../../../../Docs/COE/2026-10-02-accounting-append-rpt-seq-collision.md
   - id: EF01
     status: VERIFIED
     scope: ten_readonly_query_stage_effect_annotations
