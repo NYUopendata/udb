@@ -4,14 +4,14 @@
 @using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
-   <div class="panel-default">
-       <div class="panel-heading">
+   <div class="card shadow-sm border-0">
+       <div class="card-header bg-light border-bottom">
            <div class="card-title">
                新增
            </div>
        </div>
 
-        <div class="panel-body">
+        <div class="card-body">
             <div class="form-horizontal">
                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                 @Html.HiddenFor(model => model.DATA_TYPE)
@@ -74,7 +74,7 @@
                 </div>
             </div>
         </div>
-        <div class="panel-footer">
+        <div class="card-footer bg-white">
             <button class="btn" type="button" data-bs-dismiss="modal">Cancel</button>
             <input class="btn btn-primary" type="submit" value="Create" />
         </div>

@@ -4,6 +4,11 @@ GO
 SET NOCOUNT ON;
 GO
 
+IF CONVERT(nvarchar(128), DATABASEPROPERTYEX(DB_NAME(), 'Collation')) <> N'Chinese_Taiwan_Stroke_CI_AS'
+BEGIN
+    THROW 51012, 'Test database collation must match HEIP_114_PRODUCTION: Chinese_Taiwan_Stroke_CI_AS.', 1;
+END;
+
 DECLARE @expectedTables TABLE (TABLE_NAME sysname NOT NULL);
 
 INSERT INTO @expectedTables (TABLE_NAME)
@@ -11,6 +16,8 @@ VALUES
     (N'SYS_B_UNIVERSITY'),
     (N'SSYS_COMBOBOX_LIST'),
     (N'OPENDATA_B_SBRD_UNIVERSITY_MTL'),
+    (N'SIRD_INSTITUTIONAL_EVALUATION'),
+    (N'sird_institutional_evaluation_log'),
     (N'ACCOUNTING_CASH_FLOWS_STATEMENT'),
     (N'ACCOUNTING_TUITIONS_FEES_INCOME'),
     (N'ACCOUNTING_BALANCE_SHEET'),
@@ -138,6 +145,33 @@ IF EXISTS (SELECT 1 FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE) THROW 51109
 IF EXISTS (SELECT 1 FROM dbo.ACCOUNTING_BALANCE_OF_PAYMENTS) THROW 51110, 'ACCOUNTING_BALANCE_OF_PAYMENTS is not empty.', 1;
 IF EXISTS (SELECT 1 FROM dbo.ACCOUNTING_FINANCIAL_RATIO) THROW 51111, 'ACCOUNTING_FINANCIAL_RATIO is not empty.', 1;
 IF EXISTS (SELECT 1 FROM dbo.ACCOUNTING_FINANCIAL_MONITORING_INDICATOR) THROW 51112, 'ACCOUNTING_FINANCIAL_MONITORING_INDICATOR is not empty.', 1;
+IF EXISTS (SELECT 1 FROM dbo.SIRD_INSTITUTIONAL_EVALUATION) THROW 51113, 'SIRD_INSTITUTIONAL_EVALUATION is not empty.', 1;
+IF EXISTS (SELECT 1 FROM dbo.sird_institutional_evaluation_log) THROW 51114, 'sird_institutional_evaluation_log is not empty.', 1;
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.SIRD_INSTITUTIONAL_EVALUATION', N'U')
+      AND name = N'rpt_seq'
+      AND is_nullable = 0
+)
+BEGIN
+    THROW 51010, 'SIRD_INSTITUTIONAL_EVALUATION.rpt_seq must exist and be NOT NULL.', 1;
+END;
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.sird_institutional_evaluation_log', N'U')
+      AND name = N'patch_id'
+      AND max_length = 50
+      AND is_nullable = 0
+)
+BEGIN
+    THROW 51011, 'sird_institutional_evaluation_log.patch_id must be varchar(50) NOT NULL.', 1;
+END;
 
 SELECT
     N'accounting-test-db' AS check_set,

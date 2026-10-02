@@ -13,42 +13,42 @@
 
 @section MainContent
 {
-    <div class="row">
-        <div class="col-md-8 col-md-offset-2">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7" style="margin-left: -100px;">
             <section id="loginForm">
-                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal card shadow-sm border-0 p-4 p-lg-5 mt-2", role = "form" }))
                 {
                     @Html.AntiForgeryToken()
-                    <h2>請輸入帳號密碼登入</h2>
-                    <hr />
+                    <h2 class="text-start mb-3 fw-bold">請輸入帳號密碼登入</h2>
+                    <hr class="mb-4" />
                     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                     <div class="row mb-3">
-                        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
-                        <div class="col-md-10">
+                        @Html.LabelFor(m => m.Email, new { @class = "col-sm-3 control-label" })
+                        <div class="col-sm-9">
                             @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @maxlength = "40", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
                         </div>
                     </div>
                     <div class="row mb-3">
-                        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
-                        <div class="col-md-10">
+                        @Html.LabelFor(m => m.Password, new { @class = "col-sm-3 control-label" })
+                        <div class="col-sm-9">
                             @Html.PasswordFor(m => m.Password, new { @class = "form-control", @maxlength = "35", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
                     <div class="row mb-3">
-                        <div class="col-sm-10 offset-sm-2">
-                            <input type="submit" value="登入" class="btn btn-primary" />
+                        <div class="col-sm-9 offset-sm-3 text-start">
+                            <input type="submit" value="登入" class="btn btn-primary px-4" />
                         </div>
                     </div>
 
-                    <div class="row mb-3">
+                    <div class="row mt-4 mb-2">
                         @*@Html.Label("資訊公開作業小組:", new { @class = "col-md-4 control-label" })*@
-                        <div class="col-md-offset-2 col-md-10">
-                            <h4 style='color:red'>提醒：總承辦人帳號僅能1人在線使用，且無法拆分子帳號！</h4>
+                        <div class="col-sm-9 offset-sm-3 text-start">
+                            <h4 class="text-danger fw-bold fs-5 mb-2">提醒：總承辦人帳號僅能1人在線使用，且無法拆分子帳號！</h4>
                             
-                            @Html.Label("資訊公開作業小組 : (05)534-2601#5367、5370", new { @class = "control-label" })
+                            @Html.Label("資訊公開作業小組 : (05)534-2601#5367、5370", new { @class = "control-label text-secondary" })
                         </div>
                     </div>
                 }

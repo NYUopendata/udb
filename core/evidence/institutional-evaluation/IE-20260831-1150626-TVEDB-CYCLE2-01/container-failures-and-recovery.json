@@ -1,0 +1,36 @@
+{
+  "schema_version": "udb.institutional-evaluation.container-failures.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "environment": "Test",
+  "failures": [
+    {
+      "phase": "first MSSQL value verification",
+      "result": "failed",
+      "fact": "five baseline NAME comparisons for 長庚科技大學 differed because the source compatibility ideograph was not representable by the production VARCHAR model",
+      "recovery": "kept the external source unchanged, applied production-verified Unicode NFKC only to the replayed baseline NAME, reset the container, and reran",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "replacement procedure server-side parse",
+      "result": "failed-before-transaction",
+      "fact": "SQL Server rejected an ambiguous before_active reference",
+      "recovery": "qualified the column with the old target alias and redeployed to the container",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "replacement preview batch parse",
+      "result": "failed-before-transaction",
+      "fact": "the verifier declared the same marker variables twice in one SQL batch",
+      "recovery": "made marker variable names unique and reran the full transaction preview",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "second-run CLI connection selection",
+      "result": "two safe pre-persistence failures",
+      "fact": "the first two invocations did not provide the CLI-specific OPENDATA connection override; both stopped with sourceRowCount=0 and no stage trace",
+      "recovery": "used IPWEB_ACCOUNTING_IMPORT_OPENDATA_CONNECTION_STRING from the untracked Test environment and reran successfully",
+      "production_database_side_effects": false
+    }
+  ],
+  "final_status": "all corrected paths passed twice; container data was cleared and removed"
+}

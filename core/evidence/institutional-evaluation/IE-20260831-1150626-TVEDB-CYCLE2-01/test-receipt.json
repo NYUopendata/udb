@@ -1,0 +1,51 @@
+{
+  "schema_version": "udb.institutional-evaluation.test-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "runtime": "/home/cys/.codex/skills/test/scripts/test.py run",
+  "test_first": {
+    "red_receipt": "test-red-receipt.json",
+    "expected_failure_confirmed": true
+  },
+  "focused_functional": {
+    "event_id": "190faa54-51f2-4312-8710-e8aa7e0414f7",
+    "correlation_id": "f2f5b8f2-7534-4d3d-9f47-2166cb7ef17d",
+    "timestamp": "2026-08-31T12:27:37.344540+08:00",
+    "target": "src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj",
+    "filter": "FullyQualifiedName~InstitutionalEvaluation",
+    "status": "SUCCESS",
+    "exit_code": 0,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "stdout_summary": "Passed! Failed: 0, Passed: 8, Skipped: 0, Total: 8."
+  },
+  "focused_university_lookup": {
+    "event_id": "a0ad1625-c2dc-4a43-8452-3150ea0c2459",
+    "timestamp": "2026-08-31T12:17:58.877841+08:00",
+    "target": "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+    "filter": "FullyQualifiedName~UniversityLookup",
+    "status": "SUCCESS",
+    "exit_code": 0,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "stdout_summary": "Passed! Failed: 0, Passed: 5, Skipped: 0, Total: 5."
+  },
+  "full_cli_solution": {
+    "event_id": "20defa74-d222-402c-a983-c5e415563d4e",
+    "timestamp": "2026-08-31T12:26:30.194772+08:00",
+    "target": "src/cli/IPWeb.AccountingImport.slnx",
+    "status": "SUCCESS",
+    "exit_code": 0,
+    "projects": {
+      "unit": { "passed": 114, "failed": 0, "skipped": 0 },
+      "integration": { "passed": 4, "failed": 0, "skipped": 0 },
+      "functional": { "passed": 53, "failed": 0, "skipped": 0 },
+      "analyzer": { "passed": 9, "failed": 0, "skipped": 0 },
+      "architecture": { "passed": 8, "failed": 0, "skipped": 0 }
+    },
+    "total": { "passed": 188, "failed": 0, "skipped": 0 },
+    "stdout_summary": "All five CLI test projects passed: 188 passed, 0 failed, 0 skipped."
+  },
+  "decision": "pass"
+}

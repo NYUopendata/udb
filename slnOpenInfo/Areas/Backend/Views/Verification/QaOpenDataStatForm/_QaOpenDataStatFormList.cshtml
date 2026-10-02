@@ -11,22 +11,20 @@
 }
 @section headingContent
 {
-    <h3 class="card-title pull-left align-middle">@Model.FormName</h3>
-    <div class="btn-group pull-right">
-        @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
-        {
-        <a class="btn btn-success" href="#" title="Close" id="close"><span class="fa-solid fa-ok-sign">作業完成</span></a>
-        }
-        <a class="btn btn-success" href="#" title="commit" id="commit"><span class="fa-solid fa-ok-sign">檢核完成</span></a>
-        <div class="btn btn-warning">
-            <span class='fa-solid fa-print'>
-                <a style="color:white" href=@Url.Action("Download", "QaOpenDataStatForm", new { User = User.Identity.Name,fileType="zip" })>完整下載</a>
-            </span>
-        </div>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <h3 class="card-title align-middle" style="margin:0;">@Model.FormName</h3>
+        <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+            @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+            {
+                <a class="btn btn-success" href="#" title="Close" id="close"><i class="fa-solid fa-file-circle-check"></i> 作業完成</a>
+            }
+            <a class="btn btn-primary" href="#" title="commit" id="commit"><i class="fa-solid fa-clipboard-check"></i> 檢核完成</a>
+            <a class="btn btn-warning" style="color:white;" href="@Url.Action("Download", "QaOpenDataStatForm", new { User = User.Identity.Name, fileType = "zip" })"><span class='fa-solid fa-print'></span> 完整下載</a>
 
-        @Html.NoEncodeActionLink("<span class='fa-solid fa-eye-open'>檢核表預覽</span>", "Preview", "Preview", Model.ControllerName
+            @Html.NoEncodeActionLink("<i class='fa-solid fa-magnifying-glass-chart'></i>檢核表預覽", "Preview", "Preview", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = User.GetUserGroupUniversity(), PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })
+        </div>
     </div>
 
 }
@@ -53,7 +51,7 @@
             }
             <div class="dropdown">
                 每頁筆數：
-                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                     @PageSize
                     <span class="caret"></span>
                 </button>
@@ -190,29 +188,23 @@
                 @Html.DisplayFor(modelItem => item.REPORT_CONTACT)
             </td>
 
-            <td style="text-align:center">
-                @{
-                        if (item.QA_OPENDATA_STAT_KEY != "00001745DD0D")
-                        {
-                            <div class="row align-middle" style="margin-top:10px;">
-                                <div class="col-sm-12">
-                                    @Html.NoEncodeActionLink("<span class='fa-solid fa-eye-open'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
-                                   , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                                   , htmlAttributes: new { @class = "btn btn-default" })
-                                </div>
-                            </div>
-                        }
-                }
-                @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
-                    {
-                <div class="row  align-middle" style="margin-top:10px;">
-                    <div>
-                        @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'>刪除作業</span>", "Delete", "Delete"
-                       , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { @class = "btn btn-danger" })
-                    </div>
-                </div>
+            <td style="text-align:center;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">
+                    @{
+                            if (item.QA_OPENDATA_STAT_KEY != "00001745DD0D")
+                            {
+                                @Html.NoEncodeActionLink("<i class='fa-solid fa-eye'></i> 開始檢核", "Edit", "Edit", Model.ControllerName
+                               , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                                   , htmlAttributes: new { @class = "btn btn-outline-secondary", style = "border:1px solid #adb5bd;" })
+                            }
                     }
+                    @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                        {
+                            @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span> 刪除作業", "Delete", "Delete"
+                           , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                           , htmlAttributes: new { @class = "btn btn-danger" })
+                        }
+                </div>
             </td>
         </tr>
             seq++;

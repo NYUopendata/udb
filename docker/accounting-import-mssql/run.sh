@@ -28,6 +28,11 @@ python3 "${SCRIPT_DIR}/scripts/render-accounting-schema-from-erd.py" \
   --erd-tables-dir "${SCRIPT_DIR}/../../Docs/ERD/HEIP_114_PRODUCTION/tables" \
   --output "${GENERATED_DIR}/02-accounting-schema.sql"
 
+python3 "${SCRIPT_DIR}/scripts/render-institutional-evaluation-schema-from-authority.py" \
+  --erd-tables-dir "${SCRIPT_DIR}/../../Docs/ERD/HEIP_114_PRODUCTION/tables" \
+  --log-authority "${SCRIPT_DIR}/../../Docs/DatabasePatches/20260113_sird_institutional_evaluation_cycle3_fix.sql" \
+  --output "${GENERATED_DIR}/02-institutional-evaluation-schema.sql"
+
 python3 "${SCRIPT_DIR}/scripts/generate-university-seed.py" \
   --source-dir "${SOURCE_EXCEL_DIR}" \
   --output "${GENERATED_DIR}/03-seed-universities.sql" \

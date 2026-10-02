@@ -17,11 +17,27 @@ public sealed class DapperUniversityQueryService(IDbConnectionFactory connection
           )
         """;
 
+    public const string GetUniversityKeyByNormalizedIdSql = """
+        SELECT UNIVERSITY_KEY,UNIVERSITY_NAME
+        FROM SYS_B_UNIVERSITY
+        WHERE UNIVERSITY_ID = @UniversityId
+          AND ACTIVE = 'Y'
+          AND ISNULL(IS_OLD, 'N') <> 'Y'
+        """;
+
     public UniversityKeyDto? GetUniversityKey(string universityId)
     {
         using var connection = connectionFactory.CreateConnection();
         return connection.QuerySingleOrDefault<UniversityKeyDto>(
             CurrentUniversityKeySql,
+            new { UniversityId = universityId });
+    }
+
+    public UniversityKeyDto? GetUniversityKeyByNormalizedId(string universityId)
+    {
+        using var connection = connectionFactory.CreateConnection();
+        return connection.QuerySingleOrDefault<UniversityKeyDto>(
+            GetUniversityKeyByNormalizedIdSql,
             new { UniversityId = universityId });
     }
 }

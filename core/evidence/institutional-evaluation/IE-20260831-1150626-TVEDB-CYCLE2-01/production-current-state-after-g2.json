@@ -1,0 +1,17 @@
+{
+  "cycle_active_rows": 365,
+  "cycle_inactive_rows": 100,
+  "database": "HEIP_114_PRODUCTION",
+  "g2_candidate_rows_active_n": 100,
+  "log_rows": 20,
+  "main_total_rows": 1848,
+  "max_rpt_seq": 3986,
+  "observed_at_database_local": "2026-08-31T17:24:11",
+  "production_database_side_effects_of_this_check": false,
+  "replacement_procedure_persisted": false,
+  "seq_rpt_now_value": 321699598,
+  "transaction_count": 0,
+  "view_contains_active_y_filter": true,
+  "view_definition_sha256": "e523949bd88a74f375ba9a7b3cf792b2affbd94c90a60ba99920bbff5a6435d0",
+  "view_rows": 73
+}

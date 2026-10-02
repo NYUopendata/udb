@@ -1,0 +1,215 @@
+{
+  "after_commit_new_connection": {
+    "database_identity": {
+      "collation": "Chinese_Taiwan_Stroke_CI_AS",
+      "collation_code_page": 950,
+      "database": "HEIP_114_PRODUCTION",
+      "product_version": "15.0.4455.2",
+      "server": "db-100",
+      "transaction_count": 0
+    },
+    "matches_inside_transaction": {
+      "patch_logs": true,
+      "procedure": true,
+      "target_rows": true,
+      "view": true
+    },
+    "patch_logs_sha256": "a83428150e7f9555b67b6827e7133eab1650e57ce2b4866c856114f7bb278666",
+    "procedure": {
+      "asset_executable_body_sha256": "7a84a87c5f7b59e80f53a556e076b15f1b5a9905e072a387328981e58b4c7570",
+      "canonical_definition_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb",
+      "canonical_matches_asset": true,
+      "database_definition_sha256": "25ccdd3e45ff6525bb2bab509dcda33cb5bd7b934814faa6a3f4b08a08b2917d",
+      "expected_canonical_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb"
+    },
+    "state": {
+      "candidate_active_n": 0,
+      "candidate_active_y": 100,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 220,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 100,
+      "old_target_active_y": 0,
+      "old_target_rows": 100,
+      "patch_log_rows": 200,
+      "replacement_procedure_exists": true,
+      "seq_rpt_now_value": 321699626
+    },
+    "target_rows_sha256": "49dedd3c944fff9fdff7e37d5f8cc783cd31c6c108b864f5c0831c1df79078a2",
+    "view_sha256": "c6a3ad51a83e68b9fd70c421e5654d221f42d9ba2e62bcecfe30069b9314f5fd",
+    "view_validation": {
+      "active_y_rows": 73,
+      "non_target_schools": 53,
+      "non_target_schools_unchanged": 53,
+      "rows": 73,
+      "semantic_sha256": "c6a3ad51a83e68b9fd70c421e5654d221f42d9ba2e62bcecfe30069b9314f5fd",
+      "target_schools": 20,
+      "target_schools_changed": 20,
+      "target_schools_matching_candidates": 20
+    }
+  },
+  "authorization": {
+    "phrase": "正式切換",
+    "request": "core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/g3-g4-replacement-commit-request.json",
+    "request_sha256": "11df78a5f8f77f909b6233b7ac79bb627e15e6515d27c97bdc2d169455749c84"
+  },
+  "before": {
+    "logs": {
+      "rows": 20,
+      "semantic_sha256": "c9c3dc86ca6a37990163e1c68decf19e8dd3762c13971ba5d5260fdedf0e4acf"
+    },
+    "state": {
+      "candidate_active_n": 100,
+      "candidate_active_y": 0,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 20,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 0,
+      "old_target_active_y": 100,
+      "old_target_rows": 100,
+      "patch_log_rows": 0,
+      "replacement_procedure_exists": false,
+      "seq_rpt_now_value": 321699626
+    },
+    "target_rows": {
+      "rows": 200,
+      "semantic_sha256": "528280e8baffdfbb98fa6f7e396e5f81e557a19806fcd920be0fefb2209c0938"
+    },
+    "view": {
+      "rows": 73,
+      "semantic_sha256": "7efe74ae5c45367532023d6fabbc28fa0bb9b57c5fdc96521e8481ab69c30a6d"
+    }
+  },
+  "connection_secret_recorded": false,
+  "environment": "Production",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "executed_at": "2026-09-01T09:21:05+08:00",
+  "inside_transaction": {
+    "audit_validation": {
+      "distinct_rpt_seq": 200,
+      "exact_preimages": 200,
+      "invalid_metadata_rows": 0,
+      "mismatch_count": 0,
+      "rows": 200,
+      "semantic_sha256": "a83428150e7f9555b67b6827e7133eab1650e57ce2b4866c856114f7bb278666"
+    },
+    "patch_logs_sha256": "a83428150e7f9555b67b6827e7133eab1650e57ce2b4866c856114f7bb278666",
+    "procedure": {
+      "asset_executable_body_sha256": "7a84a87c5f7b59e80f53a556e076b15f1b5a9905e072a387328981e58b4c7570",
+      "canonical_definition_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb",
+      "canonical_matches_asset": true,
+      "database_definition_sha256": "25ccdd3e45ff6525bb2bab509dcda33cb5bd7b934814faa6a3f4b08a08b2917d",
+      "expected_canonical_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb"
+    },
+    "procedure_resultsets": {
+      "detail_rows": 100,
+      "detail_semantic_sha256": "a14d445123eaaa279e5f3691fa104908df7d3141e5883965da656d30ac68272e",
+      "summaries": [
+        {
+          "active_n_rows": 100,
+          "actual_rows": 100,
+          "check_stage": "new-precheck",
+          "expected_rows": 100,
+          "max_rpt_seq": 3986,
+          "min_rpt_seq": 3887
+        },
+        {
+          "active_y_rows": 100,
+          "actual_rows": 100,
+          "changed_value_rows": 100,
+          "check_stage": "old-precheck",
+          "expected_rows": 100
+        },
+        {
+          "audit_rows": 200,
+          "check_stage": "audit",
+          "distinct_audit_rpt_seq": 200,
+          "expected_rows": 200,
+          "patch_id": "IE-20260831-1150626-C2-REPLACE-001"
+        },
+        {
+          "activated_new_rows": 100,
+          "changed_rows": 200,
+          "check_stage": "postcheck",
+          "deactivated_old_rows": 100,
+          "expected_changed_rows": 200,
+          "serial_key_incremented_rows": 200,
+          "version_incremented_rows": 200
+        }
+      ]
+    },
+    "source_comparison": {
+      "candidate_semantic_sha256": "00457bb792f519eafbf99642670ff5316a0b7cd2a6975f6759a9e0273b2eb46a",
+      "database_rows": 100,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "ordered_values_exact": true,
+      "source_rows": 100
+    },
+    "state": {
+      "candidate_active_n": 0,
+      "candidate_active_y": 100,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 220,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 100,
+      "old_target_active_y": 0,
+      "old_target_rows": 100,
+      "patch_log_rows": 200,
+      "replacement_procedure_exists": true,
+      "seq_rpt_now_value": 321699626
+    },
+    "target_rows_sha256": "49dedd3c944fff9fdff7e37d5f8cc783cd31c6c108b864f5c0831c1df79078a2",
+    "target_validation": {
+      "mismatch_count": 0,
+      "new_rows_n_to_y": 100,
+      "old_rows_y_to_n": 100,
+      "rows": 200,
+      "semantic_sha256": "49dedd3c944fff9fdff7e37d5f8cc783cd31c6c108b864f5c0831c1df79078a2",
+      "serial_key_incremented_rows": 200,
+      "version_incremented_rows": 200
+    },
+    "transaction_count_after_commit": 0,
+    "transaction_count_before_commit": 1,
+    "view_sha256": "c6a3ad51a83e68b9fd70c421e5654d221f42d9ba2e62bcecfe30069b9314f5fd",
+    "view_validation": {
+      "active_y_rows": 73,
+      "non_target_schools": 53,
+      "non_target_schools_unchanged": 53,
+      "rows": 73,
+      "semantic_sha256": "c6a3ad51a83e68b9fd70c421e5654d221f42d9ba2e62bcecfe30069b9314f5fd",
+      "target_schools": 20,
+      "target_schools_changed": 20,
+      "target_schools_matching_candidates": 20
+    }
+  },
+  "parameters": {
+    "count": 100,
+    "cycle_end": 117,
+    "cycle_sequence": 2,
+    "cycle_start": 113,
+    "data_source": "TVEDB",
+    "new_rpt_seq": 3887,
+    "patch_id": "IE-20260831-1150626-C2-REPLACE-001",
+    "trx_user_key": "Robot"
+  },
+  "persistent_production_side_effects": true,
+  "preflight": {
+    "receipt": "core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/production-replacement-commit-preflight.json",
+    "sha256": "589eb55eebc2580940642550ad9a325029f64fc16eb634ef6196a160048e6c78",
+    "success": true
+  },
+  "procedure_asset": {
+    "path": "core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql",
+    "sha256": "133fabd918f6b81f5c3d545cc5546d473166fecf42157f97e566090a6243a2f3"
+  },
+  "schema_version": "udb.institutional-evaluation.production-replacement-commit.v1",
+  "success": true,
+  "transaction_outcome": "commit"
+}

@@ -31,7 +31,10 @@ if exist __pycache__ rmdir /s /q __pycache__
 
 echo [打包] 開始打包執行檔...
 echo.
-pyinstaller build_exe.spec --clean --noconfirm
+for /f %%I in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set PACKAGE_TIMESTAMP=%%I
+set "PACKAGE_DIR=dist"
+set "DEPLOY_PATH=\\140.125.180.162\OpenInfo\03.驗證網站\表冊數據異動檢測工具"
+pyinstaller build_exe.spec --clean --noconfirm --distpath "%PACKAGE_DIR%"
 
 if %errorlevel% equ 0 (
     echo.
@@ -39,12 +42,10 @@ if %errorlevel% equ 0 (
     echo [完成] 打包成功！
     echo ========================================
     echo.
-    echo 執行檔位置: dist\UDB_Crawler.exe
+    echo 執行檔位置: %PACKAGE_DIR%\UDB_Crawler.exe
     echo.
     
     REM 設定網路部署路徑
-    set DEPLOY_PATH=\\140.125.180.162\OpenInfo\03.驗證網站\表冊數據異動檢測工具
-    
     echo [部署] 正在部署到網路路徑...
     echo 目標位置: %DEPLOY_PATH%
     echo.
@@ -62,7 +63,7 @@ if %errorlevel% equ 0 (
     
     REM 複製執行檔
     echo [複製] 複製執行檔...
-    copy /Y dist\UDB_Crawler.exe "%DEPLOY_PATH%\UDB_Crawler.exe" >nul
+    copy /Y "%PACKAGE_DIR%\UDB_Crawler.exe" "%DEPLOY_PATH%\UDB_Crawler.exe" >nul
     if %errorlevel% equ 0 (
         echo [完成] 執行檔已複製到網路路徑
     ) else (
@@ -94,15 +95,15 @@ if %errorlevel% equ 0 (
     
     REM 也保留本地副本
     if exist .env (
-        copy .env dist\.env >nul
-        echo [完成] 已自動複製 .env 到 dist 資料夾
+        copy .env "%PACKAGE_DIR%\.env" >nul
+        echo [完成] 已自動複製 .env 到本次封裝資料夾
     )
     
     echo.
     echo ========================================
     echo 部署完成！
     echo ========================================
-    echo 本地位置: dist\UDB_Crawler.exe
+    echo 本地位置: %PACKAGE_DIR%\UDB_Crawler.exe
     echo 網路位置: %DEPLOY_PATH%\UDB_Crawler.exe
     echo.
 ) else (

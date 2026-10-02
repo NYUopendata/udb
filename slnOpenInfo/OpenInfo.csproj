@@ -614,6 +614,7 @@
     <Content Include="Static\public\Images\banner_short-udata.svg" />
     <Content Include="Static\udata\css\all.min.css" />
     <Content Include="Static\udata\css\fontawesome.min.css" />
+    <Content Include="Static\udata\css\ReportList.css" />
     <Content Include="Static\udata\css\Select\bootstrap-select.min.css" />
     <Content Include="Static\udata\css\solid.min.css" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.eot" />

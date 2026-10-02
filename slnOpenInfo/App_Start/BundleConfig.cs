@@ -33,7 +33,7 @@ namespace OpenData
             ///OpenData資訊公開Css樣式
             bundles.Add(new StyleBundle("~/Static/udata/css/OpenDataCss").Include(
                   "~/Static/udata/css/OpenInfoStyle.css",
-                  "~/Static/udata/css/CustomizeBootstrap.css",
+                  "~/Static/public/css/CustomizeBootstrap.css",
                   "~/Static/udata/css/Query.css"
                 ));
             
@@ -66,7 +66,8 @@ namespace OpenData
                       "~/Static/udata/css/fontawesome.min.css",
                       "~/Static/udata/css/regular.min.css",
                       "~/Static/udata/css/brands.min.css",
-                      "~/Static/udata/css/solid.min.css"
+                      "~/Static/udata/css/solid.min.css",
+                      "~/Static/udata/css/ReportList.css"
                       ));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(

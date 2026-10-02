@@ -13,7 +13,7 @@
 }
 @section bodyContent
 {
-    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+    <table class="table table-striped table-bordered table-hover align-middle dataTable no-footer dtr-inline">
         <tr>
             <th>
                 @Html.DisplayNameFor(model => model.Entity.Year)
@@ -49,7 +49,7 @@
                 @Html.DisplayNameFor(model => model.Entity.FINISH_COUNT)
             </th>
             <th>
-                <div class="pull-right">
+                <div class="float-end">
                     @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new FormDataRequest { PageSize = Model.PageSize, PageNumber = Model.PageNumber }, htmlAttributes: new { @class = "btn btn-primary" })
                 </div>
             </th>
@@ -106,14 +106,14 @@
                     @Html.DisplayFor(modelItem => item.FINISH_COUNT)
                 </td>
                 <td>
-                    <div class="pull-right">
+                    <div class="float-end">
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-circle-check'>作業完成</span>", "Close", "Close", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-success" })
                         &nbsp;
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { @class = "btn btn-default" })
+                       , htmlAttributes: new { @class = "btn btn-outline-secondary" })
                         &nbsp;
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
@@ -139,7 +139,7 @@
 
     }
     <div class="dropdown">
-        <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
             @PageSize
             <span class="caret"></span>
         </button>

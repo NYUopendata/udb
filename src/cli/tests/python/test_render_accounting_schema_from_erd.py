@@ -8,11 +8,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[4]
 TOOLS_PATH = REPO_ROOT / "src" / "cli" / "tools" / "acceptance"
 ACCOUNTING_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-accounting-schema-from-erd.py"
+INSTITUTIONAL_EVALUATION_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-institutional-evaluation-schema-from-authority.py"
 QUERYSERVICE_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-queryservice-schema-from-erd.py"
 UNIVERSITY_SEED_SCRIPT_PATH = TOOLS_PATH / "acceptance_db" / "university_seed.py"
 REFERENCE_SEED_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "03-reference-seed.sql"
+CREATE_DATABASE_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "00-create-database.sql"
+CLEAR_REPORT_TABLES_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "04-clear-report-tables.sql"
+VERIFY_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "90-verify.sql"
 ERD_TABLES_DIR = REPO_ROOT / "Docs" / "ERD" / "HEIP_114_PRODUCTION" / "tables"
 ERD_VIEWS_DIR = REPO_ROOT / "Docs" / "ERD" / "HEIP_114_PRODUCTION" / "views"
+INSTITUTIONAL_EVALUATION_LOG_AUTHORITY = REPO_ROOT / "Docs" / "DatabasePatches" / "20260113_sird_institutional_evaluation_cycle3_fix.sql"
 
 
 def load_module_from_path(module_name: str, path: Path):
@@ -127,6 +132,47 @@ class RenderQueryServiceSchemaFromErdTests(unittest.TestCase):
 
             with self.assertRaisesRegex(self.generator.SchemaRenderError, "ERD table document not found"):
                 self.generator.extract_create_table(temp, "SSYS_COMBOBOX_LIST")
+
+
+class RenderInstitutionalEvaluationSchemaFromAuthorityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.generator = load_module_from_path(
+            "render_institutional_evaluation_schema_from_authority",
+            INSTITUTIONAL_EVALUATION_SCRIPT_PATH,
+        )
+
+    def test_gwt_rendered_schema_uses_main_erd_and_governed_log_ddl(self):
+        sql = self.generator.render_schema(ERD_TABLES_DIR, INSTITUTIONAL_EVALUATION_LOG_AUTHORITY)
+
+        self.assertIn("CREATE TABLE [dbo].[SIRD_INSTITUTIONAL_EVALUATION]", sql)
+        self.assertIn("[rpt_seq] INT NOT NULL", sql)
+        self.assertIn("CONSTRAINT [PK_SIRD_INSTITUTIONAL_EVALUATION] PRIMARY KEY ([rpt_seq])", sql)
+        self.assertIn("CREATE TABLE dbo.sird_institutional_evaluation_log", sql)
+        self.assertIn("institutional_evaluation_log_key varchar(12) NOT NULL", sql)
+        self.assertIn("patch_id varchar(50) NOT NULL", sql)
+        self.assertIn("DROP TABLE [dbo].[sird_institutional_evaluation_log]", sql)
+        self.assertIn("DROP TABLE [dbo].[SIRD_INSTITUTIONAL_EVALUATION]", sql)
+
+    def test_gwt_missing_log_authority_fails_fast(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            missing = Path(temp_dir) / "missing.sql"
+            with self.assertRaisesRegex(self.generator.SchemaRenderError, "log authority document not found"):
+                self.generator.render_schema(ERD_TABLES_DIR, missing)
+
+    def test_gwt_container_reset_and_bootstrap_verification_cover_evaluation_tables(self):
+        create_database_sql = CREATE_DATABASE_SQL_PATH.read_text(encoding="utf-8")
+        clear_sql = CLEAR_REPORT_TABLES_SQL_PATH.read_text(encoding="utf-8")
+        verify_sql = VERIFY_SQL_PATH.read_text(encoding="utf-8")
+
+        self.assertIn("COLLATE Chinese_Taiwan_Stroke_CI_AS", create_database_sql)
+        self.assertIn("Chinese_Taiwan_Stroke_CI_AS", verify_sql)
+        self.assertIn("DELETE FROM dbo.sird_institutional_evaluation_log", clear_sql)
+        self.assertIn("DELETE FROM dbo.SIRD_INSTITUTIONAL_EVALUATION", clear_sql)
+        self.assertIn("SIRD_INSTITUTIONAL_EVALUATION", verify_sql)
+        self.assertIn("sird_institutional_evaluation_log", verify_sql)
+        self.assertIn("SIRD_INSTITUTIONAL_EVALUATION is not empty", verify_sql)
+        self.assertIn("sird_institutional_evaluation_log is not empty", verify_sql)
 
 
 class QueryServiceSeedSqlTests(unittest.TestCase):

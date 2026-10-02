@@ -1,0 +1,20 @@
+{
+  "schema_version": "udb.institutional-evaluation.production-read-only-addendum.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "observed_date": "2026-08-31",
+  "mode": "select-only",
+  "database_identity": "db-100/HEIP_114_PRODUCTION",
+  "database_collation": "Chinese_Taiwan_Stroke_CI_AS",
+  "log_table": {
+    "name": "dbo.sird_institutional_evaluation_log",
+    "column_count": 20,
+    "matches_governed_patch_shape": true
+  },
+  "baseline_name_comparison": {
+    "source_universities": 73,
+    "normalization": "Unicode NFKC for replayed baseline NAME only",
+    "matches_after_normalization": 73,
+    "mismatches_after_normalization": 0
+  },
+  "database_side_effects": false
+}

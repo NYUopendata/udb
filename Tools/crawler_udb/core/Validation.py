@@ -91,11 +91,13 @@ class Validation:
         if not os.path.exists(folder):
             return []
         
-        csv_files = [
-            os.path.join(folder, f) 
-            for f in os.listdir(folder) 
-            if f.endswith('.csv') and '資訊公開各表冊數據異動檢測結果' in f
-        ]
+        csv_files = []
+        for root, _, filenames in os.walk(folder):
+            csv_files.extend(
+                os.path.join(root, filename)
+                for filename in filenames
+                if filename.endswith('.csv') and '資訊公開各表冊數據異動檢測結果' in filename
+            )
         
         # 按修改時間排序（舊到新）
         csv_files.sort(key=lambda x: os.path.getmtime(x))

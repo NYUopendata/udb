@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "database_rows": 365,
+    "expected_rows": 365,
+    "path": "external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx",
+    "semantic_sha256": "8ccd5757753b7692b8439cb1439165d3bcdcfe07a86f8f3ffc758679d4365ffb",
+    "sha256": "1b1a2418cc77ee0fe534371669a48b21d34eee19301836c5631707fc871b6220"
+  },
+  "container": "accounting-import-mssql",
+  "database_identity": {
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "database": "IPWEB_ACCOUNTING_IT",
+    "product_version": "16.0.4250.1",
+    "server": "d6b6c3f9d804"
+  },
+  "database_stats": {
+    "active": 365,
+    "inactive": 100,
+    "log": 0,
+    "max_rpt": 464,
+    "min_rpt": 0,
+    "sequence": 100,
+    "total": 465,
+    "universities": 73
+  },
+  "environment": "Test",
+  "inserted": {
+    "database_rows": 100,
+    "expected_rows": 100,
+    "rpt_seq_end": 464,
+    "rpt_seq_start": 365,
+    "semantic_sha256": "8f5aa7f7cb70a2b910b527538f2095e421bf183424d13ef6d38ed9eebf82bb54"
+  },
+  "mismatches": [],
+  "schema": "udb.institutional-evaluation.container-mssql-acceptance.v1",
+  "source": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "rows": 100,
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae"
+  },
+  "success": true
+}

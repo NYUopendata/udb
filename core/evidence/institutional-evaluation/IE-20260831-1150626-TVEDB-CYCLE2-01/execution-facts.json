@@ -1,0 +1,380 @@
+{
+  "schema_version": "udb.institutional-evaluation.evidence-manifest.v2",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "status": "in-progress",
+  "current_gate": "G6-evidence-review-required",
+  "owner": "OpenData",
+  "created_at": "2026-08-31T12:03:50+08:00",
+  "source": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx",
+    "mounted_source": "OpenInfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx",
+    "size_bytes": 17425,
+    "sha256": "16edcf1b48afad0066c2a78738fb14d89bce0603e560d6bd3bfd1b3e85ab4fc1",
+    "provider": "台評會（依來源檔名）",
+    "provided_at": "2026-08-28（依來源目錄名稱）",
+    "approval_status": "requesting-user-approved-for-preflight",
+    "git_tracking": "untracked-external-input"
+  },
+  "supporting_sources": [
+    {
+      "role": "original-four-sheet-workbook",
+      "path": "external/import/校務評鑑/115.08.28提供/原始/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx",
+      "size_bytes": 38518,
+      "sha256": "5ce37a21e831dd3abbb586b7012b6eee7837feb522ae2ce7da1e44347c85e82b"
+    },
+    {
+      "role": "provider-format-document",
+      "path": "external/import/校務評鑑/115.08.28提供/原始/114學年度技專校院評鑑結果統計表(格式).docx",
+      "size_bytes": 22876,
+      "sha256": "8bb4bf7cad6b5c740a1c20fbc759a0373276705b4a8c5851024a10fd9beef2aa"
+    }
+  ],
+  "repository": {
+    "branch": "master",
+    "commit": "ab022d227d3343f18eb6d928cacd80e7dce6658e",
+    "runtime_code_dirty": true,
+    "dirty_scopes": [
+      "institutional-evaluation governance documents from the preceding evidence/workflow task",
+      "institutional-evaluation profile, tests, resolver and operation assets prepared for this batch",
+      "external/import untracked source inputs",
+      "pre-existing view/architect untracked projections"
+    ],
+    "implementation_snapshot": {
+      "contract_sha256": "7a137502169815970ad7292cc72a6bdd28f51ee3e614001c9b077ee727c64741",
+      "contract_narrative_sha256": "6b81f997a7a7efe114528836e44c72176e6b04b36fce773451daebedaeb80b31",
+      "contract_changelog_sha256": "e393aa98fc06f7bfd39c9955555319ca19a034352579ea8a4ff8dbae0eae7d57",
+      "request_contract_sha256": "27a1d367480f88c0556cdb7769d4c1f03eeea56d8ff1e9384001f27f55a3e102",
+      "command_sha256": "a77c5be852eb712a44eafb7ab74c910f5fd4927a40da28f93c4491a586ad68e3",
+      "profile_definition_sha256": "63c0d2d706106d6bc7188c5939a079e14ad0bd9b7e736c0a836d6a11e9f858e7",
+      "pipeline_sha256": "bd70226c80ce6f1879976c58a7eb0e07594deb4904f869dcf825c6269ff8bc06",
+      "university_query_sha256": "edae257e34ce423b9d9321ddb68d0003a2f6ca9e0b3ac89d9290457be935c7c7",
+      "functional_tests_sha256": "bb58475373a535191595ef04520bc13646cd9419d2a442f1b43c2fd76ff35efc",
+      "university_lookup_tests_sha256": "0b3200f6c3cf7f6b3062d8418d6dcc2612a9027f498e6f26c93d403077f1fda3",
+      "transformation_script_sha256": "a35e87f678c8803ff4bf4acc2ae364aa82c321fdeb1fc21fb0e5d23c8d106d35",
+      "replacement_procedure_candidate_sha256": "133fabd918f6b81f5c3d545cc5546d473166fecf42157f97e566090a6243a2f3",
+      "replacement_procedure_executable_body_sha256": "7a84a87c5f7b59e80f53a556e076b15f1b5a9905e072a387328981e58b4c7570",
+      "view_candidate_sha256": "6b8445ba0ba0a647d1500561cfe08555aa1d66a77e7a177a380ddde3d7be88bf",
+      "governed_view_ddl_sha256": "56616102b2251beb298c37f8eb676443a9d34397ee301d93bb2b783087ed129f",
+      "production_cli_binary_sha256": "bd5dcf5f69d734bf6b396bb9468587079da7c19db4863c577e3bd60e5909184f",
+      "workflow_sha256": "398293deaac05d7bd15be5b8f599d9ed520515d2ea4bcefd098126c4f7e80af9",
+      "test_design_sha256": "5e6f66191c4235344edd2c92354a8f6397bd3f7fc047b739c5e65a9ead9d6ea3",
+      "lessons_learned_sha256": "815356d9b0fb964694c2c507622f0633eef3138664d5f3563f0161770d6549ae",
+      "database_operations_readme_sha256": "1c5ddba691afe4ebd8620943dc9bf1138323fd65e4cb1744afd5aaa2655475ff",
+      "audit_spec_sha256": "caaab27376f34574be4d3647a39fac96a17f5328620f6278d5be387b8ecade04",
+      "accounting_test_db_contract_sha256": "825d7619d000698d1c1271ab4d8cb1609e2a00b26b4a954ab6b7e6a34898def6",
+      "container_python_tests_sha256": "d7d760f05301d9c07f666a172ed0b6c2282a4b65c7bc6db5d83ea6ef7b9ce7b2",
+      "container_verifier_sha256": "2e0c5036caeae0162b64d5e9d1725bb8e7ae209283e294726ba4be461268449a",
+      "replacement_preview_runner_sha256": "5feb70c3e4209416fc09fac9c835940af969dd3b30703eec9adb4aa195b01c43",
+      "replacement_preview_request_sha256": "ab218044741793042b8b415ce96b7a57adb21efd923f78fc24fbfc5fa008374f",
+      "replacement_preview_preflight_sha256": "8f4796a320e83f97f3a4690d5206f5309fdac32f8149c71bd45431f9a1615158",
+      "replacement_rollback_preview_sha256": "ccc120cffc5898357939aa10988135c2c0c95e9827e16a418db6f56ffb7ef093",
+      "replacement_commit_request_sha256": "45b23ea150da4c063124d83ec436a111bc6f3f2dadcb281929ee64cf7bd6f4da",
+      "replacement_commit_authorization_snapshot_sha256": "11df78a5f8f77f909b6233b7ac79bb627e15e6515d27c97bdc2d169455749c84",
+      "replacement_operation_runner_sha256": "49d570851648a8364c2876ec8d52a89fff4ceaceae503bb38d2e1fbd105b0163",
+      "replacement_commit_preflight_sha256": "589eb55eebc2580940642550ad9a325029f64fc16eb634ef6196a160048e6c78",
+      "replacement_commit_receipt_sha256": "f6d84891d813fc03d9a8eb604265f3e1c492b38d0506dd33b1355c9aecf43f17",
+      "replacement_post_commit_verification_sha256": "0f9f16920fe98aef5250edba262b37299fe1542553bb97cd5f38eb22dd8281d7",
+      "replacement_runner_test_receipt_sha256": "46e06c27e2eed899a80f525acf6bfc396b59a4f7600ac5840e7b3863e17b8ba6"
+    }
+  },
+  "environment": {
+    "docker_test_database_identity": "docker:accounting-import-mssql/IPWEB_ACCOUNTING_IT",
+    "production_database_identity": "db-100/HEIP_114_PRODUCTION",
+    "connection_secret_recorded": false,
+    "mount": {
+      "source": "//140.125.180.162/OpenInfo",
+      "target": "/home/cys/mnt/openinfo",
+      "type": "cifs",
+      "version": "3.1.1",
+      "verified_readable": true
+    }
+  },
+  "expectations": {
+    "source_school_rows": 73,
+    "cycle_sequence": 2,
+    "cycle_start": 113,
+    "cycle_end": 117,
+    "data_source": "TVEDB",
+    "categories": [
+      "校務治理與發展策略",
+      "教師教學品質之確保與支援",
+      "學生學習品質之確保與成效提升",
+      "自我改善與精進",
+      "備註"
+    ],
+    "candidate_full_snapshot_rows": 365,
+    "candidate_changed_school_rows": 100,
+    "formal_target_rows": 100,
+    "target_strategy": "replace-only-changed-business-keys",
+    "cli_profile": "tvedb-cycle2-1150626",
+    "contract_version": "0.7.0",
+    "derived_import": {
+      "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+      "size_bytes": 9217,
+      "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae",
+      "rows": 100,
+      "deterministic_rerun_byte_parity": true
+    }
+  },
+  "approvals": [
+    {
+      "gate": "G0",
+      "decision": "approved-for-preflight",
+      "approved_by": "requesting-user",
+      "approved_at": "2026-08-31T12:03:50+08:00",
+      "scope": "the exact 115.08.28 OpenInfo workbook selected in the request; no database mutation"
+    },
+    {
+      "gate": "G1",
+      "decision": "approved-for-docker-test-and-passed",
+      "approved_by": "requesting-user",
+      "approved_at": "2026-08-31",
+      "scope": "complete disposable Docker Test MSSQL acceptance before asking about the production database"
+    },
+    {
+      "gate": "G2",
+      "decision": "approved-and-executed-pass",
+      "approved_by": "requesting-user",
+      "approved_at": "2026-08-31",
+      "scope": "insert exactly 100 ACTIVE=N candidate rows into db-100/HEIP_114_PRODUCTION",
+      "initial_blocker": "the insert would immediately expand the live unfiltered View from 73 to 93 rows",
+      "resolution": "the separately approved View safety filter was deployed and verified before G2 resumed",
+      "receipt": "production-g2-mssql-receipt.json"
+    },
+    {
+      "gate": "G4-view-safety-early",
+      "decision": "approved-and-executed-pass",
+      "approved_by": "requesting-user",
+      "approved_at": "2026-08-31",
+      "scope": "add only IE.active='Y' to the production TVEDB cycle-2 View, rollback-preview first, then commit only if the 73-row semantic output remains unchanged",
+      "does_not_authorize": "activation, old-row deactivation, replacement procedure deployment or execution, or audit backfill",
+      "receipt": "production-view-deployment.json"
+    },
+    {
+      "gate": "G3-G4-production-replacement-preview",
+      "decision": "approved-executed-pass-rolled-back",
+      "approved_by": "requesting-user",
+      "approved_at": "2026-09-01",
+      "authorization_phrase": "開始",
+      "scope": "create or alter the governed replacement procedure and execute the complete 100-new/100-old/200-audit operation inside one production transaction, validate it, then roll back the entire transaction",
+      "does_not_authorize": "formal replacement commit, persistent procedure deployment, audit backfill, or repository commit/push",
+      "receipt": "production-replacement-rollback-preview.json"
+    },
+    {
+      "gate": "G3-G4-production-replacement-commit",
+      "decision": "approved-executed-pass",
+      "approved_by": "requesting-user",
+      "approved_at": "2026-09-01T09:15:16+08:00",
+      "authorization_phrase": "正式切換",
+      "scope": "persist the governed replacement procedure and atomically commit 100 new activations, 100 old deactivations and 200 Update audit preimages, followed by new-connection verification",
+      "executed_at": "2026-09-01T09:21:05+08:00",
+      "receipt": "production-replacement-commit.json",
+      "post_commit_verification": "production-replacement-post-commit-verification.json"
+    }
+  ],
+  "receipts": {
+    "mount": "verified",
+    "source_snapshot_byte_parity": true,
+    "source_profile": "source-profile.json",
+    "transformation": "transformation-receipt.json",
+    "tests": [
+      "test-red-receipt.json",
+      "test-receipt.json",
+      "g1-container-test-receipt.json"
+    ],
+    "build": [
+      "build-receipt.json",
+      "g1-container-build-receipt.json"
+    ],
+    "schema_preflight": "db-preflight.json",
+    "duplicate_preflight": "db-preflight.json",
+    "audit_preflight": "db-preflight.json",
+    "view_preflight": "db-preflight.json",
+    "json_prewrite": "json-prewrite.json",
+    "json_prewrite_verification": "json-prewrite-verification.json",
+    "production_schema_addendum": "production-read-only-schema-addendum.json",
+    "g1_request_superseded": "g1-request.json",
+    "g1_container": {
+      "baseline_seed": "container-baseline-seed.json",
+      "run_1_mssql": "container-run-1-mssql-receipt.json",
+      "run_1_new_connection_verification": "container-run-1-mssql-verification.json",
+      "run_1_replacement_rollback": "container-run-1-replacement-rollback.json",
+      "run_2_mssql": "container-run-2-mssql-receipt.json",
+      "run_2_new_connection_verification": "container-run-2-mssql-verification.json",
+      "run_2_replacement_rollback": "container-run-2-replacement-rollback.json",
+      "cleanup": "container-cleanup-verification.json",
+      "teardown": "container-teardown-verification.json",
+      "failures_and_recovery": "container-failures-and-recovery.json",
+      "acceptance": "container-g1-acceptance.json"
+    },
+    "g2_request": "g2-request.json",
+    "g2_pre_execution_read_only": "g2-pre-execution-read-only.json",
+    "view_rollback_preview": "production-view-rollback-preview.json",
+    "view_deployment": "production-view-deployment.json",
+    "g2_pre_execution_after_view": "g2-pre-execution-after-view.json",
+    "replacement_procedure_candidate": "core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql",
+    "view_ddl_candidate": "view-active-filter.candidate.sql",
+    "governed_view_ddl": "core/operations/database/institutional-evaluation/20260831_opendata_moe_institutional_evaluation_tvedb_cycle2_report_view_active_filter.sql",
+    "production_mssql_import": "production-g2-mssql-receipt.json",
+    "production_post_commit_new_connection": "production-g2-new-connection-verification.json",
+    "production_current_state_after_g2": "production-current-state-after-g2.json",
+    "replacement_preview_request": "g3-g4-replacement-preview-request.json",
+    "replacement_preview_preflight": "production-replacement-preview-preflight.json",
+    "replacement_rollback_preview": "production-replacement-rollback-preview.json",
+    "replacement_commit_request": "g3-g4-replacement-commit-request.json",
+    "replacement_commit_authorization_snapshot": "g3-g4-replacement-commit-authorization.json",
+    "replacement_commit_preflight": "production-replacement-commit-preflight.json",
+    "replacement_commit": "production-replacement-commit.json",
+    "replacement_post_commit_verification": "production-replacement-post-commit-verification.json",
+    "replacement_runner_tests": "production-replacement-runner-test-receipt.json",
+    "github_code_review_arbitration": "github-code-review-arbitration.json",
+    "replacement_operation_runner": "core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py",
+    "next_gate_request": null,
+    "next_gate": "G6-evidence-review-required",
+    "activation": "production-replacement-commit.json",
+    "deactivation": "production-replacement-commit.json",
+    "backfill": "not-required-for-this-batch"
+  },
+  "facts": {
+    "container_g1": {
+      "rerun_count": 2,
+      "baseline_rows_per_run": 365,
+      "inserted_rows_per_run": 100,
+      "replacement_preview_audit_rows_per_run": 200,
+      "semantic_parity": true,
+      "final_main_rows": 0,
+      "final_log_rows": 0,
+      "final_sequence_now_value": 0,
+      "removed_after_acceptance": true
+    },
+    "production": {
+      "current_observed_at": "2026-09-01T09:21:51+08:00",
+      "view_ddl_commits": 1,
+      "candidate_rows_inserted": 100,
+      "candidate_rpt_seq_start": 3887,
+      "candidate_rpt_seq_end": 3986,
+      "current_observed_main_rows": 1848,
+      "current_observed_active_rows": 365,
+      "current_observed_inactive_rows": 100,
+      "current_observed_view_rows": 73,
+      "current_observed_log_rows": 220,
+      "current_observed_candidate_active_n": 0,
+      "current_observed_candidate_active_y": 100,
+      "current_observed_old_target_active_y": 0,
+      "current_observed_old_target_active_n": 100,
+      "current_observed_max_rpt_seq": 3986,
+      "current_observed_seq_rpt_now_value": 321699626,
+      "replacement_procedure_currently_exists": true,
+      "view_contains_active_y_filter": true,
+      "current_observed_view_semantic_sha256": "c6a3ad51a83e68b9fd70c421e5654d221f42d9ba2e62bcecfe30069b9314f5fd",
+      "replacement_rollback_preview": {
+        "executed_at": "2026-09-01T09:04:17+08:00",
+        "new_rows_n_to_y_inside_transaction": 100,
+        "old_rows_y_to_n_inside_transaction": 100,
+        "audit_preimages_inside_transaction": 200,
+        "view_rows_inside_transaction": 73,
+        "target_view_schools_changed_and_matching_source": 20,
+        "non_target_view_schools_unchanged": 53,
+        "transaction_outcome": "rollback",
+        "new_connection_state_equals_before": true,
+        "replacement_procedure_persisted": false,
+        "persistent_production_side_effects": false
+      },
+      "formal_replacement": {
+        "executed_at": "2026-09-01T09:21:05+08:00",
+        "authorization_phrase": "正式切換",
+        "patch_id": "IE-20260831-1150626-C2-REPLACE-001",
+        "new_rows_n_to_y": 100,
+        "old_rows_y_to_n": 100,
+        "audit_preimages_added": 200,
+        "audit_preimages_exact": 200,
+        "view_rows_after_commit": 73,
+        "target_view_schools_matching_new_source": 20,
+        "non_target_view_schools_unchanged_during_commit": 53,
+        "replacement_procedure_persisted": true,
+        "procedure_canonical_matches_asset": true,
+        "transaction_count_before_commit": 1,
+        "transaction_count_after_commit": 0,
+        "post_commit_new_connection_verifications": 2,
+        "transaction_outcome": "commit",
+        "success": true
+      },
+      "activation_rows": 100,
+      "deactivation_rows": 100,
+      "replacement_audit_rows": 200,
+      "backfill_rows": 0
+    }
+  },
+  "failures_and_rollbacks": [
+    {
+      "phase": "test-first-red",
+      "result": "expected failure before implementation",
+      "receipt": "test-red-receipt.json",
+      "database_side_effects": false
+    },
+    {
+      "phase": "deterministic transformation validation",
+      "result": "initial XLSX rerun hashes differed because Open XML modified timestamp was not normalized; generator was corrected and subsequent byte hashes matched",
+      "database_side_effects": false
+    },
+    {
+      "phase": "post-JSON read-only query",
+      "result": "first aggregate query used nonexistent SYS_SEQ.seq_id; corrected to ERD-backed SYS_SEQ.ID",
+      "database_side_effects": false
+    },
+    {
+      "phase": "Docker Test MSSQL acceptance",
+      "result": "initial name, SQL parse, preview marker and connection-selection failures were corrected; two complete runs then passed",
+      "receipt": "container-failures-and-recovery.json",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "G2 production pre-execution",
+      "result": "stopped before write because the unfiltered live View would change from 73 to 93 rows",
+      "receipt": "g2-pre-execution-read-only.json",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "production View deployment first attempt",
+      "result": "stopped before commit because pymssql implicit transaction plus explicit BEGIN produced transaction count 2; rollback and a new-connection check restored and confirmed the original definition and 73-row output",
+      "receipt": "production-view-deployment.json",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "G2 post-commit name verification first attempt",
+      "result": "pymssql client decoding produced a false-negative for the CP950 VARCHAR NAME column; server-side NVARCHAR conversion and raw CP950 byte comparison then proved all 100 names exact",
+      "receipt": "production-g2-new-connection-verification.json",
+      "additional_database_side_effects": false
+    },
+    {
+      "phase": "production replacement preview preflight first evaluation",
+      "result": "the exact shared SEQ_RPT value was initially treated as fixed; the check was re-evaluated because replacement allocates no key, while all target-table, log and View invariants matched",
+      "receipt": "production-replacement-preview-preflight.json",
+      "production_database_side_effects": false
+    },
+    {
+      "phase": "production replacement preview first transaction attempt",
+      "result": "stopped before procedure execution because SQL Server stored CREATE OR ALTER PROCEDURE as CREATE   PROCEDURE; the transaction rolled back, canonical definition hashes were equal, and the subsequent canonical comparison preview passed",
+      "receipt": "production-replacement-rollback-preview.json",
+      "production_database_side_effects": false
+    }
+  ],
+  "limitations": [
+    "The selected workbook is a wide public report; the CLI consumes only the deterministic seven-column derivative whose provenance and hashes are recorded in transformation-receipt.json.",
+    "The source files and derived workbook remain under untracked external/import; their authority depends on the recorded hashes until a human approves a repository tracking decision.",
+    "The target database has no trigger on SIRD_INSTITUTIONAL_EVALUATION; activation and deactivation require explicit atomic audit SQL.",
+    "The governed TVEDB cycle-2 View filter, G2 candidate insert and G3-G4 atomic production replacement have completed. The current state is based on the 2026-09-01T09:21:51+08:00 new-connection verification and can drift after that observation time.",
+    "The replacement stored procedure is now persisted in production and the formal PatchId already contains 200 audit rows; reusing the same PatchId is prohibited and rejected by the procedure.",
+    "SQL Server normalizes the stored CREATE OR ALTER PROCEDURE header; deployment verification must preserve raw definition hashes but use a governed canonical comparison for this header-only transformation.",
+    "The rows identified by RPT_SEQ 3887 through 3986 are now the active published replacement; the paired former active rows are retained as inactive history.",
+    "Raw pymssql reads of the VARCHAR NAME column are not authoritative text verification under code page 950; use server-side NVARCHAR conversion plus CP950 byte comparison.",
+    "The production runner was hardened after formal execution by PR 316 review commit d65814d7a. The executed runner hash remains 49d570851648a8364c2876ec8d52a89fff4ceaceae503bb38d2e1fbd105b0163; github-code-review-arbitration.json records the reviewed hash and proves the formal production receipts were not rewritten.",
+    "aagp-audit governance status could not run because 治理/state.json is absent and its failure path uses datetime.UTC unavailable in the installed Python.",
+    "G6 human evidence review and the repository tracking decision for external source files remain pending; database publication itself is complete."
+  ],
+  "review": {
+    "reviewed_by": "尚待確認",
+    "reviewed_at": "尚待確認",
+    "decision": "pending"
+  }
+}

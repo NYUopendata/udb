@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.103.0
+- Version: 1.104.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
   - 1.101.0 / 2026-10-02: STUDB dropout0.3.0 moves typed-source year invariant to Rules and adds Shape key capacity plus checked allocator before fill.
@@ -53,6 +54,14 @@ Document metadata:
   - 1.53.0 / 2026-05-20: Added shared acceptance DB bootstrap contract and school17 acceptance DB dependency inventory bindings from the pilot findings.
   - 1.52.1 / 2026-05-20: Synced 校17 teacher-teaching-ratio import contract options with CLI behavior and bound additional quality guards required by the shared SOP.
   - 1.52.0 / 2026-05-20: Added 校17 school teacher-teaching-ratio import and dual-table persistence contracts.
+  - Master branch history (original branch-local versions; retained, not renumbered):
+    - 1.57.0 / 2026-09-01：新增 production 原子替換的全交易 rollback preview、新連線回復驗證、可恢復的 commit receipt、共享 sequence 判讀及 SQL Server stored procedure definition canonical 比對規則。
+    - 1.56.0 / 2026-08-31：新增 production View 明示單一交易、rollback／commit 新連線 parity，以及 code page 950 `VARCHAR` 的 Unicode＋raw bytes 雙重驗證規則。
+    - 1.55.0 / 2026-08-31：新增 G2 production candidate 的 live View 隔離前置條件；`ACTIVE=N` 寫入若仍會改變查詢輸出，必須在寫入前停止。
+    - 1.54.0 / 2026-08-31：將校務評鑑正式寫入前置條件收斂為 Docker Test MSSQL 兩輪實寫、替換 rollback、清場與 teardown，並把 production 寫入移至獨立 G2。
+    - 1.53.0 / 2026-08-31：新增 `tvedb-cycle2-1150626` 校務評鑑 profile、20 校 × 5 項差異批次規則，以及唯一啟用非舊校的學校查詢契約。
+    - 1.52.1 / 2026-07-14：釐清校務評鑑的學校查詢應先正規化，再由 `UniversityQueryService` 精確解析，並移除錯誤的查詢策略選項。
+    - 1.52.0 / 2026-07-13：新增校務評鑑 CLI 匯入契約、敘事連結、既有功能等價規則與驗收條件；驗收完成狀態尚待確認。
   - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
   - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
   - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
@@ -458,6 +467,70 @@ Change type: initial contract baseline.
 - Added dual-table persistence contract for 校17.
 - Captured ERD-backed column order and the `trx_user` name-mapping correction required by CLI SqlBulkCopy.
 - Bound semantic details to `narratives/school-teacher-teaching-ratio-persistence.md`.
+
+<!-- Master branch history retained independently of student branch version numbering. -->
+## evaluation.institutional_evaluation.import
+
+### 0.7.0 - 2026-09-01
+
+變更類型：向後相容的 production replacement gate 強化。
+
+- G3／G4 正式 commit 前，受治理 SP DDL 與 100 筆新啟用、100 筆舊停用、200 筆 audit 必須在同一 production 明示交易完成 rollback preview。
+- preview 交易內須證明 View 維持 73 列、20 個目標校符合新來源、53 個非目標校不變；回滾後同連線與新連線均須完全回復，且 SP 不得持久化。
+- SQL Server stored definition 驗證保留 raw hash，canonical 比對只容許 `CREATE OR ALTER PROCEDURE` header 的伺服器正規化；其他差異一律停止。
+- replacement 不配置新序號，共用 `SEQ_RPT` 漂移只作環境觀察，不得取代目標列、業務鍵、audit、View 與 transaction count 驗收。
+- SQL `COMMIT` 成功後須立即保存「已提交、待驗證」receipt；後續新連線驗證失敗必須保留 `transaction_outcome=commit` 與交易內 hash，讓獨立 `verify` 可接續確認，不得改寫為未區分交易結果的一般失敗。
+- `IE-20260831-1150626-TVEDB-CYCLE2-01` 已依「正式切換」核准完成 G3／G4 commit；操作器固定分離 preflight／commit／verify，正式結果為 100／100／200、View 73 列，並由獨立 process 新連線驗證。
+
+### 0.6.0 - 2026-08-31
+
+變更類型：向後相容的 production 交易與驗收強化。
+
+- View 安全 DDL 必須獨立核准、先交易 `ROLLBACK` 預演，再於 `@@TRANCOUNT=1` 的單一明示交易提交，並以新連線驗證 definition 與輸出語意 parity。
+- G2 提交後須以新連線驗證 100 筆來源順序、連續序號、aggregate 與 View 隔離。
+- code page 950 `VARCHAR` 中文欄位必須同時通過 SQL Server 端 Unicode 轉換及原始 CP950 bytes 比對；不得只依 client 直接解碼。
+- `IE-20260831-1150626-TVEDB-CYCLE2-01` 已完成 View 部署與 G2：候選 100 筆皆為 `ACTIVE=N`，`RPT_SEQ=3887–3986`，既有 active 365、log 20 與 View 73 列不變。
+
+### 0.5.0 - 2026-08-31
+
+變更類型：向後相容的 production 安全 gate 強化。
+
+- G2 前必須以純 SELECT 證明 `ACTIVE=N` 候選寫入不會改變 live View 輸出。
+- 若 View 未篩選有效列且候選 insert 會增加輸出群組，必須在 production 寫入前停止，另取 View DDL 決定。
+- `IE-20260831-1150626-TVEDB-CYCLE2-01` 當時實證現行 View 會由 73 列變為 93 列，因此第一次 G2 雖獲核准仍在寫入前停止，production 副作用為 0。
+
+### 0.4.0 - 2026-08-31
+
+變更類型：向後相容的驗收與治理 gate 強化。
+
+- 將 G1 定義為 Docker SQL Server `Test` profile 的隔離 MSSQL 寫入驗收，不得以 JSON artifact 或一般測試取代。
+- G1 必須建立 365 筆舊有效基準、實寫 100 筆 `ACTIVE=N`、逐列比對、執行替換交易的 `ROLLBACK` 預覽、清除並完整重跑第二次。
+- 正式資料庫候選列寫入改由獨立 G2 決定；G1 完成不得推定 G2 已核准。
+
+### 0.3.0 - 2026-08-31
+
+變更類型：向後相容的來源 profile 擴充。
+
+- 新增 `--profile`，未指定時維持 `hedb-cycle3-114h2` 的既有行為。
+- 新增 `tvedb-cycle2-1150626`：第二週期、113–117、`TVEDB`、20 校、每校五項，共 100 列。
+- 綁定 69 筆「通過」、11 筆「有條件通過」與 20 筆 `-` 備註的來源分布。
+- 校務評鑑學校查詢改為精確校碼、`ACTIVE='Y'`、非舊校且恰為單筆；零筆或多筆都不得建立寫入計畫。
+- 將本批來源與唯讀資料庫 preflight 連結至 `IE-20260831-1150626-TVEDB-CYCLE2-01`；production MSSQL、發布及 View 修正仍受 G2–G4 管制。
+
+### 0.2.0 - 2026-07-14
+
+變更類型：契約修正。
+
+- 以單一 `UniversityQueryService` 邊界取代錯誤的 `legacy|dapper` 查詢選項。
+- 明定學校代碼須先正規化為四碼，再執行精確的參數化查詢；移除無佐證的啟用學校敘述。
+
+### 0.1.0 - 2026-07-13
+
+變更類型：初始遷移契約。
+
+- 新增高等教育第三週期校務評鑑 CLI 匯入契約。
+- 定義既有七欄來源配置、每校兩筆分類資料、學校查詢、`HEDB` 資料來源不變條件、目標預設值及 `SEQ_RPT` 配置。
+- 將 JSON 無資料庫副作用的驗收條件與 20 筆 MSSQL 等價性驗收條件連結至 `narratives/institutional-evaluation.md`；來源活頁簿與驗收證據尚待確認。
 
 ## accounting.cli_runtime.environment
 
@@ -903,6 +976,14 @@ Change type: initial contract baseline.
 
 ## accounting.test_db.bootstrap
 
+### 1.5.0 - 2026-08-31
+
+Change type: minor, backward compatible.
+
+- Added ERD-backed `SIRD_INSTITUTIONAL_EVALUATION` and governed log-table schema to the Docker MSSQL test database.
+- Added deterministic TVEDB cycle-2 baseline seed, source-to-MSSQL verification, replacement rollback preview, cleanup, and two-run acceptance requirements.
+- Kept all container mutations isolated from production and required explicit container/database identity receipts.
+
 ### 1.4.2 - 2026-04-30
 
 Change type: patch, backward compatible.
@@ -1258,3 +1339,19 @@ Source program名稱保留於Rules、fixed-code target對應歸Shape；原numeri
 ### student.studb_suspension_status.import 0.3.0 / 2026-10-02
 
 保原signed strict parser／sharedreadonlyHEIP／1:1flatten八counts，最小Yearrole、真capacity與checkedsequence修正。
+
+<!-- Master branch history retained independently of student branch version numbering. -->
+- `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/qa-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/worklog.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/handoff.md` - 1.0.0, implemented, 2026-04-23.
+
+## 參考來源
+
+- [校務評鑑匯入契約](institutional-evaluation.contract.yaml)：版本 0.1.0 至 0.7.0 的契約來源。
+- [校務評鑑匯入敘事](narratives/institutional-evaluation.md)：驗收條件連結。
+- [校務評鑑測試設計](../evaluation-institutional-evaluation/test-design.md)：驗證範圍與操作程序。
+- [本次技專第二週期 evidence](../../../../core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/README.md)：來源、差異、G1 Docker MSSQL、第一次 G2 安全停止、View 部署及其後 G2 新連線驗收的完整紀錄。

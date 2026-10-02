@@ -1,0 +1,96 @@
+{
+  "schema_version": "udb.institutional-evaluation.evidence-manifest.v2",
+  "evidence_id": "<IE-YYYYMMDD-SOURCE-SEQUENCE>",
+  "status": "in-progress",
+  "current_gate": "G0-pending",
+  "owner": "OpenData",
+  "created_at": "<ISO-8601 with timezone>",
+  "source": {
+    "path": "<repo-relative external/import path>",
+    "size_bytes": null,
+    "sha256": "<sha256>",
+    "provider": "<source organization>",
+    "provided_at": "<ISO-8601 or 尚待確認>",
+    "approval_status": "尚待確認"
+  },
+  "repository": {
+    "branch": "<branch>",
+    "commit": "<full git sha>",
+    "dirty_paths": []
+  },
+  "environment": {
+    "docker_test_database_identity": "docker:accounting-import-mssql/IPWEB_ACCOUNTING_IT",
+    "production_database_identity": "<non-secret logical identity>",
+    "connection_secret_recorded": false
+  },
+  "expectations": {
+    "source_rows": null,
+    "universities": null,
+    "cycle_sequence": null,
+    "cycle_start": null,
+    "cycle_end": null,
+    "data_source": "HEDB"
+  },
+  "approvals": [
+    {
+      "gate": "G0",
+      "decision": "pending",
+      "approved_by": "尚待確認",
+      "approved_at": "尚待確認",
+      "scope": "source version and hash"
+    }
+  ],
+  "receipts": {
+    "tests": [],
+    "build": null,
+    "schema_preflight": null,
+    "duplicate_preflight": null,
+    "audit_preflight": null,
+    "view_preflight": null,
+    "json_prewrite": null,
+    "container_g1": {
+      "baseline_seed": null,
+      "run_1_mssql": null,
+      "run_1_new_connection_verification": null,
+      "run_1_replacement_rollback": null,
+      "cleanup_between_runs": null,
+      "run_2_mssql": null,
+      "run_2_new_connection_verification": null,
+      "run_2_replacement_rollback": null,
+      "final_cleanup": null,
+      "teardown": null,
+      "acceptance": null
+    },
+    "production_g2_mssql_import": null,
+    "production_post_commit_new_connection": null,
+    "activation": null,
+    "deactivation": null,
+    "backfill": null
+  },
+  "facts": {
+    "container_g1": {
+      "rerun_count": 0,
+      "baseline_rows": null,
+      "inserted_rows_per_run": null,
+      "replacement_preview_audit_rows": null,
+      "semantic_parity": null,
+      "removed_after_acceptance": null
+    },
+    "production": {
+      "rpt_seq_start": null,
+      "rpt_seq_end": null,
+      "inserted_rows": null,
+      "active_rows": null,
+      "inactive_rows": null,
+      "audit_rows": null,
+      "view_rows": null
+    }
+  },
+  "failures_and_rollbacks": [],
+  "limitations": [],
+  "review": {
+    "reviewed_by": "尚待確認",
+    "reviewed_at": "尚待確認",
+    "decision": "pending"
+  }
+}

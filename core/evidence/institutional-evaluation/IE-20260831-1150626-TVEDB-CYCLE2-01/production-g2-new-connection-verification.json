@@ -1,0 +1,85 @@
+{
+  "after_snapshot": {
+    "cycle_active_rows": 365,
+    "cycle_inactive_rows": 100,
+    "log_rows": 20,
+    "main_total_rows": 1848,
+    "max_rpt_seq": 3986,
+    "seq_rpt_now_value": 321699598
+  },
+  "before_snapshot": {
+    "cycle_active_rows": 365,
+    "cycle_inactive_rows": 0,
+    "log_rows": 20,
+    "main_total_rows": 1748,
+    "max_rpt_seq": 3886,
+    "seq_rpt_now_value": 321699498
+  },
+  "credential_recorded": false,
+  "database_identity": {
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "collation_code_page": 950,
+    "database": "HEIP_114_PRODUCTION",
+    "product_version": "15.0.4455.2",
+    "server": "db-100",
+    "transaction_count": 0
+  },
+  "environment": "Production",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "inserted": {
+    "active_distribution": {
+      "N": 100
+    },
+    "categories": {
+      "備註": 20,
+      "學生學習品質之確保與成效提升": 20,
+      "教師教學品質之確保與支援": 20,
+      "校務治理與發展策略": 20,
+      "自我改善與精進": 20
+    },
+    "database_rows": 100,
+    "database_semantic_sha256": "7944459f09450a56c777beca3509ec606a8c90a71cbd778cb9b7e973242cb01f",
+    "expected_rows": 100,
+    "expected_semantic_sha256": "7944459f09450a56c777beca3509ec606a8c90a71cbd778cb9b7e973242cb01f",
+    "name_cp950_bytes_database_sha256": "60e7e04c6dd83d0cf2c8e0227f241ded4a312841453e964db68833658b122634",
+    "name_cp950_bytes_exact": true,
+    "name_cp950_bytes_expected_sha256": "60e7e04c6dd83d0cf2c8e0227f241ded4a312841453e964db68833658b122634",
+    "physical_rows_sha256": "b96009a96e7060f02a93aa1e283066b612ec7389ccc9d3e67b628043757d903d",
+    "rpt_seq_contiguous": true,
+    "rpt_seq_end": 3986,
+    "rpt_seq_start": 3887,
+    "trx_date_max": "2026/08/31 17:13:08",
+    "trx_date_min": "2026/08/31 17:13:08",
+    "unique_institutional_evaluation_keys": 100,
+    "universities": 20,
+    "values": {
+      "-": 20,
+      "有條件通過": 11,
+      "通過": 69
+    }
+  },
+  "mismatches": [],
+  "prior_verification_attempt": {
+    "database_mutation_caused": false,
+    "reason": "pymssql client decoded CP950 VARCHAR NAME bytes as single-byte text; all other fields and aggregates passed",
+    "resolution": "SQL Server CONVERT(nvarchar) plus byte-for-byte CP950 hex comparison",
+    "result": "false-negative"
+  },
+  "schema_version": "udb.institutional-evaluation.production-g2-new-connection-verification.v2",
+  "source": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "rows": 100,
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae"
+  },
+  "success": true,
+  "verified_at": "2026-08-31T17:15:46+08:00",
+  "view": {
+    "active_distribution": {
+      "Y": 73
+    },
+    "contains_active_y_filter": true,
+    "definition_sha256": "e523949bd88a74f375ba9a7b3cf792b2affbd94c90a60ba99920bbff5a6435d0",
+    "rows": 73,
+    "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+  }
+}

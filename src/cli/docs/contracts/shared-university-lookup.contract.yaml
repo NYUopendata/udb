@@ -1,12 +1,13 @@
 schema: ipweb.contract.v1
 id: shared.university_lookup
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   status: implemented_lookup_verified_source_replay_pending
   decision_date: '2026-10-02'
   authority: User approved unified UniversityQueryService current-school selection.
 scope:
-  runtime: All callers of IUniversityQueryService in the current migration branch.
+  runtime: Student, accounting and school callers of IUniversityQueryService.GetUniversityKey.
+  integration_boundary: Institutional evaluation from master retains GetUniversityKeyByNormalizedId and its separately approved exact-ID, active, non-old contract; adding a CURRENT-state requirement there requires a separate behavior decision and replay validation.
   key_source: SYS_B_UNIVERSITY.UNIVERSITY_KEY
   state_source: OPENDATA_B_SBRD_UNIVERSITY_MTL.UNIVERSITY_STATE
 rules:

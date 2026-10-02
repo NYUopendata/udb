@@ -31,14 +31,14 @@
 
 
 .btn-bs3 {
-    display: inline-block; /* ���������e�� */
-    font-size: 14px; /* BS3 �w�]�r��j�p */
-    padding: 6px 12px; /* BS3 �w�]����Z */
-    border-radius: 4px; /* BS3 �w�]�ꨤ */
+    display: inline-block; 
+    font-size: 0.875em;
+    padding: 6px 12px; 
+    border-radius: 4px;
     color: #333;
     background-color: #fff;
     border: 1px solid #ccc;
-    width: 80px; /* �۾A�����e�e�� */
+    width: 80px;
 }
 
 .btn-bs3:hover {
@@ -121,7 +121,7 @@ a {
 .card-title {
     margin-top: 0;
     margin-bottom: 0;
-    font-size: 16px;
+    font-size: 1em;
     color: inherit;
 }
 .card-info {
@@ -318,6 +318,109 @@ label {
     .bootstrap-select .bs-actionsbox .actions-btn:hover {
         background-color: #e2e2e2;
         color: #333;
+
+    }
+
+    /* System backend pages (BS5 polish) */
+    .content-wrapper .card.shadow-sm {
+        border-radius: 0.75rem;
+        box-shadow: 0 0.375rem 1rem rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .content-wrapper .card-header.bg-light {
+        background: linear-gradient(180deg, #f8fafc 0%, #eef3f8 100%) !important;
+    }
+
+    .content-wrapper .card-title {
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+    .content-wrapper .table.dataTable {
+        margin-bottom: 0.5rem;
+    }
+
+    .content-wrapper .table.dataTable thead th,
+    .content-wrapper .table.dataTable tbody td,
+    .content-wrapper .table.dataTable tr th {
+        vertical-align: middle;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .content-wrapper .table.dataTable > tbody > tr:hover > td {
+        background-color: #f6fbff;
+    }
+
+    .content-wrapper .table.dataTable tr.success {
+        --bs-table-bg: #edf7ee;
+    }
+
+    .content-wrapper .table.dataTable tr.danger {
+        --bs-table-bg: #fbecee;
+    }
+
+    .content-wrapper .float-end .btn {
+        margin-left: 0.35rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .content-wrapper .btn.btn-primary {
+        background-color: #1f6fb2;
+        border-color: #1f6fb2;
+    }
+
+    .content-wrapper .btn.btn-primary:hover,
+    .content-wrapper .btn.btn-primary:focus {
+        background-color: #195d94;
+        border-color: #195d94;
+    }
+
+    .content-wrapper .btn.btn-outline-secondary {
+        color: #3b556f;
+        border-color: #b8c7d6;
+    }
+
+    .content-wrapper .btn.btn-outline-secondary:hover,
+    .content-wrapper .btn.btn-outline-secondary:focus {
+        color: #233142;
+        background-color: #e9f1f8;
+        border-color: #97aec4;
+    }
+
+    .content-wrapper .card-footer.bg-white {
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
+    }
+
+    .content-wrapper .form-horizontal .row.mb-3 {
+        align-items: center;
+    }
+
+    .content-wrapper .form-horizontal hr {
+        margin: 0.75rem 0 1rem;
+        border-top-color: #d8e2ee;
+        opacity: 0.85;
+    }
+
+    .content-wrapper .submit .btn,
+    .content-wrapper #QueryData.btn {
+        min-width: 2.75rem;
+        padding-inline: 0.8rem;
+    }
+
+    .content-wrapper .card-body .text-sm-end {
+        color: #4a5b6e;
+        font-weight: 600;
+    }
+
+    .content-wrapper .bootstrap-select > .dropdown-toggle {
+        min-height: calc(2.25rem + 2px);
+        border-radius: 0.375rem;
+    }
+
+    .content-wrapper .bootstrap-select .dropdown-menu {
+        border: 1px solid #d2deea;
+        box-shadow: 0 0.4rem 1.1rem rgba(18, 37, 63, 0.12);
     }
 
     .bootstrap-select .bs-actionsbox .actions-btn:active {
@@ -341,11 +444,11 @@ b, strong {
 }
 
 .card-body .card-title strong {
-    font-size: 30px;
+    font-size: 1.875em;
     font-weight: 700; /* 粗體 */
 }
 
-.fs-3 { font-size: 1.5rem !important; }
+.fs-3 { font-size: 1.5em !important; }
 
 
 /* 導覽列間距調整：縮小 navbar-nav 與 nav-item 的 padding/margin，適用於小螢幕 */

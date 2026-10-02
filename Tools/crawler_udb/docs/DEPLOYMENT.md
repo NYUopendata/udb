@@ -358,6 +358,10 @@ pause
 
 ### 使用 PyInstaller 打包
 
+專案正式封裝請執行根目錄的 `build.bat`。執行檔固定放在 `dist\UDB_Crawler.exe`，網路部署固定放在 `表冊數據異動檢測工具\UDB_Crawler.exe`；程式執行時才會在輸出根目錄下建立 `{date}` 資料夾。
+
+封裝完成後，必須先執行根目錄的 `UDB_Crawler.exe` 進行啟動測試；通過後才可交付。
+
 ```powershell
 # 安裝 PyInstaller
 pip install pyinstaller

@@ -30,7 +30,11 @@ class Logger:
         log_message = f'{timestamp} - {message}'
         
         if to_console:
-            print(message)
+            try:
+                print(message)
+            except UnicodeEncodeError:
+                safe_message = message.encode('cp950', errors='replace').decode('cp950')
+                print(safe_message)
         
         self.log_file.write(log_message + '\n')
         self.log_file.flush()

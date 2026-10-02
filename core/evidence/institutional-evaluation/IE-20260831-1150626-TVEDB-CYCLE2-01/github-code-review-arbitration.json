@@ -1,0 +1,127 @@
+{
+  "schema_version": "udb.institutional-evaluation.github-code-review-arbitration.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "recorded_at": "2026-09-01T10:13:50+08:00",
+  "pull_request": {
+    "number": 316,
+    "url": "https://github.com/NYUopendata/udb/pull/316",
+    "reviewed_head_before_fix": "5355f3b02bfc807ccebe4fea8e169230536de002",
+    "resolution_commit": "d65814d7ae6316ff50d967dc2cb9e0287d6e2ce1",
+    "review_decision_after_resolution": "REVIEW_REQUIRED",
+    "merge_state_after_resolution": "BLOCKED"
+  },
+  "arbitration": [
+    {
+      "thread_id": "PRRT_kwDOLj6Da86d8GSF",
+      "comment_id": 3900004364,
+      "url": "https://github.com/NYUopendata/udb/pull/316#discussion_r3900004364",
+      "path": "src/cli/docs/contracts/CHANGELOG.md",
+      "decision": "accepted",
+      "reason": "The reference range stopped at 0.6.0 even though the same changelog already declared contract 0.7.0.",
+      "remediation": "Updated the reference range to 0.1.0 through 0.7.0 and documented the recoverable receipt behavior.",
+      "thread_resolved": true
+    },
+    {
+      "thread_id": "PRRT_kwDOLj6Da86d8GSS",
+      "comment_id": 3900004388,
+      "url": "https://github.com/NYUopendata/udb/pull/316#discussion_r3900004388",
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Evaluation/InstitutionalEvaluationImportProfiles.cs",
+      "decision": "accepted",
+      "reason": "The profile consumes the transformed 20-school, 100-row changed batch whose governed distribution contains only 69 pass and 11 conditional-pass evaluation values; values from other rows in the external 73-school wide source are outside this CLI input boundary.",
+      "remediation": "Narrowed the allowed evaluation values to pass and conditional pass, with row-level regression coverage for rejected fail and dash values.",
+      "thread_resolved": true
+    },
+    {
+      "thread_id": "PRRT_kwDOLj6Da86d8H01",
+      "comment_id": 3900013986,
+      "url": "https://github.com/NYUopendata/udb/pull/316#discussion_r3900013986",
+      "path": "core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py",
+      "decision": "accepted-p1",
+      "reason": "A post-COMMIT connection or receipt assembly failure could overwrite the evidence with an undifferentiated failure even though the database mutation had become permanent, and independent verify rejected success=false receipts.",
+      "remediation": "Persist a pending receipt immediately after COMMIT acknowledgement, retain transaction_outcome=commit and inside-transaction hashes on post-commit failure, and permit independent verification from pending, failed, verified, and legacy successful v1 receipts.",
+      "thread_resolved": true
+    }
+  ],
+  "test_first_evidence": {
+    "red": [
+      {
+        "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj -c Release --no-restore --filter FullyQualifiedName~InstitutionalEvaluationImporterFunctionalTests",
+        "tests": 10,
+        "failed": 2,
+        "observed_failure": "Both out-of-batch values reached UnexpectedValueDistribution instead of InvalidRecognitionResult."
+      },
+      {
+        "command": "python3 -m unittest src.cli.tests.python.test_institutional_evaluation_container_acceptance.InstitutionalEvaluationProductionReplacementRunnerTests",
+        "tests": 4,
+        "errors": 2,
+        "observed_failure": "The committed-receipt recovery helpers did not exist."
+      }
+    ],
+    "green": [
+      {
+        "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj -c Release --no-restore --filter FullyQualifiedName~InstitutionalEvaluationImporterFunctionalTests",
+        "tests": 10,
+        "failed": 0
+      },
+      {
+        "command": "python3 -m unittest src.cli.tests.python.test_institutional_evaluation_container_acceptance.InstitutionalEvaluationProductionReplacementRunnerTests",
+        "tests": 6,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "command": "dotnet test src/cli/IPWeb.AccountingImport.slnx -c Release --no-restore",
+        "tests": 190,
+        "failed": 0
+      },
+      {
+        "command": "python3 -m unittest discover -s src/cli/tests/python -p test_*.py",
+        "tests": 39,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "command": "dotnet build src/cli/IPWeb.AccountingImport.slnx -c Release --no-restore",
+        "warnings": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "reviewed_artifacts": {
+    "production_runner": {
+      "path": "core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py",
+      "sha256": "710ed323b67fa1a4998e0505a162fa6566ca23de5527b205e9d0493e3cca6b09"
+    },
+    "python_tests": {
+      "path": "src/cli/tests/python/test_institutional_evaluation_container_acceptance.py",
+      "sha256": "97b232c8d2937906ca9137be9fb0cdd112cac6c2cf22c5de45ffe62104cc5fcc"
+    },
+    "profile": {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Evaluation/InstitutionalEvaluationImportProfiles.cs",
+      "sha256": "02fac4917a533a2b2820fce044cda05efca80b02ea15b8a9b65866d3b9d0e405"
+    },
+    "functional_tests": {
+      "path": "src/cli/tests/IPWeb.AccountingImport.FunctionalTests/InstitutionalEvaluationImporterFunctionalTests.cs",
+      "sha256": "293176e6204bcbf5a78626a4181d8ea8c6fea09ce5295b07710191e2e2f80c7a"
+    },
+    "contract": {
+      "path": "src/cli/docs/contracts/institutional-evaluation.contract.yaml",
+      "sha256": "da5faa50faedbc12f82c780f33feecdfe56f75edfedffc4847f039ee80fcd53f"
+    },
+    "changelog": {
+      "path": "src/cli/docs/contracts/CHANGELOG.md",
+      "sha256": "3200a9ede17d43e21079019a37d5f96d4e397f2f13e6ea333dc3341594bfc291"
+    }
+  },
+  "historical_production_execution": {
+    "executed_runner_sha256": "49d570851648a8364c2876ec8d52a89fff4ceaceae503bb38d2e1fbd105b0163",
+    "formal_commit_receipt_sha256": "f6d84891d813fc03d9a8eb604265f3e1c492b38d0506dd33b1355c9aecf43f17",
+    "independent_verification_receipt_sha256": "0f9f16920fe98aef5250edba262b37299fe1542553bb97cd5f38eb22dd8281d7",
+    "formal_receipts_modified_by_review": false,
+    "note": "The reviewed runner is post-production hardening and must not be represented as the binary used for the completed formal switch."
+  },
+  "production_connection_opened": false,
+  "database_side_effects": false,
+  "connection_secret_recorded": false,
+  "success": true
+}

@@ -6,11 +6,11 @@
 }
 @section MainContent
 {
-    <div class="panel panel-default">
-        <div class="panel-heading">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light border-bottom">
             <h3 class="card-title">修改</h3>
         </div>
-        <div class="panel-body">
+        <div class="card-body">
             @using (Html.BeginForm())
             {
                 <ul class="nav nav-tabs">
@@ -19,7 +19,7 @@
                 </ul>
                 <div class="tab-content">
                     <div id="home" class="tab-pane fade show active">
-                        <div class="panel-body">
+                        <div class="card-body">
                             @Html.AntiForgeryToken()
                             <div class="form-horizontal">
                                 @Html.HiddenFor(model => model.Entity.RPT_SEQ)
@@ -76,21 +76,21 @@
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-offset-2 col-md-10">
-                                        <button class="btn btn-default">Confirmed</button>
+                                        <button class="btn btn-outline-secondary">Confirmed</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div id="menu1" class="tab-pane fade">
-                        <div class="panel-body" id="replacetarget">
+                        <div class="card-body" id="replacetarget">
                             @{ Html.RenderAction("Index", "SysStepUser", new { key = Model.Entity.STEP_KEY }); }
                         </div>
                     </div>
                 </div>
             }
         </div>
-        <div class="panel-footer">
+        <div class="card-footer bg-white">
             <div>
                 @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
             </div>
@@ -101,3 +101,4 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
 }
+
