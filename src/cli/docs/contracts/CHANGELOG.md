@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.105.0
+- Version: 1.106.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.106.0 / 2026-10-02: Related-ratio 2.0.0 proposes source-grain Rules and Shape-owned expansion; explicit breaking intermediate trace counts, contract before red/fill.
   - 1.105.0 / 2026-10-02: Accounting runtime 1.2.2 declares ten readonly-query Rules stages Effect; metadata-only identity gate, no business or query changes.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
@@ -786,6 +787,12 @@ Change type: initial contract baseline.
 
 ## accounting.related_ratio.import
 
+### 2.0.0 - 2026-10-02
+
+- Rules 保留 N 個來源粒度 business records，Shape 才展開固定四比率。
+- 明示公開中間 trace counts 變更；來源數值、錯誤／lookup 順序、寫入計畫與持久化保持。
+- 契約先於 red／實作；source replay 不豁免，尚未完成驗收。
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -815,6 +822,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-related-ratio.md`.
 
 ## accounting.related_ratio.persistence
+
+### 2.0.0 - 2026-10-02
+
+- 修正已重現的第二輪匯入 RPT_SEQ PK 碰撞：SQL 使用同交易 SEQ_RPT key 減一、checked Int32；JSON batch index 保持。
+- DataTable NOT NULL／字串長度對齊 ERD；增加兩輪不清表與 materialization／bulk failure 真實回滾 gate。
+- Contract amendment 先於 red／fill；尚未完成驗收。
 
 ### 1.0.0 - 2026-04-23
 

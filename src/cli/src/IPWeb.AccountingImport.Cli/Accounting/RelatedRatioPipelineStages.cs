@@ -75,7 +75,7 @@ public sealed class RelatedRatioApplyBusinessRulesStage(
 {
     public RelatedRatioBusinessRulesResult Execute(RelatedRatioValidatedSourceWorkbook input)
     {
-        var rows = new List<RelatedRatioRow>();
+        var rows = new List<RelatedRatioBusinessRow>();
         var issues = new List<ValidationIssue>();
         var dataSource = RelatedRatioValueParser.InferDataSource(input.Source.FilePath);
 
@@ -88,13 +88,11 @@ public sealed class RelatedRatioApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 var year = RelatedRatioValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
-                rows.AddRange(
-                [
-                    new RelatedRatioRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, "TotalIncome", RelatedRatioValueParser.ParsePercent(raw.TotalIncomePercent, raw.TotalIncomeMultiplyBy100, raw.SourceRowNumber)),
-                    new RelatedRatioRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, "Debts", RelatedRatioValueParser.ParsePercent(raw.DebtsPercent, raw.DebtsMultiplyBy100, raw.SourceRowNumber)),
-                    new RelatedRatioRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, "Quick", RelatedRatioValueParser.ParsePercent(raw.QuickPercent, raw.QuickMultiplyBy100, raw.SourceRowNumber)),
-                    new RelatedRatioRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, "CashFlow", RelatedRatioValueParser.ParsePercent(raw.CashFlowPercent, raw.CashFlowMultiplyBy100, raw.SourceRowNumber)),
-                ]);
+                rows.Add(new RelatedRatioBusinessRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey,
+                    RelatedRatioValueParser.ParsePercent(raw.TotalIncomePercent, raw.TotalIncomeMultiplyBy100, raw.SourceRowNumber),
+                    RelatedRatioValueParser.ParsePercent(raw.DebtsPercent, raw.DebtsMultiplyBy100, raw.SourceRowNumber),
+                    RelatedRatioValueParser.ParsePercent(raw.QuickPercent, raw.QuickMultiplyBy100, raw.SourceRowNumber),
+                    RelatedRatioValueParser.ParsePercent(raw.CashFlowPercent, raw.CashFlowMultiplyBy100, raw.SourceRowNumber)));
             }
             catch (AccountingImportException ex)
             {
@@ -165,7 +163,13 @@ public sealed class RelatedRatioShapeTargetStage(AccountingSeedPipelineContext? 
     : IShapeTargetStage<RelatedRatioBusinessRulesResult, ShapedRelatedRatioBatch>
 {
     public ShapedRelatedRatioBatch Execute(RelatedRatioBusinessRulesResult input)
-        => new(new RelatedRatioBatch(input.Rows), input.UniversityResolutionMode);
+        => new(new RelatedRatioBatch(input.Rows.SelectMany(static row => new[]
+        {
+            new RelatedRatioRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, "TotalIncome", row.TotalIncomePercent),
+            new RelatedRatioRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, "Debts", row.DebtsPercent),
+            new RelatedRatioRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, "Quick", row.QuickPercent),
+            new RelatedRatioRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, "CashFlow", row.CashFlowPercent),
+        }).ToArray()), input.UniversityResolutionMode);
 
     ErrorCollection<ShapedRelatedRatioBatch> IStage<RelatedRatioBusinessRulesResult, ErrorCollection<ShapedRelatedRatioBatch>>.Execute(RelatedRatioBusinessRulesResult input)
         => AccountingSeedStageExecution.Execute(
@@ -278,7 +282,7 @@ public sealed class RelatedRatioProjectResultStage(AccountingSeedPipelineContext
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-public sealed record RelatedRatioBusinessRulesResult(IReadOnlyList<RelatedRatioRow> Rows, string UniversityResolutionMode);
+public sealed record RelatedRatioBusinessRulesResult(IReadOnlyList<RelatedRatioBusinessRow> Rows, string UniversityResolutionMode);
 
 public sealed record ShapedRelatedRatioBatch(RelatedRatioBatch Batch, string UniversityResolutionMode);
 

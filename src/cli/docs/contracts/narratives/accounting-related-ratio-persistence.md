@@ -1,12 +1,21 @@
 # Accounting Related Ratio Persistence Narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-related-ratio-persistence.contract.yaml`
 - Changelog:
+  - 2.0.0 / 2026-10-02: Correct repeated-import primary-key allocation and align materialization constraints before implementation.
   - 1.0.0 / 2026-04-23: Established report-specific persistence behavior for `ACCOUNTING_RELATED_RATIO`.
+
+## Version 2.0.0
+
+真實來源在隔離 ERD-backed DB 第一輪184列通過，第二輪因 RPT_SEQ 重複失敗；這是既有缺陷，不以 legacy 每批0作為正確性基準。SQL adapter 改以同交易配置的 SEQ_RPT 十六進位 key 減1作為 RPT_SEQ；先 Int64 計算，再 checked Int32 並拒絕負值。JSON／write plan 的 batch-local index 不變，不使用 MAX 或另一套 allocator。
+
+DataTable 十三欄依 ERD 全部 NOT NULL，字串 MaxLength 與 DDL 對齊；decimal 對應 SQL decimal(15,5)，不在本次改寫既有百分比 rounding。完整 materialize 後才 BulkInsert；任何 materialization、bulk 或序號容量失敗必須連同 key allocation 回滾。測試涵蓋非零起點、Int32 邊界、後列失敗及真實資料庫 bulk collision。
+
+完成 gate 包含同來源兩輪不清表匯入、全欄／numeric／key／sequence 比對，及實際交易回滾。正式資料库不寫入；本地 references 來自既有正式 snapshot，target schema 來自文件化 ERD，兩者 provenance 分列。尚未完成不得 sign off。
 
 ## Version 1.0.0
 
@@ -16,7 +25,7 @@ This persistence contract maps W2 `財1-5` expanded ratio write-plan rows into `
 
 `RelatedRatioDataModel` public constructor parameters must match the table columns exactly: `RPT_SEQ`, `RELATED_RATIO_KEY`, `RELATED_RATIO_SERIAL_KEY`, `YEAR`, `DATA_SOURCE`, `UNIVERSITY_KEY`, `RATIO_TYPE`, `ACCOUNTING_PERCENT`, `HAVE_DATA`, `ACTIVE`, `TRX_DATE`, `TRX_USER_KEY`, and `TRX_USER_SERIAL_KEY`.
 
-`RELATED_RATIO_KEY` comes from `ISysSequenceService.GetsysKey("SEQ_RPT", expandedRowCount)`, using the same 12-character uppercase hexadecimal format as ImportExcel. `RPT_SEQ` follows the ordered expanded row index for the committed batch.
+`RELATED_RATIO_KEY` comes from `ISysSequenceService.GetsysKey("SEQ_RPT", expandedRowCount)`, using the same 12-character uppercase hexadecimal format as ImportExcel. Version 1.0 used a batch-local `RPT_SEQ`; version 2.0 supersedes that SQL behavior while preserving JSON write-plan indices.
 
 ## Acceptance Bindings
 

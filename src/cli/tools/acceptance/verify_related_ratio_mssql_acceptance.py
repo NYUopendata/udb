@@ -133,7 +133,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> list
             multiply_by100 = should_multiply_percent_by100(header)
             ratio_value = parse_percent(get_required(row, header_map, field_name), multiply_by100, source_row_number, field_name)
             values: dict[str, str | Decimal] = {
-                "RPT_SEQ": Decimal(len(rows)),
+                "RPT_SEQ": Decimal(expected_start + len(rows)),
                 "RELATED_RATIO_KEY": f"{expected_start + len(rows) + 1:012X}",
                 "RELATED_RATIO_SERIAL_KEY": "1",
                 "YEAR": year,
@@ -243,7 +243,7 @@ SELECT
   DATA_SOURCE,
   UNIVERSITY_KEY,
   RATIO_TYPE,
-  CONVERT(varchar(80), CAST(ACCOUNTING_PERCENT AS decimal(38,4))),
+  CONVERT(varchar(80), CAST(ACCOUNTING_PERCENT AS decimal(38,5))),
   HAVE_DATA,
   ACTIVE,
   TRX_USER_KEY,

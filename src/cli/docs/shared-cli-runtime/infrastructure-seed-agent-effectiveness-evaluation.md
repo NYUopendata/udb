@@ -1,12 +1,13 @@
 # Infrastructure.Seed Agent Effectiveness Evaluation
 
 Document metadata:
-- Version: 1.4.3
+- Version: 1.4.4
 - Status: active
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Owner: Accounting CLI migration
 - Scope: 評估 `Infrastructure.Seed` 與 contract-driven typed pipeline 對 agent 實作限制、缺陷提早暴露、review 效率的效益。
 - Changelog:
+  - 1.4.4 / 2026-10-02: Added SH01 RelatedRatio source-grain/Shape refactor evaluation with real repeated-import and rollback evidence; historical evaluations remain scoped to their original batches.
   - 1.4.3 / 2026-04-29: Added W1 `財2-2` tuition-fees-income direct Seed-stage convergence evaluation after adapter wrapper removal.
   - 1.4.2 / 2026-04-29: Added W1 `財2-1` cash-flow direct Seed-stage convergence evaluation after adapter wrapper removal.
   - 1.4.1 / 2026-04-29: Added legacy pipeline residue cleanup evaluation after direct Seed-stage convergence review.
@@ -1163,3 +1164,37 @@ Verdict:
 - Three repeated findings justify proposing `Infrastructure.Seed` API change or typed pipeline contract change.
 - A correctness defect that causes side effects in the wrong stage must block the current importer immediately.
 - A weak-test finding must update the test plan before the next importer starts.
+
+## 20. SH01 RelatedRatio Role Refactor — 2026-10-02
+
+範圍：`related-ratio import`／115來源財1-5／ACCOUNTING_RELATED_RATIO；既有direct Seed stages的職責重整，不是再次adapter遷移。基線a01e3800a；import及persistence contract 2.0.0。第5節2026-04的判定只對當時批次有效，不能作為本次職責或重複匯入正確性的證明。
+
+### Pipeline shape
+
+Partial。七階段definition穩定約束順序，卻未阻止Rules擁有4N展開、Shape只是包裝。此次fresh Roslyn＋契約對照抓出具體constructor位置；4target constructors移至Shape後，7 bindings及executor definition不变。不以類別名稱或存在七階段宣稱完整符合。
+
+### Typed boundary
+
+Effective for this slice。新增具名`RelatedRatioBusinessRow`使Rules保持N粒度，Shape才產出4N target rows；不重用raw DTO／persistence model。先編譯成功的red證明舊Rules粒度不符，並非用編譯錯誤冒充red。唯讀init-only由source review確認，型別本身仍不能替代角色語意審查。
+
+### Contract traceability
+
+Effective。import 2.0的role_boundaries／trace對應T01–T08；persistence 2.0的非零配號及materialization對應T09–T14。契約三輪先於red，架構review先於fullgreen。PO-perspective為agent代理觀點，不宣稱真人PO簽核；SQL配號與public trace為明示差異，不假稱全部相容。
+
+### Shortcut prevention
+
+Partial。沿用Seed入口、QueryService及persistence boundary，未新增executor或lookup旁路；SQL私有ReportSequence只負責核准的adapter映射。現有analyzer加上scoped Roslyn與獨立source review補足，未證明全域所有helper/delegate路徑均受控；HP01仍另審。
+
+### Error localization and fail-stop
+
+Effective for tested boundaries。T04–T08確認必要值、lookup、year與百分比解析優先序；首exception的全部Issues依來源序保留，後列錯誤阻止整批Commit。公開trace只含完成階段的限制維持，不新增Seed NotRun投影。SQLmaterialization及PK例外另用完整資料＋SEQ回滾驗證，而非只看summary失敗。
+
+### Acceptance strength
+
+Effective。真實來源46列→184列，連續兩輪→368列，12欄逐值、RPT_SEQ／百分比加總與SEQ終值全符，TRX_DATE另驗格式；JSON僅排除指定artifactPath即全同。Before重播抓出既有第二輪PK碰撞；QA抓出正式verifier非零起點未同步（不能只在replay補值），Python兩個red後修正非零配號及五位decimal投影。Schema metadata與model/DataTable對照完成；兩個真實SQL rollback均非skip。這些是本次新證據，不能沿用metadata-only免重播。
+
+### Seed API and usability
+
+本次不改Seed API／package、不增加共用adapter。既有typed interfaces已可表達來源粒度與Shape；先於後續2–3個importer再次確認是否有重複缺口，再判斷是否需要底層調整。共用allocator既有Int32容量風險另列audit-board，由shared_cli_infrastructure_maintainer建立獨立contract及真實SQL邊界red後處理，不以本次fake-key上界案例宣稱解決。
+
+證據：[RelatedRatio驗收](../accounting/stage-role-refactor-2026-10-02/related-ratio/acceptance.md)、[架構](../accounting/stage-role-refactor-2026-10-02/related-ratio/architecture.md)。其他SH01四importer與HP01／QL01／MT01／DOC01未完成。
