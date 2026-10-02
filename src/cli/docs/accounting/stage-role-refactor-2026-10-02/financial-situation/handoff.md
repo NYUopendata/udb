@@ -5,7 +5,7 @@
 
 ## Current State
 
-refactor/accounting；FinancialSituation角色重構已驗證，完整SOP ACCEPTANCE_BLOCKED。尚未開始下一個batch。
+refactor/accounting；FinancialSituation角色重構已驗證，完整SOP ACCEPTANCE_BLOCKED。尚未開始下一個batch。 角色重構與證據commit f62516d3105a43712f5727f448b78a87bae4f2d0。
 
 ## Next Recommended Actions
 

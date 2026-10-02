@@ -5,7 +5,7 @@
 
 ## Summary
 
-FinancialSituation Rules／Shape角色重構完成；ROLE_VERIFIED_ACCEPTANCE_BLOCKED。使用者採認ACTIVE=N與school-level upsert，SQL/persistence未變。完整SOP因既有LOG日期投影及schema enforcement缺口仍未完成。
+FinancialSituation Rules／Shape角色重構完成；ROLE_VERIFIED_ACCEPTANCE_BLOCKED。使用者採認ACTIVE=N與school-level upsert，SQL/persistence未變。完整SOP因既有LOG日期投影及schema enforcement缺口仍未完成。 程式與證據commit f62516d3105a43712f5727f448b78a87bae4f2d0。
 
 ## Completed Work
 
@@ -13,9 +13,11 @@ FinancialSituation Rules／Shape角色重構完成；ROLE_VERIFIED_ACCEPTANCE_BL
 - 保留兩profile的解析／lookup／error precedence及TRACE、zero-label fallback
 - 重新normalization兩個原始Excel且hash不變，三normalized source直接對DB首輪parity
 - 獨立contract/QA與架構review、完整CLI測試；發現並記錄既有persistence失敗
+- 本批scoped commit f62516d3105a43712f5727f448b78a87bae4f2d0，既有dirty保留，未push
 
 ## Recent Commits
 
+- `f62516d31 refactor: 重整財務查核 Rules 與 Shape 並保留既有更新行為`
 - `a239d45fd docs: 補齊私校資本支出驗收的提交交接紀錄`
 - `95e692ac7 refactor: 重整私校資本支出階段並修正重複匯入配號`
 - `bd19bf131 docs: 補齊私校經常支出驗收的提交交接紀錄`
@@ -25,7 +27,6 @@ FinancialSituation Rules／Shape角色重構完成；ROLE_VERIFIED_ACCEPTANCE_BL
 - `00306cdca docs: 補齊財務比率驗收的提交交接紀錄`
 - `eab0f92ba refactor: 重整財務比率階段並修正重複匯入配號`
 - `a01e3800a fix: 修正會計查詢階段的 Effect 宣告`
-- `00bbda94f feat: 遷移學生表冊 CLI 並整合共用查詢、正規化與隔離驗收流程 (#323)`
 
 ## Verification Summary
 
