@@ -5,7 +5,7 @@
 
 ## Summary
 
-FinancialSituation日期投影已修正為varchar原值；三來源第二輪更新及LOG全欄parity通過。角色重構基準f62516d31；本次日期patch待scoped commit。完整SOP仍受schema enforcement與MT01阻擋。
+FinancialSituation日期投影已修正為varchar原值；三來源第二輪更新及LOG全欄parity通過。角色重構基準f62516d31；本次日期patch commit b081af93e88b70dcbd60526cbdfb1b5dba675ed2。完整SOP仍受schema enforcement與MT01阻擋。
 
 ## Completed Work
 
@@ -16,6 +16,7 @@ FinancialSituation日期投影已修正為varchar原值；三來源第二輪更�
 
 ## Recent Commits
 
+- `b081af93e fix: 保留財務查核日期原值以修復更新日誌溢位`
 - `3369b247e docs: 補齊財務查核角色重構與驗收阻擋交接`
 - `f62516d31 refactor: 重整財務查核 Rules 與 Shape 並保留既有更新行為`
 - `a239d45fd docs: 補齊私校資本支出驗收的提交交接紀錄`
@@ -25,7 +26,6 @@ FinancialSituation日期投影已修正為varchar原值；三來源第二輪更�
 - `48ff43153 docs: 補齊私校收入驗收的提交交接紀錄`
 - `7bab1d788 refactor: 重整私校收入階段並修正配號與捨入`
 - `00306cdca docs: 補齊財務比率驗收的提交交接紀錄`
-- `eab0f92ba refactor: 重整財務比率階段並修正重複匯入配號`
 
 ## Verification Summary
 

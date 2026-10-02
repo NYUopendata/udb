@@ -5,7 +5,7 @@
 
 ## Current State
 
-refactor/accounting；角色重構f62516d31已完成；日期patch三來源update/LOG驗證通過，待commit。FinancialSituation維持ROLE_VERIFIED_ACCEPTANCE_BLOCKED，只剩schema enforcement/MT01阻擋，不是日期問題未解。
+refactor/accounting；角色重構f62516d31已完成；日期patch三來源update/LOG驗證通過，commit b081af93e88b70dcbd60526cbdfb1b5dba675ed2。FinancialSituation維持ROLE_VERIFIED_ACCEPTANCE_BLOCKED，只剩schema enforcement/MT01阻擋，不是日期問題未解。
 
 ## Next Recommended Actions
 
