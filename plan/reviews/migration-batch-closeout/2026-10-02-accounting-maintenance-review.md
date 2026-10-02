@@ -1,0 +1,21 @@
+# Accounting HP01／QL01／DOC01 與測試交付審查
+
+基線0d2a4cdfe；範圍新.NET會計CLI。使用者要求修正剩餘待辦，另review測試是否包含任務過程。本批先關HP01／QL01／DOC01，容量另batch；測試分類先review，不直接搬移／刪除。
+
+Failure baseline：實跑cash-flows help仍顯示legacy|dapper；十command均依相同分支建立同QueryService，只有Mode不同。HP01 fresh graph顯示10parser僅自家Rules及selfcaller、沒有IO／跨report；問題是contract未明文，而非static即錯。DOC01現行handoff／adoptionplan仍寫八adapter，與十direct不符。
+
+Root cause→contract→test：虛構雙策略→runtime2.0統一選項移除與拒絕→10command help及舊token拒絕矩陣；parser責任依據不足→report-local pure grammar/caller邊界→Roslyn逐caller與既有parserbusiness測試；現況文件落後→新現況＋歷史snapshot→直接Seed bindings／現有架構測試，歷史證據不回寫。
+
+預期：Command固定既有resolver default Mode=Legacy（artifact相容），不動shared resolver學生caller、QueryService SQL、school normalization、Rules、Shape、schema或persistence。Help优先不變；其他位置舊option含缺值、大小寫、=形式均先結構化UnsupportedOption/exit2。無新公共helper或pipeline入口。QA先review→compiled red→fill→freshRoslyn獨立gate→fullgreen與來源replay→scopedcommit→同lineage交接。
+
+Guardrail：header/totals/companion皆skip（不動source/shape）；identifier apply保持原normalization與CURRENT／IS_OLD；run-dir apply來源重播僅明示localoverride且固定容器。schema與bootstrap沿前批證據，無DDL變更，不宣称重新建置或production capture。
+
+## 審查與結果
+
+獨立reviewer `related_ratio_sop_review`：contract／QA PASS、postfill架構PASS。新增option矩陣compiled red100fail／10help-priority controls pass。補強獨立process broken-config早拒絕與file值含option文字控制，共130新case。完整.NET1852pass／0fail／9skip（8其他會計SQL rollback與formal lookup未設連線），本張SQL3項實跑；Python245pass、CLIbuild零diagnostics。freshRoslyn兩次0diagnostics，1718types／4653methods相同，calls16605→16625，266bindings相同。十parsercaller完整清單與graphhash見maintenance-facts.json。
+
+三來源maintenance phase各两輪22／21／100通過，JSON逐值等價、main／LOG全欄、numeric sums、key／serial／sequence及documented ERD均驗證。這是FinancialSituation三profile重播，不冒稱另九command全部重新真來源驗收；另九command只改同構選項guard與固定原resolver，SQL／stages／persistence逐檔無改。原artifact未覆寫。
+
+效益七維：pipeline shape與typed boundary未改（bindings全同）；contract traceability補selector及parser權責；shortcut prevention由IO前拒絕與既有Seed/analyzer保護；error localization固定UnsupportedOption且保留既有業務issue；acceptance含CLI130case及三來源兩輪；Seed API／adapter usability維持十direct無新helper。沒有吞吐改善主張，未以測試數量當作整體架構完成。測試交付findings見同目錄test-delivery-review；容量待獨立batch。
+
+最終獨立QA／code review PASS（related_ratio_sop_review）；broken-config子process及value-substring控制已核。sourceReplay的rollbackStateUnchanged=false是成功更新後state改變，不是rollback失敗；本批未宣稱重新注入來源rollback。無core.hooksPath及預設pre-commit，staged diff check通過。commit後依coding完成同lineage交接。

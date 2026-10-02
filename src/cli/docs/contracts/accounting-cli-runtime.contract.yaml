@@ -4,11 +4,16 @@ kind: cli_runtime_contract
 display_key: accounting_cli_runtime_environment
 metadata:
   created_date: "2026-04-24"
-  version: "1.2.2"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcliruntimeenvironment
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: breaking_cli
+      change_set: single_university_lookup_and_direct_seed_authority
+      binding_ref: narratives/accounting-cli-runtime.md#version-200
     - version: "1.2.2"
       date: "2026-10-02"
       category: patch
@@ -146,7 +151,7 @@ pipeline_runtime:
     package_source_config: src/cli/NuGet.config
     local_development_fallback: none
   adoption:
-    mode: adapter_first_direct_stage_convergence_started
+    mode: direct_stage_interfaces_all_ten_accounting_importers
     first_consumer_contract_ref: accounting.financial_situation.import
     local_stage_contract_status: removed
     canonical_stage_roles:
@@ -182,6 +187,25 @@ pipeline_runtime:
     stage_shape_rule: StageAttribute + sealed class + exactly one public Execute method
     adapter_exception_scope: Infrastructure.Seed.DataPipeline stage adapters only
   legacy_removal_gate_ref: ../shared-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  report_parsers:
+    scope: ten_report_local_value_parsers
+    responsibility: pure_report_grammar_and_field_specific_diagnostics
+    production_callers: owning_report_apply_business_rules_including_private_methods
+    self_calls: permitted
+    forbidden: [io, query, persistence, orchestration, cross_report_calls]
+    public_visibility: not_an_alternate_pipeline_entry
+university_lookup:
+  query_contract_ref: shared-university-lookup.contract.yaml
+  selection: single_query_service
+  removed_option: --university-lookup
+  rejection:
+    issue_code: UnsupportedOption
+    exit_code: 2
+    matching: case_insensitive_token_or_equals_form
+    before: [settings_load, source_read, adapter_creation]
+    help_precedence: preserved
+  compatibility_trace_mode: Legacy
+  excluded: [student_cli_options, query_predicates, code_normalization, persistence]
 secrets:
   tracked_profile_files:
     connection_string_values: blank_only

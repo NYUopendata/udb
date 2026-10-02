@@ -1,14 +1,19 @@
 # Contract Narrative: ACCOUNTING_TUITIONS_FEES_INCOME
 
 Document metadata:
-- Version: 1.2.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-tuitions-fees-income.contract.yaml`
 - Changelog:
+  - 2.0.0 / 2026-10-02: Remove the lookup selector under runtime2.0; shared-university-lookup2.1 remains authoritative.
   - 1.2.0 / 2026-04-29: Replaced tuition-fees-income Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-2`.
   - 1.0.0 / 2026-04-23: Established the W1 `財2-2` CLI import narrative.
+
+## Version 2.0.0
+
+學校查詢依shared-university-lookup2.1；只有一個QueryService行為。`--university-lookup`不再接受，依runtime2.0在IO前拒絕；既有artifact的Legacy名稱僅保留相容性。
 
 ## Version 1.2.0
 

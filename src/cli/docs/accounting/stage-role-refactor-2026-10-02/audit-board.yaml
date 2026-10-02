@@ -5,7 +5,7 @@ scope: new_dotnet_cli_accounting_only
 authority:
   sop: ../../shared-workbook-normalization/migration-sop.md
   runtime_contract: ../../contracts/accounting-cli-runtime.contract.yaml
-  runtime_contract_version: 1.2.2
+  runtime_contract_version: 2.0.0
   original_migration_board: ../../shared-workbook-normalization/migration-checklist.yaml
 counts:
   pipelines: 10
@@ -89,19 +89,27 @@ batches:
         condition: independent_contract_and_real_sql_boundary_red_before_cross_importer_fix
         scope: DapperSysSequenceService_existing_unchecked_increment
   - id: HP01
-    status: PENDING_REVIEW
+    status: VERIFIED
     scope: ten_report_private_parser_candidates
     policy: review_callers_authority_and_necessity_before_changes_no_blanket_static_ban
+    evidence: maintenance-facts.json
+    decision: retain_ten_pure_report_parsers_only_own_rules_and_self_callers
   - id: QL01
-    status: PENDING
+    status: VERIFIED
     scope: misleading_legacy_dapper_public_option
     issue: ../../../../../external/issues/accounting-university-lookup-strategy-issue.md
     policy: preserve_approved_current_old_school_predicates
+    evidence: maintenance-facts.json
   - id: MT01
     status: VERIFIED
     scope: financial_situation_mixed_insert_log_materialization
     acceptance: late_materialization_negative_and_joint_transaction_rollback
     evidence: financial-situation/materialization-facts.json
   - id: DOC01
-    status: PENDING
+    status: VERIFIED
     scope: reconcile_historical_handoff_with_ten_direct_seed_pipelines
+    evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md
+  - id: TEST_DELIVERY_REVIEW
+    status: REVIEWED_FINDINGS_OPEN
+    scope: task_environment_dependencies_in_long_term_regression_tests
+    evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-test-delivery-review.md

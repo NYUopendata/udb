@@ -21,7 +21,7 @@ public static class CashFlowsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import cash-flows import --file <normalized.xlsx> [--sheet 財2-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--manifest <manifest.json>] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import cash-flows import --file <normalized.xlsx> [--sheet 財2-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--manifest <manifest.json>]");
             output.WriteLine("       --file must be a normalized workbook produced by the accounting Excel preprocessor.");
             return 0;
         }
@@ -33,6 +33,16 @@ public static class CashFlowsCommand
         }
 
         var values = ParseOptions(args.Skip(2).ToArray());
+        if (values.Keys.Any(option =>
+            option.Equals("--university-lookup", StringComparison.OrdinalIgnoreCase) ||
+            option.StartsWith("--university-lookup=", StringComparison.OrdinalIgnoreCase)))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new(
+                "UnsupportedOption",
+                "--university-lookup has been removed; university lookup uses the configured query service.",
+                null, null)), JsonOptions));
+            return 2;
+        }
         if (!values.TryGetValue("--file", out var filePath) || string.IsNullOrWhiteSpace(filePath))
         {
             error.WriteLine("Missing required option: --file <normalized.xlsx>");
@@ -77,7 +87,7 @@ public static class CashFlowsCommand
             Target: target,
             OutputPath: values.GetValueOrDefault("--output"));
 
-        if (!TryCreateUniversityResolver(values.GetValueOrDefault("--university-lookup", "legacy"), out var resolver, out var lookupIssue))
+        if (!TryCreateUniversityResolver(out var resolver, out var lookupIssue))
         {
             var failedOutcome = FailedOutcome(lookupIssue);
             output.WriteLine(JsonSerializer.Serialize(failedOutcome, JsonOptions));
@@ -169,31 +179,20 @@ public static class CashFlowsCommand
         return true;
     }
 
-    private static bool TryCreateUniversityResolver(string? lookupMode, out IUniversityKeyResolver resolver, out ValidationIssue issue)
+    private static bool TryCreateUniversityResolver(out IUniversityKeyResolver resolver, out ValidationIssue issue)
     {
-        var mode = lookupMode ?? "legacy";
-        if (!string.Equals(mode, "legacy", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase))
-        {
-            resolver = default!;
-            issue = new("InvalidUniversityLookupMode", $"Unsupported university lookup mode '{mode}'.", null, null);
-            return false;
-        }
-
         var connectionString = CliSettings.LoadDefault().GetConnectionString("Opendata");
         if (string.IsNullOrWhiteSpace(connectionString))
         {
             resolver = default!;
-            issue = new("UniversityLookupUnavailable", "ConnectionStrings:Opendata is required for legacy university lookup.", null, null);
+            issue = new("UniversityLookupUnavailable", "ConnectionStrings:Opendata is required for university lookup.", null, null);
             return false;
         }
 
         try
         {
             var query = new DapperUniversityQueryService(new SqlConnectionFactory(connectionString));
-            resolver = new LegacyUniversityKeyResolver(
-                query,
-                string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
+            resolver = new LegacyUniversityKeyResolver(query);
             issue = default!;
             return true;
         }

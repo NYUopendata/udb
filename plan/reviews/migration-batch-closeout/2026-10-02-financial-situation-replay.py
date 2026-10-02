@@ -57,7 +57,7 @@ def expected_rows(path, lookup):
     return rows, source_count
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--phase', choices=['before','after','date-fix','materialization'], required=True); parser.add_argument('--reset',action='store_true'); args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--phase', choices=['before','after','date-fix','materialization','maintenance','capacity'], required=True); parser.add_argument('--reset',action='store_true'); args=parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     cfg=json.loads((ROOT/'src/cli/.local/udb-acceptance-accounting-financial/appsettings.local.json').read_text())
     cs=cfg['ConnectionStrings']['HEIP_Conn_Test']; parts={k.strip().lower():v.strip() for t in cs.split(';') if '=' in t for k,v in [t.split('=',1)]}
@@ -137,7 +137,7 @@ def main():
         item=dict(configId=stem,sourceRows=source_count,expandedRows=len(expected),sourceSha256=m['sourceSha256'],normalizedSha256=hashlib.sha256(path.read_bytes()).hexdigest(),
             sourceCodes=len(codes),missingReference=sorted(codes-refs),excludedCurrent=sorted(codes-lookup.keys()),firstMain=len(first['main']),secondLog=len(second['log']),sequence=second['sequence'],sums=sums,orderedValues=True,logAllColumns=runs[-1]['success'],secondSuccess=runs[-1]['success'],secondIssues=runs[-1]['issues'],rollbackStateUnchanged=second==first,
             stateHashes=[digest(first),digest(second)],traces=[r['stageTraces'] for r in runs],summaries=[r.get('persistence') for r in runs])
-        if args.phase in ('after','date-fix','materialization'):
+        if args.phase in ('after','date-fix','materialization','maintenance','capacity'):
             before=json.loads((OUT/('before-'+stem+'-artifact.json')).read_text()); after=json.loads(artifact.read_text())
             before['persistence'].pop('artifactPath');after['persistence'].pop('artifactPath');assert before==after
             item['jsonArtifactUnchanged']=True
@@ -146,7 +146,7 @@ def main():
     facts['fullAcceptanceSuccess']=all(r['secondSuccess'] for r in facts['runs'])
     (OUT/(args.phase+'-facts.json')).write_text(json.dumps(facts,ensure_ascii=False,indent=2))
     print(json.dumps(dict(roleParitySuccess=True,fullAcceptanceSuccess=facts['fullAcceptanceSuccess'],phase=args.phase,runs=[{k:r[k] for k in ['configId','sourceRows','expandedRows','secondLog','sequence']} for r in facts['runs']]),ensure_ascii=False))
-    if args.phase in ('date-fix','materialization') and not facts['fullAcceptanceSuccess']:
+    if args.phase in ('date-fix','materialization','maintenance','capacity') and not facts['fullAcceptanceSuccess']:
         raise SystemExit(2)
 
 if __name__=='__main__': main()

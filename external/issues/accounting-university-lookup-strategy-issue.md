@@ -3,7 +3,7 @@
 ## Metadata
 
 - item_type: `issue`
-- status: `draft`
+- status: `resolved_under_runtime_2_0`
 - priority: `high`
 - owner: `尚待確認`
 - source: `2026-07-14 校務評鑑 CLI PR #312 review 修正後的橫向檢查`
@@ -15,6 +15,8 @@
 - proposed_promotion_target: `core/design/specs`
 
 ## Problem
+
+現行處置（2026-10-02）：會計CLI依runtime2.0移除不實selector；SQL／normalization遵循後續核准shared-university-lookup2.1，不以本歷史issue的exact-ID提案覆蓋CURRENT／IS_OLD與既有匹配。共用resolver的Legacy名稱保留artifact／學生caller相容，不代表另有legacy adapter。驗證與closeout見`plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md`；下文為原始問題及提案。
 
 Accounting CLI 的 10 個匯入子命令都公開 `--university-lookup legacy|dapper` 選項，但兩個選項都建立相同的 `DapperUniversityQueryService`，並交由相同的 `LegacyUniversityKeyResolver` 執行查詢。選項值僅改變 `Mode` 追蹤字串，並不改變查詢服務、SQL、資料來源或回傳結果。
 
