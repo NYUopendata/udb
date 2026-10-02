@@ -5,7 +5,7 @@
 
 ## Summary
 
-SH01-PrivateCapitalExpenditure財2-8 VERIFIED；Rules來源粒度、Shape七類、SQL配號與schema修正完成，完整SOP及獨立closeout review PASS；待建立程式與驗收commit。
+SH01-PrivateCapitalExpenditure財2-8 VERIFIED；程式與驗收commit 95e692ac7b70fa6014f28844f98c5a50176d07f6。Rules來源粒度、Shape七類、SQL配號與schema修正完成，完整SOP與獨立review通過。
 
 ## Completed Work
 
@@ -13,10 +13,11 @@ SH01-PrivateCapitalExpenditure財2-8 VERIFIED；Rules來源粒度、Shape七類�
 - 七具名decimal business record與Shape七類展開，TOTAL與LIBEARY保留
 - 同交易配號、完整constrained DataTable及第五位oracle
 - 兩輪來源Tier A驗收、三碼excluded key與真實SQL rollback
-- 獨立contract／QA、架構及closeout review PASS，既有dirty保留，不push
+- 獨立contract／QA、架構及closeout review PASS；本批scoped commit 95e692ac7b70fa6014f28844f98c5a50176d07f6，保留原有dirty，不push
 
 ## Recent Commits
 
+- `95e692ac7 refactor: 重整私校資本支出階段並修正重複匯入配號`
 - `bd19bf131 docs: 補齊私校經常支出驗收的提交交接紀錄`
 - `ad5b7a065 refactor: 重整私校經常支出階段並修正配號與捨入`
 - `48ff43153 docs: 補齊私校收入驗收的提交交接紀錄`
@@ -26,7 +27,6 @@ SH01-PrivateCapitalExpenditure財2-8 VERIFIED；Rules來源粒度、Shape七類�
 - `a01e3800a fix: 修正會計查詢階段的 Effect 宣告`
 - `00bbda94f feat: 遷移學生表冊 CLI 並整合共用查詢、正規化與隔離驗收流程 (#323)`
 - `5721e8607 <feat>:(調整css路徑&更新單位)</feat> (#322)`
-- `32a9d31da 新增一覽表截圖工具 (#321)`
 
 ## Verification Summary
 

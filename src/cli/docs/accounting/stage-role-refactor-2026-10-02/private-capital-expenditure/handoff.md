@@ -5,11 +5,11 @@
 
 ## Current State
 
-refactor/accounting；PrivateCapitalExpenditure VERIFIED，程式與驗收commit待建立。SH01僅FinancialSituation尚未開始；整體accounting未完成。
+refactor/accounting；PrivateCapitalExpenditure VERIFIED，程式與驗收commit 95e692ac7b70fa6014f28844f98c5a50176d07f6。SH01僅FinancialSituation尚未開始；整體accounting未完成。
 
 ## Next Recommended Actions
 
-- 完成本張commit與真hash交接後，下一張FinancialSituation／財2-9先讀handoff、audit-board與SOP，獨立contract／QA／red／架構／green／來源驗收
+- 下一張FinancialSituation／財2-9：先讀本handoff、audit-board與SOP，再獨立contract／QA／red／架構／green／來源驗收。不得沿用本張PASS。
 
 ## Guardrails / Decisions to Preserve
 

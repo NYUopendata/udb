@@ -88,3 +88,5 @@ SOP五項守則重新審視，七面向effectiveness及source reference／predic
 ## 提交 gate
 
 獨立 closeout reviewer PASS、無阻擋finding，已核 native TRX、兩輪replay／facts、normalized hash、schema與rollback。30檔僅本張runtime／tests／契約／驗收／review／交接；既有dirty不stage，無原始資料、local config或credential。diffcheck PASS；core.hooksPath未設定且預設pre-commit不存在。coding session validate／worklog receipt／handoff lineage成功；以coding正式commit鏈提交，之後更新真hash。
+
+程式與驗收已提交 `95e692ac7b70fa6014f28844f98c5a50176d07f6`；postcommit重新收集git facts，以同一validated bundle／receipt刷新worklog與handoff。既有dirty維持原狀，未push。
