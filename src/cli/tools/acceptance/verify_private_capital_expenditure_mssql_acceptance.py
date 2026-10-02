@@ -137,7 +137,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> tupl
 
         for amount_field, expenditure_type in EXPANSION_SPECS:
             values: dict[str, str | Decimal] = {
-                "RPT_SEQ": Decimal(len(rows)),
+                "RPT_SEQ": Decimal(expected_start + len(rows)),
                 "CAPITAL_EXPENDITURE_KEY": f"{expected_start + len(rows) + 1:012X}",
                 "CAPITAL_EXPENDITURE_SERIAL_KEY": "1",
                 "YEAR": year,
@@ -250,7 +250,7 @@ SELECT
   DATA_SOURCE,
   UNIVERSITY_KEY,
   CAPITAL_EXPENDITURE_TYPE,
-  CONVERT(varchar(80), CAST(NT AS decimal(38,4))),
+  CONVERT(varchar(80), CAST(NT AS decimal(38,5))),
   HAVE_DATA,
   ACTIVE,
   TRX_USER_KEY,

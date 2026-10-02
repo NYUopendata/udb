@@ -16,7 +16,7 @@ public sealed class SqlPrivateCapitalExpenditurePersistence(
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock();
         var rows = writePlan.Rows.Select((row, index) => new PrivateCapitalExpenditureDataModel(
-            RPT_SEQ: row.RptSeq,
+            RPT_SEQ: ReportSequence(keys[index]),
             CAPITAL_EXPENDITURE_KEY: keys[index],
             CAPITAL_EXPENDITURE_SERIAL_KEY: row.CapitalExpenditureSerialKey,
             YEAR: row.Year,
@@ -36,5 +36,13 @@ public sealed class SqlPrivateCapitalExpenditurePersistence(
         context.Commit();
 
         return new PrivateCapitalExpenditurePersistenceResult("mssql", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, null, true);
+    }
+
+    private static int ReportSequence(string allocatedKey)
+    {
+        var sequence = checked(Convert.ToInt64(allocatedKey, 16) - 1L);
+        if (sequence < 0)
+            throw new InvalidOperationException("Allocated report sequence must be nonnegative.");
+        return checked((int)sequence);
     }
 }

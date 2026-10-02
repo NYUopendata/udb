@@ -1,0 +1,593 @@
+{
+  "schema": "ipweb.accounting.private-capital-expenditure.role-acceptance.v1",
+  "baseRevision": "bd19bf1312495aae3655747703a0172728c7e585",
+  "rawSourceSha256": "4afde92c00242274c0fecb009f433f42ee45aed645855a77e5fa0bc14d831e63",
+  "normalizedDataChecksum": "5d28e9ffb9d25e7d199f0c18a6a19b717979794fda33ad736a9dd4cff335b4a1",
+  "sourceRows": 102,
+  "before": {
+    "phase": "before",
+    "workbookSha256": "18b4a26007984bd5a2493df02d7529f66a5be7df582de213e4ffe188ecf03b69",
+    "initial": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "json": {
+      "exitCode": 0,
+      "success": true,
+      "source": 102,
+      "prepared": 714,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 102
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 102,
+          "outputCount": 714
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 714,
+          "outputCount": 714
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterJson": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "first": {
+      "exitCode": 0,
+      "success": true,
+      "source": 102,
+      "prepared": 714,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 102
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 102,
+          "outputCount": 714
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 714,
+          "outputCount": 714
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterFirst": {
+      "rows": 714,
+      "sequence": 714
+    },
+    "firstParity": {
+      "schema": "ipweb.accounting.private-capital-expenditure.mssql-acceptance.v1",
+      "success": true,
+      "sourceRowCount": 102,
+      "databaseRowCount": 714,
+      "expandedRowCount": 714,
+      "expectedStartNowValue": 0,
+      "actualSeqRptNowValue": 714,
+      "numericSums": {
+        "RPT_SEQ": {
+          "source": "254541",
+          "database": "254541",
+          "matched": true
+        },
+        "NT": {
+          "source": "27053746",
+          "database": "27053746",
+          "matched": true
+        }
+      },
+      "mismatches": []
+    },
+    "second": {
+      "exitCode": 2,
+      "success": false,
+      "source": 102,
+      "prepared": 0,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 102
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 102,
+          "outputCount": 714
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 714,
+          "outputCount": 714
+        }
+      ],
+      "issueCodes": [
+        "UnexpectedImportError"
+      ]
+    },
+    "afterSecond": {
+      "rows": 714,
+      "sequence": 714
+    }
+  },
+  "after": {
+    "phase": "after",
+    "workbookSha256": "18b4a26007984bd5a2493df02d7529f66a5be7df582de213e4ffe188ecf03b69",
+    "initial": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "referenceCoverage": {
+      "sourceCodes": 102,
+      "missingFromReference": [],
+      "excludedByCurrentPredicate": [
+        "1148",
+        "1195",
+        "1R04"
+      ],
+      "excludedPolicy": "preserve_existing_empty_key_no_predicate_or_seed_change",
+      "exclusionEvidence": [
+        {
+          "code": "1148",
+          "expectedResolvedKey": "",
+          "predicateRecords": [
+            {
+              "ACTIVE": "Y",
+              "IS_OLD": "N",
+              "has_current": 0
+            }
+          ]
+        },
+        {
+          "code": "1195",
+          "expectedResolvedKey": "",
+          "predicateRecords": [
+            {
+              "ACTIVE": "Y",
+              "IS_OLD": "N",
+              "has_current": 0
+            }
+          ]
+        },
+        {
+          "code": "1R04",
+          "expectedResolvedKey": "",
+          "predicateRecords": [
+            {
+              "ACTIVE": "Y",
+              "IS_OLD": "N",
+              "has_current": 0
+            }
+          ]
+        }
+      ]
+    },
+    "json": {
+      "exitCode": 0,
+      "success": true,
+      "source": 102,
+      "prepared": 714,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 102
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 102,
+          "outputCount": 714
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 714,
+          "outputCount": 714
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterJson": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "first": {
+      "exitCode": 0,
+      "success": true,
+      "source": 102,
+      "prepared": 714,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 102
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 102,
+          "outputCount": 714
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 714,
+          "outputCount": 714
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterFirst": {
+      "rows": 714,
+      "sequence": 714
+    },
+    "firstParity": {
+      "schema": "ipweb.accounting.private-capital-expenditure.mssql-acceptance.v1",
+      "success": true,
+      "sourceRowCount": 102,
+      "databaseRowCount": 714,
+      "expandedRowCount": 714,
+      "expectedStartNowValue": 0,
+      "actualSeqRptNowValue": 714,
+      "numericSums": {
+        "RPT_SEQ": {
+          "source": "254541",
+          "database": "254541",
+          "matched": true
+        },
+        "NT": {
+          "source": "27053746",
+          "database": "27053746",
+          "matched": true
+        }
+      },
+      "mismatches": []
+    },
+    "firstExcludedKeys": [
+      {
+        "code": "1148",
+        "expectedRows": 7,
+        "matchedRows": 7
+      },
+      {
+        "code": "1195",
+        "expectedRows": 7,
+        "matchedRows": 7
+      },
+      {
+        "code": "1R04",
+        "expectedRows": 7,
+        "matchedRows": 7
+      }
+    ],
+    "second": {
+      "exitCode": 0,
+      "success": true,
+      "source": 102,
+      "prepared": 714,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 102
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 102,
+          "outputCount": 102
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 102,
+          "outputCount": 714
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 714,
+          "outputCount": 714
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 714,
+          "outputCount": 714
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterSecond": {
+      "rows": 1428,
+      "sequence": 1428
+    },
+    "secondParity": {
+      "schema": "ipweb.accounting.private-capital-expenditure.mssql-acceptance.v1",
+      "success": true,
+      "sourceRowCount": 204,
+      "databaseRowCount": 1428,
+      "expandedRowCount": 1428,
+      "expectedStartNowValue": 0,
+      "actualSeqRptNowValue": 1428,
+      "numericSums": {
+        "RPT_SEQ": {
+          "source": "1018878",
+          "database": "1018878",
+          "matched": true
+        },
+        "NT": {
+          "source": "54107492",
+          "database": "54107492",
+          "matched": true
+        }
+      },
+      "mismatches": []
+    },
+    "secondExcludedKeys": [
+      {
+        "code": "1148",
+        "expectedRows": 14,
+        "matchedRows": 14
+      },
+      {
+        "code": "1195",
+        "expectedRows": 14,
+        "matchedRows": 14
+      },
+      {
+        "code": "1R04",
+        "expectedRows": 14,
+        "matchedRows": 14
+      }
+    ],
+    "jsonArtifactUnchanged": true,
+    "jsonComparisonExcludedFields": [
+      "persistence.artifactPath"
+    ],
+    "transactionDatesValid": true,
+    "primaryKeyMatches": true,
+    "databaseSchema": [
+      {
+        "name": "RPT_SEQ",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "CAPITAL_EXPENDITURE_KEY",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "CAPITAL_EXPENDITURE_SERIAL_KEY",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "YEAR",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "YEAR_TYPE",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "CAPITAL_EXPENDITURE_TYPE",
+        "type": "varchar",
+        "max_length": 40,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "NT",
+        "type": "decimal",
+        "max_length": 9,
+        "precision": 15,
+        "scale": 5,
+        "is_nullable": false
+      },
+      {
+        "name": "HAVE_DATA",
+        "type": "varchar",
+        "max_length": 1,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "type": "varchar",
+        "max_length": 1,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "type": "varchar",
+        "max_length": 19,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      }
+    ],
+    "databaseSchemaMatches": true
+  },
+  "verification": {
+    "dotnetPassed": 1705,
+    "dotnetFailed": 0,
+    "dotnetSkipped": 1,
+    "pythonPassed": 242,
+    "rollback": [
+      {
+        "name": "IPWeb.AccountingImport.IntegrationTests.PrivateCapitalExpenditureRollbackSqlTests.Bulk_primary_key_collision_rolls_back_real_sequence_and_all_rows",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.AccountingImport.IntegrationTests.PrivateCapitalExpenditureRollbackSqlTests.Late_materialization_rolls_back_real_sequence_and_all_rows",
+        "outcome": "Passed"
+      }
+    ],
+    "build": "PASS",
+    "semanticErrors": 0
+  },
+  "provenance": {
+    "referenceMode": "existing_formal_snapshot",
+    "targetSchemaMode": "documented_erd",
+    "formalCaptureThisSession": false,
+    "evidenceTier": "A"
+  }
+}

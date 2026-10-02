@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.108.0
+- Version: 1.109.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.109.0 / 2026-10-02: Private-capital-expenditure import/persistence 2.0 source-grain Rules, Shape expansion, allocated SQL primary key and schema constraints.
   - 1.108.0 / 2026-10-02: Private-current-expenditure 2.0 proposed source-grain/Shape, approved ToEven and persistence/schema amendments before red-first.
   - 1.107.0 / 2026-10-02: Private-all-incomes 2.0 source-grain/Shape roles and persistence allocation/schema amendment before red-first.
   - 1.106.0 / 2026-10-02: Related-ratio 2.0.0 proposes source-grain Rules and Shape-owned expansion; explicit breaking intermediate trace counts, contract before red/fill.
@@ -672,6 +673,8 @@ Change type: initial contract baseline.
 
 ## accounting.private_capital_expenditure.import
 
+- 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -699,6 +702,8 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
 
 ## accounting.private_capital_expenditure.persistence
+
+- 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
 
 ### 1.0.0 - 2026-04-24
 
