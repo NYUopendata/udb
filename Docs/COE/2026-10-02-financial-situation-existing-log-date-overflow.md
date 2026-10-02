@@ -1,6 +1,6 @@
 # FinancialSituation 既有更新路徑 LOG 日期長度錯誤
 
-狀態：未解決；本次限定 Rules／Shape 重構，後續 persistence 修正待獨立契約與測試。
+狀態：日期投影根因已修復並驗證；schema enforcement與MT01後續工作仍未完成。下文保留原始角色批次範圍與失敗調查，最新結果見末節。
 
 ## 範圍與證據
 
@@ -19,3 +19,9 @@ SH01 財2-9 前置驗收使用未修改的 before DLL，W2 113／114與W4私校�
 ## 預防與限制
 
 驗收必須用target documented schema，避免測試替身中的日期型別掩蓋字串投影錯誤。unit green與首輪insert成功不能取代update驗收。停止以相同before重試期待不同結果；after只用於確認角色重構沒有改变此失敗與rollback行為。
+
+## 日期修正結果
+
+使用者另行核准原值投影後，persistence contract2.0.1先定義varchar日期逐字保存，再以真實SQL測試重現19→28的red。QueryService僅改為TRX_DATE原值，無schema或predicate變更。三來源date-fix phase各自兩輪成功，LOG22／21／100筆與各來源更新前main全欄相同，serial增加、key與SEQ不變；JSON仍與before一致。原before/after失敗artifact未覆寫。
+
+證據：`src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-situation/date-fix-facts.json`；review：`plan/reviews/migration-batch-closeout/2026-10-02-financial-date-review.md`。日期問題不再阻擋，但MT01混合insert/update與schema enforcement須另驗，不以此次source replay通過標整體完成。

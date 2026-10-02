@@ -5,18 +5,18 @@
 
 ## Summary
 
-FinancialSituation Rules／Shape角色重構完成；ROLE_VERIFIED_ACCEPTANCE_BLOCKED。使用者採認ACTIVE=N與school-level upsert，SQL/persistence未變。完整SOP因既有LOG日期投影及schema enforcement缺口仍未完成。 程式與證據commit f62516d3105a43712f5727f448b78a87bae4f2d0。
+FinancialSituation日期投影已修正為varchar原值；三來源第二輪更新及LOG全欄parity通過。角色重構基準f62516d31；本次日期patch待scoped commit。完整SOP仍受schema enforcement與MT01阻擋。
 
 ## Completed Work
 
-- Rules改source-grain typed business record，Shape獨占ordered目標展開
-- 保留兩profile的解析／lookup／error precedence及TRACE、zero-label fallback
-- 重新normalization兩個原始Excel且hash不變，三normalized source直接對DB首輪parity
-- 獨立contract/QA與架構review、完整CLI測試；發現並記錄既有persistence失敗
-- 本批scoped commit f62516d3105a43712f5727f448b78a87bae4f2d0，既有dirty保留，未push
+- QueryService唯一runtime變更為TRX_DATE AS TrxDate
+- 固定隔離庫真SQL日期原值測試及三來源兩輪更新驗收
+- 保留舊before/after artifact，新date-fix phase嚴格檢查成功
+- COE日期根因已解，board保留schema/MT01未完成
 
 ## Recent Commits
 
+- `3369b247e docs: 補齊財務查核角色重構與驗收阻擋交接`
 - `f62516d31 refactor: 重整財務查核 Rules 與 Shape 並保留既有更新行為`
 - `a239d45fd docs: 補齊私校資本支出驗收的提交交接紀錄`
 - `95e692ac7 refactor: 重整私校資本支出階段並修正重複匯入配號`
@@ -26,36 +26,33 @@ FinancialSituation Rules／Shape角色重構完成；ROLE_VERIFIED_ACCEPTANCE_BL
 - `7bab1d788 refactor: 重整私校收入階段並修正配號與捨入`
 - `00306cdca docs: 補齊財務比率驗收的提交交接紀錄`
 - `eab0f92ba refactor: 重整財務比率階段並修正重複匯入配號`
-- `a01e3800a fix: 修正會計查詢階段的 Effect 宣告`
 
 ## Verification Summary
 
-.NET1713通過0失敗9條件式skip；Python245通過；CLIbuild0warnings0errors；fresh Roslyn0diagnostics、七bindings不變。三來源首輪22／21／100筆與JSON before/after一致；第二輪皆既有LOG第15欄長度失敗，main/log/sequence完整rollback。
+D01真SQL red1fail後green；完整.NET1714passed/0failed/9skip（其他四張8rollback與formal lookup未設連線，D01已實跑），Python245passed；build0diagnostics，fresh Roslyn前後0diagnostics且calls/bindings全同。三來源22/21/100筆，兩輪成功；LOG逐欄含TRX_DATE等於更新前main，serial+1、key/SEQ不變、JSON全同。
 
 ## Retained Issues / Follow-up
 
-- LOG TRX_DATE既有varchar投影19→28，第二輪更新失敗；完整SOP未完成
-- DataTable length/nullability與AUDIT_RANGE annotation差距、MT01混合materialization未關
-- HP01／QL01／DOC01及shared allocator容量仍待辦
-- 既有dirty保留；不push、正式DB零寫入
+- FinancialSituation DataTable length/nullability及AUDIT_RANGE annotation仍待修
+- MT01混合insert/log materialization與joint rollback未完成
+- HP01/QL01/DOC01/shared allocator容量待辦
+- 不push、正式庫零存取、既有dirty保留
 
 ## Governance Delta
 
-import/persistence2.0，contract/QA→compiled red16pass6fail→填充→Roslyn/獨立架構PASS→green。依migration SOP handoff要求設handoff_needed=true，不改collect git facts。僅scoped role refactor，不標整體完成。
+persistence2.0.1，使用者核准直接原值日期投影；test與migration-batch-closeout控制red-first及獨立審查，coding產生同lineage交接。依使用者每批完整SOP第25步啟用handoff gate，不改git facts。
 
 ## Evidence Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-situation/acceptance-facts.json`
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-situation/architecture-facts.json`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-situation/date-fix-facts.json`
 
 ## File Refs
 
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
-- `plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-sop-review.md`
 - `Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md`
+- `plan/reviews/migration-batch-closeout/2026-10-02-financial-date-review.md`
 
 ## Command Refs
 
-- `test.py run --repo . --verification-plan-file /tmp/financial-situation-trx-plan.json`
-- `AGENT_PYTHON_BIN=/tmp/udb-capital-venv/bin/python test.py run --repo . --type pytest --project src/cli/tests/python`
-- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase after --reset`
+- `test.py run --repo . --verification-plan-file /tmp/financial-date-green-plan.json`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase date-fix --reset`

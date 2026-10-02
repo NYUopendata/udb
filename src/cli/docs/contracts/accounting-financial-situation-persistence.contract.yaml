@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_financial_situation_persistence
 metadata:
   created_date: "2026-04-24"
-  version: "2.0.0"
+  version: "2.0.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationpersistence
   changelog:
+    - version: "2.0.1"
+      date: "2026-10-02"
+      category: patch
+      change_set: preserve_stored_varchar_audit_date_in_log_snapshot
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-201
     - version: "2.0.0"
       date: "2026-10-02"
       category: major
@@ -138,6 +143,7 @@ mapping:
   log_snapshot:
     target_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
     source: existing_row
+    trx_date: preserve_stored_varchar_19_exactly_without_reformat_or_concatenation
     additional_columns:
       LOG_DATE:
         source: clock_now_formatted
@@ -188,5 +194,6 @@ acceptance:
 role_refactor_verification:
   path: plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py
   full_sop_signoff: false
-  blocker: existing_varchar_trx_date_projection_exceeds_log_length
+  blocker: data_table_schema_enforcement_and_mixed_materialization_pending
+  date_projection_fix_evidence: ../accounting/stage-role-refactor-2026-10-02/financial-situation/date-fix-facts.json
   coe: Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.110.0
+- Version: 1.110.1
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.110.1 / 2026-10-02: Financial-situation persistence 2.0.1 preserves varchar audit date in query and LOG, without expanding schema scope.
   - 1.110.0 / 2026-10-02: Financial-situation 2.0 source-grain Rules/Shape contract and user-ratified current ACTIVE=N school-group upsert; persistence runtime unchanged.
   - 1.109.0 / 2026-10-02: Private-capital-expenditure import/persistence 2.0 source-grain Rules, Shape expansion, allocated SQL primary key and schema constraints.
   - 1.108.0 / 2026-10-02: Private-current-expenditure 2.0 proposed source-grain/Shape, approved ToEven and persistence/schema amendments before red-first.
@@ -802,6 +803,8 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ## accounting.financial_situation.persistence
+
+- 2.0.1 / 2026-10-02: Preserve stored TRX_DATE text exactly in existing-record query and LOG snapshot; fix second-import length overflow.
 
 ### 2.0.0 / 2026-10-02
 

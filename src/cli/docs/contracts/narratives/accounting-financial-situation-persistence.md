@@ -1,13 +1,18 @@
 # Accounting Financial Situation Persistence Narrative
 
 Document metadata:
-- Version: 2.0.0
+- Version: 2.0.1
 - Status: implemented
 - Last updated: 2026-10-02
 - Contract binding: `../accounting-financial-situation-persistence.contract.yaml`
 - Changelog:
+  - 2.0.1 / 2026-10-02: Preserve existing varchar TRX_DATE exactly in query projection and LOG snapshots.
   - 1.1.0 / 2026-04-24: Amended and implemented persistence bindings for existing-year update, LOG snapshot, and inserted-versus-updated result reporting.
   - 1.0.0 / 2026-04-24: Established and implemented report-specific persistence behavior for `ACCOUNTING_FINANCIAL_SITUATION`.
+
+## Version 2.0.1
+
+使用者核准修正日期投影。主表TRX_DATE為varchar(19)，查詢回傳其原始字串，LOG保存更新前的同一值；不得以日期style重轉字串、截斷修補或擴大LOG欄位。新增／更新的日期仍由原clock格式產生，YEAR＋UNIVERSITY_KEY／ACTIVE=N條件與其他欄位不變。本版不處理DataTable schema enforcement與MT01，不代表完整SOP結案。
 
 ## Version 2.0.0
 

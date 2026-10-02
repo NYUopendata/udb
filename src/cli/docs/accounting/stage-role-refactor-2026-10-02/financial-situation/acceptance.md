@@ -1,5 +1,7 @@
 # FinancialSituation SH01 角色重構驗證
 
+最新補充：日期投影已依使用者核准另批修正（persistence2.0.1），三來源兩輪update／LOG逐欄驗證通過，見 [date-fix-facts.json](date-fix-facts.json)。下列before/after日期失敗為原角色批次歷史證據；目前仍以schema enforcement及MT01阻擋完整SOP，並非日期問題未解。
+
 狀態：`ROLE_VERIFIED_ACCEPTANCE_BLOCKED`。Rules／Shape重構及現行資料行為等價通過，FinancialSituation完整SOP與SH01總體尚未完成。使用者核准保留現行ACTIVE=N與年度＋學校整組更新；本批SQL adapter／QueryService／DataTable未修改。
 
 ## 來源與結果
