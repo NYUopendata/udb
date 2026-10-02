@@ -1,10 +1,17 @@
 import sys
 import unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools' / "acceptance"))
 import verify_studb_suspension_mssql_acceptance as oracle
 
 class SuspensionOracleTests(unittest.TestCase):
+    def test_identical_degree_duplicates_are_not_ambiguous_but_conflicts_fail(self):
+        rows=[{'N':'博士班','K':'D'}, {'N':'博士班','K':' D '}]
+        self.assertEqual({'博士班':'D'},oracle.degree_lookup(rows))
+        self.assertEqual(2,len(rows))
+        with self.assertRaises(ValueError):
+            oracle.degree_lookup(rows+[{'N':'博士班','K':'OTHER'}])
+
     def test_strict_int32_signed_values_and_failures(self):
         self.assertEqual(-3,oracle.legacy_int(' -3 '))
         self.assertEqual(12,oracle.legacy_int('+12'))

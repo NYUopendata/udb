@@ -29,7 +29,7 @@ Document metadata:
 Normalization command:
 
 ```bash
-python3 src/cli/tools/normalize_student_excel.py \
+python3 src/cli/tools/excel/normalize_excel.py \
   --source "<HEDB-or-TVEDB-raw.xlsx>" \
   --config src/cli/config/student-normalization.headers.json \
   --out /tmp/ipweb-student-internship-institution-normalized

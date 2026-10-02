@@ -29,11 +29,11 @@ Document metadata:
 SOP primary path:
 
 ```bash
-python3 src/cli/tools/normalize_student_excel.py \
+python3 src/cli/tools/excel/normalize_excel.py \
   --source "/home/cys/mnt/openinfo/.../TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx" \
   --config /tmp/ipweb-stat-university-reg-rate-config.json \
   --out /tmp/ipweb-stat-university-reg-rate-real && \
-IPWEB_MSSQL_CREDENTIAL='***' python3 src/cli/tools/bootstrap_acceptance_db.py render \
+IPWEB_MSSQL_CREDENTIAL='***' python3 src/cli/tools/acceptance/bootstrap_acceptance_db.py render \
   --slice-contract /tmp/ipweb-stat-university-reg-rate-bootstrap/student-stat-university-registration-rate-statistics.contract.yaml \
   --output-dir /tmp/ipweb-stat-university-reg-rate-bootstrap \
   --database IPWEB_STAT_UNIVERSITY_REG_RATE_IT \

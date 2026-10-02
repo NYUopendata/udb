@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 
-TOOLS_DIR = Path(__file__).resolve().parents[3] / "src" / "cli" / "tools"
+TOOLS_DIR = Path(__file__).resolve().parents[3] / "src" / "cli" / "tools" / "acceptance"
 sys.path.insert(0, str(TOOLS_DIR))
 
 from acceptance_db.university_seed import write_seed_outputs  # noqa: E402

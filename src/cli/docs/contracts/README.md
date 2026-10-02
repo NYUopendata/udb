@@ -61,4 +61,4 @@ For migration batches, the contract review and QA review gate artifacts usually 
 
 ## Implemented Shared Tooling
 
-The shared MSSQL acceptance DB bootstrap contract is implemented by `src/cli/tools/bootstrap_acceptance_db.py`. Contract documents remain the authority; generated SQL, local settings, and `bootstrap-summary.json` are disposable acceptance artifacts and should be written under `.local/` or another non-tracked workspace.
+The shared MSSQL acceptance DB bootstrap contract is implemented by `src/cli/tools/acceptance/bootstrap_acceptance_db.py`. Contract documents remain the authority; generated SQL, local settings, and `bootstrap-summary.json` are disposable acceptance artifacts and should be written under `.local/` or another non-tracked workspace.

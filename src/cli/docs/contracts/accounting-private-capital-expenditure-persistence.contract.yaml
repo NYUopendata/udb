@@ -73,7 +73,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_private_capital_expenditure_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_private_capital_expenditure_mssql_acceptance.py
     output_schema: ipweb.accounting.private-capital-expenditure.mssql-acceptance.v1
   source:
     type: xlsx

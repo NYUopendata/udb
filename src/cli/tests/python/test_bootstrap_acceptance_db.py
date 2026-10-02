@@ -8,7 +8,7 @@ from openpyxl import Workbook
 import yaml
 
 
-TOOLS_PATH = Path(__file__).resolve().parents[2] / "tools"
+TOOLS_PATH = Path(__file__).resolve().parents[2] / "tools" / "acceptance"
 if str(TOOLS_PATH) not in sys.path:
     sys.path.insert(0, str(TOOLS_PATH))
 

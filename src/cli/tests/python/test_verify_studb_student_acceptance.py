@@ -1,7 +1,9 @@
 import importlib.util
+import sys
 from pathlib import Path
 import unittest
-path=Path(__file__).parents[2]/'tools/verify_studb_student_mssql_acceptance.py'
+path=Path(__file__).parents[2]/'tools/acceptance/verify_studb_student_mssql_acceptance.py'
+sys.path.insert(0, str(path.parent))
 spec=importlib.util.spec_from_file_location('studb_student_oracle',path);oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
 class StudentOracleTests(unittest.TestCase):
     def test_legacy_conversion_blank_signed_hex_quote_order(self):

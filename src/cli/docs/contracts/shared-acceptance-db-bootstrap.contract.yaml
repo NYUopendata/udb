@@ -163,8 +163,8 @@ slice_dependency_inventory:
 tooling_design:
   implementation_round: "2026-05-21"
   provider: mssql_only
-  implemented_script: src/cli/tools/bootstrap_acceptance_db.py
-  shared_university_seed_module: src/cli/tools/acceptance_db/university_seed.py
+  implemented_script: src/cli/tools/acceptance/bootstrap_acceptance_db.py
+  shared_university_seed_module: src/cli/tools/acceptance/acceptance_db/university_seed.py
   supported_components:
     - shared_reference_schema_renderer
     - report_family_target_table_renderer

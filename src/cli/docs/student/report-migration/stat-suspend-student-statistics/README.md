@@ -29,11 +29,11 @@ Document metadata:
 SOP primary path:
 
 ```bash
-python3 src/cli/tools/normalize_student_excel.py \
+python3 src/cli/tools/excel/normalize_excel.py \
   --source "/home/cys/mnt/openinfo/.../TO平台PART2_114學年公開指標資料_(休退學).xlsx" \
   --config /tmp/ipweb-stat-suspend-student-config.json \
   --out /tmp/ipweb-stat-suspend-student-real && \
-IPWEB_MSSQL_CREDENTIAL='***' python3 src/cli/tools/bootstrap_acceptance_db.py render \
+IPWEB_MSSQL_CREDENTIAL='***' python3 src/cli/tools/acceptance/bootstrap_acceptance_db.py render \
   --slice-contract src/cli/docs/contracts/student-stat-suspend-student-statistics.contract.yaml \
   --output-dir /tmp/ipweb-stat-suspend-student-bootstrap \
   --database IPWEB_STAT_SUSPEND_STUDENT_IT \

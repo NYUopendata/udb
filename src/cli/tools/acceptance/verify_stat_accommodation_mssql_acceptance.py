@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 from openpyxl import load_workbook
+from acceptance_db.current_university import snapshot_current_universities
 
 COLUMNS = dict(RPT_SEQ='rptSeq', ACCOMMODATION_KEY='temporaryKey', ACCOMMODATION_SERIAL_KEY='serialKey',
     DATA_SOURCE='dataSource', RPT_MST_KEY='reportMasterKey', UNIVERSITY_KEY='universityKey', COUNTY_ID='countyId',
@@ -120,7 +121,7 @@ def main():
     if args.reference_mode == 'simulated' and not args.reference_fixture:
         parser.error('simulated mode requires an explicit reference fixture')
     counties_raw = sql_json(args, "SELECT DATA_NAME, DATA_ID FROM SSYS_COMBOBOX_LIST WHERE DATA_TYPE='CITY' FOR JSON PATH")
-    universities_raw = sql_json(args, "SELECT RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4) AS ID, UNIVERSITY_KEY AS K FROM SYS_B_UNIVERSITY WHERE ACTIVE='Y' FOR JSON PATH")
+    universities_raw = snapshot_current_universities(args, sql_json)
     masters = sql_json(args, "SELECT RPT_MST_KEY FROM SYS_RPT_MST WHERE YEAR='114' AND SEMESTER='1' AND ACTIVE='Y' FOR JSON PATH")
     assert len(masters) == 1, 'Replay requires an unambiguous active report master'
     assert len({r['DATA_NAME'] for r in counties_raw}) == len(counties_raw), 'Ambiguous CITY reference'
@@ -194,7 +195,7 @@ def main():
     assert ledger[0]['before'].split()==ledger[0]['after'].split()==['0','0','-1']
     assert ledger[1]['after'].split()==['329','329','328']
     assert ledger[2]['after'].split()==['658','658','657']
-    paths=[args.source,args.all_normalized,args.freshman_normalized,args.ddl,args.run_dir/'reference-snapshot.json']
+    paths=[args.source,args.all_normalized,args.freshman_normalized,args.ddl,args.run_dir/'reference-snapshot.json',args.run_dir/'university-lookup-snapshot.json']
     if args.reference_fixture:paths.append(args.reference_fixture)
     coverage = reference_status(args.reference_mode, source_counties, counties)
     report=dict(schema='ipweb.student.stat-accommodation.acceptance.v1',

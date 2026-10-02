@@ -74,7 +74,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_balance_of_payments_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_balance_of_payments_mssql_acceptance.py
     output_schema: ipweb.accounting.balance-of-payments.mssql-acceptance.v1
   source:
     type: xlsx

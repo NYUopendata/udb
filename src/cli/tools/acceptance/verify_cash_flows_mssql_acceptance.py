@@ -286,16 +286,23 @@ ORDER BY RPT_SEQ,CASH_FLOWS_KEY,CASH_FLOWS_SERIAL_KEY;
 def read_university_map(args: argparse.Namespace) -> dict[str, str]:
     query = """
 SET NOCOUNT ON;
-SELECT
-  RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4),
-  UNIVERSITY_KEY
-FROM dbo.SYS_B_UNIVERSITY;
+SELECT DISTINCT
+  RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4),
+  u.UNIVERSITY_KEY
+FROM dbo.SYS_B_UNIVERSITY u
+WHERE u.ACTIVE='Y' AND ISNULL(u.IS_OLD,'N') <> 'Y'
+  AND u.UNIVERSITY_ID IN (
+    SELECT STAT_UNIVERSITY_ID FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL
+    WHERE UPPER(LTRIM(RTRIM(UNIVERSITY_STATE)))='CURRENT'
+  );
 """.strip()
     result: dict[str, str] = {}
     for line in run_sqlcmd(args, query):
         values = line.split("\t")
         if len(values) != 2:
             raise VerificationError(f"unexpected university query column count: {len(values)} in {line!r}")
+        if values[0] in result and result[values[0]] != values[1].strip():
+            raise VerificationError(f"ambiguous current university reference: {values[0]}")
         result[values[0]] = values[1].strip()
     return result
 

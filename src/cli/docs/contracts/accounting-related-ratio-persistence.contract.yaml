@@ -72,7 +72,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_related_ratio_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_related_ratio_mssql_acceptance.py
     output_schema: ipweb.accounting.related-ratio.mssql-acceptance.v1
   source:
     type: xlsx

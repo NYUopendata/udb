@@ -121,7 +121,7 @@ source:
 normalization:
   policy: python_preprocessor_grouped_header_flattening_then_cli_row_guarding
   preprocessor:
-    script_path: src/cli/tools/normalize_student_excel.py
+    script_path: src/cli/tools/excel/normalize_excel.py
     config_path: src/cli/config/student-normalization.headers.json
     config_schema_ref: schemas/student-normalization-config.schema.json
     batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json

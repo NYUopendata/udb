@@ -163,11 +163,11 @@ flowchart TD
 
 Target report raw table 是 slice-specific；它們必須依據 ERD / 已文件化的 DDL 建立，在每次 import 前清空，且只能透過 CLI provider 在 acceptance 流程中寫入。
 
-標準 MSSQL bootstrap renderer 是 `src/cli/tools/bootstrap_acceptance_db.py`。做 import acceptance 時，應優先使用它，而不是手寫臨時 DDL：
+標準 MSSQL bootstrap renderer 是 `src/cli/tools/acceptance/bootstrap_acceptance_db.py`。做 import acceptance 時，應優先使用它，而不是手寫臨時 DDL：
 
 ```bash
 IPWEB_MSSQL_CREDENTIAL=<local-test-db-credential> \
-python3 src/cli/tools/bootstrap_acceptance_db.py render \
+python3 src/cli/tools/acceptance/bootstrap_acceptance_db.py render \
   --slice-contract <slice-contract.yaml> \
   --output-dir src/cli/.local/<slice-bootstrap-output-dir> \
   --database <acceptance-db-name> \

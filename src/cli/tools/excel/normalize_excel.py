@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""CLI wrapper for student Excel normalization."""
+"""Normalize Excel using the contract selected by the JSON config schema."""
 
 from __future__ import annotations
 
 import sys
 
-from student_normalization import main
+from workbook_normalization import main
 
 
 if __name__ == "__main__":

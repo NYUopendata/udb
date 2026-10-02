@@ -32,16 +32,21 @@ STUDENT_PROFILE = NormalizationProfile(
 )
 
 
+PROFILES_BY_SCHEMA = {
+    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE)
+}
+
+
+def profile_from_config(path: Path) -> NormalizationProfile:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    schema = payload.get("schema") if isinstance(payload, dict) else None
+    if not isinstance(schema, str) or schema not in PROFILES_BY_SCHEMA:
+        raise ValueError("unsupported normalization config schema")
+    return PROFILES_BY_SCHEMA[schema]
+
+
 def main(argv: list[str]) -> int:
-    return run(argv, ACCOUNTING_PROFILE)
-
-
-def student_main(argv: list[str]) -> int:
-    return run(argv, STUDENT_PROFILE)
-
-
-def run(argv: list[str], profile: NormalizationProfile) -> int:
-    parser = argparse.ArgumentParser(description=profile.parser_description)
+    parser = argparse.ArgumentParser(description="Normalize Excel sheets using the contract selected by the JSON config schema.")
     parser.add_argument("--source", required=True, help="Source .xlsx path.")
     parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
@@ -57,15 +62,16 @@ def run(argv: list[str], profile: NormalizationProfile) -> int:
         print(f"config file not found: {config_path}", file=sys.stderr)
         return 2
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    source_hash_before = sha256_file(source)
     try:
-        sheets = read_workbook(source)
+        profile = profile_from_config(config_path)
         config = load_config(config_path, profile.config_schema)
-    except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
+        sheets = read_workbook(source)
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 2
 
+    out_dir.mkdir(parents=True, exist_ok=True)
+    source_hash_before = sha256_file(source)
     matching_rules = find_matching_rules(config, source.name)
     if not matching_rules:
         batch = create_batch_result(

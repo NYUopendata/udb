@@ -132,7 +132,7 @@ source:
 normalization:
   strategy: python_preprocessor_per_sheet_normalized_workbooks
   preprocessor:
-    script_path: src/cli/tools/normalize_student_excel.py
+    script_path: src/cli/tools/excel/normalize_excel.py
     config_path: src/cli/config/student-normalization.headers.json
     outputs:
       - id: student-stat-foreign-student-statistics-current

@@ -48,7 +48,7 @@ outcome:
   row_shape: one_header_row_plus_data_rows
 command:
   executable: python
-  script_path: src/cli/tools/normalize_accounting_excel.py
+  script_path: src/cli/tools/excel/normalize_excel.py
   options:
     source:
       token: --source

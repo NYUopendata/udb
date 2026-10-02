@@ -32,11 +32,11 @@ Document metadata:
 SOP primary path:
 
 ```bash
-python3 src/cli/tools/normalize_student_excel.py \
+python3 src/cli/tools/excel/normalize_excel.py \
   --source "/home/cys/mnt/openinfo/.../TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx" \
   --config src/cli/config/student-normalization.headers.json \
   --out /tmp/ipweb-stat-department-registration-rate-final/normalized && \
-python3 src/cli/tools/bootstrap_acceptance_db.py render \
+python3 src/cli/tools/acceptance/bootstrap_acceptance_db.py render \
   --slice-contract src/cli/docs/contracts/student-stat-department-registration-rate-statistics.contract.yaml \
   --output-dir /tmp/ipweb-stat-dept-reg-rate-bootstrap \
   --database IPWEB_STAT_DEPT_REG_RATE_IT \

@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.44.0
+- Version: 1.45.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.45.0 / 2026-10-02: Unified current-school lookup and formal reference bootstrap verified; historical workbook replay remains blocked on source availability.
   - 1.44.0 / 2026-10-02: All twenty-six student role/helper audits closed; suspension implementation 2f2e44c73; formal references remain deferred.
   - 1.43.0 / 2026-10-02: STUDB student statistics role closeout; twenty-five reviewed, one pending; implementation 022ff3481.
   - 1.42.0 / 2026-10-02: STUDB dropout role closeout; twenty-four reviewed, two pending; implementation a6377a653.
@@ -63,7 +64,17 @@ Document metadata:
 
 EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review PASS，CLI734／Python84／build0，SH/HP仍待依SOP逐批。
 
-## 目前狀態：26／26 完成（2026-10-02）
+## 目前增補：現行學校共用查詢（2026-10-02）
+
+共用學校識別改按 [shared.university_lookup v2](../../contracts/shared-university-lookup.contract.yaml)：主檔 ACTIVE／非舊校，且正式 view 有 CURRENT 狀態；key 仍取 SYS_B_UNIVERSITY，不取 view key。以 EXISTS 避免 view 重複列放大，QuerySingleOrDefault 拒絕多個有效候選。legacy／dapper 選項同樣套用新規則；不保留個別表冊的隱性歷史查詢旁路。
+
+正式資料僅 SELECT；新隔離庫 `IPWEB_STUDENT_REAL_CURRENT_20261002` 共40表（32目標空表、7正式reference含196筆狀態projection、SYS_SEQ=0），schema及reference全列比對PASS。204校碼逐一SQL與獨立oracle一致，149現行校；0007唯一對應 `00001820B2E6`。CLI build成功、.NET1532及Python192通過，包含實際SQL負向案例與測試資料回滾。未commit／push；未修改production。
+
+原先啟用但非現行的55校碼包含1148／1195／1R04，歷史來源需重新評估覆蓋率；查無學校仍沿各pipeline既有政策，不能把空key或跳列當正式驗收成功。USB與原始來源尚不可讀，本輪未執行歷史workbook JSON／兩輪Bulk／故障回滾重播，舊模擬PASS不得升格。正式SQL／對照資料已可取得，不再列為連線阻礙；助學HEDB來源仍待補。
+
+完整scope、遠端分支盤點與剩餘限制見 [本輪證據](unified-university-lookup-2026-10-02.yaml)。以下26／26為既有角色審查結案，不代表新規則已完成全來源驗收。
+
+## 既有角色審查狀態：26／26 完成（2026-10-02）
 
 本輪學生 Role／Helper 審查與修正已全部完成：26 pipelines／182 stages，EF01／SH01／SH02／HP01 已結案，無剩餘 in-scope 架構填充待辦。原36 legacy入口的30 CLI_DONE／4使用者排除／2被取代不變；既有CLI_DONE與本輪角色驗收分別追蹤。下方較早批次的進度數字及下一步為當時紀錄，以本節及[審查板](stage-role-audit-2026-10-01/audit-board.md)為準。
 

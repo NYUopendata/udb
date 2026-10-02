@@ -120,7 +120,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_cash_flows_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_cash_flows_mssql_acceptance.py
     output_schema: ipweb.accounting.cash-flows.mssql-acceptance.v1
   source:
     type: xlsx

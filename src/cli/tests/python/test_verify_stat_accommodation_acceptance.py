@@ -2,7 +2,7 @@ import sys
 import unittest
 from decimal import Decimal
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / "acceptance"))
 import verify_stat_accommodation_mssql_acceptance as oracle
 
 class AccommodationOracleTests(unittest.TestCase):

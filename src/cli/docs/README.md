@@ -60,7 +60,7 @@ For cross-unit business inventory and command lookup, start with [`report-migrat
 - Human-readable contract semantics belong in `contracts/narratives/*.md`.
 - JSON schemas belong in `contracts/schemas/*.json`.
 - Contract version history belongs in `contracts/CHANGELOG.md`.
-- Shared acceptance DB bootstrap governance belongs in `contracts/shared-acceptance-db-bootstrap.contract.yaml` and its narrative binding; the implemented renderer is `src/cli/tools/bootstrap_acceptance_db.py`; report folders record slice-specific dependency inventories and evidence tiers.
+- Shared acceptance DB bootstrap governance belongs in `contracts/shared-acceptance-db-bootstrap.contract.yaml` and its narrative binding; the implemented renderer is `src/cli/tools/acceptance/bootstrap_acceptance_db.py`; report folders record slice-specific dependency inventories and evidence tiers.
 - Shared workbook normalization process and transpose SOP belong in `shared-workbook-normalization/`. Accounting is the first rollout board there, not the folder boundary.
 - Runtime, pipeline, Seed migration, and cross-report review gates belong in `shared-cli-runtime/`.
 - Accounting report-specific test plans, reviews, acceptance evidence, and handoffs belong under `accounting/<report>/`.

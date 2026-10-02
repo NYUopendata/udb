@@ -731,20 +731,7 @@ def build_key_range_where_clause(query_start: int | None, expected_count: int, k
 
 
 def read_university_map(args: argparse.Namespace) -> dict[str, str]:
-    query = """
-SET NOCOUNT ON;
-SELECT
-  RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4),
-  UNIVERSITY_KEY
-FROM dbo.SYS_B_UNIVERSITY;
-""".strip()
-    result: dict[str, str] = {}
-    for line in base.run_sqlcmd(args, query):
-        values = line.split("\t")
-        if len(values) != 2:
-            raise VerificationError(f"unexpected university query column count: {len(values)} in {line!r}")
-        result.setdefault(values[0], values[1].strip())
-    return result
+    return base.read_university_map(args)
 
 
 def read_rows(args: argparse.Namespace, query: str, columns: list[str]) -> list[dict[str, str]]:

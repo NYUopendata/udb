@@ -30,22 +30,26 @@ public sealed class UniversityLookupTests
     }
 
     [Fact]
-    public void Dapper_university_query_sql_matches_legacy_public_get_university_key_predicate()
+    public void Dapper_university_query_requires_current_non_old_school_without_join_fanout()
     {
-        var sql = DapperUniversityQueryService.LegacyGetUniversityKeySql;
+        var sql = DapperUniversityQueryService.CurrentUniversityKeySql;
 
-        Assert.Contains("SELECT UNIVERSITY_KEY,UNIVERSITY_NAME", sql, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("FROM SYS_B_UNIVERSITY", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("SELECT DISTINCT u.UNIVERSITY_KEY,u.UNIVERSITY_NAME", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("FROM SYS_B_UNIVERSITY u", sql, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(
-            NormalizeSql("RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)=@UniversityId"),
+            NormalizeSql("RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4)=@UniversityId"),
             NormalizeSql(sql),
             StringComparison.OrdinalIgnoreCase);
         Assert.Contains(
-            NormalizeSql("AND ACTIVE='Y'"),
+            NormalizeSql("AND u.ACTIVE='Y'"),
             NormalizeSql(sql),
             StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("IS_OLD", sql, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("UNIVERSITY_STATE", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("u.IS_OLD IS NULL OR u.IS_OLD <> 'Y'", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("EXISTS", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("OPENDATA_B_SBRD_UNIVERSITY_MTL", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("m.STAT_UNIVERSITY_ID=u.UNIVERSITY_ID", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("UPPER(LTRIM(RTRIM(m.UNIVERSITY_STATE)))='CURRENT'", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("JOIN", sql, StringComparison.OrdinalIgnoreCase);
     }
 
     private static string NormalizeSql(string sql)

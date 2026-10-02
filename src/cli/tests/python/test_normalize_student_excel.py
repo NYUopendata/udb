@@ -7,13 +7,13 @@ import unittest
 from pathlib import Path
 
 
-TOOLS_PATH = Path(__file__).resolve().parents[2] / "tools"
+TOOLS_PATH = Path(__file__).resolve().parents[2] / "tools" / "excel"
 if str(TOOLS_PATH) not in sys.path:
     sys.path.insert(0, str(TOOLS_PATH))
 
-from student_normalization import main as normalization_main
-from accounting_normalization import _openxml as normalization_openxml
-from accounting_normalization import _text as normalization_text
+from workbook_normalization import main as normalization_main
+from workbook_normalization import _openxml as normalization_openxml
+from workbook_normalization import _text as normalization_text
 
 
 class NormalizeStudentExcelTests(unittest.TestCase):

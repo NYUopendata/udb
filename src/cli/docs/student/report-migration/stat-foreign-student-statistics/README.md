@@ -41,7 +41,7 @@ Document metadata:
 
 SOP primary path is now:
 
-1. `python3 src/cli/tools/normalize_student_excel.py --source <SRC-STAT-P3 workbook> --config src/cli/config/student-normalization.headers.json --out /tmp/ipweb-foreign-sop-20261001/normalized`
+1. `python3 src/cli/tools/excel/normalize_excel.py --source <SRC-STAT-P3 workbook> --config src/cli/config/student-normalization.headers.json --out /tmp/ipweb-foreign-sop-20261001/normalized`
 2. 依序對三份 normalized workbook 執行 `student-stat-foreign-student-statistics import`
 3. 將三次 MSSQL import 寫入同一個 shared bootstrap acceptance DB `IPWEB_FOREIGN_SOP_20261001`
 
