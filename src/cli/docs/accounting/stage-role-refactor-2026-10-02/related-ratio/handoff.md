@@ -5,11 +5,10 @@
 
 ## Current State
 
-refactor/accounting；EF01 commit a01e3800a，SH01-RelatedRatio acceptance PASS，最終review/commit待辦。不要開始下一張直到本批commit。
+refactor/accounting；EF01 commit a01e3800a，SH01-RelatedRatio VERIFIED，程式與驗收commit eab0f92ba2afefd272ded8766fb39fdf4ef1d9e3。SH01其餘四張未開始；整體accounting尚未完成。
 
 ## Next Recommended Actions
 
-- 完成SH01-RelatedRatio最終review與本地commit，記下commit reference
 - 下一張建議PrivateAllIncomes：讀本handoff、audit-board及migration SOP，重新做契約/QA/red/架構/green/實際來源驗收，不沿用本張通過狀態
 
 ## Guardrails / Decisions to Preserve

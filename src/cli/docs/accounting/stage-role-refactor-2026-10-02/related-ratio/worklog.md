@@ -5,17 +5,19 @@
 
 ## Summary
 
-SH01-RelatedRatio 財1-5：Rules保留來源粒度、Shape展開四類比率，修正SQL重複匯入PK碰撞及DataTable schema。完整SOP契約三輪、red、架構審查、真實來源驗收已執行；待最終closeout review與本地commit。
+SH01-RelatedRatio 財1-5已完成，程式與驗收commit eab0f92ba2afefd272ded8766fb39fdf4ef1d9e3。Rules保留來源粒度、Shape展開四類比率，修正SQL重複匯入PK碰撞及DataTable schema；完整SOP契約三輪、red、架構審查、真實來源驗收與三輪QA通過。
 
 ## Completed Work
 
 - 原始115來源重新定位與共用normalization，檔案未改
 - Rules/Shape分工及SQL安全配號、schema約束
-- 獨立架構審查與QA前兩輪通過
+- 獨立架構審查與QA三輪通過，補齊本次effectiveness七面向
 - 隔離container兩輪來源逐值驗收與完整資料/配號rollback
+- 本批scoped commit eab0f92ba，保留既有無關dirty變更，未push
 
 ## Recent Commits
 
+- `eab0f92ba refactor: 重整財務比率階段並修正重複匯入配號`
 - `a01e3800a fix: 修正會計查詢階段的 Effect 宣告`
 - `00bbda94f feat: 遷移學生表冊 CLI 並整合共用查詢、正規化與隔離驗收流程 (#323)`
 - `5721e8607 <feat>:(調整css路徑&更新單位)</feat> (#322)`
@@ -25,7 +27,6 @@ SH01-RelatedRatio 財1-5：Rules保留來源粒度、Shape展開四類比率，�
 - `f37e256de feat: 完成技專校務評鑑第二週期匯入與正式切換治理 (#316)`
 - `ab022d227 feat: 新增校務評鑑 CLI 匯入 (#312)`
 - `e9326f370 [codex] 初始化治理 scaffold (#310)`
-- `df5332186 <feat>:(評1-3統計說明更新)</feat> (#313)`
 
 ## Verification Summary
 

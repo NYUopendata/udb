@@ -2,7 +2,7 @@
 
 日期：2026-10-02。分支：`refactor/accounting`。基線：`a01e3800a8057868cd6c34789d9d00c9185ce864`。
 
-狀態：QA_PASS，待本地提交。以下前置初查保留時序；來源到位、契約三輪、red、實作、架構 gate 與 acceptance 已依序執行，最新事實見末節及 related-ratio/acceptance-facts.json。
+狀態：VERIFIED；程式與驗收本地提交 `eab0f92ba2afefd272ded8766fb39fdf4ef1d9e3`，未push。以下前置初查保留時序；來源到位、契約三輪、red、實作、架構 gate 與 acceptance 已依序執行，最新事實見末節及 related-ratio/acceptance-facts.json。
 
 ## 範圍與順序
 
