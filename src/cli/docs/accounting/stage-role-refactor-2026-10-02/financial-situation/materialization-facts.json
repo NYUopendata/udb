@@ -1,0 +1,1553 @@
+{
+  "base": "5a6a1592b82cee940e31861768155bd45f0564a6",
+  "scope": "financial_situation_schema_and_MT01",
+  "fullSopSignoff": true,
+  "replay": {
+    "phase": "materialization",
+    "database": "IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION",
+    "sourceTier": "A",
+    "runs": [
+      {
+        "configId": "accounting-public-financial-situation-113",
+        "sourceRows": 8,
+        "expandedRows": 22,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "ab95bad178870c3bca41449c1d60363b39706a29c2cc1501a27c3366e1f643b9",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 22,
+        "secondLog": 22,
+        "sequence": 22,
+        "sums": {
+          "RPT_SEQ": 231,
+          "YEAR": 2486,
+          "COUNT": 65
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "secondIssues": [],
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "f2a7120bf3cca0b588907c6ec63f05fb1c1abe9ee994becf958bb6f8c3696019",
+          "30ab9d63f572ae8d266b78bb268547647165cc2ff42a05b72eb3eb46fd5372eb"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/materialization-accounting-public-financial-situation-113-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 22,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 0,
+            "updatedRowCount": 22
+          }
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-public-financial-situation-114",
+        "sourceRows": 8,
+        "expandedRows": 21,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "d04850afab1bfd9314f45afe5c6e58608475aa96bc04ef7ce09802e7d5136627",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 21,
+        "secondLog": 21,
+        "sequence": 21,
+        "sums": {
+          "RPT_SEQ": 210,
+          "YEAR": 2394,
+          "COUNT": 61
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "secondIssues": [],
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "02b0947384f209ba1233bffef706c212f328c73bf94fcda65c91a548164612d2",
+          "4c73a8a0d3c632d03bac430be9c1740bfdf9fa8747f7cbe7a8d97bc4aba96b25"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/materialization-accounting-public-financial-situation-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 21,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 0,
+            "updatedRowCount": 21
+          }
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-private-cpa-audit-114",
+        "sourceRows": 36,
+        "expandedRows": 100,
+        "sourceSha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+        "normalizedSha256": "d2e858f74476ac002e356d593a37059851dbb0b137811bb57b0e37f3c34b3682",
+        "sourceCodes": 36,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 100,
+        "secondLog": 100,
+        "sequence": 100,
+        "sums": {
+          "RPT_SEQ": 4950,
+          "YEAR": 11400,
+          "COUNT": 191
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "secondIssues": [],
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "5524469876111467b6bb12dee41a02da53df871f182bfe0ac1f410af7b0f1ee1",
+          "53dc3e72dd5fd6eb3337918b21f65f894a0a11980bcbf51c49cf4b4a37775843"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/materialization-accounting-private-cpa-audit-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 100,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 0,
+            "updatedRowCount": 100
+          }
+        ],
+        "jsonArtifactUnchanged": true
+      }
+    ],
+    "schema": {
+      "ACCOUNTING_FINANCIAL_SITUATION": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      },
+      "ACCOUNTING_FINANCIAL_SITUATION_LOG": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "LOG_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      }
+    },
+    "roleParitySuccess": true,
+    "fullAcceptanceSuccess": true
+  },
+  "tests": [
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/materialization-trx/_cys-dell_2026-10-02_20_30_42.trx",
+      "sha256": "e1a3cb789359982c09eae18ea82e708d3100d03e7f61852764def009e0abd5bb",
+      "counters": {
+        "total": "108",
+        "executed": "108",
+        "passed": "108",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "financialSqlTests": [
+        {
+          "executionId": "3c252c48-4b15-40e1-964f-a325c941ea4a",
+          "testId": "d6b46383-d4e4-8abe-26c1-c78cf4142159",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationPrepareWriteStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000106",
+          "startTime": "2026-10-02T20:30:42.8796697+08:00",
+          "endTime": "2026-10-02T20:30:42.8797349+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "3c252c48-4b15-40e1-964f-a325c941ea4a"
+        },
+        {
+          "executionId": "a09e4b16-402d-4180-b633-dc6b8e03b023",
+          "testId": "b831dd02-4231-4309-5a84-f2e5d004fadc",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationReadSourceStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000106",
+          "startTime": "2026-10-02T20:30:42.8778016+08:00",
+          "endTime": "2026-10-02T20:30:42.8778329+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "a09e4b16-402d-4180-b633-dc6b8e03b023"
+        },
+        {
+          "executionId": "d03f089e-490f-4997-8a2f-27e24d3a7507",
+          "testId": "679bcb5c-34ca-0eb7-661d-74a3fbf9a0d5",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationProjectResultStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000121",
+          "startTime": "2026-10-02T20:30:42.8788680+08:00",
+          "endTime": "2026-10-02T20:30:42.8788979+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "d03f089e-490f-4997-8a2f-27e24d3a7507"
+        },
+        {
+          "executionId": "585074a6-2e80-419a-898b-e7e33761d4f2",
+          "testId": "26c8eb45-08ab-8a18-c765-622c0f3fc97c",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000108",
+          "startTime": "2026-10-02T20:30:42.8920160+08:00",
+          "endTime": "2026-10-02T20:30:42.8920523+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "585074a6-2e80-419a-898b-e7e33761d4f2"
+        },
+        {
+          "executionId": "f2397e06-6dce-4eb6-b0a4-99d0acad63c8",
+          "testId": "9e4a5a01-caa7-a532-e8ca-b41cdf5a3a8c",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationCommitStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000174",
+          "startTime": "2026-10-02T20:30:42.8749434+08:00",
+          "endTime": "2026-10-02T20:30:42.8750715+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "f2397e06-6dce-4eb6-b0a4-99d0acad63c8"
+        },
+        {
+          "executionId": "01828707-ec34-43aa-9b1f-e99dd532f58c",
+          "testId": "55997e99-1b0e-3e8d-ab48-5bb2e6209819",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationValidateStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000106",
+          "startTime": "2026-10-02T20:30:42.8767942+08:00",
+          "endTime": "2026-10-02T20:30:42.8768194+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "01828707-ec34-43aa-9b1f-e99dd532f58c"
+        },
+        {
+          "executionId": "4d778e67-6d40-4bf1-b706-385251bed8ca",
+          "testId": "f21f5966-1f50-b1e1-9675-fb88ab43bbfc",
+          "testName": "IPWeb.AccountingImport.ArchitectureTests.AccountingStageEffectTests.Accounting_stage_effect_matches_external_resource_boundary(stage: typeof(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage))",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000111",
+          "startTime": "2026-10-02T20:30:42.8802184+08:00",
+          "endTime": "2026-10-02T20:30:42.8802585+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "4d778e67-6d40-4bf1-b706-385251bed8ca"
+        }
+      ]
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/materialization-trx/_cys-dell_2026-10-02_20_30_43.trx",
+      "sha256": "9e15593fb175b33b08126352a1bd66492e7fe5041ba74254e605c1c5fb50b0b8",
+      "counters": {
+        "total": "73",
+        "executed": "64",
+        "passed": "64",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "financialSqlTests": [
+        {
+          "executionId": "e80dc5d5-26f1-4160-b80d-c1c2edbd62d3",
+          "testId": "5ead389d-060e-dbd7-fccc-68a0de2f199f",
+          "testName": "IPWeb.AccountingImport.IntegrationTests.FinancialSituationDateSqlTests.Existing_audit_date_is_returned_verbatim",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.4715995",
+          "startTime": "2026-10-02T20:30:42.8334041+08:00",
+          "endTime": "2026-10-02T20:30:43.2718810+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "e80dc5d5-26f1-4160-b80d-c1c2edbd62d3"
+        },
+        {
+          "executionId": "35fca06b-66cb-4b22-8037-335d2fa7346b",
+          "testId": "e90ab717-4bca-8c95-4847-58ddf20622a2",
+          "testName": "IPWeb.AccountingImport.IntegrationTests.FinancialSituationMixedSqlTests.Mixed_insert_and_two_updates_preserve_full_snapshots",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0956312",
+          "startTime": "2026-10-02T20:30:43.3775801+08:00",
+          "endTime": "2026-10-02T20:30:43.4722984+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "35fca06b-66cb-4b22-8037-335d2fa7346b"
+        },
+        {
+          "executionId": "b473b90e-ddb2-4ba3-9fd2-051652e7f8b1",
+          "testId": "779f88c2-e2ff-7ff9-6f59-027cb83db305",
+          "testName": "IPWeb.AccountingImport.IntegrationTests.FinancialSituationMixedSqlTests.Second_update_failure_rolls_back_insert_log_first_update_and_sequence",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.5755014",
+          "startTime": "2026-10-02T20:30:42.8321965+08:00",
+          "endTime": "2026-10-02T20:30:43.3764744+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "b473b90e-ddb2-4ba3-9fd2-051652e7f8b1"
+        }
+      ]
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/materialization-trx/_cys-dell_2026-10-02_20_30_43[1].trx",
+      "sha256": "60a887cc37d5fd4060976e6a5e97d07ac979570c430f0f086b80e09590e62aa4",
+      "counters": {
+        "total": "213",
+        "executed": "213",
+        "passed": "213",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "financialSqlTests": [
+        {
+          "executionId": "67322be8-4d11-48f4-8d81-1211cb4c26f9",
+          "testId": "1accbdd2-d461-a353-8437-ab16c63b2ea6",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationImporterFunctionalTests.Import_missing_required_trace_header_returns_deterministic_failure",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0143186",
+          "startTime": "2026-10-02T20:30:43.6042234+08:00",
+          "endTime": "2026-10-02T20:30:43.6182770+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "67322be8-4d11-48f4-8d81-1211cb4c26f9"
+        },
+        {
+          "executionId": "53f18fbe-6801-4f69-9eb1-3d43310af194",
+          "testId": "4a9499ae-a652-6fd1-72be-e2a7f69fcbb9",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationCommandTests.Json_target_without_output_returns_structured_failure",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.1956138",
+          "startTime": "2026-10-02T20:30:43.1047839+08:00",
+          "endTime": "2026-10-02T20:30:43.2720886+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "53f18fbe-6801-4f69-9eb1-3d43310af194"
+        },
+        {
+          "executionId": "b1c3a92e-08fe-4c34-8e69-bf526dae8a17",
+          "testId": "0471b412-33d8-ff98-4f5f-1b6dbc542dd6",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationImporterFunctionalTests.Import_trimmed_sheet_name_matches_workbook_sheet_with_trailing_space",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0029221",
+          "startTime": "2026-10-02T20:30:43.6577659+08:00",
+          "endTime": "2026-10-02T20:30:43.6599004+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "b1c3a92e-08fe-4c34-8e69-bf526dae8a17"
+        },
+        {
+          "executionId": "7c0390bc-bfb5-4d13-b96c-8babe2291ace",
+          "testId": "d99eb4ff-913c-016f-9c7f-81deae745308",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationImporterFunctionalTests.Import_normalized_headers_expand_only_non_empty_situations_in_legacy_order",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.1169357",
+          "startTime": "2026-10-02T20:30:43.4879412+08:00",
+          "endTime": "2026-10-02T20:30:43.6040687+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "7c0390bc-bfb5-4d13-b96c-8babe2291ace"
+        },
+        {
+          "executionId": "eb809f7a-c86e-43df-940c-c0f1b6979453",
+          "testId": "d1e16ddc-736f-3e78-47a3-857d0d96a512",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationImporterFunctionalTests.Import_result_and_comment_headers_propagate_to_each_expanded_row",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0025959",
+          "startTime": "2026-10-02T20:30:43.6600049+08:00",
+          "endTime": "2026-10-02T20:30:43.6625556+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "eb809f7a-c86e-43df-940c-c0f1b6979453"
+        },
+        {
+          "executionId": "f93d38e7-7de5-4a58-bbfd-f903eabe9306",
+          "testId": "e075c7e4-e2e4-6a48-003d-c024256f970c",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationImporterFunctionalTests.Import_private_cpa_audit_profile_rejects_partial_detail_count_mismatch",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0064138",
+          "startTime": "2026-10-02T20:30:43.6505901+08:00",
+          "endTime": "2026-10-02T20:30:43.6575716+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "f93d38e7-7de5-4a58-bbfd-f903eabe9306"
+        },
+        {
+          "executionId": "37a73d45-fc38-4b4c-bed2-8f8094720a5f",
+          "testId": "eb86942f-3f61-a18c-4297-c9439952fbfe",
+          "testName": "IPWeb.AccountingImport.FunctionalTests.FinancialSituationImporterFunctionalTests.Import_private_cpa_audit_profile_expands_to_shared_financial_situation_rows",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0322705",
+          "startTime": "2026-10-02T20:30:43.6184202+08:00",
+          "endTime": "2026-10-02T20:30:43.6504435+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "37a73d45-fc38-4b4c-bed2-8f8094720a5f"
+        }
+      ]
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/materialization-trx/_cys-dell_2026-10-02_20_30_43[2].trx",
+      "sha256": "41ccd73fbd612e47cf50ecd2fee10bdfa80b99ea6077a3c93f98f4d4457effb7",
+      "counters": {
+        "total": "1328",
+        "executed": "1328",
+        "passed": "1328",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "financialSqlTests": [
+        {
+          "executionId": "4e5ec301-6616-4b83-b8d5-2bdd5e06d471",
+          "testId": "e848fc7e-ed3c-5a24-ae5d-8cc86786b1ba",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Sql_financial_situation_persistence_updates_existing_rows_after_logging_snapshot",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0399641",
+          "startTime": "2026-10-02T20:30:44.0094424+08:00",
+          "endTime": "2026-10-02T20:30:44.0490679+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "4e5ec301-6616-4b83-b8d5-2bdd5e06d471"
+        },
+        {
+          "executionId": "e593ce12-140b-4474-b099-256218f2d948",
+          "testId": "0121aa55-2811-4bde-7636-9f0a47efc78d",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Errors_accumulate_by_source_and_keep_all_lookup_issues",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0017842",
+          "startTime": "2026-10-02T20:30:44.0515590+08:00",
+          "endTime": "2026-10-02T20:30:44.0524272+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "e593ce12-140b-4474-b099-256218f2d948"
+        },
+        {
+          "executionId": "f7023fbe-a84e-42f6-b9f9-f536276f1424",
+          "testId": "bf3722ef-d69f-1095-33b4-8aefc7de4016",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Financial_situation_data_table_uses_database_column_shape",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0025604",
+          "startTime": "2026-10-02T20:30:44.0082423+08:00",
+          "endTime": "2026-10-02T20:30:44.0092405+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "f7023fbe-a84e-42f6-b9f9-f536276f1424"
+        },
+        {
+          "executionId": "be34589e-6c06-49ac-80a0-15fe8549ca00",
+          "testId": "088365ea-c541-10ab-da3b-85302061f4fd",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Sql_financial_situation_persistence_mixes_insert_and_update_in_single_commit",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0108883",
+          "startTime": "2026-10-02T20:30:44.0493067+08:00",
+          "endTime": "2026-10-02T20:30:44.0644499+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "be34589e-6c06-49ac-80a0-15fe8549ca00"
+        },
+        {
+          "executionId": "2ccb6a3b-ba7d-44d9-a765-a16390db2295",
+          "testId": "4452f4a8-6fc7-37a8-36b7-598bf2b30823",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationMaterializationTests.Nullable_text_and_exact_capacity_are_accepted_but_overflow_and_required_null_rejected(log: False)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0006613",
+          "startTime": "2026-10-02T20:30:44.2635339+08:00",
+          "endTime": "2026-10-02T20:30:44.2640481+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "2ccb6a3b-ba7d-44d9-a765-a16390db2295"
+        },
+        {
+          "executionId": "edecf8d7-49d3-4256-92cc-19c03f648907",
+          "testId": "106db844-8123-695a-9ee4-81eaa7f1b995",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationMaterializationTests.Mixed_late_log_or_update_failure_occurs_before_any_bulk(invalidLog: False)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0014591",
+          "startTime": "2026-10-02T20:30:44.2507853+08:00",
+          "endTime": "2026-10-02T20:30:44.2519629+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "edecf8d7-49d3-4256-92cc-19c03f648907"
+        },
+        {
+          "executionId": "e09f7651-c967-4c9d-8aa5-e2b2e0167344",
+          "testId": "54d74eee-121b-89b5-08bb-8125bac5c20b",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Financial_situation_log_data_table_uses_database_column_shape",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0235813",
+          "startTime": "2026-10-02T20:30:43.8901738+08:00",
+          "endTime": "2026-10-02T20:30:44.0042698+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "e09f7651-c967-4c9d-8aa5-e2b2e0167344"
+        },
+        {
+          "executionId": "70a3d581-212d-49c4-a8c6-1733c20a75dc",
+          "testId": "93745168-e54d-0b86-f493-609d6df2b603",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationMaterializationTests.Schema_and_model_match_documented_nullability_lengths_and_order(log: False)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0005388",
+          "startTime": "2026-10-02T20:30:44.2610290+08:00",
+          "endTime": "2026-10-02T20:30:44.2616487+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "70a3d581-212d-49c4-a8c6-1733c20a75dc"
+        },
+        {
+          "executionId": "66b90a59-3148-4858-b4ef-e1e9a2d60cb0",
+          "testId": "646c5c17-cbdf-affd-64a6-d395372fd233",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Rules_keep_duplicate_source_rows_as_two_business_records(privateProfile: True)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0006493",
+          "startTime": "2026-10-02T20:30:44.0545876+08:00",
+          "endTime": "2026-10-02T20:30:44.0555848+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "66b90a59-3148-4858-b4ef-e1e9a2d60cb0"
+        },
+        {
+          "executionId": "acfe2df1-b28c-45f4-aaae-8a943587be09",
+          "testId": "0d2e6d32-0c0e-ca0f-2360-bb6ff466933c",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationMaterializationTests.Schema_and_model_match_documented_nullability_lengths_and_order(log: True)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0293800",
+          "startTime": "2026-10-02T20:30:44.2523649+08:00",
+          "endTime": "2026-10-02T20:30:44.2609844+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "acfe2df1-b28c-45f4-aaae-8a943587be09"
+        },
+        {
+          "executionId": "d89ac38e-e170-432c-b9f7-dd00a45e001c",
+          "testId": "d4453545-5600-f2e4-8e48-e1d9959454f7",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_partial_mismatch_remains_business_error",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0004052",
+          "startTime": "2026-10-02T20:30:44.0425709+08:00",
+          "endTime": "2026-10-02T20:30:44.0435960+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "d89ac38e-e170-432c-b9f7-dd00a45e001c"
+        },
+        {
+          "executionId": "6fa01662-7cba-4bd6-9f55-3415005ab6b6",
+          "testId": "fd7b4ec4-7ffe-f28d-edaf-dae9975fdbee",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationValueParserTests.Parse_count_rejects_invalid_value",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0021437",
+          "startTime": "2026-10-02T20:30:44.2627080+08:00",
+          "endTime": "2026-10-02T20:30:44.2644392+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "6fa01662-7cba-4bd6-9f55-3415005ab6b6"
+        },
+        {
+          "executionId": "33f60559-f770-422b-b982-8a44ad7cfa18",
+          "testId": "d091a02c-e75c-52b7-6289-454bd2f37cb8",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationMaterializationTests.Mixed_late_log_or_update_failure_occurs_before_any_bulk(invalidLog: True)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0048917",
+          "startTime": "2026-10-02T20:30:44.2456503+08:00",
+          "endTime": "2026-10-02T20:30:44.2506863+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "33f60559-f770-422b-b982-8a44ad7cfa18"
+        },
+        {
+          "executionId": "a026997d-c792-4866-8562-e8bd2be0d07c",
+          "testId": "36653f37-9463-11d8-cf05-2b27b6af3acf",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Shape_preserves_public_zero_negative_order_and_explicit_text_for_duplicate_sources",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0027567",
+          "startTime": "2026-10-02T20:30:44.0495942+08:00",
+          "endTime": "2026-10-02T20:30:44.0505309+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "a026997d-c792-4866-8562-e8bd2be0d07c"
+        },
+        {
+          "executionId": "8398fafb-0e70-4446-985d-231eefa8a214",
+          "testId": "44b28f65-1e36-fa44-6b14-aa572ded5b95",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationValueParserTests.Parse_count_with_numeric_value_returns_integer",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0004098",
+          "startTime": "2026-10-02T20:30:44.2648695+08:00",
+          "endTime": "2026-10-02T20:30:44.2649485+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "8398fafb-0e70-4446-985d-231eefa8a214"
+        },
+        {
+          "executionId": "948100a0-8e1e-4bbf-b51d-ec0b02b5b6d7",
+          "testId": "130d39f6-08c6-abc2-d48d-55af98619dc5",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Rules_keep_duplicate_source_rows_as_two_business_records(privateProfile: False)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0005393",
+          "startTime": "2026-10-02T20:30:44.0526355+08:00",
+          "endTime": "2026-10-02T20:30:44.0544167+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "948100a0-8e1e-4bbf-b51d-ec0b02b5b6d7"
+        },
+        {
+          "executionId": "23e118f4-1f79-4657-8d2d-0a55b4728678",
+          "testId": "1ff08707-70f8-b472-7e0d-1b1e19bdea0c",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_profile_preserves_positive_total_rules_and_trace(total: \"0\", detail: \"建議改進事項：999999999999999999件。\", kinds: \"NONE,TRACE\", counts: \"1,0\")",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0081622",
+          "startTime": "2026-10-02T20:30:44.0091637+08:00",
+          "endTime": "2026-10-02T20:30:44.0152352+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "23e118f4-1f79-4657-8d2d-0a55b4728678"
+        },
+        {
+          "executionId": "1798af0d-2b17-42f4-9940-379cc0aab88a",
+          "testId": "43b4af32-c881-2c4e-22c6-ce8bce7c86b4",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_profile_preserves_positive_total_rules_and_trace(total: \"2\", detail: \"未標籤\", kinds: \"NONE,IMPROVE,TRACE\", counts: \"1,2,0\")",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0195060",
+          "startTime": "2026-10-02T20:30:44.0168076+08:00",
+          "endTime": "2026-10-02T20:30:44.0321398+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "1798af0d-2b17-42f4-9940-379cc0aab88a"
+        },
+        {
+          "executionId": "a9729bf0-60cb-4082-984d-3e5b836a62d8",
+          "testId": "ba588112-7f6a-f699-b7d0-f44a8759b0e8",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Financial_situation_log_data_model_member_names_match_database_columns",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0008076",
+          "startTime": "2026-10-02T20:30:44.0732038+08:00",
+          "endTime": "2026-10-02T20:30:44.1003585+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "a9729bf0-60cb-4082-984d-3e5b836a62d8"
+        },
+        {
+          "executionId": "4a501280-77a4-4fb7-b630-bc0b65699bba",
+          "testId": "c32edf8b-35e2-16a2-8c84-cf2a8296c5e8",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_profile_preserves_positive_total_rules_and_trace(total: \"-2\", detail: \"建議改進事項：1件。\", kinds: \"NONE,TRACE\", counts: \"1,0\")",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0000847",
+          "startTime": "2026-10-02T20:30:44.0421336+08:00",
+          "endTime": "2026-10-02T20:30:44.0422379+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "4a501280-77a4-4fb7-b630-bc0b65699bba"
+        },
+        {
+          "executionId": "18c6ebdc-660d-41ef-a9bb-9ef7a98c8dc9",
+          "testId": "49263b18-4a46-9a3a-cef5-83d39f00b081",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Financial_situation_data_model_member_names_match_database_columns",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0010358",
+          "startTime": "2026-10-02T20:30:44.0059559+08:00",
+          "endTime": "2026-10-02T20:30:44.0079976+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "18c6ebdc-660d-41ef-a9bb-9ef7a98c8dc9"
+        },
+        {
+          "executionId": "c025dedb-cd50-4423-b1e9-a2701ba02f42",
+          "testId": "a5231a83-aba7-b851-7591-d2f8a0b12bd2",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_profile_preserves_positive_total_rules_and_trace(total: \"3\", detail: \"建議改進事項：2件。其他事項：1件。\", kinds: \"NONE,IMPROVE,OTHER,TRACE\", counts: \"1,2,1,0\")",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0054701",
+          "startTime": "2026-10-02T20:30:44.0323031+08:00",
+          "endTime": "2026-10-02T20:30:44.0339811+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "c025dedb-cd50-4423-b1e9-a2701ba02f42"
+        },
+        {
+          "executionId": "bbb8aa00-0408-4e13-abdc-0bf3082ff479",
+          "testId": "77aa208b-742b-dae5-37f1-b64e7ce6489b",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationPersistenceTests.Sql_financial_situation_persistence_inserts_new_rows_and_reports_insert_counts",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0048748",
+          "startTime": "2026-10-02T20:30:44.0646924+08:00",
+          "endTime": "2026-10-02T20:30:44.0729836+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "bbb8aa00-0408-4e13-abdc-0bf3082ff479"
+        },
+        {
+          "executionId": "942adaa0-99d1-41e4-b515-251e0ed30df1",
+          "testId": "fda04685-dcbf-45ce-ab7e-8edcd4b2252b",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Public_required_audit_precedes_lookup_and_invalid_year",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0013927",
+          "startTime": "2026-10-02T20:30:44.0477424+08:00",
+          "endTime": "2026-10-02T20:30:44.0493899+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "942adaa0-99d1-41e4-b515-251e0ed30df1"
+        },
+        {
+          "executionId": "19990d6d-700e-44d0-9824-d3476fef67ba",
+          "testId": "9bff8f5a-0a27-b27c-4b04-d30d9e1131e3",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Rules_retain_blank_source_even_when_no_target_situation_exists",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0007270",
+          "startTime": "2026-10-02T20:30:44.0567804+08:00",
+          "endTime": "2026-10-02T20:30:44.0577352+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "19990d6d-700e-44d0-9824-d3476fef67ba"
+        },
+        {
+          "executionId": "c73dbe26-ebfc-41af-b23c-1b696ab451de",
+          "testId": "ac5f68bf-0227-73d2-e006-7f2ceb9a0ff0",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_lookup_and_year_precede_required_audit",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0262194",
+          "startTime": "2026-10-02T20:30:43.8899474+08:00",
+          "endTime": "2026-10-02T20:30:44.0089524+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "c73dbe26-ebfc-41af-b23c-1b696ab451de"
+        },
+        {
+          "executionId": "5c7cff0f-836e-4782-8210-ee7fbea4a189",
+          "testId": "31ef58c3-06a5-4756-3b2f-95f2df773a59",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_profile_preserves_positive_total_rules_and_trace(total: \"\", detail: \"\", kinds: \"NONE\", counts: \"1\")",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0004377",
+          "startTime": "2026-10-02T20:30:44.0162166+08:00",
+          "endTime": "2026-10-02T20:30:44.0167017+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "5c7cff0f-836e-4782-8210-ee7fbea4a189"
+        },
+        {
+          "executionId": "14a3a772-a330-455a-b49b-10b2f65bf848",
+          "testId": "d6ea1efe-7241-1175-cae2-d04070cd3e71",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Rules_expose_six_named_nullable_counts_without_target_tokens",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0046014",
+          "startTime": "2026-10-02T20:30:44.0439098+08:00",
+          "endTime": "2026-10-02T20:30:44.0474780+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "14a3a772-a330-455a-b49b-10b2f65bf848"
+        },
+        {
+          "executionId": "7b2f80e4-bbac-4f91-83ba-46cf45deb062",
+          "testId": "64ea0d35-f278-b7ea-70dd-f5325d45298c",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_positive_label_overflow_remains_overflow_exception",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0010614",
+          "startTime": "2026-10-02T20:30:44.0423937+08:00",
+          "endTime": "2026-10-02T20:30:44.0424434+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "7b2f80e4-bbac-4f91-83ba-46cf45deb062"
+        },
+        {
+          "executionId": "390c43ea-37b7-462a-986c-56641ec3f654",
+          "testId": "3a64dbe5-f4ac-318f-656e-0a8557bdfe59",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationRoleTests.Private_profile_preserves_positive_total_rules_and_trace(total: \"2\", detail: \"建議改進事項：0件。\", kinds: \"NONE,IMPROVE,TRACE\", counts: \"1,2,0\")",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0001715",
+          "startTime": "2026-10-02T20:30:44.0341069+08:00",
+          "endTime": "2026-10-02T20:30:44.0418619+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "390c43ea-37b7-462a-986c-56641ec3f654"
+        },
+        {
+          "executionId": "34f3b756-a18d-43f0-b79b-aa188aede7c2",
+          "testId": "38e4bbdd-96bb-a44c-5118-ec2a7d9626ca",
+          "testName": "IPWeb.AccountingImport.UnitTests.FinancialSituationMaterializationTests.Nullable_text_and_exact_capacity_are_accepted_but_overflow_and_required_null_rejected(log: True)",
+          "computerName": "cys-dell",
+          "duration": "00:00:00.0012746",
+          "startTime": "2026-10-02T20:30:44.2617254+08:00",
+          "endTime": "2026-10-02T20:30:44.2634383+08:00",
+          "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+          "outcome": "Passed",
+          "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+          "relativeResultsDirectory": "34f3b756-a18d-43f0-b79b-aa188aede7c2"
+        }
+      ]
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/materialization-trx/_cys-dell_2026-10-02_20_30_44.trx",
+      "sha256": "bf426984b2f1b5000cc2e41956452d3b5dddf3351c136dcfc8284fc531a61a2d",
+      "counters": {
+        "total": "9",
+        "executed": "9",
+        "passed": "9",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "financialSqlTests": []
+    }
+  ],
+  "pythonPassed": 245,
+  "red": {
+    "passed": 0,
+    "failed": 6,
+    "compiled": true
+  },
+  "architecture": {
+    "diagnostics": 0,
+    "bindings": 266,
+    "bindingsIdentical": true,
+    "methodsBefore": 4652,
+    "methodsAfter": 4653,
+    "callsBefore": 16598,
+    "callsAfter": 16605,
+    "graphHashes": [
+      "f4d9061991f7b248eeb18fa8bfdffbaf240aef8d58211cbbdf91f1146bcb867f",
+      "3b7ad6d469a7d38185e7b3bc66b4587b6dc59775073bcc1c865a04354a753cca"
+    ]
+  },
+  "limits": [
+    "M04 real transaction verified at Commit boundary then fixture rollback; durable commits separately verified by source replay",
+    "SQL varchar byte capacity is finally enforced by SQL",
+    "Existing serial and shared allocator Int32 overflow remain deferred"
+  ]
+}

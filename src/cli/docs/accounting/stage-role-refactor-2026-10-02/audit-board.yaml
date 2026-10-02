@@ -34,7 +34,7 @@ batches:
       runtime_source_identity_except_annotations: PASS
       source_database_replay: NOT_RUN_METADATA_ONLY_EXEMPTION
   - id: SH01
-    status: IN_PROGRESS
+    status: VERIFIED
     pipelines: [RelatedRatio, PrivateAllIncomes, PrivateCurrentExpenditure, PrivateCapitalExpenditure, FinancialSituation]
     scope: source_grain_rules_and_shape_owned_target_expansion
     prerequisite: per_family_contract_qa_red_and_same_source_replay
@@ -65,20 +65,25 @@ batches:
         architecture: private-capital-expenditure/architecture.md
         tests: {dotnet_passed: 1705, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 242}
       - id: SH01-FinancialSituation
-        status: ROLE_VERIFIED_ACCEPTANCE_BLOCKED
-        scope: rules_shape_only_user_ratified_current_business_semantics
-        acceptance: THREE_SOURCE_TWO_RUN_UPDATE_AND_LOG_PARITY_PASS_SCHEMA_MT01_PENDING
+        status: VERIFIED
+        scope: rules_shape_date_projection_schema_and_mixed_materialization
+        acceptance: THREE_SOURCE_TWO_RUN_UPDATE_LOG_SCHEMA_AND_MIXED_ROLLBACK_PASS
         evidence: financial-situation/acceptance.md
         architecture: financial-situation/architecture.md
-        full_sop_signoff: false
-        blocker: data_table_schema_enforcement_and_MT01_mixed_materialization
+        full_sop_signoff: true
+        blocker: null
+        materialization_evidence: financial-situation/materialization-facts.json
         date_projection_fix: financial-situation/date-fix-facts.json
-        retained: [data_table_schema_enforcement, MT01_mixed_materialization]
-        tests: {dotnet_passed: 1714, dotnet_failed: 0, dotnet_skipped: 9, python_passed: 245}
+        retained: [existing_serial_int32_capacity]
+        tests: {dotnet_passed: 1722, dotnet_failed: 0, dotnet_skipped: 9, python_passed: 245}
         coe: ../../../../../Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md
     gate_policy: each_slice_requires_own_contract_qa_red_roslyn_green_schema_bootstrap_replay_reviews_commit_and_handoff
     review_ref: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-related-ratio-sop-preflight.md
     deferred:
+      - id: existing_serial_int32_capacity
+        owner: accounting_persistence_maintainer
+        condition: independent_contract_and_real_sql_boundary_red_before_fix
+        scope: FinancialSituation_existing_unchecked_serial_increment
       - id: shared_allocator_int32_capacity
         owner: shared_cli_infrastructure_maintainer
         condition: independent_contract_and_real_sql_boundary_red_before_cross_importer_fix
@@ -93,9 +98,10 @@ batches:
     issue: ../../../../../external/issues/accounting-university-lookup-strategy-issue.md
     policy: preserve_approved_current_old_school_predicates
   - id: MT01
-    status: PENDING_EVIDENCE
+    status: VERIFIED
     scope: financial_situation_mixed_insert_log_materialization
     acceptance: late_materialization_negative_and_joint_transaction_rollback
+    evidence: financial-situation/materialization-facts.json
   - id: DOC01
     status: PENDING
     scope: reconcile_historical_handoff_with_ten_direct_seed_pipelines

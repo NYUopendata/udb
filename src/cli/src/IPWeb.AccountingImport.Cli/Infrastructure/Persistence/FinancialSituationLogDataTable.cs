@@ -56,6 +56,21 @@ public static class FinancialSituationLogDataTable
         table.Columns.Add("TRX_USER_KEY", typeof(string));
         table.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
         table.Columns.Add("LOG_DATE", typeof(string));
+        foreach (DataColumn column in table.Columns)
+            column.AllowDBNull = column.ColumnName is "FACTOR" or "RESULT" or "COMMENT";
+        table.Columns["FINANCIAL_SITUATION_KEY"]!.MaxLength = 12;
+        table.Columns["DATA_SOURCE"]!.MaxLength = 12;
+        table.Columns["UNIVERSITY_KEY"]!.MaxLength = 12;
+        table.Columns["AUDIT_RANGE"]!.MaxLength = 20;
+        table.Columns["SITUATION"]!.MaxLength = 40;
+        table.Columns["FACTOR"]!.MaxLength = 400;
+        table.Columns["RESULT"]!.MaxLength = 400;
+        table.Columns["COMMENT"]!.MaxLength = 400;
+        table.Columns["HAVE_DATA"]!.MaxLength = 1;
+        table.Columns["ACTIVE"]!.MaxLength = 1;
+        table.Columns["TRX_DATE"]!.MaxLength = 19;
+        table.Columns["TRX_USER_KEY"]!.MaxLength = 12;
+        table.Columns["LOG_DATE"]!.MaxLength = 19;
         return table;
     }
 }

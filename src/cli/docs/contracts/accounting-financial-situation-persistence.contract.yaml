@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_financial_situation_persistence
 metadata:
   created_date: "2026-04-24"
-  version: "2.0.1"
+  version: "2.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationpersistence
   changelog:
+    - version: "2.1.0"
+      date: "2026-10-02"
+      category: minor
+      change_set: schema_constrained_complete_mixed_write_materialization
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-210
     - version: "2.0.1"
       date: "2026-10-02"
       category: patch
@@ -91,6 +96,12 @@ log_columns:
     - TRX_USER_SERIAL_KEY
     - LOG_DATE
 mapping:
+  materialization:
+    before_first_bulk: [all_insert_rows, all_old_log_rows, all_updated_rows]
+    nullable_columns: [FACTOR, RESULT, COMMENT]
+    string_max_lengths: {FINANCIAL_SITUATION_KEY: 12, DATA_SOURCE: 12, UNIVERSITY_KEY: 12, AUDIT_RANGE: 20, SITUATION: 40, FACTOR: 400, RESULT: 400, COMMENT: 400, HAVE_DATA: 1, ACTIVE: 1, TRX_DATE: 19, TRX_USER_KEY: 12, LOG_DATE: 19}
+    failure: rollback_all_main_log_updates_and_sequence
+    sql_varchar_byte_capacity: enforced_by_database
   source_ref: accounting.financial_situation.write_plan_row
   match_key:
     ordered_columns: [YEAR, UNIVERSITY_KEY]
@@ -193,7 +204,8 @@ acceptance:
 
 role_refactor_verification:
   path: plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py
-  full_sop_signoff: false
-  blocker: data_table_schema_enforcement_and_mixed_materialization_pending
+  full_sop_signoff: true
+  blocker: null
+  schema_and_materialization_evidence: ../accounting/stage-role-refactor-2026-10-02/financial-situation/materialization-facts.json
   date_projection_fix_evidence: ../accounting/stage-role-refactor-2026-10-02/financial-situation/date-fix-facts.json
   coe: Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md

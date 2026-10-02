@@ -1,5 +1,17 @@
 # FinancialSituation SH01 角色重構驗證
 
+## 目前結論：schema／MT01 已驗證
+
+persistence 2.1.0 補齊主表17欄／LOG18欄 DataTable 的型別、欄序、長度與可空約束，AUDIT_RANGE model 為不可空；僅 FACTOR／RESULT／COMMENT 可空。所有 insert、old LOG、new update 先建立並驗證，再開始第一個 bulk。新增6項 compiled red 均先失敗，修正後完整 .NET 1722 passed／0 failed／9 skipped，Python245 passed；9項略過為其他四張表的8項SQL測試及formal lookup，FinancialSituation日期與混合SQL測試均實跑。
+
+M04真SQL於Commit邊界核對1新增＋2更新、完整LOG及SEQ，fixture最後回滾，不能稱為混合交易持久提交證據。M05在兩次bulk及第一筆update完成後，第二筆update由交易內trigger拋出51001；main／LOG／SEQ完整回滾，trigger亦不存在。三來源另各執行兩次真正提交，結果22／21／100筆、LOG逐欄等於舊main、serial+1、key／SEQ不變、JSON等價。documented ERD與容器主表／LOG比對通過，reference沿既有snapshot，沒有正式DB存取。
+
+獨立contract／QA及實作後架構gate通過；fresh Roslyn前後0 diagnostics，266 bindings不變。詳見 [materialization-facts.json](materialization-facts.json) 與 [review](../../../../../../plan/reviews/migration-batch-closeout/2026-10-02-financial-materialization-review.md)。DataColumn字元長度不等同SQL varchar所有編碼的byte容量，SQL仍最終強制；既有serial與shared allocator Int32上限另列風險。本slice驗收通過，不代表HP01／QL01／DOC01或會計整體架構已完成。
+
+## 歷史角色批次與日期修正紀錄
+
+以下保留當時結果，未完成敘述已由上述schema／MT01驗證取代。
+
 最新補充：日期投影已依使用者核准另批修正（persistence2.0.1），三來源兩輪update／LOG逐欄驗證通過，見 [date-fix-facts.json](date-fix-facts.json)。下列before/after日期失敗為原角色批次歷史證據；目前仍以schema enforcement及MT01阻擋完整SOP，並非日期問題未解。
 
 狀態：`ROLE_VERIFIED_ACCEPTANCE_BLOCKED`。Rules／Shape重構及現行資料行為等價通過，FinancialSituation完整SOP與SH01總體尚未完成。使用者核准保留現行ACTIVE=N與年度＋學校整組更新；本批SQL adapter／QueryService／DataTable未修改。

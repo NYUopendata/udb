@@ -37,6 +37,7 @@ public sealed class SqlFinancialSituationPersistence(
             }
         }
 
+        DataTable? insertTable = null;
         if (insertRows.Count > 0)
         {
             var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", insertRows.Count);
@@ -59,19 +60,20 @@ public sealed class SqlFinancialSituationPersistence(
                 TRX_USER_KEY: row.TransactionUserKey,
                 TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey));
 
-            context.BulkInsert(FinancialSituationDataTable.Create(insertModels));
+            insertTable = FinancialSituationDataTable.Create(insertModels);
         }
 
-        if (updateGroups.Count > 0)
-        {
-            var allExisting = updateGroups.SelectMany(g => g.Existing).ToArray();
-            context.BulkInsert(FinancialSituationLogDataTable.Create(
-                allExisting.Select(e => ToLogDataModel(e, trxDateText))));
+        var allExisting = updateGroups.SelectMany(g => g.Existing).ToArray();
+        var logTable = FinancialSituationLogDataTable.Create(allExisting.Select(e => ToLogDataModel(e, trxDateText)));
+        var updates = updateGroups.SelectMany(g => g.Existing.Select(e =>
+            (OriginalSerial: e.SerialKey, Model: ToUpdateDataModel(e, g.Result, g.Comment, trxDateText)))).ToArray();
+        // Validate every resulting update row before the first bulk, as well as inserts and old LOG rows.
+        FinancialSituationDataTable.Create(updates.Select(u => u.Model));
 
-            foreach (var (result, comment, existingList) in updateGroups)
-                foreach (var existing in existingList)
-                    ExecuteUpdate(context, result, comment, existing, trxDateText);
-        }
+        if (insertTable is not null) context.BulkInsert(insertTable);
+        if (logTable.Rows.Count > 0) context.BulkInsert(logTable);
+        foreach (var update in updates)
+            ExecuteUpdate(context, update.Model, update.OriginalSerial);
 
         context.Commit();
 
@@ -107,12 +109,16 @@ public sealed class SqlFinancialSituationPersistence(
             existing.TrxUserSerialKey,
             logDate);
 
+    private static FinancialSituationDataModel ToUpdateDataModel(FinancialSituationExistingRecord existing, string? result, string? comment, string date)
+        => new(existing.RptSeq, existing.FinancialSituationKey, existing.SerialKey + 1,
+            existing.Year, existing.DataSource, existing.UniversityKey, existing.AuditRange,
+            existing.Situation, existing.Factor, existing.Count, result, comment, existing.HaveData,
+            existing.Active, date, existing.TrxUserKey, existing.TrxUserSerialKey);
+
     private static void ExecuteUpdate(
         IAccountingDbContext context,
-        string? result,
-        string? comment,
-        FinancialSituationExistingRecord existing,
-        string trxDateText)
+        FinancialSituationDataModel row,
+        int originalSerial)
     {
         using var command = context.Connection.CreateCommand();
         command.Transaction = context.Transaction;
@@ -126,17 +132,17 @@ public sealed class SqlFinancialSituationPersistence(
               AND FINANCIAL_SITUATION_SERIAL_KEY = @ExistingSerialKey;
             """;
 
-        AddParameter(command, "@Result", result);
-        AddParameter(command, "@Comment", comment);
-        AddParameter(command, "@SerialKey", existing.SerialKey + 1);
-        AddParameter(command, "@TrxDate", trxDateText);
-        AddParameter(command, "@Key", existing.FinancialSituationKey);
-        AddParameter(command, "@ExistingSerialKey", existing.SerialKey);
+        AddParameter(command, "@Result", row.RESULT);
+        AddParameter(command, "@Comment", row.COMMENT);
+        AddParameter(command, "@SerialKey", row.FINANCIAL_SITUATION_SERIAL_KEY);
+        AddParameter(command, "@TrxDate", row.TRX_DATE);
+        AddParameter(command, "@Key", row.FINANCIAL_SITUATION_KEY);
+        AddParameter(command, "@ExistingSerialKey", originalSerial);
 
         var rowsAffected = command.ExecuteNonQuery();
         if (rowsAffected != 1)
             throw new InvalidOperationException(
-                $"Expected exactly one ACCOUNTING_FINANCIAL_SITUATION row to update for key '{existing.FinancialSituationKey}', actual: {rowsAffected}.");
+                $"Expected exactly one ACCOUNTING_FINANCIAL_SITUATION row to update for key '{row.FINANCIAL_SITUATION_KEY}', actual: {rowsAffected}.");
     }
 
     private static void AddParameter(IDbCommand command, string name, object? value)

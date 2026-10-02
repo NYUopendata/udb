@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.110.1
+- Version: 1.111.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.111.0 / 2026-10-02: Financial-situation persistence2.1 schema constraints and complete mixed insert/log/update materialization.
   - 1.110.1 / 2026-10-02: Financial-situation persistence 2.0.1 preserves varchar audit date in query and LOG, without expanding schema scope.
   - 1.110.0 / 2026-10-02: Financial-situation 2.0 source-grain Rules/Shape contract and user-ratified current ACTIVE=N school-group upsert; persistence runtime unchanged.
   - 1.109.0 / 2026-10-02: Private-capital-expenditure import/persistence 2.0 source-grain Rules, Shape expansion, allocated SQL primary key and schema constraints.

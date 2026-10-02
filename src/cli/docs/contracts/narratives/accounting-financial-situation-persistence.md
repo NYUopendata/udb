@@ -1,14 +1,19 @@
 # Accounting Financial Situation Persistence Narrative
 
 Document metadata:
-- Version: 2.0.1
+- Version: 2.1.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Contract binding: `../accounting-financial-situation-persistence.contract.yaml`
 - Changelog:
+  - 2.1.0 / 2026-10-02: Match documented schema and materialize all mixed writes before first bulk.
   - 2.0.1 / 2026-10-02: Preserve existing varchar TRX_DATE exactly in query projection and LOG snapshots.
   - 1.1.0 / 2026-04-24: Amended and implemented persistence bindings for existing-year update, LOG snapshot, and inserted-versus-updated result reporting.
   - 1.0.0 / 2026-04-24: Established and implemented report-specific persistence behavior for `ACCOUNTING_FINANCIAL_SITUATION`.
+
+## Version 2.1.0
+
+主表17欄與LOG18欄依documented ERD約束長度、欄序、型別與可空性，只有FACTOR／RESULT／COMMENT可空，AUDIT_RANGE不可空。先完整準備與驗證所有新增列、更新前LOG及更新後主表列，之後才依既有insert→log→update順序寫入。後段失敗時所有資料與配號在同一transaction回滾，update-only不配置新key。資料不截斷，不改school-group matching／固定欄值／來源解析。SQL varchar byte容量仍由DB強制，DataTable長度限制不替代SQL encoding檢查。
 
 ## Version 2.0.1
 
