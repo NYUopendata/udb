@@ -1,0 +1,34 @@
+schema: ipweb.contract.v1
+id: accounting.test_delivery
+kind: verification_contract
+metadata:
+  version: "1.0.0"
+  status: implemented
+  created_date: "2026-10-02"
+  changelog_ref: CHANGELOG.md
+bindings:
+  narrative_ref: narratives/accounting-test-delivery.md
+sql_regression:
+  opt_in: IPWEB_TEST_SQLSERVER_MASTER_CONNECTION
+  endpoint: local_master_only
+  ownership: unique_database_per_case
+  schema: documented_HEIP_ERD
+  seed: deterministic_case_owned
+  forbidden_dependencies: [prior_acceptance_replay, task_database, fixed_port, production_database]
+  preserve_cases:
+    rollback_reports: [RelatedRatio, PrivateAllIncomes, PrivateCurrentExpenditure, PrivateCapitalExpenditure]
+    each_report: [second_row_materialization_failure, last_key_collision_after_real_allocation]
+    rollback_oracle: exact_all_rows_and_sequence_before_after
+    financial_date: exact_stored_text_and_rollback_verified_from_new_connection
+    financial_mixed_success: real_commit_then_all_main_log_columns_and_sequence_from_new_connection
+    financial_mixed_failure: second_update_after_first_then_joint_rollback
+source_oracle:
+  owner: tools/acceptance/oracles/financial_situation.py
+  input: [normalized_workbook, explicit_school_lookup]
+  output: [ordered_expected_rows, source_count]
+  forbidden_dependencies: [sql_client, subprocess, task_configuration, plan_reviews]
+  existing_semantics: unchanged
+  consumers: [python_regression_tests, source_acceptance_replay]
+acceptance:
+  fixture_refactor_does_not_imply_all_report_source_signoff: true
+  runtime_change: forbidden_in_this_batch

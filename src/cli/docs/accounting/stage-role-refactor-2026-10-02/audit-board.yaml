@@ -16,7 +16,7 @@ counts:
 policy:
   historical_migration_status: unchanged
   whole_architecture_signoff: NOT_COMPLETE
-  open_followup: test_delivery_findings_require_separate_fixture_refactor
+  open_followup: all_accounting_source_replay_pending
   production_operations: forbidden_in_this_batch
   previous_uncommitted_review_fixes: excluded
 batches:
@@ -115,9 +115,11 @@ batches:
     scope: reconcile_historical_handoff_with_ten_direct_seed_pipelines
     evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md
   - id: TEST_DELIVERY_REVIEW
-    status: REVIEWED_FINDINGS_OPEN
+    status: VERIFIED
     scope: task_environment_dependencies_in_long_term_regression_tests
     evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-test-delivery-review.md
+    remediation: test-isolation-facts.json
+    tests: {dotnet_passed: 1873, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 246, accounting_sql_passed: 17}
   - id: CAPACITY
     status: VERIFIED
     scope: shared_allocator_and_financial_serial_checked_int32

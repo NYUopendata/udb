@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.112.1
+- Version: 1.113.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.113.0 / 2026-10-02: Accounting test-delivery1.0 requires case-owned SQL fixtures, durable mixed commit and reusable source oracle without task dependencies.
   - 1.112.1 / 2026-10-02: Declare shared SYS_SEQ Int32 capacity and financial-situation serial overflow guards before implementation.
   - 1.112.0 / 2026-10-02: Runtime2.0 removes accounting lookup selector; cash-flow5.0 and tuition2.0 synchronize CLI options, direct Seed and report parser authority.
   - 1.111.0 / 2026-10-02: Financial-situation persistence2.1 schema constraints and complete mixed insert/log/update materialization.

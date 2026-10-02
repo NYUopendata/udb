@@ -1,63 +1,24 @@
 """Local-only source oracle for three FinancialSituation profiles, two rounds each."""
 import argparse
 from collections import OrderedDict
-from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
 import os
 import re
 import subprocess
-import openpyxl
+import sys
 import pymssql
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'src/cli/.local/accounting-sh01-financial-situation'
 DB = 'IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION'
 MAIN = 'ACCOUNTING_FINANCIAL_SITUATION'
-KINDS = ['NONE', 'IMPROVE', 'REVISE', 'RECOVER', 'INQUIRY', 'OTHER']
-HEADERS = ['未發現重大異常情形', '建議改進事項(件)', '更正事項(件)', '收回事項(件)', '查明事項(件)', '其他事項(件)']
-LABELS = ['建議改進事項','更正事項','收回事項','查明事項','其他事項']
-
-def expected_rows(path, lookup):
-    book = openpyxl.load_workbook(path, data_only=True, read_only=True)
-    matrix = list(book.active.values); book.close()
-    headers = [str(v or '') for v in matrix[0]]
-    private = '檢查年度' in headers
-    rows = []; source_count = 0
-    for cells in matrix[1:]:
-        if not any(v is not None for v in cells): continue
-        source_count += 1
-        values = {h: str(v).strip() if v is not None else '' for h,v in zip(headers,cells)}
-        school = values['學校代碼'].zfill(4)
-        year = int(values['檢查年度' if private else '查核年度'])
-        detail = values.get('須持續追蹤改善明細', '') if private else values.get('本部持續追蹤改善結果說明','')
-        result = values.get('持續追蹤改善結果說明','') if private else values.get('結果','') or detail
-        base = dict(FINANCIAL_SITUATION_SERIAL_KEY=1,YEAR=year,DATA_SOURCE='ACCOUNTING',UNIVERSITY_KEY=lookup.get(school,''),
-            AUDIT_RANGE=values['受查範圍(學年度)' if private else '受查範圍(年度)'],RESULT=result or None,
-            COMMENT=values.get('備註','') or None,HAVE_DATA='Y',ACTIVE='N',TRX_USER_KEY='Robot',TRX_USER_SERIAL_KEY=1)
-        expanded = []
-        def count(text):
-            number = Decimal(text.replace('，',',').replace(',','').replace('−','-').replace(' ','').replace('\u3000',''))
-            if number != number.to_integral(): raise ValueError('Nonintegral source count')
-            return int(number)
-        if private:
-            expanded.append(('NONE', 1 if values.get('未發現重大異常情形','').upper() == 'V' else 0, None))
-            total = count(values['須持續追蹤改善件數']) if values.get('須持續追蹤改善件數') else 0
-            if total > 0:
-                counts = [sum(int(x) for x in re.findall(label+r'[：:︰]?\s*(\d+)件',detail)) for label in LABELS]
-                if sum(counts) == 0: counts = [total,0,0,0,0]
-                if sum(counts) != total: raise ValueError('Private count mismatch')
-                expanded.extend((kind,n,None) for kind,n in zip(KINDS[1:],counts) if n>0)
-        else:
-            expanded.extend((kind,count(values[h]),None) for kind,h in zip(KINDS,HEADERS) if values.get(h))
-        if detail: expanded.append(('TRACE',0,detail if private else None))
-        for kind,n,factor in expanded:
-            rows.append(dict(base,RPT_SEQ=len(rows),SITUATION=kind,COUNT=n,FACTOR=factor,_school=school))
-    return rows, source_count
+sys.path.insert(0, str(ROOT / "src/cli/tools/acceptance"))
+from oracles.financial_situation import expected_rows
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--phase', choices=['before','after','date-fix','materialization','maintenance','capacity'], required=True); parser.add_argument('--reset',action='store_true'); args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--phase', choices=['before','after','date-fix','materialization','maintenance','capacity','test-isolation'], required=True); parser.add_argument('--reset',action='store_true'); args=parser.parse_args()
     if not __debug__: raise RuntimeError('Assertions required')
     cfg=json.loads((ROOT/'src/cli/.local/udb-acceptance-accounting-financial/appsettings.local.json').read_text())
     cs=cfg['ConnectionStrings']['HEIP_Conn_Test']; parts={k.strip().lower():v.strip() for t in cs.split(';') if '=' in t for k,v in [t.split('=',1)]}
@@ -137,7 +98,7 @@ def main():
         item=dict(configId=stem,sourceRows=source_count,expandedRows=len(expected),sourceSha256=m['sourceSha256'],normalizedSha256=hashlib.sha256(path.read_bytes()).hexdigest(),
             sourceCodes=len(codes),missingReference=sorted(codes-refs),excludedCurrent=sorted(codes-lookup.keys()),firstMain=len(first['main']),secondLog=len(second['log']),sequence=second['sequence'],sums=sums,orderedValues=True,logAllColumns=runs[-1]['success'],secondSuccess=runs[-1]['success'],secondIssues=runs[-1]['issues'],rollbackStateUnchanged=second==first,
             stateHashes=[digest(first),digest(second)],traces=[r['stageTraces'] for r in runs],summaries=[r.get('persistence') for r in runs])
-        if args.phase in ('after','date-fix','materialization','maintenance','capacity'):
+        if args.phase in ('after','date-fix','materialization','maintenance','capacity','test-isolation'):
             before=json.loads((OUT/('before-'+stem+'-artifact.json')).read_text()); after=json.loads(artifact.read_text())
             before['persistence'].pop('artifactPath');after['persistence'].pop('artifactPath');assert before==after
             item['jsonArtifactUnchanged']=True
@@ -146,7 +107,7 @@ def main():
     facts['fullAcceptanceSuccess']=all(r['secondSuccess'] for r in facts['runs'])
     (OUT/(args.phase+'-facts.json')).write_text(json.dumps(facts,ensure_ascii=False,indent=2))
     print(json.dumps(dict(roleParitySuccess=True,fullAcceptanceSuccess=facts['fullAcceptanceSuccess'],phase=args.phase,runs=[{k:r[k] for k in ['configId','sourceRows','expandedRows','secondLog','sequence']} for r in facts['runs']]),ensure_ascii=False))
-    if args.phase in ('date-fix','materialization','maintenance','capacity') and not facts['fullAcceptanceSuccess']:
+    if args.phase in ('date-fix','materialization','maintenance','capacity','test-isolation') and not facts['fullAcceptanceSuccess']:
         raise SystemExit(2)
 
 if __name__=='__main__': main()

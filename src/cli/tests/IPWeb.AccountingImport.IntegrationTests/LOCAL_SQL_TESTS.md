@@ -1,9 +1,11 @@
 # Self-contained local SQL tests
 
-`SequenceCapacitySqlTests` and `FinancialSituationCapacitySqlTests` require `IPWEB_TEST_SQLSERVER_MASTER_CONNECTION` to explicitly point to `master` on `127.0.0.1` or `localhost`, optionally followed by a comma and TCP port. Supply credentials through the environment, never checked-in settings.
+Accounting rollback, financial date/mixed-write and capacity SQL tests require `IPWEB_TEST_SQLSERVER_MASTER_CONNECTION` to explicitly point to `master` on `127.0.0.1` or `localhost`, optionally followed by a comma and TCP port. Supply credentials through the environment, never checked-in settings.
 
 The account needs permission to create and drop databases on this disposable local test server. Each case creates a unique `IPWEB_TEST_<GUID>` database, builds its own documented schema and seed rows, and drops only that database on disposal. Connection pooling is disabled. Do not redirect a production connection through a local proxy. Tests do not read Excel, prior replay outputs, or an existing application database.
 
 Without the variable, SQL cases explicitly skip; the negative-count pre-SQL case still runs. With the variable, creation, connection, schema or cleanup failures are failures, not skips. An interrupted process can leave its generated database behind; inspect ownership before manual cleanup.
 
-The older report rollback/date/mixed tests use separate environment variables and shared acceptance databases. Do not run source replay/reset concurrently with those tests. Their fixture isolation limitations remain tracked in the test-delivery review.
+Each rollback case creates its own occupied row and sequence, preserving the full-state rollback oracle without prior replay. Financial mixed-write success commits before verification from a new connection; its failure trigger belongs to the transaction and disappears on rollback. The date case also checks restored state from a new connection. The old per-report connection variables are not used.
+
+Source-to-database acceptance remains separate: it uses real workbooks and explicit acceptance run directories. Regression fixtures do not establish real-source acceptance or production readiness.

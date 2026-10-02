@@ -1,11 +1,19 @@
 """Protect the independent source oracle from historical public TRACE semantics."""
 import importlib.util
+import ast
 from pathlib import Path
 import openpyxl
 
 ROOT=Path(__file__).resolve().parents[4]
-spec=importlib.util.spec_from_file_location('financial_role_oracle',ROOT/'plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py')
+spec=importlib.util.spec_from_file_location('financial_source_oracle',ROOT/'src/cli/tools/acceptance/oracles/financial_situation.py')
 oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
+
+def test_source_oracle_has_no_execution_dependencies():
+    imports=set()
+    for node in ast.walk(ast.parse(Path(oracle.__file__).read_text())):
+        if isinstance(node,ast.Import): imports.update(a.name.split('.')[0] for a in node.names)
+        elif isinstance(node,ast.ImportFrom): imports.add((node.module or '').split('.')[0])
+    assert not imports.intersection({'pymssql','subprocess','argparse','os','importlib'})
 
 def workbook(tmp_path, headers, rows):
     path=tmp_path/'會計處.xlsx'; book=openpyxl.Workbook(); sheet=book.active

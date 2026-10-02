@@ -1,5 +1,9 @@
 # 新.NET CLI 測試交付審查
 
+## Current resolution
+
+使用者後續核准繼續整理。本次列出的 findings 已完成修正：四個 rollback 與日期／mixed SQL tests 使用 case-owned LocalSqlDatabase，移除固定任務連線與前次 replay 依賴；mixed success 真正提交並跨連線比對全欄，日期另查回滾；FinancialSituation oracle 移至 `tools/acceptance/oracles/financial_situation.py`。11 個既有 SQL 案例保留，連同6個容量 SQL 案例全部實跑通過。獨立架構 gate 通過，production graph byte-identical。詳 `2026-10-02-accounting-test-isolation-review.md`；下方為原始審查紀錄，不再是未修待辦。這不代表全部學生測試已審查，或全會計來源已重新驗收。
+
 範圍：`src/cli/tests` 的環境／任務字樣掃描，深入檢查本輪會計新增SQL tests、FinancialSituation oracle、parser及Seed架構測試；不是宣稱所有學生表冊逐case皆已review。使用者原有dirty測試未改。本輪依要求review，不逕自刪除或搬移長期保護。
 
 ## Findings
