@@ -45,9 +45,18 @@ SELECT
     c.NUMERIC_SCALE,
     c.IS_NULLABLE,
     c.COLUMN_DEFAULT,
-    c.ORDINAL_POSITION
+    c.ORDINAL_POSITION,
+    sc.is_identity AS IS_IDENTITY,
+    CONVERT(nvarchar(40), ic.seed_value) AS IDENTITY_SEED,
+    CONVERT(nvarchar(40), ic.increment_value) AS IDENTITY_INCREMENT,
+    ic.is_not_for_replication AS IDENTITY_NOT_FOR_REPLICATION
 FROM INFORMATION_SCHEMA.COLUMNS c
-ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION
+LEFT JOIN sys.columns sc
+    ON sc.object_id = OBJECT_ID(QUOTENAME(c.TABLE_SCHEMA) + '.' + QUOTENAME(c.TABLE_NAME))
+    AND sc.name = c.COLUMN_NAME
+LEFT JOIN sys.identity_columns ic
+    ON ic.object_id = sc.object_id AND ic.column_id = sc.column_id
+ORDER BY c.TABLE_SCHEMA, c.TABLE_NAME, c.ORDINAL_POSITION
 """
 
 _SQL_PK = """
@@ -167,9 +176,14 @@ def fetch_columns(conn: pyodbc.Connection) -> dict[str, list[dict]]:
     cursor = conn.cursor()
     cursor.execute(_SQL_COLUMNS)
     columns: dict[str, list[dict]] = defaultdict(list)
+    owners: dict[str, tuple[str, str]] = {}
     for r in cursor.fetchall():
         # 規範化表名為大寫
         table_name = r.TABLE_NAME.upper()
+        owner = (r.TABLE_SCHEMA, r.TABLE_NAME)
+        if table_name in owners and owners[table_name] != owner:
+            raise ValueError(f"Ambiguous schema/table document name: {table_name}")
+        owners[table_name] = owner
         columns[table_name].append({
             "name": r.COLUMN_NAME,
             "data_type": r.DATA_TYPE,
@@ -179,6 +193,13 @@ def fetch_columns(conn: pyodbc.Connection) -> dict[str, list[dict]]:
             "nullable": r.IS_NULLABLE == "YES",
             "default": r.COLUMN_DEFAULT,
             "ordinal": r.ORDINAL_POSITION,
+            "is_identity": None if r.IS_IDENTITY is None else bool(r.IS_IDENTITY),
+            "identity_seed": r.IDENTITY_SEED,
+            "identity_increment": r.IDENTITY_INCREMENT,
+            "identity_not_for_replication": (
+                None if r.IDENTITY_NOT_FOR_REPLICATION is None
+                else bool(r.IDENTITY_NOT_FOR_REPLICATION)
+            ),
         })
     return dict(columns)
 

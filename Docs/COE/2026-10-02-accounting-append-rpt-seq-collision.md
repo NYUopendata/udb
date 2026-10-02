@@ -1,6 +1,12 @@
 # 會計追加匯入 RPT_SEQ 衝突
 
-狀態：OPEN；已完成全來源失敗基線，尚未修復，不得標記會計整體完成。
+狀態：OPEN／SCHEMA_AUTHORITY_REVALIDATION_REQUIRED。2026-10-03 撤回「五個寫入器有缺陷」的歸因；下方原始執行結果保留，但僅適用於遺漏 identity 的驗收庫，不能作為正式 schema 等價證據。
+
+## Identity 更正
+
+使用者指出 RPT_SEQ 由資料庫 IDENTITY 自動產生。舊 HEIP.edmx 的 ACCOUNTING_WEB_ADDRESS 確實宣告 Identity；現行 SqlBulkCopy 未設定 KeepIdentity。確認 ERD 擷取工具未查詢 identity flag、seed、increment，DDL generator 也未輸出 IDENTITY，因此「文件化 DDL」不是完整的實體 schema authority。
+
+先修工具並補精確 metadata 回歸；正式十一表的 identity、seed、increment、LOG 與 update 語意須重新核實。2026-10-03 設定的 production-local 端點連線逾時，default production hostname 無法解析，尚未取得新正式 metadata；未執行正式寫入。不得推測全部表都是 IDENTITY(1,1)，也不應再以手動配號修補錯誤驗收 schema。
 
 ## 證據與範圍
 
@@ -18,7 +24,7 @@
 
 ## 修復與預防計畫
 
-每個寫入器依 SOP 修訂 persistence contract、建立非零起點／第二輪 SQL red，再實作持久化主鍵配號、schema materialization 與正式 source oracle。可參照已核准 RelatedRatio 等寫入器的同交易 allocated key 派生策略，但不能只改任務驗收 oracle 或先改 runtime 再補契約。
+先取得實際 identity metadata，修正 schema authority、container DDL 及測試預期，再依 SOP 評估必要 runtime 變更。先前 RelatedRatio 等四個展開式寫入器的 allocated-key 衍生 RPT_SEQ 也必須重審，不能再拿它們作為正確範本。FinancialSituation 主表／LOG 的 identity 插入與更新行為同樣需查證。真正的業務 key 配號與資料庫 identity 分開處理。
 
 保留 JSON 的批內順序與既有業務語意，不以刪表、移除主鍵、忽略錯誤或跳過第二輪取得成功。每批完成架構 review、完整測試、真實來源重播、commit 與 handoff 後才進下一批。最終補公私校網址共享表不清空的跨來源驗收，再重跑十三份。
 

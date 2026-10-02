@@ -2,7 +2,9 @@
   "schema": "ipweb.accounting.full-source-acceptance.v1",
   "revision": "33fc490c6815d5d3068e1b7f24204461e46daa34",
   "phase": "verified-baseline",
-  "status": "FAIL_FIVE_APPEND_WRITERS",
+  "status": "SCHEMA_AUTHORITY_REVALIDATION_REQUIRED",
+  "historicalStatus": "FAIL_FIVE_APPEND_WRITERS",
+  "assessmentCorrection": "2026-10-03: five-writer defect attribution withdrawn. ERD extraction omitted identity metadata; historical counts describe that nonidentity fixture only, not production equivalence. Obtain authoritative identity metadata before runtime correction.",
   "evidenceTier": "A",
   "runtimeModified": false,
   "formalReplay": "NOT_RUN",
@@ -40,5 +42,5 @@
   "allTransactionDatesValid": true,
   "diagnosticBaseline": {"path":"src/cli/.local/accounting-full-20261002/baseline/facts.json","webSecondRun":"NOT_RUN","reason":"standalone_Web_oracle_Year_string_Decimal_sum_TypeError"},
   "oracleTransportCorrection": "Reviewer-approved Decimal(str(value)) for numeric columns, value-preserving; permanent standalone Web tool fix pending",
-  "remaining": ["five_writer_RPT_SEQ_persistence_contract_and_red_first_fix", "standalone_web_verifier_numeric_sum_fix", "shared_web_table_public_private_no_reset_acceptance_after_fix", "full_thirteen_profile_replay_after_repairs", "follow_up_list_remains_DOMAIN_DECISION_not_in_thirteen_profiles"]
+  "remaining": ["formal_identity_metadata_capture_blocked_by_connection", "correct_schema_and_reassess_prior_RPT_SEQ_derivation_and_LOG_update", "standalone_web_verifier_numeric_sum_fix", "shared_web_table_public_private_no_reset_acceptance_after_schema_correction", "full_thirteen_profile_replay_after_repairs", "follow_up_list_remains_DOMAIN_DECISION_not_in_thirteen_profiles"]
 }
