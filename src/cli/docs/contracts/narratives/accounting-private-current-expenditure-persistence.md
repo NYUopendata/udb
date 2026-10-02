@@ -1,12 +1,19 @@
 # Accounting Private Current Expenditure Persistence Narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-private-current-expenditure-persistence.contract.yaml`
 - Changelog:
+  - 2.0.0 / 2026-10-02: Source-grain role, approved ToEven and transaction/schema correction before red-first.
   - 1.0.0 / 2026-04-24: Established report-specific persistence behavior for `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE`.
+
+## Version 2.0.0
+
+SQL的RPT_SEQ使用同一transaction配置的SEQ_RPT hex key減1，checked Int64→Int32且非負，修正每批0造成重複匯入碰撞。JSON／writeplan index保留，不引入MAX或第二allocator。sharedallocator容量風險另批處理，fake-key邊界不證明sharedallocator能力。
+
+15欄NOT NULL；九字串長度依ERD，NT為SQL decimal(15,5)、EXPENDITURE_PERCENT為decimal(12,4)，DataModel/column保持CLR decimal。完整materialize後才bulk，後列長度或SQL寫入失敗須連同配號回滾。驗收需同來源兩輪中間不清表、逐14欄值／numeric sums／keys／SEQ與每列TRX_DATE。正式oracle需支援非零start及五位NT，不降精度比較。
 
 ## Version 1.0.0
 
@@ -16,7 +23,7 @@ This persistence contract maps W3 `財2-7` expanded expenditure write-plan rows 
 
 `PrivateCurrentExpenditureDataModel` public constructor parameters must match the table columns exactly: `RPT_SEQ`, `CURRENT_EXPENDITURE_KEY`, `CURRENT_EXPENDITURE_SERIAL_KEY`, `YEAR`, `YEAR_TYPE`, `DATA_SOURCE`, `UNIVERSITY_KEY`, `CURRENT_EXPENDITURE_TYPE`, `NT`, `EXPENDITURE_PERCENT`, `HAVE_DATA`, `ACTIVE`, `TRX_DATE`, `TRX_USER_KEY`, and `TRX_USER_SERIAL_KEY`.
 
-`CURRENT_EXPENDITURE_KEY` comes from `ISysSequenceService.GetsysKey("SEQ_RPT", expandedRowCount)`, using the same 12-character uppercase hexadecimal format as ImportExcel. `RPT_SEQ` follows the ordered expanded row index for the committed batch.
+`CURRENT_EXPENDITURE_KEY` comes from `ISysSequenceService.GetsysKey("SEQ_RPT", expandedRowCount)`, using the same 12-character uppercase hexadecimal format as ImportExcel. Version 1.0 used a batch-local RPT_SEQ; version 2.0 replaces that SQL mapping while preserving JSON indices.
 
 ## Acceptance Bindings
 

@@ -73,23 +73,9 @@ public sealed class PrivateCurrentExpenditureApplyBusinessRulesStage(
     AccountingSeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<PrivateCurrentExpenditureValidatedSourceWorkbook, PrivateCurrentExpenditureBusinessRulesResult>
 {
-    private static readonly ExpenditureExpansionSpec[] ExpansionOrder =
-    [
-        new(PrivateCurrentExpenditureField.PersonnelAmount, PrivateCurrentExpenditureField.PersonnelPercent, "PERSONNEL"),
-        new(PrivateCurrentExpenditureField.AgencyAmount, PrivateCurrentExpenditureField.AgencyPercent, "AGENCY"),
-        new(PrivateCurrentExpenditureField.DepreciationAmount, PrivateCurrentExpenditureField.DepreciationPercent, "DEPRECIATION"),
-        new(PrivateCurrentExpenditureField.ScholarshipAmount, PrivateCurrentExpenditureField.ScholarshipPercent, "SCHOLARSHIP"),
-        new(PrivateCurrentExpenditureField.SubsidizeAmount, PrivateCurrentExpenditureField.SubsidizePercent, "SUBSIDIZE"),
-        new(PrivateCurrentExpenditureField.MaintenanceAmount, PrivateCurrentExpenditureField.MaintenancePercent, "MAINTENANCE"),
-        new(PrivateCurrentExpenditureField.InterestExpenseAmount, PrivateCurrentExpenditureField.InterestExpensePercent, "INTEREST_EXPENSE"),
-        new(PrivateCurrentExpenditureField.InvestmentLossAmount, PrivateCurrentExpenditureField.InvestmentLossPercent, "INVESTMENT_LOSS"),
-        new(PrivateCurrentExpenditureField.OtherAmount, PrivateCurrentExpenditureField.OtherPercent, "OTHER"),
-        new(PrivateCurrentExpenditureField.TotalAmount, PrivateCurrentExpenditureField.TotalPercent, "TOTAL"),
-    ];
-
     public PrivateCurrentExpenditureBusinessRulesResult Execute(PrivateCurrentExpenditureValidatedSourceWorkbook input)
     {
-        var rows = new List<PrivateCurrentExpenditureRow>();
+        var rows = new List<PrivateCurrentExpenditureBusinessRow>();
         var issues = new List<ValidationIssue>();
         var dataSource = PrivateCurrentExpenditureValueParser.InferDataSource(input.Source.FilePath);
         var yearType = PrivateCurrentExpenditureValueParser.InferYearType(null, input.Source.FilePath, input.Source.Headers);
@@ -103,19 +89,33 @@ public sealed class PrivateCurrentExpenditureApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 var year = PrivateCurrentExpenditureValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
-                foreach (var spec in ExpansionOrder)
-                {
-                    rows.Add(new PrivateCurrentExpenditureRow(
-                        raw.SourceRowNumber,
-                        year,
-                        yearType,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        spec.CurrentExpenditureType,
-                        PrivateCurrentExpenditureValueParser.ParseAmount(GetRequired(raw, spec.AmountField), raw.SourceRowNumber, spec.AmountField),
-                        PrivateCurrentExpenditureValueParser.ParsePercent(GetRequired(raw, spec.PercentField), raw.SourceRowNumber, spec.PercentField)));
-                }
+                rows.Add(new PrivateCurrentExpenditureBusinessRow(
+                    raw.SourceRowNumber,
+                    year,
+                    yearType,
+                    dataSource,
+                    universityId,
+                    universityKey,
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.PersonnelAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.PersonnelAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.PersonnelPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.PersonnelPercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.AgencyAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.AgencyAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.AgencyPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.AgencyPercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.DepreciationAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.DepreciationAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.DepreciationPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.DepreciationPercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.ScholarshipAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.ScholarshipAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.ScholarshipPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.ScholarshipPercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.SubsidizeAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.SubsidizeAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.SubsidizePercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.SubsidizePercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.MaintenanceAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.MaintenanceAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.MaintenancePercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.MaintenancePercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.InterestExpenseAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.InterestExpenseAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.InterestExpensePercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.InterestExpensePercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.InvestmentLossAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.InvestmentLossAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.InvestmentLossPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.InvestmentLossPercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.OtherAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.OtherAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.OtherPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.OtherPercent),
+                    PrivateCurrentExpenditureValueParser.ParseAmount(raw.TotalAmount, raw.SourceRowNumber, PrivateCurrentExpenditureField.TotalAmount),
+                    PrivateCurrentExpenditureValueParser.ParsePercent(raw.TotalPercent, raw.SourceRowNumber, PrivateCurrentExpenditureField.TotalPercent)));
             }
             catch (AccountingImportException ex)
             {
@@ -179,41 +179,6 @@ public sealed class PrivateCurrentExpenditureApplyBusinessRulesStage(
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<PrivateCurrentExpenditureField, int> map, PrivateCurrentExpenditureField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
 
-    private static string GetRequired(PrivateCurrentExpenditureRawRow row, PrivateCurrentExpenditureField field)
-        => GetOptional(row, field)
-           ?? throw new AccountingImportException(
-           [
-               new("MissingCellValue", $"Missing required value for {field}.", row.SourceRowNumber, field.ToString()),
-           ]);
-
-    private static string? GetOptional(PrivateCurrentExpenditureRawRow row, PrivateCurrentExpenditureField field)
-        => field switch
-        {
-            PrivateCurrentExpenditureField.PersonnelAmount => row.PersonnelAmount,
-            PrivateCurrentExpenditureField.PersonnelPercent => row.PersonnelPercent,
-            PrivateCurrentExpenditureField.AgencyAmount => row.AgencyAmount,
-            PrivateCurrentExpenditureField.AgencyPercent => row.AgencyPercent,
-            PrivateCurrentExpenditureField.DepreciationAmount => row.DepreciationAmount,
-            PrivateCurrentExpenditureField.DepreciationPercent => row.DepreciationPercent,
-            PrivateCurrentExpenditureField.ScholarshipAmount => row.ScholarshipAmount,
-            PrivateCurrentExpenditureField.ScholarshipPercent => row.ScholarshipPercent,
-            PrivateCurrentExpenditureField.SubsidizeAmount => row.SubsidizeAmount,
-            PrivateCurrentExpenditureField.SubsidizePercent => row.SubsidizePercent,
-            PrivateCurrentExpenditureField.MaintenanceAmount => row.MaintenanceAmount,
-            PrivateCurrentExpenditureField.MaintenancePercent => row.MaintenancePercent,
-            PrivateCurrentExpenditureField.InterestExpenseAmount => row.InterestExpenseAmount,
-            PrivateCurrentExpenditureField.InterestExpensePercent => row.InterestExpensePercent,
-            PrivateCurrentExpenditureField.InvestmentLossAmount => row.InvestmentLossAmount,
-            PrivateCurrentExpenditureField.InvestmentLossPercent => row.InvestmentLossPercent,
-            PrivateCurrentExpenditureField.OtherAmount => row.OtherAmount,
-            PrivateCurrentExpenditureField.OtherPercent => row.OtherPercent,
-            PrivateCurrentExpenditureField.TotalAmount => row.TotalAmount,
-            PrivateCurrentExpenditureField.TotalPercent => row.TotalPercent,
-            _ => null,
-        };
-
-    private sealed record ExpenditureExpansionSpec(PrivateCurrentExpenditureField AmountField, PrivateCurrentExpenditureField PercentField, string CurrentExpenditureType);
-
     ErrorCollection<PrivateCurrentExpenditureBusinessRulesResult> IStage<PrivateCurrentExpenditureValidatedSourceWorkbook, ErrorCollection<PrivateCurrentExpenditureBusinessRulesResult>>.Execute(PrivateCurrentExpenditureValidatedSourceWorkbook input)
         => AccountingSeedStageExecution.Execute(
             "ApplyBusinessRules",
@@ -232,7 +197,22 @@ public sealed class PrivateCurrentExpenditureShapeTargetStage(AccountingSeedPipe
     : IShapeTargetStage<PrivateCurrentExpenditureBusinessRulesResult, ShapedPrivateCurrentExpenditureBatch>
 {
     public ShapedPrivateCurrentExpenditureBatch Execute(PrivateCurrentExpenditureBusinessRulesResult input)
-        => new(new PrivateCurrentExpenditureBatch(input.Rows), input.UniversityResolutionMode);
+    {
+        var rows = input.Rows.SelectMany(row => new PrivateCurrentExpenditureRow[]
+        {
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "PERSONNEL", row.PersonnelAmount, row.PersonnelPercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "AGENCY", row.AgencyAmount, row.AgencyPercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "DEPRECIATION", row.DepreciationAmount, row.DepreciationPercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "SCHOLARSHIP", row.ScholarshipAmount, row.ScholarshipPercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "SUBSIDIZE", row.SubsidizeAmount, row.SubsidizePercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "MAINTENANCE", row.MaintenanceAmount, row.MaintenancePercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "INTEREST_EXPENSE", row.InterestExpenseAmount, row.InterestExpensePercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "INVESTMENT_LOSS", row.InvestmentLossAmount, row.InvestmentLossPercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "OTHER", row.OtherAmount, row.OtherPercent),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "TOTAL", row.TotalAmount, row.TotalPercent)
+        }).ToArray();
+        return new(new PrivateCurrentExpenditureBatch(rows), input.UniversityResolutionMode);
+    }
 
     ErrorCollection<ShapedPrivateCurrentExpenditureBatch> IStage<PrivateCurrentExpenditureBusinessRulesResult, ErrorCollection<ShapedPrivateCurrentExpenditureBatch>>.Execute(PrivateCurrentExpenditureBusinessRulesResult input)
         => AccountingSeedStageExecution.Execute(
@@ -347,7 +327,7 @@ public sealed class PrivateCurrentExpenditureProjectResultStage(AccountingSeedPi
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-public sealed record PrivateCurrentExpenditureBusinessRulesResult(IReadOnlyList<PrivateCurrentExpenditureRow> Rows, string UniversityResolutionMode);
+public sealed record PrivateCurrentExpenditureBusinessRulesResult(IReadOnlyList<PrivateCurrentExpenditureBusinessRow> Rows, string UniversityResolutionMode);
 
 public sealed record ShapedPrivateCurrentExpenditureBatch(PrivateCurrentExpenditureBatch Batch, string UniversityResolutionMode);
 

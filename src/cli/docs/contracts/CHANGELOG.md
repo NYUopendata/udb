@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.107.0
+- Version: 1.108.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.108.0 / 2026-10-02: Private-current-expenditure 2.0 proposed source-grain/Shape, approved ToEven and persistence/schema amendments before red-first.
   - 1.107.0 / 2026-10-02: Private-all-incomes 2.0 source-grain/Shape roles and persistence allocation/schema amendment before red-first.
   - 1.106.0 / 2026-10-02: Related-ratio 2.0.0 proposes source-grain Rules and Shape-owned expansion; explicit breaking intermediate trace counts, contract before red/fill.
   - 1.105.0 / 2026-10-02: Accounting runtime 1.2.2 declares ten readonly-query Rules stages Effect; metadata-only identity gate, no business or query changes.
@@ -620,6 +621,12 @@ Change type: initial contract baseline.
 
 ## accounting.private_current_expenditure.import
 
+### 2.0.0 - 2026-10-02
+
+Change type: major, proposed before red-first.
+
+來源粒度 Rules、Shape 十類展開與 trace；使用者核准本張恢復 ToEven，TOTAL 原值保留。
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -647,6 +654,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
 
 ## accounting.private_current_expenditure.persistence
+
+### 2.0.0 - 2026-10-02
+
+Change type: major, proposed before red-first.
+
+同交易 allocated key 減一為 RPT_SEQ；完整 materialization、schema 約束、非零 offset 與 NT 五位 oracle。
 
 ### 1.0.0 - 2026-04-24
 

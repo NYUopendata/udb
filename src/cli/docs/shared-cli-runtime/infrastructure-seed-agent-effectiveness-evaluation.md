@@ -1,12 +1,13 @@
 # Infrastructure.Seed Agent Effectiveness Evaluation
 
 Document metadata:
-- Version: 1.4.5
+- Version: 1.4.6
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Accounting CLI migration
 - Scope: 評估 `Infrastructure.Seed` 與 contract-driven typed pipeline 對 agent 實作限制、缺陷提早暴露、review 效率的效益。
 - Changelog:
+  - 1.4.6 / 2026-10-02: Added SH01 PrivateCurrentExpenditure role, ToEven, repeated import and oracle precision evaluation.
   - 1.4.5 / 2026-10-02: Added SH01 PrivateAllIncomes role-boundary, user-approved ToEven correction and repeated-import/rollback evaluation.
   - 1.4.4 / 2026-10-02: Added SH01 RelatedRatio source-grain/Shape refactor evaluation with real repeated-import and rollback evidence; historical evaluations remain scoped to their original batches.
   - 1.4.3 / 2026-04-29: Added W1 `財2-2` tuition-fees-income direct Seed-stage convergence evaluation after adapter wrapper removal.
@@ -1233,3 +1234,18 @@ Effective。直接normalized workbook-to-DB：102→816，連續兩輪1632列／
 現有typed interfaces足以表達N→8N，無須改Seed API／package。兩個SH01案例均出現SQL batch-local PK及DataTable約束缺口，但屬persistence技術邊界，不能據此推導新增Seed abstraction。Sharedallocator unchecked Int32容量仍由shared_cli_infrastructure_maintainer另以獨立contract及真實SQL red處理；本批fakekey上界不代表allocator已修。
 
 證據：[PrivateAllIncomes驗收](../accounting/stage-role-refactor-2026-10-02/private-all-incomes/acceptance.md)、[架構](../accounting/stage-role-refactor-2026-10-02/private-all-incomes/architecture.md)。接續PrivateCurrentExpenditure仍須完整SOP；SH01其餘三張及HP01／QL01／MT01／DOC01未完成。跨slice注意：TOTAL是否驗證用取決於legacy用途，不能套用別張規則刪除；rounding差異先取得裁決，不以真實corpus恰無midpoint當成等價證明。
+
+
+## 22. SH01 PrivateCurrentExpenditure Role Refactor — 2026-10-02
+
+範圍：財2-7，基線48ff43153，import／persistence2.0。先前三輪契約 review 後 compiled red，fresh Roslyn／獨立架構 PASS 後才完整 green。
+
+- Pipeline shape：partial。Seed 固定七 binding，但原 Rules 仍展開10N；本張將十類 constructor 移到 Shape，Rules102→102、Shape102→1020。型別／接線存在不能取代角色行為審查。
+- Typed boundary：本張有效。二十具名 decimal business record 隔離 raw／target；兩校全欄測試與 TOTAL 非 detail sum fixture 保護配對和順序，沒有新增 shared context。
+- Contract traceability：本張有效。C01–C07 角色與錯誤序、C08–C14 配號／schema／交易／oracle、C15 正負中點。使用者本張核准 ToEven，未外推財2-6 授權，也不將本次核准延伸財2-8。Agent PO-perspective 不等於真人全面簽核。
+- Shortcut prevention：partial。沿既有 Seed、readonly QueryService、Commit port；私有 adapter 配號 helper 沒有開替代 pipeline。Roslyn scoped 證據不能代替全域 HP01 helper 審查。
+- Error localization／fail-stop：本張受測邊界有效。整列 required、lookup、year、交錯 amount／percent 與跨列 issues 保持；後列錯誤零 persistence。真實 late materialization／PK collision 全部 rows 與 SEQ 回滾。public trace 仍只顯示成功 stages。
+- Acceptance strength：本張有效。before 第二輪碰撞，after 兩輪2040列／SEQ2040，十四欄／三 sums／schema／日期／JSON 均符。QA 發現 C14 只有 SQL 字串 guard，補 XLSX 1.23456 經 database-row reader／compare 的等值與1.23455差值案例；真實整數 corpus 不能證明第五位精度。正負 midpoint 亦另測。
+- Seed API usability：本張不須變更 Seed API；第三個 SH01 slice 重複的 PK／schema 缺口屬 persistence 層，不推導新 Seed abstraction。Shared allocator 容量仍另批 contract／真實 SQL 邊界 red，本批 fake-key 只驗 adapter。
+
+證據：[驗收](../accounting/stage-role-refactor-2026-10-02/private-current-expenditure/acceptance.md)、[架構](../accounting/stage-role-refactor-2026-10-02/private-current-expenditure/architecture.md)。本次再核 SOP 五項 guardrail 無新增適用類型；精度注意事項：corpus 若均整數，須補可觀察第五位正反 oracle 案例，僅 SQL 字串斷言不足。後續 PrivateCapitalExpenditure 與 FinancialSituation 仍需各自完整 SOP；HP01／QL01／MT01／DOC01 未完成。

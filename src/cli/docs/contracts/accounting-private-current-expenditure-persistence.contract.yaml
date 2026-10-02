@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_private_current_expenditure_persistence
 metadata:
   created_date: "2026-04-24"
-  version: "1.0.0"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingprivate_current_expenditurepersistence
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: major
+      change_set: transaction_allocated_primary_key_and_schema_constraints
+      binding_ref: narratives/accounting-private-current-expenditure-persistence.md#version-200
     - version: "1.0.0"
       date: "2026-04-24"
       category: initial
@@ -54,9 +59,15 @@ mapping:
     target_column: CURRENT_EXPENDITURE_KEY
   generated_values:
     RPT_SEQ:
-      source: expanded_row_index
-      start: 0
-      step: 1
+      source: allocated_seq_rpt_hex_key_minus_one
+      arithmetic: checked_int64_then_checked_int32_nonnegative
+      json_write_plan: unchanged_batch_local_index
+  materialization:
+    before_bulk: all_rows
+    nullable_columns: []
+    string_max_lengths: {CURRENT_EXPENDITURE_KEY: 12, YEAR_TYPE: 12, DATA_SOURCE: 12, UNIVERSITY_KEY: 12, CURRENT_EXPENDITURE_TYPE: 40, HAVE_DATA: 1, ACTIVE: 1, TRX_DATE: 19, TRX_USER_KEY: 12}
+    decimal_sql: {NT: [15, 5], EXPENDITURE_PERCENT: [12, 4]}
+    failure: rollback_keys_and_rows
   fixed_values:
     CURRENT_EXPENDITURE_SERIAL_KEY: 1
     HAVE_DATA: "Y"
@@ -72,6 +83,9 @@ providers:
     bulk_insert: true
     transaction: true
 acceptance:
+  repeated_import: two_runs_without_reset_compare_all_rows_sums_keys_and_sequence
+  rollback_cases: [late_materialization_failure, bulk_primary_key_collision]
+  audit_date: valid_19_character_timestamp_every_row
   verifier:
     runtime: python3
     path: src/cli/tools/acceptance/verify_private_current_expenditure_mssql_acceptance.py
@@ -88,5 +102,5 @@ acceptance:
     columns: [RPT_SEQ, NT, EXPENDITURE_PERCENT]
   sequence_compare:
     allocator_id: SEQ_RPT
-    start_now_value: 0
+    start_now_value: caller_supplied_nonnegative_default_zero
     expected_now_value: expanded_row_count_plus_start
