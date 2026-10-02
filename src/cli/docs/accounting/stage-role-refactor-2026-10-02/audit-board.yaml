@@ -38,7 +38,7 @@ batches:
     pipelines: [RelatedRatio, PrivateAllIncomes, PrivateCurrentExpenditure, PrivateCapitalExpenditure, FinancialSituation]
     scope: source_grain_rules_and_shape_owned_target_expansion
     prerequisite: per_family_contract_qa_red_and_same_source_replay
-    active_slice: SH01-RelatedRatio
+    active_slice: SH01-PrivateAllIncomes
     slices:
       - id: SH01-RelatedRatio
         status: VERIFIED
@@ -46,7 +46,12 @@ batches:
         evidence: related-ratio/acceptance.md
         architecture: related-ratio/architecture.md
         tests: {dotnet_passed: 1637, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 224}
-      - {id: SH01-PrivateAllIncomes, status: NOT_STARTED}
+      - id: SH01-PrivateAllIncomes
+        status: VERIFIED
+        acceptance: REAL_WORKBOOK_TWO_RUNS_AND_ROLLBACK_PASS
+        evidence: private-all-incomes/acceptance.md
+        architecture: private-all-incomes/architecture.md
+        tests: {dotnet_passed: 1659, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 230}
       - {id: SH01-PrivateCurrentExpenditure, status: NOT_STARTED}
       - {id: SH01-PrivateCapitalExpenditure, status: NOT_STARTED}
       - {id: SH01-FinancialSituation, status: NOT_STARTED}

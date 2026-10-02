@@ -50,6 +50,17 @@ public static class PrivateAllIncomesDataTable
         table.Columns.Add("TRX_DATE", typeof(string));
         table.Columns.Add("TRX_USER_KEY", typeof(string));
         table.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+        foreach (DataColumn column in table.Columns)
+            column.AllowDBNull = false;
+        table.Columns["PRIVATE_ALL_INCOMES_KEY"]!.MaxLength = 12;
+        table.Columns["YEAR_TYPE"]!.MaxLength = 12;
+        table.Columns["DATA_SOURCE"]!.MaxLength = 12;
+        table.Columns["UNIVERSITY_KEY"]!.MaxLength = 12;
+        table.Columns["INCOMES_TYPE"]!.MaxLength = 12;
+        table.Columns["HAVE_DATA"]!.MaxLength = 1;
+        table.Columns["ACTIVE"]!.MaxLength = 1;
+        table.Columns["TRX_DATE"]!.MaxLength = 19;
+        table.Columns["TRX_USER_KEY"]!.MaxLength = 12;
         return table;
     }
 }

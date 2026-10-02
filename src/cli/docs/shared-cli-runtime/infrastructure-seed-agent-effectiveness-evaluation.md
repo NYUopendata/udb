@@ -1,12 +1,13 @@
 # Infrastructure.Seed Agent Effectiveness Evaluation
 
 Document metadata:
-- Version: 1.4.4
+- Version: 1.4.5
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Accounting CLI migration
 - Scope: 評估 `Infrastructure.Seed` 與 contract-driven typed pipeline 對 agent 實作限制、缺陷提早暴露、review 效率的效益。
 - Changelog:
+  - 1.4.5 / 2026-10-02: Added SH01 PrivateAllIncomes role-boundary, user-approved ToEven correction and repeated-import/rollback evaluation.
   - 1.4.4 / 2026-10-02: Added SH01 RelatedRatio source-grain/Shape refactor evaluation with real repeated-import and rollback evidence; historical evaluations remain scoped to their original batches.
   - 1.4.3 / 2026-04-29: Added W1 `財2-2` tuition-fees-income direct Seed-stage convergence evaluation after adapter wrapper removal.
   - 1.4.2 / 2026-04-29: Added W1 `財2-1` cash-flow direct Seed-stage convergence evaluation after adapter wrapper removal.
@@ -1198,3 +1199,37 @@ Effective。真實來源46列→184列，連續兩輪→368列，12欄逐值、R
 本次不改Seed API／package、不增加共用adapter。既有typed interfaces已可表達來源粒度與Shape；先於後續2–3個importer再次確認是否有重複缺口，再判斷是否需要底層調整。共用allocator既有Int32容量風險另列audit-board，由shared_cli_infrastructure_maintainer建立獨立contract及真實SQL邊界red後處理，不以本次fake-key上界案例宣稱解決。
 
 證據：[RelatedRatio驗收](../accounting/stage-role-refactor-2026-10-02/related-ratio/acceptance.md)、[架構](../accounting/stage-role-refactor-2026-10-02/related-ratio/architecture.md)。其他SH01四importer與HP01／QL01／MT01／DOC01未完成。
+
+## 21. SH01 PrivateAllIncomes Role Refactor — 2026-10-02
+
+範圍：`private-all-incomes import`／115來源財2-6／ACCOUNTING_PRIVATE_ALL_INCOMES。基線00306cdca，import及persistence contract 2.0.0。第12節只代表2026-04 adapter批次，不能證明本次Rules／Shape職責、重複匯入或所有rounding與legacy一致。
+
+### Pipeline shape
+
+Partial。Seed固定七階段順序，但不能單靠binding阻止Rules提早8N展開。Fresh Roslyn與角色契約審查確認before loop一target callsite移成Shape八callsite；七binding及executor definition不變。真實trace由Rules102→816改為102→102，Shape102→816。
+
+### Typed boundary
+
+Effective for this slice。新增BusinessRow含16具名decimal，Rules保留来源grain、Shape擁有八類映射。P01 compiled red證明舊粒度錯誤，P02完整值核對阻止換欄／換序與重算TOTAL。無新增共享context或泛型入口，不能只以record名稱代替角色審查。
+
+### Contract traceability
+
+Effective。P01–P07對應role／錯誤順序，P08–P14對應配號／schema／transaction／oracle，P15對應legacy midpoint。Round1發現CLI AwayFromZero無明示核准依據，先暫停並取得使用者同意恢復ToEven，再完成Round2/3、compiled red與fill。原oracle ToEven保留，沒有修改oracle來掩蓋差異。Agent PO-perspective不等同真人PO簽核。
+
+### Shortcut prevention
+
+Partial。維持Seed、University QueryService及Commit port，Shape不lookup／parse／round。刪掉無caller的stage expansion spec及rawswitch；保留有caller的report parser，只修核准rounding。私有SQLkey helper負責adapter投影，不形成替代pipeline。Roslyn及source review屬scoped證據，不宣稱全域helper都已治理；HP01另審。
+
+### Error localization and fail-stop
+
+Effective for tested boundaries。全required優先、lookup早於year、每組amount早於percent且先於後組、跨列issues保序由P04–P07控制；合法前列不能因後列失敗而部分提交。SQL late materialization與PKcollision用真實transaction驗證全部row與SEQ共同回滾。公開trace仍只顯示成功階段，不擴張NotRun契約。
+
+### Acceptance strength
+
+Effective。直接normalized workbook-to-DB：102→816，連續兩輪1632列／SEQ1632，14欄及三項總和一致、TRX_DATE格式與schema另核。Before第二轮collision提供實際根因證據；Python red抓出oracle非零offset及NT四位投影問題。真實corpus JSON全同，但不能證明未出現的midpoint；正負1.225／1.235另外測，金額五位保留另測。兩項本批SQL rollback未skip。Target schema是documented ERD，references為既有snapshot，不冒稱本次live正式庫擷取。
+
+### Seed API and usability
+
+現有typed interfaces足以表達N→8N，無須改Seed API／package。兩個SH01案例均出現SQL batch-local PK及DataTable約束缺口，但屬persistence技術邊界，不能據此推導新增Seed abstraction。Sharedallocator unchecked Int32容量仍由shared_cli_infrastructure_maintainer另以獨立contract及真實SQL red處理；本批fakekey上界不代表allocator已修。
+
+證據：[PrivateAllIncomes驗收](../accounting/stage-role-refactor-2026-10-02/private-all-incomes/acceptance.md)、[架構](../accounting/stage-role-refactor-2026-10-02/private-all-incomes/architecture.md)。接續PrivateCurrentExpenditure仍須完整SOP；SH01其餘三張及HP01／QL01／MT01／DOC01未完成。跨slice注意：TOTAL是否驗證用取決於legacy用途，不能套用別張規則刪除；rounding差異先取得裁決，不以真實corpus恰無midpoint當成等價證明。

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.106.0
+- Version: 1.107.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.107.0 / 2026-10-02: Private-all-incomes 2.0 source-grain/Shape roles and persistence allocation/schema amendment before red-first.
   - 1.106.0 / 2026-10-02: Related-ratio 2.0.0 proposes source-grain Rules and Shape-owned expansion; explicit breaking intermediate trace counts, contract before red/fill.
   - 1.105.0 / 2026-10-02: Accounting runtime 1.2.2 declares ten readonly-query Rules stages Effect; metadata-only identity gate, no business or query changes.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
@@ -570,6 +571,11 @@ Change type: initial contract baseline.
 
 ## accounting.private_all_incomes.import
 
+### 2.0.0 / 2026-10-02
+
+- Rules source-grain business records, Shape-owned eight types including source TOTAL; explicit N/N then N/8N trace.
+- Preserve error order and unrounded amount; user approved restoring percent midpoint ToEven to match legacy, with positive/negative midpoint red-first tests.
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -597,6 +603,11 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-all-incomes.md`.
 
 ## accounting.private_all_incomes.persistence
+
+### 2.0.0 / 2026-10-02
+
+- Same-transaction allocated key minus one checked SQL RPT_SEQ, schema-constrained full materialization, two-run source parity and real rollback.
+- Canonical oracle follows nonzero allocation and full SQL numeric scale; JSON indices remain unchanged.
 
 ### 1.0.0 - 2026-04-24
 

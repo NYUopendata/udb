@@ -16,7 +16,7 @@ public sealed class SqlPrivateAllIncomesPersistence(
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock();
         var rows = writePlan.Rows.Select((row, index) => new PrivateAllIncomesDataModel(
-            RPT_SEQ: row.RptSeq,
+            RPT_SEQ: ReportSequence(keys[index]),
             PRIVATE_ALL_INCOMES_KEY: keys[index],
             PRIVATE_ALL_INCOMES_SERIAL_KEY: row.PrivateAllIncomesSerialKey,
             YEAR: row.Year,
@@ -37,5 +37,13 @@ public sealed class SqlPrivateAllIncomesPersistence(
         context.Commit();
 
         return new PrivateAllIncomesPersistenceResult("mssql", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, null, true);
+    }
+
+    private static int ReportSequence(string allocatedKey)
+    {
+        var sequence = checked(Convert.ToInt64(allocatedKey, 16) - 1L);
+        if (sequence < 0)
+            throw new InvalidOperationException("Allocated report sequence must be nonnegative.");
+        return checked((int)sequence);
     }
 }

@@ -44,6 +44,32 @@ public sealed record PrivateAllIncomesRow(
     decimal Nt,
     decimal IncomesPercent);
 
+[DataContract("accounting.private_all_incomes.business_row")]
+public sealed record PrivateAllIncomesBusinessRow(
+    int SourceRowNumber,
+    int Year,
+    string YearType,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    decimal TuitionAmount,
+    decimal TuitionPercent,
+    decimal IndustryAmount,
+    decimal IndustryPercent,
+    decimal GrantsAmount,
+    decimal GrantsPercent,
+    decimal ReceivedAmount,
+    decimal ReceivedPercent,
+    decimal InterestAmount,
+    decimal InterestPercent,
+    decimal InvestAmount,
+    decimal InvestPercent,
+    decimal OtherAmount,
+    decimal OtherPercent,
+    decimal TotalAmount,
+    decimal TotalPercent);
+
+
 [DataContract("accounting.private_all_incomes.shaped_batch")]
 public sealed record PrivateAllIncomesBatch(IReadOnlyList<PrivateAllIncomesRow> Rows);
 
