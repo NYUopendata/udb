@@ -1,59 +1,57 @@
 # Session Worklog
 
-最新進度請以 [FinancialSituation worklog](financial-situation/worklog.md)、[handoff](financial-situation/handoff.md) 與 [audit board](audit-board.yaml) 為準：`50561b4eeb4d50964fed1ee3a464ffa19891ae63` 已修正並驗證schema／MT01，SH01五張均驗收通過。HP01／QL01／DOC01仍待辦，會計整體架構尚未完成。以下保留原EF01批次紀錄。
-
 **Repository:** `/home/cys/core/projects/udb`
 **Branch:** `refactor/accounting`
 
 ## Summary
 
-refactor/accounting 的 EF01 批次修正十個唯讀查詢階段的 Effect 宣告，未變更執行邏輯。
+HP01/QL01/DOC01 已完成，commit c540c9294585a1678a4e4f9b74b1e857e498fc7d。測試交付審查完成，缺失保持開啟，不刪除既有測試。
 
 ## Completed Work
 
-- 建立 refactor/accounting 分支
-- 十個 ApplyBusinessRules 宣告改為 Effect
-- 新增 71 個架構測試案例與完整來源等價驗證
-- 獨立 reviewer 確認 runtime 不消費 governance attribute
+- 十個會計命令拒絕已移除的university-lookup選項，仍使用既有唯一query與Legacy trace mode
+- HP01 parser caller與文法責任普查
+- 更新過時adapter/direct文件及舊lookup提案狀態
+- 測試交付審查：列出外部fixture相依、任務命名與dated replay反向依賴
 
 ## Recent Commits
 
-- `00bbda94f feat: 遷移學生表冊 CLI 並整合共用查詢、正規化與隔離驗收流程 (#323)`
-- `5721e8607 <feat>:(調整css路徑&更新單位)</feat> (#322)`
-- `32a9d31da 新增一覽表截圖工具 (#321)`
-- `0254b0ee1 <feat>:(更新jason)</feat> (#317)`
-- `f1ed183ac 資訊查詢清單表格列高調整 (#320)`
-- `f37e256de feat: 完成技專校務評鑑第二週期匯入與正式切換治理 (#316)`
-- `ab022d227 feat: 新增校務評鑑 CLI 匯入 (#312)`
-- `e9326f370 [codex] 初始化治理 scaffold (#310)`
-- `df5332186 <feat>:(評1-3統計說明更新)</feat> (#313)`
-- `67414c6cf 後臺版面調整 (#308)`
+- `c540c9294 fix: 收斂會計學校查詢選項並釐清解析器與現行架構`
+- `0d2a4cdfe docs: 更新財務查核欄位與混合交易驗收交接`
+- `50561b4ee fix: 補齊財務查核欄位約束與混合寫入交易驗證`
+- `5a6a1592b docs: 更新財務查核日期修正的提交交接`
+- `b081af93e fix: 保留財務查核日期原值以修復更新日誌溢位`
+- `3369b247e docs: 補齊財務查核角色重構與驗收阻擋交接`
+- `f62516d31 refactor: 重整財務查核 Rules 與 Shape 並保留既有更新行為`
+- `a239d45fd docs: 補齊私校資本支出驗收的提交交接紀錄`
+- `95e692ac7 refactor: 重整私校資本支出階段並修正重複匯入配號`
+- `bd19bf131 docs: 補齊私校經常支出驗收的提交交接紀錄`
 
 ## Verification Summary
 
-Red：98 通過、10 預期失敗。Green solution：1621 通過、0 失敗、1 正式 DB 連線測試略過。Build 成功；fresh Roslyn 0 errors，70 bindings 與呼叫不變；十個來源全文僅 annotation 不同。未執行真實來源資料重播。
+Compiled red 100 failed/10 passed；green .NET 1852 passed/9 skipped/0 failed，Python 245 passed，build 0 diagnostics。Fresh Roslyn 0 diagnostics，266 bindings 不變（會計70）。FinancialSituation三來源22/21/100筆兩輪成功，JSON parity與更新前LOG一致；不是十張表冊全部重播。獨立審查PASS。
 
 ## Retained Issues / Follow-up
 
-- SH01 五條 pipeline 的 Rules/Shape 分工
-- HP01 私有 parser 審查
-- QL01 legacy/dapper 選項
-- MT01 mixed-write materialization 證據
-- DOC01 舊 handoff 更新
-- 原有未提交變更不屬本批；整體 accounting 重構尚未完成
+- FinancialSituation SerialKey與共用SYS_SEQ Int32容量防護待修
+- 測試fixture與dated replay依賴僅review，尚未重構
+- 未push；無正式DB寫入；既有dirty保留
 
 ## Governance Delta
 
-accounting-cli-runtime contract 1.2.2；本批 metadata-only 豁免不得推廣至 Shape 或 SQL 修改。
+runtime 2.0；parser純表冊文法職責與現行direct Seed stages契約對齊。test及migration-batch-closeout維持red-first及獨立審查；coding依使用者逐批SOP啟用handoff，git facts未修改。
 
 ## Evidence Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/effect-identity.json`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/maintenance-facts.json`
 
 ## File Refs
 
+- `plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md`
+- `plan/reviews/migration-batch-closeout/2026-10-02-test-delivery-review.md`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
 
 ## Command Refs
 
-- `dotnet test src/cli/IPWeb.AccountingImport.slnx`
+- `test.py run --repo . --state-root /tmp/accounting-ql-green --type dotnet --solution src/cli/IPWeb.AccountingImport.slnx -- --no-restore`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase maintenance --reset`
