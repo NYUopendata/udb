@@ -1,0 +1,30 @@
+[
+  {
+    "label": "full-json",
+    "before": "0\t0\t-1",
+    "after": "0\t0\t-1",
+    "sourceRows": 631,
+    "preparedRows": 631
+  },
+  {
+    "label": "full-mssql",
+    "before": "0\t0\t-1",
+    "after": "631\t631\t630",
+    "sourceRows": 631,
+    "preparedRows": 631
+  },
+  {
+    "label": "second-mssql",
+    "before": "631\t631\t630",
+    "after": "1262\t1262\t1261",
+    "sourceRows": 631,
+    "preparedRows": 631
+  },
+  {
+    "label": "bulk-failure",
+    "before": "1262\t1262\t1261",
+    "after": "1262\t1262\t1261",
+    "sourceRows": 631,
+    "preparedRows": 0
+  }
+]

@@ -2,6 +2,60 @@ using IPWeb.AccountingImport.Cli.CommandLine;
 
 return args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-student-statistics"
+        ? StatStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-foreign-student-statistics"
+        ? StatForeignStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-department-registration-rate-statistics"
+       ? StatDepartmentRegistrationRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-system-registration-rate-statistics"
+       ? StatSystemRegistrationRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-university-registration-rate-statistics"
+       ? StatUniversityRegistrationRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-suspend-student-statistics"
+       ? StatSuspendStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-drop-out-student-statistics"
+       ? StatDropOutStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-student-retention-rate-statistics"
+       ? StatStudentRetentionRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-moe-part-time-student-assistant"
+       ? MoePartTimeStudentAssistantCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-moe-part-time-student-assistant-implementation"
+        ? MoePartTimeStudentAssistantImplementationCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-moe-part-time-student-assistant-avg-salary"
+        ? MoePartTimeStudentAssistantAvgSalaryCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-participation-statistics"
+        ? SirdParticipationStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-college-grand-people-statistics-and-degree-info"
+        ? SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-graudated-master-and-doctorate-thesis"
+        ? SirdGraudatedMasterAndDoctorateThesisCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-continuing-education-and-exchange-students-statistics"
+        ? SirdContinuingEducationAndExchangeStudentsStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-joint-dual-degree-students-statistics"
+        ? SirdJointDualDegreeStudentsStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-studb-student-statistics"
+        ? StudbStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-studb-dropout-status"
+        ? StudbDropoutCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-studb-suspension-status"
+        ? StudbSuspensionCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-accommodation-status"
+        ? StatAccommodationStatusCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-assistances-for-student"
+        ? SirdAssistancesForStudentCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-study-situation-statistics"
+        ? SirdStudySituationStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-delay-graduation-statistics"
+        ? SirdDelayGraduationStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-international-university-cooperation"
+        ? SirdInternationalUniversityCooperationCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-internship-institution"
+        ? StudentInternshipInstitutionCommand.Run(args, Console.Out, Console.Error)
+        : args.Length > 0 && args[0] == "student-internship-situation"
+            ? StudentInternshipSituationCommand.Run(args, Console.Out, Console.Error)
+        : args.Length > 0 && args[0] == "teacher-teaching-ratio"
+            ? TeacherTeachingRatioCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "institutional-evaluation"
         ? InstitutionalEvaluationCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "private-all-incomes"

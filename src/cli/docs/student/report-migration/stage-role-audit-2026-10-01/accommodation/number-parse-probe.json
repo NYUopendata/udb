@@ -1,0 +1,295 @@
+{
+  "defaultCulture": "",
+  "decimalSeparator": ".",
+  "groupSeparator": ",",
+  "tests": [
+    {
+      "culture": "en-US",
+      "raw": "1.00000000000000000000000000001",
+      "decimalSuccess": true,
+      "decimalValue": "1.0000000000000000000000000000",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "1.23456789012345678901234567895",
+      "decimalSuccess": true,
+      "decimalValue": "1.2345678901234567890123456790",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "0.00000000000000000000000000005",
+      "decimalSuccess": true,
+      "decimalValue": "0.0000000000000000000000000000",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "0.00000000000000000000000000015",
+      "decimalSuccess": true,
+      "decimalValue": "0.0000000000000000000000000002",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "79228162514264337593543950335",
+      "decimalSuccess": true,
+      "decimalValue": "79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "-79228162514264337593543950335",
+      "decimalSuccess": true,
+      "decimalValue": "-79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "79228162514264337593543950335.1",
+      "decimalSuccess": true,
+      "decimalValue": "79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "79228162514264337593543950335.5",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "79228162514264337593543950336",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "(79228162514264337593543950335)",
+      "decimalSuccess": true,
+      "decimalValue": "-79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "2147483647.0000",
+      "decimalSuccess": true,
+      "decimalValue": "2147483647.0000",
+      "intSuccess": true,
+      "intValue": 2147483647
+    },
+    {
+      "culture": "en-US",
+      "raw": "2147483647.0000000000000000000001",
+      "decimalSuccess": true,
+      "decimalValue": "2147483647.0000000000000000000",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "1,,000",
+      "decimalSuccess": true,
+      "decimalValue": "1000",
+      "intSuccess": true,
+      "intValue": 1000
+    },
+    {
+      "culture": "en-US",
+      "raw": "1,000,",
+      "decimalSuccess": true,
+      "decimalValue": "1000",
+      "intSuccess": true,
+      "intValue": 1000
+    },
+    {
+      "culture": "en-US",
+      "raw": "(1.5)",
+      "decimalSuccess": true,
+      "decimalValue": "-1.5",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "1e3",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "1.23445",
+      "decimalSuccess": true,
+      "decimalValue": "1.23445",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "en-US",
+      "raw": "1,23445",
+      "decimalSuccess": true,
+      "decimalValue": "123445",
+      "intSuccess": true,
+      "intValue": 123445
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1.00000000000000000000000000001",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1.23456789012345678901234567895",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "0.00000000000000000000000000005",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "0.00000000000000000000000000015",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "79228162514264337593543950335",
+      "decimalSuccess": true,
+      "decimalValue": "79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "-79228162514264337593543950335",
+      "decimalSuccess": true,
+      "decimalValue": "-79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "79228162514264337593543950335.1",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "79228162514264337593543950335.5",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "79228162514264337593543950336",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "(79228162514264337593543950335)",
+      "decimalSuccess": true,
+      "decimalValue": "-79228162514264337593543950335",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "2147483647.0000",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "2147483647.0000000000000000000001",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1,,000",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1,000,",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "(1.5)",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1e3",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1.23445",
+      "decimalSuccess": false,
+      "decimalValue": "0",
+      "intSuccess": false,
+      "intValue": 0
+    },
+    {
+      "culture": "fr-FR",
+      "raw": "1,23445",
+      "decimalSuccess": true,
+      "decimalValue": "1.23445",
+      "intSuccess": false,
+      "intValue": 0
+    }
+  ]
+}

@@ -1,0 +1,1756 @@
+{
+  "exchange": {
+    "columns": 24,
+    "database": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "EXCHANGE_STUDENTS_KEY",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "EXCHANGE_STUDENTS_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COLLEGE_NAME",
+        "sql_type": "nvarchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ISCED_ID",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "EXTERNAL_DEPARTMENT_ID",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "sql_type": "nvarchar",
+        "max_length": 200,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "SYSTEM_ID",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "NATION",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COOPERATION_NAME",
+        "sql_type": "nvarchar",
+        "max_length": 400,
+        "is_nullable": true,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COOPERATION_E_NAME",
+        "sql_type": "nvarchar",
+        "max_length": 400,
+        "is_nullable": true,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DATE_TYPE",
+        "sql_type": "nvarchar",
+        "max_length": 24,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "LEARN_CHINESE",
+        "sql_type": "nvarchar",
+        "max_length": 2,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "GENDER",
+        "sql_type": "nvarchar",
+        "max_length": 80,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "EXCHANGE_STUDENTS_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "EXCHANGE_STUDENTS_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 50
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "EXTERNAL_DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "NATION",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "COOPERATION_NAME",
+          "clrType": "String",
+          "nullable": true,
+          "maxLength": 200
+        },
+        {
+          "name": "COOPERATION_E_NAME",
+          "clrType": "String",
+          "nullable": true,
+          "maxLength": 200
+        },
+        {
+          "name": "DATE_TYPE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "LEARN_CHINESE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 40
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "EXCHANGE_STUDENTS_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "EXCHANGE_STUDENTS_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "EXTERNAL_DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "NATION",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COOPERATION_NAME",
+          "clrType": "String",
+          "nullable": true
+        },
+        {
+          "name": "COOPERATION_E_NAME",
+          "clrType": "String",
+          "nullable": true
+        },
+        {
+          "name": "DATE_TYPE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "LEARN_CHINESE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  "joint": {
+    "columns": 26,
+    "database": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "JOINT_DUAL_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "JOINT_DUAL_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COLLEGE_NAME",
+        "sql_type": "varchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ISCED_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "EXTERNAL_DEPARTMENT_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "sql_type": "varchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "SYSTEM_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "AREA",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COOPERATION_NAME",
+        "sql_type": "nvarchar",
+        "max_length": 500,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COOPERATION_E_NAME",
+        "sql_type": "nvarchar",
+        "max_length": 500,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEGREE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "GENDER",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "NATIVE_COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "OPPOSITE_COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "T_NATIVE_COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "T_OPPOSITE_COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "JOINT_DUAL_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "JOINT_DUAL_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "EXTERNAL_DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "AREA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "COOPERATION_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 250
+        },
+        {
+          "name": "COOPERATION_E_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 250
+        },
+        {
+          "name": "DEGREE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "NATIVE_COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "OPPOSITE_COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "T_NATIVE_COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "T_OPPOSITE_COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "JOINT_DUAL_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "JOINT_DUAL_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "EXTERNAL_DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "AREA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COOPERATION_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COOPERATION_E_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEGREE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "NATIVE_COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "OPPOSITE_COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "T_NATIVE_COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "T_OPPOSITE_COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  "study": {
+    "columns": 19,
+    "database": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "STUDY_SITUATION_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "STUDY_SITUATION_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ISCED_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "EXTERNAL_DEPARTMENT_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "sql_type": "varchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "SYSTEM_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "STUDEY_KIND",
+        "sql_type": "varchar",
+        "max_length": 30,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "GENDER",
+        "sql_type": "varchar",
+        "max_length": 30,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": true,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "STUDY_SITUATION_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "STUDY_SITUATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "EXTERNAL_DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "STUDEY_KIND",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 30
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 30
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": true,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "STUDY_SITUATION_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "STUDY_SITUATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "EXTERNAL_DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "STUDEY_KIND",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": true
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  "delay": {
+    "columns": 21,
+    "database": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "DELAY_GRADUATION_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DELAY_GRADUATION_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COLLEGE_NAME",
+        "sql_type": "varchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ISCED_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "sql_type": "varchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "SYSTEM_ID",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "GENDER",
+        "sql_type": "varchar",
+        "max_length": 10,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "STATUS",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "DELAY_TIME",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "FACTOR",
+        "sql_type": "varchar",
+        "max_length": 2,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "DELAY_GRADUATION_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DELAY_GRADUATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 10
+        },
+        {
+          "name": "STATUS",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "DELAY_TIME",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "FACTOR",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 2
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "DELAY_GRADUATION_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DELAY_GRADUATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ISCED_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "SYSTEM_ID",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "GENDER",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "STATUS",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "DELAY_TIME",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "FACTOR",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  }
+}

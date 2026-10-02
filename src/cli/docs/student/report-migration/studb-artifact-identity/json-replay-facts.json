@@ -1,0 +1,20 @@
+[
+  {
+    "report": "suspension",
+    "schema": "ipweb.student.studb-suspension-status.persistence-artifact.v1",
+    "sourceRows": 631,
+    "preparedRows": 631,
+    "before": "1262\t1262\t1261",
+    "after": "1262\t1262\t1261",
+    "hasDatabaseSideEffects": false
+  },
+  {
+    "report": "dropout",
+    "schema": "ipweb.student.studb-dropout-status.persistence-artifact.v1",
+    "sourceRows": 633,
+    "preparedRows": 633,
+    "before": "1266\t1266\t1265",
+    "after": "1266\t1266\t1265",
+    "hasDatabaseSideEffects": false
+  }
+]

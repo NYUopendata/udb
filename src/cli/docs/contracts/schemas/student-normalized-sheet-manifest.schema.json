@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.student.normalized-sheet-manifest.schema.json",
+  "title": "student_normalized_sheet_manifest",
+  "x-documentation": {
+    "version": "1.0.0",
+    "status": "implemented",
+    "lastUpdated": "2026-05-26",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-05-26",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
+  "type": "object",
+  "required": [
+    "schema",
+    "configId",
+    "generatedUtc",
+    "sourcePath",
+    "sourceSha256",
+    "sourceSheet",
+    "sourceHeaderRows",
+    "sourceDataStartRow",
+    "sourceDataEndRow",
+    "sourceDataChecksum",
+    "outputPath",
+    "outputSha256",
+    "outputFileNamePrefix",
+    "outputReportName",
+    "headers",
+    "dataRowCount",
+    "dataChecksum",
+    "expectedDataChecksum",
+    "allowedDataRowTransforms",
+    "appliedDataRowTransforms"
+  ],
+  "properties": {
+    "schema": { "const": "ipweb.student.normalized-sheet.v1" },
+    "configId": { "type": "string", "minLength": 1 },
+    "generatedUtc": { "type": "string" },
+    "sourcePath": { "type": "string", "minLength": 1 },
+    "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "sourceSheet": { "type": "string", "minLength": 1 },
+    "sourceHeaderRows": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "minItems": 1
+    },
+    "sourceDataStartRow": { "type": "integer", "minimum": 1 },
+    "sourceDataEndRow": { "type": "integer", "minimum": 1 },
+    "sourceDataChecksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "outputPath": { "type": "string", "minLength": 1 },
+    "outputSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "outputFileNamePrefix": { "type": "string" },
+    "outputReportName": { "type": "string", "minLength": 1 },
+    "headers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "dataRowCount": { "type": "integer", "minimum": 1 },
+    "dataChecksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "expectedDataChecksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "allowedDataRowTransforms": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "appliedDataRowTransforms": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

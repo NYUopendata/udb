@@ -1,0 +1,232 @@
+schema: ipweb.contract.v1
+id: shared.acceptance_db.bootstrap
+kind: docker_database_bootstrap_contract
+display_key: shared_acceptance_db_bootstrap
+metadata:
+  created_date: "2026-05-20"
+  version: "1.3.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#sharedacceptance_dbbootstrap
+  changelog:
+    - version: "1.3.0"
+      date: "2026-05-27"
+      category: minor
+      change_set: sys_rpt_mst_shared_seed_support
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-130
+    - version: "1.2.0"
+      date: "2026-05-26"
+      category: minor
+      change_set: slice_system_det_seed_override_and_traditional_chinese_collation
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-120
+    - version: "1.1.1"
+      date: "2026-05-21"
+      category: patch
+      change_set: slice_university_key_prefix_override
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-111
+    - version: "1.1.0"
+      date: "2026-05-21"
+      category: minor
+      change_set: shared_bootstrap_renderer_implemented
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-110
+    - version: "1.0.0"
+      date: "2026-05-20"
+      category: initial
+      change_set: shared_acceptance_db_bootstrap_governance
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-100
+bindings:
+  narrative_ref: narratives/shared-acceptance-db-bootstrap.md
+  sections:
+    purpose: narratives/shared-acceptance-db-bootstrap.md#purpose-bindings
+    baseline: narratives/shared-acceptance-db-bootstrap.md#baseline-bindings
+    slice_inventory: narratives/shared-acceptance-db-bootstrap.md#slice-inventory-bindings
+    tooling_design: narratives/shared-acceptance-db-bootstrap.md#tooling-design-bindings
+    evidence: narratives/shared-acceptance-db-bootstrap.md#evidence-bindings
+scope:
+  applies_to:
+    - accounting
+    - school_course_network
+    - student
+    - future_report_families
+  first_adopter_extension:
+    contract: accounting.test_db.bootstrap
+    file: accounting-test-db.contract.yaml
+  implementation_status:
+    docs_contract: implemented
+    tooling: implemented_renderer
+shared_reference_baseline:
+  ddl_source_policy: erd_create_table_or_documented_view_projection
+  required_tables:
+    - table: SYS_B_UNIVERSITY
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      role: university_lookup
+      seed_policy: deterministic_school_list_seed
+    - table: SYS_B_PERIOD
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+      role: period_lookup
+      seed_policy:
+        source: deterministic_period_seed_from_slice_source
+        renderer_argument: "--period YEAR/SEMESTER=PERIOD_KEY"
+        required_columns:
+          - PERIOD_KEY
+          - PERIOD_SERIAL_KEY
+          - YEAR
+          - SEMESTER
+          - ACTIVE
+          - TRX_DATE
+          - TRX_USER_KEY
+          - TRX_USER_SERIAL_KEY
+          - RPT_SEQ
+    - table: SYS_RPT_MST
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+      role: report_master_lookup
+      seed_policy:
+        source: deterministic_period_seed_from_slice_source
+        renderer_argument: "--period YEAR/SEMESTER=PERIOD_KEY"
+        required_columns:
+          - RPT_MST_KEY
+          - RPT_MST_SERIAL_KEY
+          - YEAR
+          - SEMESTER
+          - ACTIVE
+          - TRX_DATE
+          - TRX_USER_KEY
+          - TRX_USER_SERIAL_KEY
+    - table: SYS_SEQ
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      role: report_key_sequence
+      seed_policy:
+        rows:
+          - id: SEQ_RPT
+            now_value: 0
+    - table: SSYS_COMBOBOX_LIST
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md
+      role: legacy_combobox_reference
+      seed_policy:
+        source: deterministic_minimum_reference_rows
+        rows:
+          - data_type: build_type
+            data_id: 公立
+            data_name: 公立
+          - data_type: build_type
+            data_id: 私立
+            data_name: 私立
+          - data_type: university_type
+            data_id: 一般大學
+            data_name: 一般大學
+          - data_type: university_type
+            data_id: 技專校院
+            data_name: 技專校院
+          - data_type: university_type
+            data_id: 宗教研修學院
+            data_name: 宗教研修學院
+    - table: OPENDATA_B_SBRD_UNIVERSITY_MTL
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md
+      role: university_view_projection
+      local_shape: projection_table
+      seed_policy: derive_from_SYS_B_UNIVERSITY
+    - table: SYS_SYSTEM_DET
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      role: legacy_system_detail_reference
+      seed_policy:
+        source: deterministic_minimum_reference_rows
+        rows:
+          - system_det_key: SYSDET000001
+            system_det_serial_key: 1
+            school_system: BASELINE
+            system_name: Acceptance Baseline
+            system_type: BASELINE
+            data_id: BASELINE
+slice_dependency_inventory:
+  required_fields:
+    - object_name
+    - object_role
+    - required_by_callsite
+    - callsite_refs
+    - ddl_source
+    - seed_source
+    - reset_policy
+    - verification_query_or_assertion
+  activation_policy:
+    shared_baseline_tables: create_and_seed_before_acceptance
+    slice_required_tables: must_have_callsite_or_persistence_ref
+    target_report_raw_tables: create_empty_then_import
+    non_callsite_baseline_tables: verify_existence_and_seed_only
+  target_table_policy:
+    ddl_source: erd_create_table_markdown
+    initial_row_count: 0
+    reset_before_import: required
+    post_import_acceptance:
+      - row_count
+      - ordered_values
+      - numeric_sums
+tooling_design:
+  implementation_round: "2026-05-21"
+  provider: mssql_only
+  implemented_script: src/cli/tools/acceptance/bootstrap_acceptance_db.py
+  shared_university_seed_module: src/cli/tools/acceptance/acceptance_db/university_seed.py
+  supported_components:
+    - shared_reference_schema_renderer
+    - report_family_target_table_renderer
+    - deterministic_seed_generator
+    - reset_sql_renderer
+    - bootstrap_verify_sql_renderer
+    - local_appsettings_writer
+  implemented_components:
+    - shared_reference_schema_renderer
+    - report_family_target_table_renderer
+    - deterministic_seed_generator
+    - reset_sql_renderer
+    - bootstrap_verify_sql_renderer
+    - local_appsettings_writer
+  io_contract:
+    input:
+      - shared_bootstrap_contract
+      - slice_dependency_inventory
+      - source_fixture_manifest
+      - optional_slice_university_key_prefix
+      - optional_slice_reference_seed_overrides_for_SYS_SYSTEM_DET
+    output:
+      - generated_reference_schema_sql
+      - generated_target_schema_sql
+      - generated_seed_sql
+      - generated_reset_sql
+      - generated_verify_sql
+      - local_connection_override
+      - bootstrap_summary_json
+  safety_rules:
+    - ddl_paths_must_come_from_contract_ddl_source
+    - generated_database_must_use_traditional_chinese_collation_when_zh_tw_varchar_reference_seeds_are_required
+    - generated_connection_override_must_be_local_only
+    - summary_must_record_sha256_for_contracts_erd_sources_source_workbooks_and_non_secret_outputs
+    - local_connection_override_hash_must_be_redacted_because_it_contains_credentials
+  slice_overrides:
+    university_key_prefix:
+      default: UT-
+      contract_path: acceptance_db.university_key_prefix
+      reason: Report families may use different legacy SYS_B_UNIVERSITY.UNIVERSITY_KEY prefixes; school17 requires UNI- while accounting first-adopter remains UT-.
+evidence_tiers:
+  - tier: A
+    name: raw_or_normalized_workbook_to_db_direct
+    description: Verifier reads the workbook consumed by the CLI and compares directly to database rows.
+    signoff_strength: strongest
+  - tier: B
+    name: source_replay_artifact_to_db
+    description: Source workbook is replayed to a stable artifact, then artifact values are compared to database rows.
+    signoff_strength: acceptable_with_provenance
+  - tier: C
+    name: artifact_to_db_only
+    description: Existing artifact is compared to database rows without re-reading the source workbook.
+    signoff_strength: fallback_only
+verification:
+  bootstrap:
+    - all_required_baseline_tables_exist
+    - baseline_seed_rows_exist
+    - slice_target_tables_exist_and_start_empty
+    - lookup_smoke_queries_pass_for_callsite_dependencies
+  acceptance:
+    - provider_is_mssql
+    - committed_row_count_matches_prepared_rows
+    - ordered_business_values_match_source_derived_values
+    - numeric_sums_match_source_derived_values
+    - provider_only_columns_are_declared

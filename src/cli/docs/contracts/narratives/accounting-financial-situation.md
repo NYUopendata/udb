@@ -23,7 +23,7 @@ The `financial-situation import` pipeline is now the first accounting importer t
 
 The CLI response remains backward compatible. Public `StageTrace` still reports the same stage names and counts that downstream command tests already consume. When a stage fails, the Seed execution records the later stages as not run internally; the CLI outcome projects only the legacy-compatible successful-stage trace list and returns the mapped validation issues.
 
-The adapter scope is intentionally limited to this import contract until all accounting importers have equivalent tests and Seed definitions. The removal gate for the old local executor and old pipeline tests is defined in `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
+The adapter scope is intentionally limited to this import contract until all accounting importers have equivalent tests and Seed definitions. The removal gate for the old local executor and old pipeline tests is defined in `src/cli/docs/shared-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ## Version 1.1.0
 

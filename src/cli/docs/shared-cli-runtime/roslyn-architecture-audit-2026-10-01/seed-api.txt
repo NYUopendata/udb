@@ -1,0 +1,177 @@
+Infrastructure.Seed.DataPipeline.IReadSourceStage`2[TRequest,TSourceBatch]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TRequest,Infrastructure.Seed.Errors.ServiceErrors.ErrorCollection`1[TSourceBatch]]
+Infrastructure.Seed.DataPipeline.IValidateStage`2[TSourceBatch,TValidatedBatch]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TSourceBatch,Infrastructure.Seed.Errors.ServiceErrors.ErrorCollection`1[TValidatedBatch]]
+Infrastructure.Seed.DataPipeline.IApplyBusinessRulesStage`2[TValidatedBatch,TRuledBatch]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TValidatedBatch,Infrastructure.Seed.Errors.ServiceErrors.ErrorCollection`1[TRuledBatch]]
+Infrastructure.Seed.DataPipeline.IShapeTargetStage`2[TRuledBatch,TShapedBatch]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TRuledBatch,Infrastructure.Seed.Errors.ServiceErrors.ErrorCollection`1[TShapedBatch]]
+Infrastructure.Seed.DataPipeline.IPrepareWriteStage`2[TShapedBatch,TWritePlan]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TShapedBatch,Infrastructure.Seed.Errors.ServiceErrors.ErrorCollection`1[TWritePlan]]
+Infrastructure.Seed.DataPipeline.ICommitStage`2[TWritePlan,TCommitReceipt]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TWritePlan,Infrastructure.Seed.Errors.ServiceErrors.ErrorCollection`1[TCommitReceipt]]
+Infrastructure.Seed.DataPipeline.IProjectResultStage`2[TCommitReceipt,TResponse]
+  interface: Infrastructure.Contract.Pipeline.IStage`2[TCommitReceipt,TResponse]
+Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor
+  interface: System.IEquatable`1[Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor]
+  Int32 get_Order()
+  Void set_Order(Int32)
+  Infrastructure.Contract.Pipeline.DataPipelineStageRole get_Role()
+  Void set_Role(Infrastructure.Contract.Pipeline.DataPipelineStageRole)
+  Infrastructure.Contract.Pipeline.DataPipelineResponsibility get_Responsibility()
+  Void set_Responsibility(Infrastructure.Contract.Pipeline.DataPipelineResponsibility)
+  Infrastructure.Contract.Pipeline.DataPipelineNodePolicy get_Policy()
+  Void set_Policy(Infrastructure.Contract.Pipeline.DataPipelineNodePolicy)
+  System.Type get_StageType()
+  Void set_StageType(System.Type)
+  System.Type get_InputType()
+  Void set_InputType(System.Type)
+  System.Type get_OutputType()
+  Void set_OutputType(System.Type)
+  System.String get_StageName()
+  System.String ToString()
+  Boolean op_Inequality(Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor, Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor)
+  Boolean op_Equality(Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor, Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor)
+  Int32 GetHashCode()
+  Boolean Equals(System.Object)
+  Boolean Equals(Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor)
+  Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor <Clone>$()
+Infrastructure.Seed.DataPipeline.PipelineStepTrace
+  interface: System.IEquatable`1[Infrastructure.Seed.DataPipeline.PipelineStepTrace]
+  Int32 get_StepIndex()
+  Void set_StepIndex(Int32)
+  Infrastructure.Contract.Pipeline.DataPipelineStageRole get_Role()
+  Void set_Role(Infrastructure.Contract.Pipeline.DataPipelineStageRole)
+  System.Type get_StageType()
+  Void set_StageType(System.Type)
+  System.Type get_InputType()
+  Void set_InputType(System.Type)
+  System.Type get_OutputType()
+  Void set_OutputType(System.Type)
+  Infrastructure.Contract.Pipeline.PipelineExecutionStatus get_Status()
+  Void set_Status(Infrastructure.Contract.Pipeline.PipelineExecutionStatus)
+  System.String get_ErrorSummary()
+  Void set_ErrorSummary(System.String)
+  System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.Errors.ServiceErrors.IErrorResult] get_Errors()
+  Void set_Errors(System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.Errors.ServiceErrors.IErrorResult])
+  System.String ToString()
+  Boolean op_Inequality(Infrastructure.Seed.DataPipeline.PipelineStepTrace, Infrastructure.Seed.DataPipeline.PipelineStepTrace)
+  Boolean op_Equality(Infrastructure.Seed.DataPipeline.PipelineStepTrace, Infrastructure.Seed.DataPipeline.PipelineStepTrace)
+  Int32 GetHashCode()
+  Boolean Equals(System.Object)
+  Boolean Equals(Infrastructure.Seed.DataPipeline.PipelineStepTrace)
+  Infrastructure.Seed.DataPipeline.PipelineStepTrace <Clone>$()
+Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition
+  Infrastructure.Seed.DataPipeline.ReadSourceBuilder`1[TRequest] Start[TRequest](System.String)
+Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse]
+  interface: System.IEquatable`1[Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse]]
+  System.String get_Name()
+  Void set_Name(System.String)
+  System.Type get_RequestType()
+  Void set_RequestType(System.Type)
+  System.Type get_ResponseType()
+  Void set_ResponseType(System.Type)
+  System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor] get_Nodes()
+  Void set_Nodes(System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.DataPipeline.PipelineNodeDescriptor])
+  System.String ToString()
+  Boolean op_Inequality(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse], Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse])
+  Boolean op_Equality(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse], Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse])
+  Int32 GetHashCode()
+  Boolean Equals(System.Object)
+  Boolean Equals(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse])
+  Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse] <Clone>$()
+Infrastructure.Seed.DataPipeline.ReadSourceBuilder`1[TRequest]
+  Infrastructure.Seed.DataPipeline.ValidateBuilder`2[TRequest,TSourceBatch] ReadSource[TStage,TSourceBatch]()
+Infrastructure.Seed.DataPipeline.ValidateBuilder`2[TRequest,TSourceBatch]
+  Infrastructure.Seed.DataPipeline.ApplyBusinessRulesBuilder`2[TRequest,TValidatedBatch] Validate[TStage,TValidatedBatch]()
+Infrastructure.Seed.DataPipeline.ApplyBusinessRulesBuilder`2[TRequest,TValidatedBatch]
+  Infrastructure.Seed.DataPipeline.ShapeTargetBuilder`2[TRequest,TRuledBatch] ApplyBusinessRules[TStage,TRuledBatch]()
+Infrastructure.Seed.DataPipeline.ShapeTargetBuilder`2[TRequest,TRuledBatch]
+  Infrastructure.Seed.DataPipeline.PrepareWriteBuilder`2[TRequest,TShapedBatch] ShapeTarget[TStage,TShapedBatch]()
+Infrastructure.Seed.DataPipeline.PrepareWriteBuilder`2[TRequest,TShapedBatch]
+  Infrastructure.Seed.DataPipeline.CommitBuilder`2[TRequest,TWritePlan] PrepareWrite[TStage,TWritePlan]()
+Infrastructure.Seed.DataPipeline.CommitBuilder`2[TRequest,TWritePlan]
+  Infrastructure.Seed.DataPipeline.ProjectResultBuilder`2[TRequest,TCommitReceipt] Commit[TStage,TCommitReceipt]()
+Infrastructure.Seed.DataPipeline.ProjectResultBuilder`2[TRequest,TCommitReceipt]
+  Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse] ProjectResult[TStage,TResponse]()
+Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse]
+  interface: System.IEquatable`1[Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse]]
+  System.String get_DefinitionName()
+  Void set_DefinitionName(System.String)
+  Infrastructure.Contract.Pipeline.PipelineExecutionStatus get_Status()
+  Void set_Status(Infrastructure.Contract.Pipeline.PipelineExecutionStatus)
+  TResponse get_Response()
+  Void set_Response(TResponse)
+  System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.Errors.ServiceErrors.IErrorResult] get_Errors()
+  Void set_Errors(System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.Errors.ServiceErrors.IErrorResult])
+  System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.DataPipeline.PipelineStepTrace] get_StepTraces()
+  Void set_StepTraces(System.Collections.Immutable.ImmutableArray`1[Infrastructure.Seed.DataPipeline.PipelineStepTrace])
+  Boolean get_IsSuccess()
+  System.String ToString()
+  Boolean op_Inequality(Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse], Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse])
+  Boolean op_Equality(Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse], Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse])
+  Int32 GetHashCode()
+  Boolean Equals(System.Object)
+  Boolean Equals(Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse])
+  Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse] <Clone>$()
+Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor
+  Infrastructure.Seed.DataPipeline.TrackedPipelineExecution`1[TResponse] Execute[TRequest,TResponse](Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition`2[TRequest,TResponse], TRequest)
+Infrastructure.Contract.Pipeline.DataPipelineStageRole
+  interface: System.IComparable
+  interface: System.ISpanFormattable
+  interface: System.IFormattable
+  interface: System.IConvertible
+Infrastructure.Contract.Pipeline.DataPipelineResponsibility
+  interface: System.IComparable
+  interface: System.ISpanFormattable
+  interface: System.IFormattable
+  interface: System.IConvertible
+Infrastructure.Contract.Pipeline.DataPipelineBranchMode
+  interface: System.IComparable
+  interface: System.ISpanFormattable
+  interface: System.IFormattable
+  interface: System.IConvertible
+Infrastructure.Contract.Pipeline.PipelineExecutionStatus
+  interface: System.IComparable
+  interface: System.ISpanFormattable
+  interface: System.IFormattable
+  interface: System.IConvertible
+Infrastructure.Contract.Pipeline.DataPipelineNodePolicy
+  interface: System.IEquatable`1[Infrastructure.Contract.Pipeline.DataPipelineNodePolicy]
+  Boolean get_AllowSkip()
+  Void set_AllowSkip(Boolean)
+  Boolean get_AllowReplacement()
+  Void set_AllowReplacement(Boolean)
+  Infrastructure.Contract.Pipeline.DataPipelineBranchMode get_BranchMode()
+  Void set_BranchMode(Infrastructure.Contract.Pipeline.DataPipelineBranchMode)
+  System.String ToString()
+  Boolean op_Inequality(Infrastructure.Contract.Pipeline.DataPipelineNodePolicy, Infrastructure.Contract.Pipeline.DataPipelineNodePolicy)
+  Boolean op_Equality(Infrastructure.Contract.Pipeline.DataPipelineNodePolicy, Infrastructure.Contract.Pipeline.DataPipelineNodePolicy)
+  Int32 GetHashCode()
+  Boolean Equals(System.Object)
+  Boolean Equals(Infrastructure.Contract.Pipeline.DataPipelineNodePolicy)
+  Infrastructure.Contract.Pipeline.DataPipelineNodePolicy <Clone>$()
+  Void Deconstruct(Boolean ByRef, Boolean ByRef, Infrastructure.Contract.Pipeline.DataPipelineBranchMode ByRef)
+Infrastructure.Contract.Pipeline.IEventRequest
+Infrastructure.Contract.Pipeline.IEventRequest`1[TResponse]
+  interface: Infrastructure.Contract.Pipeline.IEventRequest
+Infrastructure.Contract.Pipeline.IRequestHandler
+Infrastructure.Contract.Pipeline.IRequestHandler`1[TRequest]
+  interface: Infrastructure.Contract.Pipeline.IRequestHandler
+  System.Threading.Tasks.Task`1[Infrastructure.Contract.Pipeline.IResponse] Handle(TRequest)
+Infrastructure.Contract.Pipeline.IRequestHandler`2[TRequest,TResponse]
+  interface: Infrastructure.Contract.Pipeline.IRequestHandler
+  System.Threading.Tasks.Task`1[TResponse] Handle(TRequest)
+Infrastructure.Contract.Pipeline.IResponse
+  Boolean get_Success()
+  System.Object get_Value()
+  System.Collections.Generic.IEnumerable`1[Infrastructure.Contract.Errors.IErrorResult] get_Errors()
+Infrastructure.Contract.Pipeline.IResponse`1[T]
+  Boolean get_Success()
+  T get_Value()
+  System.String get_Message()
+  System.Collections.Generic.IEnumerable`1[Infrastructure.Contract.Errors.IErrorResult] get_Errors()
+Infrastructure.Contract.Pipeline.ISpecification`1[TEntity]
+  Boolean IsSatisfiedBy(TEntity)
+Infrastructure.Contract.Pipeline.IStage`2[TIn,TOut]
+  TOut Execute(TIn)

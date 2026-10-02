@@ -1,0 +1,2289 @@
+{
+  "schema": "ipweb.foreign-student.sop-acceptance.v1",
+  "success": true,
+  "database": "IPWEB_FOREIGN_SOP_20261001",
+  "rows": 488766,
+  "sequenceNowValue": 488766,
+  "sourceJsonDbRowParity": "PASS",
+  "runtimeTrxDateFormat": "PASS",
+  "schemaProductionDdlParity": "PASS",
+  "schemaColumns": [
+    {
+      "name": "RPT_SEQ",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "FOREIGN_STUDENT_KEY",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "FOREIGN_STUDENT_SERIAL_KEY",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "DEPARTMENT_ID",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "DEPARTMENT_NAME",
+      "type": "nvarchar",
+      "max_length": 200,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "LEVEL",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "DNS",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "NATION",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "AREA_NAME",
+      "type": "nvarchar",
+      "max_length": 100,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "IDENTITY_STATUS",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "ADMISSION",
+      "type": "nvarchar",
+      "max_length": 24,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "CLASS",
+      "type": "nvarchar",
+      "max_length": 200,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": true
+    },
+    {
+      "name": "FOREIGN_PERCENT",
+      "type": "decimal",
+      "max_length": 9,
+      "precision": 10,
+      "scale": 2,
+      "is_nullable": false
+    },
+    {
+      "name": "GRADE",
+      "type": "varchar",
+      "max_length": 3,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": true
+    },
+    {
+      "name": "GENDER",
+      "type": "varchar",
+      "max_length": 10,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "COUNT",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": true
+    },
+    {
+      "name": "HAVE_DATA",
+      "type": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "type": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "type": "varchar",
+      "max_length": 19,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false
+    },
+    {
+      "name": "DATA_TYPE",
+      "type": "nvarchar",
+      "max_length": 40,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": true
+    }
+  ],
+  "schemaSourceSha256": "467a56b784fc4376ab602adef268da07129cb4dc81b06fd0431d9b5936e1c9e8",
+  "groupedBucketCount": 113,
+  "groupedParity": "PASS",
+  "ledger": [
+    {
+      "kind": "current",
+      "rows": 144630,
+      "rptSeqStart": 0,
+      "rptSeqEnd": 144629
+    },
+    {
+      "kind": "graduate",
+      "rows": 52896,
+      "rptSeqStart": 144630,
+      "rptSeqEnd": 197525
+    },
+    {
+      "kind": "by-grade",
+      "rows": 291240,
+      "rptSeqStart": 197526,
+      "rptSeqEnd": 488765
+    }
+  ],
+  "sourceProvenance": [
+    {
+      "kind": "current",
+      "normalizedFile": "統計處-學生類-學3-1_4-境外學位生數-學3-1_4-student-stat-foreign-student-statistics-current-f6a2e65901b8.normalized.xlsx",
+      "normalizedSha256": "1d95b435ae59abeb21a0ae56bef2425a47ff8604f93f055e61e6251cf79ef766",
+      "manifest": {
+        "schema": "ipweb.student.normalized-sheet.v1",
+        "configId": "student-stat-foreign-student-statistics-current",
+        "generatedUtc": "2026-10-01T11:20:47.988286+00:00",
+        "sourcePath": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/temp/student-report-114-sources/stat-source/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+        "sourceSha256": "bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1",
+        "sourceSheet": "學3-1~4",
+        "sourceHeaderRows": [
+          1,
+          2,
+          3
+        ],
+        "sourceDataStartRow": 4,
+        "sourceDataEndRow": 9645,
+        "sourceDataChecksum": "f6a2e65901b84903326c07ba104c791d467180130390338c3ddce374eaed12ca",
+        "outputPath": "/tmp/ipweb-foreign-sop-20261001/normalized/統計處-學生類-學3-1_4-境外學位生數-學3-1_4-student-stat-foreign-student-statistics-current-f6a2e65901b8.normalized.xlsx",
+        "outputSha256": "1d95b435ae59abeb21a0ae56bef2425a47ff8604f93f055e61e6251cf79ef766",
+        "outputFileNamePrefix": "統計處-學生類",
+        "outputReportName": "學3-1~4-境外學位生數",
+        "headers": [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "科系名稱",
+          "日夜別",
+          "等級別",
+          "合計",
+          "合計男",
+          "合計女",
+          "日間學制境外學位生比例",
+          "學校代碼",
+          "科系代碼",
+          "在學總學生",
+          "外籍生",
+          "外籍生男",
+          "外籍生女",
+          "僑生",
+          "僑生男",
+          "僑生女",
+          "港澳生",
+          "港澳生男",
+          "港澳生女",
+          "大陸地區來臺學位生",
+          "大陸地區來臺學位生男",
+          "大陸地區來臺學位生女",
+          "備註"
+        ],
+        "dataRowCount": 9642,
+        "dataChecksum": "f6a2e65901b84903326c07ba104c791d467180130390338c3ddce374eaed12ca",
+        "expectedDataChecksum": "f6a2e65901b84903326c07ba104c791d467180130390338c3ddce374eaed12ca",
+        "allowedDataRowTransforms": [],
+        "appliedDataRowTransforms": []
+      },
+      "writePlanSha256": "0b67c7256ffe7c893ce74aef1e8dd9ed4ceb9577c9594fa207134fef4fc9a542"
+    },
+    {
+      "kind": "graduate",
+      "normalizedFile": "統計處-學生類-學3-5-畢業境外生數-按國別分-學3-5-student-stat-foreign-student-statistics-graduate-92b3e2b329e6.normalized.xlsx",
+      "normalizedSha256": "162ddf5d6941f75755383a94e81cd84c00f393b89aa623cb96dc205de30ff057",
+      "manifest": {
+        "schema": "ipweb.student.normalized-sheet.v1",
+        "configId": "student-stat-foreign-student-statistics-graduate",
+        "generatedUtc": "2026-10-01T11:20:51.260483+00:00",
+        "sourcePath": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/temp/student-report-114-sources/stat-source/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+        "sourceSha256": "bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1",
+        "sourceSheet": "學3-5",
+        "sourceHeaderRows": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sourceDataStartRow": 5,
+        "sourceDataEndRow": 6616,
+        "sourceDataChecksum": "92b3e2b329e6cdd30f0ca6bd336e76470e5f51a391f7cc7c6c135d9d4e6fffd6",
+        "outputPath": "/tmp/ipweb-foreign-sop-20261001/normalized/統計處-學生類-學3-5-畢業境外生數-按國別分-學3-5-student-stat-foreign-student-statistics-graduate-92b3e2b329e6.normalized.xlsx",
+        "outputSha256": "162ddf5d6941f75755383a94e81cd84c00f393b89aa623cb96dc205de30ff057",
+        "outputFileNamePrefix": "統計處-學生類",
+        "outputReportName": "學3-5-畢業境外生數-按國別分",
+        "headers": [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "科系名稱",
+          "日夜別",
+          "等級別",
+          "國別代碼",
+          "合計",
+          "合計男",
+          "合計女",
+          "畢業外國學生",
+          "畢業外國學生男",
+          "畢業外國學生女",
+          "畢業僑生",
+          "畢業僑生男",
+          "畢業僑生女",
+          "畢業港澳生",
+          "畢業港澳生男",
+          "畢業港澳生女",
+          "畢業大陸地區來臺學位生",
+          "畢業大陸地區來臺學位生男",
+          "畢業大陸地區來臺學位生女",
+          "學校代碼",
+          "科系代碼"
+        ],
+        "dataRowCount": 6612,
+        "dataChecksum": "92b3e2b329e6cdd30f0ca6bd336e76470e5f51a391f7cc7c6c135d9d4e6fffd6",
+        "expectedDataChecksum": "92b3e2b329e6cdd30f0ca6bd336e76470e5f51a391f7cc7c6c135d9d4e6fffd6",
+        "allowedDataRowTransforms": [],
+        "appliedDataRowTransforms": []
+      },
+      "writePlanSha256": "54d045d16bf5bcb783c79339e1f9b9942d274067054c4900f89dc85fe20e3f65"
+    },
+    {
+      "kind": "by-grade",
+      "normalizedFile": "統計處-學生類-學3-7-境外學位生數-按國別及年級別分-學3-7-student-stat-foreign-student-statistics-by-grade-6ef060cb40e3.normalized.xlsx",
+      "normalizedSha256": "4a2b0b5c0584e06e4bb55b0cf8f88d8904fd75bd5edb9e3d656745d435c46e30",
+      "manifest": {
+        "schema": "ipweb.student.normalized-sheet.v1",
+        "configId": "student-stat-foreign-student-statistics-by-grade",
+        "generatedUtc": "2026-10-01T11:21:07.983085+00:00",
+        "sourcePath": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/temp/student-report-114-sources/stat-source/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+        "sourceSha256": "bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1",
+        "sourceSheet": "學3-7",
+        "sourceHeaderRows": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sourceDataStartRow": 5,
+        "sourceDataEndRow": 29128,
+        "sourceDataChecksum": "6ef060cb40e37932b278cec22dff7bff889f0542af51e6efa280b762a22b63d9",
+        "outputPath": "/tmp/ipweb-foreign-sop-20261001/normalized/統計處-學生類-學3-7-境外學位生數-按國別及年級別分-學3-7-student-stat-foreign-student-statistics-by-grade-6ef060cb40e3.normalized.xlsx",
+        "outputSha256": "4a2b0b5c0584e06e4bb55b0cf8f88d8904fd75bd5edb9e3d656745d435c46e30",
+        "outputFileNamePrefix": "統計處-學生類",
+        "outputReportName": "學3-7-境外學位生數-按國別及年級別分",
+        "headers": [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "科系名稱",
+          "日夜別",
+          "等級別",
+          "國別代碼",
+          "年級別",
+          "合計",
+          "合計男",
+          "合計女",
+          "外國學生",
+          "外國學生男",
+          "外國學生女",
+          "僑生",
+          "僑生男",
+          "僑生女",
+          "港澳生",
+          "港澳生男",
+          "港澳生女",
+          "大陸地區來臺學位生",
+          "大陸地區來臺學位生男",
+          "大陸地區來臺學位生女",
+          "學校代碼",
+          "科系代碼"
+        ],
+        "dataRowCount": 29124,
+        "dataChecksum": "6ef060cb40e37932b278cec22dff7bff889f0542af51e6efa280b762a22b63d9",
+        "expectedDataChecksum": "6ef060cb40e37932b278cec22dff7bff889f0542af51e6efa280b762a22b63d9",
+        "allowedDataRowTransforms": [],
+        "appliedDataRowTransforms": []
+      },
+      "writePlanSha256": "9c97c5ab58cf662cec5222b0b34f1439cb874629d10110699a326d8267b78071"
+    }
+  ],
+  "numericTotals": [
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 46,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 67,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 130,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 136,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 48,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 42,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 57,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 9,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 237,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 50,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 72,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 152,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 120,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 55,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 42,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 50,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 5,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "China",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 249,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 9667,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 4597,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 8210,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 5047,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 4635,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 272,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 131,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 119,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 1112,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 4294,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 8057,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 3484,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 6408,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 3668,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 3305,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 313,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 153,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 157,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 954,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Foreign",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 3314,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 13670,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 4614,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 11499,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 7937,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 7714,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 453,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 247,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 190,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 1902,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 12016,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 3506,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 9775,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 6527,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 6379,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 468,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 258,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 233,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "ForeignTotal",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 2244,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 477,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 496,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 616,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 800,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 39,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 19,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 5,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 330,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1144,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 565,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 0,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 592,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 638,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 935,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 41,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 25,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 10,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 603,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Hk",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1116,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 3480,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 17,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 2726,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 2144,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 2143,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 94,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 55,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 9,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 451,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Female",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1738,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "1"
+      ],
+      "rows": 7620,
+      "countSum": 3344,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "191"
+      ],
+      "rows": 344,
+      "countSum": 22,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "2"
+      ],
+      "rows": 6950,
+      "countSum": 2703,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "3"
+      ],
+      "rows": 5496,
+      "countSum": 2069,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "4"
+      ],
+      "rows": 5270,
+      "countSum": 2019,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "5"
+      ],
+      "rows": 708,
+      "countSum": 59,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "6"
+      ],
+      "rows": 429,
+      "countSum": 38,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "7"
+      ],
+      "rows": 357,
+      "countSum": 16,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "8"
+      ],
+      "rows": 1950,
+      "countSum": 682,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "NATION",
+        "Overseas",
+        "Male",
+        "G"
+      ],
+      "rows": 6612,
+      "countSum": 1618,
+      "foreignPercentSum": "0"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "China",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 1081,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "China",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 535,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "China",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 546,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Foreign",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 60289,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Foreign",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 33790,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Foreign",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 26499,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "ForeignTotal",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 48226,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "ForeignTotal",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 41406,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Hk",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 6191,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Hk",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 2782,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Hk",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 3409,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "NormalTotal",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 1057361,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Overseas",
+        "-",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 22071,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Overseas",
+        "Female",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 11119,
+      "foreignPercentSum": "128508.89"
+    },
+    {
+      "group": [
+        "PERCENTAGE",
+        "Overseas",
+        "Male",
+        "-"
+      ],
+      "rows": 9642,
+      "countSum": 10952,
+      "foreignPercentSum": "128508.89"
+    }
+  ],
+  "schemaDataTableModelParity": "PASS",
+  "runtimeSchema": {
+    "columns": [
+      {
+        "name": "RPT_SEQ",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "FOREIGN_STUDENT_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "FOREIGN_STUDENT_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "DATA_SOURCE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 100
+      },
+      {
+        "name": "LEVEL",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "DNS",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "NATION",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "AREA_NAME",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 50
+      },
+      {
+        "name": "IDENTITY_STATUS",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "ADMISSION",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "CLASS",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 100
+      },
+      {
+        "name": "FOREIGN_PERCENT",
+        "clrType": "Decimal",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "GRADE",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 3
+      },
+      {
+        "name": "GENDER",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 10
+      },
+      {
+        "name": "COUNT",
+        "clrType": "Int32",
+        "nullable": true,
+        "maxLength": -1
+      },
+      {
+        "name": "HAVE_DATA",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 1
+      },
+      {
+        "name": "ACTIVE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 1
+      },
+      {
+        "name": "TRX_DATE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 19
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "DATA_TYPE",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 20
+      }
+    ],
+    "model": [
+      {
+        "name": "RPT_SEQ",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "FOREIGN_STUDENT_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "FOREIGN_STUDENT_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "LEVEL",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "DNS",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "NATION",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "AREA_NAME",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "IDENTITY_STATUS",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "ADMISSION",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "CLASS",
+        "clrType": "String",
+        "nullable": true
+      },
+      {
+        "name": "FOREIGN_PERCENT",
+        "clrType": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "GRADE",
+        "clrType": "String",
+        "nullable": true
+      },
+      {
+        "name": "GENDER",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "COUNT",
+        "clrType": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "HAVE_DATA",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "DATA_TYPE",
+        "clrType": "String",
+        "nullable": true
+      }
+    ]
+  },
+  "universitySeedRows": 147,
+  "sequentialRuntimeLedger": [
+    {
+      "sheet": "學3-1~4",
+      "before": "0\t0\t-1",
+      "after": "144630\t144630\t144629",
+      "sourceRows": 9642,
+      "preparedRows": 144630
+    },
+    {
+      "sheet": "學3-5",
+      "before": "144630\t144630\t144629",
+      "after": "197526\t197526\t197525",
+      "sourceRows": 6612,
+      "preparedRows": 52896
+    },
+    {
+      "sheet": "學3-7",
+      "before": "197526\t197526\t197525",
+      "after": "488766\t488766\t488765",
+      "sourceRows": 29124,
+      "preparedRows": 291240
+    }
+  ],
+  "outcomes": {
+    "current-json": {
+      "success": true,
+      "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+      "sourceRowCount": 9642,
+      "preparedRowCount": 144630,
+      "stageTraces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 9642
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 9642,
+          "outputCount": 9642
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 9642,
+          "outputCount": 9642
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 9642,
+          "outputCount": 144630
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 144630,
+          "outputCount": 144630
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 144630,
+          "outputCount": 144630
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 144630,
+          "outputCount": 144630
+        }
+      ],
+      "issues": [],
+      "persistence": {
+        "provider": "json",
+        "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+        "preparedRowCount": 144630,
+        "committedRowCount": 144630,
+        "artifactPath": "/tmp/ipweb-foreign-sop-20261001/current-write-plan.json",
+        "hasDatabaseSideEffects": false
+      }
+    },
+    "current-mssql": {
+      "success": true,
+      "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+      "sourceRowCount": 9642,
+      "preparedRowCount": 144630,
+      "stageTraces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 9642
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 9642,
+          "outputCount": 9642
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 9642,
+          "outputCount": 9642
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 9642,
+          "outputCount": 144630
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 144630,
+          "outputCount": 144630
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 144630,
+          "outputCount": 144630
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 144630,
+          "outputCount": 144630
+        }
+      ],
+      "issues": [],
+      "persistence": {
+        "provider": "mssql",
+        "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+        "preparedRowCount": 144630,
+        "committedRowCount": 144630,
+        "hasDatabaseSideEffects": true
+      }
+    },
+    "graduate-json": {
+      "success": true,
+      "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+      "sourceRowCount": 6612,
+      "preparedRowCount": 52896,
+      "stageTraces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 6612
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 6612,
+          "outputCount": 6612
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 6612,
+          "outputCount": 6612
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 6612,
+          "outputCount": 52896
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 52896,
+          "outputCount": 52896
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 52896,
+          "outputCount": 52896
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 52896,
+          "outputCount": 52896
+        }
+      ],
+      "issues": [],
+      "persistence": {
+        "provider": "json",
+        "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+        "preparedRowCount": 52896,
+        "committedRowCount": 52896,
+        "artifactPath": "/tmp/ipweb-foreign-sop-20261001/graduate-write-plan.json",
+        "hasDatabaseSideEffects": false
+      }
+    },
+    "graduate-mssql": {
+      "success": true,
+      "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+      "sourceRowCount": 6612,
+      "preparedRowCount": 52896,
+      "stageTraces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 6612
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 6612,
+          "outputCount": 6612
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 6612,
+          "outputCount": 6612
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 6612,
+          "outputCount": 52896
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 52896,
+          "outputCount": 52896
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 52896,
+          "outputCount": 52896
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 52896,
+          "outputCount": 52896
+        }
+      ],
+      "issues": [],
+      "persistence": {
+        "provider": "mssql",
+        "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+        "preparedRowCount": 52896,
+        "committedRowCount": 52896,
+        "hasDatabaseSideEffects": true
+      }
+    },
+    "by-grade-json": {
+      "success": true,
+      "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+      "sourceRowCount": 29124,
+      "preparedRowCount": 291240,
+      "stageTraces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 29124
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 29124,
+          "outputCount": 29124
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 29124,
+          "outputCount": 29124
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 29124,
+          "outputCount": 291240
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 291240,
+          "outputCount": 291240
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 291240,
+          "outputCount": 291240
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 291240,
+          "outputCount": 291240
+        }
+      ],
+      "issues": [],
+      "persistence": {
+        "provider": "json",
+        "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+        "preparedRowCount": 291240,
+        "committedRowCount": 291240,
+        "artifactPath": "/tmp/ipweb-foreign-sop-20261001/by-grade-write-plan.json",
+        "hasDatabaseSideEffects": false
+      }
+    },
+    "by-grade-mssql": {
+      "success": true,
+      "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+      "sourceRowCount": 29124,
+      "preparedRowCount": 291240,
+      "stageTraces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 29124
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 29124,
+          "outputCount": 29124
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 29124,
+          "outputCount": 29124
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 29124,
+          "outputCount": 291240
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 291240,
+          "outputCount": 291240
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 291240,
+          "outputCount": 291240
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 291240,
+          "outputCount": 291240
+        }
+      ],
+      "issues": [],
+      "persistence": {
+        "provider": "mssql",
+        "tableName": "STAT_FOREIGN_STUDENT_STATISTICS",
+        "preparedRowCount": 291240,
+        "committedRowCount": 291240,
+        "hasDatabaseSideEffects": true
+      }
+    }
+  },
+  "validation": {
+    "cliTestsPassed": 561,
+    "pythonTestsPassed": 39,
+    "build": "PASS",
+    "architecture": "PASS",
+    "schemaColumnCount": 25
+  },
+  "auditDefaultsSourceAssertions": "PASS",
+  "verifierSha256": "84a5c035f852bf7e359dfb857201f0ff4b55d5fbc3885ca7126bc13492440a3a",
+  "verificationRerun": "PASS after independent audit-default assertions added",
+  "implementationCommit": "392ab8e8b7debefb44f0cf9ba3912a56593f196f"
+}

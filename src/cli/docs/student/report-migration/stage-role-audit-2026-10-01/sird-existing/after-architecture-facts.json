@@ -1,0 +1,621 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "95b139c03f7624277730cbc9414547906d78d48a",
+  "rawGraphSha256": "c3e8c18b229cf45e0c2ea105eece464b010358d629a5078e9d059ad4bdb7b5ad",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 466,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>",
+            "string"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 81,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver.Resolve(System.Int32,System.Int32,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 392,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBatch",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBatchRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 456,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 519,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+          "line": 546,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdContinuingEducationAndExchangeStudentsStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "ff6fe196735796a7158cd5532d26e801cff22919528a19ff553579d42bdc447b"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 81,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdDelayGraduationStatisticsRptMstKeyResolver.Resolve(System.Int32,System.Int32,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdDelayGraduationStatisticsEduSystemResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 444,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsBatch",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsBatchRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 507,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 567,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+          "line": 594,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdDelayGraduationStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "5db5021a21eb7a14b7852c27c47aa92f706bbda30d12a0f094e408453c2e539e"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 81,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdJointDualDegreeStudentsStatisticsRptMstKeyResolver.Resolve(System.Int32,System.Int32,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdJointDualDegreeStudentsStatisticsEduSystemResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 414,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsBatch",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsBatchRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 482,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 547,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+          "line": 574,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdJointDualDegreeStudentsStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "a78e0017846963b0959107606175938450fd2cef95cd6b70cae2ab0242b9e128"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 81,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdStudySituationStatisticsRptMstKeyResolver.Resolve(System.Int32,System.Int32,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdStudySituationStatisticsEduSystemResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 357,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsBatch",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsBatchRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 435,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 493,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+          "line": 520,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdStudySituationStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "d561bec33a1d126bda5fc7a4b84aa0f1ff19f63bf218778f59eca87ecebd2432"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

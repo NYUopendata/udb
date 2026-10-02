@@ -1,0 +1,49 @@
+{
+  "schema": "ipweb.student.normalization-validation.v1",
+  "success": true,
+  "checks": [
+    {
+      "name": "source_file_unchanged",
+      "passed": true,
+      "expected": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+      "actual": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512"
+    },
+    {
+      "name": "data_row_count_preserved",
+      "passed": true,
+      "expected": 303,
+      "actual": 303
+    },
+    {
+      "name": "data_cell_checksum_preserved",
+      "passed": true,
+      "expected": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1",
+      "actual": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1"
+    },
+    {
+      "name": "source_data_rows_match_allowed_transforms",
+      "passed": true,
+      "expected": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1",
+      "actual": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1"
+    },
+    {
+      "name": "source_data_checksum_recorded",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "single_header_row",
+      "passed": true,
+      "expected": 304,
+      "actual": 304
+    },
+    {
+      "name": "definition_sections_removed",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "manifestPath": "/tmp/ipweb-assistance-sop-20261001/normalized/技專校務-校11-學生助學金額-工作表1-student-sird-assistances-for-student-tvedb-765c5a167615.manifest.json"
+}

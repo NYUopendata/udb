@@ -1,0 +1,26 @@
+# MOE 學17／18／19：填充後 architecture gate
+
+日期：2026-10-01。依 shared SOP，審查本批已填充三個 runtime、contracts、focused QA 與 fresh Roslyn。只寫 review，不修改實作；full suite／after actual acceptance 尚未執行。
+
+## 結論
+
+**Architecture gate PASS。無阻擋 finding。** 可繼續 fullCLI／Python／build及獨立source／DB驗收；此 verdict不簽finalacceptance，不關閉其他pipeline。
+
+## 獨立核對
+
+- Fresh `/tmp/student-moe-assistant-role-20261001/after-execution.json`、after-role-facts：26 student pipelines／182 bindings、diagnostics空，三個compilation均0errors。Reviewer重新計raw graph hash與三slice source hash，與facts一致；wrapper12→9只標剩餘候選。會計runtime、三SeedPipeline、worksheetreaders、headerbuilders無diff。
+- 三個pipeline仍由既有七泛型roles／TrackedPipelineExecutor唯一編排，無engine／第二套workflow。Rules為Effect，只達既有schoolresolver介面，保留fullpathsource判定、requiredcells／year／school／month／numericerror先後；不建targetRow。Sourcegrain使用真正typedruled DTO，不是targetcopy改名。
+- 學17ruled存兩個非負businesscounts；學18存五個不可變Metrics records（Count／NT／Hour）；學19將12個source-field enum counts放ReadOnlyDictionary，workingmonth已在Rules完成normalization。Sourceorigin可留Rules，targetassistant／category／salarytokens由Shape持有。
+- 三個Shape為Pure、無query／numericparser，依原source-major順序展2／5／12targets並保留zeros。Reviewer比對原parser所有classificationconstants值與Shape一致，再核五Metrics與12source-fields到targettokens的對應，無交換或刪除category。學18privateCreateTargetRow只做已驗證typedmetrics投影，作用域在Shape且沒有parse／lookup，必要性是共用本role五次相同projection，非新public旁路。
+- Prepare只作technicalplan、temporarykeys／serial／audit，未expand／group／解析。Trace的Rulesoutput／Shapeinput是acceptedsourcegrain，Shapeoutput／Prepareinput是2／5／12targetcounts，與contract一致；readercarry-forward／aggregate等政策保持，不能把manifest原rows直接當acceptedcounts。
+- Report-onlyparser型別已移除，methods在各Rulesprivate；學19sealedpartialApply承接相同GeneratedRegexpattern與CultureInvariant。Reviewer逐字比原method bodies，學17／19無conversion差異，學18只ParseAmountOrZero／ParseHourOrZero新增approvedround後storagebounds；其他parsing／normalization、negative／invaliddiagnostics保持。
+- 學18使用原AwayFromZeroround0／2之後才驗9999999999與99999999.99；AmountOutOfRange／HourOutOfRange帶原row／field，在Rulesfail-stop。未改countliteral、blank／NULL0、sourcepolicy或rounding。Late來源row無Prepare／Commit，knownerrorordercontrols已落測試。
+- 三SQLruntime diff只將placeholder＋MAXoffset加checked；原MAXSQL literal、context.Transaction、SEQ_RPTbusinesskey配置與一次Bulk／Commit保持。DeferredSelect在DataTable.Create完整materialization時驗每row，BulkInsert在factory返回後才呼叫，晚列overflow不會開始Bulk。沒有換allocator、讀新MAXport或加publichelper。
+- 學17COUNTinfra model改int?並DBNull；DataTable原optional、canonicalDDLnullable，businesscount仍requiredint，沒有新缺省或負值政策。其餘兩model／DataTable與各DDL不變，13／16／15全欄alignment仍待actualacceptance驗。
+- HeaderMapBuilder保留Readerrecognition／Validate兩consumer所需純結構映射，原契約與necessity足以授權；無numeric／lookup／target能力擴張。
+
+## Evidence／後續邊界
+
+Formal compiledred62（17assertionsfail／45controls）由batchfacts提供，未以compilefailure充red；Reviewer讀focused expanded74unit／22functionallogs均PASS。三sourcecurrentmanifests六profilehash已於designgate獨立核對，before完整294／735／20304基線需與after採同source／fixture；不能升格舊來源SHA或fixture成正式reference。
+
+必須續跑fullCLI／Python／build、rawlexicalmatrix與orderedwholewriteplanexact、獨立每列2／5／12numericoracle、三canonicalDDL／model／DataTable／actualDBallfields、雙source兩輪keys／SEQ、actualBulkjointrollback與missingschoolfailstop，再作stagedfinalreview。FormalreferenceNOT_RUN；當前22pipelineopen，本批3final完成後才餘19。

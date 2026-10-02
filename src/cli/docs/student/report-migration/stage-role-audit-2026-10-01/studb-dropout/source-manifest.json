@@ -1,0 +1,39 @@
+{
+  "schema": "ipweb.student.normalized-sheet.v1",
+  "configId": "student-studb-dropout-status",
+  "generatedUtc": "2026-10-01T20:10:37.940901+00:00",
+  "sourcePath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx",
+  "sourceSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "sourceSheet": "退學(全)",
+  "sourceHeaderRows": [
+    1,
+    2
+  ],
+  "sourceDataStartRow": 3,
+  "sourceDataEndRow": 635,
+  "sourceDataChecksum": "b510462606b8896e0cbc83ff9d7536c05983b3d4f159fc77654d939c62d27eb3",
+  "outputPath": "/tmp/student-studb-dropout-role-20261002/normalized/學基庫-學生類-退學狀態追蹤-退學_全_-student-studb-dropout-status-b510462606b8.normalized.xlsx",
+  "outputSha256": "4e09d244dd3c369a6d692d636e5555aa7fe42f94a7ab2eeb8a23cdef44447f99",
+  "outputFileNamePrefix": "學基庫-學生類",
+  "outputReportName": "退學狀態追蹤",
+  "headers": [
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "學位",
+    "該學年度至學期底總退學人數",
+    "次學年度第1學期原校在學",
+    "次學年度第1學期他校在學",
+    "次學年度第1學期未在學者",
+    "原校在學同學位",
+    "原校在學不同學位",
+    "他校在學同學位",
+    "他校在學不同學位"
+  ],
+  "dataRowCount": 633,
+  "dataChecksum": "b510462606b8896e0cbc83ff9d7536c05983b3d4f159fc77654d939c62d27eb3",
+  "expectedDataChecksum": "b510462606b8896e0cbc83ff9d7536c05983b3d4f159fc77654d939c62d27eb3",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": []
+}

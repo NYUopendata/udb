@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_cash_flows_statement_import
 metadata:
   created_date: "2026-04-23"
-  version: "3.4.0"
+  version: "4.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcash_flows_statementimport
   changelog:
+    - version: "4.0.0"
+      date: "2026-10-02"
+      category: breaking_behavior
+      change_set: unified_current_university_lookup
+      binding_ref: shared-university-lookup.contract.yaml
     - version: "3.4.0"
       date: "2026-04-29"
       category: minor
@@ -128,7 +133,7 @@ command:
 preprocess:
   contract_ref: accounting.excel_normalization.preprocessor
   tool_id: accounting_normalization_preprocessor
-  script_path: src/cli/tools/normalize_accounting_excel.py
+  script_path: src/cli/tools/excel/normalize_excel.py
   config_path: src/cli/config/accounting-normalization.headers.json
   inputs:
     source_workbook:
@@ -176,7 +181,7 @@ pipeline:
   direct_seed_stage:
     mode: direct_stage_interfaces
     reason: remove cash-flow adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
-    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+    remaining_adapter_gate_ref: ../shared-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
   shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
   stage_order:
     - ReadSource
@@ -270,6 +275,7 @@ rules:
     unavailable_failure: UniversityLookupUnavailable
     not_found_value: ""
     query_contract:
+      authority: shared-university-lookup.contract.yaml
       source: SYS_B_UNIVERSITY
       projection:
         - UNIVERSITY_KEY
@@ -279,7 +285,7 @@ rules:
         column: UNIVERSITY_ID
         left_pad: "00"
         width: 4
-      excluded_predicates:
+      required_eligibility_fields:
         - ACTIVE
         - IS_OLD
         - UNIVERSITY_STATE

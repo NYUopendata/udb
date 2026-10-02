@@ -1,0 +1,14 @@
+# STUDB退學：獨立 architecture／tool gate
+
+2026-10-02。**PASS，0阻擋 findings**；可fullgreen／afterDB，尚未finalacceptance。唯讀review，不改runtime／DB，不讀下一report。
+
+- Runtime確實只有stage／adapter兩檔，原Seed七角色、CLI positive-year輸入契約、shared HEIP readonlyport／exactSQL、reader／DDL/model/DataTable／accounting不變。原private localCount嚴格signedInt32 CurrentCulture及8metrics無subtotalrewrite；沒有newhelper／engine／DTOcopy。
+- Rules Execute第一句實際callprivateValidateAcademicYear，counts／任何lookup前保InvalidYear原message/nullrow/Yearfield；Validate只structural，跨結構／year錯優先差異有明示control。CLIbefore-read公共文法與typedRules invariant各有boundary，不自行編排stage。
+- Shape真1:1flatten8counts，privateEnsureLength只3targetkey max12儲存representation，row／FieldTooLong field正確、12字與emptydegree合法，無truncate/NFKC；Prepare純技術projection無parse/query。
+- Commit privateReportSequence Int64hex−1 checkedlong／checkedInt32／nonnegative，原DataTable.Create整批全枚舉在首次Bulk前完成，原allocatortransaction守住latefailure；legalkey2147483648→IntMax，0／overflow正確。NOW>existingMAX仍bootstrap precondition，無runtimeMAXrepair。
+
+FreshrawSHA與after-role-facts相符，3projects0errors/nodiags、student26/182（全37/259accountingcontrol）、queryPure0/wrapper4原合法identity不變；Rules實際兩portcalls清楚，Validate／Shape／Prepare無queries或publicbusinesshelper，actualdefinitions补Roslyndispatch限制。FormalTRX獨立核22compiled=11 Assert.*fail/11pass，不以compilererror代red。
+
+Focusedunit39/integration7/functional4與必要build62既有warnings0errors依保留logs。新typedYearintegration零兩query/persistence、lateShape第2row key13只前三stage success/row3/field且零persistence，原Invalid_year issue只改Rules入口保assert。4Python工具對抗獨立再PASS；before633／1266全17欄/probes、source/userdecisionpins沿design獨立PASS，不重跑已核wholeoracle。
+
+後續fullsuite／同sourceafter／actualnegative與完整target/schema/sequence/reference還原／stagedfinalreview仍必須完成。149school＋8授權simHEIP不升格正式reference，formal及Linuxlegacy完整方案NOT_RUN；本gate不簽全學生完成。

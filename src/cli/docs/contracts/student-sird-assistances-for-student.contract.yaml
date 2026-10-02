@@ -1,0 +1,96 @@
+schema: ipweb.contract.v1
+id: student.sird_assistances_for_student.import
+kind: cli_import_contract
+display_key: student_sird_assistances_for_student_import
+metadata:
+  version: "0.2.0"
+  created_date: "2026-10-01"
+  status: acceptance-complete
+  reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
+  changelog_ref: CHANGELOG.md#studentsird_assistances_for_studentimport
+bindings:
+  narrative_ref: narratives/student-sird-assistances-for-student.md
+source:
+  authoritative_path: /home/cys/core/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx
+  sheet: 工作表1
+  data_source: TVEDB
+  period: 113/1
+  source_rows: 303
+  normalization: existing_flat_header_normalizer
+pipeline:
+  stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  responsibility:
+    ApplyBusinessRules: one parsed ruled object per source row; lookup university and validated single period key; legacy kind mapping and numeric semantics
+    ShapeTarget: all male rows then all female rows, preserving legacy order, two rows per source
+    PrepareWrite: one plan for selected workbook; audit defaults Y/N/Robot/1
+    Commit: one transaction; SEQ_RPT keys and persisted RPT_SEQ continue across runs
+  unsupported_changes: no inferred summary rows, no C total persisted, no unreviewed kind alias rewrite
+persistence:
+  table: SIRD_ASSISTANCES_FOR_STUDENT
+  data_model: SirdAssistancesForStudentDataModel
+  key_service: SEQ_RPT
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: shared_bootstrap_acceptance_db
+  closeout_state: acceptance_complete
+  production_equivalent_database: IPWEB_ASSISTANCE_SOP_20261001
+  university_key_prefix: UNI-
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: local school list workbooks
+      verification_query_or_assertion: all source IDs resolve
+    - object_name: SYS_RPT_MST
+      object_role: report_master_lookup
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/SirdAssistancesForStudentReportMasterQueryService.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+      seed_source: 113/1=RPTMST1131
+      verification_query_or_assertion: every source period resolves
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdAssistancesForStudentPersistence.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      verification_query_or_assertion: sequence equals committed rows
+    - object_name: SIRD_ASSISTANCES_FOR_STUDENT
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdAssistancesForStudentPersistence.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md
+      seed_source: empty target
+      verification_query_or_assertion: 303 source rows ->606 rows; count and two money fields parity
+quality:
+  acceptance_status: passed
+
+behavior:
+  report_master_lookup: active_year_semester_unsorted_first_key_as_legacy
+  mixed_period: reject_after_normalizing_semester_up_down_to_1_2
+  kind_mapping: {大專校院弱勢學生助學金: A, 工讀助學金: E, 生活助學金: B, 研究生獎助學金: F, 緊急紓困助學金: C, 住宿優惠: D}
+  unknown_or_empty_kind: trim_then_keep_raw
+  numeric_input: signed_int32_numberstyles_integer
+  numeric_failure: default_only_that_cell_to_zero_and_continue_other_cells
+  numeric_failure_examples: [blank, decimal, thousands_string, overflow, non_numeric]
+  negative_values: preserve
+  verification_only_columns: [經費總和(C=A+B)男, 經費總和(C=A+B)女, 學校名稱]
+  shape_order: all_male_source_order_then_all_female_source_order
+
+role_amendment:
+  date: "2026-10-02"
+  validates: [unique_headers, required_headers_present, nonempty_workbook_rows, required_cell_positions_present]
+  cell_contents: numeric_blank_zero_and_kind_blank_preserved
+  rules_period: original_positive_year_semester_and_single_normalized_period_validation_before_any_lookup
+  preserves: [numeric_signed_int32_per_cell_fallback_zero, exact_kind_mapping, negative_values, male_major_order, original_top1_active_unsorted_master_sql, existing_readonly_query_port, original_shape_expansion, prepare_technical_only, one_transaction]
+  sequence: checked_int32_of_allocated_hex_int64_minus_one_nonnegative_all_materialized_before_bulk
+  legal_allocated_keys: "1..2147483648 -> RPT_SEQ0..2147483647"
+  invalid_allocated_keys: zero_invalidoperation_or_overflow_zero_bulk_zero_commit
+  readiness: "existing NOW_VALUE > MAX(target RPT_SEQ); no runtime MAX repair"
+  exception_scope: period_error_stage_moves_to_Apply_preserving_code_row_field_and_period_aggregation_only_for_structural_clean_input
+  mixed_error_priority: Validate_structural_errors_failstop_before_Rules_so_period_issues_are_not_combined_with_MissingCell
+  formal_reference: NOT_RUN
+  hedb_source: DEFERRED

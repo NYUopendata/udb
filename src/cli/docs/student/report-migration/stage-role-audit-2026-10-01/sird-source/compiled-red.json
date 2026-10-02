@@ -1,0 +1,249 @@
+{
+  "compiled": true,
+  "total": 48,
+  "failed": 25,
+  "passed": 23,
+  "cases": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Nullable_degree_model_matches_DDL(field: \"DEGREE_CHINESE_NAME\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: Nullable\nActual:   NotNull"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Other_fields_identifiers_and_short_name_remain_literal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Shape_has_original_target_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Late_RPT_SEQ_overflow_stops_before_any_Bulk_or_Commit",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Late_RPT_SEQ_overflow_stops_before_any_Bulk_or_Commit",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.School_lookup_precedes_bad_numeric",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Nullable_degree_model_matches_DDL(field: \"DEGREE_ENGLISH_NAME\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: Nullable\nActual:   NotNull"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Shape_keeps_source_major_order_and_all_values(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   8"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Legal_last_Int32_RPT_SEQ_still_writes",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Above_Int32_after_truncation_is_structured_at_source_field(raw: \"2147483648\")",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.SirdInternationalUniversityCooperationImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Unsupported_source_precedes_row_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Ruled_data_has_no_target_discriminator",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   System.String ItemType"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Rules_preserve_source_grain",
+      "outcome": "Failed",
+      "message": "Assert.Single() Failure: The collection contained 4 items\nCollection: [SirdParticipationStatisticsRow { SourceRowNumber = 9, Year = 113, ReportMasterKey = RPTMST1132, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, DepartmentId = -, DepartmentName = -, SystemId = SYSDET-RD1, InSchool = INSTUDY, Item = Competition, Area = -, Articles = -, Count = 0 }, SirdParticipationStatisticsRow { SourceRowNumber = 9, Year = 113, ReportMasterKey = RPTMST1132, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, DepartmentId = -, DepartmentName = -, SystemId = SYSDET-RD1, InSchool = INSTUDY, Item = Thesis, Area = -, Articles = ARTICLES, Count = 17 }, SirdParticipationStatisticsRow { SourceRowNumber = 9, Year = 113, ReportMasterKey = RPTMST1132, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, DepartmentId = -, DepartmentName = -, SystemId = SYSDET-RD1, InSchool = INSTUDY, Item = Thesis, Area = -, Articles = PUBLISHING, Count = 42 }, SirdParticipationStatisticsRow { SourceRowNumber = 9, Year = 113, ReportMasterKey = RPTMST1132, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, DepartmentId = -, DepartmentName = -, SystemId = SYSDET-RD1, InSchool = INSTUDY, Item = InternationalConference, Area = -, Articles = -, Count = 99 }]"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Observed_VARCHAR_text_loss_is_prevented_in_exact_three_names(index: 4, raw: \"統計與數據\", expected: \"統計與數據\", property: \"DepartmentName\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Shape_keeps_source_major_order_and_all_values(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.School_lookup_precedes_bad_numeric",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Report_only_parser_has_no_extra_public_entry",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdInternationalUniversityCooperationValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Shape_keeps_source_major_order_and_all_values(path: \"技專\", mode: \"TVEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Shape_keeps_source_major_order_and_all_values(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   8"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Resolver_uses_readonly_query_port_instead_of_owning_SQL(name: \"DapperSirdCollegeGrandPeopleStatisticsAndDegreeInf\"···, port: \"ISirdCollegeGrandPeopleStatisticsAndDegreeInfoRefe\"···)",
+      "outcome": "Failed",
+      "message": "Assert.Contains() Failure: Filter not matched in collection\nCollection: [IPWeb.AccountingImport.Cli.Queries.IDbConnectionFactory connectionFactory]"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Rules_preserve_source_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Unsupported_source_precedes_row_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Late_RPT_SEQ_overflow_stops_before_any_Bulk_or_Commit",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Report_only_parser_has_no_extra_public_entry",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdParticipationStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Original_decimal_truncation_and_valid_upper_boundary_remain(raw: \"2147483647.999\", value: 2147483647)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Legal_last_Int32_RPT_SEQ_still_writes",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Original_blank_dash_fallback_remains_after_normalization",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Legal_last_Int32_RPT_SEQ_still_writes",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Report_only_parser_has_no_extra_public_entry",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfoValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Unsupported_source_precedes_row_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Observed_VARCHAR_text_loss_is_prevented_in_exact_three_names(index: 6, raw: \"管理學學士\", expected: \"管理學學士\", property: \"DegreeChineseName\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Original_decimal_truncation_and_valid_upper_boundary_remain(raw: \"0\", value: 0)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Above_Int32_after_truncation_is_structured_at_source_field(raw: \"2147483648.1\")",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.SirdInternationalUniversityCooperationImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Shape_has_original_target_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Resolver_uses_readonly_query_port_instead_of_owning_SQL(name: \"DapperSirdParticipationEduSystemResolver\", port: \"ISirdParticipationReferenceQueryService\")",
+      "outcome": "Failed",
+      "message": "Assert.Contains() Failure: Filter not matched in collection\nCollection: [IPWeb.AccountingImport.Cli.Queries.IDbConnectionFactory connectionFactory]"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Shape_has_original_target_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Ruled_data_has_no_target_discriminator",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   System.String Item"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Shape_keeps_source_major_order_and_all_values(path: \"技專\", mode: \"TVEDB\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   8"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Resolver_uses_readonly_query_port_instead_of_owning_SQL(name: \"DapperSirdParticipationRptMstKeyResolver\", port: \"ISirdParticipationReferenceQueryService\")",
+      "outcome": "Failed",
+      "message": "Assert.Contains() Failure: Filter not matched in collection\nCollection: [IPWeb.AccountingImport.Cli.Queries.IDbConnectionFactory connectionFactory]"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Observed_VARCHAR_text_loss_is_prevented_in_exact_three_names(index: 7, raw: \"Bachelor of Science\", expected: \"Bachelor of Science\", property: \"DegreeEnglishName\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: Bachelor of Science\nActual:   Bachelor of Science"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdCollegeGrandPeopleStatisticsAndDegreeInfoRoleTests.Identity_shape_preserves_both_sexes_and_short_name_in_one_row",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Shape_keeps_source_major_order_and_all_values(path: \"技專\", mode: \"TVEDB\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   8"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.Nullable_ISCED_model_matches_DDL",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: Nullable\nActual:   NotNull"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Original_decimal_truncation_and_valid_upper_boundary_remain(raw: \"42.9\", value: 42)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdParticipationStatisticsRoleTests.School_lookup_precedes_bad_numeric",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdInternationalUniversityCooperationRoleTests.Rules_preserve_source_grain",
+      "outcome": "Failed",
+      "message": "Assert.Single() Failure: The collection contained 4 items\nCollection: [SirdInternationalUniversityCooperationRow { SourceRowNumber = 9, Year = 113, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, NationId = 009, ItemType = Partner, Count = 0 }, SirdInternationalUniversityCooperationRow { SourceRowNumber = 9, Year = 113, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, NationId = 009, ItemType = DualDegree, Count = 17 }, SirdInternationalUniversityCooperationRow { SourceRowNumber = 9, Year = 113, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, NationId = 009, ItemType = ExchangeProgrammeCount, Count = 42 }, SirdInternationalUniversityCooperationRow { SourceRowNumber = 9, Year = 113, DataSource = HEDB, UniversityId = 0001, UniversityKey = UNI-0001, NationId = 009, ItemType = ExchangeProgrammeAmount, Count = 99 }]"
+    },
+    {
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdInternationalUniversityCooperationImporterFunctionalTests.Late_numeric_overflow_is_source_attributed_and_never_committed(raw: \"2147483648.1\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"InvalidCount\"\nActual:   \"UnexpectedImportError\"\n           ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdInternationalUniversityCooperationImporterFunctionalTests.Late_numeric_overflow_is_source_attributed_and_never_committed(raw: \"2147483648\")",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"InvalidCount\"\nActual:   \"UnexpectedImportError\"\n           ↑ (pos 0)"
+    }
+  ],
+  "toolIncidents": "Initial College fixture missing DepartmentGroup and functional CS0131 corrected. A premature fill was restored (13 owned runtime paths) before valid functional red2. TRX removed by rsync prompted original HEAD source rerun in isolated mirror; retained formal unit46:23 red23 controls and functional2 red prove actual pre-change implementation. No test compile error counted as red, no DB reset from incidents. Final filled runtime follows the same authorized script."
+}

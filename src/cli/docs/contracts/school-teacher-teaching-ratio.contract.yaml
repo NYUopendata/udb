@@ -1,0 +1,228 @@
+schema: ipweb.contract.v1
+id: school.teacher_teaching_ratio.import
+kind: cli_import_contract
+display_key: school_teacher_teaching_ratio_import
+metadata:
+  created_date: "2026-05-20"
+  version: "1.4.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratioimport
+  changelog:
+    - version: "1.4.0"
+      date: "2026-05-21"
+      category: patch
+      change_set: production_connection_split_and_identity_acceptance
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-140
+    - version: "1.3.0"
+      date: "2026-05-21"
+      category: patch
+      change_set: shared_bootstrap_university_key_prefix_binding
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-130
+    - version: "1.2.0"
+      date: "2026-05-20"
+      category: minor
+      change_set: acceptance_db_dependency_inventory_bindings
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-120
+    - version: "1.1.0"
+      date: "2026-05-20"
+      category: minor
+      change_set: sync_university_lookup_option_and_quality_guards
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-110
+    - version: "1.0.0"
+      date: "2026-05-20"
+      category: initial
+      change_set: initial_school_teacher_teaching_ratio_import_contract
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-100
+bindings:
+  narrative_ref: narratives/school-teacher-teaching-ratio.md
+  sections:
+    context: narratives/school-teacher-teaching-ratio.md#context-bindings
+    source: narratives/school-teacher-teaching-ratio.md#source-bindings
+    pipeline: narratives/school-teacher-teaching-ratio.md#pipeline-bindings
+    persistence: narratives/school-teacher-teaching-ratio.md#persistence-bindings
+    acceptance_db: narratives/school-teacher-teaching-ratio.md#acceptance-db-bindings
+    quality: narratives/school-teacher-teaching-ratio.md#quality-bindings
+context:
+  report:
+    code: school_17
+    report_id: SirdRegularAdjunctTeacherRatio
+    title_zh: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
+  legacy:
+    winforms_entry: ImportExcel/AgentMain.cs#button14_Click_1
+    processor: ImportExcel/ReportProcessing/Processors/StatTeacherTeachingRatioProcessor.cs
+    form: ImportExcel/OpenData/School/FrmStatTeacherTeachingRatio.cs
+    command: ImportExcel/OpenDataInputModel/School/StatTeacherCourseRatios/Commands/CreateTeacherTeachingRatioCommand.cs
+    batch_command: ImportExcel/OpenDataInputModel/School/StatTeacherCourseRatios/Commands/BatchInsertTeacherTeachingRatioCommand.cs
+  target:
+    primary_table: SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
+    detail_table: SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
+    report_view: OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW
+command:
+  executable: ipweb-import
+  verbs:
+    - teacher-teaching-ratio
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      header_row: first_nonblank_row
+      required_headers:
+        - 學年度
+        - 學期
+        - 學校代碼
+        - 專任教師授課數必修
+        - 專任教師授課數選修
+        - 兼任教師授課數必修
+        - 兼任教師授課數選修
+        - 專任教師授課比率
+        - 兼任教師授課比率
+    - shape: course_network_school17_header_block
+      title_prefix: 校17.學校課程數由專兼任教師授課數及其比率
+      header_block_rows: 3
+      normalized_headers:
+        - 學年度
+        - 學期
+        - 學校代碼
+        - 專任教師授課數必修
+        - 專任教師授課數選修
+        - 兼任教師授課數必修
+        - 兼任教師授課數選修
+        - 專任教師授課比率
+        - 兼任教師授課比率
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+rules:
+  period_key:
+    source: SYS_B_PERIOD lookup by year and semester
+    connection_role: ulist
+    production_database: IP_114_PRODUCTION
+    semester_transfer:
+      上: "1"
+      下: "2"
+  university_key:
+    source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: skip_row_as_non_current_school
+  id:
+    template: "{year}-S20-{university_id}-{semester}"
+  data_source:
+    resolver: legacy_path_text
+    fallback: MOE
+  ratio:
+    source_values_are_fraction: true
+    storage_transform: multiply_by_100_and_round_2_away_from_zero
+  allocation:
+    rows_per_source_row: 4
+    order:
+      - teacher_type: Full
+        course_type: Required
+        source_header: 專任教師授課數必修
+      - teacher_type: Full
+        course_type: Elective
+        source_header: 專任教師授課數選修
+      - teacher_type: Part
+        course_type: Required
+        source_header: 兼任教師授課數必修
+      - teacher_type: Part
+        course_type: Elective
+        source_header: 兼任教師授課數選修
+persistence:
+  report_contract_ref: school.teacher_teaching_ratio.persistence
+  production_database: HEIP_114_PRODUCTION
+  rpt_seq_generation: database_identity_without_keep_identity
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+    - object_name: SYS_B_PERIOD
+      object_role: period_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/School/PeriodKeyResolvers.cs
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+    - object_name: SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTeacherTeachingRatioPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_adjunct_teacher_ratio.md
+    - object_name: SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTeacherTeachingRatioPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_course_teaching_allocation.md
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_SEQ
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+    - SYS_SYSTEM_DET
+quality:
+  required_tests:
+    - flattened_header_import_creates_primary_and_detail_write_plan
+    - course_network_header_block_is_normalized_to_legacy_headers
+    - missing_required_header_halts_before_prepare_write
+    - invalid_university_lookup_mode_returns_structured_failure
+    - dry_run_rejects_mssql_target_to_prevent_database_side_effects
+    - json_persistence_writes_artifact_without_database_side_effects
+    - sql_persistence_commits_ratio_and_allocation_tables
+    - sql_persistence_does_not_commit_when_detail_bulk_insert_fails
+    - acceptance_db_dependency_inventory_recorded

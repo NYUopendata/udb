@@ -1,0 +1,32 @@
+schema: ipweb.contract.v1
+id: shared.university_lookup
+metadata:
+  version: 2.1.0
+  status: implemented_lookup_verified_source_replay_pending
+  decision_date: '2026-10-02'
+  authority: User approved unified UniversityQueryService current-school selection.
+scope:
+  runtime: Student, accounting and school callers of IUniversityQueryService.GetUniversityKey.
+  integration_boundary: Institutional evaluation from master retains GetUniversityKeyByNormalizedId and its separately approved exact-ID, active, non-old contract; adding a CURRENT-state requirement there requires a separate behavior decision and replay validation.
+  key_source: SYS_B_UNIVERSITY.UNIVERSITY_KEY
+  state_source: OPENDATA_B_SBRD_UNIVERSITY_MTL.UNIVERSITY_STATE
+rules:
+  - Match the source school code using the existing four-character code normalization.
+  - Require an active university master row.
+  - Exclude old master rows using the legacy IsOld classification; null or non-Y is not old.
+  - Require at least one state row with the exact master university code and normalized CURRENT state.
+  - Repeated state rows must not multiply lookup candidates.
+  - Return no result when no current school matches; existing per-pipeline missing-school handling remains unchanged.
+  - Reject multiple distinct key/name candidates instead of choosing an arbitrary first row.
+  - SQL values are parameters and the query performs no writes.
+compatibility:
+  - This contract supersedes active-only university lookup assumptions in earlier slice contracts and historical acceptance packets; those packets are not evidence for the new rule.
+  - This intentionally replaces the previous active-only first-row selection, including both legacy and dapper CLI selector labels.
+  - Legacy historical Find(id,false) and Public.GetUniversityKey paths are recorded in the audit, not silently retained as bypasses.
+  - No historical-school mode or key remapping is inferred; historical source misses remain explicit replay findings.
+acceptance:
+  - '0007 selects the non-old current master key 00001820B2E6 from the formal snapshot.'
+  - Old, inactive, non-current and missing-state candidates are excluded.
+  - Repeated matching state rows do not create ambiguity; two qualifying keys do.
+  - Independent acceptance oracles select the same eligible master set without invoking runtime lookup code.
+  - Formal workbook replay remains NOT_RUN until original source files are available.

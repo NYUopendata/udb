@@ -1,0 +1,220 @@
+{
+  "artifacts": {
+    "00-create-database.sql": {
+      "path": "00-create-database.sql",
+      "sha256": "5513daa27bbeb9c488cd244050aae0b96033dc3dfe20c7f7603afd20190ea15d",
+      "size": 406
+    },
+    "01-shared-reference-schema.sql": {
+      "path": "01-shared-reference-schema.sql",
+      "sha256": "756706544d853e6f9dedfb14303d27137437b0771163a8cbfc824d49492727f2",
+      "size": 4408
+    },
+    "02-slice-target-schema.sql": {
+      "path": "02-slice-target-schema.sql",
+      "sha256": "6ba13a548b9f343771783d6eda1f9322d831c2b6fd9ad6646b2552da3c7480d8",
+      "size": 999
+    },
+    "03-reference-seed.sql": {
+      "path": "03-reference-seed.sql",
+      "sha256": "8d8dffd38d5ad5d183156fd99a0854b6db98f7967eddfae5d1d8df6a586b61e7",
+      "size": 31103
+    },
+    "04-reset-target-tables.sql": {
+      "path": "04-reset-target-tables.sql",
+      "sha256": "eb30c32a720b29bc4c9d0d0cf4969306ecc516066d80977616653708ecf0b4f6",
+      "size": 212
+    },
+    "90-verify-bootstrap.sql": {
+      "path": "90-verify-bootstrap.sql",
+      "sha256": "aee474a4cf410823548bd14376a011b9a71cc03430efd24c053e32ac4fcd73f8",
+      "size": 2883
+    }
+  },
+  "baselineTables": [
+    "SYS_B_UNIVERSITY",
+    "SYS_B_PERIOD",
+    "SYS_RPT_MST",
+    "SYS_SEQ",
+    "SSYS_COMBOBOX_LIST",
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL",
+    "SYS_SYSTEM_DET"
+  ],
+  "contracts": {
+    "shared": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/src/cli/docs/contracts/shared-acceptance-db-bootstrap.contract.yaml",
+      "sha256": "b328e1e25dc3e8fa6b0b2edfca215791d27156314f1e8039968c17cc3721f7ea",
+      "size": 8717
+    },
+    "slice": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/src/cli/docs/contracts/student-sird-assistances-for-student.contract.yaml",
+      "sha256": "e0ff0fc0beecf0fe4b466d2fe40937c3821ca38085e9c26b623d8dd3397b8587",
+      "size": 4347
+    }
+  },
+  "database": "IPWEB_ASSISTANCE_SOP_20261001",
+  "ddlSources": {
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md",
+      "sha256": "eb59187c4146fa053b79f70ba79226b5833cd7ac7865c0f9ffdace4bf24260cb",
+      "size": 887
+    },
+    "SIRD_ASSISTANCES_FOR_STUDENT": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md",
+      "sha256": "6dffdb9b01d0164f2d0505145ef860d54c1f42eee82737ea40bc6b28b95ec7d7",
+      "size": 1333
+    },
+    "SSYS_COMBOBOX_LIST": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md",
+      "sha256": "af2c3f058dc0935f3f178119450f0e582ac2af836d682a144da8732273b8d61c",
+      "size": 1045
+    },
+    "SYS_B_PERIOD": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md",
+      "sha256": "139d95bbefbf466860e89bcccc18680949c50518eaf05e1b4ab61933ad3652e9",
+      "size": 794
+    },
+    "SYS_B_UNIVERSITY": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md",
+      "sha256": "8a963d6f774ef240c4861fc6f6c295d5a986d61ac50522fd8134b57c9be2bab8",
+      "size": 1483
+    },
+    "SYS_RPT_MST": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md",
+      "sha256": "a966833e1ce1e7d6b59efbd3d20b6f8f77e038ecee8626f1e5152ee245e44f02",
+      "size": 779
+    },
+    "SYS_SEQ": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md",
+      "sha256": "9d7bb5737f8010921d889243068af4b2ee49bbb693fe607c6fb7c6e441e77729",
+      "size": 524
+    },
+    "SYS_SYSTEM_DET": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md",
+      "sha256": "50edf048bc5d89967f98aaaaa0c64da6507f2905637437f883088ce8885e48ef",
+      "size": 1177
+    }
+  },
+  "gitRev": "ec124855f45a76aa0bfd7ef4fd87346e6b849d2e",
+  "periodSeeds": [
+    {
+      "periodKey": "RPTMST1131",
+      "semester": 1,
+      "year": 113
+    }
+  ],
+  "provider": "mssql",
+  "schema": "ipweb.acceptance-db.bootstrap-render.v1",
+  "success": true,
+  "targetTables": [
+    "SIRD_ASSISTANCES_FOR_STUDENT"
+  ],
+  "toolVersion": "1.0.0",
+  "universityKeyPrefix": "UNI-",
+  "universitySeed": {
+    "conflict_count": 0,
+    "conflict_policy": "latest_overwrite",
+    "conflicts": [],
+    "scanned_files": [
+      {
+        "file": "(1階)(高2科姿諭)學20、學21.學生實習.xlsx",
+        "mtime_ns": 1760343037468310800,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+        "mtime_ns": 1760343111922934700,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學17、學18、學19.兼任助理(技職沛妤).xlsx",
+        "mtime_ns": 1761873244734346000,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(技職冠華).xlsx",
+        "mtime_ns": 1761873268067135000,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
+        "mtime_ns": 1764726274062726800,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "mtime_ns": 1764726274081450000,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)【學20、學21】.學生實習(高教).xlsx",
+        "mtime_ns": 1764917632527011100,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)【學18、學19】兼任助理-3.xlsx",
+        "mtime_ns": 1764918485551022600,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(高教)(1141215).xlsx",
+        "mtime_ns": 1765875259345930500,
+        "school_rows": 147
+      }
+    ],
+    "schema": "ipweb.acceptance-db.university-seed-report.v1",
+    "selected_row_count": 147,
+    "source_dir": "/tmp/ipweb-foreign-sop-20261001/university-source",
+    "source_files": [
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)(高2科姿諭)學20、學21.學生實習.xlsx",
+        "sha256": "650a07aa36542d4e14f9420e783c24d50557f8116e86646bc1c9ecf3c92fb761",
+        "size": 30448
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+        "sha256": "4647c993363295883116b069ce3370217001ff892e0c1fa1929d3ef0e19a98b9",
+        "size": 36782
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學17、學18、學19.兼任助理(技職沛妤).xlsx",
+        "sha256": "baebab8dbe4389442370e8ceaf86233065c048363d78a3653d1f115f73d9b314",
+        "size": 35906
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學20、學21.學生實習(技職冠華).xlsx",
+        "sha256": "1a6cde5b2014c9593383a4bfa5b13f9e02a47f6073d9cb11f5d416f2008a93a8",
+        "size": 29684
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
+        "sha256": "f9361e803002d6f552930307e8015e1bd0bc9c67f719140ff9084d679835437f",
+        "size": 121550
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "sha256": "4e3e00e4251ad40d08e4fb64ace74d1d0c18f92e9ce5c5aa9a1dfc1e150002f0",
+        "size": 527223
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)【學20、學21】.學生實習(高教).xlsx",
+        "sha256": "f3f4c76c10297a973d738ea7657cf5b6a5d4ddfc07b66d5c75beaa791ab898f8",
+        "size": 461836
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)【學18、學19】兼任助理-3.xlsx",
+        "sha256": "7e872a4c76bce507200fccae0e90f652ac5a436a776a986a58524cae3142a0fe",
+        "size": 102391
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學20、學21.學生實習(高教)(1141215).xlsx",
+        "sha256": "3aaf92296512dd121a57f39ed28a893c35113e7439285325ba059ff7c2f5fdbc",
+        "size": 447642
+      }
+    ],
+    "source_order": "mtime_ns_asc_name_asc"
+  },
+  "viewProjectionTables": [
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL"
+  ]
+}

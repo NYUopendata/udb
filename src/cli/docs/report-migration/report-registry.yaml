@@ -1,0 +1,3386 @@
+schema: ipweb.report-migration.registry.v1
+status: active_inventory_with_candidate_bindings
+reports:
+- id: report-9c93fda731dcedc7
+  category: 學生類
+  title_zh: 休學學生後續就學狀態追蹤
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-0383399ce3d83076
+  category: 學生類
+  title_zh: 在學學生數（按學制班別）
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-5e2f6cec871e9f8c
+  category: 學生類
+  title_zh: 學16.學士班以下就學穩定率-以「校(含學制班別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-5cbc8b010a422364
+  category: 學生類
+  title_zh: 退學學生後續就學狀態追蹤
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-9dce5600b6c438eb
+  category: 一覽表／主管資料
+  title_zh: 學院主管資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-22846969be1dd7ff
+  category: 一覽表／主管資料
+  title_zh: 系所主管資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-be8378bbe46292d5
+  category: 一覽表／主管資料
+  title_zh: 行政主管資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-da8de9ff5fcd7b91
+  category: 一覽表／學校基本資料
+  title_zh: 學校基本資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-6a11a3b94832d43d
+  category: 一覽表／學校基本資料
+  title_zh: 學校沿革
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-a077babc97f08afd
+  category: 一覽表／學校基本資料
+  title_zh: 校區資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ec7668798f862ef2
+  category: 一覽表／教師資料
+  title_zh: 系聘教師資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-8c17d9e0d662526e
+  category: 一覽表／教師資料
+  title_zh: 行政單位教師資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-89ae36e03aefff71
+  category: 一覽表／教師資料
+  title_zh: 院聘教師資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-d5c6541598da7146
+  category: 一覽表／系所資料
+  title_zh: 學院及系所資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-671d0844b48c9063
+  category: 一覽表／系所資料
+  title_zh: 系所學制班別資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ab111838c3d0adbf
+  category: 一覽表／網址資料
+  title_zh: 單位網址
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-03de3c5420c450b2
+  category: 一覽表／網址資料
+  title_zh: 學校網址
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-2d160877f4aff48f
+  category: 一覽表／網址資料
+  title_zh: 學系網址
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-6752cd616cbb6a62
+  category: 一覽表／行政單位資料
+  title_zh: 行政單位資料
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-08831678788e9d65
+  category: 學生類
+  title_zh: 學10.日間學制修讀雙聯學制學生數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-a2ddaeef117516da
+  category: 學生類
+  title_zh: 學11.學校辦理國際合作與交流資料表-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-9ff0a2ef6484eb96
+  category: 學生類
+  title_zh: 學13-1.於學年底處於休學狀態之人數-以「系(所)」統計 (111學年度起)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-853aa50e13cc5a74
+  category: 學生類
+  title_zh: 學13-2.於學年底處於休學狀態之人數-以「校(含學制班別)」統計 (111學年度起)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-6f1c7f63d780f843
+  category: 學生類
+  title_zh: 學14-1.退學人數-以「系(所)」統計 (111學年度起)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-397084b10fc27f67
+  category: 學生類
+  title_zh: 學14-2.退學人數-以「校(含學制班別)」統計 (111學年度起)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e03e93a3442005e7
+  category: 學生類
+  title_zh: 學15.在學學生參與競賽、論文出版等成效-以「校(含學制班別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-0fd31f7f0183a170
+  category: 學生類
+  title_zh: 學17.獎助生及勞僱型學生兼任助理人數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-151f696b853fa79a
+  category: 學生類
+  title_zh: 學18.學校執行工讀及生活助學金情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-8fd5eb761650dfe6
+  category: 學生類
+  title_zh: 學19.兼任助理平均每月支給金額人數統計表-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-2b1e4d756372f3fb
+  category: 學生類
+  title_zh: 學2-1.畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-0be159453e0983b1
+  category: 學生類
+  title_zh: 學2-3.畢業授予學位之中英文名稱及人數表-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-04b467bcd019e9ef
+  category: 學生類
+  title_zh: 學2-4.畢業碩、博士學位論文資料-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-2dc94ad35f411d12
+  category: 學生類
+  title_zh: 學3-5.畢業境外生數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-233b43d689b74ac1
+  category: 學生類
+  title_zh: 學3-6.畢業境外生數-以「校(含學制班別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-bc8f35b0670f824a
+  category: 學生類
+  title_zh: 學3-7.境外學位生數(依身分類別呈現)-以「校(含學制班別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-4ca68223a59ca6e7
+  category: 學生類
+  title_zh: 學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-c766e1cb58708a6c
+  category: 學生類
+  title_zh: 學5.日間學制本國學生出國進修交流人數-以「系(所)」統計(每年3月、10月)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-cadcc0a10980547e
+  category: 學生類
+  title_zh: 學6.修讀校際選課人次-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-fcddcbc6cf009de3
+  category: 學生類
+  title_zh: 學7.修讀輔系人次-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-92e852de16b11e73
+  category: 學生類
+  title_zh: 學8.修讀雙主修人次-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-32e1f21c38052dca
+  category: 學生類
+  title_zh: 學9.學校雙聯合作案件數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-b718046ba0431f7f
+  category: 教職類
+  title_zh: 教13.私立學校兼任教師鐘點費-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e4691a05a3fbcf65
+  category: 教職類
+  title_zh: 教4-1.專任教師每週授課時數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-70de4746ecc7caf8
+  category: 教職類
+  title_zh: 教7.專任教師升等通過人數及其通過比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-148fe14671330e87
+  category: 教職類
+  title_zh: 教8.專、兼任輔導人員數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ff6b826b7ec543c5
+  category: 教職類／原始明細
+  title_zh: 專兼任教師明細表
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-0541116ebe603369
+  category: 校務類
+  title_zh: 校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-30934a7f26f7cdbb
+  category: 校務類
+  title_zh: 校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e787d154b2bf16a6
+  category: 校務類
+  title_zh: 校11.學校以「自籌經費」提供學生之助學金額-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ba9a9e673c9f2cf4
+  category: 校務類
+  title_zh: 校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e3a664f0292c776b
+  category: 校務類
+  title_zh: 校14.學校課程、採購及校務資訊公開網址-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-897c998f7d3ef281
+  category: 校務類
+  title_zh: 校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-4568aea52d2b3291
+  category: 校務類
+  title_zh: 校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ac0299944fc8aa72
+  category: 校務類
+  title_zh: 校3.日間學士班以下畢業學分結構-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-7c5243b62328a0f9
+  category: 校務類／原始明細
+  title_zh: 弱勢學生助學措施及補助經費明細
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-8aea9fefcd254688
+  category: 研究類
+  title_zh: 研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-8048056fd4ad1b65
+  category: 研究類
+  title_zh: 研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-dc79638c742f6ea8
+  category: 研究類
+  title_zh: 研3.學校申請專利、新品種及授權件數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-594f8d6fdfeccc0c
+  category: 研究類
+  title_zh: 研4.學校各種智慧財產權衍生運用總金額-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-3971fadf9c70bbc5
+  category: 研究類
+  title_zh: 研5.專任教師獲資助「學術研究」計畫經費及其每師平均承接金額-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-7ce865c230f69eb4
+  category: 研究類
+  title_zh: 研6.學校衍生企業-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-6b648622b5cae0bb
+  category: 研究類
+  title_zh: 研7.學校合作企業新事業部門-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-0c19ddebf40b94a4
+  category: 學生類
+  title_zh: 學20.學生實習情形-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-2eac3e125d06620c
+  category: 學生類
+  title_zh: 學21.學生實習機構及權益保障-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-883edcc488b87085
+  category: 教職類
+  title_zh: 教19.專任教師基本授課時數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-62fde6f584667678
+  category: 教職類
+  title_zh: 教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-c210d41f7e1793a9
+  category: 教職類
+  title_zh: 教21-1.專任教師減授授課時數情形-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-41d51e6ba5363ba3
+  category: 校務類
+  title_zh: 校12.學雜費減免人數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-2e2e2fa4b86979df
+  category: 教職類
+  title_zh: 教14.公立學校、政府機關(構)退休再任私立學校人數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-772b54acdffc1c4c
+  category: 教職類
+  title_zh: 教15.兼任教師聘任情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-7c21d1103058789e
+  category: 教職類
+  title_zh: 教16.兼任教師不予再聘理由-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-d775bdfdf1ee710e
+  category: 教職類
+  title_zh: 教17.私立學校調整學術研究加給情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-a5e3e871e3bc4c8f
+  category: 教職類
+  title_zh: 教18.私立學校積欠教師薪資情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-43b3a384ea6c86ab
+  category: 教職類
+  title_zh: 教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-074e0dd832562cc8
+  category: 教職類
+  title_zh: 教1-3.專任教師數-以「校(編制內外)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-bc94229fc40796c1
+  category: 教職類
+  title_zh: 教1-4.專任教師數-以「校(編制內外、年齡組別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-f0bc2f373e34511a
+  category: 教職類
+  title_zh: 教1-5.專任教師數-以「校(編制內外、學位別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-8ddfc46c30cb9e13
+  category: 教職類
+  title_zh: 教10. 編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-7246b613b7c308c9
+  category: 教職類
+  title_zh: 教11.編制外專任教師數及其比率-以「校」統計 (112學年度起)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-89f18c1fea152cb3
+  category: 教職類
+  title_zh: 教12. 學校學術主管不符合聘任資格統計表-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-58984aeb94ff2e9c
+  category: 校務類
+  title_zh: 校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計 (111學年度起)
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e65da41d7b374e66
+  category: 校務類
+  title_zh: 校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-237bb5ce9704f124
+  category: 校務類
+  title_zh: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-bcbca07147f59db6
+  category: 校務類
+  title_zh: 校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-fd230af5fbdbfa89
+  category: 教職類
+  title_zh: 教20-2.專任教師實際授課時數大於規定職級之基本授課時數情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-019c3064e9ff1713
+  category: 學生類
+  title_zh: 學1-1.正式學籍在學學生人數-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-d0128e6f242cb00e
+  category: 學生類
+  title_zh: 學12-1.新生(含境外生)註冊率-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-5767e55d33e638f1
+  category: 學生類
+  title_zh: 學12-2.新生(含境外生)註冊率-以「校(含學制班別)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-c2e71c28797106f7
+  category: 學生類
+  title_zh: 學12-3.新生(含境外生)註冊率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-3c886fdafc49797b
+  category: 學生類
+  title_zh: 學3-1.境外學位生數及其在學比率-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-0ac9be0e7be33c33
+  category: 學生類
+  title_zh: 學3-2.外國學生數及其在學比率-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-202fceebc4f68762
+  category: 學生類
+  title_zh: 學3-3.僑生、港澳生數及其在學比率-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-819fcdd5b3717927
+  category: 學生類
+  title_zh: 學3-4.大陸地區來臺學位生數及其在學比率-以「系(所)」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-6445402ac43cc8f3
+  category: 教職類
+  title_zh: 教1-2.專任教師數-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-167a34434f825d5b
+  category: 教職類
+  title_zh: 教5.日間學制生師比-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-7622019a894c7bb2
+  category: 教職類
+  title_zh: 教6.近3學年度專任教師數增減比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-9e004bc41eb30330
+  category: 教職類／原始明細
+  title_zh: 專兼任教師整合數據
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-f10863202de6c2f5
+  category: 校務類
+  title_zh: 校5.圖書館統計-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-679ea2cf2b9ba58d
+  category: 校務類
+  title_zh: 校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-80d15722c68d2a1f
+  category: 校務類
+  title_zh: 校7.校舍及校地面積-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-7f3caee50d9d9268
+  category: 校務類
+  title_zh: 校8.提供學生住宿人數及其比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-736aaaaf85fdc183
+  category: 校務類
+  title_zh: 校9.提供一年級學生住宿人數及其比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-b154f692031a2a0a
+  category: 財務類
+  title_zh: 財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-5614af8a0ade4ce9
+  category: 財務類
+  title_zh: 財1-2.國立學校學雜費收入占總收入比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e41b94503c1725a7
+  category: 財務類
+  title_zh: 財1-3.國立學校負債占總資產比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-f085e038c30293f6
+  category: 財務類
+  title_zh: 財1-4.國立學校財務報表公告網址
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-898342fa1401f713
+  category: 財務類
+  title_zh: 財1-5.國立學校財務相關比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-863bacc7c3890c75
+  category: 財務類
+  title_zh: 財1-6.查核國立各校財務狀況結果及追蹤辦理情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-8e61828489405959
+  category: 財務類
+  title_zh: 財2-1.私立學校可用資金、本學年現金增減情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-f264b5140662b310
+  category: 財務類
+  title_zh: 財2-10.私立學校收支餘絀情形表-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-3059094e9b325c4d
+  category: 財務類
+  title_zh: 財2-2.私立學校學雜費收入占總收入比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-5759a6016d4ce40e
+  category: 財務類
+  title_zh: 財2-3.私立學校負債占總資產比率-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-e884292d6dec1d40
+  category: 財務類
+  title_zh: 財2-4.私立學校財務報表公告網址
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-a1f7ecb87d002e47
+  category: 財務類
+  title_zh: 財2-6.私立學校各項收入情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ceacf645ca01ff7d
+  category: 財務類
+  title_zh: 財2-7.私立學校各項經常支出情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-b426b5f344f81adc
+  category: 財務類
+  title_zh: 財2-8.私立學校各項資本支出情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-ab13bdcb21b2316f
+  category: 校務評鑑
+  title_zh: 大學校院校務評鑑第一週期結果
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-55de4e1eefec00b7
+  category: 校務評鑑
+  title_zh: 大學校院校務評鑑第三週期結果
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-482fa0fb4e8304d1
+  category: 校務評鑑
+  title_zh: 大學校院校務評鑑第二週期結果
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-9665aa2ea583ed97
+  category: 校務評鑑
+  title_zh: 技專校院校務評鑑第一週期結果
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-9ae86e8bcb6027c5
+  category: 校務評鑑
+  title_zh: 技專校院校務評鑑第二週期結果
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-c0f748bdd8181187
+  category: 財務類
+  title_zh: 財2-9.查核私立各校財務狀況結果及追蹤辦理情形-以「校」統計
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-66a103d62d6fd3e0
+  category: 一覽表／學校基本資料
+  title_zh: 全國大專校院及校長名錄（含學校本部地址）
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-d12da7c0582607da
+  category: 一覽表／教師資料
+  title_zh: 大專校院教師學術專長彙整表
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-2fd8ca53b4f6ee87
+  category: 一覽表／系所資料
+  title_zh: 大專校院系所彙整表（以學門分類）
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+- id: report-3cf20b01b49518d2
+  category: 一覽表／系所資料
+  title_zh: 大專校院系所彙整表（以學院分類）
+  identity_status: provisional
+  note: 依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定
+bindings:
+- id: binding-6800f4bcf366868b
+  report_id: report-9c93fda731dcedc7
+  source_profile_id: profile-db757d09847733a4
+  relation: candidate
+  mapping_state: 已列migration待辦
+  contract_candidate_ids: []
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudbFllowUpOfStudentStatus
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ffa5c5c0b7b70f2b
+  report_id: report-0383399ce3d83076
+  source_profile_id: profile-9adf33bdc3cbe854
+  relation: candidate
+  mapping_state: 已列migration待辦
+  contract_candidate_ids: []
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudbStudentStatistics
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-96354bff956c2d88
+  report_id: report-5e2f6cec871e9f8c
+  source_profile_id: profile-e4317dc6c7230a4a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_student_retention_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StatStudentRetentionRateStatistics
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-cd1485e8837ad48a
+  report_id: report-5cbc8b010a422364
+  source_profile_id: profile-66d63efa278e3aab
+  relation: candidate
+  mapping_state: 已列migration待辦
+  contract_candidate_ids: []
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudbFllowUpOfDropOutStudent
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: FrmStudbChineseDegreeDropOutStatus
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0ea66926c1e87433
+  report_id: report-9dce5600b6c438eb
+  source_profile_id: profile-d42e130657a43c4c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-44ed4056b98a46fc
+  report_id: report-22846969be1dd7ff
+  source_profile_id: profile-d34dfd0c43791625
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3aa9ad39c2bfb490
+  report_id: report-be8378bbe46292d5
+  source_profile_id: profile-0deffc4b97ea0622
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-204ee4f272f63530
+  report_id: report-da8de9ff5fcd7b91
+  source_profile_id: profile-fc572c25ddf55043
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-fa89f86a2223f738
+  report_id: report-6a11a3b94832d43d
+  source_profile_id: profile-8d8a09aefd8503f7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f78984b17353f863
+  report_id: report-a077babc97f08afd
+  source_profile_id: profile-6b6aacfb6d73d92d
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e5f18f25bfb4077c
+  report_id: report-ec7668798f862ef2
+  source_profile_id: profile-8bc3a8dacf5d2292
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-69ebb99cf817d8ee
+  report_id: report-8c17d9e0d662526e
+  source_profile_id: profile-7b6cb2f968c6a714
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-77c8d32da3f356b5
+  report_id: report-89ae36e03aefff71
+  source_profile_id: profile-9b9c77ae8c2c8991
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1054f3098f37f2e6
+  report_id: report-d5c6541598da7146
+  source_profile_id: profile-5e2c7ee533762e53
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-16274e7b428f8303
+  report_id: report-671d0844b48c9063
+  source_profile_id: profile-b1662c073d1186f4
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9e6d3314277c175a
+  report_id: report-ab111838c3d0adbf
+  source_profile_id: profile-3fffce73612a8e1c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8c72eddbd9811aaf
+  report_id: report-03de3c5420c450b2
+  source_profile_id: profile-82163262b392221a
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a301cd3c6872639b
+  report_id: report-2d160877f4aff48f
+  source_profile_id: profile-aee97cb3c8bc4a9c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-375ebca0dce218dc
+  report_id: report-6752cd616cbb6a62
+  source_profile_id: profile-6fe4fd17ddd63505
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a93c6a8308790555
+  report_id: report-08831678788e9d65
+  source_profile_id: profile-d0aa386cd7a416d9
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_joint_dual_degree_students_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ae1f6e8d9746be2d
+  report_id: report-a2ddaeef117516da
+  source_profile_id: profile-bdad101e0ea6f1a4
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_international_university_cooperation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6c0197b75be76d39
+  report_id: report-9ff0a2ef6484eb96
+  source_profile_id: profile-ae8244b63a32da97
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_suspend_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SUSPEND_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9f8e012f60b4a705
+  report_id: report-853aa50e13cc5a74
+  source_profile_id: profile-83ed756767a0659b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_suspend_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SUSPEND_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d6c31eb02bf8add2
+  report_id: report-6f1c7f63d780f843
+  source_profile_id: profile-1e7b258a9bf9bac8
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_drop_out_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DROP_OUT_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-74c3d3785b07de0a
+  report_id: report-397084b10fc27f67
+  source_profile_id: profile-bdf40ba2026e072b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_drop_out_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DROP_OUT_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0536496c5cda7dae
+  report_id: report-e03e93a3442005e7
+  source_profile_id: profile-e0f7fab840abbe73
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_participation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdParticipationStatisticscs
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1df72dd0b9bdd94f
+  report_id: report-0fd31f7f0183a170
+  source_profile_id: profile-6bb11f6a14520773
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistant
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4eec4ee74b8e9e1b
+  report_id: report-151f696b853fa79a
+  source_profile_id: profile-63adc01a20c3803a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_implementation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantImplementation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d93b3103c8b68a49
+  report_id: report-8fd5eb761650dfe6
+  source_profile_id: profile-529a080f97cf0909
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_avg_salary.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantAvgSalary
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-64ebdff1a4c97099
+  report_id: report-2b1e4d756372f3fb
+  source_profile_id: profile-a629a9e85411feb6
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_graduate_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StatGraduateStudent
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d60f8ce8dea874f1
+  report_id: report-0be159453e0983b1
+  source_profile_id: profile-543cd06a86d21b4f
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_college_grand_people_statistics_and_degree_info.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d23d28056a74820c
+  report_id: report-04b467bcd019e9ef
+  source_profile_id: profile-e54f460889182e70
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_graudated_master_and_doctorate_thesis.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdGraudatedMasterAndDoctorateThesis
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9f4d16da3630a289
+  report_id: report-2dc94ad35f411d12
+  source_profile_id: profile-40d39f2a6b10fa35
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0daf82583a7b6114
+  report_id: report-233b43d689b74ac1
+  source_profile_id: profile-4c27550fe8a62e3e
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4c270b0c5407f05a
+  report_id: report-bc8f35b0670f824a
+  source_profile_id: profile-bec5d2887f9225ad
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-26d8d70551dc4432
+  report_id: report-4ca68223a59ca6e7
+  source_profile_id: profile-7fd976c8ed2769ed
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_delay_graduation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_DELAY_GRADUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-888cae6a33c31c7a
+  report_id: report-c766e1cb58708a6c
+  source_profile_id: profile-90d3ae1a87722a2d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_continuing_education_and_exchange_students_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ca52c9ae869ff317
+  report_id: report-cadcc0a10980547e
+  source_profile_id: profile-07e3bb186b18407a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_study_situation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_STUDY_SITUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b8e5eeff9976ede5
+  report_id: report-fcddcbc6cf009de3
+  source_profile_id: profile-07a74d3916242cff
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_study_situation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_STUDY_SITUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-da298a4253d4fb5b
+  report_id: report-92e852de16b11e73
+  source_profile_id: profile-d624a5ae681ccba1
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_study_situation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_STUDY_SITUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-11e4d4404c04b6d6
+  report_id: report-32e1f21c38052dca
+  source_profile_id: profile-0d53aab61de8ff80
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_joint_dual_degree_students_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-cd7b2ddfeb886792
+  report_id: report-b718046ba0431f7f
+  source_profile_id: profile-0c49dfce56cfab60
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-35c3f6daa0f2faac
+  report_id: report-e4691a05a3fbcf65
+  source_profile_id: profile-18eb2b91507fa014
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d4c3c99809233d29
+  report_id: report-70de4746ecc7caf8
+  source_profile_id: profile-fe96326dbfc26bf8
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-c73025f77fd666e7
+  report_id: report-148fe14671330e87
+  source_profile_id: profile-10018f7fce25898b
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-873920fdc4437008
+  report_id: report-ff6b826b7ec543c5
+  source_profile_id: profile-630b9e79638834ec
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a4ed4bb77572183c
+  report_id: report-0541116ebe603369
+  source_profile_id: profile-10efc2638de97b15
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1b735ce070f8c675
+  report_id: report-30934a7f26f7cdbb
+  source_profile_id: profile-50e9db88509ba971
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-155d27ad71b1b000
+  report_id: report-e787d154b2bf16a6
+  source_profile_id: profile-76ef8db64938470c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-af908ee4158925c4
+  report_id: report-ba9a9e673c9f2cf4
+  source_profile_id: profile-945c26284ce13942
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6165827ff99b825c
+  report_id: report-e3a664f0292c776b
+  source_profile_id: profile-9f7781c433976f63
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-bf93219d12bc7de1
+  report_id: report-897c998f7d3ef281
+  source_profile_id: profile-10458091ffcb9ccd
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-adcdc80164f02371
+  report_id: report-4568aea52d2b3291
+  source_profile_id: profile-ba488e84e19d5508
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f05b6b38a1401534
+  report_id: report-ac0299944fc8aa72
+  source_profile_id: profile-95fb12a6955960c8
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-c0f6d1c5a8ab1234
+  report_id: report-7c5243b62328a0f9
+  source_profile_id: profile-716dfa702be06fe8
+  relation: candidate
+  mapping_state: 名稱候選待確認
+  contract_candidate_ids: []
+  migration_refs: []
+  note: 業務名稱由欄位推定，對應仍需審閱
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-bc93ee71fccca247
+  report_id: report-8aea9fefcd254688
+  source_profile_id: profile-0c23e7e2fb6ccef7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4316894356bc9947
+  report_id: report-8048056fd4ad1b65
+  source_profile_id: profile-5dd0644dac5a7b45
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-92902f3f6a4df7aa
+  report_id: report-dc79638c742f6ea8
+  source_profile_id: profile-cc1af7c71ac5aee2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8c94eef74df57a63
+  report_id: report-594f8d6fdfeccc0c
+  source_profile_id: profile-00b1284ebc85720b
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-dd84ed93fa69c62a
+  report_id: report-3971fadf9c70bbc5
+  source_profile_id: profile-86bdf91e4a001fec
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b6eb97ff10174b86
+  report_id: report-7ce865c230f69eb4
+  source_profile_id: profile-c75c911edaa71fa5
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3a27213fe54aa0db
+  report_id: report-6b648622b5cae0bb
+  source_profile_id: profile-b6d75c423846fae0
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d0a8be085db2f3b4
+  report_id: report-9dce5600b6c438eb
+  source_profile_id: profile-cfafd083c965d317
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d74c699d6d91e025
+  report_id: report-22846969be1dd7ff
+  source_profile_id: profile-e8c13d3d7738a275
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7cae8869b7d49c0f
+  report_id: report-be8378bbe46292d5
+  source_profile_id: profile-a79f93d076ab96b5
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f23d52f744daa3d0
+  report_id: report-da8de9ff5fcd7b91
+  source_profile_id: profile-4d757ed01566ff76
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a5c2e9cd76f01b4b
+  report_id: report-6a11a3b94832d43d
+  source_profile_id: profile-c2bd0009e74c59b5
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-82d4475e78e2b68e
+  report_id: report-a077babc97f08afd
+  source_profile_id: profile-a2fb9b1b0ab4fd15
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-2c2bcbe3982bacda
+  report_id: report-ec7668798f862ef2
+  source_profile_id: profile-5fa290bfd6cd301a
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-04fcef1e49eeb335
+  report_id: report-8c17d9e0d662526e
+  source_profile_id: profile-d8b816f163c2a38e
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9d07e7b0a65d377b
+  report_id: report-89ae36e03aefff71
+  source_profile_id: profile-6ab9eb6139756a69
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e47480e000f91d18
+  report_id: report-d5c6541598da7146
+  source_profile_id: profile-ce039732b6b0ce94
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6a8a8849fecd7ff5
+  report_id: report-671d0844b48c9063
+  source_profile_id: profile-cf51526e535abcbb
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-326d1365dd4ccdab
+  report_id: report-ab111838c3d0adbf
+  source_profile_id: profile-5a4e664b4f9ad4b2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-fcf6205e7f2d7744
+  report_id: report-03de3c5420c450b2
+  source_profile_id: profile-d0a7adc532330206
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-5e8571933afd8cf1
+  report_id: report-2d160877f4aff48f
+  source_profile_id: profile-c5fb4f2bd470ee72
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e5e3a3791c961bcd
+  report_id: report-6752cd616cbb6a62
+  source_profile_id: profile-560cef11093658a5
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-83eb78f96f18a389
+  report_id: report-08831678788e9d65
+  source_profile_id: profile-f4bb86599410cf1d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_joint_dual_degree_students_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-88f4afc937a3d117
+  report_id: report-a2ddaeef117516da
+  source_profile_id: profile-19829989b86f0f98
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_international_university_cooperation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e322421003d6e503
+  report_id: report-9ff0a2ef6484eb96
+  source_profile_id: profile-b9c9b782a9ffc36c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_suspend_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SUSPEND_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a3132d35e0036509
+  report_id: report-853aa50e13cc5a74
+  source_profile_id: profile-27be38aae5bc2902
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_suspend_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SUSPEND_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a0fabfbd53f1cd81
+  report_id: report-6f1c7f63d780f843
+  source_profile_id: profile-85caa067ea76a85d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_drop_out_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DROP_OUT_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f742d3970facbe4d
+  report_id: report-397084b10fc27f67
+  source_profile_id: profile-3e593c9848199f9f
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_drop_out_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DROP_OUT_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-5376f24369eda19b
+  report_id: report-e03e93a3442005e7
+  source_profile_id: profile-c34713528d174534
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_participation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdParticipationStatisticscs
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a1ff05aa00e3ce28
+  report_id: report-0fd31f7f0183a170
+  source_profile_id: profile-bdd59c921450def0
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistant
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e85b35751d64c232
+  report_id: report-151f696b853fa79a
+  source_profile_id: profile-5270311988153f7d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_implementation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantImplementation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8a6675fed7b9c2c3
+  report_id: report-8fd5eb761650dfe6
+  source_profile_id: profile-6b7e0a7d74f034ad
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_avg_salary.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantAvgSalary
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-055c17013f6b2b40
+  report_id: report-2b1e4d756372f3fb
+  source_profile_id: profile-b7c01ba683496ba4
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_graduate_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StatGraduateStudent
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ec40d0c957e93fdb
+  report_id: report-0be159453e0983b1
+  source_profile_id: profile-456afa9c59ee447d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_college_grand_people_statistics_and_degree_info.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-890ed2fa73526664
+  report_id: report-04b467bcd019e9ef
+  source_profile_id: profile-36ff190b97e6694a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_graudated_master_and_doctorate_thesis.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdGraudatedMasterAndDoctorateThesis
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-43057ff9b6efe653
+  report_id: report-0c19ddebf40b94a4
+  source_profile_id: profile-16e445faca6186bf
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_situation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipSituation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e7906e0f3e36d14f
+  report_id: report-2eac3e125d06620c
+  source_profile_id: profile-b6138011f09b7be9
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_institution.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipInstitution
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-361b5af0637c8c60
+  report_id: report-2dc94ad35f411d12
+  source_profile_id: profile-64551d5b42532d35
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-678f367f1be980f0
+  report_id: report-233b43d689b74ac1
+  source_profile_id: profile-cbb496e207120612
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b2155704d11ec2ae
+  report_id: report-bc8f35b0670f824a
+  source_profile_id: profile-8d1eaa90c003ea0a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile；部分年度僅有X標記，不列為已提供或已驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-278bbf70144de3f6
+  report_id: report-4ca68223a59ca6e7
+  source_profile_id: profile-a16d575dd9c33a6d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_delay_graduation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_DELAY_GRADUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-77299a31be46099a
+  report_id: report-c766e1cb58708a6c
+  source_profile_id: profile-8197e15b1fbd8661
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_continuing_education_and_exchange_students_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-13453c1668352601
+  report_id: report-cadcc0a10980547e
+  source_profile_id: profile-761ab194cbc377fc
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_study_situation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_STUDY_SITUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-c643b3343ca33dbe
+  report_id: report-fcddcbc6cf009de3
+  source_profile_id: profile-f988a5ec4ec16835
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_study_situation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_STUDY_SITUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6ae67cac91e3eac4
+  report_id: report-92e852de16b11e73
+  source_profile_id: profile-434f8645319aa6a0
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_study_situation_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_STUDY_SITUATION_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-194832a4bb588447
+  report_id: report-32e1f21c38052dca
+  source_profile_id: profile-549e14ca9019074b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_joint_dual_degree_students_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-382fa0a69a68101d
+  report_id: report-b718046ba0431f7f
+  source_profile_id: profile-27d8914121c19ade
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b07512f7ee8c0e31
+  report_id: report-883edcc488b87085
+  source_profile_id: profile-92c5245e97f2c9bc
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ce2954037fc6de17
+  report_id: report-62fde6f584667678
+  source_profile_id: profile-e47fbaa4e53aae43
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1245fd4f2a24fa6b
+  report_id: report-c210d41f7e1793a9
+  source_profile_id: profile-003f39a06cc31cef
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b9385c9c65fddc6d
+  report_id: report-e4691a05a3fbcf65
+  source_profile_id: profile-516db892aafb89be
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e590dd26e0d34b55
+  report_id: report-70de4746ecc7caf8
+  source_profile_id: profile-5aafb42080dd1753
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3e1a3a35497c263e
+  report_id: report-148fe14671330e87
+  source_profile_id: profile-1dfec03ec005f5ad
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-be82e1f3727a0c0b
+  report_id: report-ff6b826b7ec543c5
+  source_profile_id: profile-51aecd45a86f1d4c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-df468d0f57328e47
+  report_id: report-0541116ebe603369
+  source_profile_id: profile-54a9b17456bc0833
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9b5ac832b2e08676
+  report_id: report-30934a7f26f7cdbb
+  source_profile_id: profile-f6b5712f3f909312
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a7edb7499b04ea02
+  report_id: report-e787d154b2bf16a6
+  source_profile_id: profile-a6bed48edd5f3409
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-74e93d10323d3ed9
+  report_id: report-41d51e6ba5363ba3
+  source_profile_id: profile-b7b53c38f7c6a8ba
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a8f4bd8c94e82bd2
+  report_id: report-ba9a9e673c9f2cf4
+  source_profile_id: profile-772f75793f82a90c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6f8c06d5ab2d417d
+  report_id: report-e3a664f0292c776b
+  source_profile_id: profile-c0f4b0a84984e712
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-aaa5981426a86e0f
+  report_id: report-897c998f7d3ef281
+  source_profile_id: profile-4071c86a5f291210
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-14afc9ab5daa5809
+  report_id: report-4568aea52d2b3291
+  source_profile_id: profile-23e1d26d0bf03c6f
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a413fdb520b880eb
+  report_id: report-ac0299944fc8aa72
+  source_profile_id: profile-b590488fbe895c9a
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-58a10a9281b58c1d
+  report_id: report-8aea9fefcd254688
+  source_profile_id: profile-cafa2fa70a31733a
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-fe4105c2ef7846b2
+  report_id: report-dc79638c742f6ea8
+  source_profile_id: profile-ae7eb311f9c8cab3
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0ef53660b69e5146
+  report_id: report-594f8d6fdfeccc0c
+  source_profile_id: profile-2cfdf40bc1d25fdf
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-088ad8a8c83a7507
+  report_id: report-3971fadf9c70bbc5
+  source_profile_id: profile-5030a2eb6a49540c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a977d172d267fba0
+  report_id: report-7ce865c230f69eb4
+  source_profile_id: profile-7f2fcdd809e8ec54
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d1c9eea9ea3f1f8c
+  report_id: report-6b648622b5cae0bb
+  source_profile_id: profile-a939fc10e73221dd
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-91ae6497f9f21cfe
+  report_id: report-2e2e2fa4b86979df
+  source_profile_id: profile-e6fdf0b0a2a287ff
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e23e0069d55faa2a
+  report_id: report-772b54acdffc1c4c
+  source_profile_id: profile-b3f0c958014534d6
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4a6e34b9d9ca4140
+  report_id: report-7c21d1103058789e
+  source_profile_id: profile-379979640aee6c70
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-99b36f51c696ef37
+  report_id: report-d775bdfdf1ee710e
+  source_profile_id: profile-f165c155115af31f
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4de36428fc6437eb
+  report_id: report-a5e3e871e3bc4c8f
+  source_profile_id: profile-e77c9304379d8bd2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9366d44f1ed04843
+  report_id: report-43b3a384ea6c86ab
+  source_profile_id: profile-eac92a5b205073c4
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a0d999f2aad9e26a
+  report_id: report-0fd31f7f0183a170
+  source_profile_id: profile-9636a5d5f6717ad8
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistant
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ecea74cb4d77804b
+  report_id: report-151f696b853fa79a
+  source_profile_id: profile-c64516f36deb09e0
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_implementation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantImplementation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0e4b296d1c5a07c5
+  report_id: report-8fd5eb761650dfe6
+  source_profile_id: profile-b7786885c415635e
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_avg_salary.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantAvgSalary
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-dcc7af1b4fdde1f9
+  report_id: report-0c19ddebf40b94a4
+  source_profile_id: profile-487d846fe340e39a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_situation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipSituation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a239d57cb168a195
+  report_id: report-2eac3e125d06620c
+  source_profile_id: profile-a71919c4b852e4e8
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_institution.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipInstitution
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-72ebd7e363161576
+  report_id: report-074e0dd832562cc8
+  source_profile_id: profile-f6c1a484ff31db8c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-02706a2ce14eb905
+  report_id: report-bc94229fc40796c1
+  source_profile_id: profile-16c34897c4b1ac5a
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-24b3273983352245
+  report_id: report-f0bc2f373e34511a
+  source_profile_id: profile-850e206a813c78cb
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3e71c6b65322fd40
+  report_id: report-8ddfc46c30cb9e13
+  source_profile_id: profile-c20da923a4dd52d9
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-fb7c8a9727ecc13b
+  report_id: report-7246b613b7c308c9
+  source_profile_id: profile-95e9ed3e2d3704b3
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-eec3a089e5f0de89
+  report_id: report-89f18c1fea152cb3
+  source_profile_id: profile-752328280f7c644b
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-19d63aef57201ea0
+  report_id: report-b718046ba0431f7f
+  source_profile_id: profile-183a3dcac329b892
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7f2647ec9f4b80f5
+  report_id: report-883edcc488b87085
+  source_profile_id: profile-99d46f2b70fad365
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d8b0201363bf2099
+  report_id: report-62fde6f584667678
+  source_profile_id: profile-9ac7fa81a48be115
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-304aa90b8e789e89
+  report_id: report-c210d41f7e1793a9
+  source_profile_id: profile-10b43818ddef7275
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f9f90ea63e6a018a
+  report_id: report-58984aeb94ff2e9c
+  source_profile_id: profile-eff89d7bb19ce12d
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-5879ed8ffb1e4692
+  report_id: report-30934a7f26f7cdbb
+  source_profile_id: profile-f9442dbd5f726196
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ff33fdbdf4b39b27
+  report_id: report-41d51e6ba5363ba3
+  source_profile_id: profile-ed6389f770a03916
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-cc16c2dd7bc702ea
+  report_id: report-e65da41d7b374e66
+  source_profile_id: profile-f9b9f6788a7e80cc
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-95877a504c2b4409
+  report_id: report-237bb5ce9704f124
+  source_profile_id: profile-1b6bbf8a93b4c707
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - school.teacher_teaching_ratio.import
+  migration_refs:
+  - file: src/cli/docs/school/report-migration/school-migration-checklist.md
+    item_key: school_17
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a964a40f3fab507c
+  report_id: report-bcbca07147f59db6
+  source_profile_id: profile-addc6c795d8d1f36
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b6c0960b263501ac
+  report_id: report-8aea9fefcd254688
+  source_profile_id: profile-1a30a0b33aad90e9
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-548cecbb504d6537
+  report_id: report-8048056fd4ad1b65
+  source_profile_id: profile-eedd7908f28ca6a9
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f7c57334cee4a8a7
+  report_id: report-0fd31f7f0183a170
+  source_profile_id: profile-bed6117a8bb2620a
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistant
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-dbf63def3eb7f8ab
+  report_id: report-151f696b853fa79a
+  source_profile_id: profile-cbb488e651010979
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_implementation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantImplementation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8c8981774b1879e8
+  report_id: report-8fd5eb761650dfe6
+  source_profile_id: profile-58922e75b1876fcb
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_avg_salary.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantAvgSalary
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a509f168311ee70f
+  report_id: report-0c19ddebf40b94a4
+  source_profile_id: profile-1551c6a2c5a1a05c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_situation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipSituation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7872990b34aad024
+  report_id: report-2eac3e125d06620c
+  source_profile_id: profile-174bc744e6840962
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_institution.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipInstitution
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-733414ff29b31a48
+  report_id: report-8ddfc46c30cb9e13
+  source_profile_id: profile-2b4a5c88209d0dc9
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ae454e5ba927af22
+  report_id: report-7246b613b7c308c9
+  source_profile_id: profile-0c9aa6b3927557b7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d54a1625cb9f79ed
+  report_id: report-89f18c1fea152cb3
+  source_profile_id: profile-d5ab8ecddcccb9fa
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1160b8dee47782d1
+  report_id: report-b718046ba0431f7f
+  source_profile_id: profile-790508f95677036d
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9dd6896eddd35782
+  report_id: report-883edcc488b87085
+  source_profile_id: profile-80cc5eb43dad4b43
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-987e55e53108b0a1
+  report_id: report-62fde6f584667678
+  source_profile_id: profile-a9d53be10b48c198
+  relation: candidate
+  mapping_state: 名稱候選待確認
+  contract_candidate_ids: []
+  migration_refs: []
+  note: 業務名稱由欄位推定，對應仍需審閱
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7066e9173f208f83
+  report_id: report-fd230af5fbdbfa89
+  source_profile_id: profile-30b8529c01d82a02
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-5f837d26a3ff907d
+  report_id: report-c210d41f7e1793a9
+  source_profile_id: profile-540cbc3b2ea2b6ec
+  relation: candidate
+  mapping_state: 名稱候選待確認
+  contract_candidate_ids: []
+  migration_refs: []
+  note: 業務名稱由欄位推定，對應仍需審閱
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b2439fc465728470
+  report_id: report-148fe14671330e87
+  source_profile_id: profile-1c0c82361daf881e
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-711e980aa9085f90
+  report_id: report-30934a7f26f7cdbb
+  source_profile_id: profile-d833ae4b8d8c6dac
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f17a32cea55d481c
+  report_id: report-41d51e6ba5363ba3
+  source_profile_id: profile-7bdbd4cd14fc8ffc
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-68d2eadf8ed9d403
+  report_id: report-e65da41d7b374e66
+  source_profile_id: profile-a60828994e951a20
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4f86db43edbe2e62
+  report_id: report-237bb5ce9704f124
+  source_profile_id: profile-b46b84b4d865d7a2
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - school.teacher_teaching_ratio.import
+  migration_refs:
+  - file: src/cli/docs/school/report-migration/school-migration-checklist.md
+    item_key: school_17
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3ee843cfe685c49b
+  report_id: report-019c3064e9ff1713
+  source_profile_id: profile-1d67a8c959cd3376
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-91ecf89f74ce7d4b
+  report_id: report-d0128e6f242cb00e
+  source_profile_id: profile-d88f9169c4ca5293
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_department_registration_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d44a1a5d7f1c0c35
+  report_id: report-5767e55d33e638f1
+  source_profile_id: profile-a9a6c78dd8231f64
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_system_registration_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SYSTEM_REGISTRATION_RATE_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b00216fbaf9e51c6
+  report_id: report-c2e71c28797106f7
+  source_profile_id: profile-db1bca29f9f60663
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_university_registration_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-bbabd61f95123ebb
+  report_id: report-9ff0a2ef6484eb96
+  source_profile_id: profile-2b474dbdda7c80f4
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_suspend_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SUSPEND_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ca0bb9647ebe764e
+  report_id: report-6f1c7f63d780f843
+  source_profile_id: profile-f1a882eac05f5103
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_drop_out_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DROP_OUT_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-204594fb764d88e9
+  report_id: report-2b1e4d756372f3fb
+  source_profile_id: profile-5f5d0f9c9e494a34
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_graduate_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StatGraduateStudent
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a74a6a95ac6c2619
+  report_id: report-3c886fdafc49797b
+  source_profile_id: profile-59ccb76984a24d89
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-aa737c70357f7f84
+  report_id: report-0ac9be0e7be33c33
+  source_profile_id: profile-7e803bc1b17bfa19
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-96fb2205497f7887
+  report_id: report-202fceebc4f68762
+  source_profile_id: profile-ea892c79404d3486
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-fc5517a3544bb885
+  report_id: report-819fcdd5b3717927
+  source_profile_id: profile-59f3a2aef098b47c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8297bd86e46f2908
+  report_id: report-2dc94ad35f411d12
+  source_profile_id: profile-d09b9eef3beeab5c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-76a3c700676bc590
+  report_id: report-bc8f35b0670f824a
+  source_profile_id: profile-c71c9ba666f3d05e
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_foreign_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_FOREIGN_STUDENT_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9ebf13abdab514bd
+  report_id: report-6445402ac43cc8f3
+  source_profile_id: profile-c208c4255b052706
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8339ce41b90f866d
+  report_id: report-074e0dd832562cc8
+  source_profile_id: profile-9ec0a2ae71821e43
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-397843bef576200d
+  report_id: report-bc94229fc40796c1
+  source_profile_id: profile-f39bf7d6e705b80a
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e6ab8e03787c2808
+  report_id: report-f0bc2f373e34511a
+  source_profile_id: profile-f1b606cedc6c02b2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-46820b0ac0205ee7
+  report_id: report-167a34434f825d5b
+  source_profile_id: profile-413387325dae7ceb
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e605612cdadc4a9c
+  report_id: report-7622019a894c7bb2
+  source_profile_id: profile-ac06df367b820110
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1a1387955e3fd60c
+  report_id: report-9e004bc41eb30330
+  source_profile_id: profile-c3ac3c7267f6e6f7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-967e2a8695f7c124
+  report_id: report-f10863202de6c2f5
+  source_profile_id: profile-a675f6de2d5cf0ab
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-baaf78f5f56dacca
+  report_id: report-679ea2cf2b9ba58d
+  source_profile_id: profile-40cc0239199258b7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e6305504c3f94c2b
+  report_id: report-80d15722c68d2a1f
+  source_profile_id: profile-c6f6904a8b2768d7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-24844dfc45a46e23
+  report_id: report-7f3caee50d9d9268
+  source_profile_id: profile-0492d7c5901d4456
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f7d65a1621a0e257
+  report_id: report-736aaaaf85fdc183
+  source_profile_id: profile-fda6ee94eff2b830
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9b7a078bfed4d3d9
+  report_id: report-b154f692031a2a0a
+  source_profile_id: profile-291880fca4d87cb8
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-cbea29f058b9959d
+  report_id: report-5614af8a0ade4ce9
+  source_profile_id: profile-b4cbcc9cac0c793c
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0bd44f92aa2e8410
+  report_id: report-e41b94503c1725a7
+  source_profile_id: profile-5b620fb24d22dac6
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7b8666ce0c372d8c
+  report_id: report-f085e038c30293f6
+  source_profile_id: profile-46287cbcb1b41a92
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.web_address.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: 財1-4
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-4(0130已提供)
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6f801482b4a60333
+  report_id: report-898342fa1401f713
+  source_profile_id: profile-7d5c346dafc121b2
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.related_ratio.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: 財1-5
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b07730442bf0cf12
+  report_id: report-863bacc7c3890c75
+  source_profile_id: profile-1fb8b3fd3483ff22
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.financial_situation.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: '財1-6-113年度查核(已更新至115年3月) '
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: '財1-6-114年度查核(已更新至115年3月) '
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W4
+    sheet: 114年全部畫面
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f2fb48f9e5782e74
+  report_id: report-8e61828489405959
+  source_profile_id: profile-61367cc00fb02501
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.cash_flows_statement.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-1
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f68daaa584d92bdd
+  report_id: report-f264b5140662b310
+  source_profile_id: profile-96577d2a0cbe30ae
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.balance_of_payments.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-10
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-8de36ae65b71c1f3
+  report_id: report-3059094e9b325c4d
+  source_profile_id: profile-5c66bbf5a99dca29
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.tuitions_fees_income.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-2
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7e9c8664bc2160cc
+  report_id: report-5759a6016d4ce40e
+  source_profile_id: profile-1d26250e117a14d7
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.balance_sheet.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-3
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a305b74b2d27a6c5
+  report_id: report-e884292d6dec1d40
+  source_profile_id: profile-a8059328811fc04c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.web_address.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: 財1-4
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-4(0130已提供)
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-4a1aeccf9dee4516
+  report_id: report-a1f7ecb87d002e47
+  source_profile_id: profile-1ad583614276f18b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.private_all_incomes.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-6
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-1c7e8163451e3ae3
+  report_id: report-ceacf645ca01ff7d
+  source_profile_id: profile-59869643c2c51ad0
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.private_current_expenditure.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-7
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-eae39b0696496769
+  report_id: report-b426b5f344f81adc
+  source_profile_id: profile-8fab7115da594450
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.private_capital_expenditure.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-8
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6fff3c6a259cb533
+  report_id: report-ab13bdcb21b2316f
+  source_profile_id: profile-e7e93db67f068f95
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a19ad117106d8645
+  report_id: report-55de4e1eefec00b7
+  source_profile_id: profile-b8e3bbc6650bc884
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9767a3768c10e618
+  report_id: report-482fa0fb4e8304d1
+  source_profile_id: profile-7e3fcfcdd2e7832f
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-e1822c3be50ee2bf
+  report_id: report-9665aa2ea583ed97
+  source_profile_id: profile-dd1c1000383c8e53
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-6e3d208c8a4b7181
+  report_id: report-9ae86e8bcb6027c5
+  source_profile_id: profile-c457541a674df9b2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-a5490f1ddacb7b0b
+  report_id: report-58984aeb94ff2e9c
+  source_profile_id: profile-06d38fb6ede20eab
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-7ec3573f419ac576
+  report_id: report-30934a7f26f7cdbb
+  source_profile_id: profile-12aac6bcf2be0029
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-92e24696ec84cb08
+  report_id: report-e787d154b2bf16a6
+  source_profile_id: profile-c601658818c2b6c7
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-32a78b05fd9cae36
+  report_id: report-41d51e6ba5363ba3
+  source_profile_id: profile-92840fffd4d03b10
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-5357ab24907da0b3
+  report_id: report-bcbca07147f59db6
+  source_profile_id: profile-b92dffa7d498e9a5
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b36826058efb1846
+  report_id: report-f085e038c30293f6
+  source_profile_id: profile-554834545fe983bb
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.web_address.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: 財1-4
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-4(0130已提供)
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0a5f1289bd5fbeb1
+  report_id: report-898342fa1401f713
+  source_profile_id: profile-b65313250f440158
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.related_ratio.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: 財1-5
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-65830c7f890bc4c5
+  report_id: report-863bacc7c3890c75
+  source_profile_id: profile-ae824fc68545818d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.financial_situation.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: '財1-6-113年度查核(已更新至115年3月) '
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: '財1-6-114年度查核(已更新至115年3月) '
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W4
+    sheet: 114年全部畫面
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-2faf110d95560f45
+  report_id: report-8e61828489405959
+  source_profile_id: profile-cdaad0b384c7e9aa
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.cash_flows_statement.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-1
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-38d46f15f7c41272
+  report_id: report-f264b5140662b310
+  source_profile_id: profile-4f5a7e65e8a2ed74
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.balance_of_payments.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-10
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-02ddbce0911d4987
+  report_id: report-3059094e9b325c4d
+  source_profile_id: profile-1b3b0d10d56961ef
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.tuitions_fees_income.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-2
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-82eb7f35c24f32b1
+  report_id: report-5759a6016d4ce40e
+  source_profile_id: profile-a9e1b5b09367723c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.balance_sheet.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-3
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0ec22734bf86fefc
+  report_id: report-e884292d6dec1d40
+  source_profile_id: profile-f780b1e630756e03
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.web_address.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: 財1-4
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-4(0130已提供)
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d214eb6178176856
+  report_id: report-a1f7ecb87d002e47
+  source_profile_id: profile-4680868be652cf5b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.private_all_incomes.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-6
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-99356d29a77b2811
+  report_id: report-ceacf645ca01ff7d
+  source_profile_id: profile-26b559d1549a3bef
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.private_current_expenditure.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-7
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3c7eb790cf8a854f
+  report_id: report-b426b5f344f81adc
+  source_profile_id: profile-a533f7dd8c8bf135
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.private_capital_expenditure.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W3
+    sheet: 財2-8
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-0b1087bb7b55523e
+  report_id: report-c0f748bdd8181187
+  source_profile_id: profile-1e389f66c4cb6a6c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.financial_situation.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: '財1-6-113年度查核(已更新至115年3月) '
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W2
+    sheet: '財1-6-114年度查核(已更新至115年3月) '
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W4
+    sheet: 114年全部畫面
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9e00d1baddc8901a
+  report_id: report-66a103d62d6fd3e0
+  source_profile_id: profile-568f8831a07ac078
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-751eeb47272e8af8
+  report_id: report-d12da7c0582607da
+  source_profile_id: profile-3a877b6900820fa3
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-afa6067957a01424
+  report_id: report-2fd8ca53b4f6ee87
+  source_profile_id: profile-0159cde02431831d
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ad15659d24ed482c
+  report_id: report-3cf20b01b49518d2
+  source_profile_id: profile-9f790f9c1af9aa97
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-11b76f7903c3a788
+  report_id: report-d0128e6f242cb00e
+  source_profile_id: profile-c403d1fe26662cd4
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_department_registration_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-98a84a0200f3c372
+  report_id: report-5767e55d33e638f1
+  source_profile_id: profile-a234cec4f61adc2c
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_system_registration_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_SYSTEM_REGISTRATION_RATE_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-b883966673b9132c
+  report_id: report-c2e71c28797106f7
+  source_profile_id: profile-d802a76a4aaa8ba2
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_university_registration_rate_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3f5c91bfa29712bd
+  report_id: report-151f696b853fa79a
+  source_profile_id: profile-28db3385ccceec1f
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_implementation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantImplementation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-385737da5d594f3e
+  report_id: report-2b1e4d756372f3fb
+  source_profile_id: profile-1ece79fa87522cae
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.stat_graduate_student_statistics.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StatGraduateStudent
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f4474164516ee26a
+  report_id: report-0be159453e0983b1
+  source_profile_id: profile-ccffe34f4f094309
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_college_grand_people_statistics_and_degree_info.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3d0e443ef17e9a56
+  report_id: report-04b467bcd019e9ef
+  source_profile_id: profile-d43224f963b1705d
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.sird_graudated_master_and_doctorate_thesis.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: SirdGraudatedMasterAndDoctorateThesis
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-63e82fc5e090f0ed
+  report_id: report-2eac3e125d06620c
+  source_profile_id: profile-2703fa0bd9076984
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.student_internship_institution.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: StudentInternshipInstitution
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；來源單位與既有contract來源不同，須核對source profile
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9ef2863941ed915e
+  report_id: report-8ddfc46c30cb9e13
+  source_profile_id: profile-b70ed47be0f3102f
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-cf4185b686123280
+  report_id: report-89f18c1fea152cb3
+  source_profile_id: profile-49484855e89a1aeb
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-eed74b228f9782c1
+  report_id: report-d775bdfdf1ee710e
+  source_profile_id: profile-f15d0b83c57b94e2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-658414cbfdbf3f3c
+  report_id: report-43b3a384ea6c86ab
+  source_profile_id: profile-26ffa110798133e2
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-9adc32e953e4b179
+  report_id: report-237bb5ce9704f124
+  source_profile_id: profile-b424c3d705979ea9
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - school.teacher_teaching_ratio.import
+  migration_refs:
+  - file: src/cli/docs/school/report-migration/school-migration-checklist.md
+    item_key: school_17
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-83d3672480cfadfd
+  report_id: report-3059094e9b325c4d
+  source_profile_id: profile-f8b99fb67a10e943
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - accounting.tuitions_fees_income.import
+  migration_refs:
+  - file: src/cli/docs/shared-workbook-normalization/migration-checklist.yaml
+    source: W1
+    sheet: 財2-2
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收；現有會計checklist針對115年四份workbooks，不代表112至114年度來源完成
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-d97a19eb4a9a7be3
+  report_id: report-0fd31f7f0183a170
+  source_profile_id: profile-3102d0129dda546b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistant
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-ba6c2eaf9b541671
+  report_id: report-151f696b853fa79a
+  source_profile_id: profile-b3839b7e30ffcc6f
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_implementation.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantImplementation
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-f0b5493b7eb357c5
+  report_id: report-8fd5eb761650dfe6
+  source_profile_id: profile-62538c6e80af34a8
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - student.moe_part_time_student_assistant_avg_salary.import
+  migration_refs:
+  - file: src/cli/docs/student/report-migration/student-migration-checklist.md
+    item_key: MoePartTimeStudentAssistantAvgSalary
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-02a3004fb1a48c05
+  report_id: report-b718046ba0431f7f
+  source_profile_id: profile-cb6820d1dcf2a487
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-dd2adc19602c3ae6
+  report_id: report-883edcc488b87085
+  source_profile_id: profile-d080a8266f677d2f
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-3b643a766b0ed1ee
+  report_id: report-62fde6f584667678
+  source_profile_id: profile-07554f3f17c4614f
+  relation: candidate
+  mapping_state: 名稱候選待確認
+  contract_candidate_ids: []
+  migration_refs: []
+  note: 業務名稱由欄位推定，對應仍需審閱
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-2ddc531beaaa2603
+  report_id: report-c210d41f7e1793a9
+  source_profile_id: profile-44cf12e728ca8f44
+  relation: candidate
+  mapping_state: 名稱候選待確認
+  contract_candidate_ids: []
+  migration_refs: []
+  note: 業務名稱由欄位推定，對應仍需審閱
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-090c0a8659825351
+  report_id: report-237bb5ce9704f124
+  source_profile_id: profile-995c4bca1e18c04b
+  relation: candidate
+  mapping_state: 已有業務表冊對應的command
+  contract_candidate_ids:
+  - school.teacher_teaching_ratio.import
+  migration_refs:
+  - file: src/cli/docs/school/report-migration/school-migration-checklist.md
+    item_key: school_17
+  note: 僅建立業務表冊與contract的對應；本機各年度來源尚未逐版本驗收
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-53b8543785f59e22
+  report_id: report-8aea9fefcd254688
+  source_profile_id: profile-808a656b97eb3607
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-27dede58c325816d
+  report_id: report-8048056fd4ad1b65
+  source_profile_id: profile-c28adc6633e3775f
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation
+- id: binding-5518482be6d04306
+  report_id: report-7246b613b7c308c9
+  source_profile_id: profile-946df89f258fe607
+  relation: candidate
+  mapping_state: 本CLI未找到已確認對應
+  contract_candidate_ids: []
+  migration_refs: []
+  note: ''
+  source_acceptance_status: needs_version_and_shape_confirmation

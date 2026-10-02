@@ -1,0 +1,15 @@
+# 學基庫休學狀態追蹤
+
+Version0.1.0；2026-10-01；acceptance-complete-reference-simulated。631筆來源13欄school/degree明細，113年休學追蹤至114年第一學期；targetYEAR必須113。legacy需YEARflat但原表沒有，使用明示yearmetadata，不造欄或用filename推114。
+
+原有七階段Seed泛型可完整完成：Read workbookmetadata→Validate→Apply strict八counts與university/HEIPlookup ruled→Shape flatrow→Prepare singleplan→Commit既有SEQ_RPTtransaction→Project。SYS_HEIP_EDU_SYSTEM不是GIVE_GEGREE；QueryService exactname首筆noActive/noOrder、missingempty、不含mock。八名稱模擬fixture僅驗收庫，正式referenceNOT_RUN。
+
+原RPTSEQ每批localautoIncrement會在noidentity productionPK重複；使用現有SYS_SEQ port保持跨批sequence，無新公共businesshelper/dispatcher/allocator。source sums只驗不改，strict數字失败拒绝而非住宿0。17schema及all631／兩輪1262／8buckets numeric parity完整後才closeout；正式SQL到位newDBsame source replayactualkeys／coverage。
+
+完整來源631／兩輪1262／17schema／8numeric／Bulk與SEQ共同rollback已通過；第二人finalreview PASS。正式學位reference NOT_RUN。
+
+## Version 0.3.0
+
+原typed school-degree八counts的合法1:1 Shape保留，不造DTOcopy/targetcodes/lookup能力。Year113正值業務metadata由Apply首private擁有，原Validate留structure；InvalidYear/message/nullrow/Year/zeroqueries保持、typed mixedstructural-first明示。CLI original positive-year公開輸入文法及before-read錯誤保原functional contract，不擴成來源編排。Shape三真12字stringcapacity、FieldTooLong/row/field，Prepare原技術projection，adapter privatewidehex−1checked/nonnegative/fullDataTablebeforeBulk，legalkey1..2147483648與bootstrapNOW>MAX/noMAXrepair/原transaction。
+
+原signedInt32 CurrentCulture NumberStyles.Integer strictfail/localprivateCount與原counts-beforelookup次序、sharedreadonlyHEIP queryexactname/unorderedTOP1/noACTIVE/idtrim/missingempty都保持，no port/helper/orchestration擴充，無nonnegative count/subtotalrewrite/NFKC/truncate。原legacyStatus transient不persist，沒有ACADEMIC_YEAR/HAVE_DATA/RPT_MST/業務hexkey欄。Raw643440與631×13lexical/Year113保，before-after全631JSON/two1262全17schema/probe/allfields/8buckets/1893source-only小計/SEQ，7actualnegative3hash rollback/149schools8simHEIPfullrestore/HEIPschema/CHECK0，正式HEIPSQLNOT_RUN，未升正式等價或全legacybuildPASS。

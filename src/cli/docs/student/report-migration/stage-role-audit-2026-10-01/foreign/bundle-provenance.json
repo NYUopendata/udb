@@ -1,0 +1,24 @@
+{
+  "mode": "acceptance_fixture_packaging_of_three_existing_normalized_sheets_no_cell_edit_no_runtime_extension",
+  "sheets": [
+    {
+      "configId": "student-stat-foreign-student-statistics-current",
+      "sheet": "學3-1~4",
+      "rows": 9642,
+      "normalizedSha256": "8300bc03eee366859b091767227b53970c993b57b40b758cbd62450134de10bf"
+    },
+    {
+      "configId": "student-stat-foreign-student-statistics-graduate",
+      "sheet": "學3-5",
+      "rows": 6612,
+      "normalizedSha256": "0c711f8ad43e57b855d850580d04b460d007cc52c6bbab53ba1a3cb545a7f770"
+    },
+    {
+      "configId": "student-stat-foreign-student-statistics-by-grade",
+      "sheet": "學3-7",
+      "rows": 29124,
+      "normalizedSha256": "d6ff90a5288319f9bde291aa1df3c0c98e0f7f3f3568caf5f9c3026fea687084"
+    }
+  ],
+  "sha256": "47bd07ed8d7e8da6181a719d1bfa67b5fe4c6473d38d60c31f95637696c6f7f2"
+}

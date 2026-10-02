@@ -1,0 +1,291 @@
+schema: ipweb.contract.v1
+id: student.stat_foreign_student_statistics.import
+kind: cli_import_contract
+display_key: student_stat_foreign_student_statistics_import
+metadata:
+  created_date: "2026-05-30"
+  version: "0.5.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentstat_foreign_student_statisticsimport
+  changelog:
+    - version: "0.5.0"
+      date: "2026-10-02"
+      category: architecture_and_legacy_fix
+      change_set: private_rules_grammar_shape_target_representation_capacity_signed_values_and_unsorted_master
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-050
+    - version: "0.4.0"
+      date: "2026-10-01"
+      category: architecture_fix
+      change_set: restore_stage_roles_and_query_service_boundary
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-040
+    - version: "0.3.0"
+      date: "2026-06-10"
+      category: behavior_fix
+      change_set: restore_by_grade_foreign_total_male_female_rows_to_match_legacy
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-030
+    - version: "0.2.0"
+      date: "2026-05-30"
+      category: acceptance_closeout
+      change_set: close_foreign_student_statistics_with_normalized_shared_bootstrap_acceptance
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-020
+    - version: "0.1.0"
+      date: "2026-05-30"
+      category: initial
+      change_set: initial_student_stat_foreign_student_statistics_import_contract
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-010
+bindings:
+  narrative_ref: narratives/student-stat-foreign-student-statistics.md
+  sections:
+    context: narratives/student-stat-foreign-student-statistics.md#context-bindings
+    source: narratives/student-stat-foreign-student-statistics.md#source-bindings
+    normalization: narratives/student-stat-foreign-student-statistics.md#normalization-bindings
+    pipeline: narratives/student-stat-foreign-student-statistics.md#pipeline-bindings
+    persistence: narratives/student-stat-foreign-student-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-stat-foreign-student-statistics.md#acceptance-db-bindings
+    quality: narratives/student-stat-foreign-student-statistics.md#quality-bindings
+context:
+  report:
+    code: 學3-1~4 / 學3-5 / 學3-7
+    report_id: StatForeignStudentStatistics
+    title_zh: 外國學生統計
+    source_catalog_ids:
+      - SRC-STAT-P3
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStatForeignStudentStatistics.cs
+    form: ImportExcel/OpenData/Student/FrmStatForeignStudentStatistics.cs
+    processor: ImportExcel/ReportProcessing/Processors/StatForeignStudentStatisticsProcessor.cs
+    input_model: ImportExcel/OpenDataInputModel/Student/STAT_FOREIGN_STUDENT_STATISTICS.cs
+  target:
+    primary_table: STAT_FOREIGN_STUDENT_STATISTICS
+    actual_database: HEIP
+    rejected_alternative_database: IP
+command:
+  executable: ipweb-import
+  verbs:
+    - student-stat-foreign-student-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: aggregate_supported_sheets_when_omitted
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required: when_target_json
+      value_type: path
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed: [legacy, dapper]
+      default: legacy
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      constraint: cannot combine with --target mssql
+source:
+  raw_workbook:
+    file_pattern: ".*TO平台PART3_114學年公開指標資料_\\(學生類及其他\\)\\.xlsx$"
+    default_behavior: aggregate_all_supported_sheets_present_in_workbook
+    supported_sheets:
+      - 學3-1~4
+      - 學3-5
+      - 學3-7
+  sheets:
+    學3-1~4:
+      sheet_kind: CurrentStudents
+      header_rows: [1, 2, 3]
+      data_start_row: 4
+      source_shape: raw_grouped
+      observed_source_rows: 9642
+    學3-5:
+      sheet_kind: GraduateStudentsByNation
+      header_rows: [1, 2, 3, 4]
+      data_start_row: 5
+      source_shape: raw_grouped
+      observed_source_rows: 6612
+    學3-7:
+      sheet_kind: StudentsByNationAndGrade
+      header_rows: [1, 2, 3, 4]
+      data_start_row: 5
+      source_shape: raw_grouped
+      observed_source_rows: 29124
+normalization:
+  strategy: python_preprocessor_per_sheet_normalized_workbooks
+  preprocessor:
+    script_path: src/cli/tools/excel/normalize_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    outputs:
+      - id: student-stat-foreign-student-statistics-current
+        sheet: 學3-1~4
+        output_shape: importexcel_flat_headers
+        data_row_count: 9642
+        data_checksum: f6a2e65901b84903326c07ba104c791d467180130390338c3ddce374eaed12ca
+      - id: student-stat-foreign-student-statistics-graduate
+        sheet: 學3-5
+        output_shape: importexcel_flat_headers
+        data_row_count: 6612
+        data_checksum: 92b3e2b329e6cdd30f0ca6bd336e76470e5f51a391f7cc7c6c135d9d4e6fffd6
+      - id: student-stat-foreign-student-statistics-by-grade
+        sheet: 學3-7
+        output_shape: importexcel_flat_headers
+        data_row_count: 29124
+        data_checksum: 6ef060cb40e37932b278cec22dff7bff889f0542af51e6efa280b762a22b63d9
+  compatibility_path:
+    strategy: reader_side_raw_workbook_aggregation_without_source_mutation
+    note: CLI 仍保留 raw workbook aggregation 作為相容與 regression path，但 production-equivalent acceptance 改以三個 normalized workbooks sequential replay 為 SOP 主路徑。
+pipeline:
+  stages:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  sheet_expansion:
+    CurrentStudents:
+      ratio: "1:15"
+      note: NormalTotal + ForeignTotal(Male/Female) + 4 identity groups with total/male/female
+    GraduateStudentsByNation:
+      ratio: "1:8"
+      note: 4 identity groups, male/female only, GRADE=G, DATA_TYPE=NATION
+    StudentsByNationAndGrade:
+      ratio: "1:10"
+      note: ForeignTotal(male/female) + 4 identity groups male/female only, keep raw GRADE, DATA_TYPE=NATION
+persistence:
+  table: STAT_FOREIGN_STUDENT_STATISTICS
+  key_service: SEQ_RPT
+  fixed_values:
+    FOREIGN_STUDENT_SERIAL_KEY: 1
+    DATA_SOURCE: STAT
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+  grade_policy:
+    學3-1~4: "-"
+    學3-5: G
+    學3-7: preserve_raw_text_max_length_3
+  data_type_policy:
+    學3-1~4: PERCENTAGE
+    學3-5: NATION
+    學3-7: NATION
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: shared_bootstrap_acceptance_db
+  closeout_state: production_equivalent_signoff_completed
+  production_equivalent_database: IPWEB_FOREIGN_SOP_20261001
+  university_key_prefix: UNI-
+  period_seed: 114/1=RPTMST1141
+  university_key_format_in_target_table: UNI-<UNIVERSITY_ID>
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed_with_string_preserved_ids
+      verification_query_or_assertion: padded and alphanumeric university ids such as 0001 and 1R02 resolve to UNI-<UNIVERSITY_ID>
+    - object_name: SYS_RPT_MST
+      object_role: report_master_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsRptMstKeyResolvers.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatForeignStudentStatisticsReportMasterQueryService.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+      seed_source: bootstrap renderer period row 114/1 -> RPTMST1141
+      verification_query_or_assertion: report master lookup succeeds for every source row and converges to RPTMST1141
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatForeignStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      verification_query_or_assertion: post-import SEQ_RPT.NOW_VALUE=488766 after current, graduate, by-grade sequential imports
+    - object_name: STAT_FOREIGN_STUDENT_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatForeignStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_FOREIGN_STUDENT_STATISTICS.md
+      seed_source: empty target table
+      verification_query_or_assertion: row count starts at 0 and ends at 488766 with RPT_SEQ=0..488765 after 學3-1~4, 學3-5, 學3-7 sequential imports
+quality:
+  unit_tests: 22
+  integration_tests_reader: 4
+  integration_tests_importer: 9
+  python_normalization_tests: 2
+  acceptance_status: production_equivalent_passed
+
+role_amendment:
+  date: "2026-10-02"
+  source_alias_utility:
+    visibility: internal_existing_header_decoder_only
+    consumers: [WorksheetReader, Validate]
+    necessity: shared_alias_and_grouped_header_grammar_for_existing_raw_compatibility_and_normalized_validation_no_duplicate_tables_no_new_runtime_port
+    excludes: [business_numeric_parser, target_mapping, orchestration, persistence]
+  business_parser: Apply_private_original_numeric_text_defaults_year_university_and_required_text_no_public_ValueParser_entry
+  validate: original_headers_nonempty_sheets_and_six_common_required_cell_positions_before_business
+  missing_positions: preserve_original_MissingRequiredHeader_code_row_field_message_move_Validate
+  mixed_error_priority: structural_first_across_selected_sheets_no_cross_stage_aggregate_engine
+  rules: one_source_grain_typed_object_original_optional_counts_and_total_invariants_parse_raw_percent_and_grade_no_target_DataType_or_G_code
+  counts: original_legacy_signed_Int32_keep_existing_comma_percent_integral_decimal_compatibility_structured_InvalidCount_on_overflow
+  totals: mathematical_Int64_gender_sum_preserve_optional_total_and_original_TotalMismatch_code_row_field
+  percent_parse: original_legacy_signed_decimal_keep_existing_float_scientific_percent_comma_compatibility_no_source_quantization
+  shape: original_15_8_10_and_optional_row_omission_target_DataType_grade_and_percent_round2_capacity_strings
+  target_percent: "round2 AwayFromZero then -99999999.99..99999999.99; no 0..100 cap"
+  target_text_max_utf16:
+    ReportMasterKey: 12
+    DataSource: 12
+    UniversityKey: 12
+    DepartmentId: 12
+    DepartmentName: 100
+    Level: 12
+    Dns: 12
+    Nation: 12
+    AreaName: 50
+    Admission: 12
+    Class: 100
+    Grade: 3
+  capacity_error: original_FieldTooLong_or_InvalidPercent_sourceRow_and_field_before_Prepare_no_truncate_no_NFKC
+  prepare: technical_projection_only_no_round_parse_or_target_business_decision
+  master_query: original_parameterized_TOP1_ACTIVE_year_semester_no_ORDER_no_added_policy
+  sequence: original_transaction_Int64_allocated_hex_minus_one_checked_Int32_nonnegative_all_DataTable_before_Bulk
+  legal_allocated_keys: "1..2147483648 -> RPT_SEQ0..2147483647"
+  readiness: "NOW_VALUE > MAX(target RPT_SEQ); no MAX repair"
+  composition: original_ReadAll_source_collection_Rules_source_rows_Shape_profile_expansion_one_combined_plan_and_one_port_commit_per_request
+  acceptance:
+    database: IPWEB_FOREIGN_ROLES_20261002
+    source_sha256: 91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045
+    schools: 150_source_derived_existing_shared_fixture
+    master: 114_1_one_explicit_fixture
+    normalized_profile_rows: [9642, 6612, 29124]
+    profile_target_rows: [144630, 52896, 291240]
+    two_combined_runs: 977532
+    bundle: documented_acceptance_fixture_packaging_three_existing_normalized_sheets_exact_lexical_cells_existing_multi_sheet_reader_no_runtime_extension
+    production_single_profile: existing_separate_normalized_invocations_remain_independent_requests_not_atomic_whole_family_claim
+    references: formal_NOT_RUN

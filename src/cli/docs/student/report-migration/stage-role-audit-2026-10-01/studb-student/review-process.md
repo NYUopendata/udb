@@ -1,0 +1,7 @@
+# 在學生role SOP
+
+退學impla6377a653/progressad2a56cb8後才開始本report完整讀。原runtime新isolatedDBbefore原147×12lexical/1176JSON/two2352/13fields/probe/8buckets/1062zeros/SEQ驗收，才contract0.2/QA/draft independentdesign/formalcompiledAssertred/fill/buildfreshRoslyn/archreview/fullgreen/after/actualnegative/stagedfinal/hooks/impl/progresscommit，下一休學不提前讀改。FormalSchoolSQL NOT_RUN，degree不需要。
+
+Design readiness/lookup-before-count QA補強核PASS→25compiled19Assertred6control→threefilesfill→必要build/focused/freshRoslyn/architecturePASS→CLI1501/Python170/build0w0e→before/after147×12/1176JSON/two2352全13fields/probe/schema/8buckets/1062zeros/SEQ2352→7actualnegative三hash rollback及full149school/DDLrestore/CHECK0。Finalstage/hooks/impl及progresscommit尚待，下一休學不提前讀。
+
+LateShape測試fixture的UniversityKey原為reference nvarchar12 composite clustered PK，與target varchar12分開核；最初直接ALTER被PK阻止未改資料，resume暫移PK/擴nvarchar13測source最後row148，再finally完整149rows、原nvarchar12schema、原UNIVERSITY_KEY＋UNIVERSITY_SERIAL_KEY ASC clusteredPK bytefacts回復。修正過測試fixture還原type後針對該case重播PASS，六其它已PASS案例不重跑，no runtime schema/query extension。

@@ -1,0 +1,40 @@
+# Internship Institution／Situation：獨立 contract／QA design review
+
+日期：2026-10-02。範圍：兩份 student-internship contracts 1.2.0／narratives、internship/contract-qa.md、現有 stages／parsers／SYSDET resolver／兩 SQL adapters、legacy Commands／Forms及五 table DDL。只 review，不修改其他檔案、runtime或tests、不執行DBmutation。
+
+## Verdict
+
+**PASS — contract／QA design gate，可進正式成功編譯 assertion red，再填充。** 兩value_policy、五modeallowed_values與InstitutionJSONcompatibility已實際存檔明示例外，YAML合法。無未解決設計blocker；本結果不是實作後architecture或finalacceptancePASS。
+
+## 初次 findings（已解決）與裁決
+
+最小設計可行：既有泛型七階段Seed可承接source-grain ruled→Shape flatchildren→Prepare technicalprojection，無必要新增engine或publicbusinesshelper。契約文字與明示NFKC例外同步後，已核准design。
+
+- 已要求兩 architecture_conformance.value_policy 排除本批核准的 capacity／checked／materialization／structured mapping；不可同時宣稱 no_numeric_or_persistence_change。主 behavior data_source.allowed_values 必須列原HEDB／TVEDB／MOE／STAT／ACCOUNTING，不只amendment保五mode卻base限定二mode。
+- Institution department_name實際VARCHAR100，Situation department_nameNVARCHAR150，industryNVARCHAR100；原QA全面NVARCHAR skip NFKC理由不正確。須actualbaseline證據判定，不能泛化兩表。已觀測Institution17cell兼容字形best-fit loss、Situation0，故核准Institution **Shape僅DepartmentName NFKC** 的明示targetprojection例外；Rules原name／SHAinput／Id及其他欄保持。此例外需同步JSONcompatibility契約，不能以wholeplan全域normalize掩蓋差異。
+
+## 邊界與最小演化
+
+Rules每source一ruled row，原year／source／school／department／system／industrycontext及namedmetrics。Institution一個institutionCount＋八equitycounts，Situation十count先parse再五hours，禁止Rules構成Equity／Item／Internship／Gender分類children。Shape原source-major：Institution master1＋equity8，Situation master1＋stats10＋hours5，所有zero保留；flatchildren ParentIndex對同批parent。Prepare只既有collection技術index／serial／audit及parent.Id投影，不展列／分類／補零。
+
+**Id留Rules合理**：兩existing contract已承認以原sourceintrinsic文本SHA256 UTF8 trim前12 uppercasehex取代legacyGetHashCode，不是DBallocator或placeholder。保S21／S20templates、70／50上限與原numeric→Idfailureorder，不把存儲投影NFKC後name回灌hash、不增加去重或唯一性政策。ParentIndex為批次association，最後使用已有businessId連結。
+
+現有IEduSystemResolver只有本family兩consumer，收斂到family-owned readonlyQueryDTOport合理；不得讓Queries依賴Student ResolvedEduSystem。原name-onlySQL、TOP1／ORDER、LTRIMRTRIM、noACTIVE、Key **AND Id** required與trim保持，不新增codefallback，也不能跳過invalidTOP1取後列。Situation捕捉既有Institutionstructuredexception，轉自己的issue保code/message/row/field；共享resolver原exceptiontype不改。Unavailable／NotFound及OOMcontrols不可省略。
+
+ParseCount原comma removal、Integer／nonnegativeInt32不改。ParseTotalHour原Number／nonnegative、無scientific或percent、AwayFromZero round2；只round後DECIMAL10,2≤99999999.99的新InvalidTotalHour，.994合法、.995跨界。Required raw values先讀、school優先numeric、stats十count先於五hours、Id在numeric後的原錯誤次序保持。
+
+五offset checked、兩／三DataTables完整materialize後才任何Bulk；原五MAXSQL／tableguard／Bulk順序／同transaction／單次Commit保留，沒有新增SEQ_RPT使用。五schemas全NOTNULL，不放寬business或nullable；兩個不同DepartmentName存儲型別须逐欄exactDDL-model-DataTable-DB核對。
+
+## QA與來源證據
+
+已讀packet追加controls：sourcecount→9／16targettraces、兩parent8／10／5metrics互異含0、SHAknown golden／trim／中文industry／Idlimits及numeric-invalid優先IdtooLong；每hour格式／上界／earlycountlatehourerror；共享error三欄原metadata與OOM；blankKey-orId、invalidTOP1；五lateoffset／合法max與第二第三DataTablelatefault零Bulk。Actual第二／第三Bulkjointrollback仍須真正DB故障，不以fake零Bulk替代。
+
+獨立讀取localbefore-institution-text-differences.json與department-nfkc-differences.json，17筆 `(index,id,source,db/target)` 完全吻合；afteroracle須精確pin這些before例外，after由raw僅指定targetfieldNFKC，不沿用歷史lossconversion。反例需證明rawnamegoldenSHA／Id不變與不同industryId不同、所有其他欄不normalize。
+
+Currentraw／fourprofilepins與完整beforebaseline仍由主agent建立中，此review不認定尚未保存的來源hash／DBbaseline全PASS；currentrawhash與historical不同即使normalizedchecksum相同，仍應分級保存。四profilesraw／normalizedlexical＋JSON＋五表全DB/schema/referencecoverage完成是fill前gate；不因designPASS省略。FormalSYSDETreference仍NOT_RUN，使用者授權existingfixtures不是正式reference驗收。
+
+## 後續
+
+最終focused複審確認runtime／tests仍無diff。主agent已報四profile完整before JSON success／0issues與五tablebaseline：Institution6681、Equity53448、Situation2961、Stats29610、Hours14805，schema與exports保留。此為主agenthandoff事實，後续獨立oracle仍須對sourcepins／rawlexical／全欄確認，不能僅以本designreview升格before或after全source驗收。
+
+正式compiledassertionred→fill→freshsemanticRoslyn／獨立architecturegate→fullCLI/Python/build→全欄／originalIds／parentassociation／numericbuckets／五schema／兩輪／actual第二第三Bulkrollback／missingschool/system與finally完整reference還原→stagedfinalreview。範圍是使用者保留的學20／21，與已排除的SIRD校外實習不同；剩餘pipeline不能從本designgate自動閉合。

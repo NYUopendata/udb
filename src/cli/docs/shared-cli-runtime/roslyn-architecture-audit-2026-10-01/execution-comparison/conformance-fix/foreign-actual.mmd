@@ -1,0 +1,19 @@
+flowchart TD
+    entry["StatForeignStudentStatisticsImporter.Import"]
+    p0["StatForeignStudentStatisticsSeedPipeline.Import"]
+    entry -->|resolved call L32| p0
+    p1["TrackedPipelineExecutor.Execute"]
+    p0 -->|resolved call L32| p1
+    subgraph configured[Roslyn 取得的 definition bindings；不是一般直接方法呼叫]
+        s0["ReadSource<br/>StatForeignStudentStatisticsReadSourceStage"]
+        s1["Validate<br/>StatForeignStudentStatisticsValidateStage"]
+        s2["ApplyBusinessRules<br/>StatForeignStudentStatisticsApplyBusinessRulesStage"]
+        s3["ShapeTarget<br/>StatForeignStudentStatisticsShapeTargetStage"]
+        s4["PrepareWrite<br/>StatForeignStudentStatisticsPrepareWriteStage"]
+        s5["Commit<br/>StatForeignStudentStatisticsCommitStage"]
+        s6["ProjectResult<br/>StatForeignStudentStatisticsProjectResultStage"]
+        s0 -.binding order.-> s1 -.binding order.-> s2 -.binding order.-> s3 -.binding order.-> s4 -.binding order.-> s5 -.binding order.-> s6
+    end
+    p1 -.由 Seed 依 definition dispatch.-> s0
+    classDef seed fill:#e6f4ea,stroke:#188038;
+    class p1 seed;

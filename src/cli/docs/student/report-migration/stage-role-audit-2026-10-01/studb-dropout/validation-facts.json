@@ -1,0 +1,58 @@
+{
+  "cliTotal": 1473,
+  "cliProjects": {
+    "Unit": 1178,
+    "Integration": 54,
+    "Architecture": 37,
+    "Functional": 195,
+    "Analyzer": 9
+  },
+  "python": 166,
+  "focusedUnit": 39,
+  "focusedIntegration": 7,
+  "focusedFunctional": 4,
+  "oracleAdversarial": 4,
+  "formalCompiledCases": 22,
+  "formalAssertionRed": 11,
+  "controls": 11,
+  "essentialBuild": {
+    "errors": 0,
+    "warnings": 62,
+    "note": "existing warnings"
+  },
+  "fullBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "formalLegacy": "NOT_RUN_Linux_MSWebApplicationtargets_scope_COE",
+  "logs": [
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/formal-red.log",
+      "sha256": "6dd40155b82f7381c5da62a689968d2cfb0ddb2e74abdba29f1e307adb2a6491"
+    },
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/focused-green.log",
+      "sha256": "2f9d78b618f5a681860ac8039074310862d3b805d1921ff453894392dd3c3beb"
+    },
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/essential-build.log",
+      "sha256": "fd50c18d02f5d70848180a5461c3ad566d3c7d961ed317c3e247882dcf09e91b"
+    },
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/full-cli.log",
+      "sha256": "0505f852008c4b1f66ffee65242a6dd69cd15307b877149730eeeea11539a65c"
+    },
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/full-python.log",
+      "sha256": "f9a7ae8e8084ecda63875582d01ba17f2b90421b4e2c0f74634d5dd40c90099a"
+    },
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/full-build.log",
+      "sha256": "012a460780527b3bafc2d651475c1b7589453e940c5db0281b1e5f0d33c54232"
+    },
+    {
+      "file": "/tmp/student-studb-dropout-role-20261002/roslyn.log",
+      "sha256": "cb75ca8afc3c41d163efa9e7450960bc1bcf5917a9b4814657262bb2ca8beb36"
+    }
+  ]
+}

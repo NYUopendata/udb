@@ -1,0 +1,53 @@
+{
+  "verdict": "PASS",
+  "change": "serialized_schema_identity_and_oracle_lexical_preservation",
+  "validIdentityRed": 2,
+  "validLexicalRed": 2,
+  "dotnet": {
+    "unit": 455,
+    "integration": 46,
+    "functional": 187,
+    "architecture": 11,
+    "analyzer": 9,
+    "total": 708,
+    "failed": 0
+  },
+  "python": {
+    "total": 84,
+    "failed": 0
+  },
+  "buildErrors": 0,
+  "architectureChecks": {
+    "suspension": 9,
+    "dropout": 9
+  },
+  "jsonReplay": [
+    {
+      "report": "suspension",
+      "schema": "ipweb.student.studb-suspension-status.persistence-artifact.v1",
+      "sourceRows": 631,
+      "preparedRows": 631,
+      "before": "1262\t1262\t1261",
+      "after": "1262\t1262\t1261",
+      "hasDatabaseSideEffects": false
+    },
+    {
+      "report": "dropout",
+      "schema": "ipweb.student.studb-dropout-status.persistence-artifact.v1",
+      "sourceRows": 633,
+      "preparedRows": 633,
+      "before": "1266\t1266\t1265",
+      "after": "1266\t1266\t1265",
+      "hasDatabaseSideEffects": false
+    }
+  ],
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStudbSuspensionPersistence.cs": "4f21ba183b8a9a7cfd809d29011c701dcd35995bd072f89f7dcf5f8ca75993e7",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStudbDropoutPersistence.cs": "799710f50aeb22f95768f59380f061e631fae5a704f65b778fa4e462085e0fee",
+    "src/cli/tools/verify_studb_suspension_mssql_acceptance.py": "6e5c17a149271640167a38939423e095a3ea99783d8f7595675dc308885b8901",
+    "src/cli/tools/verify_studb_dropout_mssql_acceptance.py": "39ce033c132ade0462cf99d8d4e8b8e3925dafd536975347c5a01f7e0ec40b24"
+  },
+  "fullDatabaseOracle": "PASS",
+  "realReferenceAcceptance": "NOT_RUN",
+  "sqlReplay": "existing_two_run_DB_preserved_no_new_MSSQL_insert"
+}

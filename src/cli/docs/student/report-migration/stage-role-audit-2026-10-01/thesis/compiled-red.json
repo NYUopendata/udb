@@ -1,0 +1,294 @@
+{
+  "sourceRevision": "8c8008624f2283348a5a26e569926399cf1d1cef",
+  "compiled": 47,
+  "assertionFailures": 13,
+  "controls": 34,
+  "compilerErrors": 0,
+  "incidents": [
+    "Initial test-generation placeholder matched uppercase SYSTEM SQL tokens; three false SQL assertion failures were corrected before formal red; runtime was unchanged."
+  ],
+  "cases": [
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Name_SQL_failure_is_attributed_and_does_not_fallback",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Metric_preserves_legal_SQL_capacity_after_original_rounding(raw: \"9999999.9994\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Each_percentage_keeps_fraction_scientific_literal_blank_and_above_100(field: ThesisD)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Late_percentage_multiply_overflow_is_structured_and_source_attributed",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for a Decimal."
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Legal_maximum_offset_and_interleaved_keys_preserve_parent_association",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Missing_name_and_blank_code_return_NotFound_without_code_query(code: null)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Source_priority_and_blanks_keep_original_behavior(path: \"/tmp/技職/技專/source.xlsx\", expected: \"TVEDB\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Each_percentage_keeps_fraction_scientific_literal_blank_and_above_100(field: AcademicResearchEthicsEducationB)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Data_model_member_names_match_table_columns",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Source_priority_and_blanks_keep_original_behavior(path: \"/tmp/高教/校庫/source.xlsx\", expected: \"HEDB\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Each_percentage_keeps_fraction_scientific_literal_blank_and_above_100(field: ExaminationCommitteeH)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Missing_name_and_blank_code_return_NotFound_without_code_query(code: \" \")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Legacy_subtotal_console_warning_does_not_reject_valid_metrics",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Prepare_keeps_order_values_and_substitutes_each_parent_placeholder_once",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Metric_capacity_failure_remains_row_and_field_attributed(raw: \"9999999.9995\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException)"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Data_tables_use_target_table_column_shape",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Rules_retains_source_grain_and_named_metrics_without_target_discriminators",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   System.Collections.Generic.IReadOnlyList`1[IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisDetailValue] Details"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Detail_technical_materialization_finishes_before_any_bulk",
+      "outcome": "Failed",
+      "error": "Assert.Empty() Failure: Collection was not empty\nCollection: [dbo.GRAUDATEDMASTERANDDOCTORATETHESISMASTER]"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Report_conversion_has_no_public_alternate_parser_entry",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisValueParser)"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Reference_adapter_is_owned_by_Queries_and_returns_readonly_DTO",
+      "outcome": "Failed",
+      "error": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.OOM_is_not_swallowed_or_retried",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Either_late_offset_overflow_halts_before_any_bulk(master: True)",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Both_name_and_code_missing_or_blank_key_return_NotFound(blank: True)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Json_persistence_writes_artifact_without_database_side_effects",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Header_map_accepts_tvedb_flat_headers_and_optional_code_column",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Metric_preserves_legal_SQL_capacity_after_original_rounding(raw: \"9999999.999\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Sql_persistence_offsets_master_and_detail_rpt_seq_with_rptseq_column_name",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Parse_metric_accepts_scientific_notation_for_fractional_percentage_cells",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Missing_or_blank_name_key_falls_back_to_code_on_same_connection(blank: False)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisTests.Build_details_expands_thirteen_metrics_and_normalizes_percent_formats",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Shape_materializes_thirteen_ordered_zero_preserving_details_for_each_parent",
+      "outcome": "Failed",
+      "error": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Missing_name_and_blank_code_return_NotFound_without_code_query(code: \"\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Missing_school_precedes_invalid_late_numeric",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Metric_capacity_failure_remains_row_and_field_attributed(raw: \"10000000\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException)"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Name_success_ignores_contradictory_code_and_keeps_SQL_predicates",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Missing_or_blank_name_key_falls_back_to_code_on_same_connection(blank: True)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisReferenceQueryTests.Both_name_and_code_missing_or_blank_key_return_NotFound(blank: False)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Metric_capacity_failure_remains_row_and_field_attributed(raw: \"79228162514264337593543950335\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException)"
+    },
+    {
+      "suite": "unit",
+      "name": "IPWeb.AccountingImport.UnitTests.SirdGraudatedMasterAndDoctorateThesisRoleTests.Either_late_offset_overflow_halts_before_any_bulk(master: False)",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisImporterFunctionalTests.Late_percentage_overflow_fail_stops_before_shape_and_persistence",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ\nExpected: Tuple (\"InvalidMetricValue\", 2, \"ExaminationCommitteeH\")\nActual:   Tuple (\"UnexpectedImportError\", null, null)"
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisCommandTests.Json_target_without_output_returns_structured_failure",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisImporterFunctionalTests.Import_flat_headers_expands_one_tvedb_row_into_master_and_thirteen_details",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ\nExpected: Tuple (1, 14)\nActual:   Tuple (1, 1)"
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisImporterFunctionalTests.Import_missing_required_header_halts_before_prepare_write",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisImporterFunctionalTests.Import_raw_grouped_header_block_reads_hedb_sheet_and_prefers_name_lookup",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisCommandTests.Invalid_university_lookup_mode_returns_structured_failure",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "suite": "functional",
+      "name": "IPWeb.AccountingImport.FunctionalTests.SirdGraudatedMasterAndDoctorateThesisCommandTests.Dry_run_rejects_mssql_target_to_prevent_database_side_effects",
+      "outcome": "Passed",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Review process
+
+Contract／QA先review；source／legacy與sequence偏差明示，本批runtime尚未填充。
+
+Contract／QA PASS，八counts strict與SYSHEIP正確lookup／Year113證據／sequence偏差均review。補lastcount異常field與bulkrollback真實庫驗證。第一輪red scaffolding漏StageAttribute namespace造成compileerror，不當作red證據；補import後unit17因NotImplementedException失敗、integration3與functional4失敗，才填充。原13cells保留，sourceYear明示metadata。
+
+Filled後Roslyn9checksPASS才fullgreen：CLI642／Python73／build；schema17、BootstrapERD+fixture、真實source631→two1262、8numericbuckets／1893subtotal均PASS，failedBulk target與SEQ共同rollbackPASS。SYSHEIP模擬8namefixtureexact，正式NOT_RUN。沒有新跨sliceguard（已涵蓋simulation／actualreference／numeric/sequence／rollback），SOP1.18 apply。Finalreview PASS。
+
+第二人完整code／legacy／oracle／architecture review PASS，無阻擋finding。手動hook SQL／secret PASS，rootlegacytest依既有Linux範圍限制FAIL（COE）；未修改sharedhook，只本次commit程序暫時停用，所有本批CLI checks green。不將模擬ref升格正式代碼驗收。

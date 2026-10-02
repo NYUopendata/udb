@@ -1,0 +1,318 @@
+{
+  "schema": "ipweb.student.studb-suspension.acceptance.v1",
+  "success": true,
+  "referenceMode": "simulated",
+  "referenceCoverageComplete": true,
+  "missingEducationSystemNames": [],
+  "realReferenceAcceptance": "NOT_RUN",
+  "sourceRows": 631,
+  "preparedRowsPerRun": 631,
+  "databaseRows": 1262,
+  "sequenceNowValue": 1262,
+  "originalAcademicYear": 113,
+  "normalizedSourceParity": "PASS",
+  "full17ColumnSourceJsonDbParity": "PASS",
+  "schemaProductionDdlParity": "PASS",
+  "numericBucketCount": 8,
+  "groupedNumericParity": "PASS",
+  "sourceSubtotalChecks": 1893,
+  "failedBulkRollback": "PASS",
+  "database": "IPWEB_STUDB_SUSPENSION_SOP_20261001",
+  "ledger": [
+    {
+      "label": "full-json",
+      "before": "0\t0\t-1",
+      "after": "0\t0\t-1",
+      "sourceRows": 631,
+      "preparedRows": 631
+    },
+    {
+      "label": "full-mssql",
+      "before": "0\t0\t-1",
+      "after": "631\t631\t630",
+      "sourceRows": 631,
+      "preparedRows": 631
+    },
+    {
+      "label": "second-mssql",
+      "before": "631\t631\t630",
+      "after": "1262\t1262\t1261",
+      "sourceRows": 631,
+      "preparedRows": 631
+    },
+    {
+      "label": "bulk-failure",
+      "before": "1262\t1262\t1261",
+      "after": "1262\t1262\t1261",
+      "sourceRows": 631,
+      "preparedRows": 0
+    }
+  ],
+  "schemaColumns": [
+    {
+      "name": "RPT_SEQ",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "sqlType": "nvarchar",
+      "maxLength": 24,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "EDU_SYSTEM_ID",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TOTAL_SUSPENSION_BY_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_ORIGINAL_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_OTHER_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "NOT_STUDY_ON_FIRST_SEMISTER_OF_NEXT_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_ORIGINAL_SAME_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_ORIGINAL_DIFF_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_OTHER_SAME_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_OTHER_DIFF_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "sqlType": "varchar",
+      "maxLength": 19,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    }
+  ],
+  "provenance": {
+    "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+    "/tmp/ipweb-studb-suspension-sop-20261001/normalized/學基庫-學生類-休學狀態追蹤-休學_全_-student-studb-suspension-status-14f8e18b24aa.normalized.xlsx": "43569dd512069e60bf82f2c06c36ba9bbecfcc41389aed7e4555da556b032d75",
+    "Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT.md": "7f842842da421a270e73fae35f9d3abe8aed6b484ce43151562bf75c699e0ded",
+    "/tmp/ipweb-studb-suspension-sop-20261001/reference-snapshot.json": "86187803ad2306e6740b1950a298010d309e7312957368f196229d64ba857476",
+    "src/cli/docs/student/report-migration/studb-suspension-status/simulated-education-system-reference.json": "d3a86d3142385ff97796695b206cdf4f162df05996e5b08ee17482b0b87ce6fe"
+  },
+  "groupedTotals": [
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG01",
+      "values": [
+        12,
+        136,
+        10,
+        14,
+        112,
+        8,
+        2,
+        0,
+        14
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG02",
+      "values": [
+        72,
+        1954,
+        192,
+        84,
+        1678,
+        142,
+        50,
+        14,
+        70
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG03",
+      "values": [
+        88,
+        7804,
+        1220,
+        1028,
+        5556,
+        798,
+        422,
+        100,
+        928
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG04",
+      "values": [
+        158,
+        10360,
+        3776,
+        288,
+        6296,
+        3754,
+        22,
+        216,
+        72
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG05",
+      "values": [
+        256,
+        65098,
+        12284,
+        9572,
+        43242,
+        11610,
+        674,
+        7674,
+        1898
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG06",
+      "values": [
+        186,
+        22590,
+        2758,
+        1146,
+        18686,
+        2656,
+        102,
+        624,
+        522
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG07",
+      "values": [
+        234,
+        22226,
+        5850,
+        748,
+        15628,
+        5784,
+        66,
+        486,
+        262
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG08",
+      "values": [
+        256,
+        33658,
+        10198,
+        1574,
+        21886,
+        10076,
+        122,
+        1192,
+        382
+      ]
+    }
+  ]
+}

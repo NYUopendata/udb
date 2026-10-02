@@ -1,0 +1,238 @@
+{
+  "suspend": {
+    "sourceAndTwoRuns": {
+      "sourceRows": 18986,
+      "rawNormalizedAll28TokensExact": true,
+      "rawSha256": "8be2fae2e609d2513c2b944b6bf69ec3b4867bf23242cb852d479d0fee50733f",
+      "normalizedSha256": "a220639c202e03ce65fd14313302347b4fad580c67ff609d972d156f78ac7598",
+      "dataChecksum": "4f140f0c3c84cb9becee773750995d13a249ae4f45cba5f51f1a8f516f2eb70e",
+      "sourceSchoolCoverage": 148,
+      "referenceSchoolCount": 150,
+      "missingSchools": [],
+      "beforeAfterWholeWritePlanExact": true,
+      "independentSourceAllFieldsExact": true,
+      "detailRows": 322762,
+      "universityRows": 25330,
+      "numericBuckets": {
+        "PERIOD-113-2|Normal|-|-": {
+          "rows": 18986,
+          "countSum": 1074862
+        },
+        "PERIOD-113-2|Suspend|N001|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 5482
+        },
+        "PERIOD-113-2|Suspend|N002|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 3489
+        },
+        "PERIOD-113-2|Suspend|N003|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 14079
+        },
+        "PERIOD-113-2|Suspend|N004|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 4341
+        },
+        "PERIOD-113-2|Suspend|N005|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 23129
+        },
+        "PERIOD-113-2|Suspend|N006|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 695
+        },
+        "PERIOD-113-2|Suspend|N007|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 2837
+        },
+        "PERIOD-113-2|Suspend|N008|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 2626
+        },
+        "PERIOD-113-2|Suspend|N009|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 3645
+        },
+        "PERIOD-113-2|Suspend|N010|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 8282
+        },
+        "PERIOD-113-2|Suspend|N011|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 1889
+        },
+        "PERIOD-113-2|Suspend|N012|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 4863
+        },
+        "PERIOD-113-2|Suspend|N013|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 1651
+        },
+        "PERIOD-113-2|Suspend|N014|StudentInitiatedSuspend": {
+          "rows": 18986,
+          "countSum": 2263
+        },
+        "PERIOD-113-2|Suspend|N015|UniversityOrderedSuspend": {
+          "rows": 18986,
+          "countSum": 58
+        },
+        "PERIOD-113-2|Suspend|N014|UniversityOrderedSuspend": {
+          "rows": 18986,
+          "countSum": 6478
+        }
+      },
+      "formalReferenceAcceptance": "NOT_RUN",
+      "database": "IPWEB_STAT_SUSPEND_ROLES_20261001",
+      "databaseTwoRunsAllColumnsExact": true,
+      "actualDdlDataTableModelAllColumnsExact": true,
+      "sequenceValue": 696184,
+      "continuousAllocatedKeysAndRptSeq": true
+    },
+    "negative": {
+      "database": "IPWEB_STAT_SUSPEND_ROLES_20261001",
+      "secondBulkConstraintActuallyFailed": true,
+      "firstBulkAndBothSequenceAllocationsRolledBack": true,
+      "duplicatePeriodIssues": 18986,
+      "duplicatePeriodNoPrepareOrCommit": true,
+      "wholeBothTablesAndSequenceExactlyUnchanged": true
+    }
+  },
+  "dropout": {
+    "sourceAndTwoRuns": {
+      "sourceRows": 38989,
+      "rawNormalizedAll28TokensExact": true,
+      "rawSha256": "8be2fae2e609d2513c2b944b6bf69ec3b4867bf23242cb852d479d0fee50733f",
+      "normalizedSha256": "d09e72433b6e138eccaad8c8f39d9e10d86eb027964a34e36545ecd3e1081b20",
+      "dataChecksum": "0a2b4a6b8894b190fb5ef54fff86b92b838e34660853d83efe0959592be791a9",
+      "sourceSchoolCoverage": 148,
+      "referenceSchoolCount": 150,
+      "missingSchools": [],
+      "beforeAfterWholeWritePlanExact": true,
+      "independentSourceAllFieldsExact": true,
+      "detailRows": 506857,
+      "universityRows": 39039,
+      "numericBuckets": {
+        "PERIOD-113-1|Normal|-|-": {
+          "rows": 19542,
+          "countSum": 1074862
+        },
+        "PERIOD-113-1|DropOut|L001|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 16489
+        },
+        "PERIOD-113-1|DropOut|L002|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 16
+        },
+        "PERIOD-113-1|DropOut|L003|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 39
+        },
+        "PERIOD-113-1|DropOut|L004|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 369
+        },
+        "PERIOD-113-1|DropOut|L005|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 426
+        },
+        "PERIOD-113-1|DropOut|L006|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 2323
+        },
+        "PERIOD-113-1|DropOut|L007|StudentInitiatedSuspend": {
+          "rows": 19542,
+          "countSum": 543
+        },
+        "PERIOD-113-1|DropOut|L008|UniversityOrderedSuspend": {
+          "rows": 19542,
+          "countSum": 4516
+        },
+        "PERIOD-113-1|DropOut|L009|UniversityOrderedSuspend": {
+          "rows": 19542,
+          "countSum": 250
+        },
+        "PERIOD-113-1|DropOut|L010|UniversityOrderedSuspend": {
+          "rows": 19542,
+          "countSum": 8952
+        },
+        "PERIOD-113-1|DropOut|L011|UniversityOrderedSuspend": {
+          "rows": 19542,
+          "countSum": 17114
+        },
+        "PERIOD-113-1|DropOut|L012|UniversityOrderedSuspend": {
+          "rows": 19542,
+          "countSum": 166
+        },
+        "PERIOD-113-2|Normal|-|-": {
+          "rows": 19447,
+          "countSum": 1074862
+        },
+        "PERIOD-113-2|DropOut|L001|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 7002
+        },
+        "PERIOD-113-2|DropOut|L002|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 15
+        },
+        "PERIOD-113-2|DropOut|L003|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 16
+        },
+        "PERIOD-113-2|DropOut|L004|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 271
+        },
+        "PERIOD-113-2|DropOut|L005|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 263
+        },
+        "PERIOD-113-2|DropOut|L006|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 1470
+        },
+        "PERIOD-113-2|DropOut|L007|StudentInitiatedSuspend": {
+          "rows": 19447,
+          "countSum": 366
+        },
+        "PERIOD-113-2|DropOut|L008|UniversityOrderedSuspend": {
+          "rows": 19447,
+          "countSum": 5179
+        },
+        "PERIOD-113-2|DropOut|L009|UniversityOrderedSuspend": {
+          "rows": 19447,
+          "countSum": 333
+        },
+        "PERIOD-113-2|DropOut|L010|UniversityOrderedSuspend": {
+          "rows": 19447,
+          "countSum": 7481
+        },
+        "PERIOD-113-2|DropOut|L011|UniversityOrderedSuspend": {
+          "rows": 19447,
+          "countSum": 9513
+        },
+        "PERIOD-113-2|DropOut|L012|UniversityOrderedSuspend": {
+          "rows": 19447,
+          "countSum": 287
+        }
+      },
+      "formalReferenceAcceptance": "NOT_RUN",
+      "database": "IPWEB_STAT_DROPOUT_ROLES_20261001",
+      "databaseTwoRunsAllColumnsExact": true,
+      "actualDdlDataTableModelAllColumnsExact": true,
+      "sequenceValue": 1091792,
+      "continuousAllocatedKeysAndRptSeq": true
+    },
+    "negative": {
+      "database": "IPWEB_STAT_DROPOUT_ROLES_20261001",
+      "secondBulkConstraintActuallyFailed": true,
+      "firstBulkAndBothSequenceAllocationsRolledBack": true,
+      "duplicatePeriodIssues": 19447,
+      "duplicatePeriodNoPrepareOrCommit": true,
+      "wholeBothTablesAndSequenceExactlyUnchanged": true
+    }
+  }
+}

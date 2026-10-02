@@ -1,0 +1,311 @@
+schema: ipweb.contract.v1
+id: student.stat_university_registration_rate_statistics.import
+kind: cli_import_contract
+display_key: student_stat_university_registration_rate_statistics_import
+metadata:
+  created_date: "2026-06-02"
+  version: "0.2.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentstatuniversity_registration_rate_statisticsimport
+  changelog:
+    - version: "0.2.0"
+      date: "2026-10-02"
+      category: architecture_conformance
+      change_set: registration_role_capacity_sequence_amendment
+      binding_ref: narratives/student-stat-university-registration-rate-statistics.md#2026-10-02-role-amendment-020
+    - version: "0.1.0"
+      date: "2026-06-02"
+      category: initial
+      change_set: initial_stat_university_registration_rate_statistics_import_contract
+      binding_ref: narratives/student-stat-university-registration-rate-statistics.md#version-010
+bindings:
+  narrative_ref: narratives/student-stat-university-registration-rate-statistics.md
+  sections:
+    context: narratives/student-stat-university-registration-rate-statistics.md#context-bindings
+    source: narratives/student-stat-university-registration-rate-statistics.md#source-bindings
+    normalization: narratives/student-stat-university-registration-rate-statistics.md#normalization-bindings
+    pipeline: narratives/student-stat-university-registration-rate-statistics.md#pipeline-bindings
+    persistence: narratives/student-stat-university-registration-rate-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-stat-university-registration-rate-statistics.md#acceptance-db-bindings
+    quality: narratives/student-stat-university-registration-rate-statistics.md#quality-bindings
+context:
+  report:
+    code: 學12-3
+    report_id: StatUniversityRegistrationRateStatistics
+    title_zh: 新生(含境外生)註冊率-以「校」統計
+    source_catalog_id: SRC-STAT-P3
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStatUniversityRegistrationRateStatistics.cs
+    target_insert_shape: legacy_direct_sql_insert_without_published_filter
+    features_policy: numeric_html_entity_decode_then_single_quote_escape
+    percent_rounding: round_away_from_zero_to_4_decimals_for_json_mssql_parity
+  target:
+    table: STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.md
+command:
+  executable: ipweb-import
+  verbs:
+    - student-stat-university-registration-rate-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: 學12-3
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx
+    sha256: bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1
+    size_bytes: 9103351
+    worksheet: 學12-3
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 新生註冊率(含境外生)
+        - 各校招生特色說明
+        - 核定總量招生名額
+        - 新生保留入學資格人數
+        - 實際註冊人數
+        - 境外新生實際註冊人數
+      optional_headers:
+        - 學期
+        - 設立別
+        - 學校類別
+        - 學校名稱
+        - 核定擴充新生招生名額
+    - shape: stat_p3_university_registration_rate_header_block
+      workflow_role: preprocessor_input_and_compatibility_only
+      title_row: 1
+      unit_row: 2
+      header_row: 3
+      data_start_row: 4
+      materialized_title_unit_width: 6
+      source_headers:
+        - 學年度
+        - 設立別
+        - 學校類別
+        - 學校名稱
+        - 新生註冊率(含境外生)
+        - 各學制招生特色說明
+        - 學校代號
+        - 核定總量招生名額
+        - 新生保留入學資格人數
+        - 實際註冊人數
+        - 境外新生實際註冊人數
+        - 核定擴充新生招生名額
+      observed_data_rows: 146
+normalization:
+  policy: python_preprocessor_flattened_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/excel/normalize_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shape: stat_p3_university_registration_rate_header_block
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 設立別
+      - 學校類別
+      - 學校名稱
+      - 新生註冊率(含境外生)
+      - 各校招生特色說明
+      - 學校代碼
+      - 核定總量招生名額
+      - 新生保留入學資格人數
+      - 實際註冊人數
+      - 境外新生實際註冊人數
+      - 核定擴充新生招生名額
+  compatibility_path:
+    policy: in_reader_header_alias_normalization_without_source_mutation
+    note: raw `學12-3` title/unit/header block ingestion remains implemented for fixture and regression use; SOP primary path is Python normalization followed by CLI import.
+  data_row_policy: preserve_all_rows_without_published_filter
+  derived_defaults:
+    semester:
+      value: "1"
+      reason: 學12-3 annual STAT source has no 學期 column; legacy resolves period by year plus fixed semester.
+    data_source:
+      value: STAT
+      reason: source workbook belongs to 統計處 `SRC-STAT-P3`.
+  header_aliases:
+    學校代號: 學校代碼
+    各學制招生特色說明: 各校招生特色說明
+    境外新生實際註冊人數: 境外新生實際註冊人數
+  source_invariants:
+    - id: no_published_filter
+      expression: workbook has no Published column; every valid source row remains eligible for persistence
+      failure_issue_code: none
+    - id: no_website_target
+      expression: target DDL has no WEB_SITE column; importer must not require or emit website values
+      failure_issue_code: UnexpectedHeader
+    - id: explicit_percent_rounding
+      expression: persisted REGISTER_PERCENT uses 4-decimal rounding to match legacy decimal parse plus SQL DECIMAL(10,4) storage
+      failure_issue_code: InvalidPercent
+    - id: numeric_entity_decode_only
+      expression: FEATURES follows legacy HtmlDecodeGenerateCorrectWord behavior and decodes numeric HTML entities without decoding named entities
+      failure_issue_code: FieldTooLong
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  rules:
+    period_key:
+      source: SYS_B_PERIOD lookup by year and semester
+      default_semester: "1"
+      connection_role: ulist
+      production_database: IP_114_PRODUCTION
+    university_key:
+      source: legacy university lookup by padded university id
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: fail_stop
+    header_guard:
+      rejected_headers:
+        - 日間/進修
+        - 學制
+      reason: reject `學12-2` school-level plus system-level shape drift when importing `學12-3`
+    target_defaults:
+      DATA_SOURCE: STAT
+      HAVE_DATA: Y
+      ACTIVE: N
+      TRX_USER_KEY: Robot
+      TRX_USER_SERIAL_KEY: 1
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  table: STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
+  key_generation:
+    UNIVERSITY_REGISTRATION_KEY:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      format: uppercase_hex_12
+    RPT_SEQ:
+      source: write_plan_zero_based_placeholder_or_database_identity_if_mssql_acceptance_is_enabled
+      verification_status: production_equivalent_acceptance_db_parity_verified
+  fixed_values:
+    UNIVERSITY_REGISTRATION_SERIAL_KEY: 1
+    DATA_SOURCE: STAT
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: shared_bootstrap_acceptance_db
+  closeout_state: production_equivalent_signoff_completed
+  production_equivalent_database: IPWEB_STAT_UNIVERSITY_REG_RATE_IT
+  university_key_prefix: UNI-
+  university_key_format_in_target_table: UNI-<UNIVERSITY_ID>
+  period_seed: 114/1=PERIOD-114-1
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed_with_uni_prefix
+      verification_query_or_assertion: shared bootstrap school-list seed resolves `146` distinct university keys, including `UNI-1085`
+    - object_name: SYS_B_PERIOD
+      object_role: period_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPeriodKeyResolvers.cs
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+      seed_source: bootstrap renderer period row 114/1 -> PERIOD-114-1
+      verification_query_or_assertion: period lookup succeeds for every persisted row and converges to `PERIOD-114-1`
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      verification_query_or_assertion: post-import `SEQ_RPT.NOW_VALUE=146` and generated `UNIVERSITY_REGISTRATION_KEY` values remain unique 12-char uppercase hex strings
+    - object_name: STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatUniversityRegistrationRateStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.md
+      seed_source: empty target table
+      verification_query_or_assertion: row count starts at `0` and ends at `146` with `RPT_SEQ=0..145`, `UNI-1085` rows=`1`, and full write-plan parity
+quality:
+  unit_tests: 8
+  integration_tests_reader: 2
+  functional_tests: 5
+  python_normalization_tests: 1
+  build: solution_passed
+  acceptance_status: production_equivalent_passed
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: preserve_valid_value_query_predicate_row_order_transaction_except_explicit_role_amendment
+
+role_amendment:
+  rules: original_source_grain_parse_lookup_filter_private_report_parser
+  shape: legitimate_identity_one_accepted_source_row_to_one_target_row
+  prepare: already_typed_values_technical_keys_audit_single_write_plan
+  query: report_owned_readonly_period_dto_queryservice_original_single_or_default_no_added_filter
+  count_capacity: nonnegative_int32_including_original_integer_decimal_forms_or_structured_InvalidCount
+  percent_capacity: original_2_or_4_decimal_away_from_zero_then_decimal_10_4_capacity_or_structured_InvalidPercent
+  features: original_numeric_entity_only_decode_named_literal_quote_doubling_then_persisted_length_validation
+  rpt_seq: wide_integer_allocated_hex_key_minus_one_then_checked_nonnegative_int32_transactional
+  sequence_readiness: NOW_VALUE_greater_than_every_existing_target_MAX_RPT_SEQ_no_automatic_repair
+  schema: retain_existing_nullable_FIELDS_and_foreign_count_policy
+  target_text: exact_original_no_NFKC_required_by_current_before_all_fields
+  formal_references: NOT_RUN_source_derived_acceptance_only

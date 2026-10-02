@@ -1,0 +1,65 @@
+{
+  "cliTotal": 1447,
+  "cliProjects": {
+    "Functional": 195,
+    "Analyzer": 9,
+    "Architecture": 37,
+    "Unit": 1156,
+    "Integration": 50
+  },
+  "python": 162,
+  "focusedUnit": 86,
+  "focusedIntegration": 16,
+  "oracleAdversarial": 5,
+  "formalCompiledCases": 64,
+  "formalAssertionRed": 46,
+  "controls": 18,
+  "essentialBuild": {
+    "errors": 0,
+    "warnings": 63,
+    "note": "62 existing warnings plus one new xUnit2031 fixed with predicate Assert.Single before fullgreen"
+  },
+  "fullBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "formalLegacy": "NOT_RUN_Linux_MSWebApplicationtargets_scope_COE",
+  "logs": [
+    {
+      "file": "/tmp/student-foreign-role-20261002/formal-red.log",
+      "sha256": "9a3eda7c4d53a0886dc98cd682bab2b66980ed518d210ea849f033d3ec1d4793"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/focused-green.log",
+      "sha256": "46307997173a861b71393755a18d0352b922a2c8f28597e38d1f244aa433fd43"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/integration-green.log",
+      "sha256": "e73a3b0e45db04bc68393e79151866702b68a359fee9088fd28adbf4971d6525"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/essential-build.log",
+      "sha256": "8637b1f20f01a9ab140335ccb61af03f0d04fd76990885cf6f4a8e68afb6bf55"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/full-cli.log",
+      "sha256": "c39948861b60533c9c4d54c21a0c64425315da0e9bfa944c4bd001c1a6dda827"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/full-python.log",
+      "sha256": "570fca563019e877681d4a1c6f782d4e17b4792d10a97d8a08f680ddd390a9df"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/full-build.log",
+      "sha256": "2f97993b424908efa211ea9cf40d0008ee1a07d96cf8e4d2b432e65eb30ee0c8"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/oracle-adversarial-before.log",
+      "sha256": "4857d07604f62258d1362da23ff341bcc03c802d2c281a5aa832177f330fc977"
+    },
+    {
+      "file": "/tmp/student-foreign-role-20261002/roslyn-scan.log",
+      "sha256": "1c3d5a2e92fd4e16db95da4bbaf2d951a22ae37b91132ecaf6d8b9d53a15c3f7"
+    }
+  ]
+}

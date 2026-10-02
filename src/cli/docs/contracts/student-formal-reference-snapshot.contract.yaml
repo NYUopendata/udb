@@ -1,0 +1,29 @@
+schema: ipweb.contract.v1
+id: student.formal_reference_snapshot
+metadata:
+  version: 0.2.0
+  status: implemented_pending_source_replay
+purpose: Build a fresh isolated acceptance database from read-only formal reference snapshots.
+scope:
+  reference_tables: [SYS_B_UNIVERSITY, SYS_B_PERIOD, SYS_RPT_MST, SSYS_COMBOBOX_LIST, SYS_SYSTEM_DET, SYS_HEIP_EDU_SYSTEM, OPENDATA_B_SBRD_UNIVERSITY_MTL]
+  sequence: SYS_SEQ schema only; local SEQ_RPT starts at zero
+  targets: Explicit target_report_raw_table dependencies from student contracts; schema only
+requirements:
+  - Production operations are SELECT only; credentials are read from stdin and never emitted.
+  - Preserve reference rows and duplicates; do not manufacture keys or silently deduplicate.
+  - STUDB acceptance oracles may project repeated identical name-to-trimmed-code mappings, but must reject a name mapping to different codes. Raw snapshots retain every row.
+  - Preserve varchar and char as original codepage bytes, including trailing spaces; Unicode values remain Unicode.
+  - SYS_B_PERIOD comes from IP_114_PRODUCTION; other objects come from HEIP_114_PRODUCTION.
+  - Capture ordered columns, SQL types, nullability, collation, defaults, and primary keys.
+  - Preserve non-primary unique indexes including their key order and filter.
+  - Preserve identity seed and increment; reference identity values are copied explicitly, target identity positions are never copied.
+  - Reject computed, foreign keys, checks, or target triggers rather than omit constraints silently.
+  - Reference tables are immutable lookup snapshots; record but do not install production change-notification triggers. They are not production replicas.
+  - OPENDATA_B_SBRD_UNIVERSITY_MTL is captured as a local projection table with all original columns and rows, not as a production view implementation.
+  - Output SQL must reject any existing destination database and require an IPWEB_STUDENT_REAL_ prefix.
+  - No target report data or production sequence values are exported.
+  - Artifacts are local restricted files; a snapshot is not complete formal source acceptance.
+acceptance:
+  - Credential-safe failure output and SQL literal escaping tests pass.
+  - Container schema and all seeded reference rows match captured source snapshot.
+  - Real workbook replay, coverage, repeated import and rollback gates remain separate.

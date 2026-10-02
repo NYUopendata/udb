@@ -1,0 +1,242 @@
+{
+  "sourceRows": 631,
+  "rowsPerRun": 631,
+  "dbRows": 1262,
+  "lexical": "PASS",
+  "sourcePins": "PASS",
+  "sourceYear": "PASS",
+  "phases": [
+    {
+      "phase": "before",
+      "wholeJson": "PASS",
+      "all17DbFields": "PASS",
+      "schema": "PASS",
+      "sequence": "PASS"
+    },
+    {
+      "phase": "after",
+      "wholeJson": "PASS",
+      "all17DbFields": "PASS",
+      "schema": "PASS",
+      "sequence": "PASS"
+    }
+  ],
+  "numericBuckets": 8,
+  "sourceSubtotalChecks": 1893,
+  "numericTotals": [
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG01",
+      "values": [
+        6,
+        68,
+        5,
+        7,
+        56,
+        4,
+        1,
+        0,
+        7
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG02",
+      "values": [
+        36,
+        977,
+        96,
+        42,
+        839,
+        71,
+        25,
+        7,
+        35
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG03",
+      "values": [
+        44,
+        3902,
+        610,
+        514,
+        2778,
+        399,
+        211,
+        50,
+        464
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG04",
+      "values": [
+        79,
+        5180,
+        1888,
+        144,
+        3148,
+        1877,
+        11,
+        108,
+        36
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG05",
+      "values": [
+        128,
+        32549,
+        6142,
+        4786,
+        21621,
+        5805,
+        337,
+        3837,
+        949
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG06",
+      "values": [
+        93,
+        11295,
+        1379,
+        573,
+        9343,
+        1328,
+        51,
+        312,
+        261
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG07",
+      "values": [
+        117,
+        11113,
+        2925,
+        374,
+        7814,
+        2892,
+        33,
+        243,
+        131
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG08",
+      "values": [
+        128,
+        16829,
+        5099,
+        787,
+        10943,
+        5038,
+        61,
+        596,
+        191
+      ]
+    }
+  ],
+  "referenceMode": "authorized-simulated",
+  "formalReferences": "NOT_RUN",
+  "database": "IPWEB_STUDB_SUSPENSION_ROLES_20261002",
+  "workdir": "/tmp/student-studb-suspension-role-20261002",
+  "afterSnapshots": {
+    "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+    "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+    "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+  },
+  "negatives": {
+    "negativeCases": [
+      {
+        "case": "actualBulkFailure",
+        "error": null,
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+        }
+      },
+      {
+        "case": "missingSchool",
+        "error": "UniversityKeyNotFound",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+        }
+      },
+      {
+        "case": "unavailableEducation",
+        "error": "ReferenceLookupUnavailable",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+        }
+      },
+      {
+        "case": "actualLateSequenceOverflow",
+        "error": "UnexpectedImportError",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "c637157e7e695ebafdf361b77d3e15596cedbe95d6a38f8cdaf2eded1f3e3d32"
+        }
+      },
+      {
+        "case": "invalidCliYear",
+        "error": "InvalidYear",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+        }
+      },
+      {
+        "case": "lateInvalidInteger",
+        "error": "InvalidInteger",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+        }
+      },
+      {
+        "case": "lateShapeCapacity",
+        "error": "FieldTooLong",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "bd5231d0bb7f7b39652a3cc09e499bf1f3763bec213cfd38c2aeb413873ca24e",
+          "schema": "0ec1fe260e19ea52f94ac66b179e10a23241a787ed81cdca2b30ba159b7ad0fe",
+          "sequence": "3114d58330ba34c40b75543f2670f96c0ea2c580e69175e0cd46f0fa3950e8ed"
+        }
+      }
+    ],
+    "missingDegreeEmptyCompatibility": "PASS",
+    "referenceRowsAndSchemaRestored": true
+  },
+  "reference": {
+    "schools": 149,
+    "educationSystems": 8,
+    "schoolHash": "b6d9eadf310f191f40fe115aee2775e9e3cfc0be186b40795c64e93e5cbb5092",
+    "educationHash": "73976397ebb5bc3814abdf6ece0fa4d76921c429521e44205371d1ac52449cb8",
+    "mode": "source-derived schools and explicitly authorized simulated HEIP",
+    "formal": "NOT_RUN"
+  },
+  "sequenceReadiness": "NOW1262>MAX1261; wide minus one checked; no runtime MAXrepair"
+}

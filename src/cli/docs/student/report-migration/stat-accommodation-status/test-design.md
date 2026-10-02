@@ -1,0 +1,15 @@
+# QA packet
+
+Version: 0.1.0；2026-10-01。
+
+GWT：給定STAT校8及校9有效來源與profilemetadata，當依序解析lookup，則每campus/county來源保留一列、GradeN/1與所有numeric維持legacy、一個plan單次commit；任何前置失敗零commit。
+
+AAA observable cases：1source→1ruled→1target；sameUniversity不同County兩列不丟；多profile保留grade及順序；parens/thousands/integraldecimal accepted、fractional/overflow/non-numeric0而其他欄正常；percent66.7不除100、percent sign text0、targetround4；county名稱remove digits/-、查無empty、SQL不可用source/field issue；master無keyfailstop；missing/duplicate headers、empty source、非法Grade/Semester及mixedyearsemester failstop；source329／JSON329／DB329→second658 fullordered numeric/keys/schema21。
+
+Technicalguards：七角色泛型binding、public入口委派Seed、Apply不建target、Shape不parse、不Dapper、QueryService readonlyDTO與parameterized unsorted first key；schema是production21欄。QA先review；CITY reference缺口實際data acceptance不能宣稱通過。
+
+Review：closeout_review條件通過，persisted percent與verification-only ratio公式矛盾已修；explicitsemester1決策补兩份正式flatsource全329列114/1與raw17欄fullprojectionproof。要求worksheet校8尾端空白、負值／round4中點、mixedprofile任一lookupfailzeroCommit，已納入cases（integrationcase於filled前建立）。
+
+2026-10-01 reference amendment：使用者已授權CITY／GIVE_GEGREE模擬。既有bootstrap shared-contract seed rows可配置，不需修改shared runtime。住宿本批fixture僅CITY、SIMCITY前綴；學位留待對應slice逆向確認後建立。驗收oracle須獨立由source與fixture推導，驗證DB reference snapshot等於fixture、真實raw→normalized所有cell、21欄逐列、七數量與percentage／schema／sequence；referenceMode simulated、realReferenceAcceptance NOT_RUN。未來正式SQL只能在新庫rebuild/replay，保留原始/normalized檔案及hash，actualreference比對，不直接把SIMCITY資料搬進正式库。
+
+目前reference狀態以0.2 amendment為準：使用者已授權simulatedCITY，完整source驗收可執行；舊缺口/pending說明為amendment前歷史，正式reference仍NOT_RUN。

@@ -1,0 +1,37 @@
+{
+  "schema": "ipweb.student.normalized-sheet.v1",
+  "configId": "student-studb-student-statistics",
+  "generatedUtc": "2026-10-01T20:45:20.790740+00:00",
+  "sourcePath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx",
+  "sourceSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "sourceSheet": "114在學生",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 148,
+  "sourceDataChecksum": "c79542fa7db014e22774817e7beab9f9cfbce40a3b1ca1ebb45caf14b75e33e3",
+  "outputPath": "/tmp/student-studb-student-role-20261002/normalized/學基庫-學生類-在學生統計-114在學生-student-studb-student-statistics-c79542fa7db0.normalized.xlsx",
+  "outputSha256": "4dc5f3e692449fe5aca43936b8a5e8a5cf976a0d8f95be9e3676fecc1ac21039",
+  "outputFileNamePrefix": "學基庫-學生類",
+  "outputReportName": "在學生統計",
+  "headers": [
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "博士班",
+    "碩士班(日間)",
+    "碩士在職專班",
+    "學士班(日間)",
+    "學士班(進修)",
+    "二專(日間)",
+    "二專(進修)",
+    "五專"
+  ],
+  "dataRowCount": 147,
+  "dataChecksum": "c79542fa7db014e22774817e7beab9f9cfbce40a3b1ca1ebb45caf14b75e33e3",
+  "expectedDataChecksum": "c79542fa7db014e22774817e7beab9f9cfbce40a3b1ca1ebb45caf14b75e33e3",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": []
+}

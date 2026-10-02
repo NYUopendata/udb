@@ -1,0 +1,27 @@
+{
+  "buildErrors": 0,
+  "cliTests": {
+    "unit": 428,
+    "integration": 44,
+    "functional": 183,
+    "architecture": 11,
+    "total": 666,
+    "failed": 0
+  },
+  "pythonTests": {
+    "total": 78,
+    "failed": 0
+  },
+  "unitRed": 17,
+  "integrationRed": 3,
+  "functionalRed": 4,
+  "oracleRed": 5,
+  "architectureChecks": 9,
+  "validationRoot": "/tmp/ipweb-foreign-conformance-validation",
+  "localSettingsExcluded": true,
+  "analyzerTests": {
+    "total": 9,
+    "failed": 0
+  },
+  "totalDotnetTestsIncludingAnalyzer": 675
+}

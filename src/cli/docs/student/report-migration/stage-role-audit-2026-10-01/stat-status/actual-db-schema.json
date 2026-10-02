@@ -1,0 +1,654 @@
+{
+  "suspend": {
+    "detail": [
+      {
+        "name": "RPT_SEQ",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "SUSPEND_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "SUSPEND_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "sqlType": "varchar",
+        "maxLength": 100,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "LEVEL",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DNS",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TERM",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "FACTOR",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "GENDER",
+        "sqlType": "varchar",
+        "maxLength": 40,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "COUNT",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "HAVE_DATA",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "sqlType": "varchar",
+        "maxLength": 19,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "CLASS",
+        "sqlType": "nvarchar",
+        "maxLength": 400,
+        "precision": 0,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "IDENTITY_STATUS",
+        "sqlType": "nvarchar",
+        "maxLength": 24,
+        "precision": 0,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "SUSPEND_STATUS",
+        "sqlType": "varchar",
+        "maxLength": 35,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      }
+    ],
+    "university": [
+      {
+        "name": "RPT_SEQ",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "SUSPEND_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "SUSPEND_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "LEVEL",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DNS",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TERM",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "FACTOR",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "IDENTITY_STATUS",
+        "sqlType": "nvarchar",
+        "maxLength": 24,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "GENDER",
+        "sqlType": "varchar",
+        "maxLength": 40,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "COUNT",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "HAVE_DATA",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "sqlType": "varchar",
+        "maxLength": 19,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "SUSPEND_STATUS",
+        "sqlType": "varchar",
+        "maxLength": 35,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      }
+    ]
+  },
+  "dropout": {
+    "detail": [
+      {
+        "name": "RPT_SEQ",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DROP_OUT_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DROP_OUT_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "sqlType": "varchar",
+        "maxLength": 100,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "LEVEL",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DNS",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "FACTOR",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "GENDER",
+        "sqlType": "varchar",
+        "maxLength": 40,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "COUNT",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "HAVE_DATA",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "sqlType": "varchar",
+        "maxLength": 19,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "CLASS",
+        "sqlType": "nvarchar",
+        "maxLength": 400,
+        "precision": 0,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "IDENTITY_STATUS",
+        "sqlType": "nvarchar",
+        "maxLength": 24,
+        "precision": 0,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "DROPOUT_STATUS",
+        "sqlType": "varchar",
+        "maxLength": 35,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      }
+    ],
+    "university": [
+      {
+        "name": "RPT_SEQ",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DROP_OUT_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DROP_OUT_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "LEVEL",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DNS",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "FACTOR",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "IDENTITY_STATUS",
+        "sqlType": "nvarchar",
+        "maxLength": 24,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "GENDER",
+        "sqlType": "varchar",
+        "maxLength": 40,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "COUNT",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": true
+      },
+      {
+        "name": "HAVE_DATA",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "sqlType": "varchar",
+        "maxLength": 1,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "sqlType": "varchar",
+        "maxLength": 19,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sqlType": "varchar",
+        "maxLength": 12,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sqlType": "int",
+        "maxLength": 4,
+        "precision": 10,
+        "scale": 0,
+        "nullable": false
+      },
+      {
+        "name": "DROPOUT_STATUS",
+        "sqlType": "varchar",
+        "maxLength": 35,
+        "precision": 0,
+        "scale": 0,
+        "nullable": false
+      }
+    ]
+  }
+}

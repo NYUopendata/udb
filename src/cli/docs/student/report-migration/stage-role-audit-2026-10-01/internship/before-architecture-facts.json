@@ -1,0 +1,363 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "0b4eabeb330ad4cd4316ac11989a461118f202e7",
+  "rawGraphSha256": "a72112fb6c052144425df42308f7106a0d705022b3491892a6cc3dfee1e0dd4c",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 467,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 6,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 10,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 32,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 72,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionEquityCount",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.IEduSystemResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.AccountingDepartmentPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.CreateDeterministicId(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.EducationMinistryPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.HigherEducationPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.InferDataSource(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.NormalizeDepartmentId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.NormalizeDepartmentName(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.NormalizeEducationSystemName(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.NormalizeIndustry(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.NormalizeRequired(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionField,System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.NormalizeUniversityId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.ParseCount(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionField)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.ParseEquityCounts(IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionRawRow,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.ParseYear(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.StableToken(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.StatisticsDepartmentPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser.TechnicalCollegePattern"
+          ],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser"
+          ]
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 204,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 224,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionWritePlanEquityRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionWritePlanInstitutionRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 288,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+          "line": 313,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "ab82def913614bda2d4e191352ad062e0031dd6defd6166dd3aedfd94ff69b9c"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 10,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 32,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 72,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationPeriodHour",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationPeriodStatCount",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.IEduSystemResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.AccountingDepartmentPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.CreateDeterministicId(System.String,System.String,System.String,System.String,System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.EducationMinistryPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.HigherEducationPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.InferDataSource(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.NormalizeDepartmentId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.NormalizeDepartmentName(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.NormalizeEducationSystemName(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.NormalizeRequired(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationField,System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.NormalizeUniversityId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.ParseCount(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationField)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.ParsePeriodHours(IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationRawRow,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.ParsePeriodStats(IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationRawRow,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.ParseTotalHour(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationField)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.ParseYear(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.StableToken(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.StatisticsDepartmentPattern",
+            "M:IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser.TechnicalCollegePattern"
+          ],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser"
+          ]
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 206,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 226,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWritePlanHourRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWritePlanSituationRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWritePlanStatRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 304,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+          "line": 329,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "4a4007b9dc66767e026874919b83cf2a16c5ee0d7d5d2b9a8a794221b3b56045"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict.",
+  "scope": "Whole scan global counts retained; pipeline nodes scoped to these two internship families. Full graph is pinned by rawGraphSha256.",
+  "scopedPipelineCount": 2
+}

@@ -1,0 +1,98 @@
+# School Report Migration Handoff
+
+Document metadata:
+- Version: 0.6.0
+- Status: active
+- Last updated: 2026-05-21
+- Owner: School report CLI migration
+- Branch: `migration/student-report-migration`
+- Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
+- Base: `github1/master` at `ea9334d91`
+- Changelog:
+  - 0.6.0 / 2026-05-21: Moved the school17 handoff to `school/report-migration/`; student-only handoff remains under `student/report-migration/`.
+  - 0.5.0 / 2026-05-21: Added the implemented shared acceptance DB bootstrap renderer and the 校17 renderer validation path.
+  - 0.4.0 / 2026-05-20: Added shared acceptance DB bootstrap follow-up and evidence tier notes from the school17 pilot review.
+  - 0.3.0 / 2026-05-20: Closed school17 container MSSQL acceptance, added the verifier, and removed the last pending gate from the pilot slice.
+  - 0.2.0 / 2026-05-20: Backfilled the school rollout checklist and 校17 SOP review/test-plan artifacts; remaining school gate is now isolated to container MSSQL acceptance.
+  - 0.1.0 / 2026-05-19: Recorded the separate branch/worktree handoff for student report migration.
+
+## Current State
+
+School migration 已從乾淨的 `github1/master` 建立獨立工作樹。分支名稱仍保留最初的 `migration/student-report-migration` 歷史名稱，但本 packet 的文件分類與內容歸屬為 school / 課程網。
+
+目前已依使用者指定完成第一個校務/課程網 slice：校17 teacher teaching ratio CLI migration，並補齊 shared SOP 所需的 school rollout checklist、contract review、test plan、schema guard 與 container MSSQL acceptance。既有 `ImportExcel` 行為未修改。
+
+## Worktree
+
+使用此工作目錄繼續 school 線：
+
+```bash
+cd /home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration
+git status --short --branch
+```
+
+預期分支：
+
+```text
+migration/student-report-migration...github1/master
+```
+
+## Initial Evidence
+
+第一輪已確認的主要來源：
+- `ImportExcel/OpenData/School/*.cs`：school WinForms 匯入入口。
+- `ImportExcel/OpenDataInputModel/School/StatTeacherCourseRatios`：校17 input model、command、DTO 與 read model。
+- `ImportExcel/Procedure.cs`：school / course-network 表冊代碼常數。
+- `src/cli/docs`：既有 accounting CLI 文件慣例，可作為 school 文件結構參考。
+
+## Gate
+
+School 表冊進入 CLI migration 前，至少需要完成：
+- legacy form pipeline 反查。
+- 目標資料表與 business key 確認。
+- source workbook 樣本確認。
+- header flattening / normalization 規則確認。
+- dry-run 或 normalized output 驗證。
+- persistence 等價驗證；若涉及資料庫寫入，需有 container 或正式測試庫證據。
+
+## Completed Slice
+
+校17 teacher teaching ratio：
+- Rollout checklist：`src/cli/docs/school/report-migration/school-migration-checklist.yaml`
+- Review packet：`src/cli/docs/school/report-migration/school-teacher-teaching-ratio-migration-contract-review.md`
+- Test plan：`src/cli/docs/school/report-migration/school-teacher-teaching-ratio-test-plan.md`
+- Command：`teacher-teaching-ratio import`
+- Contract：`src/cli/docs/contracts/school-teacher-teaching-ratio.contract.yaml`
+- Persistence contract：`src/cli/docs/contracts/school-teacher-teaching-ratio-persistence.contract.yaml`
+- Detail doc：`src/cli/docs/school/report-migration/school-teacher-teaching-ratio.md`
+- Source acceptance file：`/home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx`
+- Container closeout：重用 `accounting-import-mssql` 容器，isolated DB `IPWEB_SCHOOL17_ACCEPTANCE_IT`
+- Temp fixture：`/tmp/ipweb-school17-mssql-acceptance/school17-legacy-equivalent.xlsx`
+- Temp config：`/tmp/ipweb-school17-mssql-acceptance/appsettings.local.json`
+- JSON replay artifact：`/tmp/ipweb-school17-mssql-acceptance/school17-generated-artifact.json`
+- MSSQL outcome：`/tmp/ipweb-school17-mssql-acceptance/school17-mssql-outcome.json`
+- Verifier：`src/cli/tools/verify_teacher_teaching_ratio_mssql_acceptance.py`
+- Verification output：`/tmp/ipweb-school17-mssql-acceptance/school17-mssql-verification.json`
+
+校17 closeout notes：
+- 本次 runtime 沒有看到先前記錄的 mounted 11410 156 原始檔，因此 persistence gate 使用從既有 156 JSON write-plan materialize 的等價 legacy workbook。
+- 156 多列表頭 normalization 證據仍以 `/tmp/ipweb-school17-acceptance/school17-artifact.json` 為權威；DB parity gate 已於 container 中關閉。
+- `school-migration-checklist` 已將 校17 標記為 `CLI_DONE`；目前沒有額外的 school17 remaining gate。
+- Evidence tier：目前為 Tier B（source copy replay artifact -> DB）。若 mounted 11410 原始檔重新可得，可升級為 Tier A direct source-to-DB verification。
+- Shared bootstrap tooling：已新增 `src/cli/tools/bootstrap_acceptance_db.py`，可依 shared contract 與 slice contract 產生 MSSQL bootstrap SQL bundle；university seed parser 已抽為 `src/cli/tools/acceptance_db/university_seed.py`。
+- Baseline DB objects：shared baseline 規劃包含 `SYS_B_UNIVERSITY`、`SYS_B_PERIOD`、`SYS_SEQ`、`SSYS_COMBOBOX_LIST`、`OPENDATA_B_SBRD_UNIVERSITY_MTL`、`SYS_SYSTEM_DET`；但每個 slice 仍要分開記錄 actual call-site dependencies。
+
+本輪已跑綠的 shared-SOP closeout 驗證：
+- `TeacherTeachingRatio` functional tests：6 passed。
+- `TeacherTeachingRatio` unit tests：7 passed。
+- `src/cli/IPWeb.AccountingImport.slnx`：Unit 114、Functional 51、Architecture 8、Integration 4、Analyzer 9 全部通過。
+
+Shared bootstrap renderer validation：
+- `python3 -m py_compile src/cli/tools/bootstrap_acceptance_db.py src/cli/tools/acceptance_db/university_seed.py docker/accounting-import-mssql/scripts/generate-university-seed.py`
+- 使用 `/tmp/ipweb-school17-acceptance` 與 periods `113/2=PERIOD-113-2`、`114/1=PERIOD-114-1` 產生校17 bootstrap SQL bundle，確認 shared baseline objects、兩張 target tables、period seed、`SYS_SYSTEM_DET` seed 與 `SEQ_RPT` 均出現在生成 artifact。
+- accounting seed wrapper 已改用 shared university seed module，並以同一 source dir 驗證 selected row count 與 report 一致。
+- 2026-05-21 已用 shared renderer 重建 `IPWEB_SCHOOL17_ACCEPTANCE_IT` 並重跑校17 MSSQL acceptance；校17需使用 `acceptance_db.university_key_prefix: UNI-`，最終 verifier 結果為 primary `146/146`、detail `584/584`、numeric sums matched、`mismatches = []`。
+
+## Do Not Mix
+
+不要把 accounting branch 的未提交檔案搬進此 worktree。若需要重用 accounting CLI runtime pattern，應以文件或已合併的 `github1/master` 內容為準，必要時再明確 cherry-pick 或重建。

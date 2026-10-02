@@ -1,0 +1,172 @@
+{
+  "sourceBaseRevision": "44f081a2e422bdf3d8824713e19d6d691f02af1e",
+  "worktreeIdentity": "sourceSha256 pins the uncommitted source snapshot",
+  "mainSnapshotRevision": "5721e860781df84e69cd148a3e68ab864658c24d",
+  "rawGraphSha256": "31e2396075287afa93c43933bbccb2db982bfaf6c0e8988bc762d257b56f8550",
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "checks": {
+    "county_preserves_unfiltered_unsorted_name_lookup": true,
+    "report_master_preserves_unsorted_first_key": true,
+    "no_semantic_errors": true,
+    "importer_delegates_to_seed": true,
+    "rules_do_not_construct_target_rows": true,
+    "shape_constructs_target_rows": true,
+    "shape_does_not_parse_numeric": true,
+    "rules_use_query_port": true,
+    "stages_do_not_execute_dapper": true,
+    "no_cross_role_public_business_helper": true
+  },
+  "verdict": "PASS",
+  "importer": {
+    "importer": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusImporter",
+    "entryMethod": "M:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusImporter.Import(IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest)",
+    "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusImporter.cs",
+    "line": 11,
+    "expectedPipelines": [
+      "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline"
+    ],
+    "candidateMapping": "constructor-wiring",
+    "executorPathFound": true,
+    "executorPaths": [
+      [
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusImporter.Import(IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest)",
+          "target": "M:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusImporter.cs",
+          "line": 11,
+          "deferred": false,
+          "receiverType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+          "stageTraceLabel": null,
+          "definitionArgument": null
+        },
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest)",
+          "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+          "line": 34,
+          "deferred": false,
+          "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+          "stageTraceLabel": null,
+          "definitionArgument": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition"
+        }
+      ]
+    ],
+    "activePipelineTypes": [
+      "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline"
+    ],
+    "configuredRoleCount": 7,
+    "resolvedExecutorDefinitions": [
+      "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition"
+    ],
+    "roles": [
+      "ReadSource",
+      "Validate",
+      "ApplyBusinessRules",
+      "ShapeTarget",
+      "PrepareWrite",
+      "Commit",
+      "ProjectResult"
+    ],
+    "roleBindings": [
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "ReadSource",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusReadSourceStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 22
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "Validate",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusValidateStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook>",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 23
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "ApplyBusinessRules",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusApplyBusinessRulesStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource>",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 24
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "ShapeTarget",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusShapeTargetStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow>",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 25
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "PrepareWrite",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusPrepareWriteStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow>",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 26
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "Commit",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusCommitStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 27
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline.Definition",
+        "role": "ProjectResult",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusProjectResultStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportOutcome",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+        "line": 28
+      }
+    ],
+    "directRoleBypasses": [],
+    "manualTraceSites": [],
+    "rules": []
+  },
+  "snapshotCounts": {
+    "student": {
+      "importerCount": 34,
+      "executorPathCount": 34,
+      "configuredRoleBindings": 238,
+      "flaggedImporterCount": 0
+    },
+    "main": {
+      "importerCount": 11,
+      "executorPathCount": 11,
+      "configuredRoleBindings": 77,
+      "flaggedImporterCount": 0
+    }
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusImporter.cs": "4ee55444fbd34db8541672ceefdc13e3786ca5b4a837380b8b879c9f395ad632",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs": "b8f78bdb12e01bee823fd7f47cea778152aa6f6ae508c3dfb0826425661efd3b",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs": "de8db6ac343f956827e33e215e77022b7cf6c95faae28129ff28a2680f764669",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipelineSupport.cs": "2c6ddb2d09e7b904dafe5e3166c6bb9696bc554e97b01e0839384a919051b02f",
+    "src/cli/src/IPWeb.AccountingImport.Contracts/Student/StatAccommodationStatusContracts.cs": "da0e930d3e54657bd284bbf300a02d461ddde0c13f94e6f056fd145725ad6567",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatAccommodationStatusReferenceQueryService.cs": "e9ebacbc6785be31b813a905788f79f1c32dcb5332c67b256e9fbb537251f95a"
+  },
+  "limitations": "Resolved calls/constructors and definition bindings; interface runtime dispatch and per-stage business semantics require tests/review. Other slices are not newly role-reviewed."
+}

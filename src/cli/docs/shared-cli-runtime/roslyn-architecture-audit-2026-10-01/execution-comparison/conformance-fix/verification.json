@@ -1,0 +1,34 @@
+{
+  "cliTests": {
+    "passed": 561,
+    "failed": 0,
+    "projectPassedCounts": {
+      "IntegrationTests": 33,
+      "FunctionalTests": 167,
+      "UnitTests": 341,
+      "AnalyzerTests": 9,
+      "ArchitectureTests": 11
+    }
+  },
+  "build": "PASS",
+  "redFirst": {
+    "cases": 3,
+    "reason": "ApplyBusinessRules returned expanded rows instead of one ruled row"
+  },
+  "runtimeTrace": {
+    "sourceRows": 3,
+    "ApplyBusinessRules": [
+      3,
+      3
+    ],
+    "ShapeTarget": [
+      3,
+      33
+    ],
+    "CommitCount": 1
+  },
+  "validationEnvironment": "clean source copy excluding appsettings*.local.json; originals unchanged",
+  "liveDatabaseReplay": true,
+  "databaseReplayScope": "new isolated local acceptance DB",
+  "acceptanceFactsRef": "../../../../student/report-migration/stat-foreign-student-statistics/acceptance-facts-2026-10-01.json"
+}

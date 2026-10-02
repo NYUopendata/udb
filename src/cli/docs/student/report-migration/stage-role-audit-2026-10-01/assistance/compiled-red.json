@@ -1,0 +1,105 @@
+{
+  "compiledCases": 19,
+  "assertionFailures": 13,
+  "controls": 6,
+  "skipped": 0,
+  "trx": "/tmp/student-assistance-role-20261002/red-results/formal-assert-red.trx",
+  "trxSha256": "281a0dbbfbe896a9fe28b6730d502cc942099d52a9fad36d7511409470ed0f17",
+  "cases": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 4294967295)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Valid_allocated_key_uses_original_global_key_minus_one(key: 2147483648, sequence: 2147483647)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Period_business_validation_belongs_to_Rules_before_queries(year: \"0\", semester: \"1\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: A valid year and semester are required.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass0_0.<Period_business_validation_belongs_to_Rules_before_queries>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 20\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Late_sequence_overflow_materializes_before_first_Bulk",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 0)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Valid_allocated_key_uses_original_global_key_minus_one(key: 101, sequence: 100)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Valid_allocated_key_uses_original_global_key_minus_one(key: 1, sequence: 0)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Period_business_validation_belongs_to_Rules_before_queries(year: \"113\", semester: \"3\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: A valid year and semester are required.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass0_0.<Period_business_validation_belongs_to_Rules_before_queries>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 20\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Mixed_period_fails_before_any_query_preserving_raw_year_policy(year: \"0113\", semester: \"1\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: All rows must use the same report period.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass1_0.<Mixed_period_fails_before_any_query_preserving_raw_year_policy>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 35\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Mixed_period_fails_before_any_query_preserving_raw_year_policy(year: \"114\", semester: \"1\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: All rows must use the same report period.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass1_0.<Mixed_period_fails_before_any_query_preserving_raw_year_policy>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 35\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.All_period_issues_are_collected_before_lookup",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: A valid year and semester are required.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass2_0.<All_period_issues_are_collected_before_lookup>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 45\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Original_semester_numeric_kind_and_male_major_policy_remains",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 2147483649)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Mixed_period_fails_before_any_query_preserving_raw_year_policy(year: \"113\", semester: \"2\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: All rows must use the same report period.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass1_0.<Mixed_period_fails_before_any_query_preserving_raw_year_policy>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 35\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Period_business_validation_belongs_to_Rules_before_queries(year: \"bad\", semester: \"1\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: A valid year and semester are required.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass0_0.<Period_business_validation_belongs_to_Rules_before_queries>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 20\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Missing_cell_is_a_structural_Validate_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Period_business_validation_belongs_to_Rules_before_queries(year: \"-1\", semester: \"1\")",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Accounting.AccountingImportException: A valid year and semester are required.\n   at IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage.Execute(SourceWorkbook input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs:line 68\n   at IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.<>c__DisplayClass0_0.<Period_business_validation_belongs_to_Rules_before_queries>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/SirdAssistancesForStudentRoleTests.cs:line 20\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Late_DataTable_length_failure_materializes_before_first_Bulk",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdAssistancesForStudentRoleTests.Structural_failure_has_priority_over_period_business_errors",
+      "outcome": "Failed",
+      "message": "Assert.Single() Failure: The collection contained 2 items\nCollection: [ValidationIssue { Code = InvalidPeriod, Message = A valid year and semester are required., SourceRowNumber = 17, Field = Year }, ValidationIssue { Code = MissingCell, Message = Required cell is missing., SourceRowNumber = 18, Field =  }]"
+    }
+  ]
+}

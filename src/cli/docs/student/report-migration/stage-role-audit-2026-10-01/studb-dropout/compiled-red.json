@@ -1,0 +1,20 @@
+{
+  "compiled": true,
+  "total": 22,
+  "assertionFailures": 11,
+  "passingControls": 11,
+  "failedTests": [
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Shape_owns_target_key_capacity(field: \"DataSource\")",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 0)",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Shape_owns_target_key_capacity(field: \"EducationSystemId\")",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Rules_keep_resolved_long_key_until_Shape",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Year_invariant_belongs_to_Rules_before_any_lookup(year: 0)",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 4294967295)",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 2147483649)",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Typed_structural_error_precedes_business_year_without_aggregate_engine",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Year_invariant_belongs_to_Rules_before_any_lookup(year: -1)",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Shape_owns_target_key_capacity(field: \"UniversityKey\")",
+    "IPWeb.AccountingImport.UnitTests.StudbDropoutRoleTests.Late_sequence_overflow_materializes_before_first_Bulk"
+  ],
+  "trx": "/tmp/student-studb-dropout-role-20261002/formal-red.trx"
+}

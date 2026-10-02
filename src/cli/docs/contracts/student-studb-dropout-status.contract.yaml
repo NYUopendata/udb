@@ -1,0 +1,107 @@
+schema: ipweb.contract.v1
+id: student.studb_dropout_status.import
+kind: cli_import_contract
+metadata:
+  version: 0.3.0
+  status: approved-for-implementation
+  created_date: '2026-10-01'
+  changelog_ref: CHANGELOG.md#studentstudb_dropout_statusimport
+bindings:
+  narrative_ref: narratives/student-studb-dropout-status.md
+source:
+  source_facts_ref: ../student/report-migration/studb-dropout-status/source-facts.json
+  sheet: 退學(全)
+  rows: 633
+  materialized_header_rows: 2
+  columns: 13
+  academic_year: explicit_request_113_from_source_total_header_not_next_tracking_year114
+  normalization: original_data_cells_preserved_no_synthetic_YEAR_column
+  header_correction: literal_source_total_says_休學_user_approved_退學_typo_header_rename_only
+  alternate_legacy_entry: user_approved_SUPERSEDED_BY_CANONICAL_DROPOUT_no_reproduction_of_broken_four_count_route
+pipeline:
+  stages:
+  - ReadSource
+  - Validate
+  - ApplyBusinessRules
+  - ShapeTarget
+  - PrepareWrite
+  - Commit
+  - ProjectResult
+  responsibility:
+    ReadSource: one_normalized_workbook_plus_explicit_academic_year_metadata
+    Validate: required_headers_nonempty_source_required_cell_positions
+    ApplyBusinessRules: positive_academic_year_before_counts_or_lookup_then_original_strict_eight_Int32_counts_and_readonly_keys
+    ShapeTarget: one_flat_target_row_per_school_degree_source_no_aggregation
+    PrepareWrite: one_plan_source_order_audit_defaults_zero_based_placeholder_sequence
+    Commit: one_port_transaction_allocate_continuous_RPT_SEQ_via_existing_SYS_SEQ_service_and_bulk_insert
+    ProjectResult: result_and_stage_trace
+  extension: existing_Seed_generic_stages_no_alternate_orchestrator
+  query_port: reuse_existing_IStudbSuspensionReferenceQueryService_HEIP_name_lookup_contract_no_new_query_helper
+behavior:
+  data_source: STUDB
+  numeric: legacy_Int32_parse_signed_integer_trim_whitespace_failure_fail_stop_with_row_field_not_zero
+  education_system_lookup: SYS_HEIP_EDU_SYSTEM_exact_HEIP_EDU_SYSTEM_NAME_unsorted_first_trim_HEIP_EDU_SYSTEM_no_ACTIVE_filter
+  missing_education_system: legacy_empty_string
+  reference_unavailable: fail_stop_zero_commit
+  totals: verification_only_no_rewrite
+  status: legacy_transient_Status_is_not_a_persisted_column_no_added_target_status
+persistence:
+  table: STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT
+  columns: 17
+  year: original_dropout_year113_not_following_tracking_year114
+  sequence_decision: legacy_local_DataTable_AutoIncrement_resets_each_import_and_collides_existing_PK_after_first_run_production_DDL_has_no_identity_use_existing_SEQ_RPT_service_for_transactional_continuity_no_new_allocator
+  audit:
+    active: N
+    user: Robot
+    serial: 1
+  exclusions: no_HAVE_DATA_no_RPT_MST_KEY_no_business_hex_KEY_no_STATUS_column_no_TAB_in_DB_table_name
+  json_artifact_schema: ipweb.student.studb-dropout-status.persistence-artifact.v1
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: user_authorized_simulated_education_system_reference
+  university_key_prefix: UNI-
+  isolated_acceptance_database: IPWEB_STUDB_DROPOUT_SOP_20261001
+  actual_callsite_dependencies:
+  - object_name: SYS_B_UNIVERSITY
+    object_role: university_lookup
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+  - object_name: SYS_HEIP_EDU_SYSTEM
+    object_role: education_system_lookup
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_HEIP_EDU_SYSTEM.md
+    seed_source: explicitly_simulated_eight_source_degree_names_reusing_explicit_suspension_fixture
+  - object_name: SYS_SEQ
+    object_role: key_sequence
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+  - object_name: STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT
+    object_role: target_report_raw_table
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md
+  reference_mode: simulated
+  real_reference_acceptance: NOT_RUN
+  bootstrap_policy: existing_shared_contract_input_local_baseline_adds_ERD_reference_DDL_apply_explicit_fixture_seed_after_schema_no_shared_runtime_extension
+quality:
+  acceptance_status: source_and_simulated_reference_PASS_real_reference_NOT_RUN
+  full_source_tests: source633_normalized633_JSON633_DB633_second1266_all17_columns_eight_counts_degree_buckets_and_SEQ_parity
+  real_replay: new_DB_real_SQL_same_sources_actual_university_and_education_system_snapshot_keys_coverage_gate_missing_INCOMPLETE
+
+role_amendment:
+  date: '2026-10-02'
+  qa_ref: ../student/report-migration/stage-role-audit-2026-10-01/studb-dropout/contract-qa.md
+  validate: original_header_and_row_structure_only
+  rules: existing_positive_academic_year_private_precheck_before_any_count_or_lookup_preserve_InvalidYear_message_null_row_Year_field
+  cli_argument_contract: original_explicit_positive_year_input_grammar_and_before_read_errors_kept_not_a_source_rule_or_alternate_pipeline
+  mixed_priority: typed_importer_structural_first_no_cross_stage_aggregate_engine_cli_original_input_grammar_unchanged
+  shape: original_legitimate_school_degree_one_to_one_flatten_eight_named_counts_no_new_DTO_copy_no_sum_rewrite
+  target_max_utf16: {DataSource: 12, UniversityKey: 12, EducationSystemId: 12}
+  capacity_error: FieldTooLong_source_row_field_before_Prepare_no_truncate_or_NFKC
+  parser: existing_Rules_local_private_signed_Int32_CurrentCulture_NumberStyles_Integer_unchanged_no_extra_helper
+  query: existing_shared_StudbSuspension_readonly_ID_port_exact_HEIP_name_unsorted_TOP1_no_ACTIVE_original_adapter_ID_trim_and_empty_fallback_no_new_policy_or_port
+  prepare: original_technical_projection_sequence_audit_only
+  sequence: original_allocator_transaction_wide_Int64_hex_minus_one_checked_Int32_nonnegative_all_DataTable_before_Bulk
+  legal_keys: '1..2147483648 -> RPT_SEQ0..2147483647; NOW_VALUE>targetMAX; no MAXrepair'
+  acceptance: {database: IPWEB_STUDB_DROPOUT_ROLES_20261002, sourceRows: 633, rowsPerRun: 633, twoRuns: 1266, schemaColumns: 17, schools: 149, educationSystemRows: 8}
+  references: existing_explicit_authorized_simulation_no_runtime_fake_formal_NOT_RUN

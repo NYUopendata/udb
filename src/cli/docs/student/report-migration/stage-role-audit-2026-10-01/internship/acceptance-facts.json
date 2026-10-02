@@ -1,0 +1,237 @@
+{
+  "profiles": [
+    {
+      "configId": "student-internship-institution-hedb",
+      "sourceRows": 3337,
+      "sourceSha256": "139275cdd917796f364469bdf52c326c28bf04f987f656a4e72bcff772ca5fff",
+      "normalizedSha256": "d42375a06d94f568d68ffd84cf83d55679685ce579b5e190be0dabda513631c8",
+      "lexicalMatrix": "PASS",
+      "wholeOrderedPlan": "PASS"
+    },
+    {
+      "configId": "student-internship-institution-tvedb",
+      "sourceRows": 3344,
+      "sourceSha256": "2a01dc038f6b30f0f8ccdcac82a6d132674d8cd49b6b3417ceac6ebff1432f3e",
+      "normalizedSha256": "8ae2ba969af980633c3244c60801145e766ac45427abfee4d8bccb25c1678a7a",
+      "lexicalMatrix": "PASS",
+      "wholeOrderedPlan": "PASS"
+    },
+    {
+      "configId": "student-internship-situation-hedb",
+      "sourceRows": 1512,
+      "sourceSha256": "139275cdd917796f364469bdf52c326c28bf04f987f656a4e72bcff772ca5fff",
+      "normalizedSha256": "b0dbc1f587e9132c901097c326b9f3238f3676b81c0f9a0c0395f67df30a291d",
+      "lexicalMatrix": "PASS",
+      "wholeOrderedPlan": "PASS"
+    },
+    {
+      "configId": "student-internship-situation-tvedb",
+      "sourceRows": 1449,
+      "sourceSha256": "2a01dc038f6b30f0f8ccdcac82a6d132674d8cd49b6b3417ceac6ebff1432f3e",
+      "normalizedSha256": "ab3d2bfb885ff3b9b419cc48d89e17fe46e8b110bfa7c2f1511ab8f7bb7110ba",
+      "lexicalMatrix": "PASS",
+      "wholeOrderedPlan": "PASS"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "before",
+      "rounds": 1,
+      "rows": {
+        "institution": 6681,
+        "equity": 53448,
+        "situation": 2961,
+        "stats": 29610,
+        "hours": 14805
+      },
+      "allFieldsAndParentIds": "PASS",
+      "numericSums": {
+        "institution": {
+          "HEDB": "17994",
+          "TVEDB": "23399"
+        },
+        "equity": {
+          "insurance/i1": "7170",
+          "insurance/i2": "142925",
+          "insurance/i3": "33984",
+          "insurance/i4": "2422",
+          "salary/s1": "40240",
+          "salary/s2": "3414",
+          "salary/s3": "11049",
+          "salary/s4": "131798"
+        },
+        "stats": {
+          "in_semester/Female": "57611",
+          "in_semester/Male": "25897",
+          "semester/Female": "17646",
+          "semester/Male": "8842",
+          "summer/Female": "21070",
+          "summer/Male": "11717",
+          "winter/Female": "2486",
+          "winter/Male": "731",
+          "year/Female": "12197",
+          "year/Male": "8357"
+        },
+        "hours": {
+          "in_semester": "27626012.72",
+          "semester": "11907267.13",
+          "summer": "7464422.49",
+          "winter": "488288.00",
+          "year": "29526137.67"
+        }
+      },
+      "sequenceUnchanged": "PASS"
+    },
+    {
+      "phase": "after",
+      "rounds": 2,
+      "rows": {
+        "institution": 13362,
+        "equity": 106896,
+        "situation": 5922,
+        "stats": 59220,
+        "hours": 29610
+      },
+      "allFieldsAndParentIds": "PASS",
+      "numericSums": {
+        "institution": {
+          "HEDB": "35988",
+          "TVEDB": "46798"
+        },
+        "equity": {
+          "insurance/i1": "14340",
+          "insurance/i2": "285850",
+          "insurance/i3": "67968",
+          "insurance/i4": "4844",
+          "salary/s1": "80480",
+          "salary/s2": "6828",
+          "salary/s3": "22098",
+          "salary/s4": "263596"
+        },
+        "stats": {
+          "in_semester/Female": "115222",
+          "in_semester/Male": "51794",
+          "semester/Female": "35292",
+          "semester/Male": "17684",
+          "summer/Female": "42140",
+          "summer/Male": "23434",
+          "winter/Female": "4972",
+          "winter/Male": "1462",
+          "year/Female": "24394",
+          "year/Male": "16714"
+        },
+        "hours": {
+          "in_semester": "55252025.44",
+          "semester": "23814534.26",
+          "summer": "14928844.98",
+          "winter": "976576.00",
+          "year": "59052275.34"
+        }
+      },
+      "sequenceUnchanged": "PASS"
+    }
+  ],
+  "schema": "PASS",
+  "columns": [
+    15,
+    10,
+    13,
+    10,
+    9
+  ],
+  "beforeDepartmentNameChanges": 17,
+  "afterDepartmentNamePolicy": "Institution only NFKC; original ID unchanged",
+  "formalReference": "NOT_RUN",
+  "negative": [
+    {
+      "scenario": "second-equity",
+      "actualBulkFailure": "PASS",
+      "jointAllFieldsRollback": "PASS",
+      "snapshots": {
+        "institution-db": "9f7b6d69524a8d8200b0ab40dbfb50f45aa12722971d2ff9f35e0dc7b6b7094f",
+        "institution-schema": "c147d7e2b226d94a733e07247699aea12a66d4a9726668819fb4f8e87860fc3f",
+        "equity-db": "2feb3993d05a60b0d6aa0367b5c3a781dcd5688f34c73606f5f4e5a8d4a00c4e",
+        "equity-schema": "498a5f93c0a2f144d5e343720c87b1d9362fd1920baa580eb78263a36cae07e5",
+        "situation-db": "ff52615a31108d0650000b2670e5bd86ae8fa39017af3744a2a6cb4acb0f22bb",
+        "situation-schema": "4ffed9f91efa122acb240e4bf9f2074304b6768504146b21a69745a6b8f91387",
+        "stats-db": "f760c9f4bb0b4f9fe32d8a278227fdf3b2f447bb1bb0870c37bc89c6ca8e0049",
+        "stats-schema": "a744b27b2a36007f5b65d651f1a3c67bdfcbd2a9477028c4dde72e245804f01b",
+        "hours-db": "ed999fb255def01bda5b6ca882269d7af475c3211d337a2f5e8fbed9dc38605b",
+        "hours-schema": "f5a826675963ecf7f02dcb88c5bd5a257c7afa8be4f2db776bcb59a0c1b146eb",
+        "sequence": "4dc32436b952a64297879958a9aa53839421df92651a2bb98fd8651605757198"
+      }
+    },
+    {
+      "scenario": "second-stats",
+      "actualBulkFailure": "PASS",
+      "jointAllFieldsRollback": "PASS",
+      "snapshots": {
+        "institution-db": "9f7b6d69524a8d8200b0ab40dbfb50f45aa12722971d2ff9f35e0dc7b6b7094f",
+        "institution-schema": "c147d7e2b226d94a733e07247699aea12a66d4a9726668819fb4f8e87860fc3f",
+        "equity-db": "2feb3993d05a60b0d6aa0367b5c3a781dcd5688f34c73606f5f4e5a8d4a00c4e",
+        "equity-schema": "498a5f93c0a2f144d5e343720c87b1d9362fd1920baa580eb78263a36cae07e5",
+        "situation-db": "ff52615a31108d0650000b2670e5bd86ae8fa39017af3744a2a6cb4acb0f22bb",
+        "situation-schema": "4ffed9f91efa122acb240e4bf9f2074304b6768504146b21a69745a6b8f91387",
+        "stats-db": "f760c9f4bb0b4f9fe32d8a278227fdf3b2f447bb1bb0870c37bc89c6ca8e0049",
+        "stats-schema": "a744b27b2a36007f5b65d651f1a3c67bdfcbd2a9477028c4dde72e245804f01b",
+        "hours-db": "ed999fb255def01bda5b6ca882269d7af475c3211d337a2f5e8fbed9dc38605b",
+        "hours-schema": "f5a826675963ecf7f02dcb88c5bd5a257c7afa8be4f2db776bcb59a0c1b146eb",
+        "sequence": "4dc32436b952a64297879958a9aa53839421df92651a2bb98fd8651605757198"
+      }
+    },
+    {
+      "scenario": "third-hours",
+      "actualBulkFailure": "PASS",
+      "jointAllFieldsRollback": "PASS",
+      "snapshots": {
+        "institution-db": "9f7b6d69524a8d8200b0ab40dbfb50f45aa12722971d2ff9f35e0dc7b6b7094f",
+        "institution-schema": "c147d7e2b226d94a733e07247699aea12a66d4a9726668819fb4f8e87860fc3f",
+        "equity-db": "2feb3993d05a60b0d6aa0367b5c3a781dcd5688f34c73606f5f4e5a8d4a00c4e",
+        "equity-schema": "498a5f93c0a2f144d5e343720c87b1d9362fd1920baa580eb78263a36cae07e5",
+        "situation-db": "ff52615a31108d0650000b2670e5bd86ae8fa39017af3744a2a6cb4acb0f22bb",
+        "situation-schema": "4ffed9f91efa122acb240e4bf9f2074304b6768504146b21a69745a6b8f91387",
+        "stats-db": "f760c9f4bb0b4f9fe32d8a278227fdf3b2f447bb1bb0870c37bc89c6ca8e0049",
+        "stats-schema": "a744b27b2a36007f5b65d651f1a3c67bdfcbd2a9477028c4dde72e245804f01b",
+        "hours-db": "ed999fb255def01bda5b6ca882269d7af475c3211d337a2f5e8fbed9dc38605b",
+        "hours-schema": "f5a826675963ecf7f02dcb88c5bd5a257c7afa8be4f2db776bcb59a0c1b146eb",
+        "sequence": "4dc32436b952a64297879958a9aa53839421df92651a2bb98fd8651605757198"
+      }
+    },
+    {
+      "scenario": "missing-school",
+      "bothImportersStructuredFailstop": "PASS",
+      "completeReferenceRestored": "PASS",
+      "snapshots": {
+        "institution-db": "9f7b6d69524a8d8200b0ab40dbfb50f45aa12722971d2ff9f35e0dc7b6b7094f",
+        "institution-schema": "c147d7e2b226d94a733e07247699aea12a66d4a9726668819fb4f8e87860fc3f",
+        "equity-db": "2feb3993d05a60b0d6aa0367b5c3a781dcd5688f34c73606f5f4e5a8d4a00c4e",
+        "equity-schema": "498a5f93c0a2f144d5e343720c87b1d9362fd1920baa580eb78263a36cae07e5",
+        "situation-db": "ff52615a31108d0650000b2670e5bd86ae8fa39017af3744a2a6cb4acb0f22bb",
+        "situation-schema": "4ffed9f91efa122acb240e4bf9f2074304b6768504146b21a69745a6b8f91387",
+        "stats-db": "f760c9f4bb0b4f9fe32d8a278227fdf3b2f447bb1bb0870c37bc89c6ca8e0049",
+        "stats-schema": "a744b27b2a36007f5b65d651f1a3c67bdfcbd2a9477028c4dde72e245804f01b",
+        "hours-db": "ed999fb255def01bda5b6ca882269d7af475c3211d337a2f5e8fbed9dc38605b",
+        "hours-schema": "f5a826675963ecf7f02dcb88c5bd5a257c7afa8be4f2db776bcb59a0c1b146eb",
+        "sequence": "4dc32436b952a64297879958a9aa53839421df92651a2bb98fd8651605757198"
+      }
+    },
+    {
+      "scenario": "missing-system",
+      "bothImportersStructuredFailstop": "PASS",
+      "completeReferenceRestored": "PASS",
+      "snapshots": {
+        "institution-db": "9f7b6d69524a8d8200b0ab40dbfb50f45aa12722971d2ff9f35e0dc7b6b7094f",
+        "institution-schema": "c147d7e2b226d94a733e07247699aea12a66d4a9726668819fb4f8e87860fc3f",
+        "equity-db": "2feb3993d05a60b0d6aa0367b5c3a781dcd5688f34c73606f5f4e5a8d4a00c4e",
+        "equity-schema": "498a5f93c0a2f144d5e343720c87b1d9362fd1920baa580eb78263a36cae07e5",
+        "situation-db": "ff52615a31108d0650000b2670e5bd86ae8fa39017af3744a2a6cb4acb0f22bb",
+        "situation-schema": "4ffed9f91efa122acb240e4bf9f2074304b6768504146b21a69745a6b8f91387",
+        "stats-db": "f760c9f4bb0b4f9fe32d8a278227fdf3b2f447bb1bb0870c37bc89c6ca8e0049",
+        "stats-schema": "a744b27b2a36007f5b65d651f1a3c67bdfcbd2a9477028c4dde72e245804f01b",
+        "hours-db": "ed999fb255def01bda5b6ca882269d7af475c3211d337a2f5e8fbed9dc38605b",
+        "hours-schema": "f5a826675963ecf7f02dcb88c5bd5a257c7afa8be4f2db776bcb59a0c1b146eb",
+        "sequence": "4dc32436b952a64297879958a9aa53839421df92651a2bb98fd8651605757198"
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "compiled": true,
+  "runtimeBeforeFill": true,
+  "total": 64,
+  "assertionFailures": 46,
+  "passedControls": 18,
+  "failures": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules_keep_source_decimal_and_Shape_owns_target_rounding(raw: \"7.0000000000000007E-2\", target: \"0.07\")",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 0.070000000000000007\nActual:   0.07"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rounded_percent_capacity_failure_is_structured_in_Shape(raw: \"-99999999.995\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid percent '-99999999.995'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass6_0.<Rounded_percent_capacity_failure_is_structured_in_Shape>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 56\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Common_required_cell_positions_are_structural(width: 2, field: \"DepartmentId\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rounded_percent_capacity_failure_is_structured_in_Shape(raw: \"79228162514264337593543950335\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsReportMasterQueryRoleTests.Original_master_SQL_is_ACTIVE_year_semester_unsorted_TOP1",
+      "message": "Assert.Equal() Failure: Strings differ\nExpected: ···\"AND SEMESTER = @Semester AND ACTIVE = 'Y'\"\nActual:   ···\"ter AND ACTIVE = 'Y' ORDER BY RPT_MST_KEY\"\n                                  ↑ (pos 102)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Legal_target_text_including_Class_above_old_20_is_preserved(header: \"班次\", length: 100)",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Value 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX' exceeds max length 20.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass17_0.<Legal_target_text_including_Class_above_old_20_is_preserved>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 135\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Graduate_source_grade_is_unmapped_until_Shape",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"-\"\nActual:   \"G\"\n           ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"等級別\", limit: 12, field: \"Level\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rounded_percent_capacity_failure_is_structured_in_Shape(raw: \"99999999.995\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 0)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"國別代碼\", limit: 12, field: \"Nation\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Value 'XXXXXXXXXXXXX' exceeds max length 12.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass16_0.<Target_text_capacity_belongs_to_Shape>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 126\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Common_required_cell_positions_are_structural(width: 0, field: \"Year\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Business_parser_and_source_header_utility_do_not_expose_public_detours",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Prepare_preserves_already_typed_target_percent",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 1.2345\nActual:   1.23"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Legacy_signed_Int32_counts_remain_legal(raw: \"-2147483648.0\", expected: -2147483648)",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid count '-2147483648.0'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass8_0.<Legacy_signed_Int32_counts_remain_legal>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 71\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Legal_target_text_including_Class_above_old_20_is_preserved(header: \"班次\", length: 21)",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Value 'XXXXXXXXXXXXXXXXXXXXX' exceeds max length 20.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass17_0.<Legal_target_text_including_Class_above_old_20_is_preserved>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 135\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rounded_percent_capacity_failure_is_structured_in_Shape(raw: \"100000000\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"日夜別\", limit: 12, field: \"Dns\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rounded_percent_capacity_failure_is_structured_in_Shape(raw: \"-100000000\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid percent '-100000000'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass6_0.<Rounded_percent_capacity_failure_is_structured_in_Shape>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 56\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"班次\", limit: 100, field: \"Class\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Value 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX' exceeds max length 20.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass16_0.<Target_text_capacity_belongs_to_Shape>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 126\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Business_common_model_has_no_target_DataType_discriminator",
+      "message": "Assert.DoesNotContain() Failure: Filter matched in collection\n                                                                                                                    ↓ (pos 17)\nCollection: [···, System.String Admission, System.String Class, System.Decimal ForeignPercent, System.String Grade, System.String DataType]"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Legacy_signed_Int32_counts_remain_legal(raw: \"-3\", expected: -3)",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid count '-3'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass8_0.<Legacy_signed_Int32_counts_remain_legal>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 71\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rounded_percent_capacity_failure_is_structured_in_Shape(raw: \"-79228162514264337593543950335\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid percent '-79228162514264337593543950335'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass6_0.<Rounded_percent_capacity_failure_is_structured_in_Shape>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 56\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Common_required_cell_positions_are_structural(width: 4, field: \"Dns\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"科系代碼\", limit: 12, field: \"DepartmentId\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules_keep_source_decimal_and_Shape_owns_target_rounding(raw: \"1.235\", target: \"1.24\")",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 1.235\nActual:   1.24"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 4294967295)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Invalid_count_is_structured_with_original_row_and_field(raw: \"2147483648\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"國別名稱\", limit: 50, field: \"AreaName\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Common_required_cell_positions_are_structural(width: 3, field: \"DepartmentName\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Legacy_signed_Int32_counts_remain_legal(raw: \"-2147483648\", expected: -2147483648)",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid count '-2147483648'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass8_0.<Legacy_signed_Int32_counts_remain_legal>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 71\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Common_required_cell_positions_are_structural(width: 5, field: \"Level\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Total_mismatch_uses_mathematical_sum_without_wraparound",
+      "message": "Assert.DoesNotContain() Failure: Sub-string found\n                                         ↓ (pos 37)\nString: ···\"does not equal male + female -2147483648.\"\nFound:  \"-2147483648\""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Resolved_key_capacity_is_checked_in_Shape(master: True, field: \"ReportMasterKey\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Resolved_key_capacity_is_checked_in_Shape(master: False, field: \"UniversityKey\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"就學辦法\", limit: 12, field: \"Admission\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Negative_total_mismatch_uses_mathematical_sum_without_wraparound",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"TotalMismatch\"\nActual:   \"InvalidCount\"\n           ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Late_sequence_overflow_materializes_before_first_Bulk",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules_keep_source_decimal_and_Shape_owns_target_rounding(raw: \"-1.235\", target: \"-1.24\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid percent '-1.235'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass3_0.<Rules_keep_source_decimal_and_Shape_owns_target_rounding>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 35\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Signed_gender_counts_with_matching_negative_total_are_preserved",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid count '-3'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass12_0.<Signed_gender_counts_with_matching_negative_total_are_preserved>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 99\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 2147483649)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Common_required_cell_positions_are_structural(width: 1, field: \"UniversityId\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Signed_and_over_100_percent_within_capacity_remains_legal(raw: \"-99999999.994\", expected: \"-99999999.99\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Invalid percent '-99999999.994'.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass7_0.<Signed_and_over_100_percent_within_capacity_remains_legal>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 64\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Target_text_capacity_belongs_to_Shape(header: \"科系名稱\", limit: 100, field: \"DepartmentName\")",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Value 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX' exceeds max length 100.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass16_0.<Target_text_capacity_belongs_to_Shape>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 126\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.By_grade_target_length_is_checked_after_source_parsing(grade: \"1234\", tooLong: True)",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException: Value '1234' exceeds max length 3.\n   at IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsApplyBusinessRulesStage.Execute(IReadOnlyList`1 input) in /tmp/ipweb-foreign-conformance-validation/src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs:line 150\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Rules(StatForeignStudentStatisticsSourceWorkbook source) in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 173\n   at IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.<>c__DisplayClass18_0.<By_grade_target_length_is_checked_after_source_parsing>b__0() in /tmp/ipweb-foreign-conformance-validation/src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRoleTests.cs:line 142\n   at Xunit.Record.Exception(Func`1 testCode) in /_/src/xunit.core/Record.cs:line 47"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatForeignStudentStatisticsRoleTests.Invalid_count_is_structured_with_original_row_and_field(raw: \"79228162514264337593543950335\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    }
+  ],
+  "limitations": "Integration drafts authored after fill; original reader pads cell width. Direct Stage missing-position cases retained, actual late-empty profile used for structural zero-lookup proof."
+}

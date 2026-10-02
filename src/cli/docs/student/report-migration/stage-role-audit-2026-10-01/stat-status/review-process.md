@@ -1,0 +1,15 @@
+# 過程記錄
+
+初次baseline fixture沿前批149schoolpool，漏1195；suspend18986來源只展322320 detail與25160summary（正確應322762／25330）故不簽PASS。Dropout實際113/1與113/2，初次種113/2＋114/1造成19542missingperiod，不是runtimebug。原baselineerrorlog保留，不當PKred或完整acceptance；補來源衍生1195學校清單、以source actualperiod重建本批兩隔離庫，重新完整before再red/fill。未改runtime unknownschool-skip或periodpredicate來硬塞驗收。
+
+補入1195後初次五欄格式未對齊 school-list parser：兩欄 header 會被忽略，已改既有序號／設立別／學校類別／學校代碼／學校名稱格式；build_seed 選150含1195，reviewer independently source148／DB150、missing=[]。完整before重播：suspend18986→322762detail＋25330summary=348092；dropout38989→506857＋39039=545896。JSON零副作用、firstDB全寫入、second原PKfail且兩表／SEQ unchanged，baseline PASS才填runtime。
+
+formalred55（32 assertion failures／23 controls PASS，無compile error）；第一輪填充focused55 PASS。移動原measuremap／groupkeys及ordinal排序，既有QueryService pattern，未加runtime mock或第二套pipeline。仍待 fresh architecture gate、fullgreen、source／四表schema／2runs／secondBulkrollback等完整acceptance。
+
+architecturegate獨立PASS才完整green844CLI（562／46／190／37／9）、Python84與build0；後續oracle2項P2補actualcolumnset與canonicalSQLtype，加入6回歸，Python90 PASS。Readonly schema-probe defaultCreate相容control17欄PASS。after harness第一次仍載舊argv使dropout新mandatory schema參數缺少，僅工具驗收未簽；保留該error、兩DB不reset，補正command後最終oracle兩profile重跑皆PASS。
+
+完整source／orderedwholewriteplan／fouractualDDL+model+DataTables（22/19、21/18）／2runs全欄及keysSEQ PASS。suspend DB645524＋50660／SEQ696184；dropout1013714＋78078／SEQ1091792。兩profile actualsecondBulkCHECKfail，firstBulk及兩配置共同回滾；duplicateperiod分別18986／19447Unavailable，無Prepare/Commit。負向前後兩表完整export與SEQmetadata SHA完全相同，非僅rowcount。
+
+finalreview獨立 PASS，無未解決 finding；不稱正式reference驗收，當前150 source-derived／兩periodfixture；其它22pipeline仍未完成role/helper重審。TRX_DATE實際DB驗format，clock deterministic邏輯由單元test验证。rootlegacyLinuxhook沿已確認COE範圍限制，本批stage whitespace／SQL／secret獨立檢查，不更改sharedhook，不宣稱remoteCI。
+
+staged whitespace初次指出Python包main空行缩排，已清除；secretregex误报含SQLCMDPASSWORD的长参数行及Excelcell变量token，改为独立环境assert行／cell_value明确命名，不改sharedhook规则、不含任何硬编码凭证，重跑SQL／secret／whitespace验证。

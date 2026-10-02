@@ -1,0 +1,9 @@
+# Review process
+
+退學77b9ff733／docs249480b4d完整closeout後才開始此批。contract與QA待review，runtime尚未填充。
+
+QA三項P2先修正，review PASS。第一次scaffold遺留HEIP constructor引致compileerror不算red；修正後unit25／integration2／functional4 validred（NotImplemented）才填充。quotes次序、missingdefault與不同school-major覆蓋。
+
+Filled後freshRoslyn9checks先PASS再full706dotnet/82Python/build；完整source147×12／1176→2352／13schema／8bucket／1062zero／actualBulk-SEQrollbackPASS。Finalreview PASS。
+
+Final reviewer發現oracle讀cell strip會掩蓋lexical差異，新增preserve_outer_whitespace案例先red、rows保留str(v)原空白後全Python82green，再完整DBoraclePASS。真實raw沒有外層空白，因此原數值未受影響，修正證據守則缺口。手動hook SQL/secret PASS，rootlegacytestLinux既有COE限制FAIL；CLI706/buildgreen、本次commit程序依既有例外暫停legacyhook，不改sharedhook。

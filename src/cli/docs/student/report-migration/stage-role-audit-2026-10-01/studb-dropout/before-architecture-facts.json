@@ -1,0 +1,175 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "ca6b16a8245172fcd3d5c5ce1cd5678b27f6651a",
+  "rawGraphSha256": "9533cfff2331748477afed63e26cf1a421d453ea92e9e6dc5ec6a6cd4b282de1",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 465,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StudbDropoutSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 13,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+            "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Accounting.WorksheetRow",
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutSourceWorkbook",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutValidatedSource",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 28,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutValidatedSource",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutValidatedSource",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbDropoutRuledRow>",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 55,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutCounts",
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutRuledRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Queries.IStudbSuspensionReferenceQueryService.GetEducationSystemId(System.String)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutShapeTargetStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbDropoutRuledRow>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbDropoutRow>",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 88,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutPrepareWriteStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbDropoutRow>",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 105,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutWriteRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 122,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutCommitResult",
+            "System.InvalidOperationException"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StudbDropoutProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StudbDropoutImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbDropoutPipelineStages.cs",
+          "line": 136,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StudbDropoutImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "a9e6e8bad14fa9bd96b09cc46fbecfa3284c714a2428bdeb9a90cb948908386f"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict.",
+  "baselineHead": "e3b73c5ad"
+}

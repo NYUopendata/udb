@@ -1,0 +1,14 @@
+# STUDB退學：獨立 design／QA＋before oracle review
+
+2026-10-02。**PASS，0阻擋 findings**；可正式compiled assertion red再填充。唯讀review，未改runtime／DB，不簽architecture／finalacceptance。
+
+- 原Seed七角色可忠實承接：Validate只header／row／positions，typedAcademicYear正值在Rules第一private precheck、counts與任何lookup前核，原InvalidYear/message/nullrow/Yearfield保留；structural-first差異明載，不造aggregateengine。
+- 既有CLI explicit-positive `--year`是0.2已批准公共輸入契約且functional before-read控制仍在；保留Command參數接受範圍不等於另行執行source業務pipeline。typed入口另由Rules確保invariant，兩邊可觀察責任清楚，沒有CLI編排stage或新增替代workflow。Year113 metadata不以追蹤114或filename推論。
+- 原private localCount嚴格signedInt32／CurrentCulture／NumberStyles.Integer、8namedmetrics不改。原1:1 Shape是實際flatten8counts，三targetkey max12屬Shape儲存representation邊界，12／emptydegree合法、13 FieldTooLong row/field，不copyDTO／rewrite subtotals／省0／NFKC。原Preparetechnical不加業務。
+- 重用既有Suspension readonly HEIP port與原normalizedID projection：TOP1 exactname、noORDER／ACTIVE、trimID／missing空保持，沒有新helper／port。Adapter wideInt64−1checked/nonnegative／全DataTable首次Bulk前materialize、原transaction allocator、合法keys1..2147483648、readinessNOW>MAX／noMAXrepair方向正確。
+
+草稿約21role＋1query尚未compiled，不冒稱red；用Validate／Rules／Shape／adapter可觀察cases涵year／structuralpriority零兩lookup、key邊界／lateBulkguards、三max12與resolved13、8count signedmin/max與不驗subtotal、unknowndegreeempty。ExactSQL／nameparams／IDtrim guard與既有functional CLIbefore-read保留；填充後lateShape零Prepare/Plan及freshactualcall／architecturegate再進全集／after。
+
+獨立beforeoracle exit0：raw633×13／sourcepins／literal休學誤植採退學與alternate被canonical取代的userdecision均PASS；633wholeJSON／DB兩輪1266全部17欄、canonicalDDL-model-DataTable-probe、SEQ1266、8bucket/counts／1899sourcechecks通過。4Python對抗獨立PASS。Checks只驗收，未新增subtotalruntime規則；149school＋8authorizedsimHEIP明示，正式referenceNOT_RUN。
+
+正式reference／Linuxlegacy完整方案NOT_RUN維持，user表頭裁定與brokenalternate取代不冒稱duplicate等價。完整SOP仍需formalred→fill→freshRoslyn/independentarchitecture→fullgreen／after+actualnegative/reference完整還原→stagedfinalreview→commit，才開下一在學生。

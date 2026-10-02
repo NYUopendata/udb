@@ -1,0 +1,33 @@
+# 四條既有 SIRD：獨立 implementation architecture gate
+
+2026-10-02。依 shared SOP／migration-batch-closeout，唯讀核四family實際runtime／contracts／compiled QA與fresh Roslyn，不改runtime／tests／DB、不commit。
+
+## Findings／verdict
+
+**Architecture gate PASS，無阻擋 runtime finding，可續fullgreen／after acceptance。** Oracle初審另1項P2已修，記於oracle review；不混為runtimeFAIL。本輪不是finalcloseout，尚無after DB／actual negative簽核。
+
+## 實際能力與邊界
+
+四條仍由既有Seed泛型七stage interface／TrackedPipelineExecutor唯一編排。Apply造既有source-grain StatisticsRow與具名counts，lookup為Effect；未重造RuledDTO或target提前展列。Shape實際造BatchRow，保持原2／2／4／10、zero與source-majortokens；不是wrapper或copyRow假修。Prepare僅構WritePlan／technicalrows，無numericparse／query／展列。
+
+前三immutable record只加必要init targetproperties，沒有新businesshelper／engine：Continuing Shape IscedId=dept、External=""；Joint二者=dept；Study既有IscedId、External="-"。Prepare直接honor這些Shapevalue，Study不再從DepartmentId重推IscedId。Delay原Shape既有mapping保持。RptSeq／temporarykey／serial／audit留Prepare。
+
+四publicValueParser刪除，各Apply private原方法保留。獨立逐一比較37方法body（8／10／8／11）與HEAD原public方法，除access／qualification／whitespace外全相同；原數字valid／invalid／blank／year／semester／category／gender／status與來源辨識priority沒有額外變更。Shapeconstants由自身literals持有。HeaderMap雙consumer結構辨識與內部trace／erroradapter有既有必要性，未擴public能力。
+
+原ReadRaw／lookup／parse的calls執行順序保持，包括Exchange／Jointrequiredcell先fail、DelayDepartmentName normalize早於educationlookup；原type-specificissues與AccountingImportExceptionmapping保持。既有Continuing男女paired對legacygender-major差異、Joint未知degreehardfail已設計明示，不倒推此批為全orderedlegacy等價。
+
+唯一Study Shape DepartmentName FormKC在四kind targetprojection，Rules來源原文保持；其他三報表／College／NVARCHAR合作名不normalize。這是44個before實測VARCHAR loss的批准修正。
+
+## Query與Commit
+
+四report-owned readonly EducationSystemDto／ReportMasterKeyDto＋port隔離Queries對Student ResolvedEduSystem依賴，resolver轉既有resolvedtype、trim／success判定／structuredissues。獨立對照4×3條SQL原文，去掉程式indent後clauses／literaltext完全相同；Code／Name.Trim與Year／Semesterparams、sameconnectioncode-first、TOP1ORDER、無SYSDET ACTIVE、missing／blankKey fallback保持。成功只驗Key，validKey／blankId仍成功，SQLthrow不fallback、OOM透出；Master維持originalTOP1／ACTIVE／排序／blankkey failure。没有新查詢engine／session。
+
+四SQL adapter僅offset加checked；原MAXSQL／SEQ_RPT businessallocator／singleDataTable／Bulk／transactionCommit保持。DataTable.Create完整enumeration後才Bulk，lateoffset或columnmaterialization不發Bulk。StudyinfraCOUNT int?＋DBNull對DDLnullable，businessint／blank0不改；DelayCOUNT DataTableflag=false對DDLNOTNULL／modelint，businessblank0不改；其他schema不動。
+
+## Fresh證據
+
+完整raw／rolefacts：`/tmp/student-sird-four-role-20261002/after-execution.json`與after-role-facts，三compilation0errors、37pipelines／259bindings（student26／182、accounting11／77），globalwrapper4不變、PureRulesquery0、Shapepublicparsercall0。AfterrawSHA `c3e8c18b229cf45e0c2ea105eece464b010358d629a5078e9d059ad4bdb7b5ad`與facts exact；canonical四nodes逐一對fullfacts exact，globalmetadata保留。
+
+實讀reachableconstruction／querycalls：四Apply建sourceRow且只既有lookupports；四Shape建BatchRow、四Prepare建WritePlan，後二無query／publicreporthelpercalls。Accounting control sorted types449／methods1058／calls4160／bindings77 before-after exact；runtimediff不含Seedengine／會計／reader。
+
+正式compiled133＝26assertionred＋107controls；首草稿兩blankcounts誤expect已按原MissingCellValue修正，沒有改runtime迎合測試，也不算compilefailure為red。聚焦190unit／必要rootbuild0w0e作本gate證據；13oracle反例獨立PASS另記工具review。尚未簽fullsuite／after DB／negative／formalreference。續SOP完整測試與八來源兩輪全欄schema、targetkeys／SEQ、actualBulkjointrollback與missingreferencefailstop／restore，之後才staged final review。

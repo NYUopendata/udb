@@ -6,11 +6,11 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
-TOOLS_PATH = REPO_ROOT / "src" / "cli" / "tools"
+TOOLS_PATH = REPO_ROOT / "src" / "cli" / "tools" / "acceptance"
 ACCOUNTING_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-accounting-schema-from-erd.py"
 INSTITUTIONAL_EVALUATION_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-institutional-evaluation-schema-from-authority.py"
 QUERYSERVICE_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-queryservice-schema-from-erd.py"
-UNIVERSITY_SEED_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "generate-university-seed.py"
+UNIVERSITY_SEED_SCRIPT_PATH = TOOLS_PATH / "acceptance_db" / "university_seed.py"
 REFERENCE_SEED_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "03-reference-seed.sql"
 CREATE_DATABASE_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "00-create-database.sql"
 CLEAR_REPORT_TABLES_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "04-clear-report-tables.sql"

@@ -1,0 +1,17 @@
+{
+  "business_rows": 261,
+  "provisional_reports": 126,
+  "contracts": 33,
+  "commands": 32,
+  "migration_work_items": 54,
+  "mapping_states": {
+    "已列migration待辦": 3,
+    "已有業務表冊對應的command": 107,
+    "本CLI未找到已確認對應": 146,
+    "名稱候選待確認": 5
+  },
+  "pending_work_items": 11,
+  "contract_parse_issues": [
+    "src/cli/docs/contracts/student-sird-study-situation-statistics.contract.yaml"
+  ]
+}

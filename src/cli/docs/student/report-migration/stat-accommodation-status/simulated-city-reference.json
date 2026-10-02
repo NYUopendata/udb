@@ -1,0 +1,118 @@
+{
+  "schema": "ipweb.acceptance.reference-fixture.v1",
+  "mode": "simulated",
+  "authorization": "2026-10-01 user permits simulation pending real database construction SQL",
+  "productionReferenceAcceptance": "NOT_RUN",
+  "rows": [
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY01",
+      "data_name": "南投縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY02",
+      "data_name": "嘉義市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY03",
+      "data_name": "嘉義縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY04",
+      "data_name": "基隆市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY05",
+      "data_name": "宜蘭縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY06",
+      "data_name": "屏東縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY07",
+      "data_name": "彰化縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY08",
+      "data_name": "新北市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY09",
+      "data_name": "新竹市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY10",
+      "data_name": "新竹縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY11",
+      "data_name": "桃園市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY12",
+      "data_name": "澎湖縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY13",
+      "data_name": "臺中市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY14",
+      "data_name": "臺北市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY15",
+      "data_name": "臺南市"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY16",
+      "data_name": "臺東縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY17",
+      "data_name": "花蓮縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY18",
+      "data_name": "苗栗縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY19",
+      "data_name": "連江縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY20",
+      "data_name": "金門縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY21",
+      "data_name": "雲林縣"
+    },
+    {
+      "data_type": "CITY",
+      "data_id": "SIMCITY22",
+      "data_name": "高雄市"
+    }
+  ]
+}

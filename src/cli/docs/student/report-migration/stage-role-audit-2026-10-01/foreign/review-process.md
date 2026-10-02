@@ -1,0 +1,9 @@
+# 境外生角色SOP
+
+住宿impl8ca4b59f6/progressca6b16a82 commit後才開始。完整讀既有0.4/legacy/ports/sourcehelper/Reader/25schema/test，current字串max/parsedpercent/targetcode/公开helper/ORDER/uncheckedseq缺口逐項鎖定。新isolatedDBIPWEB_FOREIGN_ROLES_20261002、同正式raw91d333及3mapping，先normalized3profiles再明示acceptancefixture lexical-identical bundle（不改任何runtime或source）；before combined JSON與兩實DB輪全欄PASS（45378／488766／977532）。先contract0.5/narrative/CHANGELOG1.100/QA與draft，再獨立designPASS→formal compiled assertionred→fill→必要build/freshRoslyn/獨立architecture→fullgreen/wholeacceptance→finalreview/hooks/commit/progress；formalrefs與Linuxlegacy限制保持。
+
+獨立 design review 先以訊息明示PASS，才開始formal red；review檔隨後落位。64compiled／46Assertred／18controls後填充；unit86與integration16 PASS。實檔Reader原PadOrTrim保留，跨sheet structural zero lookup採late-empty；六position directStage controls保持。不以padding後缺值誤稱缺位置。Fresh semantic3compile0／37/259/student26/182/accounting11/77/queryPure0/wrapper4合法原identity；下一gate獨立architecture後才fullgreen及afterDB。
+
+Architecture/tool獨立PASS→CLI1447／Python162／fullbuild0w0e→before/after各全45378source／488766JSON／two-run977532全25schema/allfields/113buckets/SEQ→8actualnegative全3hash rollback＋school150/master1restore/CHECK0。Sourceversion完整三矩陣EXACT而wholebookSHA不同，fixturebundle原ReadAll承接且no runtime extension。Finalselectstage/review/hooks尚待，先implcommit/progresscommit完成才進STUDB；formalrefs NOT_RUN不變。
+
+最終staged獨立review PASS／0阻擋；獨立both oracle與live target JSONL/schema/SYS_SEQ三hash、完整150school/master/strictreadiness/CHECK0 exact，8saved actualnegative及overflow實檔hash再次核定。Final review已落，arch essentialwarning用語修正62既有+1已修。Hook安全子集合/cachedcheck完成後implcommit，另progresscommit，才開始STUDB。

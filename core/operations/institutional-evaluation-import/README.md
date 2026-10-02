@@ -289,7 +289,7 @@ dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli -- \
   --sheet 校務評鑑 \
   --target mssql
 
-python3 src/cli/tools/verify_institutional_evaluation_mssql_acceptance.py \
+python3 src/cli/tools/acceptance/verify_institutional_evaluation_mssql_acceptance.py \
   --xlsx 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx' \
   --baseline-xlsx 'external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx' \
   --expected-xlsx-sha256 f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae \
@@ -578,7 +578,7 @@ dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli -- \
   --sheet 校務評鑑 \
   --target mssql
 
-python3 src/cli/tools/verify_institutional_evaluation_mssql_acceptance.py \
+python3 src/cli/tools/acceptance/verify_institutional_evaluation_mssql_acceptance.py \
   --xlsx <已核准七欄活頁簿> \
   --baseline-xlsx <已核准舊基準> \
   --expected-xlsx-sha256 <七欄活頁簿 SHA-256> \

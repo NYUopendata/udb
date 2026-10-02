@@ -1,0 +1,19 @@
+{
+  "buildErrors": 0,
+  "cliTests": {
+    "unit": 394,
+    "integration": 38,
+    "functional": 175,
+    "architecture": 11,
+    "total": 618,
+    "failed": 0
+  },
+  "pythonTests": {
+    "total": 70,
+    "failed": 0
+  },
+  "architectureChecks": 10,
+  "oracleRedThenGreen": true,
+  "validationRoot": "/tmp/ipweb-foreign-conformance-validation",
+  "localSettingsExcluded": true
+}

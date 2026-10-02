@@ -1,0 +1,320 @@
+{
+  "schema": "ipweb.student.studb-dropout.acceptance.v1",
+  "success": true,
+  "referenceMode": "simulated",
+  "referenceCoverageComplete": true,
+  "missingEducationSystemNames": [],
+  "realReferenceAcceptance": "NOT_RUN",
+  "sourceRows": 633,
+  "preparedRowsPerRun": 633,
+  "databaseRows": 1266,
+  "sequenceNowValue": 1266,
+  "originalAcademicYear": 113,
+  "sourceHeaderTypoDecisionParity": "PASS",
+  "normalizedSourceParity": "PASS",
+  "full17ColumnSourceJsonDbParity": "PASS",
+  "schemaProductionDdlParity": "PASS",
+  "numericBucketCount": 8,
+  "groupedNumericParity": "PASS",
+  "sourceSubtotalChecks": 1899,
+  "failedBulkRollback": "PASS",
+  "database": "IPWEB_STUDB_DROPOUT_SOP_20261001",
+  "ledger": [
+    {
+      "label": "full-json",
+      "before": "0\t0\t-1",
+      "after": "0\t0\t-1",
+      "sourceRows": 633,
+      "preparedRows": 633
+    },
+    {
+      "label": "full-mssql",
+      "before": "0\t0\t-1",
+      "after": "633\t633\t632",
+      "sourceRows": 633,
+      "preparedRows": 633
+    },
+    {
+      "label": "second-mssql",
+      "before": "633\t633\t632",
+      "after": "1266\t1266\t1265",
+      "sourceRows": 633,
+      "preparedRows": 633
+    },
+    {
+      "label": "bulk-failure",
+      "before": "1266\t1266\t1265",
+      "after": "1266\t1266\t1265",
+      "sourceRows": 633,
+      "preparedRows": 0
+    }
+  ],
+  "schemaColumns": [
+    {
+      "name": "RPT_SEQ",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "sqlType": "nvarchar",
+      "maxLength": 24,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "EDU_SYSTEM_ID",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TOTAL_DROP_UP_BY_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_ORIGINAL_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_OTHER_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "NOT_STUDY_ON_FIRST_SEMISTER_OF_NEXT_YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_ORIGINAL_SAME_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_ORIGINAL_DIFF_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_OTHER_SAME_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDY_IN_OTHER_DIFF_SYSTEM",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "sqlType": "varchar",
+      "maxLength": 19,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    }
+  ],
+  "provenance": {
+    "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+    "/tmp/ipweb-studb-dropout-sop-20261001/normalized/學基庫-學生類-退學狀態追蹤-退學_全_-student-studb-dropout-status-b510462606b8.normalized.xlsx": "7bc5052e093ad16d410409d9f1134dbcef0c9810cf7813d2a39adc2eda1ca54f",
+    "Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md": "d5344efabe7f11549cbd9aafbd3d42f24ff699563f3293605327c86e3b836f8a",
+    "src/cli/docs/student/report-migration/studb-dropout-status/source-facts.json": "0e9cb43772c4f01fe28d6c340bbe4a2901dcf6beed18a23c4aa2982238808740",
+    "/tmp/ipweb-studb-dropout-sop-20261001/reference-snapshot.json": "33ba7a03d27fb54b0fafffc93e6d7ce5310673b7e032a0d193c016d7bbf3df8b",
+    "src/cli/docs/student/report-migration/studb-dropout-status/simulated-education-system-reference.json": "d3a86d3142385ff97796695b206cdf4f162df05996e5b08ee17482b0b87ce6fe"
+  },
+  "groupedTotals": [
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG01",
+      "values": [
+        14,
+        234,
+        18,
+        64,
+        152,
+        0,
+        18,
+        0,
+        64
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG02",
+      "values": [
+        74,
+        2340,
+        244,
+        108,
+        1988,
+        70,
+        174,
+        10,
+        98
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG03",
+      "values": [
+        94,
+        11004,
+        1138,
+        2706,
+        7160,
+        282,
+        856,
+        772,
+        1934
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG04",
+      "values": [
+        140,
+        3862,
+        196,
+        286,
+        3380,
+        188,
+        8,
+        228,
+        58
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG05",
+      "values": [
+        258,
+        77070,
+        7160,
+        27966,
+        41944,
+        3450,
+        3710,
+        23282,
+        4684
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG06",
+      "values": [
+        190,
+        32498,
+        3936,
+        3512,
+        25050,
+        1786,
+        2150,
+        2110,
+        1402
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG07",
+      "values": [
+        234,
+        10302,
+        242,
+        652,
+        9408,
+        132,
+        110,
+        472,
+        180
+      ]
+    },
+    {
+      "year": 113,
+      "educationSystemId": "SIMDEG08",
+      "values": [
+        262,
+        16986,
+        490,
+        2064,
+        14432,
+        308,
+        182,
+        1550,
+        514
+      ]
+    }
+  ]
+}

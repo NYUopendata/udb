@@ -1,0 +1,94 @@
+schema: ipweb.contract.v1
+id: student.stage_role_conformance
+kind: architecture_conformance_contract
+metadata:
+  version: 0.1.0
+  status: contract-review
+  created_date: '2026-10-01'
+bindings:
+  narrative_ref: narratives/student-stage-role-conformance.md
+scope:
+  student_pipelines: 26
+  current_effect_batch:
+  - pipeline: MoePartTimeStudentAssistantAvgSalary
+    contract: src/cli/docs/contracts/student-moe-part-time-student-assistant-avg-salary.contract.yaml
+    version: 1.0.1
+  - pipeline: MoePartTimeStudentAssistantImplementation
+    contract: src/cli/docs/contracts/student-moe-part-time-student-assistant-implementation.contract.yaml
+    version: 1.0.1
+  - pipeline: MoePartTimeStudentAssistant
+    contract: src/cli/docs/contracts/student-moe-part-time-student-assistant.contract.yaml
+    version: 1.0.1
+  - pipeline: SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+    contract: src/cli/docs/contracts/student-sird-college-grand-people-statistics-and-degree-info.contract.yaml
+    version: 1.0.1
+  - pipeline: SirdContinuingEducationAndExchangeStudentsStatistics
+    contract: src/cli/docs/contracts/student-sird-continuing-education-and-exchange-students-statistics.contract.yaml
+    version: 0.2.1
+  - pipeline: SirdDelayGraduationStatistics
+    contract: src/cli/docs/contracts/student-sird-delay-graduation-statistics.contract.yaml
+    version: 0.2.1
+  - pipeline: SirdGraudatedMasterAndDoctorateThesis
+    contract: src/cli/docs/contracts/student-sird-graudated-master-and-doctorate-thesis.contract.yaml
+    version: 1.0.1
+  - pipeline: SirdInternationalUniversityCooperation
+    contract: src/cli/docs/contracts/student-sird-international-university-cooperation.contract.yaml
+    version: 0.1.1
+  - pipeline: SirdJointDualDegreeStudentsStatistics
+    contract: src/cli/docs/contracts/student-sird-joint-dual-degree-students-statistics.contract.yaml
+    version: 0.1.1
+  - pipeline: SirdParticipationStatistics
+    contract: src/cli/docs/contracts/student-sird-participation-statistics.contract.yaml
+    version: 1.0.1
+  - pipeline: SirdStudySituationStatistics
+    contract: src/cli/docs/contracts/student-sird-study-situation-statistics.contract.yaml
+    version: 0.1.1
+  - pipeline: StatDepartmentRegistrationRateStatistics
+    contract: src/cli/docs/contracts/student-stat-department-registration-rate-statistics.contract.yaml
+    version: 0.2.1
+  - pipeline: StatDropOutStudentStatistics
+    contract: src/cli/docs/contracts/student-stat-drop-out-student-statistics.contract.yaml
+    version: 0.1.1
+  - pipeline: StatStudentRetentionRateStatistics
+    contract: src/cli/docs/contracts/student-stat-student-retention-rate-statistics.contract.yaml
+    version: 0.2.1
+  - pipeline: StatStudentStatistics
+    contract: src/cli/docs/contracts/student-stat-student-statistics.contract.yaml
+    version: 1.1.1
+  - pipeline: StatSuspendStudentStatistics
+    contract: src/cli/docs/contracts/student-stat-suspend-student-statistics.contract.yaml
+    version: 0.1.1
+  - pipeline: StatSystemRegistrationRateStatistics
+    contract: src/cli/docs/contracts/student-stat-department-registration-rate-statistics.contract.yaml
+    version: 0.2.1
+  - pipeline: StatUniversityRegistrationRateStatistics
+    contract: src/cli/docs/contracts/student-stat-university-registration-rate-statistics.contract.yaml
+    version: 0.1.1
+  - pipeline: StudentInternshipInstitution
+    contract: src/cli/docs/contracts/student-internship-institution.contract.yaml
+    version: 1.1.1
+  - pipeline: StudentInternshipSituation
+    contract: src/cli/docs/contracts/student-internship-situation.contract.yaml
+    version: 1.0.1
+  excluded: accounting_control_only_four_OUT_OF_SCOPE_and_two_superseded_no_new_importers
+expected:
+  orchestration: existing_Seed_seven_generic_roles_only
+  ReadSource: workbook_presentation_IO_Effect
+  Validate: structural_validation_Pure
+  ApplyBusinessRules: business_conversion_filter_numeric_and_readonly_query_ports_Effect_when_queries_reachable
+  ShapeTarget: target_materialization_and_declared_row_grain_Pure_no_parsing_or_query
+  PrepareWrite: single_writeplan_audit_and_placeholder_fields_Pure_no_business_expansion
+  Commit: persistence_port_sequence_bulk_same_transaction_Effect
+  ProjectResult: result_projection_Pure
+constraints:
+  no_blanket_static_ban: true
+  helper_review: necessity_authority_scope_bypass_owner_explicit_disposition
+  no_cosmetic_shape_fix: copying_flat_target_record_and_renaming_does_not_close_source_grain_or_expansion_drift
+  no_extra_engine_or_public_business_helper: true
+acceptance:
+  effect_batch: '26 metadata cases: 20 valid red and 6 controls; only attribute edits;
+    fresh Roslyn and full CLI build; all 20 full source identical after reverting
+    attribute; no runtime metadata reader proof. Existing real JSON/DB evidence remains
+    historical; metadata-only batch does not require new replay.'
+  shape_batches: per_family_source_grain_rule_DTO_target_in_Shape_only_fresh_Roslyn_fullgreen_beforeafter_real_source_parity_and_affected_DB_acceptance
+remaining: every_role_and_helper_semantics_need_explicit_manual_verdict_not_just_definition_bindings

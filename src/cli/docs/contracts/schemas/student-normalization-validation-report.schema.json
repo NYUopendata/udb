@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.student.normalization-validation-report.schema.json",
+  "title": "student_normalization_validation_report",
+  "x-documentation": {
+    "version": "1.0.0",
+    "status": "implemented",
+    "lastUpdated": "2026-05-26",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-05-26",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
+  "type": "object",
+  "required": ["schema", "success", "checks", "manifestPath"],
+  "properties": {
+    "schema": { "const": "ipweb.student.normalization-validation.v1" },
+    "success": { "type": "boolean" },
+    "manifestPath": { "type": "string", "minLength": 1 },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "passed", "expected", "actual"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "expected": {},
+          "actual": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

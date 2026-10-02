@@ -1,0 +1,11 @@
+# Contract-first QA packet
+
+2026-10-01；await review，implementation not started。
+
+GWT：給定有效normalized休學631個schooldegree來源及113year，當執行七stage，則每source保留一row、八strict counts／actuallookupid與audit正確、一plan一次Commit；任何invalidnumeric／year／headers／unavailablelookup零Commit。
+
+AAA cases：single source數字與Year113；sameUniversitydifferentDegree兩列不aggregate；signed/+／negativeaccepted；fractional/comma/exponent/overflow/blanknumericfailwithsource/field；unknowndegreeempty、educationDBthrowfailstop；requiredheader missing/duplicate、empty、yearinvalidreject；Shape只構造target、Prepareplan source order；commandmissingyear／missingout／drymssqlrejectbeforeRead；realxlsx integrationlookupfailzeroCommit與成功fulltraces。驗收raw631→norm631、JSON無DB副作用、DB631→1262、17schemaNVARCHARbytes24、8counts／3subtotal等式／degreebucket與SEQ1262；expectedkeysactualDBsnapshot，realdegree缺項INCOMPLETE。
+
+Architecturetechnicalguard：direct seven interfaces、typed seedbindings/importerdelegation、Apply only ruled+counts、Shape constructor no parse、Query readonlyDTO／parameterized unsorted HEIPname、stages無Dapper，沒有public跨role businesshelper或新allocator。Schema／bootstrap17productionDDL；referenceSYS_HEIP_ERD由existingsharedcontractlocalbaseline載入，literal seed為fixture後置seed，不擴充sharedruntime。
+
+QA review PASS，實作前補strict最後/不同numeric欄失敗row+field、actualSQLBulk constraint failure確認target+SEQ一起rollback。

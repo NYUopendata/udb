@@ -1,0 +1,9 @@
+# Review process
+
+住宿與休學已commit；退學source/alternateentry裁定已由使用者回覆，contract/QA待review，runtime未開始。
+
+Contract／QA PASS；user來源採認與alternate被取代決定都保存。red unit17／integration3／functional4因NotImplementedException失敗後才填充；reuse既有HEIP readonlyqueryport，無新queryhelper。sourceheaders literal休學保留、canonical rename退學、原13cells不變。
+
+Filled後Roslyn9checksPASS才fullgreen：CLI666／Python78／build；schema17、BootstrapERD+fixture、真實source633→two1266、8numericbuckets／1899subtotal均PASS，failedBulk target與SEQ共同rollbackPASS。SYSHEIP模擬8namefixtureexact，正式NOT_RUN。沒有新跨sliceguard（已涵蓋simulation／actualreference／numeric/sequence／rollback），SOP1.18 apply。Finalreview PASS。
+
+第二人full code／legacy／oracle／architecture／source facts review PASS；修正文件coverage與測試分母誤植。手動hook SQL／secret PASS，root legacy測試依既有Linux限制FAIL（COE）。所有本批CLI675含analyzer與Python78／build均green；只本次commit程序停用legacyhook，不改sharedhook。temp/raw/credential未stage。

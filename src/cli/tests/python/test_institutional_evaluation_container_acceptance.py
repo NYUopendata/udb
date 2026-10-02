@@ -12,7 +12,7 @@ from unittest.mock import patch
 REPO_ROOT = Path(__file__).resolve().parents[4]
 PROFILE_SCRIPTS = REPO_ROOT / "core" / "operations" / "institutional-evaluation-import" / "scripts"
 BASELINE_SCRIPT = PROFILE_SCRIPTS / "generate_tvedb_cycle2_container_baseline.py"
-VERIFIER_SCRIPT = REPO_ROOT / "src" / "cli" / "tools" / "verify_institutional_evaluation_mssql_acceptance.py"
+VERIFIER_SCRIPT = REPO_ROOT / "src" / "cli" / "tools" / "acceptance" / "verify_institutional_evaluation_mssql_acceptance.py"
 PREVIEW_SCRIPT = PROFILE_SCRIPTS / "run_tvedb_cycle2_container_replacement_preview.py"
 PRODUCTION_REPLACEMENT_SCRIPT = PROFILE_SCRIPTS / "run_tvedb_cycle2_production_replacement.py"
 REPLACEMENT_PROCEDURE = (

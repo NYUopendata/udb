@@ -1,0 +1,23 @@
+[
+  {
+    "label": "full-json",
+    "before": "0\t0\t-1",
+    "after": "0\t0\t-1",
+    "sourceRows": 303,
+    "preparedRows": 606
+  },
+  {
+    "label": "full-mssql",
+    "before": "0\t0\t-1",
+    "after": "606\t606\t605",
+    "sourceRows": 303,
+    "preparedRows": 606
+  },
+  {
+    "label": "second-mssql",
+    "before": "606\t606\t605",
+    "after": "1212\t1212\t1211",
+    "sourceRows": 303,
+    "preparedRows": 606
+  }
+]

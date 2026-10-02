@@ -1,0 +1,62 @@
+{
+  "cliTotal": 1528,
+  "cliProjects": {
+    "Functional": 195,
+    "Unit": 1226,
+    "Architecture": 37,
+    "Analyzer": 9,
+    "Integration": 61
+  },
+  "python": 174,
+  "focusedUnit": 40,
+  "focusedIntegration": 7,
+  "focusedFunctional": 4,
+  "oracleAdversarial": 4,
+  "formalCompiledCases": 27,
+  "formalAssertionRed": 15,
+  "controls": 12,
+  "essentialBuild": {
+    "errors": 0,
+    "warnings": 62,
+    "note": "existing warnings"
+  },
+  "fullBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "formalLegacy": "NOT_RUN_Linux_MSWebApplicationtargets_scope_COE",
+  "logs": [
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/formal-red.log",
+      "sha256": "1f71cbcbb881fcfef1989e5f16e96fa0c0c7790f794b9e7d12b1aa03a2c14695"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/formal-red-integration.log",
+      "sha256": "cd1bd1ab5edaf9e457a0fcac3988bd43965960b1ab5dee626a7476d3ddbf666e"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/focused-green.log",
+      "sha256": "40c1ba184a7829a701bceff67e22321c8b8413dffcbe71f1cc33707c62a2e8a6"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/essential-build.log",
+      "sha256": "71ff02de921773864daed1a3646a09d7bbcf2af04bf9dc9d10b213be620619f0"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/full-cli.log",
+      "sha256": "91cbc341e92acb73c90fb74d21c96a7ee2e28d4d3b93ef32d2ccc5e28ae132f8"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/full-python.log",
+      "sha256": "7dcd35a08e7d6b7ec4fc5ee6fbf035a55c0d873ce20ee501912f930b06870ac4"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/full-build.log",
+      "sha256": "ca122bef8dc73dceea1179ee76094d92eebd687667416e0f118e91e4bf90ac36"
+    },
+    {
+      "file": "/tmp/student-studb-suspension-role-20261002/roslyn.log",
+      "sha256": "1bd4f6602a9261ece409f74c4c45f8b73089518c4022e2775964b0b41f81ec18"
+    }
+  ]
+}

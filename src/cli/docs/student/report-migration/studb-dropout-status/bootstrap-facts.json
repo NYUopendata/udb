@@ -1,0 +1,927 @@
+{
+  "artifacts": {
+    "00-create-database.sql": {
+      "path": "00-create-database.sql",
+      "sha256": "5513daa27bbeb9c488cd244050aae0b96033dc3dfe20c7f7603afd20190ea15d",
+      "size": 406
+    },
+    "01-shared-reference-schema.sql": {
+      "path": "01-shared-reference-schema.sql",
+      "sha256": "740365ec03d26fbc204bb54c6a7fca2b70a33e13862f8249962841fa5fa23429",
+      "size": 5104
+    },
+    "02-slice-target-schema.sql": {
+      "path": "02-slice-target-schema.sql",
+      "sha256": "2846c2613fcfbbbef5e5c3f82f25c2c9596dba9ad9903fc1540c4eea704f2cde",
+      "size": 1331
+    },
+    "03-reference-seed.sql": {
+      "path": "03-reference-seed.sql",
+      "sha256": "f607a1450fed7dc04a8f1db9802af2fef21e5f65408af46a332a560a88f76f97",
+      "size": 30507
+    },
+    "04-reset-target-tables.sql": {
+      "path": "04-reset-target-tables.sql",
+      "sha256": "1b3b276ab1652ccb1c64b4e8a346ee82bd9b08e137076673f787c7d5251c2bf2",
+      "size": 244
+    },
+    "90-verify-bootstrap.sql": {
+      "path": "90-verify-bootstrap.sql",
+      "sha256": "7df37b001fec86622676633d2fdae306c7103e04b109a5d59041f6d366a252c1",
+      "size": 2808
+    }
+  },
+  "baselineTables": [
+    "SYS_B_UNIVERSITY",
+    "SYS_B_PERIOD",
+    "SYS_RPT_MST",
+    "SYS_SEQ",
+    "SSYS_COMBOBOX_LIST",
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL",
+    "SYS_SYSTEM_DET",
+    "SYS_HEIP_EDU_SYSTEM"
+  ],
+  "contracts": {
+    "shared": {
+      "path": "/tmp/ipweb-studb-dropout-sop-20261001/shared-bootstrap-simulated-heip.yaml",
+      "sha256": "df4056f08827bf44513427df5f084beff7ee3e1af0d86e713dec16a18e204373",
+      "size": 8748
+    },
+    "slice": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/src/cli/docs/contracts/student-studb-dropout-status.contract.yaml",
+      "sha256": "9979ba08d4a4470046c94c44618fba4fc8e1ca5ae1761af93a798de9f2bfb2d6",
+      "size": 4411
+    }
+  },
+  "database": "IPWEB_STUDB_DROPOUT_SOP_20261001",
+  "ddlSources": {
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md",
+      "sha256": "eb59187c4146fa053b79f70ba79226b5833cd7ac7865c0f9ffdace4bf24260cb",
+      "size": 887
+    },
+    "SSYS_COMBOBOX_LIST": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md",
+      "sha256": "af2c3f058dc0935f3f178119450f0e582ac2af836d682a144da8732273b8d61c",
+      "size": 1045
+    },
+    "STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md",
+      "sha256": "d5344efabe7f11549cbd9aafbd3d42f24ff699563f3293605327c86e3b836f8a",
+      "size": 1820
+    },
+    "SYS_B_PERIOD": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md",
+      "sha256": "139d95bbefbf466860e89bcccc18680949c50518eaf05e1b4ab61933ad3652e9",
+      "size": 794
+    },
+    "SYS_B_UNIVERSITY": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md",
+      "sha256": "8a963d6f774ef240c4861fc6f6c295d5a986d61ac50522fd8134b57c9be2bab8",
+      "size": 1483
+    },
+    "SYS_HEIP_EDU_SYSTEM": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_HEIP_EDU_SYSTEM.md",
+      "sha256": "6c260fbf844d4bfb0615f13a4a1ce2de4f02c995821aee39f12927a7e8a8e0a5",
+      "size": 1089
+    },
+    "SYS_RPT_MST": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md",
+      "sha256": "a966833e1ce1e7d6b59efbd3d20b6f8f77e038ecee8626f1e5152ee245e44f02",
+      "size": 779
+    },
+    "SYS_SEQ": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md",
+      "sha256": "9d7bb5737f8010921d889243068af4b2ee49bbb693fe607c6fb7c6e441e77729",
+      "size": 524
+    },
+    "SYS_SYSTEM_DET": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md",
+      "sha256": "50edf048bc5d89967f98aaaaa0c64da6507f2905637437f883088ce8885e48ef",
+      "size": 1177
+    }
+  },
+  "gitRev": "4aea26c39b418a4e7bb4e485d7759a499f6bf4e5",
+  "localConnectionOverride": {
+    "containsSecret": true,
+    "path": "appsettings.local.json",
+    "sha256": "redacted",
+    "size": 812
+  },
+  "periodSeeds": [
+    {
+      "periodKey": "RPTMST1131",
+      "semester": 1,
+      "year": 113
+    }
+  ],
+  "provider": "mssql",
+  "schema": "ipweb.acceptance-db.bootstrap-render.v1",
+  "success": true,
+  "targetTables": [
+    "STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT"
+  ],
+  "toolVersion": "1.0.0",
+  "universityKeyPrefix": "UNI-",
+  "universitySeed": {
+    "conflict_count": 40,
+    "conflict_policy": "latest_overwrite",
+    "conflicts": [
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 49,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "輔仁大學學校財團法人輔仁大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 49,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "輔仁大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1002"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 52,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "淡江大學學校財團法人淡江大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 52,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "淡江大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1005"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 58,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "中華大學學校財團法人中華大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 58,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "中華大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1011"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 60,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "華梵學校財團法人華梵大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 60,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "華梵大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1013"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 70,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "南臺學校財團法人南臺科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 70,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "南臺科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1023"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 72,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "嘉藥學校財團法人嘉南藥理大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 72,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "嘉南藥理大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1025"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 74,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "慈濟學校財團法人慈濟大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 74,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "慈濟大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1027"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 79,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "明新學校財團法人明新科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 79,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "明新科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1032"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 83,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "健行學校財團法人健行科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 83,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "健行科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1036"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 84,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "正修學校財團法人正修科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 84,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "正修科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1037"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 85,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "萬能學校財團法人萬能科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 85,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "萬能科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1038"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 89,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "台鋼學校財團法人台鋼科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 89,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "台鋼科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1042"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 98,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "台南家專學校財團法人台南應用科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 98,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "台南應用科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1051"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 100,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "光宇學校財團法人元培醫事科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 100,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "元培醫事科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1053"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 106,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "中華學校財團法人中華科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 106,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "中華科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1061"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 108,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "廣亞學校財團法人育達科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 108,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "育達科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1063"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 109,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "美和學校財團法人美和科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 109,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "美和科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1064"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 111,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "修平學校財團法人修平科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 111,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "修平科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1069"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 112,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "長庚學校財團法人長庚科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 112,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "長庚科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1070"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 113,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "城市學校財團法人臺北城市科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 113,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "臺北城市科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1071"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 114,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "大華學校財團法人敏實科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 114,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "敏實科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1072"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 115,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "醒吾學校財團法人醒吾科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 115,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "醒吾科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1073"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 116,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "文藻學校財團法人文藻外語大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 116,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "文藻外語大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1075"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 117,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "華夏學校財團法人華夏科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 117,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "華夏科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1076"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 118,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "致理學校財團法人致理科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 118,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "致理科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1078"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 119,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "康寧學校財團法人康寧大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 119,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "康寧大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1079"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 120,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "宏國學校財團法人宏國德霖科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 120,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "宏國德霖科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1080"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 121,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "崇右學校財團法人崇右影藝科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 121,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "崇右影藝科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1082"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 122,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "台北海洋學校財團法人台北海洋科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 122,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "台北海洋科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1083"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 123,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "亞東學校財團法人亞東科技大學",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 123,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "亞東科技大學",
+          "university_type": "技專校院"
+        },
+        "university_id": "1084"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 124,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "馬偕學校財團法人馬偕醫學大學",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 124,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "馬偕醫學大學",
+          "university_type": "一般大學"
+        },
+        "university_id": "1085"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 125,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "中信學校財團法人中信金融管理學院",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 125,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "中信金融管理學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1125"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 126,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "南亞科技學校財團法人南亞技術學院",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 127,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "南亞技術學院",
+          "university_type": "技專校院"
+        },
+        "university_id": "1168"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 129,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "法鼓學校財團法人法鼓文理學院",
+          "university_type": "一般大學"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 130,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "法鼓文理學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1196"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 130,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "馬偕學校財團法人馬偕醫護管理專科學校",
+          "university_type": "技專校院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 131,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "馬偕醫護管理專科學校",
+          "university_type": "技專校院"
+        },
+        "university_id": "1282"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 140,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "學校財團法人中華浸信會基督教台灣浸會神學院",
+          "university_type": "宗教研修學院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 141,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "基督教台灣浸會神學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1R02"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 141,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "臺北基督學院",
+          "university_type": "宗教研修學院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 142,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "臺北基督學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1R03"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 142,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "台神學校財團法人台灣神學研究學院",
+          "university_type": "宗教研修學院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 144,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "台灣神學研究學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1R05"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 143,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "一貫道崇德學院",
+          "university_type": "宗教研修學院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 145,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "一貫道崇德學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1R06"
+      },
+      {
+        "replaced": {
+          "build_type": "私立",
+          "row_number": 144,
+          "source_file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+          "university_name": "台灣基督長老教會南神神學院",
+          "university_type": "宗教研修學院"
+        },
+        "selected": {
+          "build_type": "私立",
+          "row_number": 146,
+          "source_file": "dropout-source-derived-school-list.xlsx",
+          "university_name": "台灣基督長老教會南神神學院",
+          "university_type": "一般大學"
+        },
+        "university_id": "1R07"
+      }
+    ],
+    "scanned_files": [
+      {
+        "file": "(1階)學20、學21.學生實習(技職冠華).xlsx",
+        "mtime_ns": 1790859785837405145,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學17、學18、學19.兼任助理(技職沛妤).xlsx",
+        "mtime_ns": 1790859785837501456,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(高教)(1141215).xlsx",
+        "mtime_ns": 1790859785837588968,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)【學20、學21】.學生實習(高教).xlsx",
+        "mtime_ns": 1790859785838029737,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)【學18、學19】兼任助理-3.xlsx",
+        "mtime_ns": 1790859785838383484,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
+        "mtime_ns": 1790859785838497884,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "mtime_ns": 1790859785838806094,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)(高2科姿諭)學20、學21.學生實習.xlsx",
+        "mtime_ns": 1790859785839192108,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+        "mtime_ns": 1790859785839267397,
+        "school_rows": 147
+      },
+      {
+        "file": "dropout-source-derived-school-list.xlsx",
+        "mtime_ns": 1790859786004573624,
+        "school_rows": 146
+      }
+    ],
+    "schema": "ipweb.acceptance-db.university-seed-report.v1",
+    "selected_row_count": 149,
+    "source_dir": "/tmp/ipweb-studb-dropout-sop-20261001/university-source",
+    "source_files": [
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)學20、學21.學生實習(技職冠華).xlsx",
+        "sha256": "1a6cde5b2014c9593383a4bfa5b13f9e02a47f6073d9cb11f5d416f2008a93a8",
+        "size": 29684
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)學17、學18、學19.兼任助理(技職沛妤).xlsx",
+        "sha256": "baebab8dbe4389442370e8ceaf86233065c048363d78a3653d1f115f73d9b314",
+        "size": 35906
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)學20、學21.學生實習(高教)(1141215).xlsx",
+        "sha256": "3aaf92296512dd121a57f39ed28a893c35113e7439285325ba059ff7c2f5fdbc",
+        "size": 447642
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)【學20、學21】.學生實習(高教).xlsx",
+        "sha256": "f3f4c76c10297a973d738ea7657cf5b6a5d4ddfc07b66d5c75beaa791ab898f8",
+        "size": 461836
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)【學18、學19】兼任助理-3.xlsx",
+        "sha256": "7e872a4c76bce507200fccae0e90f652ac5a436a776a986a58524cae3142a0fe",
+        "size": 102391
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
+        "sha256": "f9361e803002d6f552930307e8015e1bd0bc9c67f719140ff9084d679835437f",
+        "size": 121550
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "sha256": "4e3e00e4251ad40d08e4fb64ace74d1d0c18f92e9ce5c5aa9a1dfc1e150002f0",
+        "size": 527223
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)(高2科姿諭)學20、學21.學生實習.xlsx",
+        "sha256": "650a07aa36542d4e14f9420e783c24d50557f8116e86646bc1c9ecf3c92fb761",
+        "size": 30448
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+        "sha256": "4647c993363295883116b069ce3370217001ff892e0c1fa1929d3ef0e19a98b9",
+        "size": 36782
+      },
+      {
+        "path": "/tmp/ipweb-studb-dropout-sop-20261001/university-source/dropout-source-derived-school-list.xlsx",
+        "sha256": "1c958e95f001fe1cf556b50f6c4aefdfaf78cc8ae8ff4c2e3a5c21a397a80372",
+        "size": 9949
+      }
+    ],
+    "source_order": "mtime_ns_asc_name_asc"
+  },
+  "viewProjectionTables": [
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL"
+  ],
+  "referenceMode": "simulated",
+  "realReferenceAcceptance": "NOT_RUN",
+  "postSchemaReferenceSeedSha256": "7c9dbb750e8b2cb019ad79d5518e691467aadc1e6cdee559f4e270c210421d2e",
+  "referenceFixtureSha256": "d3a86d3142385ff97796695b206cdf4f162df05996e5b08ee17482b0b87ce6fe"
+}

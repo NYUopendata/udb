@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-02",
+  "cli": {
+    "unit": 677,
+    "integration": 46,
+    "functional": 194,
+    "architecture": 37,
+    "analyzer": 9,
+    "total": 963,
+    "status": "PASS"
+  },
+  "python": {
+    "total": 109,
+    "oracleAdversarial": 13,
+    "status": "PASS"
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "status": "PASS",
+    "scope": "CLI solution; incremental no-restore after full test run"
+  },
+  "testBuildWarnings": "existing nullable/analyzer warnings retained; not claimed warning-free clean build",
+  "formalReference": "NOT_RUN",
+  "legacyRootHook": "documented Linux exception; exact staged SQL/secret checks required"
+}

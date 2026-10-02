@@ -1,17 +1,67 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.57.0
+- Version: 1.104.0
 - Status: implemented
-- Last updated: 2026-09-01
+- Last updated: 2026-10-02
 - Changelog:
-  - 1.57.0 / 2026-09-01：新增 production 原子替換的全交易 rollback preview、新連線回復驗證、可恢復的 commit receipt、共享 sequence 判讀及 SQL Server stored procedure definition canonical 比對規則。
-  - 1.56.0 / 2026-08-31：新增 production View 明示單一交易、rollback／commit 新連線 parity，以及 code page 950 `VARCHAR` 的 Unicode＋raw bytes 雙重驗證規則。
-  - 1.55.0 / 2026-08-31：新增 G2 production candidate 的 live View 隔離前置條件；`ACTIVE=N` 寫入若仍會改變查詢輸出，必須在寫入前停止。
-  - 1.54.0 / 2026-08-31：將校務評鑑正式寫入前置條件收斂為 Docker Test MSSQL 兩輪實寫、替換 rollback、清場與 teardown，並把 production 寫入移至獨立 G2。
-  - 1.53.0 / 2026-08-31：新增 `tvedb-cycle2-1150626` 校務評鑑 profile、20 校 × 5 項差異批次規則，以及唯一啟用非舊校的學校查詢契約。
-  - 1.52.1 / 2026-07-14：釐清校務評鑑的學校查詢應先正規化，再由 `UniversityQueryService` 精確解析，並移除錯誤的查詢策略選項。
-  - 1.52.0 / 2026-07-13：新增校務評鑑 CLI 匯入契約、敘事連結、既有功能等價規則與驗收條件；驗收完成狀態尚待確認。
+  - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
+  - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
+  - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
+  - 1.101.0 / 2026-10-02: STUDB dropout0.3.0 moves typed-source year invariant to Rules and adds Shape key capacity plus checked allocator before fill.
+  - 1.100.0 / 2026-10-02: Foreign0.5.0 amends private business grammar, internal source header utility, signed legacy numbers, Shape capacity/representation, unsorted master and checked key before implementation.
+  - 1.99.0 / 2026-10-02: Accommodation0.3.0 amends period role, Shape-owned target percent quantization/capacity and checked allocated sequence before implementation.
+  - 1.98.0 / 2026-10-02: Assistance0.2.0 moves business period validation to Rules and adds checked allocated-key bounds before implementation.
+  - 1.97.0 / 2026-10-02: Registration three-slice role, readonly period queries, numeric/text capacity and repeat-import sequence amendment before implementation.
+  - 1.96.0 / 2026-10-02: Four existing SIRD contracts amend role/query boundaries, checked offsets and exact COUNT schema; only study department target text uses pinned NFKC.
+  - 1.95.0 / 2026-10-02: Internship institution/situation contract1.2.0 role, query, capacity and materialization amendment.
+  - 1.87.0 / 2026-10-01: Corrected suspension/dropout JSON artifact identity and added regression coverage.
+  - 1.86.0 / 2026-10-01: Added in-student contract with faithful converter defaults, fixed eight legacy codes and zero-row preservation.
+  - 1.85.0 / 2026-10-01: Added STUDB dropout contract after explicit source-header typo and broken alternate-entry supersession decisions; full eight-count canonical path reuses existing HEIP query port.
+  - 1.84.0 / 2026-10-01: Added STUDB suspension contract with source-year113 metadata, strict counts, SYS_HEIP education lookup, explicit legacy sequence collision correction and user-authorized simulated-reference scope.
+  - 1.83.0 / 2026-10-01: Accommodation 0.2 explicitly records user-authorized simulated CITY acceptance through existing bootstrap input; real-reference signoff remains NOT_RUN, with rebuild/replay migration boundary.
+  - 1.82.0 / 2026-10-01: Added STAT accommodation contract with two source profiles, one Seed write boundary, numeric/lookup legacy rules and explicit official CITY seed prerequisite.
+  - 1.81.0 / 2026-10-01: Added student SIRD_ASSISTANCES_FOR_STUDENT contract, explicit source, seven-role boundaries, numeric legacy semantics and acceptance dependency inventory.
+  - 1.80.0 / 2026-06-05: Closed the student `STAT_STUDENT_RETENTION_RATE_STATISTICS` slice contract with shared bootstrap acceptance, container run-dir override, and exact write-plan / DB parity.
+  - 1.79.0 / 2026-06-05: Added the student `STAT_STUDENT_RETENTION_RATE_STATISTICS` slice contract with grouped-header normalization, five-system row expansion, fixed `DATA_SOURCE=STUDB`, and the current lookup-auth acceptance blocker.
+  - 1.78.0 / 2026-06-04: Closed the student graduate shared-slice contract with shared bootstrap acceptance, `113/2` period convergence, and derived `學2-2` university parity.
+  - 1.77.0 / 2026-06-03: Added the student `STAT_DROP_OUT_STUDENT_STATISTICS` slice contract with normalized-workbook SOP, same-slice derived university summary, dual-period subtotal parity, and shared bootstrap acceptance facts.
+  - 1.76.0 / 2026-06-03: Added the student `STAT_SUSPEND_STUDENT_STATISTICS` slice contract with normalized-workbook SOP, same-slice derived university summary, alphanumeric university-id preservation, and shared bootstrap acceptance facts.
+  - 1.75.0 / 2026-06-02: Added the student `STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS` slice contract with normalized-workbook SOP, school-level no-website parity, feature-header aliasing, and shared bootstrap acceptance facts.
+  - 1.74.0 / 2026-06-02: Added the student `STAT_SYSTEM_REGISTRATION_RATE_STATISTICS` slice contract with normalized-workbook SOP, legacy `WEB_SITE='-'` parity, 4-decimal rounding, and shared bootstrap acceptance facts.
+  - 1.73.0 / 2026-06-02: Closed the student `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` slice contract with shared bootstrap acceptance, `UNI-1085` lookup restoration, and full write-plan / DB parity.
+  - 1.72.0 / 2026-06-02: Added the student `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` slice contract with `學12-1` normalization, legacy published-row filtering, real-workbook JSON replay, and local scratch MSSQL acceptance bindings.
+  - 1.71.0 / 2026-05-30: Added the student `STAT_FOREIGN_STUDENT_STATISTICS` slice contract with three-sheet aggregation, HEIP target bindings, scientific-notation percent parsing, and local scratch acceptance evidence.
+  - 1.70.0 / 2026-05-30: Closed the student `SirdDelayGraduationStatistics` slice contract with acceptance DB bindings, HEDB merged-cell materialization evidence, `UNI-` bootstrap alignment, and dual-source JSON/MSSQL acceptance facts.
+  - 1.69.0 / 2026-05-30: Added the student `SirdDelayGraduationStatistics` slice contract with dual-source normalization, 5-row HEDB grouped header flattening, Chinese STATUS → Y/N conversion, 10-factor expansion, COLLEGE_NAME correctness guard, and `SEQ_RPT` allocation bindings.
+  - 1.68.0 / 2026-05-29: Added the student `SirdStudySituationStatistics` slice contract with dual-source normalization, merged-title matching, tail synthetic columns, 4-row study-kind expansion, and exact `SEQ_RPT` allocation bindings.
+  - 1.67.0 / 2026-05-28: Added the student `SirdInternationalUniversityCooperation` slice contract with dual-source normalization, 4-row item expansion, decimal-string amount parsing, and exact `SEQ_RPT` allocation bindings.
+  - 1.66.0 / 2026-05-28: Added the student `SirdJointDualDegreeStudentsStatistics` slice contract with dual-source normalization, exact single-table persistence, and legacy blank-field fallback bindings.
+  - 1.65.0 / 2026-05-27: Added the student `SirdGraudatedMasterAndDoctorateThesis` slice contract with dual-source normalization, master/detail persistence, scientific-notation percentage parsing, and acceptance DB bindings.
+  - 1.64.0 / 2026-05-27: Added the student `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
+  - 1.63.0 / 2026-05-27: Added the student `SirdParticipationStatisticscs` slice contract and extended the shared acceptance bootstrap contract with `SYS_RPT_MST` seed / verify support for `RPT_MST_KEY`-backed slices.
+  - 1.62.0 / 2026-05-27: Added the student `學19` moe part-time assistant avg-salary slice contract with dual-source normalization, twelve-row expansion, exact `SEQ_RPT` allocation, and single-table persistence.
+  - 1.61.0 / 2026-05-27: Added the student `學18` moe part-time assistant implementation slice contract with grouped-header normalization, NULL-to-zero coercion, and single-table persistence.
+  - 1.60.0 / 2026-05-26: Added the student `學17` moe part-time assistant slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
+  - 1.59.0 / 2026-05-26: Added the student `學20` internship situation slice contract with dual-source normalization, three-table persistence, and acceptance DB bindings.
+  - 1.58.0 / 2026-05-26: Closed the student `學21` internship institution slice with dual-source normalization, JSON/MSSQL acceptance evidence, and contract bindings.
+  - 1.57.0 / 2026-05-26: Added shared bootstrap support for slice-level `SYS_SYSTEM_DET` seed overrides and Traditional Chinese acceptance DB collation.
+  - 1.56.0 / 2026-05-26: Remediated the first student STAT slice to use Python normalization artifacts as the SOP primary path and added student normalization schemas.
+  - 1.55.1 / 2026-05-25: Closed the first student STAT slice with Tier B production-equivalent acceptance DB parity sign-off and updated its contract bindings.
+  - 1.55.0 / 2026-05-22: Added the first student STAT import contract for `學1-1 -> STAT_STUDENT_STATISTICS`.
+  - 1.54.1 / 2026-05-21: Bound school17 shared bootstrap seed to the `UNI-` university key prefix after renderer-based MSSQL acceptance rerun.
+  - 1.54.0 / 2026-05-21: Implemented the shared MSSQL acceptance DB bootstrap renderer and standardized generated bootstrap artifacts.
+  - 1.53.0 / 2026-05-20: Added shared acceptance DB bootstrap contract and school17 acceptance DB dependency inventory bindings from the pilot findings.
+  - 1.52.1 / 2026-05-20: Synced 校17 teacher-teaching-ratio import contract options with CLI behavior and bound additional quality guards required by the shared SOP.
+  - 1.52.0 / 2026-05-20: Added 校17 school teacher-teaching-ratio import and dual-table persistence contracts.
+  - Master branch history (original branch-local versions; retained, not renumbered):
+    - 1.57.0 / 2026-09-01：新增 production 原子替換的全交易 rollback preview、新連線回復驗證、可恢復的 commit receipt、共享 sequence 判讀及 SQL Server stored procedure definition canonical 比對規則。
+    - 1.56.0 / 2026-08-31：新增 production View 明示單一交易、rollback／commit 新連線 parity，以及 code page 950 `VARCHAR` 的 Unicode＋raw bytes 雙重驗證規則。
+    - 1.55.0 / 2026-08-31：新增 G2 production candidate 的 live View 隔離前置條件；`ACTIVE=N` 寫入若仍會改變查詢輸出，必須在寫入前停止。
+    - 1.54.0 / 2026-08-31：將校務評鑑正式寫入前置條件收斂為 Docker Test MSSQL 兩輪實寫、替換 rollback、清場與 teardown，並把 production 寫入移至獨立 G2。
+    - 1.53.0 / 2026-08-31：新增 `tvedb-cycle2-1150626` 校務評鑑 profile、20 校 × 5 項差異批次規則，以及唯一啟用非舊校的學校查詢契約。
+    - 1.52.1 / 2026-07-14：釐清校務評鑑的學校查詢應先正規化，再由 `UniversityQueryService` 精確解析，並移除錯誤的查詢策略選項。
+    - 1.52.0 / 2026-07-13：新增校務評鑑 CLI 匯入契約、敘事連結、既有功能等價規則與驗收條件；驗收完成狀態尚待確認。
   - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
   - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
   - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
@@ -73,6 +123,352 @@ Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
+## shared.acceptance_db.bootstrap
+
+### 1.3.0 - 2026-05-27
+
+Change type: minor, `RPT_MST` bootstrap extension.
+
+- Added `SYS_RPT_MST` to the shared baseline reference tables so generated acceptance DBs can satisfy `RPT_MST_KEY` lookup dependencies without hand-edited SQL.
+- Extended renderer seed / verify / lookup-smoke generation to cover `SYS_RPT_MST`, alongside the existing `SYS_B_PERIOD`, `SYS_SEQ`, `SYS_B_UNIVERSITY`, `SYS_SYSTEM_DET`, and view baseline.
+- Recorded the first consuming slice as student participation (`SIRD_PARTICIPATION_STATISTICS`), which replays `113/2` source data through a seeded `RPTMST1132` acceptance row.
+
+### 1.2.0 - 2026-05-26
+
+Change type: minor, renderer capability extension.
+
+- Added slice-level `acceptance_db.reference_seed_overrides.system_det_rows` so report slices can render deterministic local `SYS_SYSTEM_DET` lookup rows without hand-editing generated SQL.
+- Updated generated create-database SQL to use `Chinese_Taiwan_Stroke_CI_AS`, preserving zh-TW `varchar` lookup values such as `SYS_SYSTEM_DET.SYSTEM_NAME`.
+
+### 1.1.1 - 2026-05-21
+
+Change type: patch, slice override support.
+
+- Added renderer support for `acceptance_db.university_key_prefix`, defaulting to `UT-` while allowing school17 to bind `UNI-`.
+
+### 1.1.0 - 2026-05-21
+
+Change type: minor, implemented tooling.
+
+- Implemented `src/cli/tools/bootstrap_acceptance_db.py` as the shared MSSQL acceptance DB bootstrap renderer.
+- Added the shared `src/cli/tools/acceptance_db/university_seed.py` module so the accounting first-adopter wrapper and shared renderer use the same deterministic `學校清單` seed parser.
+- Standardized generated artifacts: create-database SQL, shared reference schema SQL, slice target schema SQL, reference seed SQL, reset SQL, bootstrap verify SQL, optional local connection override, and `bootstrap-summary.json`.
+- Required SHA-256 provenance for contracts, ERD sources, source workbooks, and generated non-secret outputs in the renderer summary; local connection override hashes are redacted because those files contain credentials.
+
+### 1.0.0 - 2026-05-20
+
+Change type: initial contract baseline.
+
+- Added shared acceptance DB bootstrap governance for cross-report MSSQL acceptance.
+- Declared shared baseline reference tables, including `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, `SSYS_COMBOBOX_LIST`, `OPENDATA_B_SBRD_UNIVERSITY_MTL`, and `SYS_SYSTEM_DET`.
+- Bound slice dependency inventory, bootstrap verification, planned tooling design, and evidence tier definitions.
+- Bound semantic details to `narratives/shared-acceptance-db-bootstrap.md`.
+
+## school.teacher_teaching_ratio.import
+
+### 1.3.0 - 2026-05-21
+
+Change type: patch, acceptance DB seed binding.
+
+- Added `acceptance_db.university_key_prefix: UNI-` for school17 so generated `SYS_B_UNIVERSITY` seed matches the accepted school17 source replay artifact.
+- Recorded the shared bootstrap renderer rerun against container DB `IPWEB_SCHOOL17_ACCEPTANCE_IT`, with `146 / 146` primary rows, `584 / 584` detail rows, matched numeric sums, and no verifier mismatches.
+
+### 1.2.0 - 2026-05-20
+
+Change type: minor, documentation/acceptance governance.
+
+- Added acceptance DB dependency inventory bindings for the school17 pilot.
+- Recorded `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, and the two SIRD target tables as actual current call-site dependencies.
+- Recorded `SYS_SEQ`, `OPENDATA_B_SBRD_UNIVERSITY_MTL`, and `SYS_SYSTEM_DET` as shared baseline readiness dependencies that are not used by the current school17 call-site.
+- Bound evidence tier wording to distinguish source-copy replay parity from mounted-source direct comparison.
+
+### 1.1.0 - 2026-05-20
+
+Change type: minor, backward compatible.
+
+- Added optional `--university-lookup legacy|dapper` to the machine-readable command contract.
+- Bound structured-failure command guards for invalid lookup mode and dry-run plus MSSQL target conflict.
+- Bound JSON artifact provider, dual-table SQL commit, and dual-table fail-stop quality guards to the contract narrative.
+
+### 1.0.0 - 2026-05-20
+
+Change type: initial contract baseline.
+
+- Added the 校17 CLI import contract for `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO` and `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION`.
+- Bound ImportExcel reverse-analysis evidence from `FrmStatTeacherTeachingRatio`, `CreateTeacherTeachingRatioCommand`, and `BatchInsertTeacherTeachingRatioCommand`.
+- Bound accepted source shapes for both legacy single-row headers and 156 course-network multi-row header blocks.
+- Bound semantic details to `narratives/school-teacher-teaching-ratio.md`.
+
+## student.stat_foreign_student_statistics.import
+
+### 0.4.0 - 2026-10-01
+
+Change type: restore existing seven-stage architecture.
+
+- Moved target-row expansion to ShapeTarget; ApplyBusinessRules now returns one typed ruled object per source row and retains numeric/key validation.
+- Removed the cross-role public helper API and duplicate outcome path; each stage owns its implementation.
+- Split report-master SQL into QueryService/read-only DTO and retained the original predicate and lookup error mapping.
+- Added role-cardinality, optional identity counts and resolver boundary regression checks. Historical live DB acceptance is not refreshed by these fixture tests.
+
+### 0.3.0 - 2026-06-10
+
+Change type: behavior fix with contract/test refresh.
+
+- Restored legacy-equivalent `ForeignTotal` male/female persistence for `學3-7` (`StudentsByNationAndGrade`) instead of validating `合計` then dropping it.
+- Updated sheet expansion binding to `學3-7: 1:10` and refreshed sequential acceptance projections to total `488766` (`RPT_SEQ=0..488765`, `SEQ_RPT.NOW_VALUE=488766`).
+- Added acceptance bootstrap SQL renderer coverage for the foreign-student slice contract and SQL/Excel alignment assertions for by-grade rows.
+
+### 0.2.0 - 2026-05-30
+
+Change type: patch, acceptance closeout and normalization binding.
+
+- Rebound the slice to use `normalize_student_excel.py` plus `student-normalization.headers.json` as the SOP primary path.
+- Recorded the three-workbook sequential acceptance facts: `9642 -> 144630`, `6612 -> 52896`, `29124 -> 232992`, total `430518`.
+- Bound shared bootstrap acceptance DB facts for `IPWEB_STAT_FOREIGN_STUDENT_IT`, including `UNI-` university keys, `RPTMST1141`, `RPT_SEQ=0..430517`, and `SEQ_RPT.NOW_VALUE=430518`.
+- Recorded the production-DDL fix where MSSQL persistence must derive persisted `RPT_SEQ` from the allocated `SEQ_RPT` key range during sequential imports.
+
+### 0.1.0 - 2026-05-30
+
+Change type: initial contract baseline.
+
+- Added the student foreign-student-statistics CLI import contract for `SRC-STAT-P3 / 學3-1~4, 學3-5, 學3-7 -> STAT_FOREIGN_STUDENT_STATISTICS`.
+- Bound three-sheet aggregation, direct raw-workbook ingestion, HEIP target-table persistence, raw `GRADE` preservation, and scientific-notation percentage parsing.
+- Recorded the current local scratch acceptance dependency set: `SYS_B_UNIVERSITY`, `SYS_RPT_MST`, `SYS_SEQ`, and `STAT_FOREIGN_STUDENT_STATISTICS`.
+- Bound semantic details to `narratives/student-stat-foreign-student-statistics.md`.
+
+## student.stat_department_registration_rate_statistics.import
+
+### 0.1.0 - 2026-06-02
+
+Change type: initial contract baseline.
+
+- Added the student department-registration-rate CLI import contract for `SRC-STAT-P3 / 學12-1 -> STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS`.
+- Bound the normalized-workbook SOP, raw compatibility path, legacy `Published == 1` filter, 2-decimal percent rounding parity, and named-entity preservation.
+- Recorded current real-workbook JSON replay facts: `8023` source rows, `7991` prepared rows, `0` issues, with `18` unpublished rows and `14` active-university lookup misses for `UNIVERSITY_ID = 1085`.
+- Bound the current acceptance state as `JSON_ACCEPTED` with local MSSQL still pending; the replay currently uses a temporary lookup DB with `UNI-<UNIVERSITY_ID>` plus `114/1 -> PERIOD-114-1`.
+
+## student.stat_system_registration_rate_statistics.import
+
+### 0.1.0 - 2026-06-02
+
+Change type: initial contract baseline.
+
+- Added the student system-registration-rate CLI import contract for `SRC-STAT-P3 / 學12-2 -> STAT_SYSTEM_REGISTRATION_RATE_STATISTICS`.
+- Bound the normalized-workbook SOP, raw compatibility path, absence of Published filtering, fixed `WEB_SITE='-'`, and legacy 4-decimal percent rounding.
+- Recorded shared bootstrap acceptance facts: `720` source rows, `720` prepared / committed rows, `IPWEB_STAT_SYSTEM_REG_RATE_IT`, `RPT_SEQ=0..719`, `SEQ_RPT.NOW_VALUE=720`, `146` distinct `UNIVERSITY_KEY`, `UNI-1085` rows=`5`, and ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-system-registration-rate-statistics.md`.
+
+## student.stat_student_retention_rate_statistics.import
+
+### 0.2.0 - 2026-06-05
+
+Change type: acceptance closeout.
+
+- Closed `學16 -> STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance DB `IPWEB_STAT_STUDENT_RETENTION_RATE_IT`.
+- Recorded the accepted container-database path via generated bootstrap run-dir `appsettings.local.json`, replacing the earlier local lookup-auth failure.
+- Bound final replay facts: `147 -> 301`, `139` distinct `UNIVERSITY_KEY`, `RPT_SEQ=0..300`, `SEQ_RPT.NOW_VALUE=301`, and ordered write-plan / DB parity.
+
+### 0.1.0 - 2026-06-05
+
+Change type: initial contract baseline.
+
+- Added the student retention-rate CLI import contract for `SRC-STUDB-1141205 / 學16 -> STAT_STUDENT_RETENTION_RATE_STATISTICS`.
+- Bound the grouped-header normalization path, five-system `(DNS, LEVEL, SYSTEM_ID)` expansion, and fixed `DATA_SOURCE = STUDB` to cover the legacy filename-inference bug.
+- Recorded current real-workbook normalization facts: `147` data rows, `301` candidate system rows, and blocked local JSON replay due to lookup auth failure (`UniversityLookupUnavailable` / `Login failed for user 'sa'`).
+
+## student.stat_university_registration_rate_statistics.import
+
+### 0.1.0 - 2026-06-02
+
+Change type: initial contract baseline.
+
+- Added the student university-registration-rate CLI import contract for `SRC-STAT-P3 / 學12-3 -> STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS`.
+- Bound the normalized-workbook SOP, raw compatibility path, absence of Published filtering, absence of `WEB_SITE` / `DNS` / `LEVEL`, and legacy-compatible 4-decimal percent persistence parity.
+- Recorded shared bootstrap acceptance facts: `146` source rows, `146` prepared / committed rows, `IPWEB_STAT_UNIVERSITY_REG_RATE_IT`, `RPT_SEQ=0..145`, `SEQ_RPT.NOW_VALUE=146`, `146` distinct `UNIVERSITY_KEY`, `UNI-1085` rows=`1`, and ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-university-registration-rate-statistics.md`.
+
+## student.stat_suspend_student_statistics.import
+
+### 0.1.0 - 2026-06-03
+
+Change type: initial contract baseline.
+
+- Added the student suspend-student-statistics CLI import contract for `SRC-STAT-P2 / 學13 -> STAT_SUSPEND_STUDENT_STATISTICS`.
+- Bound the normalized-workbook SOP, raw grouped-header compatibility path, same-slice derived `STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS`, and the rule that 學基庫 `休學(全)` remains verification-only context.
+- Recorded shared bootstrap acceptance facts: `18986` source rows, `348092` prepared rows, `IPWEB_STAT_SUSPEND_STUDENT_IT`, detail `322762` rows, summary `25330` rows, `RPT_SEQ=0..322761 / 0..25329`, `SEQ_RPT.NOW_VALUE=348092`, `148` distinct `UNIVERSITY_KEY`, `summary_parity=0`, and dual-table ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-suspend-student-statistics.md`.
+
+## student.stat_drop_out_student_statistics.import
+
+### 0.1.0 - 2026-06-03
+
+Change type: initial contract baseline.
+
+- Added the student drop-out-student-statistics CLI import contract for `SRC-STAT-P2 / 學14 -> STAT_DROP_OUT_STUDENT_STATISTICS`.
+- Bound the normalized-workbook SOP, raw grouped-header compatibility path, same-slice derived `STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS`, and the rule that `退學(全)` stays verification-only context.
+- Recorded shared bootstrap acceptance facts: `38989` source rows, `545896` prepared rows, `IPWEB_STAT_DROP_OUT_STUDENT_IT`, detail `506857` rows, summary `39039` rows, `RPT_SEQ=0..506856 / 0..39038`, `SEQ_RPT.NOW_VALUE=545896`, `148` distinct `UNIVERSITY_KEY`, `2913` distinct `DEPARTMENT_ID`, `summary_parity=0`, raw subtotal parity, and dual-table ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-drop-out-student-statistics.md`.
+
+## student.stat_student_statistics.import
+
+### 1.1.0 - 2026-05-26
+
+Change type: patch, normalization remediation.
+
+- Rebound `學1-1` to use the Python preprocessor path (`src/cli/tools/normalize_student_excel.py` + `src/cli/config/student-normalization.headers.json`) as the SOP primary path.
+- Kept reader-side raw STAT P3 header-block ingestion only as a compatibility path.
+- Added student normalization schema bindings for config, batch result, manifest, and validation report artifacts.
+- Recorded the normalized-workbook acceptance rerun with `9642` source rows, `19284` prepared rows, `19284` committed rows, `male_sum = 523821`, `female_sum = 533540`, and `SEQ_RPT = 19284`.
+
+### 1.0.0 - 2026-05-22
+
+Change type: initial contract baseline.
+
+- Added the first student STAT migration contract for `SRC-STAT-P3 / 學1-1 -> STAT_STUDENT_STATISTICS`.
+- Bound the STAT P3 raw header block aliases, `計=男+女` invariant, fixed `DATA_SOURCE=STAT`, fixed `STATUS=Normal`, and `學期=1` default.
+- Recorded actual acceptance DB call-site dependencies: `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, and `STAT_STUDENT_STATISTICS`; `SYS_SYSTEM_DET` is shared-baseline only for this slice.
+- Bound semantic details to `narratives/student-stat-student-statistics.md`.
+
+## student.stat_graduate_student_statistics.import
+
+### 1.0.0 - 2026-06-04
+
+Change type: initial contract baseline.
+
+- Added the graduate shared-slice contract for `SRC-STAT-P3 / 學2-1 -> STAT_STUDENT_STATISTICS`.
+- Bound the Python normalization mapping for grouped graduate headers, the raw grouped-header compatibility path, fixed `學期=2`, and six-row `Graduate / MinorGraduate / DoubleMajorGraduate` expansion.
+- Recorded `學2-2` as a derived university-view verification context over the same committed raw rows instead of a second importer.
+- Bound semantic details to `narratives/student-stat-graduate-student-statistics.md`.
+
+## student.student_internship_institution.import
+
+### 1.1.0 - 2026-05-26
+
+Change type: patch, acceptance closeout and key hardening.
+
+- Decoupled the slice deterministic business key from lookup seed values by hashing `education_system_name` instead of embedding `school_system_id`.
+- Recorded dual-source acceptance evidence for HEDB `學21` (`3337 -> 30033`) and TVEDB `學21` (`3344 -> 30096`), including combined MSSQL verification of `6681` parent rows, `53448` detail rows, and matched numeric sums.
+- Bound slice-specific `SYS_SYSTEM_DET` acceptance seeds and sequential `rpt_seq` offset behavior required for dual-source MSSQL convergence.
+
+### 1.0.0 - 2026-05-26
+
+Change type: initial contract baseline.
+
+- Added the student internship institution CLI import contract for `SRC-HEDB-INTERNSHIP-20-21` and `SRC-TVEDB-INTERNSHIP-20-21` `學21 -> SIRD_STUDENT_INTERNSHIP_INSTITUTION` / `SIRD_STUDENT_INTERNSHIP_EQUITY`.
+- Bound grouped-header normalization, `SYS_B_UNIVERSITY` and `SYS_SYSTEM_DET` lookup dependencies, dual-table persistence, and deterministic identifier policy.
+- Bound semantic details to `narratives/student-internship-institution.md`.
+
+## student.student_internship_situation.import
+
+### 1.0.0 - 2026-05-26
+
+Change type: initial contract baseline.
+
+- Added the student internship situation CLI import contract for `SRC-HEDB-INTERNSHIP-20-21` and `SRC-TVEDB-INTERNSHIP-20-21` `學20 -> SIRD_STUDENT_INTERNSHIP_SITUATION` / `SIRD_STUDENT_INTERNSHIP_PERIOD_STATS` / `SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS`.
+- Bound 4-row grouped-header normalization, `暑期` to `暑假` aliasing, `全學年實習` headcount semantics, three-table persistence, and deterministic identifier policy.
+- Bound semantic details to `narratives/student-internship-situation.md`.
+
+## student.sird_international_university_cooperation.import
+
+### 1.0.0 - 2026-05-28
+
+Change type: initial contract baseline.
+
+- Added the student international university cooperation CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `研8` / `學11 -> SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION`.
+- Bound title-plus-grouped-header normalization, 4-row item expansion, decimal-like amount parsing, exact `SEQ_RPT` allocation, and minimal acceptance DB dependencies.
+- Bound semantic details to `narratives/student-sird-international-university-cooperation.md`.
+
+## student.moe_part_time_student_assistant.import
+
+### 1.0.0 - 2026-05-26
+
+Change type: initial contract baseline.
+
+- Added the student moe part-time assistant CLI import contract for `SRC-HEDB-MOE-ASSISTANT-17` and `SRC-TVEDB-MOE-ASSISTANT-17` `學17 -> MOE_PART_TIME_STUDENT_ASSISTANT`.
+- Bound title-row normalization, `學校統計處代碼` / long count-header aliasing, `AWARD` / `LABOR` row expansion, `SYS_B_UNIVERSITY` lookup, and `SEQ_RPT` key allocation.
+- Bound semantic details to `narratives/student-moe-part-time-student-assistant.md`.
+
+## student.moe_part_time_student_assistant_implementation.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student moe part-time assistant implementation CLI import contract for `SRC-HEDB-MOE-ASSISTANT-18-19` and `SRC-TVEDB-MOE-ASSISTANT-17-19` `學18 -> MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION`.
+- Bound 4-row grouped-header normalization, blank-year carry-forward, aggregate-row skipping, `NULL` / blank numeric coercion, five-row expansion, `SYS_B_UNIVERSITY` lookup, and `SEQ_RPT` / `rpt_seq` persistence behavior.
+- Bound semantic details to `narratives/student-moe-part-time-student-assistant-implementation.md`.
+
+## student.sird_participation_statistics.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student participation CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學19/學15 -> SIRD_PARTICIPATION_STATISTICS`.
+- Bound dual-source normalization, `SYS_RPT_MST` + dual-path `SYS_SYSTEM_DET` lookup dependencies, fixed `1 -> 4` participation row expansion, and exact `SEQ_RPT` / monotonic `rpt_seq` persistence behavior.
+- Bound semantic details to `narratives/student-sird-participation-statistics.md`.
+
+## student.sird_college_grand_people_statistics_and_degree_info.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student college-grand CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學20-2/學2-3 -> SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO`.
+- Bound five-row HEDB grouped-header normalization, TVEDB flat-header aliasing, dual-path `SYS_SYSTEM_DET` lookup, blank-fallback degree fields, short-name space removal, and exact `rpt_seq` offset persistence behavior.
+- Bound semantic details to `narratives/student-sird-college-grand-people-statistics-and-degree-info.md`.
+
+## student.sird_graudated_master_and_doctorate_thesis.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student graudated-master-and-doctorate-thesis CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學20-3/學2-4 -> GraudatedMasterAndDoctorateThesisMaster/Detail`.
+- Bound dual-source normalization, TVEDB synthetic blank `學籍分組`, name-first `SYS_SYSTEM_DET` lookup with code fallback, scientific-notation percentage parsing, and exact master/detail `RptSeq` offset persistence behavior.
+- Bound semantic details to `narratives/student-sird-graudated-master-and-doctorate-thesis.md`.
+
+## student.sird_continuing_education_and_exchange_students_statistics.import
+
+### 1.0.0 - 2026-05-28
+
+Change type: initial contract baseline.
+
+- Added the student continuing-education-and-exchange CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學8(上下)/學5 -> SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`.
+- Bound dual-source normalization, HEDB code-first and TVEDB name-only `SYS_SYSTEM_DET` lookup, TVEDB trailing synthetic blank `學制代碼` / `單位類別`, two-row gender expansion, and exact `SEQ_RPT` / `RPT_SEQ` persistence behavior.
+- Bound semantic details to `narratives/student-sird-continuing-education-and-exchange-students-statistics.md`.
+
+## student.sird_joint_dual_degree_students_statistics.import
+
+### 1.0.0 - 2026-05-28
+
+Change type: initial contract baseline.
+
+- Added the student joint-dual-degree CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學6(上下)/學9、10 -> SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS`.
+- Bound dual-source normalization, HEDB materialized grouped-header matching, TVEDB country-column order preservation, code-first / name-fallback `SYS_SYSTEM_DET` lookup, exact `SEQ_RPT` / `RPT_SEQ` persistence behavior, and legacy blank `DepartmentId` / `CooperationName` fallback parity.
+- Bound semantic details to `narratives/student-sird-joint-dual-degree-students-statistics.md`.
+
+## student.sird_study_situation_statistics.import
+
+### 1.0.0 - 2026-05-29
+
+Change type: initial contract baseline.
+
+- Added the student study-situation CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學9(上下)/學6、7、8 -> SIRD_STUDY_SITUATION_STATISTICS`.
+- Bound dual-source normalization, HEDB merged-title materialization matching, TVEDB tail synthetic `學制代碼` / `單位類別`, 4-row `STUDEY_KIND` expansion, exact `SEQ_RPT` / `RPT_SEQ` persistence behavior, and slice-specific acceptance DB seed overrides.
+- Bound semantic details to `narratives/student-sird-study-situation-statistics.md`.
+
+## school.teacher_teaching_ratio.persistence
+
+### 1.0.0 - 2026-05-20
+
+Change type: initial contract baseline.
+
+- Added dual-table persistence contract for 校17.
+- Captured ERD-backed column order and the `trx_user` name-mapping correction required by CLI SqlBulkCopy.
+- Bound semantic details to `narratives/school-teacher-teaching-ratio-persistence.md`.
+
+<!-- Master branch history retained independently of student branch version numbering. -->
 ## evaluation.institutional_evaluation.import
 
 ### 0.7.0 - 2026-09-01
@@ -153,7 +549,7 @@ Change type: minor, backward compatible.
 
 - Added `Infrastructure.Seed.DataPipeline` 3.2.0 as the shared pipeline runtime foundation for accounting import orchestration.
 - Bound adapter-first adoption, narrow `IPAC013` adapter exception scope, public CLI trace compatibility, and legacy pipeline/test removal gates.
-- Bound semantic details to `narratives/accounting-cli-runtime.md` and `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
+- Bound semantic details to `narratives/accounting-cli-runtime.md` and `../shared-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ### 1.0.0 - 2026-04-24
 
@@ -808,38 +1204,38 @@ Change type: initial contract baseline.
 
 ## Related Contract Governance Documents
 
-- `../accounting-cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/test-plan.md` - 1.5.0, implemented, 2026-04-28.
-- `../accounting-cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/persistence-acceptance-report.md` - 1.4.0, implemented, 2026-04-28.
-- `../accounting-cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-tuitions-fees-income/test-plan.md` - 1.2.0, implemented, 2026-04-28.
-- `../accounting-tuitions-fees-income/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
-- `../accounting-balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-balance-sheet/test-plan.md` - 1.2.0, implemented, 2026-04-28.
-- `../accounting-balance-sheet/acceptance-report.md` - 1.2.0, implemented, 2026-04-28.
-- `../accounting-web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-balance-of-payments/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
-- `../accounting-balance-of-payments/test-plan.md` - 1.1.0, implemented, 2026-04-24.
-- `../accounting-balance-of-payments/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
-- `../accounting-related-ratio/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
-- `../accounting-related-ratio/test-plan.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-related-ratio/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-related-ratio-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-related-ratio-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-of-payments-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-of-payments-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-sheet-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-sheet-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-cash-flows-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-cash-flows-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting/cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/test-plan.md` - 1.5.0, implemented, 2026-04-28.
+- `../accounting/cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/persistence-acceptance-report.md` - 1.4.0, implemented, 2026-04-28.
+- `../accounting/cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting/tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/tuitions-fees-income/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting/tuitions-fees-income/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting/balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/balance-sheet/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting/balance-sheet/acceptance-report.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting/web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting/balance-of-payments/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting/balance-of-payments/test-plan.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting/balance-of-payments/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting/related-ratio/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting/related-ratio/test-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting/related-ratio/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-related-ratio-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-related-ratio-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-of-payments-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-of-payments-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-sheet-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-sheet-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-tuitions-fees-income-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-tuitions-fees-income-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-cash-flows-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-cash-flows-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
 - `narratives/accounting-cash-flows.md` - 3.3.0, implemented, 2026-04-28.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
@@ -855,6 +1251,96 @@ Change type: initial contract baseline.
 - `narratives/accounting-related-ratio-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/qa-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/worklog.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/handoff.md` - 1.0.0, implemented, 2026-04-23.
+
+## student.sird_assistances_for_student.import
+
+- 0.1.0 / 2026-10-01：技專113/1 flat來源、303列；exact kinds、有號Int32逐欄fallback與male-major shape；七階段Seed／QueryService／single persistence boundary。mixed period明確拒絕；production RPT_SEQ由現有SEQ_RPT推導。
+
+## student.stat_accommodation_status.import
+
+- 0.1.0 / 2026-10-01：使用者改採STAT住宿，校8/校9 profile、年度semester1、preservedcampusgrain、source329→target329；legacy numeric／county／21欄schema，驗收需正式CITY對照。
+
+## student.studb_student_statistics.import
+
+2026-10-01 0.1.0：固定八legacycodes、147校→1176細列、TypeDescriptor空值預設及hex忠實語意、13欄／SEQ交易；contract/QA先行。
+
+## 2026-10-01 休退學 artifact identity 修正
+
+0.2.0：JSON輸出標識應各自是studb-suspension-status／studb-dropout-status，不得誤用住宿標識；無輸入／數值／stage／MSSQL變更，補兩項regression與重播。
+
+## student.stage_role_conformance
+
+2026-10-01 0.1.0：26學生七階段逐角色審查；首批20pure-query效果宣告校正，各slicepatch版本/narrative先行，不等同Shape職責已通過。
+
+## student.stat_student_statistics role correction 1.2.2
+
+2026-10-01：Normal／Graduate共用Seed，Apply sourcegrain，Shape2/6targetrows，private parsing與QueryService periodDTO；資料政策／DDL不變，trace中間粒度正確化。
+
+StatStudent1.2.2：補同表連續RPT_SEQ correctness fix及STATUS/COUNT persistence model nullable alignment，JSON/sourcebusiness值政策保持。
+
+## 2026-10-01 學16角色重審 0.3.0
+
+Rules source-school typed metrics；Shape owns5system targets；stageprivate parser，QueryService readonly period DTO exact SQL；修正重複匯入RPT_SEQ碰PK與count超界驗證，schema17欄不變。Contract及QA須先review後red及fill。
+
+## 2026-10-01 STAT休退學職責複核0.2.0
+
+Rules sourcegrain→Shape detail與universitysummary→Prepare technicalplan；private numeric／readonlyperiodQueryDTO、repeatPK修正、subtotal與summaryoverflow guard及productionnullable對齊；原orderedJSON及legacy numeric/token保持。Contract/QA review後正式red，再fill。
+
+## 2026-10-01 MOE assistant family role amendment 1.92.0
+
+學17／18／19 contracts1.1.0：Rules source grain、Shape固定2／5／12、private parsing、Prepare technical projection；既有MAX offset保留且Int32 checked。學18明示decimal(10,0)/(10,2)round後上限診斷。兩source current full-field／two-round／actualrollback驗收；formal reference NOT_RUN。
+
+## 1.93.0 / 2026-10-01 SIRD source role amendment
+
+Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape四列或忠實1:1，stage-private parser，readonly QueryService exactSQL，checkedMAXoffset／nullablemodel對齊及cooperation Int32邊界structuredissue。Contract及QA先行，未填充或驗收前不簽PASS。
+
+## student.sird_graudated_master_and_doctorate_thesis.import
+
+- 1.1.0 / 2026-10-02：Rules來源十三具名metrics、Shape主明細平坦集合與ParentIndex，privateparser／report-owned readonly QueryDTO，保留原百分比與name-first lookup，明示decimal／checked offset容量失敗修正。
+
+## 2026-10-02 四份既有 SIRD 職責修訂
+
+- 進修交換／雙聯／就學 contract 0.1.2、延畢 0.2.2：保留來源粒度與既有2／2／4／10 Shape、零列及批准排序。
+- public parser收回Apply private；resolver沿readonly QueryService／DTO保持原SQL、TOP1、同connection code/name fallback與key-only成功條件。前三target欄映射移Shape，Prepare僅projection。
+- 四RPT_SEQ offset checked；Study COUNT model nullable及Delay COUNT DataTable NOTNULL對齊DDL。只有Study DEPARTMENT_NAME限定44筆相容字形target NFKC；其他name不改，raw／normalized不變。
+- Contract／QA／獨立design在formal26 assertion red前完成；本aggregate changelog entry於closeout補登，不宣稱它先於implementation。正式reference NOT_RUN，source-derived fixtures與production reference驗收分列。
+
+## 2026-10-02 註冊率三份職責修訂
+
+系所0.3.0／學制與全校0.2.0：核准合法identity Shape，privateparser／readonly PeriodDTO QueryService，Int32count與decimal10,4及escapedtext容量，原numeric-only HTML decode／namedliteral、百分比rounding與查詢語意保留。MSSQL RPT_SEQ使用已配SEQ_RPT key checked減一，SystemFOREIGN_REGISTER_COUNT model nullable對齊DDL；以同來源两輪、全欄、actualBulkjointrollback驗收。正式reference NOT_RUN。
+
+## 2026-10-02 student.sird_assistances_for_student.import 0.2.0
+
+角色修訂先於red/fill：Validate結構、Apply原期間業務檢查；既有私有parser／readonly query／Shape／Prepare及numeric保持，Commit wide subtraction checked bound。正式references與HEDB仍待補。
+
+## 2026-10-02 student.stat_accommodation_status.import 0.3.0
+
+Validate結構/metadata枚舉、Rules原period業務、Shape目標decimal10,4round/capacity、Preparetechnical，adapterwidechecked序號。保campus/grade/order/numeric/query與simulatedCITY限制；先contract/QA才red/fill。
+
+## student.stat_foreign_student_statistics.import — 0.5.0
+
+2026-10-02：正式red及填充前鎖定必要性/role/signednumeric/schema/query/allocator修訂，既有多profileSeed組合不擴充；參見narrative0.5.0及foreign QA packet。
+
+### student.studb_dropout_status.import 0.3.0 / 2026-10-02
+
+原source/count/query/1:1 Shape語意保持；Rule year precheck與target capacity/checked sequence為最小role修正，無Seed/helper擴充。
+
+### student.studb_student_statistics.import 0.2.0 / 2026-10-02
+
+Source program名稱保留於Rules、fixed-code target對應歸Shape；原numeric/query/year/output语意保持，新增真capacity/checked sequence。
+
+### student.studb_suspension_status.import 0.3.0 / 2026-10-02
+
+保原signed strict parser／sharedreadonlyHEIP／1:1flatten八counts，最小Yearrole、真capacity與checkedsequence修正。
+
+<!-- Master branch history retained independently of student branch version numbering. -->
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.

@@ -1,0 +1,871 @@
+[
+  {
+    "kind": "headcount",
+    "actualSql": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "STUDENT_ASSISTANT_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "STUDENT_ASSISTANT_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "YEAR",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ASSISTANT_TYPE",
+        "sql_type": "nvarchar",
+        "max_length": 40,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": true,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "dataTableAndModel": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "STUDENT_ASSISTANT_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "STUDENT_ASSISTANT_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "YEAR",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "ASSISTANT_TYPE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": true,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "STUDENT_ASSISTANT_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "STUDENT_ASSISTANT_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "YEAR",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ASSISTANT_TYPE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": true
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  {
+    "kind": "implementation",
+    "actualSql": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "ASSISTANT_IMPLEMENTATION_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ASSISTANT_IMPLEMENTATION_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "YEAR",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "CATEGORY",
+        "sql_type": "nvarchar",
+        "max_length": 40,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TYPE",
+        "sql_type": "nvarchar",
+        "max_length": 40,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "NT",
+        "sql_type": "decimal",
+        "max_length": 9,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HOUR",
+        "sql_type": "decimal",
+        "max_length": 9,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 2
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "dataTableAndModel": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "YEAR",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "CATEGORY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "TYPE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "NT",
+          "clrType": "Decimal",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "HOUR",
+          "clrType": "Decimal",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "YEAR",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "CATEGORY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TYPE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "NT",
+          "clrType": "Decimal",
+          "nullable": false
+        },
+        {
+          "name": "HOUR",
+          "clrType": "Decimal",
+          "nullable": false
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  {
+    "kind": "salary",
+    "actualSql": [
+      {
+        "name": "RPT_SEQ",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "ASSISTANT_IMPLEMENTATION_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ASSISTANT_IMPLEMENTATION_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "YEAR",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "DATA_SOURCE",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "WORKING_MONTH",
+        "sql_type": "nvarchar",
+        "max_length": 40,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ASSISTANT_TYPE",
+        "sql_type": "nvarchar",
+        "max_length": 40,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "SALARY_TYPE",
+        "sql_type": "nvarchar",
+        "max_length": 40,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "COUNT",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "HAVE_DATA",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "ACTIVE",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_DATE",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "dataTableAndModel": {
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "YEAR",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "WORKING_MONTH",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "ASSISTANT_TYPE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "SALARY_TYPE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "RPT_SEQ",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ASSISTANT_IMPLEMENTATION_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "YEAR",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "WORKING_MONTH",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ASSISTANT_TYPE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "SALARY_TYPE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "COUNT",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "HAVE_DATA",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "ACTIVE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_DATE",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  }
+]

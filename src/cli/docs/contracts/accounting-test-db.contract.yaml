@@ -255,7 +255,7 @@ verification:
   institutional_evaluation_acceptance:
     environment: Test
     provider: mssql
-    verifier: src/cli/tools/verify_institutional_evaluation_mssql_acceptance.py
+    verifier: src/cli/tools/acceptance/verify_institutional_evaluation_mssql_acceptance.py
     evidence_path: core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/container-g1-acceptance.json
     observed_status: passed_on_2026_08_31
     checks:

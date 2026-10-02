@@ -1,0 +1,65 @@
+{
+  "cliTotal": 1380,
+  "cliProjects": {
+    "Functional": 195,
+    "Architecture": 37,
+    "Unit": 1092,
+    "Integration": 47,
+    "Analyzer": 9
+  },
+  "python": 157,
+  "focusedUnit": 63,
+  "focusedIntegration": 3,
+  "oracleAdversarial": 6,
+  "actualEnUsNumericProbe": 18,
+  "formalCompiledCases": 36,
+  "formalAssertionRed": 27,
+  "controls": 9,
+  "essentialBuild": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "fullBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "formalLegacy": "NOT_RUN_Linux_MSWebApplicationtargets_scope_COE",
+  "logs": [
+    {
+      "file": "/tmp/student-accommodation-role-20261002/formal-red.log",
+      "sha256": "386ad9842a53947ad4fa07aaf7527a55fdb79d86ed132e44082bdfc5bc8c9fe7"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/focused-green.log",
+      "sha256": "9a9d9ba55b150417254ded04aedf53abaa336394fc35a98295d6a56f2224f3fb"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/focused-integration.log",
+      "sha256": "181cd3eb60955281e1ec3f4765973a49bf3eb5c879fb1f56693a4ac6e3d1a16a"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/essential-build.log",
+      "sha256": "38da7fe6ad82d7f6f56e03fb1f52fd279c86ffb4c098309964130abe999e8617"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/full-cli.log",
+      "sha256": "2bdfe30f5aad054201c9c4ef6a7f9fab072f0a4f95b624208c0bc6ee2ce4bab2"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/full-python.log",
+      "sha256": "d9ae0c110b32733e9dd15ac21bfd3616fd6222af8ceaa1858b8ccc9d063eb6fd"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/full-build.log",
+      "sha256": "be6dbe085088a72e0173cd77257f20c05235a850d3adfeb39a5dc3cf2154a054"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/oracle-adversarial.log",
+      "sha256": "fcf77790ab89db8edef44d550358b42c9604dcad22a54f86e839f426e1c0594e"
+    },
+    {
+      "file": "/tmp/student-accommodation-role-20261002/number-parse-probe.json",
+      "sha256": "eb7dbf0f12515f063a98c1b602261eb327c21e885b6b2d4295df6120e2949c8e"
+    }
+  ]
+}

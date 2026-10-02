@@ -1,0 +1,11 @@
+# StatStudent role／correctness 收尾
+
+1. EF01 committed5dbdc7fa2后，針對共用Normal／Graduate slice rootcause先contract1.2.0與QAreview。
+2. 正式role red5fail＋2compatcontrols PASS，再sourcegrain填充、private parser與QueryService。初次完整before發現147seed漏一校90rows，不合格；149source-derivedseed同request重播before19284／51636後才填充。
+3. 真實beforeDBNormal19284成功，GraduatePK0失敗且DB/SEQ19284；amend1.2.1先review，再sequence5有效assertionred，沿既有SEQ_RPT adaptercheckedkey−1修正。首輪新fixtureparams編譯錯已修，不當red；真正5red已重跑。
+4. Schema核STATUS/COUNT非nullable model與DDL/DataTable不符；amend1.2.2review、2有效reflectionred再填、DBNull control。headerhelper兩consumer必要性與結構限定review批准保留；沒有新公開business helper。
+5. 每次架構變動重新Roslyn，最後26/182、0semanticerrors；Apply無targetconstruct、Shapetarget且無parser/query、PeriodSQLliteralexact、Seed不變、Sequence能力僅Commit。reviewPASS後才fullgreen756／Python84／build0error。
+6. 真實normalized2profiles JSON fullordered全部欄位與beforeexact；獨立sourceoracle同時核所有business／defaults／numeric。JSONnull Class依既有WhenWritingNull省略，僅此欄判JSON省略等於null，DBClass仍逐欄核DBNull；不忽略必要欄。初oracle把省略Class誤判已修並重驗，不改runtime。
+7. MSSQL Normal→Graduate→Normal→Graduate141840，SEQ141840／RPTSEQ0..141839／keys1..141840／21欄schema、numericbuckets與全部orderedvalues一致；Bulk CHECK真實失敗jointrollback。Period真實duplicate以完整欄referenceclone觸發8606LookupUnavailable、零write／SEQ不動，清理後snapshot恢復。初fixture欠必填INSERT失敗不是provider測試證據，只重跑修正fixture的duplicatecontrol。
+8. Bootstrap首輪SQLCMD缺DB_NAME產生本輪空測試庫，已按create_date／零reportrows核對清理；明示-v、DB_NAME()／初始count/SEQ核對才做正式驗收。沒有碰使用者DB，正式reference／CITY／HEIP／HEDBdeferred不升格。
+9. Linuxrootlegacyhook依SOP/COE不執行；本批SQL/secret檢查／cleanmirrorCLI green、selectivestage、第二人finalreview後commit。

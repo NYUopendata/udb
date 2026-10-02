@@ -1,0 +1,11 @@
+# 學20／21 審查作業過程
+
+2026-10-02：四raw/normalized source profiles先保存，currentHEDB139275…/TV2a01dc…與歷史不同，normalizedchecksums及3337/3344/1512/1449為本輪獨立pins。保before完整四JSON、五DB/schema與reference/SEQ；原fullsource oracle逐欄PASS。Institution17科系compatibility字形DB變化先觀測限定pins，再明示Shape only DepartmentName NFKC，保originalId/SHAinput；Situation0。最初NVARCHAR泛化說明已更正，contract/valuepolicy/五mode文字矛盾亦依design review修正，design PASS才正式red。
+
+正式unit84=23fails61controls／functional12=2fails10controls，合96 compiled 25assertfails71controls，TRX留獨立workdir；無compileerror當red。Fill只Rules.namedmetrics/privateparser/原businessId、Shape flat ParentIndex、Prepare projection、family readonly QueryDTO/原SQL、Situation structured issue轉型、hourscapacity、5checkedoffset/allDataTablesbeforeBulk。既有publicparser直接tests改actualRules→Shape時mechanicalregex曾抓到Assert外層括號造成編譯錯，立即修正，不計正式red；新oraclegolden初稿字串誤填也於工具draft修正。聚焦84/12 PASS，essentialbuild0w0e，freshRoslyn3compilations0errors、26/182、wrapper6→4。
+
+Oracle獨立P2：五schema-probes可選與Number/Integer合法lexicalforms過窄；已強制五model/DataTable probe並补missing-each-probe反例；按actual.NET Number probe保.5/1./1+/1 +/-0/0-及Integer-0，仍拒science/percent/trueNegative/blank，9Python對抗測試PASS。Before全欄及五probe alignment重新通過。
+
+獨立architecture與oracle修正gate PASS才full CLI1058／Python125／build0w0e；兩輪全欄Institution13362／Equity106896／Situation5922／Stats59220／Hours29610、五schema與originalId/parent/numericbuckets/SEQunchanged PASS。Actual第二equity／第二stats／第三hours CHECK failure各自確認Prepare後Commit失敗，五表五schema與SEQ11snapshot hashes相同；缺school與SYSDET兩importers structured failstop及完整reference restore PASS。Final staged review PASS，獨立live五表／五schema／SYSSEQ全bytes與after exact、reference還原及CHECK殘留0，無阻擋finding。
+
+Staged whitespace check發現兩emptyline空白已清；SQLhook把單行SQL golden＋Regex的\s+字串誤判SQL concatenation，拆成原SQL constant與獨立Assert後原byteexpected不变，不跳過SQL／secret檢查。

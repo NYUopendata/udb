@@ -1,0 +1,463 @@
+schema: ipweb.contract.v1
+id: student.student_internship_institution.import
+kind: cli_import_contract
+display_key: student_student_internship_institution_import
+metadata:
+  created_date: "2026-05-26"
+  version: "1.2.0"
+  status: implemented
+  reviewers:
+    - rubber-duck/student-21-plan-review
+  changelog_ref: CHANGELOG.md#studentstudent_internship_institutionimport
+  changelog:
+    - version: "1.2.0"
+      date: "2026-10-02"
+      category: minor
+      change_set: faithful_seven_roles_flat_children_readonly_query_capacity_and_atomic_materialization
+      binding_ref: narratives/student-internship-institution.md#version-120
+    - version: "1.1.0"
+      date: "2026-05-26"
+      category: patch
+      change_set: acceptance_bootstrap_closeout_and_deterministic_id_hardening
+      binding_ref: narratives/student-internship-institution.md#version-110
+    - version: "1.0.0"
+      date: "2026-05-26"
+      category: initial
+      change_set: initial_student_internship_institution_import_contract
+      binding_ref: narratives/student-internship-institution.md#version-100
+bindings:
+  narrative_ref: narratives/student-internship-institution.md
+  sections:
+    context: narratives/student-internship-institution.md#context-bindings
+    source: narratives/student-internship-institution.md#source-bindings
+    normalization: narratives/student-internship-institution.md#normalization-bindings
+    pipeline: narratives/student-internship-institution.md#pipeline-bindings
+    persistence: narratives/student-internship-institution.md#persistence-bindings
+    acceptance_db: narratives/student-internship-institution.md#acceptance-db-bindings
+    quality: narratives/student-internship-institution.md#quality-bindings
+context:
+  report:
+    code: 學21
+    report_id: StudentInternshipInstitution
+    title_zh: 學21.學生實習機構及權益保障
+    source_catalog_ids:
+      - SRC-HEDB-INTERNSHIP-20-21
+      - SRC-TVEDB-INTERNSHIP-20-21
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStudentInternshipInstitution.cs
+    form: ImportExcel/OpenData/Student/FrmStudentInternshipInstitution.cs
+    command: ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/Command/CreateStudentInternshipInstitutionCommand.cs
+    batch_command: ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/Command/BatchInsertStudentInternshipInstitutionCommand.cs
+    aggregate: ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/AggregateModel/StudentInternshipInstitutionReport.cs
+  target:
+    primary_table: SIRD_STUDENT_INTERNSHIP_INSTITUTION
+    detail_table: SIRD_STUDENT_INTERNSHIP_EQUITY
+command:
+  executable: ipweb-import
+  verbs:
+    - student-internship-institution
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    - source_id: SRC-HEDB-INTERNSHIP-20-21
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/高教司/1141216更新學20數據/(1階)學20、學21.學生實習(高教)(1141215).xlsx
+      sha256: 3aaf92296512dd121a57f39ed28a893c35113e7439285325ba059ff7c2f5fdbc
+      worksheet: 學21
+      observed_data_rows: 3337
+    - source_id: SRC-TVEDB-INTERNSHIP-20-21
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/技職司/(1階)原始資料(不用匯)/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx
+      sha256: 4e3e00e4251ad40d08e4fb64ace74d1d0c18f92e9ce5c5aa9a1dfc1e150002f0
+      worksheet: 學21
+      observed_data_rows: 3344
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 學系代碼
+        - 學系名稱
+        - 學制名稱
+        - 實習機構行業別
+        - 實習機構數
+        - 投保勞保
+        - 投保校外實習保險
+        - 投保兩者皆有
+        - 投保兩者皆無
+        - 待遇工資
+        - 待遇獎學金
+        - 待遇津貼
+        - 待遇無
+      optional_headers:
+        - 設立別
+        - 學校類別
+        - 學校名稱
+    - shape: student_internship_institution_header_block
+      workflow_role: preprocessor_input_and_compatibility_only
+      title_row: 1
+      group_header_row: 2
+      detail_header_row: 3
+      data_start_row: 4
+      normalized_headers:
+        - 學年度
+        - 學校代碼
+        - 學系代碼
+        - 學系名稱
+        - 學制名稱
+        - 實習機構行業別
+        - 實習機構數
+        - 投保勞保
+        - 投保校外實習保險
+        - 投保兩者皆有
+        - 投保兩者皆無
+        - 待遇工資
+        - 待遇獎學金
+        - 待遇津貼
+        - 待遇無
+normalization:
+  policy: python_preprocessor_flattened_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/excel/normalize_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shapes:
+      - source_id: SRC-HEDB-INTERNSHIP-20-21
+        config_id: student-internship-institution-hedb
+      - source_id: SRC-TVEDB-INTERNSHIP-20-21
+        config_id: student-internship-institution-tvedb
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 設立別
+      - 學校類別
+      - 學校代碼
+      - 學校名稱
+      - 學系代碼
+      - 學系名稱
+      - 學制名稱
+      - 實習機構行業別
+      - 實習機構數
+      - 投保勞保
+      - 投保校外實習保險
+      - 投保兩者皆有
+      - 投保兩者皆無
+      - 待遇工資
+      - 待遇獎學金
+      - 待遇津貼
+      - 待遇無
+  compatibility_path:
+    policy: in_reader_grouped_header_block_normalization_without_source_mutation
+    note: raw grouped-header ingestion remains implemented for compatibility and fixture review only; the SOP primary path is Python normalization followed by CLI import.
+  data_row_policy: preserve_all_data_cells
+  header_aliases:
+    系所代碼: 學系代碼
+    系所名稱: 學系名稱
+    學制班別: 學制名稱
+    僅勞保: 投保勞保
+    僅校外實習保險: 投保校外實習保險
+    工資: 待遇工資
+    獎學金: 待遇獎學金
+    津貼: 待遇津貼
+    無: 待遇無
+  non_persisted_source_columns:
+    - column: 設立別
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw tables do not persist establishment type.
+    - column: 學校類別
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw tables do not persist school category.
+    - column: 學校名稱
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw tables resolve school metadata through SYS_B_UNIVERSITY.
+pipeline:
+  stage_responsibilities:
+    ApplyBusinessRules: source_grain_named_metrics_stable_business_id_and_readonly_reference_resolution
+    ShapeTarget: parent_and_flat_children_with_parent_index_in_original_order
+    PrepareWrite: technical_indices_audit_and_parent_id_link_projection_only
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+rules:
+  university_key:
+    source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  school_system_id:
+    source: SYS_SYSTEM_DET lookup by exact SYSTEM_NAME
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  id:
+    template: "{year}-S21-{university_id}-{department_id}-{sha256_12(department_name)}-{sha256_12(education_system_name)}-{sha256_12(industry)}"
+    rationale: CLI replaces legacy GetHashCode-based identifiers with deterministic stable hash tokens derived from source-intrinsic values so parent and child rows remain stable across runs without depending on lookup seed ids.
+  data_source:
+    resolver: file_path_text_or_normalized_artifact_prefix
+    allowed_values: [HEDB, TVEDB, MOE, STAT, ACCOUNTING]
+    fallback: validation_failure
+  row_expansion:
+    primary_rows_per_source_row: 1
+    detail_rows_per_source_row: 8
+    detail_order:
+      - equity: insurance
+        item: i1
+        source_header: 投保勞保
+      - equity: insurance
+        item: i2
+        source_header: 投保校外實習保險
+      - equity: insurance
+        item: i3
+        source_header: 投保兩者皆有
+      - equity: insurance
+        item: i4
+        source_header: 投保兩者皆無
+      - equity: salary
+        item: s1
+        source_header: 待遇工資
+      - equity: salary
+        item: s2
+        source_header: 待遇獎學金
+      - equity: salary
+        item: s3
+        source_header: 待遇津貼
+      - equity: salary
+        item: s4
+        source_header: 待遇無
+  target_defaults:
+    ACTIVE: N
+    TRX_USER: Robot
+    TRX_USER_SERIAL_KEY: 1
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  rpt_seq_generation: write_plan_zero_based_placeholder
+  table_columns:
+    primary_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_institution.md
+    detail_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_equity.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  reference_seed_overrides:
+    note: Acceptance DB uses deterministic local SCHOOL_SYSTEM codes keyed by SYSTEM_NAME because repo-governed artifacts include `SYS_SYSTEM_DET` schema but not production reference rows. The slice business key intentionally does not depend on these seeded SCHOOL_SYSTEM values.
+    system_det_rows:
+      - system_det_key: SYSDET210001
+        system_det_serial_key: "210001"
+        school_system: S210001
+        system_name: 二專(日)
+        system_type: STUDENT21
+        data_id: S210001
+      - system_det_key: SYSDET210002
+        system_det_serial_key: "210002"
+        school_system: S210002
+        system_name: 二專在職專班
+        system_type: STUDENT21
+        data_id: S210002
+      - system_det_key: SYSDET210003
+        system_det_serial_key: "210003"
+        school_system: S210003
+        system_name: 二專進修部
+        system_type: STUDENT21
+        data_id: S210003
+      - system_det_key: SYSDET210004
+        system_det_serial_key: "210004"
+        school_system: S210004
+        system_name: 二年制在職專班
+        system_type: STUDENT21
+        data_id: S210004
+      - system_det_key: SYSDET210005
+        system_det_serial_key: "210005"
+        school_system: S210005
+        system_name: 二技(日)
+        system_type: STUDENT21
+        data_id: S210005
+      - system_det_key: SYSDET210006
+        system_det_serial_key: "210006"
+        school_system: S210006
+        system_name: 二技進修部
+        system_type: STUDENT21
+        data_id: S210006
+      - system_det_key: SYSDET210007
+        system_det_serial_key: "210007"
+        school_system: S210007
+        system_name: 五專(日)
+        system_type: STUDENT21
+        data_id: S210007
+      - system_det_key: SYSDET210008
+        system_det_serial_key: "210008"
+        school_system: S210008
+        system_name: 五年制專科班
+        system_type: STUDENT21
+        data_id: S210008
+      - system_det_key: SYSDET210009
+        system_det_serial_key: "210009"
+        school_system: S210009
+        system_name: 博士班
+        system_type: STUDENT21
+        data_id: S210009
+      - system_det_key: SYSDET210010
+        system_det_serial_key: "210010"
+        school_system: S210010
+        system_name: 四技(日)
+        system_type: STUDENT21
+        data_id: S210010
+      - system_det_key: SYSDET210011
+        system_det_serial_key: "210011"
+        school_system: S210011
+        system_name: 四技在職專班
+        system_type: STUDENT21
+        data_id: S210011
+      - system_det_key: SYSDET210012
+        system_det_serial_key: "210012"
+        school_system: S210012
+        system_name: 四技進修部
+        system_type: STUDENT21
+        data_id: S210012
+      - system_det_key: SYSDET210013
+        system_det_serial_key: "210013"
+        school_system: S210013
+        system_name: 學士班
+        system_type: STUDENT21
+        data_id: S210013
+      - system_det_key: SYSDET210014
+        system_det_serial_key: "210014"
+        school_system: S210014
+        system_name: 碩士在職專班
+        system_type: STUDENT21
+        data_id: S210014
+      - system_det_key: SYSDET210015
+        system_det_serial_key: "210015"
+        school_system: S210015
+        system_name: 碩士班
+        system_type: STUDENT21
+        data_id: S210015
+      - system_det_key: SYSDET210016
+        system_det_serial_key: "210016"
+        school_system: S210016
+        system_name: 進修學士班
+        system_type: STUDENT21
+        data_id: S210016
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SYSTEM_DET
+      object_role: education_system_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionEduSystemResolver.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      seed_source: deterministic_minimum_reference_rows_plus_slice_specific_system_names
+      reset_policy: recreate_database_or_upsert_slice_specific_system_rows
+      verification_query_or_assertion: lookup by SYSTEM_NAME returns SYSTEM_DET_KEY and SCHOOL_SYSTEM
+    - object_name: SIRD_STUDENT_INTERNSHIP_INSTITUTION
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipInstitutionPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_institution.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared institution rows
+    - object_name: SIRD_STUDENT_INTERNSHIP_EQUITY
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipInstitutionPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_equity.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared equity rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
+    - SYS_SEQ
+    - SSYS_COMBOBOX_LIST
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+quality:
+  required_tests:
+    - student_python_normalizer_flattens_grouped_學21_headers
+    - acceptance_bootstrap_contract_supplies_slice_specific_system_det_rows
+    - flat_header_import_creates_institution_and_equity_write_plan
+    - raw_header_block_flattens_to_legacy_command_shape
+    - missing_required_header_halts_before_prepare_write
+    - invalid_university_lookup_mode_returns_structured_failure
+    - dry_run_rejects_mssql_target_to_prevent_database_side_effects
+    - data_source_inference_supports_tech_vocational_paths
+    - deterministic_identifier_is_stable_and_within_ddl_limit
+    - json_persistence_writes_artifact_without_database_side_effects
+    - sql_persistence_commits_institution_and_equity_tables
+    - sql_persistence_does_not_commit_when_detail_bulk_insert_fails
+    - sql_persistence_offsets_rpt_seq_from_existing_rows
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: valid_values_query_order_and_original_transaction_preserved_except_explicit_role_review
+
+role_review_20261002:
+  contract_qa_ref: ../student/report-migration/stage-role-audit-2026-10-01/internship/contract-qa.md
+  parsers: stage_private_original_conversions_and_identity
+  query_port: internship_family_readonly_query_dto_exact_original_name_sql
+  data_source_compatibility: [HEDB, TVEDB, MOE, STAT, ACCOUNTING]
+  offset_addition: checked_before_any_bulk
+  materialization: all_data_tables_before_first_bulk
+  source_and_json_compatibility: exact_valid_values_and_original_order_except_declared_department_name_nfkc
+  formal_reference_acceptance: NOT_RUN
+  department_name_target: shape_nfkc_for_varchar_100_without_changing_business_id_hash_input

@@ -160,7 +160,7 @@ pipeline_runtime:
     direct_stage_execute_rule: IPAC013
     stage_shape_rule: StageAttribute + sealed class + exactly one public Execute method
     adapter_exception_scope: Infrastructure.Seed.DataPipeline stage adapters only
-  legacy_removal_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  legacy_removal_gate_ref: ../shared-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
 secrets:
   tracked_profile_files:
     connection_string_values: blank_only

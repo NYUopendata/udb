@@ -1,0 +1,28 @@
+flowchart TD
+    entry["StatForeignStudentStatisticsImporter.Import"]
+    entry --> loop[選擇 sheets／foreach／合併 allRows：importer 自行控制]
+    b0["StatForeignStudentStatisticsWorksheetReader.Read<br/>instance method；L43<br/>繞過 ReadSource stage"]
+    loop --> b0
+    b1["StatForeignStudentStatisticsPipelineStages.ValidateSource<br/>static helper；L47<br/>繞過 Validate stage"]
+    loop --> b1
+    b2["StatForeignStudentStatisticsPipelineStages.ApplyBusinessRules<br/>static helper；L50<br/>繞過 ApplyBusinessRules stage"]
+    loop --> b2
+    b3["StatForeignStudentStatisticsPipelineStages.PrepareWrite<br/>static helper；L87<br/>繞過 PrepareWrite stage"]
+    loop --> b3
+    b4["IStatForeignStudentStatisticsPersistence.Commit<br/>interface port；L92<br/>繞過 Commit stage"]
+    loop --> b4
+    loop --> traces[手動建立 StageTrace／outcome]
+    subgraph unused[存在但公共入口未使用的 Seed definition]
+        s0["ReadSource<br/>StatForeignStudentStatisticsReadSourceStage"]
+        s1["Validate<br/>StatForeignStudentStatisticsValidateStage"]
+        s2["ApplyBusinessRules<br/>StatForeignStudentStatisticsApplyBusinessRulesStage"]
+        s3["ShapeTarget<br/>StatForeignStudentStatisticsShapeTargetStage"]
+        s4["PrepareWrite<br/>StatForeignStudentStatisticsPrepareWriteStage"]
+        s5["Commit<br/>StatForeignStudentStatisticsCommitStage"]
+        s6["ProjectResult<br/>StatForeignStudentStatisticsProjectResultStage"]
+        s0 -.binding order.-> s1 -.binding order.-> s2 -.binding order.-> s3 -.binding order.-> s4 -.binding order.-> s5 -.binding order.-> s6
+    end
+    classDef bypass fill:#fce8e6,stroke:#c5221f;
+    classDef unused fill:#f1f3f4,stroke:#80868b,stroke-dasharray:5 5;
+    class entry,loop,traces,b0,b1,b2,b3,b4 bypass;
+    class s0,s1,s2,s3,s4,s5,s6 unused;

@@ -74,7 +74,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_private_current_expenditure_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_private_current_expenditure_mssql_acceptance.py
     output_schema: ipweb.accounting.private-current-expenditure.mssql-acceptance.v1
   source:
     type: xlsx

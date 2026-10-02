@@ -1,0 +1,171 @@
+{
+  "sourceBaseRevision": "a2afc643d0a9535bdc4ffbc2c216b739d2868daa",
+  "worktreeIdentity": "sourceSha256 pins the uncommitted source snapshot",
+  "mainSnapshotRevision": "5721e860781df84e69cd148a3e68ab864658c24d",
+  "rawGraphSha256": "25d83e6f62cf1841467205a51878106573d85dd0c365346101f4330c47c60997",
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "checks": {
+    "education_lookup_is_legacy_exact_unsorted": true,
+    "no_semantic_errors": true,
+    "importer_delegates_to_seed": true,
+    "rules_do_not_construct_target_rows": true,
+    "shape_constructs_target_rows": true,
+    "shape_does_not_parse_numeric": true,
+    "rules_use_query_port": true,
+    "stages_do_not_execute_dapper": true,
+    "no_cross_role_public_business_helper": true
+  },
+  "verdict": "PASS",
+  "importer": {
+    "importer": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionImporter",
+    "entryMethod": "M:IPWeb.AccountingImport.Cli.Student.StudbSuspensionImporter.Import(IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportRequest)",
+    "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionImporter.cs",
+    "line": 11,
+    "expectedPipelines": [
+      "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline"
+    ],
+    "candidateMapping": "constructor-wiring",
+    "executorPathFound": true,
+    "executorPaths": [
+      [
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.StudbSuspensionImporter.Import(IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportRequest)",
+          "target": "M:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportRequest)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionImporter.cs",
+          "line": 11,
+          "deferred": false,
+          "receiverType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+          "stageTraceLabel": null,
+          "definitionArgument": null
+        },
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportRequest)",
+          "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+          "line": 34,
+          "deferred": false,
+          "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+          "stageTraceLabel": null,
+          "definitionArgument": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition"
+        }
+      ]
+    ],
+    "activePipelineTypes": [
+      "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline"
+    ],
+    "configuredRoleCount": 7,
+    "resolvedExecutorDefinitions": [
+      "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition"
+    ],
+    "roles": [
+      "ReadSource",
+      "Validate",
+      "ApplyBusinessRules",
+      "ShapeTarget",
+      "PrepareWrite",
+      "Commit",
+      "ProjectResult"
+    ],
+    "roleBindings": [
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "ReadSource",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionReadSourceStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportRequest",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionSourceWorkbook",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 22
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "Validate",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionValidateStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionSourceWorkbook",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionValidatedSource",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 23
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "ApplyBusinessRules",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionApplyBusinessRulesStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionValidatedSource",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRuledRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 24
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "ShapeTarget",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionShapeTargetStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRuledRow>",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 25
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "PrepareWrite",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionPrepareWriteStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbSuspensionRow>",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionWritePlan",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 26
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "Commit",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionCommitStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionWritePlan",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionCommitResult",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 27
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbSuspensionSeedPipeline.Definition",
+        "role": "ProjectResult",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbSuspensionProjectResultStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionCommitResult",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbSuspensionImportOutcome",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs",
+        "line": 28
+      }
+    ],
+    "directRoleBypasses": [],
+    "manualTraceSites": [],
+    "rules": []
+  },
+  "snapshotCounts": {
+    "student": {
+      "importerCount": 37,
+      "executorPathCount": 37,
+      "configuredRoleBindings": 259,
+      "flaggedImporterCount": 0
+    },
+    "main": {
+      "importerCount": 11,
+      "executorPathCount": 11,
+      "configuredRoleBindings": 77,
+      "flaggedImporterCount": 0
+    }
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionImporter.cs": "aeb99227edd825f9c9c6410f981f7d33b1e5e2b5aaee0f31b3a487a169fbaf9b",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionPipelineStages.cs": "23a9a02c7b544eff24cd6f703ee7b0c03007077783162bfbbec76b779c2fb756",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipeline.cs": "0ae55b6ebf0898fdfc945ba0d435bdf29a68afd0af0f517d375981d5b4baae95",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbSuspensionSeedPipelineSupport.cs": "58bd12d5b42b30aa7cacbbb846d6ac37fbf314042cc07645cfa9613b6c747435",
+    "src/cli/src/IPWeb.AccountingImport.Contracts/Student/StudbSuspensionContracts.cs": "3ded73a6f6bbbfbfceacdaba780d4afa2a5c0db885b1c3649341fd758075b8ea",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Queries/StudbSuspensionReferenceQueryService.cs": "f05b3cdacd3c75d0d3bf9e85200c59d2c8c7ab41e555ade11a133dc24a783eec"
+  },
+  "limitations": "Resolved calls/constructors and definition bindings; interface runtime dispatch and per-stage business semantics require tests/review. Other slices are not newly role-reviewed."
+}

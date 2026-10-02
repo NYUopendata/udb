@@ -147,7 +147,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_financial_situation_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_financial_situation_mssql_acceptance.py
     output_schema: ipweb.accounting.financial-situation.mssql-acceptance.v2
   source:
     type: xlsx

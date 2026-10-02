@@ -1,0 +1,180 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "b24b945b88474edd2d16c1a06e7d7117cd7f4b26",
+  "rawGraphSha256": "53c4201841ae51f45506ae46aead5ba97f81e54b03d1f36233b70f34e91c129b",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 466,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook>",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 14,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+            "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Accounting.WorksheetRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusValidateStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource>",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 29,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusApplyBusinessRulesStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow>",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 68,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValues",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Queries.IStatAccommodationStatusReferenceQueryService.GetCountyId(System.String)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Queries.IStatAccommodationStatusReferenceQueryService.GetReportMasterKey(System.String,System.String)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusShapeTargetStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow>",
+          "output": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow>",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 128,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Accounting.AccountingImportException",
+            "IPWeb.AccountingImport.Contracts.Accounting.ValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusPrepareWriteStage",
+          "input": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow>",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 157,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWriteRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 175,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+            "System.InvalidOperationException"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "line": 187,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "49fec9493b0acf75250bc5c1888bbab29f2918f788a51414de620fa675795c0a"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

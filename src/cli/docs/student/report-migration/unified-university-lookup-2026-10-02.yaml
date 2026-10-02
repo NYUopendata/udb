@@ -1,0 +1,84 @@
+schema: ipweb.shared-university-lookup.evidence.v1
+date: '2026-10-02'
+branch: migration/student-report-migration
+base_revision: 2b56ed9135f71253ca70a0fa7e4bdcadd9b43146
+status: LOOKUP_IMPLEMENTED_AND_VERIFIED_SOURCE_REPLAY_PENDING
+contract: ../../contracts/shared-university-lookup.contract.yaml
+scope:
+  runtime: DapperUniversityQueryService shared by all 37 current-branch command files
+  student_pipelines: 26
+  accounting_pipelines: 10
+  school_pipelines: 1
+  school_pipeline: TeacherTeachingRatio; 校17, not a standalone teacher-family migration
+  teacher_family_standalone: No separate new CLI command found in inspected branch inventories
+  research_family_standalone: No separate new CLI command found; SIRD international cooperation includes HEDB research source but remains student-family scope
+  production_writes: false
+  other_branch_writes: false
+  commit: NOT_REQUESTED
+  push: NOT_REQUESTED
+legacy_audit:
+  current_find:
+    path: ImportExcel/Queries/UniversityQueryService.cs
+    rule: active master, non-old classification, CURRENT view state
+  historical_find:
+    paths:
+      - ImportExcel/OpenDataInputModel/Shared/UniversityInfo.cs
+      - ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs
+      - ImportExcel/OpenData/Student/FrmStatDropOutStudentStatistics.cs
+    rule: Find(id,false) bypasses current-state and old-school filters
+  public_key:
+    path: ImportExcel/Public.cs
+    rule: school code only, first row, used by old STUDB suspension/dropout and other forms
+  migration_decision: Unified current-school default intentionally supersedes these inconsistent predicates; historical exceptions require explicit follow-up, not automatic first-row fallback
+remote_audit:
+  live_heads_inspected: 8
+  master_revision: 5721e860781df84e69cd148a3e68ab864658c24d
+  student_revision: 2b56ed9135f71253ca70a0fa7e4bdcadd9b43146
+  master: 11 command files; alternate normalized-id method filters non-old but does not require CURRENT; not changed in this worktree
+  student: 37 command files; shared service had active-only first-row selection before this working-tree change
+  warning: Remote branches do not contain this uncommitted fix; do not equate local completion with merged or deployed state
+local_evidence:
+  directory: src/cli/.local/student-current-school-20261002
+  files:
+    - bootstrap.sql
+    - snapshot.json
+    - container-verification.json
+    - university-lookup-snapshot.json
+    - current-university-verification.json
+    - remote-branch-inventory.json
+    - sql-reference-scan.json
+  secrets: appsettings.local.json; ignored, mode 600, never commit
+container:
+  endpoint: 127.0.0.1:14335
+  database: IPWEB_STUDENT_REAL_CURRENT_20261002
+  total_tables: 40
+  report_tables_empty: 32
+  reference_tables: 7
+  state_projection_rows: 196
+  source_schema_and_reference_rows: PASS
+  original_master_rows_retained: 206
+  original_master_codes_checked: 204
+  eligible_current_codes: 149
+  active_but_not_current_codes: 55
+  example_previously_used_historical_codes_excluded: ['1148', '1195', '1R04']
+  chosen_0007: '00001820B2E6'
+  sequence: SEQ_RPT=0
+verification:
+  contract_then_tests: Two compiled CSharp assertions failed before runtime change; accounting oracle predicates and ambiguity assertions also failed before correction
+  build: PASS
+  dotnet: {passed: 1532, failed: 0, skipped: 0}
+  python: {passed: 192, failed: 0}
+  sql_vs_independent_oracle_all_204_codes: PASS
+  actual_sql_boundary_cases: [formal_0007, old_exclusion, inactive_exclusion, noncurrent_exclusion, missing_state, repeated_state_rows, null_old_flag, ambiguous_keys, missing_school, resolver_error_mapping]
+  sql_test_fixture_rollback: PASS
+  dotnet_event_state: /tmp/udb-university-all-dotnet
+  python_event_state: /tmp/udb-university-all-python
+  full_legacy_framework_solution: NOT_RUN
+remaining:
+  original_source_workbooks: UNAVAILABLE_USB_NOT_READABLE
+  original_source_hash_verification: NOT_RUN
+  new_rule_full_workbook_json_replay: NOT_RUN
+  repeated_report_bulk_import: NOT_RUN
+  report_bulk_failure_rollback: NOT_RUN
+  historical_excluded_school_policy: Source-level review required; no automatic historical fallback
+  formal_acceptance: NOT_RUN

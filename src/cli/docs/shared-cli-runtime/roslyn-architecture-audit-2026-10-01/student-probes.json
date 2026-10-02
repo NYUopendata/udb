@@ -1,0 +1,33 @@
+[
+  {
+    "probe": "student-university-error-mapping",
+    "success": false,
+    "issues": [
+      {
+        "Code": "UniversityLookupUnavailable",
+        "Message": "Sentinel lookup failure",
+        "SourceRowNumber": 2,
+        "Field": "UniversityId"
+      }
+    ]
+  },
+  {
+    "probe": "foreign-missing-file",
+    "exception": "StatForeignStudentStatisticsImportException",
+    "message": "Workbook has no worksheets."
+  },
+  {
+    "probe": "foreign-persistence-failure",
+    "exception": "IOException",
+    "message": "Sentinel write failure"
+  },
+  {
+    "probe": "debug-write-policy",
+    "environment": "Debug",
+    "mssqlAllowed": true
+  },
+  {
+    "probe": "connection-env-override",
+    "respected": false
+  }
+]

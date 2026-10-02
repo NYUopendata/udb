@@ -1,0 +1,38 @@
+{
+  "schema": "ipweb.student.normalized-sheet.v1",
+  "configId": "student-sird-assistances-for-student-tvedb",
+  "generatedUtc": "2026-10-01T18:30:19.955437+00:00",
+  "sourcePath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+  "sourceSha256": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+  "sourceSheet": "工作表1",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 304,
+  "sourceDataChecksum": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1",
+  "outputPath": "/tmp/student-assistance-role-20261002/normalized/技專校務-校11-學生助學金額-工作表1-student-sird-assistances-for-student-tvedb-765c5a167615.normalized.xlsx",
+  "outputSha256": "18acbd0113add932932f99301b58d9fa6a2b0c4cf7c74428fa252f89a78ee7cc",
+  "outputFileNamePrefix": "技專校務",
+  "outputReportName": "校11-學生助學金額",
+  "headers": [
+    "學年度",
+    "學期",
+    "學校代碼",
+    "學校名稱",
+    "助學措施類別",
+    "補助人數(次)男",
+    "補助人數(次)女",
+    "教育部補助經費(A)男",
+    "教育部補助經費(A)女",
+    "學校自籌經費(B)男",
+    "學校自籌經費(B)女",
+    "經費總和(C=A+B)男",
+    "經費總和(C=A+B)女"
+  ],
+  "dataRowCount": 303,
+  "dataChecksum": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1",
+  "expectedDataChecksum": "765c5a167615ca312c174088fa8df30cf88d4d07b8df6b59d6cbaaf43c05bcc1",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": []
+}

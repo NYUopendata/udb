@@ -2,9 +2,9 @@ namespace IPWeb.AccountingImport.Cli.Queries;
 
 public interface IUniversityQueryService
 {
-    // Existing accounting imports retain this legacy-compatible lookup predicate.
+    // Student/accounting/school imports use the shared CURRENT, active, non-old contract.
     UniversityKeyDto? GetUniversityKey(string universityId);
 
-    // Institutional-evaluation input is normalized before this exact, parameterized lookup.
+    // Institutional evaluation retains its approved exact-ID, active, non-old contract.
     UniversityKeyDto? GetUniversityKeyByNormalizedId(string universityId);
 }

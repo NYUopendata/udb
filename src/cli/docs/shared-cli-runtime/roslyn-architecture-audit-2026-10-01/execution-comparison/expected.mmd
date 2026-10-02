@@ -1,0 +1,19 @@
+flowchart TD
+    entry[Public Importer.Import] --> executor[Seed TrackedPipelineExecutor]
+    subgraph pipeline[七階段：由 Seed definition 與 executor 管理]
+        r0["ReadSource<br/>來源集合 batch"]
+        r1["Validate<br/>已驗證的多形式 batch"]
+        r2["ApplyBusinessRules<br/>以介面組合不同情境物件"]
+        r3["ShapeTarget<br/>同一目標 schema 的 batch"]
+        r4["PrepareWrite<br/>完整 write plan"]
+        r5["Commit<br/>一次交易提交"]
+        r6["ProjectResult<br/>投影 outcome"]
+        r0 --> r1 --> r2 --> r3 --> r4 --> r5 --> r6
+    end
+    executor --> r0
+    r2 -.組合／分派.-> h1[國別規則物件]
+    r2 -.組合／分派.-> h2[年級規則物件]
+    r2 -.組合／分派.-> h3[畢業規則物件]
+    r6 --> outcome[CLI outcome]
+    classDef seed fill:#e6f4ea,stroke:#188038;
+    class executor,r0,r1,r2,r3,r4,r5,r6 seed;

@@ -1,0 +1,474 @@
+schema: ipweb.contract.v1
+id: student.sird_graudated_master_and_doctorate_thesis.import
+kind: cli_import_contract
+display_key: student_sird_graudated_master_and_doctorate_thesis_import
+metadata:
+  created_date: "2026-05-27"
+  version: "1.1.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentsird_graudated_master_and_doctorate_thesisimport
+  changelog:
+    - version: "1.1.0"
+      date: "2026-10-02"
+      category: role_boundary_correction
+      change_set: source_metrics_shape_parent_details_private_parser_readonly_query_checked_offsets_and_decimal_capacity
+      binding_ref: narratives/student-sird-graudated-master-and-doctorate-thesis.md#version-110
+    - version: "1.0.0"
+      date: "2026-05-27"
+      category: initial
+      change_set: initial_student_sird_graudated_master_and_doctorate_thesis_import_contract
+      binding_ref: narratives/student-sird-graudated-master-and-doctorate-thesis.md#version-100
+bindings:
+  narrative_ref: narratives/student-sird-graudated-master-and-doctorate-thesis.md
+  sections:
+    context: narratives/student-sird-graudated-master-and-doctorate-thesis.md#context-bindings
+    source: narratives/student-sird-graudated-master-and-doctorate-thesis.md#source-bindings
+    normalization: narratives/student-sird-graudated-master-and-doctorate-thesis.md#normalization-bindings
+    pipeline: narratives/student-sird-graudated-master-and-doctorate-thesis.md#pipeline-bindings
+    persistence: narratives/student-sird-graudated-master-and-doctorate-thesis.md#persistence-bindings
+    acceptance_db: narratives/student-sird-graudated-master-and-doctorate-thesis.md#acceptance-db-bindings
+    quality: narratives/student-sird-graudated-master-and-doctorate-thesis.md#quality-bindings
+context:
+  report:
+    code: 學2-4
+    report_id: SirdGraudatedMasterAndDoctorateThesis
+    title_zh: 學2-4.畢業碩、博士學位論文資料-以「系(所)」統計
+    source_catalog_ids:
+      - SRC-HEDB-STUDENT-1141201
+      - SRC-TVEDB-STUDENT-1141201
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmSirdGraudatedMasterAndDoctorateThesis.cs
+    form: ImportExcel/OpenData/Student/FrmSirdGraudatedMasterAndDoctorateThesis.cs
+    aggregate: ImportExcel/OpenDataInputModel/Student/SirdGraudatedMasterAndDoctorateThesis.cs
+    processor: ImportExcel/ReportProcessing/Processors/SirdGraudatedMasterAndDoctorateThesisProcessor.cs
+  target:
+    primary_table: GRAUDATEDMASTERANDDOCTORATETHESISMASTER
+    detail_table: GRAUDATEDMASTERANDDOCTORATETHESISDETAIL
+command:
+  executable: ipweb-import
+  verbs:
+    - student-sird-graudated-master-and-doctorate-thesis
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    - source_id: SRC-HEDB-STUDENT-1141201
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/雙方校庫/114.12.01第3次提供/校庫/114【校庫】學生類.xlsx
+      sha256: 07ec7a0c0cba902812dd1e959b02874f606ca4ad7c229c76385cc66ce0119a29
+      worksheet: 學20-3
+      observed_data_rows: 3667
+      note: "worksheet carries row 1 note, row 2 title, and a two-row grouped-header block; six real-source blank metrics all land in percentage columns B/D/H and must normalize to zero in CLI persistence."
+    - source_id: SRC-TVEDB-STUDENT-1141201
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/雙方校庫/114.12.01第3次提供/技專/學生類.xlsx
+      sha256: 0eee1831652639480ed9cfe57beb218639e4b38a8b12a419f6e0a154938ae519
+      worksheet: 學2-4
+      observed_data_rows: 949
+      note: "worksheet is a flat-header workbook; percentage columns are literal percent strings such as 100% and 33.33%, and the raw source does not contain a 學籍分組 header."
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor_and_tvedb_raw_compatibility
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 學院名稱
+        - 單位代碼
+        - 單位名稱
+        - 學制名稱
+        - 學籍分組
+        - 畢業總人數(A)
+        - 課程必修或畢業條件(A1)
+        - 自主修讀(A2)
+        - 無修讀(A3)
+        - 修習比率(%)(B)
+        - 公開件數(C1)
+        - 延後公開件數(C2)
+        - 不公開件數(C3)
+        - 延後及不公開比率(%)(D)
+        - 符合各學位考試委員職級之教師或院士(E)
+        - 有博士學位且學術有成就(F)
+        - 屬稀少或特殊性考試委員(G)
+        - 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+      optional_headers:
+        - 學校名稱
+        - 學制代碼
+        - 單位類別
+    - shape: graduated_thesis_grouped_headers
+      workflow_role: preprocessor_input_and_compatibility_only
+      note_row: 1
+      title_row: 2
+      grouped_header_rows: [3, 4]
+      data_start_row: 5
+normalization:
+  policy: python_preprocessor_header_canonicalization_then_cli_reference_resolution
+  preprocessor:
+    script_path: src/cli/tools/excel/normalize_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shapes:
+      - source_id: SRC-HEDB-STUDENT-1141201
+        config_id: student-sird-graudated-master-and-doctorate-thesis-hedb
+      - source_id: SRC-TVEDB-STUDENT-1141201
+        config_id: student-sird-graudated-master-and-doctorate-thesis-tvedb
+    output_shapes:
+      - source_id: SRC-HEDB-STUDENT-1141201
+        headers:
+          - 學年度
+          - 學校代碼
+          - 學校名稱
+          - 學院名稱
+          - 單位代碼
+          - 單位名稱
+          - 學制代碼
+          - 學制名稱
+          - 學籍分組
+          - 畢業總人數(A)
+          - 課程必修或畢業條件(A1)
+          - 自主修讀(A2)
+          - 無修讀(A3)
+          - 修習比率(%)(B)
+          - 公開件數(C1)
+          - 延後公開件數(C2)
+          - 不公開件數(C3)
+          - 延後及不公開比率(%)(D)
+          - 符合各學位考試委員職級之教師或院士(E)
+          - 有博士學位且學術有成就(F)
+          - 屬稀少或特殊性考試委員(G)
+          - 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+          - 單位類別
+      - source_id: SRC-TVEDB-STUDENT-1141201
+        headers:
+          - 學年度
+          - 學校代碼
+          - 學校名稱
+          - 學院名稱
+          - 單位代碼
+          - 單位名稱
+          - 學制名稱
+          - 畢業總人數(A)
+          - 課程必修或畢業條件(A1)
+          - 自主修讀(A2)
+          - 無修讀(A3)
+          - 修習比率(%)(B)
+          - 公開件數(C1)
+          - 延後公開件數(C2)
+          - 不公開件數(C3)
+          - 延後及不公開比率(%)(D)
+          - 符合各學位考試委員職級之教師或院士(E)
+          - 有博士學位且學術有成就(F)
+          - 屬稀少或特殊性考試委員(G)
+          - 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+          - 學籍分組
+  synthetic_blank_columns:
+    - source_id: SRC-TVEDB-STUDENT-1141201
+      columns:
+        - 學籍分組
+      rationale: normalized TVEDB workbook appends a blank `學籍分組` column because raw `學2-4` does not expose that header, while the CLI importer keeps a shared required-header contract across HEDB and TVEDB.
+  compatibility_path:
+    policy: in_reader_grouped_header_flattening_without_source_mutation
+    note: raw grouped-header ingestion remains implemented for fixture review and emergency fallback, but SOP primary path is Python normalization followed by CLI import.
+  header_aliases:
+    學校代碼(統計處): 學校代碼
+    單位代碼(統計處): 單位代碼
+    單位代碼(統計處代碼): 單位代碼
+    學制班別: 學制名稱
+    畢業生修讀學術倫理教育課程人數及比率-課程必修或畢業條件(A1): 課程必修或畢業條件(A1)
+    畢業生修讀學術倫理教育課程人數及比率-自主修讀(A2): 自主修讀(A2)
+    畢業生修讀學術倫理教育課程人數及比率-無修讀(A3): 無修讀(A3)
+    畢業生修讀學術倫理教育課程人數及比率-修習比率(%): 修習比率(%)(B)
+    學位論文-公開件數(C1): 公開件數(C1)
+    學位論文-延後公開件數(C2): 延後公開件數(C2)
+    學位論文-不公開件數(C3): 不公開件數(C3)
+    學位論文-延後及不公開比率(%): 延後及不公開比率(%)(D)
+    學位論文考試委員人次-符合各學位考試委員職級之教師或院士(E): 符合各學位考試委員職級之教師或院士(E)
+    學位論文考試委員人次-有博士學位且學術有成就(F): 有博士學位且學術有成就(F)
+    學位論文考試委員人次-屬稀少或特殊性考試委員(G): 屬稀少或特殊性考試委員(G)
+    學位論文考試委員人次-遴聘稀少或特殊條件之考試委員人次比率(%): 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+  non_persisted_source_columns:
+    - column: 學校名稱
+      rationale: "normalized workbook preserves school name for provenance only; target rows persist the resolved UniversityKey."
+    - column: 學制代碼
+      rationale: "HEDB normalized workbook preserves the raw code for name-first/code-fallback diagnostics, but target rows persist only the resolved EduSystemId."
+    - column: 單位類別
+      rationale: HEDB source retains the research-institute discriminator for provenance, but neither target table stores this column.
+pipeline:
+  roles:
+    ReadSource: effect_workbook_only
+    Validate: pure_headers_and_source_structure
+    ApplyBusinessRules: effect_one_source_grain_with_thirteen_named_metrics_and_original_readonly_lookup_order
+    ShapeTarget: pure_one_master_and_thirteen_flat_details_with_parent_index_source_major
+    PrepareWrite: pure_technical_row_indexes_placeholders_audit_and_parent_key_substitution_only
+    Commit: effect_original_key_allocation_max_offsets_and_joint_transaction
+    ProjectResult: pure_outcome
+  parser_policy: report_only_conversions_private_in_ApplyBusinessRules_no_alternate_entry
+  query_policy: report_owned_readonly_DTO_name_first_code_fallback_same_connection_exact_original_SQL
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+rules:
+  university_key:
+    source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  education_system_id:
+    source: SYS_SYSTEM_DET dual lookup
+    order:
+      - when_nonblank: 學制名稱
+        query_column: SYSTEM_NAME
+      - fallback: 學制代碼
+        query_column: SCHOOL_SYSTEM
+    persisted_value: SYSTEM_DET_KEY
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  data_source:
+    resolver: full_file_path_text_or_normalized_artifact_prefix
+    allowed_values: [HEDB, TVEDB]
+    fallback: validation_failure
+  row_expansion:
+    primary_rows_per_source_row: 1
+    detail_rows_per_source_row: 13
+    detail_order:
+      - data_type: GraudatedCount
+        item: A
+        source_header: 畢業總人數(A)
+      - data_type: AcademicResearchEthicsEducation
+        item: A1
+        source_header: 課程必修或畢業條件(A1)
+      - data_type: AcademicResearchEthicsEducation
+        item: A2
+        source_header: 自主修讀(A2)
+      - data_type: AcademicResearchEthicsEducation
+        item: A3
+        source_header: 無修讀(A3)
+      - data_type: AcademicResearchEthicsEducation
+        item: B
+        source_header: 修習比率(%)(B)
+      - data_type: Thesis
+        item: C1
+        source_header: 公開件數(C1)
+      - data_type: Thesis
+        item: C2
+        source_header: 延後公開件數(C2)
+      - data_type: Thesis
+        item: C3
+        source_header: 不公開件數(C3)
+      - data_type: Thesis
+        item: D
+        source_header: 延後及不公開比率(%)(D)
+      - data_type: ExaminationCommittee
+        item: E
+        source_header: 符合各學位考試委員職級之教師或院士(E)
+      - data_type: ExaminationCommittee
+        item: F
+        source_header: 有博士學位且學術有成就(F)
+      - data_type: ExaminationCommittee
+        item: G
+        source_header: 屬稀少或特殊性考試委員(G)
+      - data_type: ExaminationCommittee
+        item: H
+        source_header: 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+  numeric_capacity:
+    detail_sql_type: decimal_10_3
+    accepted_range_after_original_rounding: 0_to_9999999_999
+    percent_multiplication_overflow: structured_InvalidMetricValue_original_row_and_field
+    rounded_capacity_overflow: structured_InvalidMetricValue_original_row_and_field
+    valid_percentage_semantics: original_percent_fraction_blank_scientific_notation_and_away_from_zero_rounding_unchanged
+  percentage_columns:
+    columns:
+      - 修習比率(%)(B)
+      - 延後及不公開比率(%)(D)
+      - 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+    percent_literal: strip_percent_sign_then_parse
+    fraction_literal: multiply_by_100_and_round_3_away_from_zero
+    scientific_notation_fraction_literal: parse_float_then_apply_fraction_rule
+    blank: 0
+  target_defaults:
+    GraudatedThesisMasterSerialKey: 1
+    GraudatedThesisDetailSerialKey: 1
+    Grouping_blank_fallback: "-"
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+  intentional_non_preserved_legacy_behaviors:
+    - behavior: "Console.WriteLine parity warnings when A1+A2+A3 != A"
+      cli_decision: not_preserved_as_blocking_behavior
+      rationale: legacy only emits console side-channel text; real-source acceptance keeps imported rows intact and does not materialize a warning artifact.
+    - behavior: "Console.WriteLine parity warnings when C1+C2+C3 != A"
+      cli_decision: not_preserved_as_blocking_behavior
+      rationale: legacy only emits console side-channel text; CLI preserves row writes and surfaces only structured validation failures.
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  key_generation:
+    report_keys:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      allocation: prepared_row_count_exact
+      consumers:
+        - GraudatedThesisMasterKey
+        - GraudatedThesisDetailKey
+    RPT_SEQ:
+      primary_table:
+        source: write_plan_zero_based_placeholder
+        sql_offset: select_max_rpt_seq_plus_one_on_master_table
+      detail_table:
+        source: write_plan_zero_based_placeholder
+        sql_offset: select_max_rpt_seq_plus_one_on_detail_table
+  offset_capacity: checked_addition_for_master_and_detail_materialization_before_any_bulk
+  materialization_boundary: both_DataTables_complete_before_either_bulk
+  table_columns:
+    primary_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisMaster.md
+    detail_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisDetail.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  reference_seed_overrides:
+    note: "Acceptance DB preserves the real HEDB SCHOOL_SYSTEM codes for the three observed thesis systems so HEDB code fallback and TVEDB name lookup converge to the same deterministic SYSTEM_DET_KEY."
+    system_det_rows:
+      - system_det_key: SYSDET240001
+        system_det_serial_key: "240001"
+        school_system: RD1
+        system_name: 博士班
+        system_type: STUDENT24
+        data_id: RD1
+      - system_det_key: SYSDET240002
+        system_det_serial_key: "240002"
+        school_system: RM1
+        system_name: 碩士班
+        system_type: STUDENT24
+        data_id: RM1
+      - system_det_key: SYSDET240003
+        system_det_serial_key: "240003"
+        school_system: RNM2
+        system_name: 碩士在職專班
+        system_type: STUDENT24
+        data_id: RNM2
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SYSTEM_DET
+      object_role: education_system_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/SirdGraudatedMasterAndDoctorateThesisReferenceQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      seed_source: deterministic_minimum_reference_rows_plus_slice_specific_system_names_and_codes
+      reset_policy: recreate_database_or_upsert_slice_specific_system_rows
+      verification_query_or_assertion: lookup by SYSTEM_NAME first, then SCHOOL_SYSTEM, returns SYSTEM_DET_KEY
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdGraudatedMasterAndDoctorateThesisPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      reset_policy: reset NOW_VALUE before acceptance
+      verification_query_or_assertion: SEQ_RPT exists before MSSQL import
+    - object_name: GRAUDATEDMASTERANDDOCTORATETHESISMASTER
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdGraudatedMasterAndDoctorateThesisPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisMaster.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared master rows
+    - object_name: GRAUDATEDMASTERANDDOCTORATETHESISDETAIL
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdGraudatedMasterAndDoctorateThesisPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisDetail.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared detail rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
+    - SYS_RPT_MST
+quality:
+  required_tests:
+    - student_python_normalizer_flattens_grouped_學20-3_headers
+    - student_python_normalizer_canonicalizes_tvedb_學2-4_headers
+    - tvedb_normalization_appends_blank_grouping_column
+    - flat_header_import_expands_one_master_plus_thirteen_detail_rows
+    - raw_grouped_header_hedb_import_supports_name_first_code_fallback_lookup
+    - blank_percentage_cells_normalize_to_zero
+    - scientific_notation_fraction_cells_are_accepted
+    - missing_required_header_halts_before_prepare_write
+    - data_source_inference_supports_校庫_and_技專_paths
+    - invalid_university_lookup_mode_returns_structured_failure
+    - dry_run_rejects_mssql_target_to_prevent_database_side_effects
+    - json_persistence_writes_master_and_detail_artifact_without_database_side_effects
+    - sql_persistence_commits_master_and_detail_rows_and_consumes_seq_rpt
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/thesis/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: valid_values_query_predicates_row_order_and_original_transaction_strategy_preserved_except_explicit_capacity_failure_corrections
+  current_source_pins: ../student/report-migration/stage-role-audit-2026-10-01/thesis/source-manifests.json

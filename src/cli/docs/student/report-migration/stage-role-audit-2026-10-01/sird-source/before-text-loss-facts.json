@@ -1,0 +1,83 @@
+{
+  "beforeTextMismatchRowsByColumn": {
+    "DEPARTMENT_NAME": 2,
+    "DEGREE_ENGLISH_NAME": 7,
+    "DEGREE_CHINESE_NAME": 33
+  },
+  "beforeObservedConversions": [
+    {
+      "column": "DEPARTMENT_NAME",
+      "sourcePlanValue": "統計與數據科學研究所",
+      "actualSqlValue": "統計與數據科學研究所",
+      "rows": 2
+    },
+    {
+      "column": "DEGREE_ENGLISH_NAME",
+      "sourcePlanValue": "Bachelor of Engineering",
+      "actualSqlValue": "Bachelor?of?Engineering",
+      "rows": 1
+    },
+    {
+      "column": "DEGREE_ENGLISH_NAME",
+      "sourcePlanValue": "Bachelor of Science",
+      "actualSqlValue": "Bachelor?of?Science",
+      "rows": 1
+    },
+    {
+      "column": "DEGREE_ENGLISH_NAME",
+      "sourcePlanValue": "Bachelor of Business Administration",
+      "actualSqlValue": "Bachelor?of?Business?Administration",
+      "rows": 4
+    },
+    {
+      "column": "DEGREE_ENGLISH_NAME",
+      "sourcePlanValue": "Bachelor of Arts",
+      "actualSqlValue": "Bachelor?of?Arts",
+      "rows": 1
+    },
+    {
+      "column": "DEGREE_CHINESE_NAME",
+      "sourcePlanValue": "管理學學士",
+      "actualSqlValue": "管理學學士",
+      "rows": 17
+    },
+    {
+      "column": "DEGREE_CHINESE_NAME",
+      "sourcePlanValue": "理學學士",
+      "actualSqlValue": "理學學士",
+      "rows": 9
+    },
+    {
+      "column": "DEGREE_CHINESE_NAME",
+      "sourcePlanValue": "管理學副學士",
+      "actualSqlValue": "管理學副學士",
+      "rows": 2
+    },
+    {
+      "column": "DEGREE_CHINESE_NAME",
+      "sourcePlanValue": "管理學碩士",
+      "actualSqlValue": "管理學碩士",
+      "rows": 1
+    },
+    {
+      "column": "DEGREE_CHINESE_NAME",
+      "sourcePlanValue": "理學副學士",
+      "actualSqlValue": "理學副學士",
+      "rows": 1
+    },
+    {
+      "column": "DEGREE_CHINESE_NAME",
+      "sourcePlanValue": "理學碩士",
+      "actualSqlValue": "理學碩士",
+      "rows": 3
+    }
+  ],
+  "actualCodepage": [
+    {
+      "collation": "Chinese_Taiwan_Stroke_CI_AS",
+      "codepage": 950
+    }
+  ],
+  "originalAllOtherFields": "PASS",
+  "disposition": "accepted_three_name_NFKC_behavior_change_before_after_expected_explicit"
+}

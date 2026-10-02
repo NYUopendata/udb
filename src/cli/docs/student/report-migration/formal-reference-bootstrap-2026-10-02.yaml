@@ -1,0 +1,71 @@
+schema: ipweb.student.formal-reference-bootstrap-evidence.v1
+date: '2026-10-02'
+branch: migration/student-report-migration
+base_revision: 2b56ed9135f71253ca70a0fa7e4bdcadd9b43146
+status: BOOTSTRAP_VERIFIED_REPLAY_BLOCKED
+superseded_for_current_lookup_by: unified-university-lookup-2026-10-02.yaml
+production_access: SELECT_ONLY
+production_student_rows_exported: false
+authority:
+  contract: ../../contracts/student-formal-reference-snapshot.contract.yaml
+  tool: ../../../tools/snapshot_student_references.py
+  prior_handoff: handoff.md
+  prior_replay_gates:
+    - stat-accommodation-status/real-reference-replay.md
+    - studb-suspension-status/real-reference-replay.md
+    - studb-dropout-status/real-reference-replay.md
+local_artifacts:
+  directory: src/cli/.local/student-formal-20261002
+  sql: bootstrap.sql
+  reference_and_schema_snapshot: snapshot.json
+  verification: container-verification.json
+  secret_override: appsettings.local.json
+  git_policy: ignored; restricted directory and files; do not commit snapshot or credentials
+  apply_policy: Use a new isolated local database only; sqlcmd must use -b to stop on first error. Existing destination is rejected.
+container:
+  name: udb-student-formal-20261002
+  endpoint: 127.0.0.1:14335
+  database: IPWEB_STUDENT_REAL_20261002_V4
+  tables: 39
+  empty_student_target_tables: 32
+  local_sequence: SEQ_RPT=0
+  source_schema_parity: PASS
+  complete_reference_row_parity: PASS
+  compared_fields: [ordered_columns, types, lengths, nullability, collation, defaults, identity_seed_increment, primary_keys, unique_indexes, all_reference_values]
+  reference_trigger_policy: Production reference change-notification triggers are recorded but not installed; these are immutable lookup snapshots, not production replicas.
+  rejected_trials: Earlier temporary snapshots/databases without V4 are diagnostic attempts, not accepted evidence.
+references:
+  SYS_B_UNIVERSITY: {source: HEIP_114_PRODUCTION, rows: 206}
+  SYS_B_PERIOD: {source: IP_114_PRODUCTION, rows: 32}
+  SYS_RPT_MST: {source: HEIP_114_PRODUCTION, rows: 46}
+  SSYS_COMBOBOX_LIST: {source: HEIP_114_PRODUCTION, rows: 1029, city_rows: 29}
+  SYS_SYSTEM_DET: {source: HEIP_114_PRODUCTION, rows: 39}
+  SYS_HEIP_EDU_SYSTEM: {source: HEIP_114_PRODUCTION, rows: 39, distinct_names: 11, missing_pinned_eight_degree_names: []}
+corrections:
+  - Preserve varchar and char codepage bytes in hex SQL literals; text-driver Big5 decoding was not byte-equivalent.
+  - Preserve identity and unique indexes missing from older ERD renderings.
+  - Both STUDB degree oracles accept repeated identical trimmed codes but reject conflicting codes; snapshots retain all rows.
+blockers:
+  source_workbooks:
+    status: UNAVAILABLE
+    expected_root: /home/cys/core/plan-work/匯入資料
+    usb_evidence: ROG STRIX Arion reported 0B and Media removed after reconnection; no readable mounted filesystem found.
+    action: Restore readable USB or provide the historical source directory; verify original hashes before replay.
+  school_reference:
+    status: AMBIGUOUS
+    source_id: '0007'
+    name: 國立陽明交通大學
+    active_keys: ['0000000A4983', '00001820B2E6']
+    action: Obtain an authoritative school-key or historical-reference selection rule; do not silently discard either row or modify production.
+validation:
+  python_regression: {passed: 185, failed: 0}
+  test_skill_state: /tmp/udb-student-snapshot-full-test
+  diff_whitespace_check: PASS
+  real_source_json_replay: NOT_RUN
+  repeated_mssql_import: NOT_RUN
+  failed_bulk_rollback: NOT_RUN
+  importer_model_vs_live_schema: NOT_RUN
+  formal_reference_acceptance: NOT_RUN
+  runtime_cli_modified: false
+  commit_created: false
+  pushed: false

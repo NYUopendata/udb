@@ -1,0 +1,674 @@
+{
+  "compilation": "PASS",
+  "total": 133,
+  "failed": 26,
+  "controls": 107,
+  "trxSha256": "0a69730d6e658973f82fadc2ed9fce67901cd58e6c4ca763346e317c893c8e3c",
+  "cases": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Count_Max",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Master_preserves_SQL_parameters_order_trim",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Blank_code_only_queries_name",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Count_RejectNegative",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Shape_has_established_target_ids",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: D1\nActual:   null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"RptMstKey\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Missing_master_is_structured(key: null)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Count_RejectBlank",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Missing_system_is_structured",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Unknown_gender_stays_literal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Missing_master_is_structured(key: null)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Rules_remain_source_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Count_RejectOverflow",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Count_RejectNegative",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Rules_remain_source_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職\", mode: \"TVEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"EduSystem\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Missing_master_is_structured(key: null)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Nullable_COUNT_model_matches_DDL",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Count_Blank",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Nvarchar_names_remain_lexical",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Shape_preserves_original_expansion",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Shape_preserves_original_expansion",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Master_preserves_SQL_parameters_order_trim",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Code_success_only_checks_Key_and_stops_name_lookup",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"RptMstKey\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Missing_master_is_structured(key: \" \")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Prepare_honors_already_shaped_ids",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"SHAPED\"\nActual:   \"OTHER\"\n           ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.COUNT_DataTable_matches_required_DDL",
+      "outcome": "Failed",
+      "message": "Assert.False() Failure\nExpected: False\nActual:   True"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Count_Blank",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Missing_school_precedes_invalid_count",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Missing_master_is_structured(key: \" \")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Missing_system_is_structured",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Missing_master_is_structured(key: null)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Rules_remain_source_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Master_preserves_SQL_parameters_order_trim",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Shape_has_established_target_ids",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: -\nActual:   null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Raw_required_nation_precedes_missing_school",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Count_RejectDecimal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Missing_department_precedes_education_lookup",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"EduSystem\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.No_extra_public_parser",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdDelayGraduationStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Count_RejectDecimal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Raw_required_nation_precedes_missing_school",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Legal_max_offset_and_late_DataTable_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Legal_max_offset_and_late_DataTable_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.No_extra_public_parser",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdStudySituationStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職\", mode: \"TVEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Count_Max",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Code_success_only_checks_Key_and_stops_name_lookup",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Blank_code_only_queries_name",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Blank_code_only_queries_name",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職\", mode: \"TVEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Late_offset_overflow_precedes_Bulk",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Legal_max_offset_and_late_DataTable_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Count_RejectBlank",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.No_extra_public_parser",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdJointDualDegreeStudentsStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Unsupported_source_precedes_row_issue",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Count_RejectDecimal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職\", mode: \"TVEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Missing_system_is_structured",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Shape_preserves_original_expansion",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Unsupported_source_precedes_row_issue",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Unsupported_source_precedes_row_issue",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Count_Max",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Shape_has_established_target_ids",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: D1\nActual:   null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"RptMstKey\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Late_offset_overflow_precedes_Bulk",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Count_Max",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"EduSystem\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Unknown_status_is_structured",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Unknown_gender_stays_literal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Late_offset_overflow_precedes_Bulk",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Shape_preserves_original_expansion",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Unsupported_source_precedes_row_issue",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Missing_school_precedes_invalid_count",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Prepare_honors_already_shaped_ids",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"SHAPED\"\nActual:   \"OTHER\"\n           ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Legal_max_offset_and_late_DataTable_failure",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Missing_system_is_structured",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.No_extra_public_parser",
+      "outcome": "Failed",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.SirdContinuingEducationAndExchangeStudentsStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Master_preserves_SQL_parameters_order_trim",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Prepare_honors_already_shaped_ids",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"SHAPED\"\nActual:   \"OTHER\"\n           ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Count_RejectDecimal",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Missing_school_precedes_invalid_count",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Count_RejectOverflow",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Code_missing_or_blank_key_uses_name_on_same_connection(blank: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"RptMstKey\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Code_success_only_checks_Key_and_stops_name_lookup",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Rules_remain_source_grain",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.Count_RejectOverflow",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: True)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Code_success_only_checks_Key_and_stops_name_lookup",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.COUNT_null_becomes_DBNull",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: \nActual:   0"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Shape_is_source_major_and_preserves_counts_and_provenance(path: \"技職高教\", mode: \"HEDB\")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Resolver_uses_report_owned_readonly_port(role: \"EduSystem\")",
+      "outcome": "Failed",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Only_Shape_normalizes_varchar_department_name",
+      "outcome": "Failed",
+      "message": "Assert.All() Failure: 4 out of 4 items in the collection did not pass.\n[0]: Item:  SirdStudySituationStatisticsBatchRow { ReportMasterKey = RPTMST1131, DataSource = HEDB, UniversityKey = UNI-0001, IscedId = D1, DepartmentId = D1, DepartmentName = 數學系, SystemId = SYSDET-RB1, StudyKind = Interscholastic, Gender = Male, Count = 1 }\n     Error: Assert.Equal() Failure: Strings differ\n                       ↓ (pos 0)\n            Expected: \"數學系\"\n            Actual:   \"數學系\"\n                       ↑ (pos 0)\n[1]: Item:  SirdStudySituationStatisticsBatchRow { ReportMasterKey = RPTMST1131, DataSource = HEDB, UniversityKey = UNI-0001, IscedId = D1, DepartmentId = D1, DepartmentName = 數學系, SystemId = SYSDET-RB1, StudyKind = Minor, Gender = Male, Count = 1 }\n     Error: Assert.Equal() Failure: Strings differ\n                       ↓ (pos 0)\n            Expected: \"數學系\"\n            Actual:   \"數學系\"\n                       ↑ (pos 0)\n[2]: Item:  SirdStudySituationStatisticsBatchRow { ReportMasterKey = RPTMST1131, DataSource = HEDB, UniversityKey = UNI-0001, IscedId = D1, DepartmentId = D1, DepartmentName = 數學系, SystemId = SYSDET-RB1, StudyKind = DoubleMajor, Gender = Male, Count = 1 }\n     Error: Assert.Equal() Failure: Strings differ\n                       ↓ (pos 0)\n            Expected: \"數學系\"\n            Actual:   \"數學系\"\n                       ↑ (pos 0)\n[3]: Item:  SirdStudySituationStatisticsBatchRow { ReportMasterKey = RPTMST1131, DataSource = HEDB, UniversityKey = UNI-0001, IscedId = D1, DepartmentId = D1, DepartmentName = 數學系, SystemId = SYSDET-RB1, StudyKind = Coures, Gender = Male, Count = 0 }\n     Error: Assert.Equal() Failure: Strings differ\n                       ↓ (pos 0)\n            Expected: \"數學系\"\n            Actual:   \"數學系\"\n                       ↑ (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Missing_master_is_structured(key: \" \")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: False, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Count_RejectOverflow",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsReferenceQueryTests.Query_failure_is_Unavailable_and_OOM_is_unhandled(master: True, oom: False)",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Count_RejectNegative",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdStudySituationStatisticsRoleTests.Missing_school_precedes_invalid_count",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryTests.Missing_master_is_structured(key: \" \")",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsRoleTests.Count_RejectNegative",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdDelayGraduationStatisticsReferenceQueryTests.Blank_code_only_queries_name",
+      "outcome": "Passed",
+      "message": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.SirdJointDualDegreeStudentsStatisticsRoleTests.Late_offset_overflow_precedes_Bulk",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "compiled": true,
+  "total": 27,
+  "assertionFailures": 15,
+  "passingControls": 12,
+  "projects": {
+    "unit": {
+      "total": 23,
+      "assertionFailures": 11,
+      "controls": 12
+    },
+    "integration": {
+      "total": 4,
+      "assertionFailures": 4,
+      "controls": 0
+    }
+  },
+  "failedTests": [
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Year_invariant_belongs_to_Rules_before_any_lookup(year: -1)",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 0)",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 4294967295)",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Typed_structural_error_precedes_business_year_without_aggregate_engine",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Late_sequence_overflow_materializes_before_first_Bulk",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 2147483649)",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Year_invariant_belongs_to_Rules_before_any_lookup(year: 0)",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Shape_owns_target_key_capacity(field: \"UniversityKey\")",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Shape_owns_target_key_capacity(field: \"EducationSystemId\")",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Shape_owns_target_key_capacity(field: \"DataSource\")",
+    "IPWeb.AccountingImport.UnitTests.StudbSuspensionRoleTests.Rules_keep_resolved_long_key_until_Shape",
+    "IPWeb.AccountingImport.IntegrationTests.StudbSuspensionImporterTests.Typed_year_failure_stops_in_Rules_before_queries(year: -1)",
+    "IPWeb.AccountingImport.IntegrationTests.StudbSuspensionImporterTests.Late_Shape_capacity_failure_has_no_Prepare_or_Commit(educationFailure: False, field: \"UniversityKey\")",
+    "IPWeb.AccountingImport.IntegrationTests.StudbSuspensionImporterTests.Late_Shape_capacity_failure_has_no_Prepare_or_Commit(educationFailure: True, field: \"EducationSystemId\")",
+    "IPWeb.AccountingImport.IntegrationTests.StudbSuspensionImporterTests.Typed_year_failure_stops_in_Rules_before_queries(year: 0)"
+  ],
+  "trx": [
+    "/tmp/student-studb-suspension-role-20261002/formal-red.trx",
+    "/tmp/student-studb-suspension-role-20261002/formal-red-integration.trx"
+  ]
+}

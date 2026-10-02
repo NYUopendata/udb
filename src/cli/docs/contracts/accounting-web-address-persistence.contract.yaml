@@ -90,7 +90,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_web_address_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_web_address_mssql_acceptance.py
     output_schema: ipweb.accounting.web-address.mssql-acceptance.v1
   sources:
     - type: xlsx

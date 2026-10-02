@@ -1,0 +1,24 @@
+{
+  "cli": {
+    "total": 996,
+    "unit": 709,
+    "integration": 46,
+    "functional": 195,
+    "architecture": 37,
+    "analyzer": 9,
+    "status": "PASS"
+  },
+  "python": {
+    "total": 116,
+    "oracleAdversarial": 7,
+    "status": "PASS"
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "scope": "CLI incremental no-restore after tests",
+    "status": "PASS"
+  },
+  "formalReference": "NOT_RUN",
+  "legacyRootHook": "existing documented Linux exception; staged SQL/secret subset verified separately"
+}

@@ -1,0 +1,7 @@
+# Review process
+
+Contract/QA先review後formalred，production untouched：unit25為13assertionFAIL／12controls，functional6為1assertionFAIL／5controls，integration2PASS。先前25-case是可編譯preflight，不當正式順序證據。
+
+Raw normalization初試openpyxl numericfloat與normalized text相等失敗；查明原始OpenXMLnumeric本來是長字串，openpyxl轉float截了表示。改independent XML tokens逐147×18比較exact、保留sourceSHA/checksum，無容差也無改runtime。Before/after CLI都用同一已pin舊normalizedbinary，另重新normalize目前raw，驗兩份normalized的fulltokens同源；不混新舊binarySHA。
+
+原CLI第二輪實際PK撞值，contract0.3.0明示SQL persistence behavior correction，不宣稱DB RPT_SEQ與壞掉localreset等價；JSON所有writeplan exact。Source超界integer issue明示approvedchange，其餘parse/rate/lookup/order/defaults保持。正式reference仍NOT_RUN。

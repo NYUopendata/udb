@@ -99,7 +99,7 @@ providers:
 acceptance:
   verifier:
     runtime: python3
-    path: src/cli/tools/verify_tuitions_fees_income_mssql_acceptance.py
+    path: src/cli/tools/acceptance/verify_tuitions_fees_income_mssql_acceptance.py
     output_schema: ipweb.accounting.tuitions-fees-income.mssql-acceptance.v1
   source:
     type: xlsx

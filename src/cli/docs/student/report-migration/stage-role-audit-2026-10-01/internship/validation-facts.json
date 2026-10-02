@@ -1,0 +1,42 @@
+{
+  "cli": {
+    "passed": 1058,
+    "failed": 0,
+    "unit": 771,
+    "functional": 195,
+    "integration": 46,
+    "architecture": 37,
+    "analyzer": 9,
+    "log": "/tmp/internship-full-cli.log"
+  },
+  "python": {
+    "passed": 125,
+    "failed": 0,
+    "adversarialOracle": 9,
+    "log": "/tmp/internship-full-python.log"
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "/tmp/internship-full-build.log"
+  },
+  "focused": {
+    "unit": 84,
+    "functional": 12
+  },
+  "compiledRed": {
+    "total": 96,
+    "assertionFailures": 25,
+    "controls": 71,
+    "compileErrors": 0
+  },
+  "freshRoslyn": {
+    "compilations": 3,
+    "errors": 0,
+    "studentPipelines": 26,
+    "bindings": 182,
+    "wrappersBefore": 6,
+    "wrappersAfter": 4
+  },
+  "scope": "focused CLI solution; Linux legacy hook COE retained; no remote CI claim"
+}

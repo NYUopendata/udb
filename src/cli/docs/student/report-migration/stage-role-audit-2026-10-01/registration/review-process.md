@@ -1,0 +1,7 @@
+# 註冊率三份SOP過程
+
+2026-10-02。前SIRD等待negative期間先行保存本批唯讀分析／isolatedbefore；原批review記錄此提前交疊，runtime未修改。前批commit f10f9a836／進度eb659512b完成後才正式進本批契約與QA。原normalization腳本初次錯用SIRD profile suffix造成空mappings fail，調成exact3registration IDs後成功；未把失敗算PASS。三beforeJSON／DB全部欄位一致，name no loss；三actualsecondimport都PKfailure且七完整hash不變。Systemmodelforeignnullable與DDL/DataTable不符已確證beforeprobe，本批contract先修訂，接design review／compiledred。
+
+獨立design／QA PASS，兩P2（value_policy矛盾／sequence readiness精確公式）先closed才133formal compiled red（53assertfails／80controls），TRXhash固定。Fill只已批准角色、容量、decoder、nullable與key；聚焦155 PASS、essentialbuild0w0e、工具8對抗PASS，freshRoslyn及independentarchitecture gate後才fullgreen與after。HTMLprobe初次file-based JsonSerialize遇reflectiondisabled失敗，改hex-codeunit stdout，12雙APIdecoder真實probe成功；未把失敗算PASS。
+
+Architecture PASS後 fullCLI1324（1037/195/46/37/9）／Python146／build0w0e。相同來源兩輪17742，全22/20/17欄與schema、allocatedkey−1／SEQ17742、JSON副作用零／九actualBulk及missing／duplicatePeriod fail-stop、七完整hash不變與完整period還原 PASS。獨立oracle修正過Python scalar entity／ASCII numeric／UTF16／SQL INT期間對照的語意偏差，8對抗tests先PASS再驗收；工具不以自hash取代固定sourcepins。正式reference NOT_RUN／legacyLinux COE維持。最終stagedreview及commit待gate，未先聲稱剩餘六完成。

@@ -1,0 +1,922 @@
+{
+  "accommodation": {
+    "legacyFile": "ImportExcel/OpenData/School/FrmSirdAccommodationStatus.cs",
+    "legacySha256": "ad76e36f3294056919994739267d83d13877900fb70d3b79f91ee343530fdd9c",
+    "expectedHeadersLiteral": [
+      "學年度",
+      "學期",
+      "學校代碼",
+      "學校租賃宿舍住宿人數(女)  ",
+      "學校租賃宿舍住宿人數(男)",
+      "學校自有宿舍住宿人數(女)",
+      "學校自有宿舍住宿人數(男)",
+      "學生類別",
+      "校外租屋學生數(女) ",
+      "校外租屋學生數(男)",
+      "申請學校宿舍人數(女)",
+      "申請學校宿舍人數(男)",
+      "縣市別",
+      "縣市別代碼"
+    ],
+    "trimUnreachableComparisons": [
+      "學校租賃宿舍住宿人數(女)  ",
+      "校外租屋學生數(女) "
+    ],
+    "candidates": [],
+    "inventory114Sheets": 800,
+    "auditedCandidateCount": 0
+  },
+  "assistance": {
+    "legacyFile": "ImportExcel/OpenData/School/FrmSirdAssistancesForStudent.cs",
+    "legacySha256": "55aea7af9dce56b5c9b883604d032eebaa4aa7d7d785c173adac93ad235d9e8d",
+    "expectedHeadersLiteral": [
+      "助學措施類別",
+      "學年度",
+      "學期",
+      "學校代碼",
+      "學校自籌經費(B)女",
+      "學校自籌經費(B)男",
+      "教育部補助經費(A)女",
+      "教育部補助經費(A)男",
+      "補助人數(次)女",
+      "補助人數(次)男"
+    ],
+    "trimUnreachableComparisons": [],
+    "candidates": [
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+        "sheet": "工作表3",
+        "matched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "missing": [],
+        "score": 10,
+        "requiredCount": 10,
+        "exists": true,
+        "liveMatched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "liveMissing": [],
+        "sourceSha256": "84e19a134875dd8a767666b0ed85cc352b892a4373e2987ee7075bf1afa785ec",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "助學措施類別",
+              "補助人數(次)男",
+              "補助人數(次)女",
+              "教育部補助經費(A)男",
+              "教育部補助經費(A)女",
+              "學校自籌經費(B)男",
+              "學校自籌經費(B)女",
+              "經費總和(C=A+B)男",
+              "經費總和(C=A+B)女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "missing": [],
+        "score": 10,
+        "requiredCount": 10,
+        "exists": true,
+        "liveMatched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "liveMissing": [],
+        "sourceSha256": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "助學措施類別",
+              "補助人數(次)男",
+              "補助人數(次)女",
+              "教育部補助經費(A)男",
+              "教育部補助經費(A)女",
+              "學校自籌經費(B)男",
+              "學校自籌經費(B)女",
+              "經費總和(C=A+B)男",
+              "經費總和(C=A+B)女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/result.xlsx",
+        "sheet": "Sheet1",
+        "matched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "missing": [],
+        "score": 10,
+        "requiredCount": 10,
+        "exists": true,
+        "liveMatched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "liveMissing": [],
+        "sourceSha256": "3195883e50d97b3546c227d48db8a5d687a6c51693eff07948630e149d803b93",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "助學措施類別",
+              "補助人數(次)男",
+              "補助人數(次)女",
+              "教育部補助經費(A)男",
+              "教育部補助經費(A)女",
+              "學校自籌經費(B)男",
+              "學校自籌經費(B)女",
+              "經費總和(C=A+B)男",
+              "經費總和(C=A+B)女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "missing": [],
+        "score": 10,
+        "requiredCount": 10,
+        "exists": true,
+        "liveMatched": [
+          "助學措施類別",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校自籌經費(B)女",
+          "學校自籌經費(B)男",
+          "教育部補助經費(A)女",
+          "教育部補助經費(A)男",
+          "補助人數(次)女",
+          "補助人數(次)男"
+        ],
+        "liveMissing": [],
+        "sourceSha256": "ea65e4a94dc373e373e1da55060d0f04c321876239088f44ca946eb6df8f0d20",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "助學措施類別",
+              "補助人數(次)男",
+              "補助人數(次)女",
+              "教育部補助經費(A)男",
+              "教育部補助經費(A)女",
+              "學校自籌經費(B)男",
+              "學校自籌經費(B)女",
+              "經費總和(C=A+B)男",
+              "經費總和(C=A+B)女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      }
+    ],
+    "inventory114Sheets": 800,
+    "auditedCandidateCount": 8
+  },
+  "freshman": {
+    "legacyFile": "ImportExcel/OpenData/Student/FrmSirdFreshmanSource.cs",
+    "legacySha256": "05605416a46e940e97f5feb9bcd22939f3f3cee70b524f838c21b61f6306bfee",
+    "expectedHeadersLiteral": [
+      "區/鄉/鎮/市",
+      "女",
+      "學制代碼",
+      "學制名稱",
+      "學年度",
+      "學校代碼",
+      "學校類別",
+      "男",
+      "縣市別",
+      "縣市別代碼",
+      "設立別"
+    ],
+    "trimUnreachableComparisons": [],
+    "candidates": [
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/教育部/統計處/學生類/統計處大專校院及宗教研修學院學生退學人數.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "女",
+          "學制名稱",
+          "學年度",
+          "學校代碼",
+          "學校類別",
+          "男",
+          "設立別"
+        ],
+        "missing": [
+          "區/鄉/鎮/市",
+          "學制代碼",
+          "縣市別",
+          "縣市別代碼"
+        ],
+        "score": 7,
+        "requiredCount": 11,
+        "exists": true,
+        "liveMatched": [
+          "女",
+          "學制名稱",
+          "學年度",
+          "學校代碼",
+          "學校類別",
+          "男",
+          "設立別"
+        ],
+        "liveMissing": [
+          "區/鄉/鎮/市",
+          "學制代碼",
+          "縣市別",
+          "縣市別代碼"
+        ],
+        "sourceSha256": "9fcfd82f691145764b05e0e0fc711c0116aedc73d900ccac87f8f4c043f40f1d",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "設立別",
+              "學校類別",
+              "學校代碼",
+              "學校名稱",
+              "科系代碼",
+              "科系名稱",
+              "學制名稱",
+              "日夜別",
+              "等級別",
+              "性別",
+              "學生總人數",
+              "就讀學校、科系不符期待學生自請退學學期間退學人數",
+              "懷孕學生自請退學學期間退學人數",
+              "育嬰學生自請退學學期間退學人數",
+              "傷病學生自請退學學期間退學人數",
+              "經濟困難學生自請退學學期間退學人數",
+              "工作學生自請退學學期間退學人數",
+              "其他(不含死亡)學生自請退學學期間退學人數",
+              "成績不佳或曠課時數過多學校勒令退學學期間退學人數",
+              "操行成績低於標準學校勒令退學學期間退學人數",
+              "逾期未註冊學校勒令退學學期間退學人數",
+              "休學逾期未復學學校勒令退學學期間退學人數",
+              "其他(不含開除學籍及死亡)學校勒令退學學期間退學人數"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "sheet": "學20",
+        "matched": [
+          "女",
+          "學年度",
+          "學校代碼",
+          "學校類別",
+          "男",
+          "設立別"
+        ],
+        "missing": [
+          "區/鄉/鎮/市",
+          "學制代碼",
+          "學制名稱",
+          "縣市別",
+          "縣市別代碼"
+        ],
+        "score": 6,
+        "requiredCount": 11,
+        "exists": true,
+        "liveMatched": [
+          "女",
+          "學年度",
+          "學校代碼",
+          "學校類別",
+          "男",
+          "設立別"
+        ],
+        "liveMissing": [
+          "區/鄉/鎮/市",
+          "學制代碼",
+          "學制名稱",
+          "縣市別",
+          "縣市別代碼"
+        ],
+        "sourceSha256": "2a01dc038f6b30f0f8ccdcac82a6d132674d8cd49b6b3417ceac6ebff1432f3e",
+        "liveHeaderRows": [
+          {
+            "row": 2,
+            "cells": [
+              "學年度",
+              "設立別",
+              "學校類別",
+              "學校代碼",
+              "學校名稱",
+              "系所代碼",
+              "系所名稱",
+              "學制班別",
+              "寒假實習",
+              null,
+              null,
+              "暑期實習",
+              null,
+              null,
+              "全學期/單一學期",
+              null,
+              null,
+              "學期期間實習",
+              null,
+              null,
+              "全學年實習",
+              null,
+              null
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "男",
+              "女",
+              null,
+              "男",
+              "女",
+              null,
+              "男",
+              "女",
+              null,
+              "男",
+              "女",
+              null,
+              "男",
+              "女",
+              null
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      }
+    ],
+    "inventory114Sheets": 800,
+    "auditedCandidateCount": 8
+  },
+  "outside-training": {
+    "legacyFile": "ImportExcel/OpenData/Student/FrmSirdStudentOutSideSchoolTraining.cs",
+    "legacySha256": "933f7e03ff56c9d74d7cfcf48cb17dec435a39d5ca9614cc2dde9846f36ea3ef",
+    "expectedHeadersLiteral": [
+      "人數(次)",
+      "國別代碼",
+      "學制代碼",
+      "學制名稱",
+      "學年度",
+      "學校代碼",
+      "學系代碼",
+      "學系名稱",
+      "實習場所",
+      "實習屬性",
+      "實習時間",
+      "必修",
+      "總時數",
+      "選修"
+    ],
+    "trimUnreachableComparisons": [],
+    "candidates": [
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/高教/第一次/學生類/113上下高教學5.本國學生出國進修、交流人數.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "國別代碼",
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學校代碼",
+          "學系代碼",
+          "學系名稱"
+        ],
+        "missing": [
+          "人數(次)",
+          "實習場所",
+          "實習屬性",
+          "實習時間",
+          "必修",
+          "總時數",
+          "選修"
+        ],
+        "score": 7,
+        "requiredCount": 14,
+        "exists": true,
+        "liveMatched": [
+          "國別代碼",
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學校代碼",
+          "學系代碼",
+          "學系名稱"
+        ],
+        "liveMissing": [
+          "人數(次)",
+          "實習場所",
+          "實習屬性",
+          "實習時間",
+          "必修",
+          "總時數",
+          "選修"
+        ],
+        "sourceSha256": "ccf695f107aee3c4ef547179390b35642b601eafe2c78f6971858e0b67117ec3",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "學院名稱",
+              "學系代碼",
+              "學系名稱",
+              "學制代碼",
+              "學制名稱",
+              "國別代碼",
+              "國別名稱",
+              "中文名稱",
+              "英文名稱",
+              "出國進修、交流期間",
+              "男",
+              "女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/高教/第三次/學生類/113上下高教學5.本國學生出國進修、交流人數.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "國別代碼",
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學校代碼",
+          "學系代碼",
+          "學系名稱"
+        ],
+        "missing": [
+          "人數(次)",
+          "實習場所",
+          "實習屬性",
+          "實習時間",
+          "必修",
+          "總時數",
+          "選修"
+        ],
+        "score": 7,
+        "requiredCount": 14,
+        "exists": true,
+        "liveMatched": [
+          "國別代碼",
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學校代碼",
+          "學系代碼",
+          "學系名稱"
+        ],
+        "liveMissing": [
+          "人數(次)",
+          "實習場所",
+          "實習屬性",
+          "實習時間",
+          "必修",
+          "總時數",
+          "選修"
+        ],
+        "sourceSha256": "6eb6c1327a86380e315050109ad5a4a082aae76f1efe70a75319b501ba30e917",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "學院名稱",
+              "學系代碼",
+              "學系名稱",
+              "學制代碼",
+              "學制名稱",
+              "國別代碼",
+              "國別名稱",
+              "中文名稱",
+              "英文名稱",
+              "出國進修、交流期間",
+              "男",
+              "女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      }
+    ],
+    "inventory114Sheets": 800,
+    "auditedCandidateCount": 8
+  },
+  "counseling": {
+    "legacyFile": "ImportExcel/OpenData/Student/FrmSirdStudentCounselingAndGuidance.cs",
+    "legacySha256": "69729d43b849187cfe9b44a418f8c36896c50b7b5ca49fa8ffbe109c81a9d69a",
+    "expectedHeadersLiteral": [
+      "個別諮商人數",
+      "個別諮商人次",
+      "團體輔導人次",
+      "團體輔導場次",
+      "學年度",
+      "學期",
+      "學校代碼",
+      "學校類別",
+      "班級輔導人次",
+      "班級輔導場次",
+      "設立別"
+    ],
+    "trimUnreachableComparisons": [],
+    "candidates": [
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/教育部/人事室/教17.私立學校調整學術研究加給情形.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校類別",
+          "設立別"
+        ],
+        "missing": [
+          "個別諮商人數",
+          "個別諮商人次",
+          "團體輔導人次",
+          "團體輔導場次",
+          "班級輔導人次",
+          "班級輔導場次"
+        ],
+        "score": 5,
+        "requiredCount": 11,
+        "exists": true,
+        "liveMatched": [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校類別",
+          "設立別"
+        ],
+        "liveMissing": [
+          "個別諮商人數",
+          "個別諮商人次",
+          "團體輔導人次",
+          "團體輔導場次",
+          "班級輔導人次",
+          "班級輔導場次"
+        ],
+        "sourceSha256": "797f3eb2b172044d58103fb6ddaaaed8e54e3eb69b67fef5ecf22c80b9ef0149",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "設立別",
+              "學校類別",
+              "學校代碼",
+              "學校名稱",
+              "是否調整",
+              "支給數額調整情形",
+              "經教師協議同意調整"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/教育部/技職司/教19.專任教師基本授課時數.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校類別",
+          "設立別"
+        ],
+        "missing": [
+          "個別諮商人數",
+          "個別諮商人次",
+          "團體輔導人次",
+          "團體輔導場次",
+          "班級輔導人次",
+          "班級輔導場次"
+        ],
+        "score": 5,
+        "requiredCount": 11,
+        "exists": true,
+        "liveMatched": [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校類別",
+          "設立別"
+        ],
+        "liveMissing": [
+          "個別諮商人數",
+          "個別諮商人次",
+          "團體輔導人次",
+          "團體輔導場次",
+          "班級輔導人次",
+          "班級輔導場次"
+        ],
+        "sourceSha256": "eb6141821d996daf86a71b727851bffa9b8c19a824d4138015014f1318f155f2",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "設立別",
+              "學校類別",
+              "學校代碼",
+              "學校名稱",
+              "教授",
+              "副教授",
+              "助理教授",
+              "講師"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      }
+    ],
+    "inventory114Sheets": 800,
+    "auditedCandidateCount": 8
+  },
+  "programming": {
+    "legacyFile": "ImportExcel/OpenData/Student/FrmSirdStudyProgramingSituation.cs",
+    "legacySha256": "28c0788cf4a231087741d0529554e9c92cc18cd769aec841de1b91dc75835558",
+    "expectedHeadersLiteral": [
+      "單位代碼",
+      "單位名稱",
+      "學制代碼",
+      "學制名稱",
+      "學年度",
+      "學期",
+      "學校代碼",
+      "學校名稱",
+      "數位科技微學程學生人數",
+      "曾修讀程式設計課程學生人數",
+      "正式學籍之在學學生總人數"
+    ],
+    "trimUnreachableComparisons": [],
+    "candidates": [
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/高教/第一次/學生類/113上下高教學5.本國學生出國進修、交流人數.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱"
+        ],
+        "missing": [
+          "單位代碼",
+          "單位名稱",
+          "數位科技微學程學生人數",
+          "曾修讀程式設計課程學生人數",
+          "正式學籍之在學學生總人數"
+        ],
+        "score": 6,
+        "requiredCount": 11,
+        "exists": true,
+        "liveMatched": [
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱"
+        ],
+        "liveMissing": [
+          "單位代碼",
+          "單位名稱",
+          "數位科技微學程學生人數",
+          "曾修讀程式設計課程學生人數",
+          "正式學籍之在學學生總人數"
+        ],
+        "sourceSha256": "ccf695f107aee3c4ef547179390b35642b601eafe2c78f6971858e0b67117ec3",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "學院名稱",
+              "學系代碼",
+              "學系名稱",
+              "學制代碼",
+              "學制名稱",
+              "國別代碼",
+              "國別名稱",
+              "中文名稱",
+              "英文名稱",
+              "出國進修、交流期間",
+              "男",
+              "女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      },
+      {
+        "path": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/高教/第三次/學生類/113上下高教學5.本國學生出國進修、交流人數.xlsx",
+        "sheet": "工作表1",
+        "matched": [
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱"
+        ],
+        "missing": [
+          "單位代碼",
+          "單位名稱",
+          "數位科技微學程學生人數",
+          "曾修讀程式設計課程學生人數",
+          "正式學籍之在學學生總人數"
+        ],
+        "score": 6,
+        "requiredCount": 11,
+        "exists": true,
+        "liveMatched": [
+          "學制代碼",
+          "學制名稱",
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱"
+        ],
+        "liveMissing": [
+          "單位代碼",
+          "單位名稱",
+          "數位科技微學程學生人數",
+          "曾修讀程式設計課程學生人數",
+          "正式學籍之在學學生總人數"
+        ],
+        "sourceSha256": "6eb6c1327a86380e315050109ad5a4a082aae76f1efe70a75319b501ba30e917",
+        "liveHeaderRows": [
+          {
+            "row": 1,
+            "cells": [
+              "學年度",
+              "學期",
+              "學校代碼",
+              "學校名稱",
+              "學院名稱",
+              "學系代碼",
+              "學系名稱",
+              "學制代碼",
+              "學制名稱",
+              "國別代碼",
+              "國別名稱",
+              "中文名稱",
+              "英文名稱",
+              "出國進修、交流期間",
+              "男",
+              "女"
+            ]
+          }
+        ],
+        "rawDataCellsOmitted": true
+      }
+    ],
+    "inventory114Sheets": 800,
+    "auditedCandidateCount": 8
+  },
+  "userScopeDecision": {
+    "date": "2026-10-01",
+    "authority": "direct user message in this session",
+    "excluded": [
+      "SIRD_FRESHMAN_SOURCE_STATISTICS",
+      "SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING",
+      "SIRD_STUDENT_COUNSELING_AND_GUIDANCE",
+      "SIRD_STUDY_PROGRAMING_SITUATION_STATISTICS"
+    ],
+    "accommodation": {
+      "excludedLegacyPath": "SIRD_ACCOMMODATION_STATUS",
+      "acceptedSourceFamily": "STAT",
+      "target": "STAT_ACCOMMODATION_STATUS",
+      "reason": "住宿採認統計處提供數據"
+    },
+    "remainingCandidateLegacyRows": 5
+  },
+  "projection": {
+    "scope": "compact header/match/provenance facts; source data cells not committed",
+    "fullLocalAuditPath": "/tmp/student-source-revalidation-full.json",
+    "fullLocalAuditSha256": "c69818b98a3e84131418c0b82c59be6496a5639efb24b05918cb9dab68e4ddac"
+  }
+}

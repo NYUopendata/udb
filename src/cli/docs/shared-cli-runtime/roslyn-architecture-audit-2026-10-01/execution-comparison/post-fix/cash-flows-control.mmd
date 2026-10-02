@@ -1,0 +1,23 @@
+flowchart TD
+    entry["CashFlowsImporter.Import"]
+    p0["CashFlowsSeedPipeline.Import"]
+    entry -->|resolved call L27| p0
+    p1["TrackedPipelineExecutor.Execute"]
+    p0 -->|resolved call L30| p1
+    subgraph configured[Roslyn 取得的 definition bindings；不是一般直接方法呼叫]
+        s0["ReadSource<br/>ReadSourceStage"]
+        s1["Validate<br/>ValidateStage"]
+        s2["ApplyBusinessRules<br/>ApplyBusinessRulesStage"]
+        s3["ShapeTarget<br/>ShapeTargetStage"]
+        s4["PrepareWrite<br/>PrepareWriteStage"]
+        s5["Commit<br/>CommitStage"]
+        s6["ProjectResult<br/>ProjectResultStage"]
+        s0 -.binding order.-> s1 -.binding order.-> s2 -.binding order.-> s3 -.binding order.-> s4 -.binding order.-> s5 -.binding order.-> s6
+    end
+    p1 -.由 Seed 依 definition dispatch.-> s0
+    h1["HeaderMapBuilder.Build<br/>static helper，由 stage 呼叫"]
+    s1 -->|resolved call L51| h1
+    h2["CashFlowsValueParser.InferDataSource<br/>static helper，由 stage 呼叫"]
+    s2 -->|resolved call L77| h2
+    classDef seed fill:#e6f4ea,stroke:#188038;
+    class p1 seed;
