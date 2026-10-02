@@ -5,26 +5,27 @@
 
 ## Current State
 
-refactor/accounting；測試交付批次f23e731015f1257e05a00cb1700bd87c0521326b已完成。HP01/QL01/DOC01、容量與TEST_DELIVERY_REVIEW均VERIFIED；全部來源驗收尚待完成。
+refactor/accounting，失敗基線8517fc4f7124e4ae3c9f55d42b889e8c2d12a3e1已提交。TEST_DELIVERY_REVIEW VERIFIED；FULL_SOURCE_REPLAY FAILED；whole_architecture_signoff NOT_COMPLETE；COE OPEN。尚未修五個追加writer，不可宣稱會計全部完成。
 
 ## Next Recommended Actions
 
-- 對/home/cys/external/plan-work/115/會計處四份原始Excel重新normalize；來源前後checksum須一致
-- 使用core/operations/import-acceptance-db建立全會計驗收container，沿用已審查reference snapshot並明示非新正式擷取
-- 執行10命令/13已實作profile之JSON、SQL、schema、完整值與重複匯入驗收；新發現問題另依SOP修正，不把歷史驗收視為最新成功
-- 更新整體board與交接後再評估PR；不push
+- 從CashFlows開始逐writer SOP：讀現行persistence contract/legacy、修訂RPT_SEQ配號與schema策略、QA review、compiled red、實作、fresh Roslyn審查、green、兩輪真來源、commit/handoff；再處理TuitionsFeesIncome、BalanceSheet、WebAddress、BalanceOfPayments
+- 正式source verifier須同步新非零配號oracle與完整precision，不能只修task wrapper；Web年度numeric sum另補regression後修復
+- 五writer逐一完成後，公私網址共享表連續匯入與全部13profile再驗，才關閉FULL_SOURCE_REPLAY/COE；追蹤名單仍另待domain決策
 
 ## Guardrails / Decisions to Preserve
 
-- 任務編排留plan/reviews；長期測試不引用任務腳本或預存DB
-- 保留所有業務案例，不以刪測試/skip換green；正式lookup的1skip不可計為通過
-- 只使用loopback自有container與已審查snapshot；正式DB零存取、原始Excel零修改
-- SYS_SEQ與financial serial維持Int32 API checked邊界、physical bigint不變
-- 查詢predicate、is_old、ID正規化、ACTIVE=N整組更新與舊LOG語意不變；未決追蹤名單不自行定義
+- 本批review PASS僅代表失敗證據可信，不是功能驗收PASS
+- 只存取local 14342，容器保留供續驗；prepare與operation拒絕覆寫existing目錄/container，續驗使用不同phase且只reset已核實自有DB
+- 目前schema為documented HEIP而非fresh production capture；legacyCashFlows INSERT省略RPT_SEQ，部分legacy bulk DataTable自增，不能聲稱舊部署也必然失敗
+- 不得清空兩輪間的target、移除PK、忽略失敗或改expected值取得green；保留全部失敗artifact
+- 不修改來源Excel或正式DB，不push；AGENTS、學生與報表矩陣等既有dirty均保留且未提交
+- 原有current-school/is_old與excluded-current行為維持；不將參照存在但非current的校碼誤報missing
 
 ## Unresolved Blockers
 
-_(none)_
+- 五個writer的第二輪RPT_SEQ主鍵衝突阻擋會計整體完成
+- 永久WebAddress source verifier型別缺陷仍未修復
 
 ## Open Questions
 
@@ -32,17 +33,18 @@ _(none)_
 
 ## Evidence Refs
 
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/full-source-facts.json`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/test-isolation-facts.json`
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/capacity-facts.json`
 
 ## File Refs
 
-- `plan/reviews/migration-batch-closeout/2026-10-02-accounting-test-isolation-review.md`
+- `plan/reviews/migration-batch-closeout/2026-10-02-accounting-full-acceptance-review.md`
+- `Docs/COE/2026-10-02-accounting-append-rpt-seq-collision.md`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
 - `src/cli/tests/IPWeb.AccountingImport.IntegrationTests/LOCAL_SQL_TESTS.md`
-- `src/cli/tools/acceptance/oracles/financial_situation.py`
 
 ## Command Refs
 
-- `test.py run --repo . --state-root /tmp/accounting-isolation-green-final --verification-plan-file /tmp/accounting-isolation-green-plan.json`
-- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase test-isolation --reset`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-02-accounting-full-prepare.py`
+- `python3 core/operations/import-acceptance-db/run.py --artifacts src/cli/.local/accounting-full-20261002/bootstrap --name udb-acceptance-accounting-full-20261002 --port 14342`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-02-accounting-full-replay.py --phase verified-baseline --reset`
