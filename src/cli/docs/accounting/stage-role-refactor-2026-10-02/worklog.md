@@ -1,5 +1,7 @@
 # Session Worklog
 
+最新進度請以 [FinancialSituation worklog](financial-situation/worklog.md)、[handoff](financial-situation/handoff.md) 與 [audit board](audit-board.yaml) 為準：`50561b4eeb4d50964fed1ee3a464ffa19891ae63` 已修正並驗證schema／MT01，SH01五張均驗收通過。HP01／QL01／DOC01仍待辦，會計整體架構尚未完成。以下保留原EF01批次紀錄。
+
 **Repository:** `/home/cys/core/projects/udb`
 **Branch:** `refactor/accounting`
 

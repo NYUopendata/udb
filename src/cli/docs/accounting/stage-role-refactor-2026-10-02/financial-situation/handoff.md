@@ -5,24 +5,24 @@
 
 ## Current State
 
-refactor/accounting；角色重構f62516d31已完成；日期patch三來源update/LOG驗證通過，commit b081af93e88b70dcbd60526cbdfb1b5dba675ed2。FinancialSituation維持ROLE_VERIFIED_ACCEPTANCE_BLOCKED，只剩schema enforcement/MT01阻擋，不是日期問題未解。
+refactor/accounting；50561b4eeb4d50964fed1ee3a464ffa19891ae63完成FinancialSituation schema／MT01修正與驗收。EF01、SH01五張及MT01已驗證，HP01／QL01／DOC01待辦，整體NOT_COMPLETE。
 
 ## Next Recommended Actions
 
-- 針對schema enforcement與MT01先contract/QA/red，再驗late materialization與混合insert/update/log/sequence共同rollback；通過前不標SH01完成
+- 按SOP審查HP01各report私有parser之caller、責任與必要性，不直接全面刪除
+- QL01保留既定current／old學校判定；DOC01另批核歷史handoff，不混入既有dirty
 
 ## Guardrails / Decisions to Preserve
 
-- 保留ACTIVE=N、YEAR＋UNIVERSITY_KEY整組更新及公私profile所有既有語意
-- 日期欄為varchar19，LOG保存更新前原值，不重新格式化、不擴欄
-- 僅固定udb-acceptance-accounting-financial/127.0.0.1:14341/IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION，最後私校main100/log100/SEQ100
-- reset只在每來源兩輪開始前，不在兩輪之間；新date-fix phase不覆寫before/after
-- reference既有snapshot與target documented ERD，不冒稱live capture；不push、正式DB零寫入、保留既有dirty
+- ACTIVE=N、YEAR＋UNIVERSITY_KEY整組upsert及原serial WHERE保持，不退回舊WinForms insert-only
+- 舊WinForms無mixed update／LOG路徑，但也沒有完整DataTable length/nullability防護；不能稱舊版已全防護
+- 只在udb-acceptance-accounting-financial／127.0.0.1:14341／IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION驗收；最後main100／LOG100／SEQ100
+- reset只在每profile兩輪開始前，不在兩轮之間；documented ERD＋既有reference snapshot，非live capture
+- M04非durable mixed-commit證據；SQLbyte、serial與allocator容量限制保留；不push、不動正式DB
 
 ## Unresolved Blockers
 
-- DataTable/DataModel schema enforcement gate未通過
-- MT01混合materialization與joint rollback尚未驗證
+_(none)_
 
 ## Open Questions
 
@@ -30,15 +30,15 @@ _(none)_
 
 ## Evidence Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-situation/date-fix-facts.json`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-situation/materialization-facts.json`
 
 ## File Refs
 
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
+- `plan/reviews/migration-batch-closeout/2026-10-02-financial-materialization-review.md`
 - `Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md`
-- `plan/reviews/migration-batch-closeout/2026-10-02-financial-date-review.md`
 
 ## Command Refs
 
-- `test.py run --repo . --verification-plan-file /tmp/financial-date-green-plan.json`
-- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase date-fix --reset`
+- `test.py run --repo . --verification-plan-file /tmp/financial-mt-green-plan.json`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase materialization --reset`
