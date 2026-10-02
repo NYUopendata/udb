@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_financial_situation_import
 metadata:
   created_date: "2026-04-24"
-  version: "1.3.0"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationimport
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: major
+      change_set: source_grain_rules_shape_owned_profile_expansion
+      binding_ref: narratives/accounting-financial-situation.md#version-200
     - version: "1.3.0"
       date: "2026-04-29"
       category: minor
@@ -73,6 +78,22 @@ pipeline:
     reason: remove financial-situation adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
     remaining_adapter_gate_ref: ../shared-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
   shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
+  role_contract:
+    apply_business_rules:
+      grain: one_typed_business_record_per_source_row
+      responsibilities: [source_parsing, university_lookup, profile_rules, private_count_reconciliation]
+      target_row_construction: forbidden
+      counts: six_named_nullable_integers
+      source_duplicates: preserve_order
+    shape_target:
+      responsibilities: [ordered_situation_expansion, immediate_materialization]
+      parsing_and_lookup: forbidden
+      blank_count: skip
+      zero_and_negative_public_counts: preserve
+    trace_cardinality:
+      apply_business_rules: source_to_source
+      shape_target: source_to_expanded
+      compatibility: breaking_intermediate_counts_only
   stage_order:
     - ReadSource
     - Validate
@@ -295,7 +316,8 @@ rules:
       - source_field: trace_factor
         target_situation: TRACE
         count_mode: fixed_zero
-        factor_mode: source_text
+        factor_mode: null
+        result_mode: explicit_result_else_trace_text
         skip_when_blank: true
     private_cpa_audit:
       same_target_table_as_public_profile: true
@@ -314,7 +336,11 @@ rules:
           收回事項: RECOVER
           查明事項: INQUIRY
           其他事項: OTHER
-        unlabeled_total_fallback_target: IMPROVE
+        zero_parsed_total_fallback_target: IMPROVE
+        zero_parsed_total_includes_zero_valued_labels: true
+        parse_detail_when: total_count_positive
+        nonpositive_total: skip_detail_parsing
+        overflow_behavior: existing_unexpected_import_error
         partial_labeled_total_mismatch_failure: PrivateCpaAuditCountMismatch
       trace_row:
         target_situation: TRACE
@@ -333,6 +359,6 @@ write_plan:
   fixed_values:
     financial_situation_serial_key: 1
     have_data: "Y"
-    active: "T"
+    active: "N"
     trx_user_key: Robot
     trx_user_serial_key: 1

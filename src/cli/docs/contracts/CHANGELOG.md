@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.109.0
+- Version: 1.110.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.110.0 / 2026-10-02: Financial-situation 2.0 source-grain Rules/Shape contract and user-ratified current ACTIVE=N school-group upsert; persistence runtime unchanged.
   - 1.109.0 / 2026-10-02: Private-capital-expenditure import/persistence 2.0 source-grain Rules, Shape expansion, allocated SQL primary key and schema constraints.
   - 1.108.0 / 2026-10-02: Private-current-expenditure 2.0 proposed source-grain/Shape, approved ToEven and persistence/schema amendments before red-first.
   - 1.107.0 / 2026-10-02: Private-all-incomes 2.0 source-grain/Shape roles and persistence allocation/schema amendment before red-first.
@@ -757,6 +758,12 @@ Change type: initial contract baseline.
 
 ## accounting.financial_situation.import
 
+### 2.0.0 / 2026-10-02
+
+- Rules source grain and Shape expansion; intermediate trace cardinality explicitly changes.
+- User ratified current ACTIVE=N, school-group upsert and profile-specific TRACE semantics; no persistence runtime change.
+- Schema enforcement gaps and MT01 remain separate outstanding work.
+
 ### 1.3.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -795,6 +802,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ## accounting.financial_situation.persistence
+
+### 2.0.0 / 2026-10-02
+
+- Rules source grain and Shape expansion; intermediate trace cardinality explicitly changes.
+- User ratified current ACTIVE=N, school-group upsert and profile-specific TRACE semantics; no persistence runtime change.
+- Schema enforcement gaps and MT01 remain separate outstanding work.
 
 ### 1.1.0 - 2026-04-24
 

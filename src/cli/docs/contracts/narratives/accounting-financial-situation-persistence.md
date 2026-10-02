@@ -1,13 +1,21 @@
 # Accounting Financial Situation Persistence Narrative
 
 Document metadata:
-- Version: 1.1.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-financial-situation-persistence.contract.yaml`
 - Changelog:
   - 1.1.0 / 2026-04-24: Amended and implemented persistence bindings for existing-year update, LOG snapshot, and inserted-versus-updated result reporting.
   - 1.0.0 / 2026-04-24: Established and implemented report-specific persistence behavior for `ACCOUNTING_FINANCIAL_SITUATION`.
+
+## Version 2.0.0
+
+本版依2026-10-02使用者裁定保留已存在的CLI行為，修正舊契約偏差，未修改persistence runtime。以YEAR與UNIVERSITY_KEY分組，查詢全部ACTIVE=N既有列。有任一既有列時，incoming第一列RESULT／COMMENT套用至整組既有列；先保留舊值於LOG，再更新文字、serial及TRX_DATE。其餘欄位不变。無既有列時才插入incoming整組並配置SEQ_RPT；新列ACTIVE=N。RPT_SEQ維持incoming batch-local index，documented ERD無主鍵／identity，不套用其他報表的key減一策略。
+
+四欄match key、ACTIVE=T以及Find方法的1.1描述已由本版取代。歷史版本不能作目前SQL或驗收基準。PreparedRowCount與CommittedRowCount仍回報incoming計畫筆數；UpdatedRowCount回報實際既有列數，兩者在school-level update可不同，屬保留行為。
+
+本批驗收涵蓋W2兩年度及W4私校profile，同來源兩輪main／log全欄、numeric sums、keys、serial、SEQ及日期。既有寬鬆DataTable和AUDIT_RANGE可空annotation不等於ERD已放寬；schema enforcement差距留待獨立修訂及red-first，不以本批角色驗證關閉MT01。
 
 ## Version 1.1.0
 

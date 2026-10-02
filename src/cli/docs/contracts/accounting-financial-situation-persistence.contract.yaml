@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_financial_situation_persistence
 metadata:
   created_date: "2026-04-24"
-  version: "1.1.0"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationpersistence
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: major
+      change_set: ratify_current_school_group_active_n_upsert_without_runtime_change
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-200
     - version: "1.1.0"
       date: "2026-04-24"
       category: minor
@@ -83,7 +88,10 @@ log_columns:
 mapping:
   source_ref: accounting.financial_situation.write_plan_row
   match_key:
-    ordered_columns: [YEAR, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION]
+    ordered_columns: [YEAR, UNIVERSITY_KEY]
+    existing_predicate: active_n
+    incoming_text: first_row_in_school_group
+    existing_rows: all_matches
   insert:
     key:
       source: sys_sequence_service
@@ -99,7 +107,7 @@ mapping:
     fixed_values:
       FINANCIAL_SITUATION_SERIAL_KEY: 1
       HAVE_DATA: "Y"
-      ACTIVE: "T"
+      ACTIVE: "N"
       TRX_USER_KEY: Robot
       TRX_USER_SERIAL_KEY: 1
   update:
@@ -107,7 +115,7 @@ mapping:
       interface: IFinancialSituationQueryService
       implementation: SqlFinancialSituationQueryService
       methods:
-        find: Find
+        find: FindByYearAndUniversity
     mutable_columns: [RESULT, COMMENT, TRX_DATE]
     serial_key:
       source: existing_row
@@ -154,6 +162,7 @@ acceptance:
     sheet_variants:
       - 財1-6-113年度查核(已更新至115年3月)
       - 財1-6-114年度查核(已更新至115年3月)
+      - 114年全部畫面
   database:
     table: ACCOUNTING_FINANCIAL_SITUATION
     log_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
@@ -175,3 +184,9 @@ acceptance:
         expected_now_value: expanded_row_count_plus_start
   log_compare:
     columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, LOG_DATE]
+
+role_refactor_verification:
+  path: plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py
+  full_sop_signoff: false
+  blocker: existing_varchar_trx_date_projection_exceeds_log_length
+  coe: Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md

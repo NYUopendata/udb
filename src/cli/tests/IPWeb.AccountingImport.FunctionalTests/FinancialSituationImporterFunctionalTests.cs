@@ -24,6 +24,8 @@ public sealed class FinancialSituationImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(4, outcome.PreparedRowCount);
+        Assert.Equal(1, outcome.StageTraces.Single(t => t.Stage == "ApplyBusinessRules").OutputCount);
+        Assert.Equal(1, outcome.StageTraces.Single(t => t.Stage == "ShapeTarget").InputCount);
         Assert.Equal(
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
@@ -110,6 +112,8 @@ public sealed class FinancialSituationImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(8, outcome.PreparedRowCount);
+        Assert.Equal(3, outcome.StageTraces.Single(t => t.Stage == "ApplyBusinessRules").OutputCount);
+        Assert.Equal(3, outcome.StageTraces.Single(t => t.Stage == "ShapeTarget").InputCount);
         Assert.Equal([0, 1, 2, 3, 4, 5, 6, 7], persistence.LastWritePlan!.Rows.Select(static row => row.RptSeq));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal(114, row.Year));
         Assert.Equal(["NONE", "IMPROVE", "OTHER", "TRACE", "NONE", "NONE", "IMPROVE", "TRACE"], persistence.LastWritePlan.Rows.Select(static row => row.Situation));
