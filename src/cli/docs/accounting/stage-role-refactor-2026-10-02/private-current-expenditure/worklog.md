@@ -5,7 +5,7 @@
 
 ## Summary
 
-SH01-PrivateCurrentExpenditure 財2-7驗收已完成，程式與驗收尚待本批commit。Rules保留來源粒度，Shape展開十類支出，修正SQL重複匯入配號與schema約束，並依使用者核准恢復legacy ToEven；完整SOP與三輪QA通過。
+SH01-PrivateCurrentExpenditure 財2-7驗收已完成，程式與驗收commit ad5b7a065486ab6ce074811b611bb0f31f16116b。Rules保留來源粒度，Shape展開十類支出，修正SQL重複匯入配號與schema約束，並依使用者核准恢復legacy ToEven；完整SOP與三輪QA通過。
 
 ## Completed Work
 
@@ -13,10 +13,11 @@ SH01-PrivateCurrentExpenditure 財2-7驗收已完成，程式與驗收尚待本�
 - Rules/Shape來源粒度、十類TOTAL原值及ToEven修正
 - SQL同交易配號、完整materialization及15欄schema約束
 - 兩輪container DB逐值驗收與完整rows/SEQ rollback
-- 獨立architecture及三輪QA通過；本批scoped commit待執行，保留無關dirty，未push
+- 獨立architecture及三輪QA通過；本批scoped commit ad5b7a065，保留無關dirty，未push
 
 ## Recent Commits
 
+- `ad5b7a065 refactor: 重整私校經常支出階段並修正配號與捨入`
 - `48ff43153 docs: 補齊私校收入驗收的提交交接紀錄`
 - `7bab1d788 refactor: 重整私校收入階段並修正配號與捨入`
 - `00306cdca docs: 補齊財務比率驗收的提交交接紀錄`
@@ -26,7 +27,6 @@ SH01-PrivateCurrentExpenditure 財2-7驗收已完成，程式與驗收尚待本�
 - `5721e8607 <feat>:(調整css路徑&更新單位)</feat> (#322)`
 - `32a9d31da 新增一覽表截圖工具 (#321)`
 - `0254b0ee1 <feat>:(更新jason)</feat> (#317)`
-- `f1ed183ac 資訊查詢清單表格列高調整 (#320)`
 
 ## Verification Summary
 

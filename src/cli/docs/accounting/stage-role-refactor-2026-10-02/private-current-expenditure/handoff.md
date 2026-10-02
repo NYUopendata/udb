@@ -5,7 +5,7 @@
 
 ## Current State
 
-refactor/accounting；前兩SH01 slice已commit，PrivateCurrentExpenditureVERIFIED，三輪QA PASS、尚未commit。SH01其餘兩張未開始，整體accounting未完成。
+refactor/accounting；EF01與前兩SH01 slice已commit。PrivateCurrentExpenditure VERIFIED，程式與驗收commit ad5b7a065486ab6ce074811b611bb0f31f16116b。SH01其餘兩張未開始，整體accounting尚未完成。
 
 ## Next Recommended Actions
 

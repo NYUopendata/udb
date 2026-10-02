@@ -1,6 +1,6 @@
 # SH01 PrivateCurrentExpenditure／財2-7 修正草案
 
-狀態：VERIFIED；使用者已核准本張 ToEven，contract2.0、compiled red、架構、完整green、真實來源驗收與三輪QA已完成，待scoped commit。以下草案／proposed文字為歷史審查過程。基線為 `48ff43153`，前張程式 commit 為 `7bab1d788`。範圍限新 .NET accounting；正式資料庫零寫入、不 push，保留既有無關 dirty。
+狀態：VERIFIED；使用者已核准本張 ToEven，contract2.0、compiled red、架構、完整green、真實來源驗收與三輪QA已完成，程式與驗收commit `ad5b7a065486ab6ce074811b611bb0f31f16116b`。以下草案／proposed文字為歷史審查過程。基線為 `48ff43153`，前張程式 commit 為 `7bab1d788`。範圍限新 .NET accounting；正式資料庫零寫入、不 push，保留既有無關 dirty。
 
 ## 現況證據
 
@@ -97,3 +97,5 @@ QA Round1 要求 C14 加強可觀察第五位：原 SQL 字串 guard 保留為 t
 ## QA Round3／提交 gate
 
 獨立 reviewer PASS；30 staged 檔案限本批，無 .local／原始workbook／reference rows／SQL dump／DLL／literal credential。diffcheck PASS，core.hooksPath未設定，預設pre-commit不存在。最後刷新VERIFIED，依coding commit流程提交；commit後以真實hash更新同lineage handoff／worklog。
+
+程式與驗收已提交 `ad5b7a065486ab6ce074811b611bb0f31f16116b`；postcommit session重新收集git facts，worklog/handoff以同一validated bundle與receipt刷新。既有dirty保留，未push。
