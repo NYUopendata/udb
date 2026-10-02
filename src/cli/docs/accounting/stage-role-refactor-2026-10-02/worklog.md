@@ -5,17 +5,20 @@
 
 ## Summary
 
-HP01/QL01/DOC01 已完成，commit c540c9294585a1678a4e4f9b74b1e857e498fc7d。測試交付審查完成，缺失保持開啟，不刪除既有測試。
+會計維護批次 c540c9294 完成 HP01/QL01/DOC01；容量修正 371f31b294e2de07a4e36e83c00e2b0be68504d8 完成共用配號與財務版本號防溢位。新增自足 SQL fixture。既有測試交付問題僅審查，未逕行搬移或刪除。
 
 ## Completed Work
 
-- 十個會計命令拒絕已移除的university-lookup選項，仍使用既有唯一query與Legacy trace mode
-- HP01 parser caller與文法責任普查
-- 更新過時adapter/direct文件及舊lookup提案狀態
-- 測試交付審查：列出外部fixture相依、任務命名與dated replay反向依賴
+- HP01 parser責任與caller審查、QL01移除假lookup選項、DOC01現行direct Seed文件對齊
+- 共用allocator先驗負count、負current與checked整批末值，零筆不UPDATE
+- FinancialSituation checked serial在首次bulk前拒絕超界並回滾配號
+- 新增自建唯一local SQL DB測試，主表17欄/舊LOG全欄durable success及zero-bulk failure驗證
+- 檢查生成測試DB已全清除，剩餘0個；原始來源與歷史證據保留
 
 ## Recent Commits
 
+- `371f31b29 fix: 防止共用配號與財務查核版本號整數溢位`
+- `4523199ec docs: 更新會計維護批次與測試交付審查交接`
 - `c540c9294 fix: 收斂會計學校查詢選項並釐清解析器與現行架構`
 - `0d2a4cdfe docs: 更新財務查核欄位與混合交易驗收交接`
 - `50561b4ee fix: 補齊財務查核欄位約束與混合寫入交易驗證`
@@ -24,34 +27,34 @@ HP01/QL01/DOC01 已完成，commit c540c9294585a1678a4e4f9b74b1e857e498fc7d。�
 - `3369b247e docs: 補齊財務查核角色重構與驗收阻擋交接`
 - `f62516d31 refactor: 重整財務查核 Rules 與 Shape 並保留既有更新行為`
 - `a239d45fd docs: 補齊私校資本支出驗收的提交交接紀錄`
-- `95e692ac7 refactor: 重整私校資本支出階段並修正重複匯入配號`
-- `bd19bf131 docs: 補齊私校經常支出驗收的提交交接紀錄`
 
 ## Verification Summary
 
-Compiled red 100 failed/10 passed；green .NET 1852 passed/9 skipped/0 failed，Python 245 passed，build 0 diagnostics。Fresh Roslyn 0 diagnostics，266 bindings 不變（會計70）。FinancialSituation三來源22/21/100筆兩輪成功，JSON parity與更新前LOG一致；不是十張表冊全部重播。獨立審查PASS。
+容量 compiled red5fail/2pass；最終完整順序 .NET1859passed/0failed/9skipped，Python245passed；CLI及solution build0diagnostics。Fresh Roslyn0diagnostics、266bindings相同，獨立架構及最終review PASS。7新增測試全過；三財務來源22/21/100筆兩輪全欄及JSON parity通過。第一次fullsuite與replay reset相互干擾造成3舊fixture失敗，完整保留並於replay結束後重跑全suite成功。9skip為其他報表8SQL及formal lookup1，未設定連線。
 
 ## Retained Issues / Follow-up
 
-- FinancialSituation SerialKey與共用SYS_SEQ Int32容量防護待修
-- 測試fixture與dated replay依賴僅review，尚未重構
-- 未push；無正式DB寫入；既有dirty保留
+- 舊SQL tests仍固定SH01環境與依賴replay資料；FinancialSituation oracle依賴dated plan/reviews腳本，詳測試審查清單
+- 未在本容量批次重播其他報表真實來源；共用邊界SQL及完整.NET涵蓋本修正
+- 其他SQL8項與formal lookup1項skip明示；未push、正式DB零存取、原有dirty保留
 
 ## Governance Delta
 
-runtime 2.0；parser純表冊文法職責與現行direct Seed stages契約對齊。test及migration-batch-closeout維持red-first及獨立審查；coding依使用者逐批SOP啟用handoff，git facts未修改。
+Shared SYS_SEQ1.0、Financial persistence2.1.1 contract-first；test與migration-batch-closeout維持red-first與獨立gate，coding依逐批SOP啟用handoff並保留git facts。
 
 ## Evidence Refs
 
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/capacity-facts.json`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/maintenance-facts.json`
 
 ## File Refs
 
-- `plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md`
+- `plan/reviews/migration-batch-closeout/2026-10-02-accounting-capacity-review.md`
 - `plan/reviews/migration-batch-closeout/2026-10-02-test-delivery-review.md`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
+- `src/cli/tests/IPWeb.AccountingImport.IntegrationTests/LOCAL_SQL_TESTS.md`
 
 ## Command Refs
 
-- `test.py run --repo . --state-root /tmp/accounting-ql-green --type dotnet --solution src/cli/IPWeb.AccountingImport.slnx -- --no-restore`
-- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase maintenance --reset`
+- `test.py run --repo . --state-root /tmp/accounting-capacity-green-serial --verification-plan-file /tmp/accounting-capacity-green-plan.json`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py --phase capacity --reset`
