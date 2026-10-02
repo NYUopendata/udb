@@ -1,0 +1,31 @@
+schema: ipweb.contract.v1
+id: shared.sys_sequence
+kind: persistence_contract
+display_key: shared_sys_sequence
+metadata:
+  created_date: "2026-10-02"
+  version: "1.0.0"
+  status: implemented
+  changelog_ref: CHANGELOG.md
+bindings:
+  narrative_ref: narratives/shared-sys-sequence.md
+runtime:
+  interface: ISysSequenceService
+  implementation: DapperSysSequenceService
+  method: GetsysKey
+  domain: nonnegative_int32
+  storage: existing_bigint_not_widened_or_reinterpreted
+  count_negative: ArgumentOutOfRangeException_before_sql
+  missing_sequence: InvalidOperationException_including_zero_count
+  negative_current: InvalidOperationException_including_zero_count
+  end_value: checked_current_plus_count_before_allocation_or_update
+  capacity_failure: OverflowException_without_update
+  zero_count: empty_array_without_update_after_current_validation
+  format: uppercase_hex_left_pad_12
+  locks: preserve_UPDLOCK_ROWLOCK
+  transaction: caller_owned
+verification:
+  local_sql_opt_in: IPWEB_TEST_SQLSERVER_MASTER_CONNECTION
+  fixture: owned_unique_database_created_from_local_master_and_dropped_on_dispose
+  isolation: no_prior_replay_or_source_data_required
+  cases: [negative_count_before_sql, missing_zero, negative_current, zero_without_update, last_legal_key, overflow_one, overflow_two, unchanged_after_failure]

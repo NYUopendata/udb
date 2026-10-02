@@ -18,6 +18,8 @@ public sealed class DapperSysSequenceService : ISysSequenceService
 {
     public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+
         var nowValue = context.Connection.ExecuteScalar<int?>(
             """
             SELECT CAST(NOW_VALUE AS int)
@@ -31,6 +33,15 @@ public sealed class DapperSysSequenceService : ISysSequenceService
         {
             throw new InvalidOperationException($"SYS_SEQ '{seqId}' was not found.");
         }
+
+        if (nowValue.Value < 0)
+        {
+            throw new InvalidOperationException($"SYS_SEQ '{seqId}' has a negative current value.");
+        }
+
+        // Validate the entire range before allocating keys or issuing any UPDATE.
+        var endValue = checked(nowValue.Value + count);
+        if (count == 0) return [];
 
         var keys = new string[count];
         var current = nowValue.Value;
@@ -46,7 +57,7 @@ public sealed class DapperSysSequenceService : ISysSequenceService
             SET NOW_VALUE = @NowValue
             WHERE ID = @SeqId
             """,
-            new { SeqId = seqId, NowValue = current },
+            new { SeqId = seqId, NowValue = endValue },
             context.Transaction);
 
         return keys;

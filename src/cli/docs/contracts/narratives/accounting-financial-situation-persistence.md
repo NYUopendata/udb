@@ -1,15 +1,20 @@
 # Accounting Financial Situation Persistence Narrative
 
 Document metadata:
-- Version: 2.1.0
+- Version: 2.1.1
 - Status: implemented
 - Last updated: 2026-10-02
 - Contract binding: `../accounting-financial-situation-persistence.contract.yaml`
 - Changelog:
+  - 2.1.1 / 2026-10-02: Reject Int32 serial overflow before any bulk write.
   - 2.1.0 / 2026-10-02: Match documented schema and materialize all mixed writes before first bulk.
   - 2.0.1 / 2026-10-02: Preserve existing varchar TRX_DATE exactly in query projection and LOG snapshots.
   - 1.1.0 / 2026-04-24: Amended and implemented persistence bindings for existing-year update, LOG snapshot, and inserted-versus-updated result reporting.
   - 1.0.0 / 2026-04-24: Established and implemented report-specific persistence behavior for `ACCOUNTING_FINANCIAL_SITUATION`.
+
+## Version 2.1.1
+
+既有版本號遞增使用 checked Int32。2147483646 可更新為 2147483647，後者再更新必須失敗，不可繞回負值。所有更新版本號在第一次 bulk 前驗證；混合新增與更新若版本超界，已配置的 SYS_SEQ 也隨 transaction 回滾。查詢條件、原 serial 的 optimistic WHERE 與 LOG 原值均不變。真 SQL 測試使用自建唯一資料庫，成功以另開連線驗證 durable commit，失敗確認零 bulk 與完整狀態不變。
 
 ## Version 2.1.0
 

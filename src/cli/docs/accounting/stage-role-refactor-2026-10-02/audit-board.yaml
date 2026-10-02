@@ -16,6 +16,7 @@ counts:
 policy:
   historical_migration_status: unchanged
   whole_architecture_signoff: NOT_COMPLETE
+  open_followup: test_delivery_findings_require_separate_fixture_refactor
   production_operations: forbidden_in_this_batch
   previous_uncommitted_review_fixes: excluded
 batches:
@@ -74,17 +75,21 @@ batches:
         blocker: null
         materialization_evidence: financial-situation/materialization-facts.json
         date_projection_fix: financial-situation/date-fix-facts.json
-        retained: [existing_serial_int32_capacity]
+        retained: []
         tests: {dotnet_passed: 1722, dotnet_failed: 0, dotnet_skipped: 9, python_passed: 245}
         coe: ../../../../../Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md
     gate_policy: each_slice_requires_own_contract_qa_red_roslyn_green_schema_bootstrap_replay_reviews_commit_and_handoff
     review_ref: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-related-ratio-sop-preflight.md
-    deferred:
+    resolved_followups:
       - id: existing_serial_int32_capacity
+        status: VERIFIED
+        evidence: capacity-facts.json
         owner: accounting_persistence_maintainer
         condition: independent_contract_and_real_sql_boundary_red_before_fix
         scope: FinancialSituation_existing_unchecked_serial_increment
       - id: shared_allocator_int32_capacity
+        status: VERIFIED
+        evidence: capacity-facts.json
         owner: shared_cli_infrastructure_maintainer
         condition: independent_contract_and_real_sql_boundary_red_before_cross_importer_fix
         scope: DapperSysSequenceService_existing_unchecked_increment
@@ -113,3 +118,9 @@ batches:
     status: REVIEWED_FINDINGS_OPEN
     scope: task_environment_dependencies_in_long_term_regression_tests
     evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-test-delivery-review.md
+  - id: CAPACITY
+    status: VERIFIED
+    scope: shared_allocator_and_financial_serial_checked_int32
+    evidence: capacity-facts.json
+    tests: {dotnet_passed: 1859, dotnet_failed: 0, dotnet_skipped: 9, python_passed: 245}
+    acceptance: OWNED_SQL_BOUNDARIES_AND_THREE_FINANCIAL_SOURCE_TWO_RUNS_PASS

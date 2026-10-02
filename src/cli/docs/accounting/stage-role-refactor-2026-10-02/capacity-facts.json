@@ -1,0 +1,31 @@
+{
+  "schema": "ipweb.accounting.capacity_verification.v1",
+  "contracts": {"shared.sys_sequence":"1.0.0","accounting.financial_situation.persistence":"2.1.1"},
+  "red": {"passed":2,"failed":5,"skipped":0,"events":"/tmp/accounting-capacity-red/events/root/2026-10-02/events.json"},
+  "green": {"passed":1859,"failed":0,"skipped":9,"events":"/tmp/accounting-capacity-green-serial/events/root/2026-10-02/events.json","python_passed":245,"skip_reason":"Eight other report rollback SQL cases and one formal lookup connection are not configured."},
+  "discarded_run": {"events":"/tmp/accounting-capacity-green/events/root/2026-10-02/events.json","failed":3,"cause":"Old financial SQL fixtures shared the acceptance DB while replay reset it; reran full solution sequentially after replay."},
+  "architecture": {
+    "diagnostics":0,"types":1718,"methods_before":4653,"methods_after":4654,"calls_before":16625,"calls_after":16627,
+    "bindings":266,"bindings_identical":true,"accounting_bindings":70,
+    "before_sha256":"62339c9e0b4e586655408458f171d21864510ad8d70bd71f827b4eb329820c7e",
+    "after_sha256":"dc0353a069f5d8196a67039071e7147a3a0097eea9360f30a769ff50b3d98425",
+    "independent_gate":"PASS_before_green",
+    "new_calls":["ArgumentOutOfRangeException.ThrowIfNegative","InvalidOperationException constructor"]
+  },
+  "sql_boundaries": {"isolated_fixture":"generated_owned_database_on_explicit_local_master","new_tests_passed":7,"zero_count_no_update":true,"last_legal_key":"00007FFFFFFF","overflow_before_update":true,"negative_count_before_sql":true,"negative_current_rejected":true,"financial_overflow_zero_bulk":true,"allocated_sequence_rolled_back":true,"durable_mixed_success_full_main_and_log":true},
+  "source_replay": {
+    "phase":"capacity","source_tier":"A","reference":"existing_snapshot_not_new_live_capture","target_schema":"documented_ERD",
+    "local_facts":"src/cli/.local/accounting-sh01-financial-situation/capacity-facts.json",
+    "all_ordered_values_log_columns_json_parity_pass":true,
+    "runs":[
+      {"config":"accounting-public-financial-situation-113","source_rows":8,"expanded_rows":22,"source_sha256":"838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a","normalized_sha256":"ab95bad178870c3bca41449c1d60363b39706a29c2cc1501a27c3366e1f643b9","second_log":22,"sequence":22},
+      {"config":"accounting-public-financial-situation-114","source_rows":8,"expanded_rows":21,"source_sha256":"838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a","normalized_sha256":"d04850afab1bfd9314f45afe5c6e58608475aa96bc04ef7ce09802e7d5136627","second_log":21,"sequence":21},
+      {"config":"accounting-private-cpa-audit-114","source_rows":36,"expanded_rows":100,"source_sha256":"e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3","normalized_sha256":"d2e858f74476ac002e356d593a37059851dbb0b137811bb57b0e37f3c34b3682","second_log":100,"sequence":100}
+    ],
+    "scope_limit":"Other report real workbooks not replayed in this capacity batch; full .NET regressions and shared allocator SQL boundaries cover the common service."
+  },
+  "build": {"cli":"PASS","solution":"PASS","diagnostics":0,"solution_log":"/tmp/build-log-l4svynaw.json"},
+  "remaining_generated_test_databases":0,
+  "production_writes":false,
+  "remaining":"Existing task-coupled tests were reviewed, not refactored or removed."
+}

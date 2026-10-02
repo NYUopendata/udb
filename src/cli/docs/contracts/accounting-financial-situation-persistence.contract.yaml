@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_financial_situation_persistence
 metadata:
   created_date: "2026-04-24"
-  version: "2.1.0"
+  version: "2.1.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationpersistence
   changelog:
+    - version: "2.1.1"
+      date: "2026-10-02"
+      category: patch
+      change_set: reject_serial_int32_overflow_before_any_bulk
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-211
     - version: "2.1.0"
       date: "2026-10-02"
       category: minor
@@ -136,6 +141,8 @@ mapping:
     serial_key:
       source: existing_row
       operation: increment
+      arithmetic: checked_int32
+      overflow: reject_before_first_bulk_and_rollback_allocated_sequence
       target_column: FINANCIAL_SITUATION_SERIAL_KEY
     preserve_columns:
       - RPT_SEQ

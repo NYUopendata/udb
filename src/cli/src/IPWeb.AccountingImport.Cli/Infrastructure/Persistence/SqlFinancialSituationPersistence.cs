@@ -110,7 +110,7 @@ public sealed class SqlFinancialSituationPersistence(
             logDate);
 
     private static FinancialSituationDataModel ToUpdateDataModel(FinancialSituationExistingRecord existing, string? result, string? comment, string date)
-        => new(existing.RptSeq, existing.FinancialSituationKey, existing.SerialKey + 1,
+        => new(existing.RptSeq, existing.FinancialSituationKey, checked(existing.SerialKey + 1),
             existing.Year, existing.DataSource, existing.UniversityKey, existing.AuditRange,
             existing.Situation, existing.Factor, existing.Count, result, comment, existing.HaveData,
             existing.Active, date, existing.TrxUserKey, existing.TrxUserSerialKey);
