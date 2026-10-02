@@ -5,11 +5,10 @@
 
 ## Current State
 
-refactor/accounting；EF01 a01e3800a、RelatedRatio eab0f92ba已完成。PrivateAllIncomes實作/驗收完成，QA前兩輪PASS，待scoped最終review/commit，不開始下一張。
+refactor/accounting；EF01 a01e3800a、RelatedRatio eab0f92ba已完成；PrivateAllIncomes VERIFIED，程式與驗收commit 7bab1d788238cabbb247227fa178b831213b2e6d。SH01其餘三張未開始；整體accounting尚未完成。
 
 ## Next Recommended Actions
 
-- 先完成本批最後QA及commit，再更新commit reference
 - 下一張PrivateCurrentExpenditure／財2-7，先讀handoff/audit-board/SOP再獨立契約、red、架構、green、來源驗收
 
 ## Guardrails / Decisions to Preserve

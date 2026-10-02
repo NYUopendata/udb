@@ -5,7 +5,7 @@
 
 ## Summary
 
-SH01-PrivateAllIncomes 財2-6實作及來源驗收完成；Rules保留來源粒度，Shape展開八類收入，修正SQL重複匯入配號與schema約束，並依使用者核准恢復legacy ToEven。目前待最終scoped review與commit。
+SH01-PrivateAllIncomes 財2-6已完成，程式與驗收commit 7bab1d788238cabbb247227fa178b831213b2e6d。Rules保留來源粒度，Shape展開八類收入，修正SQL重複匯入配號與schema約束，並依使用者核准恢復legacy ToEven；完整SOP與三輪QA通過。
 
 ## Completed Work
 
@@ -13,10 +13,11 @@ SH01-PrivateAllIncomes 財2-6實作及來源驗收完成；Rules保留來源粒�
 - Rules/Shape來源粒度、八類TOTAL原值及ToEven修正
 - SQL同交易配號、完整materialization及15欄schema約束
 - 兩輪container DB逐值驗收與完整rows/SEQ rollback
-- 獨立architecture及QA前兩輪通過；待最終review與commit
+- 獨立architecture及三輪QA通過；本批scoped commit 7bab1d788，保留無關dirty，未push
 
 ## Recent Commits
 
+- `7bab1d788 refactor: 重整私校收入階段並修正配號與捨入`
 - `00306cdca docs: 補齊財務比率驗收的提交交接紀錄`
 - `eab0f92ba refactor: 重整財務比率階段並修正重複匯入配號`
 - `a01e3800a fix: 修正會計查詢階段的 Effect 宣告`
@@ -26,7 +27,6 @@ SH01-PrivateAllIncomes 財2-6實作及來源驗收完成；Rules保留來源粒�
 - `0254b0ee1 <feat>:(更新jason)</feat> (#317)`
 - `f1ed183ac 資訊查詢清單表格列高調整 (#320)`
 - `f37e256de feat: 完成技專校務評鑑第二週期匯入與正式切換治理 (#316)`
-- `ab022d227 feat: 新增校務評鑑 CLI 匯入 (#312)`
 
 ## Verification Summary
 

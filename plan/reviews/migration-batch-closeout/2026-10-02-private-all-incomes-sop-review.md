@@ -1,6 +1,6 @@
 # SH01 PrivateAllIncomes／財2-6
 
-狀態 VERIFIED／待scoped commit；使用者已明示同意恢復ToEven，實作／fullgreen／真實來源驗收與三輪QA完成。基線00306cdca；前slice已commit，依handoff選本張。其他既有dirty未stage。新.NET CLI範圍，不建置net4.8、不寫正式庫。下列Round1提案／待決文字保留歷史，最新決策以末節為準。
+狀態 VERIFIED；程式與驗收commit `7bab1d788238cabbb247227fa178b831213b2e6d`。使用者已明示同意恢復ToEven，實作／fullgreen／真實來源驗收與三輪QA完成。基線00306cdca；前slice已commit，依handoff選本張。其他既有dirty未stage。新.NET CLI範圍，不建置net4.8、不寫正式庫。下列Round1提案／待決文字保留歷史，最新決策以末節為準。
 
 ## 基線與根因
 
