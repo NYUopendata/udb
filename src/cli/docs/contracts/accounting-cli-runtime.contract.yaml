@@ -4,11 +4,16 @@ kind: cli_runtime_contract
 display_key: accounting_cli_runtime_environment
 metadata:
   created_date: "2026-04-24"
-  version: "1.2.1"
+  version: "1.2.2"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcliruntimeenvironment
   changelog:
+    - version: "1.2.2"
+      date: "2026-10-02"
+      category: patch
+      change_set: accounting_readonly_query_stage_effect_metadata
+      binding_ref: narratives/accounting-cli-runtime.md#version-122
     - version: "1.2.1"
       date: "2026-04-29"
       category: patch
@@ -156,6 +161,22 @@ pipeline_runtime:
     cli_outcome_shape: unchanged
     public_stage_trace_projection: succeeded_legacy_stages_only
     seed_step_trace_authority: internal_execution_status
+  effect_declaration:
+    scope: ten_active_accounting_pipelines
+    ReadSource: Effect
+    Validate: Pure
+    ApplyBusinessRules: Effect
+    ShapeTarget: Pure
+    PrepareWrite: Pure
+    Commit: Effect
+    ProjectResult: Pure
+    readonly_lookup: external_resource_dependency_is_effectful_even_without_writes
+    amendment_scope: metadata_only_no_query_business_or_orchestration_changes
+    parity_gate: full_stage_sources_identical_after_reverting_only_effect_annotation
+    structural_gate: fresh_semantic_compilation_and_unchanged_seventy_typed_bindings
+    runtime_gate: governance_attribute_not_consumed_by_execution_path
+    replay_policy: metadata_only_exemption_requires_identity_and_runtime_gate_evidence
+    excluded: [shape_role_refactor, helper_refactor, lookup_cli_options, database_acceptance]
   analyzer_policy:
     direct_stage_execute_rule: IPAC013
     stage_shape_rule: StageAttribute + sealed class + exactly one public Execute method

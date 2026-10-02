@@ -1,0 +1,56 @@
+schema: ipweb.accounting.stage_role_audit.v1
+base_revision: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
+branch: refactor/accounting
+scope: new_dotnet_cli_accounting_only
+authority:
+  sop: ../../shared-workbook-normalization/migration-sop.md
+  runtime_contract: ../../contracts/accounting-cli-runtime.contract.yaml
+  runtime_contract_version: 1.2.2
+  original_migration_board: ../../shared-workbook-normalization/migration-checklist.yaml
+counts:
+  pipelines: 10
+  stage_bindings: 70
+  historical_cli_done_sheets: 13
+  domain_decision_sheets: 1
+  support_only_sheets: 4
+policy:
+  historical_migration_status: unchanged
+  whole_architecture_signoff: NOT_COMPLETE
+  production_operations: forbidden_in_this_batch
+  previous_uncommitted_review_fixes: excluded
+batches:
+  - id: EF01
+    status: VERIFIED
+    scope: ten_readonly_query_stage_effect_annotations
+    excludes: runtime_logic_sql_shape_helper_options_and_persistence_changes
+    acceptance: compiled_red_then_metadata_identity_fresh_roslyn_and_cli_regression
+    verification:
+      red: {passed: 98, failed: 10, skipped: 0}
+      green_solution: {passed: 1621, failed: 0, skipped: 1}
+      skipped: formal_database_connection_test
+      build: PASS
+      semantic_errors: 0
+      bindings_unchanged: 70
+      runtime_source_identity_except_annotations: PASS
+      source_database_replay: NOT_RUN_METADATA_ONLY_EXEMPTION
+  - id: SH01
+    status: PENDING
+    pipelines: [RelatedRatio, PrivateAllIncomes, PrivateCurrentExpenditure, PrivateCapitalExpenditure, FinancialSituation]
+    scope: source_grain_rules_and_shape_owned_target_expansion
+    prerequisite: per_family_contract_qa_red_and_same_source_replay
+  - id: HP01
+    status: PENDING_REVIEW
+    scope: ten_report_private_parser_candidates
+    policy: review_callers_authority_and_necessity_before_changes_no_blanket_static_ban
+  - id: QL01
+    status: PENDING
+    scope: misleading_legacy_dapper_public_option
+    issue: ../../../../../external/issues/accounting-university-lookup-strategy-issue.md
+    policy: preserve_approved_current_old_school_predicates
+  - id: MT01
+    status: PENDING_EVIDENCE
+    scope: financial_situation_mixed_insert_log_materialization
+    acceptance: late_materialization_negative_and_joint_transaction_rollback
+  - id: DOC01
+    status: PENDING
+    scope: reconcile_historical_handoff_with_ten_direct_seed_pipelines

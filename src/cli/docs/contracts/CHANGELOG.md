@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.104.0
+- Version: 1.105.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.105.0 / 2026-10-02: Accounting runtime 1.2.2 declares ten readonly-query Rules stages Effect; metadata-only identity gate, no business or query changes.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
@@ -533,6 +534,12 @@ Change type: initial contract baseline.
 - 將 JSON 無資料庫副作用的驗收條件與 20 筆 MSSQL 等價性驗收條件連結至 `narratives/institutional-evaluation.md`；來源活頁簿與驗收證據尚待確認。
 
 ## accounting.cli_runtime.environment
+
+### 1.2.2 - 2026-10-02
+
+- 十條會計 Rules stage 的唯讀 QueryService 依賴宣告 Effect，其餘角色不變。
+- 僅 metadata 修正；要求十個 red、六十個 control、full-source identity 與 fresh semantic binding 比對。
+- 不改查詢、展列、Seed 接線、交易與 CLI 選項；Shape／helper 等重整另批，正式來源重播不升格。
 
 ### 1.2.0 - 2026-04-29
 

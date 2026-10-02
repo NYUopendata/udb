@@ -1,0 +1,191 @@
+{
+  "base_revision": "00bbda94f3c83bd6f77f4770cbfe08fec296f20f",
+  "branch": "refactor/accounting",
+  "semantic_errors": 0,
+  "accounting_pipelines": 10,
+  "stage_bindings": 70,
+  "bindings_and_calls_unchanged": true,
+  "executor_definitions": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.BalanceOfPaymentsSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceOfPaymentsSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.BalanceOfPaymentsSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.BalanceSheetSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceSheetSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.BalanceSheetSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.CashFlowsSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/CashFlowsSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.CashFlowsSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateAllIncomesSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateAllIncomesSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateAllIncomesSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCapitalExpenditureSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCapitalExpenditureSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCapitalExpenditureSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.TuitionsFeesIncomeSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TuitionsFeesIncomeSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.TuitionsFeesIncomeSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.WebAddressSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/WebAddressSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.WebAddressSeedPipeline.Definition"
+    }
+  ],
+  "sources": [
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceOfPaymentsPipelineStages.cs",
+      "before_sha256": "8f77cd49740c5b9479abf2998c6397c6d3dfd26b14e9d724ba65783d5dd5380c",
+      "after_sha256": "a5665d63924e6fc0d7654ccff71409a3208a305ddf512f1b7e9b83b07864dbcf",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceSheetPipelineStages.cs",
+      "before_sha256": "9bfe70b7583a1b44fee81db18b8bcf284aac3421a4201ac368c8373237dbec1e",
+      "after_sha256": "c0e263dbfc938ad6e5d5ba1410beecae025b52560d816e68230c3760e311bf5b",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PipelineStages.cs",
+      "before_sha256": "f45c4c1c0c53e85083c6d842217efa93c955144b245897e3e93d5cf0d9bd3093",
+      "after_sha256": "9455de35a83e0a615f707f63d69da0f196196b38f714424b6d266f8b9a36c5b7",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "before_sha256": "46a4d01d20d221b5b9f382a259778cd77d8dbf145623858963fc9c14fa9b903b",
+      "after_sha256": "4598bdfa8e82a2b173c3b9b847166eca5bf8937fe7ea6340fd6d3734725f7e67",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateAllIncomesPipelineStages.cs",
+      "before_sha256": "cb5337e863b6cd4ec709f0e62ec6e60a07f4c0fb9fed42578ba64433e38892cc",
+      "after_sha256": "cc42e11d9ee93cfc1e1474742e8520ead282293450519ae54ee6dff11b97c132",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCapitalExpenditurePipelineStages.cs",
+      "before_sha256": "34010b4766110e9257a6d8d78d2a6b5a5ab0cd22121042438753a165521ad2e0",
+      "after_sha256": "5059e018d688802055beda4cee9f9186a49dd734fe604a166fe0bb71753b517d",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "before_sha256": "57db434c01a7b390d2f6e665ea05556247376a7d05f828e61778c7b79f793c8c",
+      "after_sha256": "9e5d489a96e0353ceb907c6591b1c66f3d604ae704fe7e3b8d218a20504329ce",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "before_sha256": "a2361a4bc7634b074679898b8a9e858158eaf8781a37dde5fa222d324c854951",
+      "after_sha256": "440f0ba5ccc4408c37c9176817ddfe55486f33db4eb1102873ac8e4155229a4d",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TuitionsFeesIncomePipelineStages.cs",
+      "before_sha256": "153b8ebbeab51d9e1da3e9c21d1ec34b4391e597314518c95571b4ea7c5d42b9",
+      "after_sha256": "eff51a457a044d9108df85a75d29c5ea1ccd75d9255fecaf7cd32a1d6ad90d6e",
+      "identity_except_annotation": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/WebAddressPipelineStages.cs",
+      "before_sha256": "b156d984c7d0ff7faecf36186e06cda2ef08dd92e9ec9ea0d54d67929e54542f",
+      "after_sha256": "f663cb3a4c428b4c46a437843eef05f163d46c1bbdf9c36838204623efbd7136",
+      "identity_except_annotation": true
+    }
+  ],
+  "unrelated_runtime_excluded": [
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsImportException.cs"
+  ],
+  "raw_graph_sha256": {
+    "before": "779e591a021f3ae3a013d38d533f361f32bda128edb90898742b32e31fff9c57",
+    "after": "98249ccfca313a8358060f43a474aded50c43cc18a5b45049b240e89177a9f04"
+  },
+  "whole_role_helper_signoff": "NOT_COMPLETE",
+  "source_database_replay": "NOT_RUN"
+}

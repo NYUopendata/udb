@@ -67,7 +67,7 @@ public sealed class RelatedRatioValidateStage(AccountingSeedPipelineContext? con
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class RelatedRatioApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     AccountingSeedPipelineContext? context = null)

@@ -67,7 +67,7 @@ public sealed class PrivateAllIncomesValidateStage(AccountingSeedPipelineContext
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class PrivateAllIncomesApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     AccountingSeedPipelineContext? context = null)
