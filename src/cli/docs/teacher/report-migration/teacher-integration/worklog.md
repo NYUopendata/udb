@@ -5,7 +5,7 @@
 
 ## Summary
 
-教師 worktree 已盤點23個暫定表冊／51來源profile，首張教1-2依v1.0.5完成架構、完整green與真來源隔離SQL雙輪及rollback/retry。尚未commit；其餘22張未實作，正式reference未連線。
+教師 worktree 已盤點23個暫定表冊／51來源profile，首張教1-2依v1.0.5完成架構、完整green、真來源隔離SQL雙輪與rollback/retry，root最終PASS_WITH_DISCLOSED_LIMITS。本地commit 3c7c305ffa730646a185eb5dc86ad1a4f671f89c，未push；其餘22張未實作，正式reference未連線。
 
 ## Completed Work
 
@@ -18,6 +18,7 @@
 
 ## Recent Commits
 
+- `3c7c305ff feat: 完成教1-2教師整合匯入與隔離報表驗收`
 - `00bbda94f feat: 遷移學生表冊 CLI 並整合共用查詢、正規化與隔離驗收流程 (#323)`
 - `5721e8607 <feat>:(調整css路徑&更新單位)</feat> (#322)`
 - `32a9d31da 新增一覽表截圖工具 (#321)`
@@ -27,16 +28,15 @@
 - `ab022d227 feat: 新增校務評鑑 CLI 匯入 (#312)`
 - `e9326f370 [codex] 初始化治理 scaffold (#310)`
 - `df5332186 <feat>:(評1-3統計說明更新)</feat> (#313)`
-- `67414c6cf 後臺版面調整 (#308)`
 
 ## Verification Summary
 
-Unit1305、Functional205、Architecture37、Analyzer9、Integration本機64＋實際隔離Period1、Python223全PASS；freshRoslyn7bindings/0diagnostics。原始normalized987,666 cells、JSON22/SQL22、兩輪多層報表、schema/identity/null/collation/rollback/retry PASS。正式reference NOT_RUN，schema identity及school keys為明示offline模擬。
+Unit1305、Functional205、Architecture37、Analyzer9、Integration本機64＋實際隔離Period1、Python227全PASS；freshRoslyn7bindings/0diagnostics。原始normalized987,666 cells、JSON22/SQL22、兩輪多層報表、schema/identity/null/collation/rollback/retry PASS。root獨立live readonly SQL與oracle3tests亦PASS。10指定案例隔離remediation RED經root審後GREEN10/10，原tests bytes不變。66file exact scope及cachedcheck PASS，無active hook，freshbuild0diagnostics。正式reference NOT_RUN，schema identity及school keys為明示offline模擬。
 
 ## Retained Issues / Follow-up
 
-- 最終獨立review與commit尚未完成。
 - 其他22教師表冊須逐張SOP，不因共源target完成而標DONE。
+- 10例NotImplemented stub歷史RED缺口保留，不以remediation追認原test-first合規。
 - 第一輪CLI stdout未保留，已透過不重匯的唯讀recovery核對全欄；receipt明載。
 - FreeTDS CP950解碼需SQL nvarchar投影，未變更資料庫來源內容。
 

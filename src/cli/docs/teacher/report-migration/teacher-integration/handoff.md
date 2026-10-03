@@ -5,13 +5,13 @@
 
 ## Current State
 
-refactor/teacher首張教1-2隔離驗收PASS，所有變更仍未commit，待root最終review。
+refactor/teacher首張教1-2已經root final review並本地commit 3c7c305ffa730646a185eb5dc86ad1a4f671f89c，未push；正式reference NOT_RUN。
 
 ## Next Recommended Actions
 
-- root審查隔離receipts、測試與runtime邊界。
-- 只有review通過並確認後才scoped commit；不可push。
-- 教1-3另立derived contract/oracle，不再匯入共享raw一次；逐張SOP。
+- 下一張固定教1-3，先查其來源profile及report view/consumer。
+- 另立derived contract/oracle及QA後逐張SOP，不再匯入共享raw一次。
+- 新Behavior RED gate須build/discovery/指定tests assertions/logs/TRX及review；不以NotImplemented stub代替。
 
 ## Guardrails / Decisions to Preserve
 
@@ -27,7 +27,7 @@ _(none)_
 
 ## Open Questions
 
-- 等待最終獨立review裁決與commit gate。
+_(none)_
 
 ## Evidence Refs
 

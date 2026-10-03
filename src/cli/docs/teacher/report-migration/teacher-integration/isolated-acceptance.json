@@ -2,7 +2,7 @@
   "schema": "ipweb.teacher.isolated-acceptance.v1",
   "report": "教1-2",
   "contractVersion": "1.0.5",
-  "status": "PASS_AWAITING_INDEPENDENT_REVIEW",
+  "status": "ROOT_INDEPENDENT_REVIEW_PASS_WITH_DISCLOSED_LIMITS",
   "formalReference": "NOT_RUN",
   "database": "IPWEB_TEACHER_ACCEPTANCE_20261003",
   "container": "udb-acceptance-teacher-20261003",

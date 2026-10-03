@@ -1,6 +1,6 @@
 # 教1-2 初次實作架構審查
 
-狀態：root r4/r5 架構複審 PASS_WITH_CONDITIONS，完整本機 green 及隔離 SQL 雙輪／rollback／retry 已通過；最終獨立 review 與 commit 尚未完成，不是 CLI_DONE。
+狀態：root 最終獨立 review PASS_WITH_DISCLOSED_LIMITS；本地commit `3c7c305ffa730646a185eb5dc86ad1a4f671f89c`，CLI_DONE（隔離），formal reference未驗。歷史初次fill記錄僅作追溯。
 
 使用者已明確批准：納入三項 canonical 職級轉換並驗證報表結果，限定本次匯入，不更新歷史資料。Root r4 複審為 PASS_WITH_CONDITIONS：七 bindings／shared support／Period 技術投影通過。Root 另審核 bundle manifest `26b63befcc703cca96c47b4769ede52874cd9657afa70ff59ac65c1ae7845f6e` 後批准建立專屬隔離 DB；schema gate 與真 SQL Dapper Period 已 PASS。正式 reference 仍 NOT_RUN。
 

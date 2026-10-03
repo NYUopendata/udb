@@ -1,6 +1,6 @@
 # 教1-2 十個 RED 案例 stub 證據補救
 
-狀態：root 核准 remediation RED 後，同10個原測試已 GREEN；待最終 closeout review。不得視為原始 test-first 已符合新增門檻。
+狀態：root 核准 remediation RED 後，同10個原測試已 GREEN；最終 closeout PASS_WITH_DISCLOSED_LIMITS、本地commit `3c7c305ffa`。不得視為原始 test-first 已符合新增門檻。
 
 ## 範圍與根因
 

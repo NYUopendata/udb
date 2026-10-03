@@ -2,7 +2,8 @@
   "schema": "ipweb.teacher.verification-progress.v1",
   "report": "教1-2",
   "contractVersion": "1.0.5",
-  "status": "OFFLINE_ACCEPTANCE_PASS_AWAITING_FINAL_REVIEW",
+  "status": "CLI_DONE_ISOLATED_FORMAL_REFERENCE_NOT_RUN",
+  "implementationCommit": "3c7c305ffa730646a185eb5dc86ad1a4f671f89c",
   "dotnet": {
     "UnitTests": {"passed": 1305, "failed": 0},
     "FunctionalTests": {"passed": 205, "failed": 0},
@@ -12,12 +13,12 @@
   },
   "python": {"passed": 227, "failed": 0, "environment": "Agent venv pytest with existing user-local openpyxl via explicit PYTHONPATH", "reproduction": "src/cli/tests/python/requirements-dev.txt"},
   "behaviorRedRemediation": {"historicalSequenceGap": true, "specifiedCases": 10, "redAssertions": 10, "greenPassed": 10, "testsUnchanged": true, "rootRedReview": "PASS", "evidence": "red-remediation-evidence.json"},
-  "rootIndependentReview": {"liveReadonlyDatabaseReceiptParity": "PASS_WITH_DISCLOSED_LIMITS", "pureOracleTests": "3/3_PASS", "finalGate": "PENDING"},
+  "rootIndependentReview": {"liveReadonlyDatabaseReceiptParity": "PASS_WITH_DISCLOSED_LIMITS", "pureOracleTests": "3/3_PASS", "finalGate": "PASS_WITH_DISCLOSED_LIMITS"},
   "roslyn": {"compilationErrors": 0, "teacherStageBindings": 7, "snapshot": "architecture-observed.json"},
   "source": {"dataRows": 58098, "lexicalCells": 987666, "lexicalParity": "PASS", "reportNumericCells": 9996, "reportSourceParity": "PASS"},
   "sql": {"status": "PASS_ISOLATED_SIMULATED_REFERENCE", "receipt": "isolated-acceptance.json", "firstRows": 58098, "secondTotalRows": 116196, "preservedSentinels": 1, "rollbackCases": 4, "retryRows": 2, "finalRows": 116199, "finalBusinessSequence": 116198},
   "formalReference": "NOT_RUN",
-  "pending": ["finalReview", "commit", "postCommitWorklogHandoffRefresh"],
-  "worklogHandoff": {"status": "PRECOMMIT_REVIEW_STATE_RENDERED", "sharedLineage": "757424e1bd32eae750ac111bf6dfa5833e599e1eb9117447cd99865861f2c98e", "worklog": "worklog.md", "handoff": "handoff.md"},
+  "pending": [],
+  "worklogHandoff": {"status": "POSTCOMMIT_RENDERED", "sharedLineage": "07eecc06f36f26a1960effc7d976c2e8e7f4ee0c6d51405fcaa14f84da56e234", "worklog": "worklog.md", "handoff": "handoff.md"},
   "limits": ["formalReference NOT_RUN", "simulated school/period identities", "IDENTITY7001_7 and CP950 collation explicit offline overlays", "first CLI stdout not retained; first receipt is read-only recovery after Unicode reader correction", "remaining22TeacherReportsNotImplemented"]
 }

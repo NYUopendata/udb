@@ -1,6 +1,6 @@
 # 教職整合明細 QA 與預期架構
 
-狀態：root mapping／QA 與 fresh Roslyn 架構已審；正式 contract v1.0.5，首張教1-2完整本機 green、隔離 SQL 雙輪全欄／報表與 rollback／retry 通過。最終 review／commit 依 verification-progress.json 更新，尚未 CLI_DONE。
+狀態：正式 contract v1.0.5，root最終PASS_WITH_DISCLOSED_LIMITS，本地commit `3c7c305ffa`。CLI_DONE（隔離），formal reference未驗；10例歷史RED stub缺口及已審補救見red-remediation-evidence.json，不追認原test-first時序。
 
 ## 預期結構
 
