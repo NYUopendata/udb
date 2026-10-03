@@ -2,6 +2,34 @@
 from collections import Counter
 
 
+def appointment_totals(rows):
+    """Project locked raw detail to teacher 1-3 numeric fields; no SQL joins."""
+    ranks = {"教授": "PROFESSOR", "副教授": "ASSOCIATE_PROFESSOR",
+             "助理教授": "ASSISTANT_PROFESSOR", "講師": "LECTURER"}
+    kinds = {"一般教師": "", "專案教學人員": "PROJECT_",
+             "專業技術人員": "TECHNOLOGY_", "專業技術教師": "TECHNOLOGY_"}
+    other = {"教官", "護理教師", "護理臨床指導教師", "運動教練", "助教"}
+    fields = [prefix + rank for prefix in ("", "PROJECT_", "TECHNOLOGY_") for rank in ranks.values()]
+    result = {}
+    for row in rows:
+        if len(row) != 17:
+            raise ValueError("Expected exact 17-column raw detail")
+        if row[7] != "專任":
+            continue
+        if row[10] not in ("編制內", "編制外"):
+            raise ValueError("Locked source oracle requires an explicit appointment")
+        key = (row[0], row[3].rjust(4, "0"), "In" if row[10] == "編制內" else "Out")
+        output = result.setdefault(key, dict.fromkeys(["TOTAL", *fields, "OTHER"], 0))
+        count = int(row[16])
+        if row[14] in other:
+            output["OTHER"] += count
+        elif row[13] in kinds and row[14] in ranks:
+            output[kinds[row[13]] + ranks[row[14]]] += count
+    for output in result.values():
+        output["TOTAL"] = sum(output[field] for field in [*fields, "OTHER"])
+    return result
+
+
 def detail_buckets(rows):
     result = Counter()
     for row in rows:
