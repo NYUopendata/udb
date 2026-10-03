@@ -4,11 +4,16 @@ kind: preprocessing_contract
 display_key: accounting_excel_normalization_preprocessor
 metadata:
   created_date: "2026-04-23"
-  version: "3.0.0"
+  version: "3.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingexcel_normalizationpreprocessor
   changelog:
+    - version: "3.1.0"
+      date: "2026-10-03"
+      category: additive_profile
+      change_set: research_schema_dispatch_only
+      binding_ref: narratives/accounting-preprocessor.md#research-profile
     - version: "3.0.0"
       date: "2026-04-23"
       category: breaking_format
@@ -66,6 +71,15 @@ command:
       value_type: directory_path
       repository_policy: external_artifact_only
 inputs:
+  additional_profiles:
+    research:
+      config_schema: ipweb.research.normalization-config.v1
+      batch_schema: ipweb.research.normalization-batch-result.v1
+      manifest_schema: ipweb.research.normalized-sheet.v1
+      validation_schema: ipweb.research.normalization-validation.v1
+      algorithm_change: none
+      entrypoint: src/cli/tools/excel/normalize_excel.py
+      config_ref: src/cli/config/research-normalization.headers.json
   source:
     type: xlsx
     mutation: forbidden

@@ -1,0 +1,39 @@
+# 研究類表冊遷移盤點
+
+進度權威為 [research-migration-checklist.yaml](research-migration-checklist.yaml)。來源索引為 [source-inventory.json](source-inventory.json)，逐檔保留相對路徑、SHA-256、工作表尺寸及首列，原檔未修改。基底為 `00bbda94f3c83bd6f77f4770cbfe08fec296f20f`，分支 `refactor/research`。
+
+## 盤點結果
+
+統一 registry 有 **7 個暫定表冊身分、17 個提供單位／表冊關係**；不是 17 張獨立表冊。檔案盤點有 134 份可讀 XLSX、131 個不同 SHA-256，其中 108 份具研1至研7檔名、26 份彙總 workbook。尺寸是 worksheet metadata，不等於核實的有效資料列數；首列也不一定是完整 header block。
+
+| 順序 | 表冊 | 個別檔案數 | Legacy / target | 現況 |
+| --- | --- | ---: | --- | --- |
+| 1 | 研1 各類計畫經費 | 20 | FrmSirdIndustryCooperativeResearchProject / SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT | v1.2 實作／green／三来源離線SQL驗收通過；最終review待完成 |
+| 2 | 研2 產學合作計畫經費 | 1 | 同表 derived view 候選 | 唯一具名檔標示已刪除；不可直接獨立建 importer |
+| 3 | 研3 專利、新品種、授權 | 17 | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | CLI_PENDING |
+| 4 | 研4 智慧財產權運用金額 | 18 | FrmSirdIntellectualProperty / SIRD_INTELLECTUAL_PROPERTY_STATISTICS | CLI_PENDING |
+| 5 | 研5 教師學術研究資助 | 21 | FrmSirdTeacherResearchSponsor / SIRD_TEACHER_RESEARCH_SPONSOR | CLI_PENDING |
+| 6 | 研6 衍生企業 | 17 | FrmSirdSpinOutAndCooperativeInfo / info + employees，category 1 | CLI_PENDING |
+| 7 | 研7 合作企業新事業部門 | 14 | 同主明細表，category 2 | CLI_PENDING |
+
+研1／研2有高教、技專、技職司及教育部已刪除標記等不同 profile；其餘保持高教／技專來源分立，不能因 table 相同便混作同一次匯入。其他 legacy Research 目錄中的教師活動、交流、研討會等入口尚未綁定這七個 registry identity；不因這次清單未列就宣稱已排除或完成。
+
+## 第一張：研1
+
+Legacy form、file mapping、domain `ResearchProject` 與 plan-work 高教／技專 SQL 均指向同一 raw table。四個識別欄為年度、學校代碼、學校名稱、代表單位，另有十二個金額欄；一來源列固定展開十二列，包括實際持久化的全校總經費 T/N。
+
+11410 高教第一次為 15 欄、缺代表單位；第二次與第三次為 16 欄，各 85 資料列，內容不相同。技專第三次為 16 欄、74 資料列。可先使用符合既有 mapping 的三份獨立 profile 驗收；這是測試語料選擇，不是認定某次為正式最終版本。不得補造舊版缺失代表單位。
+
+| 候選 profile | SHA-256 |
+| --- | --- |
+| HEDB 113／11410 第二次 | c8c59088c52a42e74c0e35b4c97e0f64e43f72817b9581e8ebdf335f47dc1641 |
+| HEDB 113／11410 第三次 | 1d18d13b1c4db67a38e49d983b0a6c04a5720247e60293e5a55734f0fc352347 |
+| TVEDB 113／11410 第三次 | d02aa7833bf46d9cfd8e7d3a085c149be360b4bc63ed84af5501dc8239cedf31 |
+
+詳細規則、guardrail、root-cause matrix 與 QA 見 [research-1-design-review.md](research-1-design-review.md)。已完成 contract／QA、Red、runtime、fresh Roslyn 與 root 附條件架構審查；完整 green 為 .NET 1,597 passed／1 formal-reference skipped、Python 245 passed、CLI build 0 diagnostics。三來源逐格／JSON15欄／隔離SQL雙輪／rollback＋retry通過，見 [research-1-acceptance.md](research-1-acceptance.md)。正式參照 NOT_RUN；最終獨立review、commit與worklog/handoff未完成，不能宣告整類migration完成。
+
+## SOP 與環境界線
+
+本 worktree 為 SOP 1.19.0；另已讀會計分支 1.20.0，採其 identity 修正守則：RPT_SEQ 若為 DB identity，應由 DB 產生，不得從 SYS_SEQ 業務 key 反算。現有 ERD DDL 未列 IDENTITY，須在 schema gate 列出離線 overlay 假設，不冒稱正式 metadata。沒有把會計分支 merge 或 cherry-pick 進來。
+
+三類工作共用主機，研究驗收必須使用專屬 DB／輸出，建立前先協調。歷史 SQL 含 DELETE／UPDATE，仅作唯讀證據，未執行。來源 `/home/cys/external/plan-work` 唯讀；`.venv` 與 `~$` 鎖檔排除。
