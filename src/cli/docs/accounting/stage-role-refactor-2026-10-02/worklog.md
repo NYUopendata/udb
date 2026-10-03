@@ -5,18 +5,21 @@
 
 ## Summary
 
-299ddc737da3349f4d09ed8662871c07e3c29a8f 完成會計離線 identity 雙模式來源驗證。使用者已明示離線作業，取代先前等待正式DB/VPN的計畫。本批不改CLI runtime，兩種LOG設定各13來源的JSON／兩輪SQL及公私網址同表全部通過。
+7a46b20f3aef131caf4411863eacf84ca57426df 已完成四個展開 writer 多餘配號清理、九個追加式永久驗收器及四組 identity SQL fixtures。保留 SYS_SEQ 真正業務配號與容量防護。本批只做離線本機驗證，沒有 push 或正式資料庫存取。
 
 ## Completed Work
 
-- 以repo ERD建立10個主表identity(101,3)，Financial LOG分別nonidentity與identity(1001,7)，所有假設明示且不覆寫正式ERD
-- 新建localhost14343與14344隔離container，保留舊錯誤fixture與所有失敗證據
-- 兩模式各13profiles的JSON、SQL兩輪及公私網址不reset連續匯入全部通過，identity與SYS_SEQ分別核對
-- Financial三份來源22／21／100列，在兩LOG模式都通過update／舊快照核對
-- 更新board／COE與可追溯facts，撤銷正式連線作為離線工作的blocker，維持整體NOT_COMPLETE
+- 四個 writer 移除 key-minus-one，保留 DataTable placeholder；不改來源展開、學校查詢、百分比或業務 key
+- 九個追加式 verifier CLI 必填獨立identity第一值與正增量；source API無identity參數仍為批內ordinal
+- Web年度字串加總改 exact Decimal、SQL decimal保留五位；SQLCMDPASSWORD以環境傳遞並使用-b
+- 四個case-owned SQL fixtures改為IDENTITY(101,3)，使用測試專用業務key UNIQUE注入bulk failure，驗證rows／SYS_SEQ回滾與兩輪原列完整保持
+- 兩模式13來源重播不再由任務wrapper補RPT_SEQ或YEAR；20次直接standalone驗收通過
+- 更新contracts3.0、identity acceptance1.0、SOP、board、COE與facts；本批追加式範圍完成，整體仍NOT_COMPLETE
 
 ## Recent Commits
 
+- `7a46b20f3 fix: 分離會計資料庫自增序號與業務配號驗收`
+- `39aedf080 docs: 更新會計離線驗證結果與後續修正交接`
 - `299ddc737 test: 完成會計離線 identity 雙模式來源驗證`
 - `3f8732c90 docs: 更正 identity 修復交接並保留正式 schema 連線待辦`
 - `520aaea3c fix: 保留 ERD 自動遞增 metadata 並更正會計驗收歸因`
@@ -25,40 +28,37 @@
 - `33fc490c6 docs: 更新會計測試隔離交接與全來源驗收待辦`
 - `f23e73101 refactor: 隔離會計 SQL 測試環境並抽出可重用驗收 oracle`
 - `6f196ee27 docs: 更新容量修正與測試交付待辦交接`
-- `371f31b29 fix: 防止共用配號與財務查核版本號整數溢位`
-- `4523199ec docs: 更新會計維護批次與測試交付審查交接`
 
 ## Verification Summary
 
-Build PASS，0 errors、98 warning entries（49 unique，既有測試nullable警告）；.NET1873passed／0failed／1formal lookup skipped，Python246passed。兩個新core operation容器各18表，11target/LOG完整重建schema核對通過。每模式13份JSON逐值與兩輪SQL逐值／加總通過；sharedWeb150列、SYS_SEQ37→187。四份原始Excel hash不變。獨立contract／QA／postfill／final review PASS。
+Roslyn1718 types、四個ReportSequence helper刪除、266 bindings完全不變、0 diagnostics；新版.NET solution build PASS。完整.NET1872通過／0失敗／1正式lookup略過，Python326通過。兩LOG模式各13份JSON／兩輪SQL及共享Web150列全通過；九個standalone entrypoints各模式10來源直接PASS；原始四Excel hash不變。
 
 ## Retained Issues / Follow-up
 
-- 四個展開writer的allocated-key衍生RPT_SEQ多餘邏輯尚未清理，須獨立SOP批次
-- 長期identity-aware SQL fixtures／source oracles尚待修正，含standalone Web年度字串加總；本批wrapper不是永久修復
-- 新identity fixture的交易失敗注入尚未執行；原17個SQL測試通過不可當成新identity rollback證明
-- 網址表identity由EDMX支持，其他主表identity與全部seed/increment為明示離線假設；LOG兩模式通過不是辨識正式設定
-- 尚需追蹤名單維持DOMAIN_DECISION，非13份已完成CLI範圍
+- FinancialSituation專用長期verifier與mixed insert/update/LOG identity rollback fixture仍待獨立SOP批次；三來源雙LOG重播通過不取代永久測試修正
+- 正式identity metadata未重新取得；主表(101,3)、LOG兩模式是明示離線假設，不能宣稱正式schema等價
+- 尚需追蹤名單仍DOMAIN_DECISION，不在13份已實作CLI來源內
 
 ## Governance Delta
 
-erd-maintain只用於離線schema證據判讀，不執行正式連線。migration-batch-closeout獨立review先修正驗收器Path與LOG排序假設；test/build依序執行。coding以同lineage刷新worklog/handoff。任務腳本保留plan/reviews，不放入長期測試。
+contract／QA先於red與fill，post-fill Roslyn獨立review PASS後完整green，final review PASS。migration-batch-closeout限47檔提交、保留其他dirty。coding以同lineage更新worklog與handoff。SOP1.20更正identity／SYS_SEQ守則，撤回nonidentity fixture錯誤缺陷歸因。
 
 ## Evidence Refs
 
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/identity-cleanup-facts.json`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/offline-acceptance-facts.json`
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/full-source-facts.json`
 
 ## File Refs
 
-- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-contract.md`
-- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-prepare.py`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
+- `src/cli/docs/contracts/accounting-identity-acceptance.contract.yaml`
+- `src/cli/tools/README.md`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-identity-cleanup-review.md`
 - `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py`
-- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-review.md`
 - `Docs/COE/2026-10-02-accounting-append-rpt-seq-collision.md`
 
 ## Command Refs
 
-- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode plain --phase first --reset`
-- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode identity --phase first --reset`
-- `test.py run --repo . --state-root /tmp/accounting-offline-dotnet --verification-plan-file /tmp/accounting-isolation-green-plan.json`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode plain --phase cleanup --reset`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode identity --phase cleanup --reset`
+- `test.py run --repo . --state-root /tmp/accounting-cleanup-dotnet-green --verification-plan-file /tmp/accounting-isolation-green-plan.json`
