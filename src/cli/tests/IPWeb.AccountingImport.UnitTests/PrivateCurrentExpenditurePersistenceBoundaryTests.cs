@@ -7,29 +7,18 @@ namespace IPWeb.AccountingImport.UnitTests;
 
 public sealed class PrivateCurrentExpenditurePersistenceBoundaryTests
 {
-    /// <summary>C08/C09：SQL 序號來自已配置 key，並驗證 adapter 的 Int32 上界。</summary>
+    /// <summary>DB identity 與業務配號分離；materialization 只保留批內 placeholder。</summary>
     [Theory]
-    [InlineData("000000000065", 100)]
-    [InlineData("000080000000", int.MaxValue)]
-    public void Sql_sequence_uses_allocated_key_minus_one(string key, int expected)
+    [InlineData("000000000065")]
+    [InlineData("00007FFFFFFF")]
+    [InlineData("000000001234")]
+    public void Sql_placeholder_does_not_derive_from_business_key(string key)
     {
         var db = new Context();
-        new SqlPrivateCurrentExpenditurePersistence(new Factory(db), new Keys([key], db)).Commit(Plan("KEY"), Request);
-        Assert.Equal(expected, db.Table!.Rows[0]["RPT_SEQ"]);
+        new SqlPrivateCurrentExpenditurePersistence(new Factory(db), new Keys([key])).Commit(Plan("KEY"), Request);
+        Assert.Equal(42, db.Table!.Rows[0]["RPT_SEQ"]);
+        Assert.Equal(key, db.Table.Rows[0]["CURRENT_EXPENDITURE_KEY"]);
         Assert.True(db.Committed);
-    }
-
-    /// <summary>C09：無法表示的配置序號不能進入 bulk 或 commit。</summary>
-    [Theory]
-    [InlineData("000080000001")]
-    [InlineData("000000000000")]
-    public void Invalid_sequence_fails_before_bulk(string key)
-    {
-        var db = new Context();
-        Assert.ThrowsAny<Exception>(() => new SqlPrivateCurrentExpenditurePersistence(new Factory(db), new Keys([key], db)).Commit(Plan("KEY"), Request));
-        Assert.Null(db.Table);
-        Assert.False(db.Committed);
-        Assert.True(db.Disposed);
     }
 
     /// <summary>C10：十五欄不可為 NULL，字串容量符合文件化 SQL schema。</summary>
@@ -61,10 +50,10 @@ public sealed class PrivateCurrentExpenditurePersistenceBoundaryTests
     }
 
     [Fact]
-    public void Late_invalid_sequence_prevents_bulk_and_commit()
+    public void Late_oversized_business_key_prevents_bulk_and_commit()
     {
         var db = new Context();
-        Assert.ThrowsAny<Exception>(() => new SqlPrivateCurrentExpenditurePersistence(new Factory(db), new Keys(["000000000001", "000080000001"], db))
+        Assert.ThrowsAny<Exception>(() => new SqlPrivateCurrentExpenditurePersistence(new Factory(db), new Keys(["000000000001", "0000000000001"], db))
             .Commit(Plan("KEY", "KEY"), Request));
         Assert.Null(db.Table);
         Assert.False(db.Committed);
@@ -81,7 +70,7 @@ public sealed class PrivateCurrentExpenditurePersistenceBoundaryTests
 
     private static readonly ImportRequest Request = new("input.xlsx","財2-7",false,"json",null,ReportPersistenceTarget.Mssql);
     private static PrivateCurrentExpenditureWritePlan Plan(params string[] keys) => new("ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE",false,"Legacy",
-        keys.Select((key,i) => new PrivateCurrentExpenditureWritePlanRow(i,"temporary",1,113,"SY","ACCOUNTING",key,"PERSONNEL",1m,2m,"Y","N","Robot",1)).ToArray());
+        keys.Select((key,i) => new PrivateCurrentExpenditureWritePlanRow(i + 42,"temporary",1,113,"SY","ACCOUNTING",key,"PERSONNEL",1m,2m,"Y","N","Robot",1)).ToArray());
     private sealed class Keys(string[] keys, IAccountingDbContext? expected = null) : ISysSequenceService
     {
         public string[] GetsysKey(IAccountingDbContext context, string id, int count)

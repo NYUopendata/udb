@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.113.0
+- Version: 1.114.0
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-03
 - Changelog:
+  - 1.114.0 / 2026-10-03: Accounting identity-acceptance1.0 and four persistence3.0 restore database-owned identity, independent source oracles and identity-backed rollback fixtures; formal schema equivalence remains unclaimed.
   - 1.113.0 / 2026-10-02: Accounting test-delivery1.0 requires case-owned SQL fixtures, durable mixed commit and reusable source oracle without task dependencies.
   - 1.112.1 / 2026-10-02: Declare shared SYS_SEQ Int32 capacity and financial-situation serial overflow guards before implementation.
   - 1.112.0 / 2026-10-02: Runtime2.0 removes accounting lookup selector; cash-flow5.0 and tuition2.0 synchronize CLI options, direct Seed and report parser authority.
@@ -612,6 +613,11 @@ Change type: initial contract baseline.
 
 ## accounting.private_all_incomes.persistence
 
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
 ### 2.0.0 / 2026-10-02
 
 - Same-transaction allocated key minus one checked SQL RPT_SEQ, schema-constrained full materialization, two-run source parity and real rollback.
@@ -662,6 +668,11 @@ Change type: initial contract baseline.
 
 ## accounting.private_current_expenditure.persistence
 
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
 ### 2.0.0 - 2026-10-02
 
 Change type: major, proposed before red-first.
@@ -708,6 +719,11 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
 
 ## accounting.private_capital_expenditure.persistence
+
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
 
 - 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
 
@@ -871,6 +887,11 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-related-ratio.md`.
 
 ## accounting.related_ratio.persistence
+
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
 
 ### 2.0.0 - 2026-10-02
 

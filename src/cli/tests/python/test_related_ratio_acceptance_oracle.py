@@ -1,4 +1,4 @@
-"""RelatedRatio persistence 2.0 oracle: nonzero starting allocation and exact decimal scale."""
+"""RelatedRatio persistence 3.0 oracle: nonzero starting allocation and exact decimal scale."""
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/acceptance')
 import verify_related_ratio_mssql_acceptance as oracle
 
 
-def test_nonzero_start_offsets_both_sql_sequence_and_key(tmp_path):
+def test_nonzero_start_is_independent_of_identity(tmp_path):
     path = tmp_path / '公立學校-會計處-財1-5.xlsx'
     book = Workbook()
     sheet = book.active
@@ -18,8 +18,8 @@ def test_nonzero_start_offsets_both_sql_sequence_and_key(tmp_path):
                   '速動比率(%)', '營運活動淨現金流量占流動負債比率(%)'])
     sheet.append(['113', '0007', '1.25', '2.5', '3.75', '4'])
     book.save(path)
-    rows = oracle.read_expected_rows(path, '財1-5', 184)
-    assert [row.values['RPT_SEQ'] for row in rows] == [Decimal(i) for i in range(184, 188)]
+    rows = oracle.read_expected_rows(path, '財1-5', 184, expected_first_rpt_seq=101, expected_rpt_seq_increment=3)
+    assert [row.values['RPT_SEQ'] for row in rows] == [Decimal(101+3*i) for i in range(4)]
     assert [row.values['RELATED_RATIO_KEY'] for row in rows] == [f'{i:012X}' for i in range(185, 189)]
 
 

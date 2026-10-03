@@ -156,17 +156,21 @@ def main():
             assert first_result['success']
             if modname:
                 def compare(wanted,sourcecount,actual,sequence):
-                    # The legacy Web oracle returns YEAR as str but sums it as Decimal.
-                    # Preserve its value; this transport correction is not a new business oracle.
-                    for row in wanted:
-                        for column in verifier.NUMERIC_COLUMNS:
-                            row.values[column]=Decimal(str(row.values[column]))
                     db_rows=[{k:str(v) if v is not None else 'NULL' for k,v in row.items()} for row in actual]
                     params=[wanted]+([sourcecount] if isinstance(raw_expected,tuple) else [])+[db_rows,lookup,0,sequence]
                     return verifier.compare(*params)
-                for i,row in enumerate(expected): row.values['RPT_SEQ']=Decimal(101+3*i)
+                sql_source=verifier.read_expected_rows(path,sheet,0,expected_first_rpt_seq=101,expected_rpt_seq_increment=3)
+                expected=sql_source[0] if isinstance(sql_source,tuple) else sql_source
                 parity=compare(expected,count,first['main'],first['sequence']);save(dest/(config+'-first-parity.json'),parity)
                 assert parity['success'],('First source parity',parity['mismatches'][:3])
+                # Also exercise the permanent standalone entrypoint and its real SQL transport.
+                verify_args=[sys.executable,str(ROOT/'src/cli/tools/acceptance'/('verify_'+modname+'_mssql_acceptance.py')),
+                    '--xlsx',str(path),'--sheet',sheet,'--container','udb-acceptance-accounting-offline-'+MODE,
+                    '--database',DB,'--expected-first-rpt-seq','101','--expected-rpt-seq-increment','3']
+                verified=subprocess.run(verify_args,cwd=dest,env=dict(os.environ,MSSQL_SA_PASSWORD=parts['password']),capture_output=True,text=True)
+                standalone=json.loads(verified.stdout);save(dest/(config+'-standalone.json'),standalone)
+                item['standaloneVerifierPassed']=verified.returncode==0 and standalone['success']
+                assert item['standaloneVerifierPassed'], ('Standalone verifier',standalone.get('mismatches',[])[:3])
             else:
                 groups=OrderedDict()
                 for row in expected:groups.setdefault((row['YEAR'],row['UNIVERSITY_KEY']),[]).append(row)
@@ -184,9 +188,8 @@ def main():
                     second_by_seq={r['RPT_SEQ']:r for r in second['main']}
                     assert all(second_by_seq.get(r['RPT_SEQ'])==r for r in first['main']), 'Previously committed row changed'
                     item['firstRowsAllColumnsPreserved']=True
-                    raw_second=verifier.read_expected_rows(path,sheet,len(expected))
+                    raw_second=verifier.read_expected_rows(path,sheet,len(expected),expected_first_rpt_seq=101+3*len(expected),expected_rpt_seq_increment=3)
                     expected_second=raw_second[0] if isinstance(raw_second,tuple) else raw_second
-                    for i,row in enumerate(expected_second): row.values['RPT_SEQ']=Decimal(101+3*(len(expected)+i))
                     combined=expected+expected_second
                     combined.sort(key=lambda r:int(r.values['RPT_SEQ']))
                     parity=compare(combined,count*2,second['main'],second['sequence']);save(dest/(config+'-second-parity.json'),parity)
@@ -231,10 +234,7 @@ def main():
         for profile in web_profiles:
             m=manifests[profile['config_id']]; path=Path(m['outputPath']); sheet=m.get('outputSheet',m['sourceSheet']).strip()
             assert sha(Path(m['sourcePath']))==m['sourceSha256'] and sha(path)==m['outputSha256']
-            wanted=verifier.read_expected_rows(path,sheet,start)
-            for i,row in enumerate(wanted):
-                row.values['RPT_SEQ']=Decimal(101+3*(len(expected_shared)+i))
-                row.values['YEAR']=Decimal(str(row.values['YEAR']))
+            wanted=verifier.read_expected_rows(path,sheet,start,expected_first_rpt_seq=101+3*len(expected_shared),expected_rpt_seq_increment=3)
             argv=['dotnet',str(binary),'web-address','import','--file',str(path),'--sheet',sheet,'--target','mssql']
             proc=subprocess.run(argv,cwd=dest,env=env,capture_output=True,text=True)
             result=json.loads(proc.stdout);save(dest/(profile['config_id']+'-shared.json'),result)

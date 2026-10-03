@@ -29,12 +29,33 @@ public sealed class PrivateCapitalExpenditureRollbackSqlTests
         AccountingRollbackSchema.Create(database, "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE");
         var connectionString = database.ConnectionString;
         using var connection = new SqlConnection(connectionString);
-        var existing = connection.ExecuteScalar<int>("SELECT MIN(RPT_SEQ) FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE");
+        var existing = connection.ExecuteScalar<string>("SELECT MIN(CAPITAL_EXPENDITURE_KEY) FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE");
         var before = Snapshot(connectionString);
-        var adapter = new SqlPrivateCapitalExpenditurePersistence(new SqlAccountingDbContextFactory(connectionString), new CollisionKeys(existing));
+        var adapter = new SqlPrivateCapitalExpenditurePersistence(new SqlAccountingDbContextFactory(connectionString), new CollisionKeys(existing!));
         var error = Assert.Throws<SqlException>(() => adapter.Commit(Plan("KEY", "KEY"), Request));
         Assert.Contains(error.Errors.Cast<SqlError>(), item => item.Number is 2627 or 2601);
+        Assert.Contains("UX_TEST_BUSINESS_KEY", error.Message);
         Assert.Equal(before, Snapshot(connectionString));
+    }
+
+    /// <summary>兩輪匯入由 DB identity 配號，與真正 SYS_SEQ key 獨立，保留舊列。</summary>
+    [LocalSqlFact]
+    public void Repeated_import_uses_database_identity_independent_of_business_keys()
+    {
+        using var database = new LocalSqlDatabase();
+        AccountingRollbackSchema.Create(database, "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE");
+        using var connection = new SqlConnection(database.ConnectionString);
+        var original = connection.ExecuteScalar<string>("SELECT * FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE WHERE CAPITAL_EXPENDITURE_KEY='000000000001' FOR JSON PATH, INCLUDE_NULL_VALUES");
+        var adapter = new SqlPrivateCapitalExpenditurePersistence(new SqlAccountingDbContextFactory(database.ConnectionString), new DapperSysSequenceService());
+        adapter.Commit(Plan("KEY", "KEY"), Request);
+        var firstRound = string.Concat(connection.Query<string>("SELECT * FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE ORDER BY RPT_SEQ FOR JSON PATH, INCLUDE_NULL_VALUES"));
+        adapter.Commit(Plan("KEY", "KEY"), Request);
+        var preserved = string.Concat(connection.Query<string>("SELECT * FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE WHERE RPT_SEQ <= 107 ORDER BY RPT_SEQ FOR JSON PATH, INCLUDE_NULL_VALUES"));
+        Assert.Equal(firstRound, preserved);
+        Assert.Equal(new[] {101,104,107,110,113}, connection.Query<int>("SELECT RPT_SEQ FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE ORDER BY RPT_SEQ").ToArray());
+        Assert.Equal(Enumerable.Range(1,5).Select(i => i.ToString("X12")), connection.Query<string>("SELECT CAPITAL_EXPENDITURE_KEY FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE ORDER BY CAPITAL_EXPENDITURE_KEY"));
+        Assert.Equal(5, connection.ExecuteScalar<int>("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(original, connection.ExecuteScalar<string>("SELECT * FROM dbo.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE WHERE CAPITAL_EXPENDITURE_KEY='000000000001' FOR JSON PATH, INCLUDE_NULL_VALUES"));
     }
 
     private static (string Rows, int Sequence) Snapshot(string connectionString)
@@ -48,12 +69,12 @@ public sealed class PrivateCapitalExpenditureRollbackSqlTests
     private static PrivateCapitalExpenditureWritePlan Plan(params string[] keys) => new("ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE", false, "Legacy",
         keys.Select((key, i) => new PrivateCapitalExpenditureWritePlanRow(i, "temporary", 1, 113, "SY", "ACCOUNTING", key, "EQUIPMENT", 1m, "Y", "N", "Robot", 1)).ToArray());
 
-    private sealed class CollisionKeys(int occupiedSequence) : ISysSequenceService
+    private sealed class CollisionKeys(string occupiedKey) : ISysSequenceService
     {
         public string[] GetsysKey(IAccountingDbContext context, string id, int count)
         {
             var keys = new DapperSysSequenceService().GetsysKey(context, id, count);
-            keys[^1] = ((long)occupiedSequence + 1).ToString("X12");
+            keys[^1] = occupiedKey;
             return keys;
         }
     }

@@ -2,6 +2,15 @@
 
 狀態：OPEN／SCHEMA_AUTHORITY_REVALIDATION_REQUIRED。2026-10-03 撤回「五個寫入器有缺陷」的歸因；下方原始執行結果保留，但僅適用於遺漏 identity 的驗收庫，不能作為正式 schema 等價證據。
 
+## 追加式修復完成（2026-10-03）
+
+四個展開式 writer 已移除 key-minus-one 推導；真正的 SYS_SEQ 配號與容量防護保留。
+九個永久追加式驗收器改用獨立明示 identity 預期，Web 年度加總與 decimal 五位精度已修復。
+四個 identity SQL fixture 通過兩輪舊列保持、late materialization 與 test-only business-key unique collision 回滾驗證；不以 identity gap 判定失敗。
+新版 binary 在兩種 LOG 模式各13來源的 JSON／兩輪 SQL、公私網址同表，以及九個 standalone entrypoints（每模式10個來源）全部通過。
+證據：`src/cli/docs/accounting/stage-role-refactor-2026-10-02/identity-cleanup-facts.json`。
+下方「仍需修正」為歷史狀態，追加式範圍已完成；FinancialSituation 專用長期 verifier／mixed rollback fixture 與正式 metadata 核對仍未完成，整體 COE 保留 OPEN，非離線工作 blocker。
+
 ## 離線重驗進度（2026-10-03）
 
 使用者指定離線作業；下方等待正式連線的計畫已被離線方案取代，不再作為工作 blocker。

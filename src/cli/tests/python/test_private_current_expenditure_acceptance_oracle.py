@@ -1,4 +1,4 @@
-"""PrivateCurrentExpenditure persistence 2.0 independent source oracle."""
+"""PrivateCurrentExpenditure persistence 3.0 independent source oracle."""
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/acceptance'))
 import verify_private_current_expenditure_mssql_acceptance as oracle
 
-def test_nonzero_allocation_offsets_sql_sequence_and_key(tmp_path):
+def test_nonzero_allocation_is_independent_of_identity(tmp_path):
     book = Workbook()
     sheet = book.active
     sheet.title = '財2-7'
@@ -16,9 +16,9 @@ def test_nonzero_allocation_offsets_sql_sequence_and_key(tmp_path):
     sheet.append(['113','0007'] + [str(i) for i in range(1,21)])
     path = tmp_path / '私立學校-會計處.xlsx'
     book.save(path)
-    rows, count = oracle.read_expected_rows(path, '財2-7', 1020)
+    rows, count = oracle.read_expected_rows(path, '財2-7', 1020, expected_first_rpt_seq=101, expected_rpt_seq_increment=3)
     assert count == 1
-    assert [r.values['RPT_SEQ'] for r in rows] == [Decimal(i) for i in range(1020,1030)]
+    assert [r.values['RPT_SEQ'] for r in rows] == [Decimal(101+3*i) for i in range(10)]
     assert [r.values['CURRENT_EXPENDITURE_KEY'] for r in rows] == [f'{i:012X}' for i in range(1021,1031)]
 
 def test_nt_projection_preserves_sql_fifth_decimal(monkeypatch):

@@ -31,3 +31,19 @@ python3 src/cli/tools/acceptance/verify_studb_student_mssql_acceptance.py --help
 所有入口都使用新路徑，不保留舊位置的轉接腳本。歷史驗收收據與日期化紀錄保留當時路徑；重跑時，將會計或學生的 `normalize_*.py` 改為 `tools/excel/normalize_excel.py`，將 `tools/verify_*.py`、`tools/bootstrap_acceptance_db.py`、`tools/snapshot_student_references.py` 改為 `tools/acceptance/` 下同名檔案。
 
 SQL 產生工具不會自行套用 SQL；輸出的正式對照快照可能包含敏感資料，須留在忽略追蹤的本地目錄。目錄調整不構成正式資料重播驗收通過。
+
+## 會計追加式驗收的 IDENTITY 參數
+
+九個追加式驗收器（cash_flows、tuitions_fees_income、balance_sheet、web_address、related_ratio、private_all_incomes、private_current_expenditure、private_capital_expenditure、balance_of_payments）必須明確提供 `--expected-first-rpt-seq` 與 `--expected-rpt-seq-increment`。這是預期本批第一筆 IDENTITY 值與正增量，不從待驗資料反推；既有資料／曾失敗交易可能影響第一筆值。
+
+`--expected-start-now-value` 則是獨立的 `SYS_SEQ` 業務 key 起點。兩者不可混用。例如驗收庫預先定義 IDENTITY(101,3)、SYS_SEQ 從37起：
+
+```sh
+python3 src/cli/tools/acceptance/verify_web_address_mssql_acceptance.py \
+  --xlsx normalized.xlsx --sheet 財務公告網址 \
+  --container owned-acceptance-container --database OWNED_ACCEPTANCE_DB \
+  --expected-start-now-value 37 \
+  --expected-first-rpt-seq 101 --expected-rpt-seq-increment 3
+```
+
+密碼透過 `MSSQL_SA_PASSWORD` 環境變數提供，不放命令列。Python `read_expected_rows` 未傳 identity 參數時，只代表 source/write-plan 的批內順序，不能直接當 SQL identity 證據。FinancialSituation upsert／LOG 驗收不在這九個追加式工具的契約內。

@@ -1,4 +1,4 @@
-"""PrivateCapitalExpenditure 2.0 source oracle: offset and fifth-decimal parity."""
+"""PrivateCapitalExpenditure 3.0 source oracle: offset and fifth-decimal parity."""
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -20,10 +20,10 @@ def workbook(tmp_path):
     return path
 
 
-def test_nonzero_allocation_offsets_sql_sequence_and_key(tmp_path):
-    rows, count = oracle.read_expected_rows(workbook(tmp_path), '財2-8', 714)
+def test_nonzero_allocation_is_independent_of_identity(tmp_path):
+    rows, count = oracle.read_expected_rows(workbook(tmp_path), '財2-8', 714, expected_first_rpt_seq=101, expected_rpt_seq_increment=3)
     assert count == 1
-    assert [r.values['RPT_SEQ'] for r in rows] == [Decimal(i) for i in range(714, 721)]
+    assert [r.values['RPT_SEQ'] for r in rows] == [Decimal(101+3*i) for i in range(7)]
     assert [r.values['CAPITAL_EXPENDITURE_KEY'] for r in rows] == [f'{i:012X}' for i in range(715, 722)]
 
 

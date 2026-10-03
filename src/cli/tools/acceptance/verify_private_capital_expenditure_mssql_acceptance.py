@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from oracles.identity import add_identity_arguments, project_identity, validate_identity
+
 import argparse
 import json
 import os
@@ -73,14 +75,18 @@ def main(argv: list[str]) -> int:
         help="MSSQL credential value.",
     )
     parser.add_argument("--expected-start-now-value", default="0", help="Expected SYS_SEQ.NOW_VALUE before import.")
+    add_identity_arguments(parser)
     args = parser.parse_args(argv)
 
     try:
+        validate_identity(args.expected_first_rpt_seq, args.expected_rpt_seq_increment)
         source = Path(args.xlsx).expanduser().resolve()
         if not args.password:
             raise VerificationError("MSSQL credential value requires --password or MSSQL_SA_PASSWORD.")
         expected_start = int(args.expected_start_now_value)
-        expected_rows, source_row_count = read_expected_rows(source, args.sheet, expected_start)
+        expected_rows, source_row_count = read_expected_rows(source, args.sheet, expected_start,
+            expected_first_rpt_seq=args.expected_first_rpt_seq,
+            expected_rpt_seq_increment=args.expected_rpt_seq_increment)
         database_rows = read_database_rows(args)
         university_map = base.read_university_map(args)
         seq_value = base.read_sequence_value(args)
@@ -108,7 +114,9 @@ def main(argv: list[str]) -> int:
     return 0 if result["success"] else 2
 
 
-def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> tuple[list[SourceRow], int]:
+def read_expected_rows(path: Path, sheet_name: str, expected_start: int, *,
+                       expected_first_rpt_seq: int | None = None,
+                       expected_rpt_seq_increment: int | None = None) -> tuple[list[SourceRow], int]:
     if not path.exists():
         raise VerificationError(f"normalized workbook not found: {path}")
 
@@ -137,7 +145,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> tupl
 
         for amount_field, expenditure_type in EXPANSION_SPECS:
             values: dict[str, str | Decimal] = {
-                "RPT_SEQ": Decimal(expected_start + len(rows)),
+                "RPT_SEQ": Decimal(len(rows)),
                 "CAPITAL_EXPENDITURE_KEY": f"{expected_start + len(rows) + 1:012X}",
                 "CAPITAL_EXPENDITURE_SERIAL_KEY": "1",
                 "YEAR": year,
@@ -156,6 +164,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> tupl
     if not rows:
         raise VerificationError("no expanded source rows found")
 
+    rows = project_identity(rows, expected_first_rpt_seq, expected_rpt_seq_increment)
     return rows, source_row_count
 
 
@@ -208,7 +217,7 @@ def compare(
 
     numeric_sums: dict[str, dict[str, str | bool]] = {}
     for column in NUMERIC_COLUMNS:
-        source_sum = sum((row.values[column] for row in expected_rows), Decimal("0"))
+        source_sum = sum((Decimal(str(row.values[column])) for row in expected_rows), Decimal("0"))
         database_sum = sum((base.parse_database_decimal(row.get(column, ""), column, index + 1) for index, row in enumerate(database_rows)), Decimal("0"))
         numeric_sums[column] = {
             "source": base.format_decimal(source_sum),

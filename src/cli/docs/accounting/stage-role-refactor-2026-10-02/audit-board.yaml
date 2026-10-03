@@ -16,11 +16,21 @@ counts:
 policy:
   historical_migration_status: unchanged
   whole_architecture_signoff: NOT_COMPLETE
-  open_followup: offline_identity_fixture_oracle_and_redundant_sequence_cleanup
+  open_followup: financial_upsert_log_durable_identity_fixture_oracle_and_formal_schema_evidence
   prior_persistence_signoffs: suspended_pending_identity_schema_revalidation
   production_operations: prohibited_this_offline_session
   previous_uncommitted_review_fixes: excluded
 batches:
+  - id: APPEND_IDENTITY_CLEANUP
+    status: VERIFIED_OFFLINE
+    scope: four_expanded_writers_nine_append_verifiers_four_identity_sql_fixtures
+    evidence: identity-cleanup-facts.json
+    architecture: unchanged_266_stage_bindings_removed_four_helpers
+    tests: {dotnet_passed: 1872, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 326}
+    acceptance: TWO_LOG_MODES_EACH_THIRTEEN_PROFILES_TWO_RUNS_SHARED_WEB_AND_TEN_STANDALONE_RUNS_PASS
+    business_SYS_SEQ: unchanged
+    financial_durable_identity_fixture_oracle: deferred_separate_sop_batch
+    whole_sop_signoff: false
   - id: OFFLINE_IDENTITY_REPLAY
     status: PASS_OFFLINE_HYPOTHESES
     scope: two_log_modes_each_thirteen_profiles_plus_shared_web
