@@ -5,45 +5,48 @@
 
 ## Current State
 
-refactor/accounting。ERD工具fix520aaea3c98d4c5f3274ee6753b00ab3a933c53c已提交；狀態TOOL_FIXED_FORMAL_SCHEMA_PENDING。FULL_SOURCE_REPLAY為SCHEMA_AUTHORITY_REVALIDATION_REQUIRED，whole NOT_COMPLETE。不要續做舊handoff的五writer手動RPT_SEQ配號計畫。
+refactor/accounting；本批commit299ddc737da3349f4d09ed8662871c07e3c29a8f。OFFLINE_IDENTITY_REPLAY為PASS_OFFLINE_HYPOTHESES：兩mode各13JSON/SQLfirst/SQLsecond與sharedWeb通過。whole NOT_COMPLETE。使用者指定離線，不等待VPN／正式DB，也不連正式端點。
 
 ## Next Recommended Actions
 
-- 待使用者確認DB網路/VPN恢復後，僅SELECT sys metadata核實10個主表與financial LOG之is_identity、seed、increment、NFR及完整schema，記錄可追溯快照；不讀業務rows、不寫正式DB
-- 依真實metadata修正target ERD與驗收DDL、persistence contract與oracle；先review再red/fill。RPT_SEQ若identity應由DB管理，業務key SYS_SEQ仍是不同用途，不全面撤回其他有效修正
-- 重審先前四個展開writer及FinancialSituation main/log/update，使用identity實體庫與真交易測試；依SOP完成架構gate
-- 使用core/operations建fresh容器，不覆寫現有證據；正式Weboracle修復後重跑13來源與公私網址共享表連續匯入，完成後才能恢復signoff
+- 依獨立SOP先contract/QA/red，清理RelatedRatio、PrivateAllIncomes、PrivateCurrentExpenditure、PrivateCapitalExpenditure不必要的key-derived RPT_SEQ；真正SYS_SEQ業務key與溢位防護保留
+- 將長期SQL fixture／source oracle改為明示identity模型，identity與業務序號分開；永久修復Web YEAR數值加總並加回歸
+- 在identity實體庫補failedBulk／混合insert-update-LOG交易失敗驗證：rows/LOG/SYS_SEQ回滾，identity允許gap
+- runtime修改後重新Roslyn gate、完整tests、兩mode source replay（使用新phase名稱）；依SOP每批commit及交接
 
 ## Guardrails / Decisions to Preserve
 
-- 沒有正式metadata就不推測全部IDENTITY(1,1)，LOG不得套用主表identity假設
-- 缺少identitymetadata的舊schema snapshot需重新capture，修正後renderer故意failclosed；view維持既有行為
-- 先前22/21/100財務來源與7pass/6fail來源結果只證明舊fixture，非目前正式schema equivalence
-- 生產只允許system catalog SELECT；不修改正式資料，不改原始Excel，不push；既有AGENTS/學生/報表矩陣dirty保留
-- 測試/建置依序執行避免共用obj/bin競爭；不將規避warning的incremental結果說成既有warning已修復
-- 工具Jinja2 dependency暫存在/tmp/accounting-identity-python-deps，執行toolpytest需將其與既有site-packages加入PYTHONPATH
+- 離線進度不需要最新正式metadata；但不得宣稱正式schema完全等價，metadata未知處須明示假設
+- IDENTITY(101,3)與LOG(1001,7)是刻意與SYS_SEQ不同的測試設定，不是正式seed/increment
+- 本批兩新container保留運作：udb-acceptance-accounting-offline-plain:14343與identity:14344；只用其.local設定，禁止顯示密碼
+- 每profile間TRUNCATE owned target；同profile兩輪及公私共享表之間不得reset
+- Financial QueryService沒有排序保證，LOGidentity以獨立集合驗證，業務快照按key/serial逐欄驗
+- 不改原始Excel、不push、不碰使用者既有AGENTS／學生／report-migration／external／view變更
+- 不要重新替五個writer增加手動RPT_SEQ配號；歷史6次PKfailure屬不完整nonidentity fixture
 
 ## Unresolved Blockers
 
-- 正式schema catalog連線不可達，無法安全完成targetDDL/runtime/驗收修正
+_(none)_
 
 ## Open Questions
 
-- 等待使用者確認目前網路/VPN是否可連正式資料庫；非要求正式写入權限
+- 尚需追蹤名單的domain規則仍未決，與本批離線identity驗證分開處理
 
 ## Evidence Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/identity-correction-facts.json`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/offline-acceptance-facts.json`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/full-source-facts.json`
 
 ## File Refs
 
-- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-identity-review.md`
-- `.agents/skills/erd-maintain/references/identity-metadata-contract.md`
-- `.agents/skills/erd-maintain/tests/test_identity_metadata.py`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-contract.md`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-prepare.py`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-review.md`
 - `Docs/COE/2026-10-02-accounting-append-rpt-seq-collision.md`
 
 ## Command Refs
 
-- `test.py run --repo . --state-root /tmp/accounting-identity-erd-green --type pytest --project .agents/skills/erd-maintain/tests/test_identity_metadata.py`
-- `test.py run --repo . --state-root /tmp/accounting-identity-dotnet-final --verification-plan-file /tmp/accounting-isolation-green-plan.json`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode plain --phase first --reset`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode identity --phase first --reset`
+- `test.py run --repo . --state-root /tmp/accounting-offline-dotnet --verification-plan-file /tmp/accounting-isolation-green-plan.json`

@@ -5,18 +5,20 @@
 
 ## Summary
 
-520aaea3c98d4c5f3274ee6753b00ab3a933c53c 修正 ERD 工具漏失 identity metadata，並撤回『五個追加writer必須自行配RPT_SEQ』的先前結論。驗收庫是由不完整DDL建立，不能把該庫PK碰撞直接視為正式CLI缺陷。本批僅工具與事實更正完成，正式schema尚待可達連線。
+299ddc737da3349f4d09ed8662871c07e3c29a8f 完成會計離線 identity 雙模式來源驗證。使用者已明示離線作業，取代先前等待正式DB/VPN的計畫。本批不改CLI runtime，兩種LOG設定各13來源的JSON／兩輪SQL及公私網址同表全部通過。
 
 ## Completed Work
 
-- 擷取identity flag、精確seed/increment文字及NOT FOR REPLICATION，保留未知值而非默認false
-- 產生DDL前驗證identity metadata完整性與整數token，未知或非法拒絕且保留既有文件
-- 拒絕跨schema或case-normalized同名造成的table-only namespace碰撞，不擴作全工具重構
-- 新增22項持久回歸涵蓋正負/大整數、NFR、缺漏metadata、view、既有文件及schema碰撞
-- 更正full-source-facts/COE/board，暫停先前依非identity fixture建立的persistence signoff；未修改target ERD或CLI runtime
+- 以repo ERD建立10個主表identity(101,3)，Financial LOG分別nonidentity與identity(1001,7)，所有假設明示且不覆寫正式ERD
+- 新建localhost14343與14344隔離container，保留舊錯誤fixture與所有失敗證據
+- 兩模式各13profiles的JSON、SQL兩輪及公私網址不reset連續匯入全部通過，identity與SYS_SEQ分別核對
+- Financial三份來源22／21／100列，在兩LOG模式都通過update／舊快照核對
+- 更新board／COE與可追溯facts，撤銷正式連線作為離線工作的blocker，維持整體NOT_COMPLETE
 
 ## Recent Commits
 
+- `299ddc737 test: 完成會計離線 identity 雙模式來源驗證`
+- `3f8732c90 docs: 更正 identity 修復交接並保留正式 schema 連線待辦`
 - `520aaea3c fix: 保留 ERD 自動遞增 metadata 並更正會計驗收歸因`
 - `4896d6dd5 docs: 交接全會計驗收結果與追加寫入修復順序`
 - `8517fc4f7 test: 記錄全會計來源驗收與五個寫入器主鍵衝突`
@@ -25,38 +27,38 @@
 - `6f196ee27 docs: 更新容量修正與測試交付待辦交接`
 - `371f31b29 fix: 防止共用配號與財務查核版本號整數溢位`
 - `4523199ec docs: 更新會計維護批次與測試交付審查交接`
-- `c540c9294 fix: 收斂會計學校查詢選項並釐清解析器與現行架構`
-- `0d2a4cdfe docs: 更新財務查核欄位與混合交易驗收交接`
 
 ## Verification Summary
 
-工具 meaningful red20fail/2controlpass，green22pass；CLI Python246pass；順序solution build零diagnostics後.NET1873pass/0fail/1formal lookup skipped，17SQL實跑。初次parallel build/test的copy-retry與既有nullable warnings保留，沒有改C#掩蓋；順序重跑通過。獨立contract/QA、postfill與finalreview PASS。新catalog SELECT在本機14342實跑18tables/242columns、unknown0/identity1，正式端點timeout，沒有正式metadata回傳或寫入。
+Build PASS，0 errors、98 warning entries（49 unique，既有測試nullable警告）；.NET1873passed／0failed／1formal lookup skipped，Python246passed。兩個新core operation容器各18表，11target/LOG完整重建schema核對通過。每模式13份JSON逐值與兩輪SQL逐值／加總通過；sharedWeb150列、SYS_SEQ37→187。四份原始Excel hash不變。獨立contract／QA／postfill／final review PASS。
 
 ## Retained Issues / Follow-up
 
-- 正式production-local endpoint連線逾時；default production hostname解析失敗，未取得11target/LOG metadata
-- 原始13來源的7pass/6fail只保留為舊非identity fixture結果，不能宣告正式相容或5writer缺陷
-- 先前4個展開writer的RPT_SEQ allocated-key派生與FinancialSituation update/LOG必須重審
-- 永久Web source verifier年度加總型別缺陷仍待修；尚需追蹤名單1仍DOMAIN_DECISION
-- 本機nativeODBC lib缺少；本輪catalog實跑使用pymssql，unit僅stubpyodbc連線type，未聲稱ODBC連線驗證
+- 四個展開writer的allocated-key衍生RPT_SEQ多餘邏輯尚未清理，須獨立SOP批次
+- 長期identity-aware SQL fixtures／source oracles尚待修正，含standalone Web年度字串加總；本批wrapper不是永久修復
+- 新identity fixture的交易失敗注入尚未執行；原17個SQL測試通過不可當成新identity rollback證明
+- 網址表identity由EDMX支持，其他主表identity與全部seed/increment為明示離線假設；LOG兩模式通過不是辨識正式設定
+- 尚需追蹤名單維持DOMAIN_DECISION，非13份已完成CLI範圍
 
 ## Governance Delta
 
-依erd-maintain補catalog與DDL fidelity，test維持contract/red/fill與長期測試不依賴任務；migration-batch-closeout獨立review限制為partial tool delivery；coding同lineage渲染交接。
+erd-maintain只用於離線schema證據判讀，不執行正式連線。migration-batch-closeout獨立review先修正驗收器Path與LOG排序假設；test/build依序執行。coding以同lineage刷新worklog/handoff。任務腳本保留plan/reviews，不放入長期測試。
 
 ## Evidence Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/identity-correction-facts.json`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/offline-acceptance-facts.json`
 - `src/cli/docs/accounting/stage-role-refactor-2026-10-02/full-source-facts.json`
 
 ## File Refs
 
-- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-identity-review.md`
-- `.agents/skills/erd-maintain/references/identity-metadata-contract.md`
-- `.agents/skills/erd-maintain/tests/test_identity_metadata.py`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-contract.md`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-prepare.py`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py`
+- `plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-review.md`
 - `Docs/COE/2026-10-02-accounting-append-rpt-seq-collision.md`
 
 ## Command Refs
 
-- `test.py run --repo . --state-root /tmp/accounting-identity-erd-green --type pytest --project .agents/skills/erd-maintain/tests/test_identity_metadata.py`
-- `test.py run --repo . --state-root /tmp/accounting-identity-dotnet-final --verification-plan-file /tmp/accounting-isolation-green-plan.json`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode plain --phase first --reset`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode identity --phase first --reset`
+- `test.py run --repo . --state-root /tmp/accounting-offline-dotnet --verification-plan-file /tmp/accounting-isolation-green-plan.json`
