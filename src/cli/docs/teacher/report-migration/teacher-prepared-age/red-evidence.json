@@ -1,0 +1,168 @@
+{
+  "schema": "ipweb.teacher.prepared-age.red-evidence.v1",
+  "status": "ROOT_REVIEW_PENDING",
+  "commands": {
+    "compile": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "py_compile",
+        "src/cli/tests/python/test_teacher_prepared_age_oracle.py",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 0,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_age_oracle.py": "00a1afb0ed93aa15b50d44662bbe10620db8ac5a34e18e7ded429bd373e79945",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "b266061222fa221738cdc337718803d586c875cac53e9fdd59f72416df19b782"
+      }
+    },
+    "discovery": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q",
+        "src/cli/tests/python/test_teacher_prepared_age_oracle.py"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 0,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_age_oracle.py": "00a1afb0ed93aa15b50d44662bbe10620db8ac5a34e18e7ded429bd373e79945",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "b266061222fa221738cdc337718803d586c875cac53e9fdd59f72416df19b782"
+      }
+    },
+    "red": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-vv",
+        "src/cli/tests/python/test_teacher_prepared_age_oracle.py",
+        "--junitxml=/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-prepared-age-red/red.xml"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 1,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_age_oracle.py": "00a1afb0ed93aa15b50d44662bbe10620db8ac5a34e18e7ded429bd373e79945",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "b266061222fa221738cdc337718803d586c875cac53e9fdd59f72416df19b782"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[\\u672a\\u6eff25\\u6b72-2500]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 2500): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[25\\u6b72\\u81f3\\u672a\\u6eff30\\u6b72-2530]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 2530): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[30\\u6b72\\u81f3\\u672a\\u6eff35\\u6b72-3035]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 3035): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[35\\u6b72\\u81f3\\u672a\\u6eff40\\u6b72-3540]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 3540): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[40\\u6b72\\u81f3\\u672a\\u6eff45\\u6b72-4045]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 4045): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[45\\u6b72\\u81f3\\u672a\\u6eff50\\u6b72-4550]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 4550): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[50\\u6b72\\u81f3\\u672a\\u6eff55\\u6b72-5055]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 5055): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[55\\u6b72\\u81f3\\u672a\\u6eff60\\u6b72-5560]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 5560): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[60\\u6b72\\u81f3\\u672a\\u6eff65\\u6b72-6065]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 6065): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_each_known_age_label_has_exact_integer_identity[65\\u6b72\\u4ee5\\u4e0a-6500]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 6500): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_different_ages_do_not_mix_same_school_appointment_counts",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 2530): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_unknown_labels_merge_into_zero_age_without_skip_or_failure",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 0): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT_AS"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_all_thirteen_rank_buckets_are_preserved_with_age_identity",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 2530): {'TOTAL': 13, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 1, 'ASSISTANT_PROFESSOR': 1, 'LECTURER': 1, 'PROJECT_PROFESSOR': 1, 'PROJECT_ASSOCIATE_PROFESSOR': 1, 'PROJEC"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_full_positive_control_excludes_same_and_other_age_part_rows",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 2530): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_appointment_year_and_literal_school_padding_remain_separate",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '00-1', 'In', 2530): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_unrecognized_rank_preserves_zero_numeric_age_group",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 2530): {'TOTAL': 0, 'PROFESSOR': 0, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_width_guard_rejects_short_and_wide_rows_before_age_access[row0]",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_width_guard_rejects_short_and_wide_rows_before_age_access[row1]",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_unknown_full_appointment_keeps_existing_source_domain_guard",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_age_oracle::test_projection_does_not_modify_input_rows_with_positive_output_control",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', -1): {}} == {('114', '0001', 'In', 6500): {'TOTAL': 2, 'PROFESSOR': 2, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFESSOR': 0, 'PROJECT_ASSOCIATE_PROFESSOR': 0, 'PROJECT"
+    }
+  ],
+  "evidenceHashes": {
+    "src/cli/.local/teacher-prepared-age-red/red.json": "1e7acf18738f2cb0656ee1eb8c685e7db28339b751dbc48a785ca3a2c2a6f9d6",
+    "src/cli/.local/teacher-prepared-age-red/compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-age-red/compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-age-red/red.stdout.log": "cff38472f17bb276bee798680aaf170f632effa7916895f623f27ca20993b51f",
+    "src/cli/.local/teacher-prepared-age-red/compile.json": "858c011ace6b7fa127f862dccf9d61d1a1c807557edc9298cb74b5cf55212a74",
+    "src/cli/.local/teacher-prepared-age-red/red.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-age-red/red.xml": "1bee65c7523653bb3df295d8018e6cce182cc47470f72ec2db999f4e3c380a21",
+    "src/cli/.local/teacher-prepared-age-red/discovery.stdout.log": "50224739ba31c64e86ee8120dcebac46569a00f905d16c76501cd1963d800fe9",
+    "src/cli/.local/teacher-prepared-age-red/discovery.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-age-red/discovery.json": "992b3fd110320fc7a34c3cca68ed92cd7830a00762f263735c7e2ab53b4092a6"
+  },
+  "snapshot": "src/cli/.local/teacher-prepared-age-red/snapshot"
+}

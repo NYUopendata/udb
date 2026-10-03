@@ -2,6 +2,21 @@
 from collections import Counter
 
 
+def appointment_age_totals(rows):
+    """Project teacher 1-4 by legacy integer age; reuse the 1-3 rank buckets."""
+    ages = {"未滿25歲": 2500, "25歲至未滿30歲": 2530, "30歲至未滿35歲": 3035,
+            "35歲至未滿40歲": 3540, "40歲至未滿45歲": 4045, "45歲至未滿50歲": 4550,
+            "50歲至未滿55歲": 5055, "55歲至未滿60歲": 5560, "60歲至未滿65歲": 6065, "65歲以上": 6500}
+    grouped = {}
+    for row in rows:
+        if len(row) != 17:
+            raise ValueError("Expected exact 17-column raw detail")
+        grouped.setdefault(ages.get(row[11], 0), []).append(row)
+    return {(*identity, age): values
+            for age, group in grouped.items()
+            for identity, values in appointment_totals(group).items()}
+
+
 def appointment_totals(rows):
     """Project locked raw detail to teacher 1-3 numeric fields; no SQL joins."""
     ranks = {"教授": "PROFESSOR", "副教授": "ASSOCIATE_PROFESSOR",

@@ -17,7 +17,7 @@
 | --- | --- | --- | --- |
 | 1 | 教1-2.專任教師數-以「校」統計 | 1 | CLI_DONE（隔離）／3c7c305ffa／formal未驗 |
 | 2 | 教1-3.專任教師數-以「校(編制內外)」統計 | 2 | derived正式契約1.0／13案＋全Python240 PASS／SQL25欄PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
-| 3 | 教1-4.專任教師數-以「校(編制內外、年齡組別)」統計 | 2 | 待契約／來源版本核定 |
+| 3 | 教1-4.專任教師數-以「校(編制內外、年齡組別)」統計 | 2 | 真RED21→GREEN／全Python261／SQL27欄及7relations PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
 | 4 | 教1-5.專任教師數-以「校(編制內外、學位別)」統計 | 2 | 待契約／來源版本核定 |
 | 5 | 教4-1.專任教師每週授課時數-以「系(所)」統計 | 2 | 待契約／來源版本核定 |
 | 6 | 教5.日間學制生師比-以「校」統計 | 1 | 待契約／來源版本核定 |

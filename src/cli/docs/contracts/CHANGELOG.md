@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.107.0
+- Version: 1.108.0
 - Status: implemented
 - Last updated: 2026-10-03
 - Changelog:
+  - 1.108.0 / 2026-10-03: Formalize teacher prepared-age derived-report contract 1.0.0; age mapping composes existing rank buckets, retains unknown age0/NULL label and validates all27 view columns without a new importer.
   - 1.107.0 / 2026-10-03: Formalize teacher prepared-total derived-report contract 1.0.0 from approved candidate 0.0.3; pure 14-field oracle, exact 25-column SQL parity and unchanged importer. No new writer or raw reimport.
   - 1.106.0 / 2026-10-03: Accounting preprocessor 3.0.1 formally binds teacher metadata-only profile and four JSON schemas; complete manifest schema and validate real products without changing shared mechanics.
   - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.5 explicitly projects integer YEAR/SEMESTER as varchar(11) for the readonly period string record; preserve order and Rules comparison.
