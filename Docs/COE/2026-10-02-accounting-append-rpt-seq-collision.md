@@ -2,6 +2,16 @@
 
 狀態：OPEN／SCHEMA_AUTHORITY_REVALIDATION_REQUIRED。2026-10-03 撤回「五個寫入器有缺陷」的歸因；下方原始執行結果保留，但僅適用於遺漏 identity 的驗收庫，不能作為正式 schema 等價證據。
 
+## 離線重驗進度（2026-10-03）
+
+使用者指定離線作業；下方等待正式連線的計畫已被離線方案取代，不再作為工作 blocker。
+使用 repo ERD 與明示 identity 假設建立兩個全新 container，主表 (101,3)，Financial LOG 分別 nonidentity／identity(1001,7)。
+每模式 13 來源 JSON、首輪及第二輪 SQL 全數通過，公私網址同表連續匯入 150 列也通過。
+沒有改 CLI runtime；五個 writer 不需要新增手動配號來解決本次問題。
+完整 facts 見 `src/cli/docs/accounting/stage-role-refactor-2026-10-02/offline-acceptance-facts.json`。
+仍需獨立修正長期 fixture／oracle（含 Web 年度加總），清理四個展開 writer 多餘的 RPT_SEQ 推導，並補 identity 交易失敗驗證；因此 COE 尚未結案。
+本次證明離線假設下的正確行為，不代表取得正式 schema metadata，也不宣稱完整 SOP 結案。
+
 ## Identity 更正
 
 使用者指出 RPT_SEQ 由資料庫 IDENTITY 自動產生。舊 HEIP.edmx 的 ACCOUNTING_WEB_ADDRESS 確實宣告 Identity；現行 SqlBulkCopy 未設定 KeepIdentity。確認 ERD 擷取工具未查詢 identity flag、seed、increment，DDL generator 也未輸出 IDENTITY，因此「文件化 DDL」不是完整的實體 schema authority。

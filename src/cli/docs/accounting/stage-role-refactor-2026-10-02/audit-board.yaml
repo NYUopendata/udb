@@ -16,11 +16,22 @@ counts:
 policy:
   historical_migration_status: unchanged
   whole_architecture_signoff: NOT_COMPLETE
-  open_followup: authoritative_identity_metadata_schema_revalidation_and_web_oracle_fix
+  open_followup: offline_identity_fixture_oracle_and_redundant_sequence_cleanup
   prior_persistence_signoffs: suspended_pending_identity_schema_revalidation
-  production_operations: identity_system_catalog_select_only_no_mutations
+  production_operations: prohibited_this_offline_session
   previous_uncommitted_review_fixes: excluded
 batches:
+  - id: OFFLINE_IDENTITY_REPLAY
+    status: PASS_OFFLINE_HYPOTHESES
+    scope: two_log_modes_each_thirteen_profiles_plus_shared_web
+    evidence: offline-acceptance-facts.json
+    acceptance: JSON_26_FIRST_SQL_26_SECOND_SQL_26_SHARED_WEB_2_PASS
+    schema: repository_erd_with_explicit_identity_hypotheses_not_formal_capture
+    main_identity: {seed: 101, increment: 3}
+    log_modes: [nonidentity, identity_1001_7]
+    runtime_modified: false
+    whole_sop_signoff: false
+    blocker: none_for_offline_work
   - id: FULL_SOURCE_REPLAY
     status: SCHEMA_AUTHORITY_REVALIDATION_REQUIRED
     scope: ten_commands_thirteen_implemented_source_profiles
@@ -83,7 +94,8 @@ batches:
         evidence: financial-situation/acceptance.md
         architecture: financial-situation/architecture.md
         full_sop_signoff: false
-        blocker: authoritative_main_and_log_identity_metadata_required
+        blocker: none_for_offline_work_formal_schema_equivalence_not_claimed
+        offline_revalidation: three_profiles_pass_both_log_modes_see_offline_acceptance_facts
         materialization_evidence: financial-situation/materialization-facts.json
         date_projection_fix: financial-situation/date-fix-facts.json
         retained: []

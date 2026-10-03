@@ -4,6 +4,7 @@
   "phase": "verified-baseline",
   "status": "SCHEMA_AUTHORITY_REVALIDATION_REQUIRED",
   "historicalStatus": "FAIL_FIVE_APPEND_WRITERS",
+  "supersedingOfflineEvidence": "offline-acceptance-facts.json: two explicit identity hypotheses each pass all thirteen profiles and shared Web; historical nonidentity failure evidence retained",
   "assessmentCorrection": "2026-10-03: five-writer defect attribution withdrawn. ERD extraction omitted identity metadata; historical counts describe that nonidentity fixture only, not production equivalence. Obtain authoritative identity metadata before runtime correction.",
   "evidenceTier": "A",
   "runtimeModified": false,

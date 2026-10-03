@@ -2,6 +2,7 @@
   "schema": "ipweb.accounting.identity-correction.v1",
   "date": "2026-10-03",
   "status": "TOOL_FIXED_FORMAL_SCHEMA_PENDING",
+  "offlineContinuation": {"userInstruction":"offline_only_use_repository_schemas","connectionBlockerApplies":false,"evidence":"offline-acceptance-facts.json","result":"PASS_OFFLINE_HYPOTHESES","formalMetadataStatus":"historical_blocker_retained_not_required_for_offline_progress"},
   "rootCause": "ERD extractor and renderer omitted identity metadata; prior nonidentity fixture cannot establish production equivalence",
   "withdrawnConclusion": "five append writers necessarily defective",
   "confirmedLegacyEvidence": "IP_Web.DataAccess.Heip/HEIP.edmx ACCOUNTING_WEB_ADDRESS.RPT_SEQ StoreGeneratedPattern=Identity",
