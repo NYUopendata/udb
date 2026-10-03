@@ -4,6 +4,8 @@ Accounting rollback, financial date/mixed-write and capacity SQL tests require `
 
 The account needs permission to create and drop databases on this disposable local test server. Each case creates a unique `IPWEB_TEST_<GUID>` database, builds its own documented schema and seed rows, and drops only that database on disposal. Connection pooling is disabled. Do not redirect a production connection through a local proxy. Tests do not read Excel, prior replay outputs, or an existing application database.
 
+Each owned database explicitly uses `Chinese_Taiwan_Stroke_CI_AS`, matching the accounting test database contract rather than inheriting the server default. The schema regression verifies database and column collation and Chinese `varchar` preservation.
+
 Without the variable, SQL cases explicitly skip; the negative-count pre-SQL case still runs. With the variable, creation, connection, schema or cleanup failures are failures, not skips. An interrupted process can leave its generated database behind; inspect ownership before manual cleanup.
 
 Each rollback case creates its own occupied row and sequence, preserving the full-state rollback oracle without prior replay. Financial mixed-write success commits before verification from a new connection; its failure trigger belongs to the transaction and disappears on rollback. The date case also checks restored state from a new connection. The old per-report connection variables are not used.

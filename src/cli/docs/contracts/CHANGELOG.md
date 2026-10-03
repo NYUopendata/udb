@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.115.0
+- Version: 1.115.1
 - Status: implemented
 - Last updated: 2026-10-03
 - Changelog:
+  - 1.115.1 / 2026-10-03: Financial identity acceptance1.0.1 aligns current-school predicate and DISTINCT key/name ambiguity with runtime; owned SQL fixtures explicitly use Chinese_Taiwan_Stroke_CI_AS.
   - 1.115.0 / 2026-10-03: Financial identity acceptance1.0 and persistence2.2 define pre-state upsert/LOG validation, dual-mode identity SQL fixtures and readonly verifier v3; runtime unchanged.
   - 1.114.0 / 2026-10-03: Accounting identity-acceptance1.0 and four persistence3.0 restore database-owned identity, independent source oracles and identity-backed rollback fixtures; formal schema equivalence remains unclaimed.
   - 1.113.0 / 2026-10-02: Accounting test-delivery1.0 requires case-owned SQL fixtures, durable mixed commit and reusable source oracle without task dependencies.

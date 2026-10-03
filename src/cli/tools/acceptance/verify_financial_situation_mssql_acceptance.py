@@ -26,9 +26,10 @@ def read_query(args,sql):
 
 def read_university_map(args):
     rows=read_query(args,"""
-        SELECT RIGHT('00'+CAST(u.UNIVERSITY_ID AS varchar),4) code,u.UNIVERSITY_KEY ukey
+        SELECT DISTINCT RIGHT('00'+CAST(u.UNIVERSITY_ID AS varchar),4) code,
+          u.UNIVERSITY_KEY ukey,u.UNIVERSITY_NAME
         FROM dbo.SYS_B_UNIVERSITY u
-        WHERE u.ACTIVE='Y' AND u.IS_OLD='N' AND EXISTS (
+        WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD <> 'Y') AND EXISTS (
           SELECT 1 FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL m
           WHERE m.STAT_UNIVERSITY_ID=u.UNIVERSITY_ID
           AND UPPER(LTRIM(RTRIM(m.UNIVERSITY_STATE)))='CURRENT')

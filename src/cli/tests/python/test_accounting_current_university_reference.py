@@ -1,4 +1,5 @@
 import sys
+import sqlite3
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -10,6 +11,43 @@ import verify_financial_situation_mssql_acceptance as financial
 
 
 class AccountingCurrentSchoolTests(unittest.TestCase):
+    def financial_lookup(self, schools, materials=None):
+        # Fixed four-digit IDs isolate predicate/DISTINCT behavior. Only the
+        # SQL Server ID formatting expression and schema prefix are adapted.
+        with sqlite3.connect(':memory:') as db:
+            db.row_factory = sqlite3.Row
+            db.execute('CREATE TABLE SYS_B_UNIVERSITY (UNIVERSITY_ID, UNIVERSITY_KEY, UNIVERSITY_NAME, ACTIVE, IS_OLD)')
+            db.execute('CREATE TABLE OPENDATA_B_SBRD_UNIVERSITY_MTL (STAT_UNIVERSITY_ID, UNIVERSITY_STATE)')
+            db.executemany('INSERT INTO SYS_B_UNIVERSITY VALUES (?,?,?,?,?)', schools)
+            db.executemany('INSERT INTO OPENDATA_B_SBRD_UNIVERSITY_MTL VALUES (?,?)',
+                           [('0007', ' current ')] if materials is None else materials)
+            def query(args, sql):
+                sql = sql.replace("RIGHT('00'+CAST(u.UNIVERSITY_ID AS varchar),4)", 'u.UNIVERSITY_ID').replace('dbo.', '')
+                return [dict(row) for row in db.execute(sql)]
+            with patch.object(financial, 'read_query', side_effect=query):
+                return financial.read_university_map(SimpleNamespace())
+
+    def test_financial_accepts_null_and_all_non_old_flags(self):
+        for flag in (None, 'N', 'X', ''):
+            with self.subTest(flag=flag):
+                self.assertEqual({'0007': 'KEY'}, self.financial_lookup([('0007', 'KEY', 'School', 'Y', flag)]))
+
+    def test_financial_excludes_old_inactive_and_noncurrent_schools(self):
+        for active, old, materials in [('Y', 'Y', None), ('N', 'N', None),
+                                        ('Y', 'N', []), ('Y', 'N', [('0007', 'OLD')])]:
+            with self.subTest(active=active, old=old, materials=materials):
+                self.assertEqual({}, self.financial_lookup([('0007', 'KEY', 'School', active, old)], materials))
+
+    def test_financial_collapses_identical_rows_and_duplicate_current_materials(self):
+        row = ('0007', 'KEY', 'School', 'Y', 'N')
+        self.assertEqual({'0007': 'KEY'}, self.financial_lookup([row, row], [('0007', 'CURRENT')] * 2))
+
+    def test_financial_preserves_key_and_name_ambiguity(self):
+        for key, name in [('OTHER', 'School'), ('KEY', 'Other school')]:
+            with self.subTest(key=key, name=name):
+                with self.assertRaisesRegex(ValueError, 'Ambiguous'):
+                    self.financial_lookup([('0007', 'KEY', 'School', 'Y', 'N'), ('0007', key, name, 'Y', 'N')])
+
     def test_both_oracles_require_current_non_old_master(self):
         for module in (cash, financial):
             target, method, rows = (cash, 'run_sqlcmd', ['0007\tNEW']) if module is cash else (financial, 'read_query', [{'code':'0007','ukey':'NEW'}])

@@ -1,7 +1,7 @@
 schema: ipweb.contract.v1
 id: accounting.financial_identity.acceptance
 kind: acceptance_contract
-metadata: {version: "1.0.0", status: implemented, date: "2026-10-03"}
+metadata: {version: "1.0.1", status: implemented, date: "2026-10-03"}
 bindings:
   narrative_ref: narratives/accounting-financial-identity-acceptance.md
 scope:
@@ -13,6 +13,8 @@ oracle:
   source_selection: exact_sheet_then_unique_trimmed_match
   data_source: filename_report_data_source_patterns_unknown_NA
   reference_coverage: distinguish_missing_fixture_from_excluded_current_empty_key
+  reference_predicate: active_Y_and_IS_OLD_null_or_not_Y_and_current_mtl
+  reference_distinct: normalized_code_university_key_and_name_preserve_ambiguity
   group_key: [YEAR, UNIVERSITY_KEY]
   existing_predicate: ACTIVE_N
   insert: allocate_business_keys_only_for_new_groups_database_identity_independent
@@ -31,6 +33,7 @@ cli:
   removed: implicit_container_defaults_mode_serial_and_allow_seq_advance_switches
   identity: explicit_main_first_increment_and_log_mode_with_log_first_increment_when_identity
 fixtures:
+  collation: Chinese_Taiwan_Stroke_CI_AS
   main: identity_101_3_primary_key
   log_modes: [nonidentity_copy, identity_1001_7]
   rollback: all_main_log_SYS_SEQ_unchanged_after_second_update_failure

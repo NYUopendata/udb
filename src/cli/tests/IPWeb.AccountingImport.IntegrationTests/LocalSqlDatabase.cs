@@ -26,7 +26,7 @@ internal sealed class LocalSqlDatabase : IDisposable
         settings.InitialCatalog = name;
         ConnectionString = settings.ConnectionString;
         using var connection = new SqlConnection(masterConnection);
-        connection.Execute($"CREATE DATABASE [{name}]");
+        connection.Execute($"CREATE DATABASE [{name}] COLLATE Chinese_Taiwan_Stroke_CI_AS");
         owned = true;
     }
 
