@@ -99,6 +99,7 @@
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
       "status": "DERIVED_DONE_ISOLATED_FORMAL_REFERENCE_NOT_RUN",
       "implementation_status": "REUSE_COMMITTED_RAW_IMPORTER_PURE_ORACLE_21_GREEN",
+      "implementation_commit": "14933cc53b9c2f1a37c57e1ea14303c62e668d17",
       "contract_candidate_ref": "teacher-prepared-age/candidate.contract.yaml",
       "contract_ref": "../../contracts/teacher-prepared-age.contract.yaml",
       "qa_ref": "teacher-prepared-age/reverse-and-QA.md",
