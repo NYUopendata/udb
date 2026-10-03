@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.114.0
+- Version: 1.115.0
 - Status: implemented
 - Last updated: 2026-10-03
 - Changelog:
+  - 1.115.0 / 2026-10-03: Financial identity acceptance1.0 and persistence2.2 define pre-state upsert/LOG validation, dual-mode identity SQL fixtures and readonly verifier v3; runtime unchanged.
   - 1.114.0 / 2026-10-03: Accounting identity-acceptance1.0 and four persistence3.0 restore database-owned identity, independent source oracles and identity-backed rollback fixtures; formal schema equivalence remains unclaimed.
   - 1.113.0 / 2026-10-02: Accounting test-delivery1.0 requires case-owned SQL fixtures, durable mixed commit and reusable source oracle without task dependencies.
   - 1.112.1 / 2026-10-02: Declare shared SYS_SEQ Int32 capacity and financial-situation serial overflow guards before implementation.
@@ -823,6 +824,11 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ## accounting.financial_situation.persistence
+
+### 2.2.0 / 2026-10-03
+
+- 主表identity與LOG copy/identity分開驗收，before snapshot＋Excel獨立推導mixed insert/update／舊值LOG，替换v2新值比較。
+- case-owned identity fixtures補兩LOG模式成功、晚期update失敗回滾及容許identity gap的retry；日期與serial容量回歸保留。契約／QA先於red，本中央索引於closeout補登。
 
 - 2.0.1 / 2026-10-02: Preserve stored TRX_DATE text exactly in existing-record query and LOG snapshot; fix second-import length overflow.
 

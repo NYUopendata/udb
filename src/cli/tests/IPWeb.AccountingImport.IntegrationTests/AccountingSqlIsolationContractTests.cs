@@ -12,10 +12,12 @@ public sealed class AccountingSqlIsolationContractTests
     [InlineData(typeof(PrivateCapitalExpenditureRollbackSqlTests))]
     [InlineData(typeof(FinancialSituationDateSqlTests))]
     [InlineData(typeof(FinancialSituationMixedSqlTests))]
+    [InlineData(typeof(FinancialSituationCapacitySqlTests))]
+    [InlineData(typeof(FinancialIdentitySchemaSqlTests))]
     public void Sql_regressions_use_the_owned_database_opt_in(Type suite)
     {
         var facts = suite.GetMethods().Select(m => m.GetCustomAttribute<FactAttribute>()).OfType<FactAttribute>().ToArray();
         Assert.NotEmpty(facts);
-        Assert.All(facts, fact => Assert.IsType<LocalSqlFactAttribute>(fact));
+        Assert.All(facts, fact => Assert.True(fact is LocalSqlFactAttribute or LocalSqlTheoryAttribute));
     }
 }

@@ -16,11 +16,22 @@ counts:
 policy:
   historical_migration_status: unchanged
   whole_architecture_signoff: NOT_COMPLETE
-  open_followup: financial_upsert_log_durable_identity_fixture_oracle_and_formal_schema_evidence
+  open_followup: formal_schema_evidence_and_domain_decision_only
   prior_persistence_signoffs: suspended_pending_identity_schema_revalidation
   production_operations: prohibited_this_offline_session
   previous_uncommitted_review_fixes: excluded
 batches:
+  - id: FINANCIAL_IDENTITY_ACCEPTANCE
+    status: VERIFIED_OFFLINE
+    scope: financial_permanent_prestate_oracle_and_case_owned_dual_log_identity_fixtures
+    evidence: financial-identity-facts.json
+    runtime_modified: false
+    architecture: fresh_graph_byte_identical_266_bindings
+    tests: {dotnet_passed: 1879, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 373}
+    acceptance: THREE_FINANCIAL_PROFILES_TWO_RUNS_TWO_LOG_MODES_TWELVE_STANDALONE_PASS
+    regression: ALL_THIRTEEN_PROFILES_BOTH_LOG_MODES_PASS
+    rollback: main_log_sequence_unchanged_and_real_retry_identity_gaps_allowed
+    whole_sop_signoff: false
   - id: APPEND_IDENTITY_CLEANUP
     status: VERIFIED_OFFLINE
     scope: four_expanded_writers_nine_append_verifiers_four_identity_sql_fixtures
@@ -29,7 +40,7 @@ batches:
     tests: {dotnet_passed: 1872, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 326}
     acceptance: TWO_LOG_MODES_EACH_THIRTEEN_PROFILES_TWO_RUNS_SHARED_WEB_AND_TEN_STANDALONE_RUNS_PASS
     business_SYS_SEQ: unchanged
-    financial_durable_identity_fixture_oracle: deferred_separate_sop_batch
+    financial_durable_identity_fixture_oracle: resolved_by_FINANCIAL_IDENTITY_ACCEPTANCE
     whole_sop_signoff: false
   - id: OFFLINE_IDENTITY_REPLAY
     status: PASS_OFFLINE_HYPOTHESES

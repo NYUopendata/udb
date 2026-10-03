@@ -15,7 +15,7 @@ public sealed class FinancialSituationDateSqlTests
         const string original = "2025/01/02 03:04:05";
         database.Execute("""
             INSERT dbo.ACCOUNTING_FINANCIAL_SITUATION VALUES
-            (0,'DATE00000001',1,114,'ACCOUNTING','SCHOOL','113','NONE',NULL,1,NULL,NULL,'Y','N',@original,'Robot',1);
+            ('DATE00000001',1,114,'ACCOUNTING','SCHOOL','113','NONE',NULL,1,NULL,NULL,'Y','N',@original,'Robot',1);
             """, new { original });
         const string expected = "2026/01/02 03:04:05";
         using (var context = new SqlAccountingDbContext(database.ConnectionString))

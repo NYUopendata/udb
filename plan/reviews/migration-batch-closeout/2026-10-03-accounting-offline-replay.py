@@ -125,6 +125,22 @@ def main():
             cursor.execute(f"TRUNCATE TABLE dbo.[{table}]; UPDATE dbo.SYS_SEQ SET NOW_VALUE=0 WHERE ID='SEQ_RPT';")
             initial=state(table);assert initial==dict(main=[],log=[],sequence=0)
             sheet=m.get('outputSheet',m['sourceSheet']).strip()
+            def capture_financial(before,phase):
+                before_path=dest/(config+'-'+phase+'-before.json')
+                # Caller invokes this capture before the corresponding import.
+                save(before_path,before)
+                return before_path
+            def check_financial(before_path,phase,main_first):
+                argv=[sys.executable,str(ROOT/'src/cli/tools/acceptance/verify_financial_situation_mssql_acceptance.py'),
+                    '--xlsx',str(path),'--sheet',sheet,'--before',str(before_path),
+                    '--server',f'127.0.0.1,{PORT}','--database',DB,
+                    '--expected-first-rpt-seq',str(main_first),'--expected-rpt-seq-increment','3',
+                    '--log-mode','identity' if MODE=='identity' else 'copy']
+                if MODE=='identity':argv+=['--expected-first-log-rpt-seq','1001','--expected-log-rpt-seq-increment','7']
+                checked=subprocess.run(argv,env=dict(os.environ,MSSQL_SA_PASSWORD=parts['password']),capture_output=True,text=True)
+                report=json.loads(checked.stdout);save(dest/(config+'-'+phase+'-standalone.json'),report)
+                assert checked.returncode==0 and report['success'],('Financial standalone',report.get('mismatches'))
+                item[phase+'StandaloneVerifierPassed']=True
             def invoke(target,phase):
                 argv=['dotnet',str(binary),cmd,'import','--file',str(path),'--sheet',sheet,'--target',target]
                 artifact=dest/(config+'-artifact.json')
@@ -149,6 +165,7 @@ def main():
             result,artifact=invoke('json','json');item['jsonSuccess']=result['success'];assert result['success']
             assert state(table)==initial
             json_parity(json.loads(artifact.read_text(),parse_float=Decimal),json_expected);item['jsonValuesMatch']=True
+            if not modname:first_before=capture_financial(initial,'first')
             first_result,_=invoke('mssql','first');first=state(table);item['firstSuccess']=first_result['success']
             item['firstStateHash']=digest(first)
             if not first_result['success']:
@@ -181,6 +198,9 @@ def main():
                 item['numericSums']={c:sum(r[c] for r in first['main']) for c in ['RPT_SEQ','YEAR','COUNT']}
                 assert item['numericSums']=={c:sum(r[c] for r in sql_expected) for c in item['numericSums']}
             item['firstValuesMatch']=True
+            if not modname:
+                check_financial(first_before,'first',101)
+                second_before=capture_financial(first,'second')
             second_result,_=invoke('mssql','second');second=state(table)
             item.update(secondSuccess=second_result['success'],secondIssues=second_result['issues'],stateHashes=[digest(first),digest(second)],rollbackStateUnchanged=first==second)
             if second_result['success']:
@@ -211,6 +231,7 @@ def main():
                     assert item['logNumericSums']['RPT_SEQ']==expected_log_sum
                     assert all(item['logNumericSums'][c]==sum(r[c] for r in first['main']) for c in ['YEAR','COUNT'])
                 item['secondValuesMatch']=True
+                if not modname:check_financial(second_before,'second',101+3*len(first['main']))
             else:
                 assert first==second,'Partial mutation on failed second import'
             for r in first['main']+second['main']+second['log']:

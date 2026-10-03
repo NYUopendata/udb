@@ -9,10 +9,12 @@ namespace IPWeb.AccountingImport.IntegrationTests;
 
 public sealed class FinancialSituationCapacitySqlTests
 {
-    [LocalSqlFact]
-    public void Serial_overflow_rejects_all_writes_and_rolls_back_allocated_sequence()
+    [LocalSqlTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Serial_overflow_rejects_all_writes_and_rolls_back_allocated_sequence(bool logIdentity)
     {
-        using var db = CreateDatabase(int.MaxValue);
+        using var db = CreateDatabase(int.MaxValue, logIdentity);
         var before = Snapshot(db);
         var factory = new ObservedFactory(db.ConnectionString);
         Assert.Throws<OverflowException>(() => Run(factory));
@@ -22,10 +24,12 @@ public sealed class FinancialSituationCapacitySqlTests
         Assert.Equal(before,Snapshot(db));
     }
 
-    [LocalSqlFact]
-    public void Last_legal_serial_commits_mixed_insert_update_and_old_log_durably()
+    [LocalSqlTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Last_legal_serial_commits_mixed_insert_update_and_old_log_durably(bool logIdentity)
     {
-        using var db = CreateDatabase(int.MaxValue-1);
+        using var db = CreateDatabase(int.MaxValue-1, logIdentity);
         var old = db.Scalar<string>("SELECT * FROM dbo.ACCOUNTING_FINANCIAL_SITUATION FOR JSON PATH, INCLUDE_NULL_VALUES");
         var factory = new ObservedFactory(db.ConnectionString);
         var result = Run(factory);
@@ -42,6 +46,8 @@ public sealed class FinancialSituationCapacitySqlTests
         Assert.Single(log);
         Assert.Equal("2026/01/02 03:04:05",log[0]!["LOG_DATE"]!.GetValue<string>());
         log[0]!.AsObject().Remove("LOG_DATE");
+        Assert.Equal(logIdentity ? 1001 : 101, log[0]!["RPT_SEQ"]!.GetValue<int>());
+        if (logIdentity) log[0]!["RPT_SEQ"] = 101;
         Assert.True(System.Text.Json.Nodes.JsonNode.DeepEquals(System.Text.Json.Nodes.JsonNode.Parse(old),log));
         var expected = System.Text.Json.Nodes.JsonNode.Parse(old)!.AsArray();
         expected[0]!["FINANCIAL_SITUATION_SERIAL_KEY"] = int.MaxValue;
@@ -50,7 +56,7 @@ public sealed class FinancialSituationCapacitySqlTests
         expected[0]!["TRX_DATE"] = "2026/01/02 03:04:05";
         expected.Insert(0,new System.Text.Json.Nodes.JsonObject
         {
-            ["RPT_SEQ"]=7,["FINANCIAL_SITUATION_KEY"]="000000000001",
+            ["RPT_SEQ"]=104,["FINANCIAL_SITUATION_KEY"]="000000000001",
             ["FINANCIAL_SITUATION_SERIAL_KEY"]=1,["YEAR"]=114,["DATA_SOURCE"]="ACCOUNTING",
             ["UNIVERSITY_KEY"]="NEW",["AUDIT_RANGE"]="113",["SITUATION"]="NONE",["FACTOR"]=null,
             ["COUNT"]=3,["RESULT"]="replacement",["COMMENT"]="comment",["HAVE_DATA"]="Y",
@@ -60,16 +66,16 @@ public sealed class FinancialSituationCapacitySqlTests
             System.Text.Json.Nodes.JsonNode.Parse(Snapshot(db).Main)));
     }
 
-    private static LocalSqlDatabase CreateDatabase(int serial)
+    private static LocalSqlDatabase CreateDatabase(int serial, bool logIdentity)
     {
         var db = new LocalSqlDatabase();
         try
         {
             db.CreateSequence(0);
-            db.CreateFinancialTables();
+            db.CreateFinancialTables(logIdentity);
             db.Execute("""
                 INSERT dbo.ACCOUNTING_FINANCIAL_SITUATION VALUES
-                (7,'OLD000000001',@serial,114,'ACCOUNTING','OLD','113','NONE',NULL,3,'original',NULL,'Y','N','2025/01/02 03:04:05','Robot',1);
+                ('OLD000000001',@serial,114,'ACCOUNTING','OLD','113','NONE',NULL,3,'original',NULL,'Y','N','2025/01/02 03:04:05','Robot',1);
                 """,new { serial });
             return db;
         }

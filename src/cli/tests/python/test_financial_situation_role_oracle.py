@@ -3,6 +3,7 @@ import importlib.util
 import ast
 from pathlib import Path
 import openpyxl
+import pytest
 
 ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('financial_source_oracle',ROOT/'src/cli/tools/acceptance/oracles/financial_situation.py')
@@ -42,3 +43,15 @@ def test_private_nonpositive_total_does_not_infer_counts_from_labels(tmp_path):
         [[114,'1001','113','','建議改進事項：9件',0,'']])
     rows,_=oracle.expected_rows(path,{})
     assert [(r['SITUATION'],r['COUNT'],r['UNIVERSITY_KEY']) for r in rows]==[('NONE',0,''),('TRACE',0,'')]
+
+@pytest.mark.parametrize('filename,expected',[
+    ('教育部.xlsx','MOE'),('高教.xlsx','HEDB'),('技專.xlsx','TVEDB'),
+    ('統計處.xlsx','STAT'),('會計處.xlsx','ACCOUNTING'),('unknown.xlsx','N/A')])
+def test_filename_data_source_and_explicit_sheet(tmp_path,filename,expected):
+    book=openpyxl.Workbook();book.active.title='NotTheSource'
+    sheet=book.create_sheet(' Source ')
+    sheet.append(['查核年度','學校代碼','受查範圍(年度)','未發現重大異常情形'])
+    sheet.append([114,'0007','113',1])
+    path=tmp_path/filename;book.save(path);book.close()
+    rows,count=oracle.expected_rows(path,{'0007':'K7'},'Source')
+    assert count==1 and rows[0]['DATA_SOURCE']==expected

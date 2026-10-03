@@ -53,11 +53,11 @@ internal sealed class LocalSqlDatabase : IDisposable
             """, new { value });
     }
 
-    public void CreateFinancialTables()
+    public void CreateFinancialTables(bool logIdentity = false)
     {
-        // Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_SITUATION.md.
+        // Repository column schema plus explicit OFFLINE identity hypotheses, not formal metadata.
         const string columns = """
-            RPT_SEQ int NOT NULL, FINANCIAL_SITUATION_KEY varchar(12) NOT NULL,
+            FINANCIAL_SITUATION_KEY varchar(12) NOT NULL,
             FINANCIAL_SITUATION_SERIAL_KEY int NOT NULL, YEAR int NOT NULL,
             DATA_SOURCE varchar(12) NOT NULL, UNIVERSITY_KEY varchar(12) NOT NULL,
             AUDIT_RANGE varchar(20) NOT NULL, SITUATION varchar(40) NOT NULL,
@@ -66,8 +66,9 @@ internal sealed class LocalSqlDatabase : IDisposable
             TRX_DATE varchar(19) NOT NULL, TRX_USER_KEY varchar(12) NOT NULL,
             TRX_USER_SERIAL_KEY int NOT NULL
             """;
-        Execute($"CREATE TABLE dbo.ACCOUNTING_FINANCIAL_SITUATION ({columns});" +
-                $"CREATE TABLE dbo.ACCOUNTING_FINANCIAL_SITUATION_LOG ({columns}, LOG_DATE varchar(19) NOT NULL);");
+        var logColumn = logIdentity ? "int IDENTITY(1001,7) NOT NULL PRIMARY KEY" : "int NOT NULL";
+        Execute($"CREATE TABLE dbo.ACCOUNTING_FINANCIAL_SITUATION (RPT_SEQ int IDENTITY(101,3) NOT NULL PRIMARY KEY,{columns});" +
+                $"CREATE TABLE dbo.ACCOUNTING_FINANCIAL_SITUATION_LOG (RPT_SEQ {logColumn},{columns}, LOG_DATE varchar(19) NOT NULL);");
     }
 
     public void Dispose()
@@ -83,6 +84,15 @@ internal sealed class LocalSqlDatabase : IDisposable
 public sealed class LocalSqlFactAttribute : FactAttribute
 {
     public LocalSqlFactAttribute()
+    {
+        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(LocalSqlDatabase.EnvironmentVariable)))
+            Skip = "Requires opt-in local master connection; creates and drops only its own unique database.";
+    }
+}
+
+public sealed class LocalSqlTheoryAttribute : TheoryAttribute
+{
+    public LocalSqlTheoryAttribute()
     {
         if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(LocalSqlDatabase.EnvironmentVariable)))
             Skip = "Requires opt-in local master connection; creates and drops only its own unique database.";

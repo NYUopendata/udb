@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_financial_situation_persistence
 metadata:
   created_date: "2026-04-24"
-  version: "2.1.1"
+  version: "2.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationpersistence
   changelog:
+    - version: "2.2.0"
+      date: "2026-10-03"
+      category: minor
+      change_set: database_identity_and_before_state_upsert_acceptance
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-220
     - version: "2.1.1"
       date: "2026-10-02"
       category: patch
@@ -122,9 +127,8 @@ mapping:
       target_column: FINANCIAL_SITUATION_KEY
     generated_values:
       RPT_SEQ:
-        source: expanded_row_index
-        start: 0
-        step: 1
+        source: destination_database_identity_without_keep_identity
+        materialization_input: unchanged_batch_local_placeholder
     fixed_values:
       FINANCIAL_SITUATION_SERIAL_KEY: 1
       HAVE_DATA: "Y"
@@ -161,6 +165,7 @@ mapping:
   log_snapshot:
     target_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
     source: existing_row
+    rpt_seq: original_value_for_nonidentity_log_or_independent_destination_identity
     trx_date: preserve_stored_varchar_19_exactly_without_reformat_or_concatenation
     additional_columns:
       LOG_DATE:
@@ -180,7 +185,8 @@ acceptance:
   verifier:
     runtime: python3
     path: src/cli/tools/acceptance/verify_financial_situation_mssql_acceptance.py
-    output_schema: ipweb.accounting.financial-situation.mssql-acceptance.v2
+    output_schema: ipweb.accounting.financial-situation.mssql-acceptance.v3
+    contract_ref: accounting-financial-identity-acceptance.contract.yaml
   source:
     type: xlsx
     sheet_variants:
@@ -192,26 +198,20 @@ acceptance:
     log_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
     order_by: [FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY]
   value_compare:
-    columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+    columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
   numeric_sum_compare:
     columns: [RPT_SEQ, YEAR, COUNT]
   sequence_compare:
     allocator_id: SEQ_RPT
-    modes:
-      - code: existing_year_update
-        year_values: [113]
-        start_now_value: 0
-        expected_now_value: start_now_value
-      - code: new_year_insert
-        year_values: [114]
-        start_now_value: 0
-        expected_now_value: expanded_row_count_plus_start
+    start_now_value: pre_import_snapshot
+    expected_now_value: start_plus_new_group_insert_row_count
+    update_only: unchanged
   log_compare:
-    columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, LOG_DATE]
+    columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, LOG_DATE]
 
 role_refactor_verification:
   path: plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-replay.py
-  full_sop_signoff: true
+  full_sop_signoff: false
   blocker: null
   schema_and_materialization_evidence: ../accounting/stage-role-refactor-2026-10-02/financial-situation/materialization-facts.json
   date_projection_fix_evidence: ../accounting/stage-role-refactor-2026-10-02/financial-situation/date-fix-facts.json

@@ -1,16 +1,22 @@
 # Accounting Financial Situation Persistence Narrative
 
 Document metadata:
-- Version: 2.1.1
+- Version: 2.2.0
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-03
 - Contract binding: `../accounting-financial-situation-persistence.contract.yaml`
 - Changelog:
+  - 2.2.0 / 2026-10-03: Database-owned identity and pre-import-state upsert acceptance; runtime unchanged.
   - 2.1.1 / 2026-10-02: Reject Int32 serial overflow before any bulk write.
   - 2.1.0 / 2026-10-02: Match documented schema and materialize all mixed writes before first bulk.
   - 2.0.1 / 2026-10-02: Preserve existing varchar TRX_DATE exactly in query projection and LOG snapshots.
   - 1.1.0 / 2026-04-24: Amended and implemented persistence bindings for existing-year update, LOG snapshot, and inserted-versus-updated result reporting.
   - 1.0.0 / 2026-04-24: Established and implemented report-specific persistence behavior for `ACCOUNTING_FINANCIAL_SITUATION`.
+
+## Version 2.2.0
+
+主表 RPT_SEQ 由資料庫 IDENTITY 產生，輸入仍保留批內placeholder；更新保留舊identity。LOG依明示schema保存舊RPT_SEQ或產生獨立identity，不假設兩者相同。2.0所述ERD未列identity不是正式schema證明。
+永久驗收改用 [Financial identity 驗收契約](accounting-financial-identity-acceptance.md) 的匯入前全狀態與Excel推導，核對新增、舊值LOG、主表保留欄、日期與numeric sums。CLI v3不再沿用v2的insert/update推測參數。離線假設不升格為正式metadata或整體SOP完成。
 
 ## Version 2.1.1
 
@@ -56,7 +62,7 @@ This persistence contract maps W2 `財1-6-113` and `財1-6-114` expanded write-p
 
 `FinancialSituationDataModel` public constructor parameters must match the table columns exactly: `RPT_SEQ`, `FINANCIAL_SITUATION_KEY`, `FINANCIAL_SITUATION_SERIAL_KEY`, `YEAR`, `DATA_SOURCE`, `UNIVERSITY_KEY`, `AUDIT_RANGE`, `SITUATION`, `FACTOR`, `COUNT`, `RESULT`, `COMMENT`, `HAVE_DATA`, `ACTIVE`, `TRX_DATE`, `TRX_USER_KEY`, and `TRX_USER_SERIAL_KEY`.
 
-`FINANCIAL_SITUATION_KEY` comes from `ISysSequenceService.GetsysKey("SEQ_RPT", expandedRowCount)`, using the same 12-character uppercase hexadecimal format as ImportExcel. `RPT_SEQ` follows the ordered expanded row index for the committed batch.
+`FINANCIAL_SITUATION_KEY` comes from `ISysSequenceService.GetsysKey("SEQ_RPT", insertRowCount)`, using the same 12-character uppercase hexadecimal format as ImportExcel. The input `RPT_SEQ` is a placeholder; the identity destination owns its persisted value.
 
 ## Acceptance Bindings
 

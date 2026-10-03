@@ -1,6 +1,12 @@
 # 會計追加匯入 RPT_SEQ 衝突
 
-狀態：OPEN／SCHEMA_AUTHORITY_REVALIDATION_REQUIRED。2026-10-03 撤回「五個寫入器有缺陷」的歸因；下方原始執行結果保留，但僅適用於遺漏 identity 的驗收庫，不能作為正式 schema 等價證據。
+狀態：RESOLVED_OFFLINE／FORMAL_SCHEMA_METADATA_PENDING。追加式與Financial永久驗收修復已完成；正式schema核對留獨立後續，非离線工作blocker。2026-10-03 撤回「五個寫入器有缺陷」的歸因；下方原始執行結果保留，但僅適用於遺漏 identity 的驗收庫，不能作為正式 schema 等價證據。
+
+## Financial 永久验收修復完成（2026-10-03）
+
+永久verifier v3以匯入前快照＋Excel獨立推導upsert，主表identity保留、LOG舊值／獨立identity分開核對。兩種LOG模式均通過mixed insert/update晚期失敗的完整main／LOG／SYS_SEQ回滾與真retry；identity gap不判錯。
+三份Financial來源兩輪×兩LOG模式共12次standalone全部通過；全13來源也通過兩模式回歸。程式runtime完全未改，純驗收／fixture修復。
+證據：`src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-identity-facts.json`。下方Financial待辦與OPEN敘述為歷史紀錄，已由本節取代；正式metadata尚待核實，不宣稱全部SOP結案。
 
 ## 追加式修復完成（2026-10-03）
 
