@@ -1,6 +1,6 @@
 # 研1 遷移設計與 QA 審查
 
-狀態：ROOT_REVIEW_PASS_WITH_CONDITIONS，離線驗收已通過，最終獨立 review 尚待完成。Root 已核准架構／12桶／負數 rounding／shared current 加 missing '-'／三 profile／identity overlay。正式基準為 contracts/research-industry-cooperative-research-project.contract.yaml v1.2.0（v1.0 與 v1.1 分別先鎖定及 Red，再依已核准修訂重跑）；114 項 University baseline 通過。完整測試及離線結果見 research-1-acceptance.md 與 architecture-review.md。
+狀態：ROOT_REVIEW_PASS_WITH_CONDITIONS，離線驗收已通過，最終獨立 review 已 PASS_WITH_DISCLOSED_LIMITS。Root 已核准架構／12桶／負數 rounding／shared current 加 missing '-'／三 profile／identity overlay。正式基準為 contracts/research-industry-cooperative-research-project.contract.yaml v1.2.0（v1.0 與 v1.1 分別先鎖定及 Red，再依已核准修訂重跑）；114 項 University baseline 通過。完整測試及離線結果見 research-1-acceptance.md 與 architecture-review.md。
 
 Root條件已鎖定：DataSource未知空字串、三if last-wins與normalized檔名不偽造來源；first physical all-blank終止，value Trim、DataFormatter未使用、CurrentCulture decimal、年度SQL int conversion及空numeric/缺header；shared baseline與真正dependency分開，simulated keys明示、formal NOT_RUN。各項須獨立回歸測試；未證實條件停該項。Root同意Red→fill→freshRoslyn，架構review前不fullgreen；DB/commit/push另待通知。
 
@@ -70,7 +70,7 @@ Root於v1.0 compiled red之後、fill之前核准v1.1：lookup移ReadSource、Ru
 
 ## 未決事項
 
-1. Shared current lookup + legacy missing `-`、signed metrics、三來源已獲 root 核准；最後實作／驗收獨立 review 待完成。
+1. Shared current lookup + legacy missing `-`、signed metrics、三來源已獲 root 核准；最後實作／驗收獨立 review 已 PASS_WITH_DISCLOSED_LIMITS。
 2. Formal RPT_SEQ metadata 未驗證；明列 identity(101,3) 離線 overlay 已核准並實查，不能冒稱 formal sign-off。
 3. HEDB第二／三次值不同，不決定正式業務版本；此輪只以各自source exact驗證migration。
 4. 研2只有已刪除具名輸出，其與derived view／彙總workbook的關係待下一張確認。

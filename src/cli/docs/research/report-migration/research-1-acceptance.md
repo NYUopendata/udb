@@ -1,6 +1,6 @@
 # 研1 隔離來源驗收
 
-判定：離線 simulated-reference PASS；正式 reference／正式 identity metadata 為 NOT_RUN／NOT_VERIFIED。獨立 root 最終 review、commit、handoff 尚未完成。
+判定：離線 simulated-reference PASS；正式 reference／正式 identity metadata 為 NOT_RUN／NOT_VERIFIED。Root 最終 review PASS_WITH_DISCLOSED_LIMITS；實作 commit `e8ceb3f7453be605b832f9e363533f671a05bc6b`（未 push），worklog／handoff 已透過 coding shared lineage 渲染。
 
 驗收器：`src/cli/tools/acceptance/research_industry_acceptance.py`。Excel 正規化仍使用 `src/cli/tools/excel/normalize_excel.py`，兩者不互相 import。驗收器從原檔重新計算 expected，不採 CLI 值當 expected。
 

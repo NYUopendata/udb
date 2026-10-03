@@ -2,7 +2,7 @@ schema: ipweb.contract.v1
 id: research.industry_cooperative_research_project
 metadata:
   version: 1.2.0
-  status: implemented_offline_acceptance_pass_final_review_pending
+  status: committed_offline_accepted_formal_not_run
   narrative: narratives/research-industry-cooperative-research-project.md
   runtime_implementation_authorized: true
 scope:

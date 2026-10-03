@@ -1,0 +1,20 @@
+{
+  "schema": "ipweb.research.closeout-lineage.v1",
+  "bundle": "0e1adb70-8b8e-4b37-9860-08a035985d5e",
+  "sharedLineage": "1e38d601f494f6c309f283d7e2981be711c36ace06bd3a8a36fcf5fb4aa2f739",
+  "formatting": "Only trailing whitespace stripped from rendered projections; raw renders and tool receipts preserved locally.",
+  "projections": [
+    {
+      "projection": "src/cli/docs/research/worklog.md",
+      "rawRender": ".local/research-1-acceptance/worklog-rendered.md",
+      "rawSha256": "6a92c80f3a8f5da612c728e6888d694de74977b0a1e26a6d04f8b1edda6c64c0",
+      "canonicalSha256": "bc6a35d61f97f1cc52510b3f6a6eae4c529320c1d8426a18c715675370dfe506"
+    },
+    {
+      "projection": "src/cli/docs/research/handoff.md",
+      "rawRender": ".local/research-1-acceptance/handoff-rendered.md",
+      "rawSha256": "aa90ef288ef4ed4563ef72f1e733fccaf51cd4240d0eca75ff5529c3f23da5b8",
+      "canonicalSha256": "ee94b6a73cc79db514ab480cf8aa2a137e2881c8216adb544f91deebf47de070"
+    }
+  ]
+}

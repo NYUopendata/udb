@@ -8,7 +8,7 @@
 
 | 順序 | 表冊 | 個別檔案數 | Legacy / target | 現況 |
 | --- | --- | ---: | --- | --- |
-| 1 | 研1 各類計畫經費 | 20 | FrmSirdIndustryCooperativeResearchProject / SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT | v1.2 實作／green／三来源離線SQL驗收通過；最終review待完成 |
+| 1 | 研1 各類計畫經費 | 20 | FrmSirdIndustryCooperativeResearchProject / SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT | v1.2 實作／green／三来源離線SQL驗收通過；最終review通過，本地已commit |
 | 2 | 研2 產學合作計畫經費 | 1 | 同表 derived view 候選 | 唯一具名檔標示已刪除；不可直接獨立建 importer |
 | 3 | 研3 專利、新品種、授權 | 17 | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | CLI_PENDING |
 | 4 | 研4 智慧財產權運用金額 | 18 | FrmSirdIntellectualProperty / SIRD_INTELLECTUAL_PROPERTY_STATISTICS | CLI_PENDING |
@@ -30,7 +30,7 @@ Legacy form、file mapping、domain `ResearchProject` 與 plan-work 高教／技
 | HEDB 113／11410 第三次 | 1d18d13b1c4db67a38e49d983b0a6c04a5720247e60293e5a55734f0fc352347 |
 | TVEDB 113／11410 第三次 | d02aa7833bf46d9cfd8e7d3a085c149be360b4bc63ed84af5501dc8239cedf31 |
 
-詳細規則、guardrail、root-cause matrix 與 QA 見 [research-1-design-review.md](research-1-design-review.md)。已完成 contract／QA、Red、runtime、fresh Roslyn 與 root 附條件架構審查；完整 green 為 .NET 1,597 passed／1 formal-reference skipped、Python 245 passed、CLI build 0 diagnostics。三來源逐格／JSON15欄／隔離SQL雙輪／rollback＋retry通過，見 [research-1-acceptance.md](research-1-acceptance.md)。正式參照 NOT_RUN；最終獨立review、commit與worklog/handoff未完成，不能宣告整類migration完成。
+詳細規則、guardrail、root-cause matrix 與 QA 見 [research-1-design-review.md](research-1-design-review.md)。已完成 contract／QA、Red、runtime、fresh Roslyn 與 root 附條件架構審查；完整 green 為 .NET 1,597 passed／1 formal-reference skipped、Python 245 passed、CLI build 0 diagnostics。三來源逐格／JSON15欄／隔離SQL雙輪／rollback＋retry通過，見 [research-1-acceptance.md](research-1-acceptance.md)。正式參照 NOT_RUN；最終review通過、實作commit e8ceb3f7453be605b832f9e363533f671a05bc6b、worklog/handoff已更新；僅研1完成，不宣告整類migration完成。
 
 ## SOP 與環境界線
 

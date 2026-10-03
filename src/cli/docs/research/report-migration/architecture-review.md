@@ -45,4 +45,4 @@ v1.0 stub red27；v1.1 red26；ReadSource5；persistence4；manifest4fail+5contr
 
 完整 .NET：1,597 passed、1 skipped，TRX 位於 `/tmp/research-1-fullgreen/trx`。略過 `CurrentUniversityLookupSqlTests.Formal_key_and_current_school_boundaries_hold_in_a_rolled_back_transaction`，因未提供 `IPWEB_UNIVERSITY_TEST_CONNECTION`；不計為正式參照驗收。Python 最終 245 passed，事件位於 `/tmp/research-1-inline-blank-fullgreen`。Build 0 diagnostics：`/tmp/build-diagnostics-gjy4u3st.json`。
 
-Root 附條件之驗收證據：已實查 CP950／中文 collation 與全欄中文值；三來源無公式／首 physical-blank 前無 text-only-blank，全部原檔 SHA 與 15 欄值通過比對。SQL 雙輪／rollback／retry PASS。仍不宣稱 normalizer text-blank 與 legacy physical-blank 通用等價；正式 metadata/reference NOT_RUN，最終獨立 review 待完成。
+Root 附條件之驗收證據：已實查 CP950／中文 collation 與全欄中文值；三來源無公式／首 physical-blank 前無 text-only-blank，全部原檔 SHA 與 15 欄值通過比對。SQL 雙輪／rollback／retry PASS。仍不宣稱 normalizer text-blank 與 legacy physical-blank 通用等價；正式 metadata/reference NOT_RUN，最終獨立 review 已 PASS_WITH_DISCLOSED_LIMITS。

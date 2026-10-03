@@ -1,6 +1,6 @@
 schema: ipweb.research.migration-board.v1
-version: 0.3.0
-status: research_1_final_review_pass_commit_pending
+version: 0.4.0
+status: research_1_committed_offline_accepted_research_2_design_next
 branch: refactor/research
 base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
 source_root: /home/cys/external/plan-work
@@ -19,8 +19,8 @@ counts:
   unique_workbook_sha256: 131
   individual_report_workbooks: 108
   combined_workbooks: 26
-  completed_migrations: 0
-next_slice: research-1
+  completed_migrations: 1
+next_slice: research-2
 gates:
   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
   legacy_behavior_review: RESEARCH_1_REVIEWED_WITH_EXPLICIT_DIFFERENCES
@@ -34,13 +34,17 @@ gates:
   source_two_run_and_rollback: RESEARCH_1_THREE_PROFILES_PASS_WITH_SUCCESSFUL_RETRY
   formal_reference_acceptance: NOT_RUN
   independent_final_review: ROOT_PASS_WITH_DISCLOSED_LIMITS
-  commit: NOT_RUN
-  worklog_handoff: PENDING
+  commit: e8ceb3f7453be605b832f9e363533f671a05bc6b
+  worklog_handoff: CODING_SHARED_LINEAGE_RENDERED
+  worklog: ../worklog.md
+  handoff: ../handoff.md
+  shared_lineage_id: 1e38d601f494f6c309f283d7e2981be711c36ace06bd3a8a36fcf5fb4aa2f739
 reports:
   - id: research-1
     registry_id: report-8aea9fefcd254688
     title: 研1.學校承接各單位資助各類計畫經費及其每師平均承接金額
-    status: FINAL_REVIEW_PASS_COMMIT_PENDING
+    status: COMMITTED_OFFLINE_ACCEPTED_FORMAL_NOT_RUN
+    commit: e8ceb3f7453be605b832f9e363533f671a05bc6b
     source_profiles: [HEDB, TVEDB, MOE_TECHNOLOGICAL, MOE_DELETED_MARKER]
     workbook_count: 20
     legacy: ImportExcel/OpenData/Research/FrmSirdIndustryCooperativeResearchProject.cs

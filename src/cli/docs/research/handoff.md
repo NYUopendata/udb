@@ -1,0 +1,51 @@
+# Session Handoff
+
+**Repository:** `/home/cys/core/projects/udb-research`
+**Branch:** `refactor/research`
+
+## Current State
+
+refactor/research 已本地提交研1 e8ceb3f7453be605b832f9e363533f671a05bc6b；review PASS_WITH_DISCLOSED_LIMITS，未push。隔離容器udb-acceptance-research-20261003保留供review，不reset。
+
+## Next Recommended Actions
+
+- 先完成本次worklog/handoff與board治理收尾commit。
+- 按順序查研2derived/report view證據並交contract/QA設計；未核准前不建立第二importer。
+
+## Guardrails / Decisions to Preserve
+
+- 只在udb-research worktree作業；正式DB零連線、原始Excel唯讀。
+- Formal reference NOT_RUN、offline identity/collation/key限制不改標。
+- 每slice獨立SOP gates；不得將研1驗收當研2或其他表冊完成。
+- 禁止push、禁止操作其他容器，已驗庫不reset。
+
+## Unresolved Blockers
+
+_(none)_
+
+## Open Questions
+
+- 研2唯一具名候選檔已標刪除，其derived view與registry輸出是否足以形成既有研1衍生驗收，需root審定。
+
+## Evidence Refs
+
+- `plan/reviews/migration-batch-closeout/2026-10-03-research-1-second-agent-review.md`
+- `src/cli/docs/research/report-migration/research-1-acceptance.md`
+- `.local/research-1-acceptance/replay/receipt.json`
+- `.local/research-1-acceptance/source-cell-type-audit.json`
+- `/tmp/research-1-inline-blank-fullgreen`
+- `/tmp/research-1-fullgreen/trx`
+- `/tmp/build-diagnostics-nl0nxktv.json`
+
+## File Refs
+
+- `src/cli/docs/research/report-migration/research-migration-checklist.yaml`
+- `src/cli/docs/contracts/research-industry-cooperative-research-project.contract.yaml`
+
+## Command Refs
+
+- `git diff --cached --check`
+- `coding commit generate -> validate -> commit`
+- `build collect -> execute --catalog /tmp/research-1-build-catalog.json --target research-cli`
+- `test run --type pytest --project src/cli/tests/python`
+- `research_industry_acceptance.py verify-replay`

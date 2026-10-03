@@ -1,0 +1,66 @@
+# Session Worklog
+
+**Repository:** `/home/cys/core/projects/udb-research`
+**Branch:** `refactor/research`
+
+## Summary
+
+研1已依SOP完成contract/QA、Red、實作、架構審查、完整green、三來源隔離SQL雙輪與rollback/retry，root final review PASS_WITH_DISCLOSED_LIMITS；本地commit e8ceb3f7453be605b832f9e363533f671a05bc6b，未push。
+
+## Completed Work
+
+- 盤點研究類7暫定身分、17提供單位關係、134候選workbooks；只完成研1。
+- 研1七階段與15欄provider-independent plan；原始source manifest hash綁定；統一normalization入口。
+- 三來源85/85/74 rows，target每輪1020/1020/888 rows；兩輪不reset、全既有rows保持、bulkfail rollback及retry。
+- 修正root發現的oracle空inlineStr physical-blank誤判；三來源逐cell datatype無歧義，expected重新核對一致。
+
+## Recent Commits
+
+- `e8ceb3f74 feat: 完成研1計畫經費匯入與離線驗收`
+- `00bbda94f feat: 遷移學生表冊 CLI 並整合共用查詢、正規化與隔離驗收流程 (#323)`
+- `5721e8607 <feat>:(調整css路徑&更新單位)</feat> (#322)`
+- `32a9d31da 新增一覽表截圖工具 (#321)`
+- `0254b0ee1 <feat>:(更新jason)</feat> (#317)`
+- `f1ed183ac 資訊查詢清單表格列高調整 (#320)`
+- `f37e256de feat: 完成技專校務評鑑第二週期匯入與正式切換治理 (#316)`
+- `ab022d227 feat: 新增校務評鑑 CLI 匯入 (#312)`
+- `e9326f370 [codex] 初始化治理 scaffold (#310)`
+- `df5332186 <feat>:(評1-3統計說明更新)</feat> (#313)`
+
+## Verification Summary
+
+.NET 1597 passed/1 formal-reference skipped；Python245 passed；freshRoslyn 0 semantic errors、7 slice bindings；最後CLI build0diagnostics。DB最終6877 rows含sentinel，SEQ_RPT6876。38檔scoped commit前cachedcheckPASS；無可執行pre-commit hook。
+
+## Retained Issues / Follow-up
+
+- Formal reference NOT_RUN；正式identity metadata NOT_VERIFIED。
+- identity(101,3)、collation/CP950、UT- school keys與Public/Reg屬離線fixtures。
+- 不宣稱normalizer所有formula/textblank通用等價；只驗三選定來源。
+- 研2derived關係待設計審查；研3至研7未實作。
+
+## Governance Delta
+
+Root架構與final review分離；final finding以regression red→fix→全Pythongreen關閉。worklog/handoff由同一validated bundle與receipt產生，保留正式未驗限制。禁止push。
+
+## Evidence Refs
+
+- `plan/reviews/migration-batch-closeout/2026-10-03-research-1-second-agent-review.md`
+- `src/cli/docs/research/report-migration/research-1-acceptance.md`
+- `.local/research-1-acceptance/replay/receipt.json`
+- `.local/research-1-acceptance/source-cell-type-audit.json`
+- `/tmp/research-1-inline-blank-fullgreen`
+- `/tmp/research-1-fullgreen/trx`
+- `/tmp/build-diagnostics-nl0nxktv.json`
+
+## File Refs
+
+- `src/cli/docs/research/report-migration/research-migration-checklist.yaml`
+- `src/cli/docs/contracts/research-industry-cooperative-research-project.contract.yaml`
+
+## Command Refs
+
+- `git diff --cached --check`
+- `coding commit generate -> validate -> commit`
+- `build collect -> execute --catalog /tmp/research-1-build-catalog.json --target research-cli`
+- `test run --type pytest --project src/cli/tests/python`
+- `research_industry_acceptance.py verify-replay`
