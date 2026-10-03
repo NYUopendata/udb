@@ -121,4 +121,4 @@ gates:
   domain_guards: POST_FILL_CHARACTERIZATION_3_PASS
   pure_oracle_fill: GREEN_13_CASES_FULL_PYTHON240_PASS
   actual_SQL_view: PASS_ISOLATED_FULL25_COLUMNS_FORMAL_NOT_RUN
-  commit: NOT_RUN
+  commit: 43f889baf45b78cce78ddd4e89fcd9fa45fdf7ef

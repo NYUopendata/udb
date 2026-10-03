@@ -3,3 +3,5 @@
 [教1-2實作與隔離驗收紀錄](teacher-integration/worklog.md)記錄盤點23個暫定表冊／51來源profile、首張七階段實作、完整green與雙輪／rollback／retry，root最終PASS_WITH_DISCLOSED_LIMITS。本地commit `3c7c305ffa`，未push；保留10例RED補救歷史與formal未驗限制。
 
 [盤點與順序](teacher-migration-checklist.md)是family進度入口；每張共源衍生報表仍須獨立contract及oracle。
+
+[教1-3衍生報表紀錄](teacher-prepared-total/worklog.md)：本地commit `43f889baf45b78cce78ddd4e89fcd9fa45fdf7ef`；13案與全Python240、freshCLIbuild、280列全25欄及兩份來源完整分类格通過，原明細／SEQ／參照資料未變，root獨立review PASS_WITH_DISCLOSED_LIMITS。23項已有2項隔離完成，21項未完成；未push。

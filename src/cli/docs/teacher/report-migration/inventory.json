@@ -51,6 +51,7 @@
       "identity_status": "provisional",
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
       "status": "DERIVED_DONE_ISOLATED_FORMAL_REFERENCE_NOT_RUN",
+      "implementation_commit": "43f889baf45b78cce78ddd4e89fcd9fa45fdf7ef",
       "implementation_status": "REUSE_COMMITTED_RAW_IMPORTER_NO_NEW_WRITER",
       "contract_candidate_ref": "teacher-prepared-total/candidate.contract.yaml",
       "contract_ref": "../../contracts/teacher-prepared-total.contract.yaml",

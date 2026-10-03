@@ -5,7 +5,7 @@
 
 ## 範圍及狀態
 
-- 盤點基線的 23 項均無既有新 .NET CLI target 引用；教1-2現依 v1.0.5 完成架構複審、full green、真來源隔離 SQL 雙輪／rollback／retry及root最終review，本地commit `3c7c305ffa`；其餘22項仍待各自契約。正式 reference 未連線，不把隔離驗收等同正式驗收。
+- 盤點基線的 23 項均無既有新 .NET CLI target 引用；教1-2完成實作及隔離雙輪／rollback／retry，本地commit `3c7c305ffa`；教1-3完成衍生契約與SQL全25欄驗收，本地commit `43f889baf4`，兩張皆root最終PASS_WITH_DISCLOSED_LIMITS。其餘21項仍待各自SOP，下一張教1-4。正式 reference 未連線，不把隔離驗收等同正式驗收。
 - 51 個 profile 示例皆已讀取：47 個直接 XLSX，4 個 XLS 經隔離 LibreOffice 暫存轉檔後讀取；記錄原檔 SHA-256、sheet、尺寸、首六列指紋。轉檔僅為盤點 preview，不作 source-to-DB 證據。
 - 標記 X／不用匯／待補及跨年度候選全部保留，不把目錄最後一次當核准版本。
 - 原始明細「專兼任教師整合數據」「專兼任教師明細表」作依賴線索；一覽表教師資料不在本輪 scope。
