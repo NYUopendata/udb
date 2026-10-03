@@ -1,0 +1,5 @@
+# CLI Python test/tool direct dependencies; install only into an isolated venv.
+pytest==9.1.1
+openpyxl==3.1.5
+PyYAML==6.0.3
+jsonschema==4.26.0

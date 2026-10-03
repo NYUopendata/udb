@@ -32,8 +32,17 @@ STUDENT_PROFILE = NormalizationProfile(
 )
 
 
+TEACHER_PROFILE = NormalizationProfile(
+    parser_description="Normalize teacher Excel sheets from JSON header mappings.",
+    config_schema="ipweb.teacher.normalization-config.v1",
+    batch_schema="ipweb.teacher.normalization-batch-result.v1",
+    manifest_schema="ipweb.teacher.normalized-sheet.v1",
+    validation_schema="ipweb.teacher.normalization-validation.v1",
+)
+
+
 PROFILES_BY_SCHEMA = {
-    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE)
+    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE, TEACHER_PROFILE)
 }
 
 

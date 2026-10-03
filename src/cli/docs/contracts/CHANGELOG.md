@@ -1,10 +1,14 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.104.0
+- Version: 1.106.0
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-03
 - Changelog:
+  - 1.106.0 / 2026-10-03: Accounting preprocessor 3.0.1 formally binds teacher metadata-only profile and four JSON schemas; complete manifest schema and validate real products without changing shared mechanics.
+  - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.5 explicitly projects integer YEAR/SEMESTER as varchar(11) for the readonly period string record; preserve order and Rules comparison.
+  - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.4 reuses shared ImportRequest/Seed support; absolute manifest source path, non-truncating normalized row reader and invariant 19-character audit date are required before correction red/fill.
+  - 1.105.0 / 2026-10-03: Add teacher integration 1.0.0 mapping-review contract before red/fill; preserve legacy value/default/query behavior and scope approved canonical ranks to newly imported rows.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
@@ -122,6 +126,18 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## teacher.stat_teacher_integration.import
+
+### 1.0.0 - 2026-10-03
+
+教1-2依統計處17欄整合來源進22欄raw table，七階段Seed、ReadSource readonly snapshots與pure Rules、legacy default／first lookup保持。本次核准三rank canonicalization只作用於新列，不更新舊列、不發布ACTIVE。Identity與business sequence獨立，正式metadata未核；contract／QA mapping gate待審，尚非實作完成。
+
+1.0.1：依root跨線review沿用既有--manifest，原source可讀及source/output SHA驗證先於reference IO；移除尚未實作的獨立original-source-path選項草案。學校採使用者統一Current/nonold/unique查詢決策，不保留舊current:false旁路；period仍保留first。
+
+1.0.2：JSON output限新路徑、ReadSource preflight與FileMode.CreateNew共同防覆寫來源；兩provider共用Prepare固定欄，JSON明示完整22欄投影，隔離CP950/collation不升格formal。
+
+1.0.3：root核准report-owned OpenXML reader，固定flat首列表頭與實體Blank停止；不沿用shared whitespace/metadata停止，先新增physicalblank／emptystring／formula red。
 
 ## shared.acceptance_db.bootstrap
 
@@ -1171,6 +1187,13 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-cash-flows-persistence.md`.
 
 ## accounting.excel_normalization.preprocessor
+
+### 3.0.1 - 2026-10-03
+
+Change type: additive metadata and schema documentation completeness.
+
+- Bound the teacher profile to config, batch, manifest and validation schemas through the existing single normalization entry.
+- Added the same-shape teacher manifest schema and real-product JSONSchema guards; shared mechanics and existing profile behavior remain unchanged.
 
 ### 3.0.0 - 2026-04-23
 

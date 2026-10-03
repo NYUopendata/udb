@@ -1,10 +1,11 @@
 # Accounting Normalization Contract Revision Proposal
 
 Document metadata:
-- Version: 2.0.0
+- Version: 2.0.1
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-10-03
 - Changelog:
+  - 2.0.1 / 2026-10-03: Add teacher schema dispatch labels to the existing single normalizer; no teacher-specific processing branch or command.
   - 2.0.0 / 2026-04-23: Proposed the breaking revision from v1 single headers to mandatory sourceHeaders plus flattened headers.
   - 1.0.0 / 2026-04-23: Established the initial 財2-1 preprocessor contract baseline.
 
@@ -45,3 +46,7 @@ Replace the v1 single-purpose `headers` mapping with a single generic mapping st
 
 ## Closed Solution Statement
 The preprocessor becomes a config-driven normalizer with one execution path: match mapping, locate `sourceHeaders`, write configured `headers`, copy data rows with trailing blank materialization, validate source/data invariants, and classify failures. The Python code owns mechanics only; business meaning and target traceability live in JSON contract data and docs.
+
+## Teacher additive profile
+
+The existing `normalize_excel.py` dispatches `ipweb.teacher.normalization-config.v1` to a metadata-only teacher profile: batch `ipweb.teacher.normalization-batch-result.v1`, manifest `ipweb.teacher.normalized-sheet.v1`, validation `ipweb.teacher.normalization-validation.v1`. Mapping and transforms remain shared. Existing accounting/student schemas retain their exact labels. Teacher cell-type/physical-blank source equivalence is a separate acceptance check; this profile does not authorize the generic normalizer to change business or stopping semantics.

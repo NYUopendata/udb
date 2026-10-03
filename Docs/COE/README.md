@@ -1,5 +1,7 @@
 # COE Index
 
+- [2026-10-03-teacher-integration-red-stub-evidence-gap.md](2026-10-03-teacher-integration-red-stub-evidence-gap.md) - 教1-2十個未實作stub RED的透明補救與後續行為RED gate。
+
 This folder contains COE records, models, and reusable process guidance.
 
 - [2026-01-17-agent-collab-learning-method.md](2026-01-17-agent-collab-learning-method.md) - Agent collaboration learning method and boundaries.

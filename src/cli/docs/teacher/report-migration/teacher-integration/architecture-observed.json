@@ -1,0 +1,410 @@
+{
+  "schema": "ipweb.teacher.architecture-evidence.v1",
+  "contractVersion": "1.0.5",
+  "status": "r4_architecture_pass_with_conditions_r5_after_provenance_catch_fix",
+  "graphSha256": "6c8d92c5fbfe17d1f2cce31cb92e47a9183c6504f273253f2c8af2cc05ef73f4",
+  "graphPath": "/tmp/teacher-roslyn-graph-20261003-r5.json",
+  "projects": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 491,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 40,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "teacherStageBindings": [
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 22
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationValidatedSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 23
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationValidatedSource",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationBusinessRow>",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 24
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationShapeTargetStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationBusinessRow>",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationTargetRow>",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 25
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationPrepareWriteStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationTargetRow>",
+      "outputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationWritePlan",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 26
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationCommitResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 27
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition",
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationImportOutcome",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 28
+    }
+  ],
+  "boundaryCalls": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.CommandLine.StatTeacherIntegrationCommand.Run(System.String[],System.IO.TextWriter,System.IO.TextWriter)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationImporter.#ctor(IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader,IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService,IPWeb.AccountingImport.Cli.Queries.IStatTeacherIntegrationPeriodQueryService,IPWeb.AccountingImport.Contracts.Teacher.IStatTeacherIntegrationPersistence)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatTeacherIntegrationCommand.cs",
+      "line": 55,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.CommandLine.StatTeacherIntegrationCommand.Run(System.String[],System.IO.TextWriter,System.IO.TextWriter)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.#ctor",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatTeacherIntegrationCommand.cs",
+      "line": 55,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationApplyBusinessRulesStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationValidatedSource,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{System#Collections#Generic#IReadOnlyList{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationBusinessRow}}}#Execute(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationValidatedSource)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationApplyBusinessRulesStage.cs",
+      "line": 62,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationCommitStage.Execute(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationWritePlan)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Teacher.IStatTeacherIntegrationPersistence.Commit(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationWritePlan,IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 55,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Contracts.Teacher.IStatTeacherIntegrationPersistence",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationCommitStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationWritePlan,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationCommitResult}}#Execute(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationWritePlan)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 57,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationImporter.#ctor(IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader,IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService,IPWeb.AccountingImport.Cli.Queries.IStatTeacherIntegrationPeriodQueryService,IPWeb.AccountingImport.Contracts.Teacher.IStatTeacherIntegrationPersistence)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.#ctor(IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader,IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService,IPWeb.AccountingImport.Cli.Queries.IStatTeacherIntegrationPeriodQueryService,IPWeb.AccountingImport.Contracts.Teacher.IStatTeacherIntegrationPersistence)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 14,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationPrepareWriteStage.Infrastructure#Contract#Pipeline#IStage{System#Collections#Generic#IReadOnlyList{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationTargetRow},Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationWritePlan}}#Execute(System.Collections.Generic.IReadOnlyList{IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationTargetRow})",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 49,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationProjectResultStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationCommitResult,IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationImportOutcome}#Execute(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationCommitResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext.RecordSuccess(System.String,System.Int32,System.Int32)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 69,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationProjectResultStage.Project(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationCommitResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext.SnapshotStageTraces",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 66,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationReadSourceStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Queries.IStatTeacherIntegrationPeriodQueryService.ReadPeriods",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs",
+      "line": 38,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Queries.IStatTeacherIntegrationPeriodQueryService",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationReadSourceStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService.GetUniversityKey(System.String)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs",
+      "line": 36,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationReadSourceStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.Read(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs",
+      "line": 29,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationReadSourceStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Contracts#Accounting#ImportRequest,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationSource}}#Execute(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext.SetSourceRowCount(System.Int32)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs",
+      "line": 66,
+      "deferred": true,
+      "receiverType": "IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationReadSourceStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Contracts#Accounting#ImportRequest,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationSource}}#Execute(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs",
+      "line": 66,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedErrorMapper.ToValidationIssues(System.Collections.Generic.IEnumerable{Infrastructure.Seed.Errors.ServiceErrors.IErrorResult})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 38,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext.#ctor(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 31,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext.SnapshotStageTraces",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 38,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.#ctor(System.IServiceProvider)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 37,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs",
+      "line": 37,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipeline.Definition"
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationShapeTargetStage.Infrastructure#Contract#Pipeline#IStage{System#Collections#Generic#IReadOnlyList{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationBusinessRow},Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{System#Collections#Generic#IReadOnlyList{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationTargetRow}}}#Execute(System.Collections.Generic.IReadOnlyList{IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationBusinessRow})",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 39,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationValidateStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationSource,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Contracts#Teacher#StatTeacherIntegrationValidatedSource}}#Execute(IPWeb.AccountingImport.Contracts.Teacher.StatTeacherIntegrationSource)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.Read(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.PadMissing(IPWeb.AccountingImport.Contracts.Accounting.WorksheetRow,System.Int32)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs",
+      "line": 44,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.Read(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.ReadRows(DocumentFormat.OpenXml.Packaging.WorkbookPart,DocumentFormat.OpenXml.Packaging.WorksheetPart)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs",
+      "line": 29,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.Read(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.SelectSheet(DocumentFormat.OpenXml.Packaging.WorkbookPart,System.String)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs",
+      "line": 27,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.Read(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.TrimTrailingEmpty(System.Collections.Generic.IReadOnlyList{System.String})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs",
+      "line": 39,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.ReadRows(DocumentFormat.OpenXml.Packaging.WorkbookPart,DocumentFormat.OpenXml.Packaging.WorksheetPart)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.ColumnIndex(System.String)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs",
+      "line": 107,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.ReadRows(DocumentFormat.OpenXml.Packaging.WorkbookPart,DocumentFormat.OpenXml.Packaging.WorksheetPart)",
+      "target": "M:IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationWorksheetReader.GetCellText(DocumentFormat.OpenXml.Packaging.WorkbookPart,DocumentFormat.OpenXml.Spreadsheet.Cell)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs",
+      "line": 109,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "sourceHashes": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatTeacherIntegrationCommand.cs": "c7f99e909ce63822bd1b4cae4a8e024a601bcd13c7e562b66c1fdd85e0cc47ff",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatTeacherIntegrationPersistence.cs": "e199766eb607cfd25ca2761052045957fdd1826462172263a59a11ea5e58e31d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatTeacherIntegrationPersistence.cs": "2b0daca4a3c272e50f0f91f386d9969097504bb227314aa03af79103989cbb81",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/StatTeacherIntegrationDataModel.cs": "1b41581b6494895a8d4171654323590e7a85c8aabee2d7157fc9e25f20b6ae95",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/StatTeacherIntegrationDataTable.cs": "75c6ea14ebd54e8fd45c0327e4593ac3335bb1e62bf0ac990a514af82fcf2944",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatTeacherIntegrationPeriodQueryService.cs": "de00b23e51f57ea62880c3a37adc29cdabdff24eb63a944c794ed05cea65e6ee",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationApplyBusinessRulesStage.cs": "838d80347f6589370c2dd50bdf24b2744885f655016dc9a073bb90138175d577",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationImporter.cs": "594ba14b8ba681416c6c3e724db73c21a5300c4c6454df81340dfd8d4e0b2fce",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationPipelineStages.cs": "dc2445ade43a27079b9d0a481c68d72c2a35c4ea5d8e62ab5b3dca689ec31e3b",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs": "c11c7bd6bdf8fbed4bec3966f5f14ed2c817123700f5133d20fe3675666865c1",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs": "9d688de056d08df41ca58b9ac6a805051f0c1e143adb9dbc420cf281dcb08e45",
+    "src/cli/src/IPWeb.AccountingImport.Contracts/Teacher/StatTeacherIntegrationContracts.cs": "31b00363dfd7fecbde59a865db10b3e1acb5bc2f372864db2232f823ad7895cb"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "ipweb.teacher.normalized-source-parity.v1",
+  "sourceSha256": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+  "normalizedSha256": "ed1a16d99560f43b2e357b4b72c704ab84feb0e4b5fa3654009088967d4e6626",
+  "normalizedPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-integration-normalized-20261003/teacher-stat-teacher-integration-工作表1-stat-teacher-integration-114-f405d2cbb73d.normalized.xlsx",
+  "dataRows": 58098,
+  "columns": 17,
+  "dataCells": 987666,
+  "lexicalParity": "PASS",
+  "physicalBlankRows": [],
+  "textBlankDataRows": 0,
+  "metadataPrefixRows": 0,
+  "formalReference": "NOT_RUN",
+  "CLI_SQL_acceptance": "NOT_RUN"
+}

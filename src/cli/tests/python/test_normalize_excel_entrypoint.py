@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 import pytest
+from jsonschema import Draft202012Validator
 
 EXCEL = Path(__file__).resolve().parents[2] / "tools/excel"
 sys.path.insert(0, str(EXCEL))
@@ -23,7 +24,7 @@ def invoke(tmp_path, payload):
     return result, output
 
 
-@pytest.mark.parametrize("domain,version", [("accounting", "v2"), ("student", "v1")])
+@pytest.mark.parametrize("domain,version", [("accounting", "v2"), ("student", "v1"), ("teacher", "v1")])
 def test_selects_profile_and_preserves_artifact_contracts(tmp_path, domain, version):
     result, output = invoke(tmp_path, {
         "schema": f"ipweb.{domain}.normalization-config.v1",
@@ -49,3 +50,26 @@ def test_invalid_schema_fails_without_artifacts(tmp_path, payload):
     assert "unsupported normalization config schema" in result.stderr
     assert "Traceback" not in result.stderr
     assert not output.exists()
+
+
+@pytest.mark.parametrize("artifact", ["config", "batch", "manifest", "validation"])
+def test_teacher_real_products_validate_against_formal_schemas(tmp_path, artifact):
+    payload = {
+        "schema": "ipweb.teacher.normalization-config.v1",
+        "mappings": [{"id": "example", "fileNamePattern": "input.xlsx$",
+                      "sheetName": "Data", "sourceHeaders": [["A"]], "headers": ["A"]}]}
+    result, _ = invoke(tmp_path, payload)
+    assert result.returncode == 0, result.stderr
+    batch = json.loads(result.stdout)
+    item = batch["succeeded"][0]
+    products = {
+        "config": (payload, "teacher-normalization-config.schema.json"),
+        "batch": (batch, "teacher-normalization-batch-result.schema.json"),
+        "manifest": (json.loads(Path(item["manifestPath"]).read_text()), "teacher-normalized-sheet-manifest.schema.json"),
+        "validation": (json.loads(Path(item["validationReportPath"]).read_text()), "teacher-normalization-validation-report.schema.json"),
+    }
+    document, schema_name = products[artifact]
+    schemas = Path(__file__).resolve().parents[2] / "docs/contracts/schemas"
+    schema = json.loads((schemas / schema_name).read_text())
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(document)

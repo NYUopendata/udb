@@ -1,0 +1,1429 @@
+{
+  "schema": "ipweb.teacher.source-report-oracle-evidence.v1",
+  "status": "RAW_SOURCE_ONLY_NOT_CLI_OR_SQL_ACCEPTANCE",
+  "report": "教1-2",
+  "source": {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/教職類/專兼任教師整合數據.xlsx",
+    "sha256": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+    "sheet": "工作表1",
+    "dataRows": 58098
+  },
+  "summary": {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART1_114學年公開指標資料_(教師類).xlsx",
+    "sha256": "9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507",
+    "sheet": "1-2",
+    "dimensionColumns": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "numericColumns": [
+      6,
+      73
+    ],
+    "headerRows": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "comparison": {
+    "schools": 147,
+    "numericCells": 9996,
+    "mismatches": 0,
+    "uncoveredRawBuckets": 0,
+    "matrixSha256": "f2b3bfdd776a7f7bef22305dff1b2c3a461a349127c7721ac9d19ad8cd521f9c"
+  },
+  "groupKey": [
+    "學年度",
+    "學校代碼_pad4"
+  ],
+  "aggregation": "sum_INT_人數_with_exact_predicates",
+  "mapping": [
+    {
+      "column": 6,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 7,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 8,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "副教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 9,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "副教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 10,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "助理教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 11,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "助理教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 12,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "講師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 13,
+      "sourceHeaders": [
+        "編制內  A",
+        "一般教師",
+        "講師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 14,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 15,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 16,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "副教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 17,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "副教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 18,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "助理教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 19,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "助理教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 20,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "講師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 21,
+      "sourceHeaders": [
+        "編制內  A",
+        "專業技術人員及教師",
+        "講師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 22,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 23,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 24,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "副教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "副教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 25,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "副教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "副教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 26,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "助理教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 27,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "助理教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 28,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "講師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "講師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 29,
+      "sourceHeaders": [
+        "編制內  A",
+        "專案教學人員",
+        "講師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "講師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 30,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "教官",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "教官",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Military Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 31,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "教官",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "教官",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Military Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 32,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "護理教師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理教師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Nursing Teacher",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 33,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "護理教師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理教師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Nursing Teacher",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 34,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "護理臨床指導教師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理臨床指導教師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Clinical Preceptors",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 35,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "護理臨床指導教師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理臨床指導教師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Clinical Preceptors",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 36,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "運動教練",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "運動教練",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Coach",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 37,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "運動教練",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "運動教練",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Coach",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 38,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "助教",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "助教",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Teaching Assistant",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 39,
+      "sourceHeaders": [
+        "編制內  A",
+        "其他教師",
+        "助教",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制內",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "助教",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Teaching Assistant",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 40,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 41,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 42,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "副教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 43,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "副教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 44,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "助理教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 45,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "助理教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 46,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "講師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 47,
+      "sourceHeaders": [
+        "編制外 B",
+        "一般教師",
+        "講師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "一般教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 48,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 49,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 50,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "副教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 51,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "副教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "副教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 52,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "助理教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 53,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "助理教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 54,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "講師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 55,
+      "sourceHeaders": [
+        "編制外 B",
+        "專業技術人員及教師",
+        "講師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專業技術人員",
+          "專業技術教師"
+        ],
+        "聘書職級": "講師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 56,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 57,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 58,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "副教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "副教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 59,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "副教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "副教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "AP",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 60,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "助理教授",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 61,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "助理教授",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "助理教授",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Asst Prof",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 62,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "講師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "講師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 63,
+      "sourceHeaders": [
+        "編制外 B",
+        "專案教學人員",
+        "講師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "專案教學人員"
+        ],
+        "聘書職級": "講師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 64,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "教官",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "教官",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Military Instructor",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 65,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "教官",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "教官",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Military Instructor",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 66,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "護理教師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理教師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Nursing Teacher",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 67,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "護理教師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理教師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Nursing Teacher",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 68,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "護理臨床指導教師",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理臨床指導教師",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Clinical Preceptors",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 69,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "護理臨床指導教師",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "護理臨床指導教師",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Clinical Preceptors",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 70,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "運動教練",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "運動教練",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Coach",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 71,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "運動教練",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "運動教練",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Coach",
+      "canonicalSqlGender": "Female"
+    },
+    {
+      "column": 72,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "助教",
+        "男"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "助教",
+        "性別": "M"
+      },
+      "canonicalSqlRank": "Teaching Assistant",
+      "canonicalSqlGender": "Male"
+    },
+    {
+      "column": 73,
+      "sourceHeaders": [
+        "編制外 B",
+        "其他教師",
+        "助教",
+        "女"
+      ],
+      "rawPredicates": {
+        "專兼任": "專任",
+        "編制內外": "編制外",
+        "教師類別": [
+          "其他教師"
+        ],
+        "聘書職級": "助教",
+        "性別": "F"
+      },
+      "canonicalSqlRank": "Teaching Assistant",
+      "canonicalSqlGender": "Female"
+    }
+  ],
+  "limitations": [
+    "CLI business fields and DB22 fields NOT_RUN",
+    "Real SQL report view NOT_RUN",
+    "Formal reference NOT_RUN",
+    "Only first report 教1-2 approved; shared-derived reports require own per-sheet oracle gate"
+  ]
+}

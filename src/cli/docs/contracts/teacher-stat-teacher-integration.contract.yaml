@@ -1,0 +1,142 @@
+schema: ipweb.contract.v1
+id: teacher.stat_teacher_integration.import
+kind: cli_import_contract
+metadata:
+  version: 1.0.5
+  status: approved-for-implementation
+  created_date: '2026-10-03'
+  changelog_ref: CHANGELOG.md#teacherstat_teacher_integrationimport
+bindings:
+  narrative_ref: narratives/teacher-stat-teacher-integration.md
+  qa_ref: ../teacher/report-migration/teacher-integration/test-design.md
+source:
+  profile: stat-teacher-integration-114
+  root_alias: local-imports
+  relative_path: 11410/資訊公開/教育部/統計處/教職類/專兼任教師整合數據.xlsx
+  sha256: 31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6
+  sheet: 工作表1
+  rows: 58098
+  columns: 17
+  headers: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 科系代號, 系所名稱, 專兼任, 國籍代碼, 國籍, 編制內外, 年齡組, 學歷別, 教師類別, 聘書職級, 性別, 人數]
+  normalized_headers: same_exact_17
+  normalization: preserve_raw_values_single_flat_header
+  stop: first_physical_row_all_CellType_Blank
+  empty_string_whitespace_formula: not_physical_blank_do_not_skip
+  worksheet_reader: report_owned_OpenXML_flat_first_row_no_metadata_stop
+  row_width: pad_missing_cells_only_preserve_extra_cells_for_Validate_failure
+  data_source: ordered_original_full_path_tokens_last_match_HEDB_TVEDB_STAT_STUDB_else_empty
+  source_manifest_option: --manifest
+  source_manifest_required: true
+  provenance: validate_sourcePath_sourceSha256_outputSha256_before_lookup
+  source_path: fully_qualified_absolute_required_no_relative_authority
+  source_unavailable: fail_no_portable_fallback
+  original_path_use: manifest_sourcePath_after_hash_verification
+  verification_report: 教1-2
+  verification_report_is_import_source: false
+pipeline:
+  runtime: Infrastructure.Seed.DataPipeline
+  request: shared_ImportRequest
+  support: existing_AccountingSeedPipelineContext_AccountingSeedStageExecution_AccountingSeedErrorMapper_no_parallel_framework
+  stage_order: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  responsibility:
+    ReadSource: normalized_readonly_DTO_and_materialized_readonly_university_period_snapshots
+    Validate: normalized_header_and_row_structure
+    ApplyBusinessRules: pure_source_grain_conversion_lookup_in_snapshot_and_approved_canonical_rank
+    ShapeTarget: pure_one_detail_to_one_SQL_business_row
+    PrepareWrite: pure_placeholder_business_keys_and_fixed_audit_plan
+    Commit: provider_effect_single_transaction_business_sequence_and_bulk
+    ProjectResult: pure_summary_and_trace_projection
+  effect_stages: [ReadSource, Commit]
+  extension_policy: report_owned_types_only_no_shared_engine_change_shared_current_lookup_reused
+source_to_business:
+  學年度: YearText_to_regex_digits_Int32_and_period_with_semester_1
+  設立別: verification_context_only
+  學校類別: verification_context_only
+  學校代碼: UniversityId_trim_then_PadLeft_4_no_truncate_shared_current_snapshot
+  學校名稱: verification_context_only
+  科系代號: DepartmentId_empty_to_NA
+  系所名稱: DepartmentName_trim
+  專兼任: Employment_chinese_to_Full_Part_other_passthrough
+  國籍代碼: NationId_trim
+  國籍: verification_context_only_legacy_does_not_call_UpdateNationName
+  編制內外: Appointment_casefold_to_In_Out_other_None
+  年齡組: Age_legacy_dictionary_unknown_zero
+  學歷別: Education_legacy_dictionary_unknown_empty
+  教師類別: TeacherType_legacy_dictionary_unknown_empty
+  聘書職級: Rank_legacy_dictionary_then_approved_three_code_canonicalization
+  性別: Gender_chinese_or_f_m_casefold_else_original
+  人數: Count_signed_Int32_TryParse_current_culture_fallback_zero
+business_rules:
+  validate_legacy_ValueObjects: false
+  year: regex_digits_then_Int32_parse_zero_allowed_overflow_error
+  negative_counts: preserve
+  age_mapping: {未滿25歲: 2500, 25歲至未滿30歲: 2530, 30歲至未滿35歲: 3035, 35歲至未滿40歲: 3540, 40歲至未滿45歲: 4045, 45歲至未滿50歲: 4550, 50歲至未滿55歲: 5055, 55歲至未滿60歲: 5560, 60歲至未滿65歲: 6065, 65歲以上: 6500}
+  education_mapping: {博士: D, 碩士: M, 學士: B, 副學士: B1, 其他: O}
+  teacher_type_mapping: {一般教師: Normal, 專業技術人員: Technical, 專業技術教師: TechnicalTeacher, 專案教學人員: Project, 其他教師: Other}
+  legacy_rank_mapping: {教授: Prof, 副教授: Associate Prof, 助理教授: Assistant Prof, 講師: Instructor, 教官: Military Instructor, 護理教師: Nursing Teacher, 護理臨床指導教師: Clinical Preceptors, 運動教練: Coach, 助教: Teaching Assistant, 86年03月21日前之助教: Teaching Assistant before 86}
+  approved_rank_canonicalization: {Lecturer: Instructor, Assistant Prof: Asst Prof, Associate Prof: AP}
+  rank_unknown: empty_string
+  canonicalization_scope: newly_prepared_rows_only
+  no_update_existing_rows: true
+  no_publish_active_Y: true
+lookup:
+  university:
+    owner: shared_IUniversityQueryService_GetUniversityKey
+    legacy_source: ImportExcel/Queries/UniversityQueryService.cs
+    source_predicate: shared_CURRENT_ACTIVE_Y_nonold_DISTINCT
+    rule_selection: shared_query_result_by_padded_id
+    duplicate: shared_QuerySingleOrDefault_failure
+    missing: null_key_preserved_no_skip
+    shared_current_query_reuse: required_user_unified_lookup_decision
+    legacy_difference: old_Find_current_false_first_replaced_by_shared_current_unique_policy
+  period:
+    legacy_source: ImportExcel/Queries/PeriodQuerySerivce.cs
+    source: SYS_B_PERIOD_order_by_PERIOD_KEY
+    materialization: SQL_CONVERT_varchar11_YEAR_and_SEMESTER_for_string_record_constructor_preserve_numeric_legacy_text
+    rule_selection: first_exact_raw_year_and_semester_1
+    duplicate: first_in_snapshot_order
+    missing: null_key_preserved_no_skip
+  failure_precedence_change: snapshot_IO_can_fail_before_Validate_or_first_row_conversion
+persistence:
+  table: STAT_TEACHER_INTEGATION_STATISTICS
+  ddl_ref: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_TEACHER_INTEGATION_STATISTICS.md
+  grain: one_row_per_source_detail_preserve_zero_negative_order
+  columns:
+    - {name: RPT_SEQ, type: int, nullable: false, source: database_identity_placeholder_in_plan}
+    - {name: STAT_TEACHER_KEY, type: varchar, length: 12, nullable: false, source: SEQ_RPT_uppercase_hex12}
+    - {name: STAT_TEACHER_SERIAL_KEY, type: int, nullable: false, source: constant_1}
+    - {name: RPT_MST_KEY, type: varchar, length: 12, nullable: false, source: PeriodKey}
+    - {name: DATA_SOURCE, type: varchar, length: 12, nullable: false, source: DataSource}
+    - {name: UNIVERSITY_KEY, type: varchar, length: 12, nullable: false, source: UniversityKey}
+    - {name: DEPARTMENT_ID, type: varchar, length: 12, nullable: false, source: DepartmentId}
+    - {name: DEPARTMENT_NAME, type: varchar, length: 150, nullable: false, source: DepartmentName}
+    - {name: NATION_ID, type: varchar, length: 5, nullable: false, source: NationId}
+    - {name: OFFICIAL_POST, type: varchar, length: 5, nullable: false, source: Appointment}
+    - {name: AGE, type: int, nullable: false, source: Age}
+    - {name: REGULAR, type: varchar, length: 12, nullable: false, source: Employment}
+    - {name: EDUCATION, type: varchar, length: 5, nullable: false, source: Education}
+    - {name: TEACHER_KIND, type: varchar, length: 30, nullable: false, source: TeacherType}
+    - {name: CONTRACT_RANK, type: nvarchar, length: 30, nullable: false, source: CanonicalRank}
+    - {name: GENDER, type: varchar, length: 10, nullable: false, source: Gender}
+    - {name: COUNT, type: int, nullable: false, source: Count}
+    - {name: HAVE_DATA, type: varchar, length: 1, nullable: false, source: constant_Y}
+    - {name: ACTIVE, type: varchar, length: 1, nullable: false, source: constant_N}
+    - {name: TRX_DATE, type: varchar, length: 19, nullable: false, source: transaction_clock_yyyyMMdd_HHmmss_slash_colon_InvariantCulture_ASCII}
+    - {name: TRX_USER_KEY, type: varchar, length: 12, nullable: false, source: Robot}
+    - {name: TRX_USER_SERIAL_KEY, type: int, nullable: false, source: constant_1}
+  null_reference_boundary: business_nullable_key_then_materialization_constraint_failure_no_skip_no_empty_substitute
+  json_output_policy: new_path_only_preflight_reject_existing_file_or_directory_atomic_CreateNew_no_overwrite
+  json_row_projection: all_22_SQL_columns_provider_technical_key_and_clock_enrichment_only
+  transaction: all_prepared_rows_and_SEQ_RPT_atomic
+  bulk: explicit_column_mapping_no_KeepIdentity
+  identity:
+    formal_metadata: NOT_VERIFIED
+    offline_overlay: explicit_IDENTITY_assumption_separate_from_ERD
+    business_sequence_independent: true
+    gaps_after_rollback_allowed: true
+acceptance:
+  formal_reference: NOT_RUN
+  required: [source_checksum, normalized_lexical_parity, all_22_fields, numeric_sums, two_run_no_reset, existing_rows_unchanged, real_failed_bulk_rollback, view_rank_and_school_totals]
+  verification_view: OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
+  production_database_writes: forbidden
+  release_gate: per_sheet_review_and_commit_before_next

@@ -1,11 +1,18 @@
 # Contract Narrative: Accounting Excel Normalization Preprocessor
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-10-03
 - Changelog:
+  - 1.0.1 / 2026-10-03: Bound teacher metadata profile and four artifact schemas without changing shared normalization mechanics.
   - 1.0.0 / 2026-04-23: Established semantic bindings for the structured accounting preprocessor YAML contract.
+
+## Version 3.0.1
+
+The same `normalize_excel.py` entry selects `TEACHER_PROFILE` exclusively from `ipweb.teacher.normalization-config.v1`. The profile changes artifact schema labels and the default filename prefix only; header detection, row handling, checksums and validation mechanics remain shared. The YAML `profiles.teacher` section binds config, batch result, normalized-sheet manifest and validation-report schemas. Accounting and student profiles keep their existing labels and behavior.
+
+This amendment closes documentation/schema coverage, not a new parser behavior change. Tests validate all four actual teacher JSON products against their schemas and retain accounting/student dispatch regression coverage. Source-specific presentation rules remain mapping-owned and must not be inferred from the domain label.
 
 ## Version 3.0.0
 `accounting-preprocessor.contract.yaml` is now a machine contract. It stores identifiers, operators, references, artifact types, schema references, and failure codes only. Human-readable interpretation is kept in this narrative.

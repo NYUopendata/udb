@@ -1,0 +1,79 @@
+{
+  "schema": "ipweb.teacher.isolated-acceptance.v1",
+  "report": "教1-2",
+  "contractVersion": "1.0.5",
+  "status": "PASS_AWAITING_INDEPENDENT_REVIEW",
+  "formalReference": "NOT_RUN",
+  "database": "IPWEB_TEACHER_ACCEPTANCE_20261003",
+  "container": "udb-acceptance-teacher-20261003",
+  "containerId": "c949a3853c1eced1b7949a72eb8d5ff20f01722b258b562ee3054989c90781f7",
+  "endpoint": "127.0.0.1:14347",
+  "targetSchema": {
+    "columnsCompared": 22,
+    "dimensions": ["name", "ordinal", "type", "byteLength", "nullability", "collation"],
+    "identitySeed": 7001,
+    "identityIncrement": 7,
+    "identityAuthority": "offline_overlay_not_formal_metadata",
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "codePage": 950,
+    "sharedQueryUniqueMatches": 147,
+    "nativePeriodIntToDapperString": "PASS"
+  },
+  "source": {
+    "sha256": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+    "normalizedSha256": "ed1a16d99560f43b2e357b4b72c704ab84feb0e4b5fa3654009088967d4e6626",
+    "rows": 58098,
+    "lexicalCells": 987666,
+    "json22Parity": "PASS",
+    "sql22ParityBothRounds": "PASS"
+  },
+  "reportParity": {
+    "schools": 147,
+    "part1NumericColumns": 68,
+    "part1CellsPerRound": 9996,
+    "viewColumns": "D5-D23",
+    "viewCellsPerRound": 2793,
+    "round1Multiplier": 1,
+    "round2Multiplier": 2,
+    "uncoveredNumericCells": 0,
+    "bothRoundsParity": "PASS"
+  },
+  "append": {
+    "firstRows": 58098,
+    "secondTotalRows": 116196,
+    "reset": false,
+    "publishActive": false,
+    "sentinelColumnsUnchanged": 22,
+    "sentinelLegacyRank": "Associate Prof",
+    "firstRowsHashPreserved": "da9da8a10170a78904cf662b9dd6ab45be85e106ba7e2513a8f09013daca1e3a",
+    "secondAllRowsHash": "1591122d431f0536e9ed84df2a299eef82e595f6e537c9d40f13d0c2c683bce0"
+  },
+  "rollback": {
+    "cases": ["real SQL CHECK BulkCopy failure", "varchar150 CP950 200-byte BulkCopy failure", "unknown school null DataTable boundary", "unknown period null DataTable boundary"],
+    "allPrevious116197RowsUnchangedEachCase": true,
+    "businessSequence116196UnchangedEachCase": true,
+    "retryPeriod": "isolated_simulated_115",
+    "retryRows": 2,
+    "retryIdentity": [820401, 820408],
+    "retryBusinessSequence": [116197, 116198],
+    "chineseBoundaryBytes": 150,
+    "allOriginalRowsUnchangedAfterRetry": true,
+    "finalTableRows": 116199,
+    "temporaryCheckRemoved": true
+  },
+  "receipts": [
+    {"path": ".local/udb-acceptance-teacher-20261003/teacher-first-receipt.json", "sha256": "ace6b054e01ce831aa655a0e86258fb4922951ac2bd09d4e01eb830a0fcd605c", "mode": "readonly_recovery_no_reimport_original_CLI_stdout_not_retained"},
+    {"path": ".local/udb-acceptance-teacher-20261003/teacher-second-receipt.json", "sha256": "9a92ea5996a6679ee188ae734e92bdb6b1d1ec14977ee30be1d969ff39f49fc2"},
+    {"path": ".local/udb-acceptance-teacher-20261003/teacher-rollback-receipt.json", "sha256": "a0e818d7a121e07769402c9f53729bb53c54f9e3deb6b5b6dba0247af34c5414"}
+  ],
+  "taskRunners": [
+    {"path": ".local/teacher-integration-acceptance-task.py", "sha256": "4a7cfc77a64082d1ff08707b28a331afe9a6a28e53e10e7a2434b074db5baa03"},
+    {"path": ".local/teacher-integration-rollback-task.py", "sha256": "378ff42ac45292d127edb64425958c265c1be90f24ad83881bdbdcf34ace4203"}
+  ],
+  "evidenceNotes": [
+    "Receipt and runner paths are relative to src/cli; this task's data/count/date are not long-term test logic.",
+    "FreeTDS CP950 varchar decoding was corrected by SQL nvarchar projection; no database data rewrite.",
+    "Original source files remain readonly; failure and retry workbooks are isolated generated fixtures.",
+    "Formal reference, formal identity metadata, and publication are not validated or performed."
+  ]
+}
