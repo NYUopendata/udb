@@ -5,18 +5,20 @@
 
 ## Summary
 
-d91019db3e51994d89d10fafbb32a3500bd92793 完成 FinancialSituation 永久驗收器及 identity SQL fixtures；不修改匯入 runtime，未 push、未存取正式資料庫。
+22bfea02149ed7e6f7641c5a7b8b4b5a3521f20e 修正 PR #325 三項 review。原分支已推送並建立 PR；本輪修正只本地提交，尚未 push／回覆或關閉 GitHub review。
 
 ## Completed Work
 
-- 永久 source oracle、純 upsert 預期及 readonly transport 分離；before snapshot 全欄、主表與 LOG identity 分別核對
-- 保留 ACTIVE=N、YEAR+UNIVERSITY_KEY、舊值 LOG、第一筆 incoming 文字語意；不更改 runtime
-- 雙 LOG 模式 SQL fixtures 驗證 mixed insert/update、晚期失敗 main／LOG／SYS_SEQ 回滾及 identity gap 後成功 retry
-- 修復 sheet 尾端空白、filename DATA_SOURCE、空表 JSON、reference 分類及 CLOCK literal 誤判；皆有回歸
-- 更新 contracts、audit board、COE、可追溯 facts；Financial 前批待辦完成
+- Financial verifier IS_OLD NULL 或非 Y 與 runtime 對齊，DISTINCT code/key/name 去除完全重複並保留真歧義
+- Owned SQL database 明示 Chinese_Taiwan_Stroke_CI_AS，新增 database／column collation 與中文 varchar 回歸
+- COE 索引撤回過時缺陷歸因，改為離線完成及正式 metadata 待核實
+- Python predicate／DISTINCT 紅例與 SQL collation 紅例皆先重現後修正；未改匯入 runtime
+- 前批追加式及 Financial identity 永久驗收成果保留，本輪兩模式再次通過
 
 ## Recent Commits
 
+- `22bfea021 fix: 對齊財務驗收學校查詢並固定測試資料庫定序`
+- `85d15694b docs: 更新財務狀況永久驗收結果與交接`
 - `d91019db3 fix: 完善財務狀況自增序號永久驗收與回滾測試`
 - `b80319519 docs: 更新會計自增序號修復驗證與交接`
 - `7a46b20f3 fix: 分離會計資料庫自增序號與業務配號驗收`
@@ -25,12 +27,10 @@ d91019db3e51994d89d10fafbb32a3500bd92793 完成 FinancialSituation 永久驗收�
 - `3f8732c90 docs: 更正 identity 修復交接並保留正式 schema 連線待辦`
 - `520aaea3c fix: 保留 ERD 自動遞增 metadata 並更正會計驗收歸因`
 - `4896d6dd5 docs: 交接全會計驗收結果與追加寫入修復順序`
-- `8517fc4f7 test: 記錄全會計來源驗收與五個寫入器主鍵衝突`
-- `33fc490c6 docs: 更新會計測試隔離交接與全來源驗收待辦`
 
 ## Verification Summary
 
-.NET 1879 通過／0 失敗／1 正式 lookup 略過，Python 373 通過；build PASS，Roslyn 266 bindings 與前批完全一致。三來源雙模式兩輪 12 次 Financial standalone 通過；各模式 13 來源回歸及 shared Web 150 列通過，四 Excel 未變。
+完整工作樹 .NET 1880 passed／0 failed／1 formal lookup skipped；Python 377 passed；build PASS。兩 LOG 模式各 13 來源及共享 Web 150 列通過，Financial 12 次 standalone 成功。計數包含既有 dirty 測試，不當作乾淨 checkout 計數。
 
 ## Retained Issues / Follow-up
 
@@ -39,20 +39,19 @@ d91019db3e51994d89d10fafbb32a3500bd92793 完成 FinancialSituation 永久驗收�
 
 ## Governance Delta
 
-Contract／QA → red → fill → Roslyn → post-fill review → green → offline replay → final staged review PASS；23 檔 scoped commit。coding 同 lineage 更新 worklog／handoff。
+acceptance contract1.0.1 → independent QA PASS → red → fill → green／雙模式重播 → final review PASS → 11檔 scoped commit。Runtime未改；coding同lineage更新交接。
 
 ## Evidence Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/financial-identity-facts.json`
+- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/pr325-review-facts.json`
 
 ## File Refs
 
-- `src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`
+- `plan/reviews/migration-batch-closeout/2026-10-03-pr325-review-fixes.md`
 - `src/cli/docs/contracts/accounting-financial-identity-acceptance.contract.yaml`
-- `plan/reviews/migration-batch-closeout/2026-10-03-financial-identity-review.md`
-- `src/cli/tools/README.md`
+- `Docs/COE/README.md`
 
 ## Command Refs
 
-- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode plain --phase financial-final --reset`
-- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode identity --phase financial-final --reset`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode plain --phase pr325-review --reset`
+- `python3 plan/reviews/migration-batch-closeout/2026-10-03-accounting-offline-replay.py --log-mode identity --phase pr325-review --reset`
