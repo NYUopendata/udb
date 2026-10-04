@@ -1,6 +1,8 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == "research-industry-cooperative-research-project"
+return args.Length > 0 && args[0] == IntellectualPropertyCommand.Name
+    ? IntellectualPropertyCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "research-industry-cooperative-research-project"
     ? IndustryResearchCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)

@@ -1,6 +1,6 @@
 schema: ipweb.research.migration-board.v1
-version: 0.4.0
-status: research_1_committed_offline_accepted_research_2_design_next
+version: 0.5.0
+status: research_1_committed_research_4_two_profiles_offline_accepted
 branch: refactor/research
 base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
 source_root: /home/cys/external/plan-work
@@ -19,7 +19,7 @@ counts:
   unique_workbook_sha256: 131
   individual_report_workbooks: 108
   combined_workbooks: 26
-  completed_migrations: 1
+  completed_migrations: 2
 next_slice: research-2
 gates:
   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
@@ -88,13 +88,27 @@ reports:
   - id: research-4
     registry_id: report-594f8d6fdfeccc0c
     title: 研4.學校各種智慧財產權衍生運用總金額
-    status: INVENTORIED_CLI_PENDING
+    status: TWO_CONTRACT_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
     source_profiles: [HEDB, TVEDB]
     workbook_count: 18
     legacy: ImportExcel/OpenData/Research/FrmSirdIntellectualProperty.cs
     target_tables: [SIRD_INTELLECTUAL_PROPERTY_STATISTICS]
     binding: confirmed_legacy_and_sql
-    cli: NOT_IMPLEMENTED
+    cli: IMPLEMENTED_SEVEN_STAGE_WITH_NONBLOCKING_WARNINGS
+    contract: intellectual-property/contract-1.1.0.yaml
+    evidence: intellectual-property/acceptance.md
+    expected_graph: intellectual-property/expected-graph-1.1.0.json
+    observed_graph: intellectual-property/observed-graph-1.1.0-complete.json
+    accepted_profiles: [hedb_113_third, tvedb_113_third]
+    all_18_workbooks_accepted: false
+    formal_reference: NOT_VERIFIED
+    formal_schema: NOT_VERIFIED
+    offline_two_run: PASS_2772_AND_1628_ROWS_EACH_ROUND
+    rollback_and_retry: PASS_ROWS_AND_SEQUENCE_RESTORED
+    final_rows: 11573
+    final_sequence: 11572
+    dotnet: 1681_PASS_1_FORMAL_SKIP
+    commit: INCLUDED_IN_THIS_COMMIT
   - id: research-5
     registry_id: report-3971fadf9c70bbc5
     title: 研5.專任教師獲資助學術研究計畫經費及其每師平均承接金額

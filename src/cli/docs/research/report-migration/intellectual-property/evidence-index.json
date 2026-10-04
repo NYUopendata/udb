@@ -1,0 +1,34 @@
+{
+  "scope": "research4 contract 1.1.0 offline acceptance",
+  "evidence": {
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-json.artifact.json": "6ca0bfa632da7783910dda0fa48dbb1688b65e52a7a90e3b78316eb02b842c83",
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-json.summary.json": "1b762d7af867330a1bc698485baa51b748b26cb83437d5ff3a1116f3d59a19ee",
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-receipt.json": "695dcc62e95df2c49249a5bffbff4d558b5e9524fa51df75ce9593c54f152a13",
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-round-1.rows.json": "f4abf67af4222e73abc62f3f6395935d746a89fd0f483ab559a94270dd3d6adc",
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-round-1.summary.json": "46205d44256dfcf5d38d02a0e5e42aafe5246918c5c38d73fd7cd1e9d6b9476a",
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-round-2.rows.json": "0dd5a066f28cbcf8a8cf1ccdeefd716fa1a72c2b2a19af33a12deb079c9b9731",
+    "src/cli/.local/research4-replay-20261004/hedb_113_third-round-2.summary.json": "46205d44256dfcf5d38d02a0e5e42aafe5246918c5c38d73fd7cd1e9d6b9476a",
+    "src/cli/.local/research4-replay-20261004/numeric-source-evidence.json": "8194112367ecc47312ba5cc1300eca07576829a3f1323ca2f60e9ec589409b67",
+    "src/cli/.local/research4-replay-20261004/receipt.json": "7a3af2cce64da9512551fd08c986fd0f7aace87fb0011a91710db987d7590ebf",
+    "src/cli/.local/research4-replay-20261004/rollback-bulk.summary.json": "d834cf1499a4528f0447b1501c9445948e904a42fdf4592fc8b22be9f00fd352",
+    "src/cli/.local/research4-replay-20261004/rollback-retry.rows.json": "2cb65766a4d607ef0ba713262c96d45dde3441f6237190e4b7450538871385bb",
+    "src/cli/.local/research4-replay-20261004/rollback-retry.summary.json": "46205d44256dfcf5d38d02a0e5e42aafe5246918c5c38d73fd7cd1e9d6b9476a",
+    "src/cli/.local/research4-replay-20261004/schema.json": "bdb4ee0e4300f25fcf1e9775f49b3f54dae933671359e1360e0cf8795231d453",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-json.artifact.json": "3b338fa367582e2c914618ebac82f2bfcefedabd399ed472eba6e6cd94b3b401",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-json.summary.json": "d4d5316fe0a1047dfb1270bc84b117e1ef0d62bcdd6b973a2532d91ace9410db",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-receipt.json": "b91cc9e99c311396061a0a6b11f47653937bb2c4e74f9a01a108e0fbbbc1691d",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-round-1.rows.json": "0743c5922652f0745d7465e367fff2717e6aa4ae31c50b72f4c83de555f7e635",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-round-1.summary.json": "cc6b6c1f8adc4c005cbe7905293829c27edb05cc603853ff16b2ba75760c6d64",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-round-2.rows.json": "24d6a41ff26f7e5aa89dfb836d086fc36bcb0ec145d9165137361384942fc386",
+    "src/cli/.local/research4-replay-20261004/tvedb_113_third-round-2.summary.json": "cc6b6c1f8adc4c005cbe7905293829c27edb05cc603853ff16b2ba75760c6d64"
+  },
+  "dotnet": {
+    "passed": 1681,
+    "skipped": 1
+  },
+  "python": {
+    "passed": 338
+  },
+  "formalMetadata": "NOT_VERIFIED",
+  "formalReference": "NOT_VERIFIED"
+}

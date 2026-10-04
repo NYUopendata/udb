@@ -1,5 +1,11 @@
 # Session Worklog
 
+## 最新：研4（2026-10-04）
+
+研4兩份契約來源已完成離線驗收，本批提交；正式參照未驗證、非18份歷史來源全覆蓋。詳見 [研4驗收](report-migration/intellectual-property/acceptance.md)、[研4worklog](report-migration/intellectual-property/worklog.md) 與 [研4handoff](report-migration/intellectual-property/handoff.md)。其他未提交表冊成果維持獨立，不納入本次commit。
+
+以下保留既有紀錄。
+
 **Repository:** `/home/cys/core/projects/udb-research`
 **Branch:** `refactor/research`
 
