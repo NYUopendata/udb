@@ -4,7 +4,7 @@
 
 GetUniversityKey保留原SQL四碼匹配（不是統一改exact-ID）；GetUniversityKeyByNormalizedId及既有校務評鑑／研5行為不變。型別、stage職責、pipeline definition/executor與寫入架構不變。常數及active oracle名稱改Source僅為避免誤解，歷史圖與證據不改寫。
 
-37個Command透過LegacyUniversityKeyResolver，另研1／研4直接呼叫：39個已提交入口。AcademicExchange為第40個既有未提交使用者成果，自然使用同一服務，但不納入本批檔案或宣稱完成。
+37個Command透過LegacyUniversityKeyResolver，另研1／研4直接呼叫：39個已提交入口。學術交流已排除於研究類遷移範圍，其未提交的 AcademicExchange 入口已移除；不計入現行呼叫端。
 
 缺校不是本次統一政策：resolver回空字串，會計交原有row流程；STAT學生與校17多為skip；SIRD/MOE/STUDB多為錯誤；研1/研4保留“-”；研5維持定位錯誤整批零寫入。不同策略全部保留。取消CURRENT只令原先被錯誤排除的有效來源master可解析。
 
