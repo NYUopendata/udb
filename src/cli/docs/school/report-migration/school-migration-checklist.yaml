@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.7.0
+version: 1.8.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_3
+  ordered_next: school_4
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: compulsory-course-credits/acceptance-2026-10-05.md
+  active_slice_review: graduate-credit-structure/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.8.0
+    date: 2026-10-05
+    change_set: [school3_114_HEDB_TVEDB_offline_acceptance_YEAR_overlay_numeric_display]
+    status_delta: school3_CLI_DONE_next_school4
   - version: 1.7.0
     date: 2026-10-05
     change_set: [school2_113_HEDB_TVEDB_offline_acceptance]
@@ -160,11 +164,33 @@ slices:
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
     legacy_form: FrmSirdGraduateCreditStructure.cs
     target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: direct_original_JSON_SQL_two_rounds_each_rollback_retry_root_independent_PASS
     inventory_reference: inventory-2026-10-03.json
+    academic_years: [114]
+    source_release: 11410_third
+    worktree: /home/cys/core/projects/udb-school
+    branch: refactor/school
+    profiles:
+      HEDB: {source_rows: 5713, accepted_rows: 5713, target_rows_per_import: 57130, area_allocation: 5713}
+      TVEDB: {source_rows: 3104, accepted_rows: 3101, target_rows_per_import: 31010, area_allocation: 3104}
+    acceptance_evidence:
+      container: udb-acceptance-school3-20261005
+      endpoint: 127.0.0.1:14369
+      database: IPWEB_SCHOOL3_20261005
+      source_facts: graduate-credit-structure/source-facts.json
+      acceptance: graduate-credit-structure/acceptance-2026-10-05.md
+      archive_manifest: graduate-credit-structure/evidence/manifest.json
+      final_rows_including_sentinel: 264421
+      final_sequence: 290872
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED_YEAR_vs_RPT_MST_KEY_conflict_unresolved
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: two_114_flat_sources_YEAR_nvarchar12_overlay_numeric_General_limited_profile_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_4
     sheet: 校4
     title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'

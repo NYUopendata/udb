@@ -1,7 +1,7 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: active
 - Last updated: 2026-10-05
 - Changelog:
@@ -12,9 +12,11 @@ Document metadata:
 
 ## Scope
 
-2026-10-05：校2已在school worktree完成113高教11,496列／技專7,061列的離線遷移；兩JSON、連續雙輪37,114筆、各自rollback/retry與root獨立重算PASS。正式schema/reference未驗，下一張校3。見[校2驗收](compulsory-course-credits/acceptance-2026-10-05.md)。
+2026-10-05：校3完成114高教5,713→57,130／技專3,104→31,010，兩JSON／雙輪／各來源回滾重試／root獨立重算PASS；final264,421含sentinel、SEQ290,872。限定YEAR離線overlay、有限numeric display與synthetic reference，正式schema衝突未解；下一張校4。見[校3驗收](graduate-credit-structure/acceptance-2026-10-05.md)。
 
-2026-10-05 更新：校1-1已依契約0.6完成指定真來源、隔離庫與synthetic reference驗收，為CLI_DONE；2JSON／雙輪6038列／兩profile各自回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。NBSP轉一般空白，CLI保留相容字、SQL沿用既有轉換。正式schema／reference未驗；校1-2亦已完成離線驗收，下一張為校3。詳見[驗收紀錄](school11-acceptance-2026-10-05.md)。
+2026-10-05：校2已在school worktree完成113高教11,496列／技專7,061列的離線遷移；兩JSON、連續雙輪37,114筆、各自rollback/retry與root獨立重算PASS。正式schema/reference未驗，當時下一張校3。見[校2驗收](compulsory-course-credits/acceptance-2026-10-05.md)。
+
+2026-10-05 更新：校1-1已依契約0.6完成指定真來源、隔離庫與synthetic reference驗收，為CLI_DONE；2JSON／雙輪6038列／兩profile各自回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。NBSP轉一般空白，CLI保留相容字、SQL沿用既有轉換。正式schema／reference未驗；校1-2亦已完成離線驗收，當時下一張為校3。詳見[驗收紀錄](school11-acceptance-2026-10-05.md)。
 
 完整校務類18個暫定表冊身分及排序見[2026-10-03盤點](inventory-2026-10-03.md)。初版RED缺口及補救證據保留；校17歷史DONE不能當本輪新版SOP通過。
 
@@ -34,9 +36,10 @@ Machine-readable checklist：`school-migration-checklist.yaml`
 
 | Report | Legacy source | Target tables | State | Evidence state | Next action |
 | --- | --- | --- | --- | --- | --- |
-| `school_1_1` / `校1-1` | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `DISCOVERED`, `CLI_DONE` | 契約0.6／RED→GREEN／架構review／2JSON／真來源雙輪SQL／兩profile回滾重試／獨立review PASS；限定隔離schema及模擬reference | 本slice完成；正式metadata/reference不在本離線作業範圍，禁止正式DB連線；校1-2已完成，下一張為校3。 |
+| `school_1_1` / `校1-1` | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `DISCOVERED`, `CLI_DONE` | 契約0.6／RED→GREEN／架構review／2JSON／真來源雙輪SQL／兩profile回滾重試／獨立review PASS；限定隔離schema及模擬reference | 本slice完成；正式metadata/reference不在本離線作業範圍，禁止正式DB連線；校1-2已完成，當時下一張為校3。 |
 | `school_1_2` / `校1-2` | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `DISCOVERED`, `CLI_DONE` | 114高教74→1184、技專73→285；雙輪、各自rollback/retry；模擬參照的離線SQL驗收完成 | [驗收紀錄](moe-tuition-fee-standard/acceptance-2026-10-05.md)，正式schema/identity未驗。 |
-| `school_2` / `校2` | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `DISCOVERED`, `CLI_DONE` | 113兩真來源；有效RED、Roslyn、2JSON、雙輪、兩來源各rollback/retry、root獨立重算PASS；synthetic reference | [驗收](compulsory-course-credits/acceptance-2026-10-05.md)，正式schema/identity/reference未驗；下一張校3。 |
+| `school_2` / `校2` | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `DISCOVERED`, `CLI_DONE` | 113兩真來源；有效RED、Roslyn、2JSON、雙輪、兩來源各rollback/retry、root獨立重算PASS；synthetic reference | [驗收](compulsory-course-credits/acceptance-2026-10-05.md)，正式schema/identity/reference未驗；當時下一張校3。 |
+| `school_3` / `校3` | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `DISCOVERED`, `CLI_DONE` | 114兩原件；有效RED＋numeric增量RED、雙段SEQ/AREA gaps、2JSON、雙輪、各rollback/retry、root獨立PASS | [驗收](graduate-credit-structure/acceptance-2026-10-05.md)；YEAR overlay／正式schema未解，下一張校4。 |
 | `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
 
 ## Gate Snapshot: 校17
