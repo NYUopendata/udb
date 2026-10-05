@@ -1,5 +1,7 @@
 # School Report Migration Handoff
 
+目前校8／9成果：[交接](handoff-2026-10-06-school89.md)、[工作紀錄](worklog-2026-10-06-school89.md)。既有共用boundary補新版SOP：329列、3JSON／5SQL／3rollback、root獨立PASS，final1317／SEQ1317。歷史sequence gap與本輪remediation分開，nonidentity overlay／synthetic refs。下一張校10等root派發。以下為歷史紀錄。
+
 目前校7成果：[交接](handoff-2026-10-05-school7.md)、[工作紀錄](worklog-2026-10-05-school7.md)。指定114原件217×6／147校22縣市、JSON／雙輪／真CHECKrollback-retry與root獨立PASS，final3907／SEQ3907；下一張校8等待root派發。限定identity overlay及synthetic refs。以下為歷史紀錄。
 
 目前校6成果：[交接](handoff-2026-10-05-school6.md)、[工作紀錄](worklog-2026-10-05-school6.md)。指定114原件147列、21欄JSON／雙輪／rollback/retry及root獨立PASS，final442／SEQ442，下一張校7由root交新writer。限定identity離線overlay及synthetic refs。以下為歷史紀錄。

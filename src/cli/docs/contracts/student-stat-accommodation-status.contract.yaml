@@ -3,24 +3,39 @@ id: student.stat_accommodation_status.import
 kind: cli_import_contract
 display_key: student_stat_accommodation_status_import
 metadata:
-  version: "0.3.0"
-  created_date: "2026-10-01"
-  status: acceptance-complete-reference-simulated
-  reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
+  version: 0.4.0
+  created_date: '2026-10-01'
+  status: school89_amendment_approved_implementation_pending
+  reviewers:
+  - closeout_review_contract_qa_2026_10_01
+  - closeout_review_final_pass_2026_10_01
   changelog_ref: CHANGELOG.md#studentstat_accommodation_statusimport
 bindings:
   narrative_ref: narratives/student-stat-accommodation-status.md
 source:
   family: STAT
   profiles:
-    - {sheet: "校8 ", grade: N, semester: "1", source_rows: 166}
-    - {sheet: 校9, grade: "1", semester: "1", source_rows: 163}
+  - sheet: '校8 '
+    grade: N
+    semester: '1'
+    source_rows: 166
+  - sheet: 校9
+    grade: '1'
+    semester: '1'
+    source_rows: 163
   provenance_ref: ../student/report-migration/stat-accommodation-status/source-facts.json
   headers: materialized_five_rows_to_seventeen_flat_columns
   data_row_policy: preserve_all_cells_and_all_campus_county_rows
   filename_policy: fixed_STAT_prefix_report_name_deterministic_sheet_config_checksum_suffix
 pipeline:
-  stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  stages:
+  - ReadSource
+  - Validate
+  - ApplyBusinessRules
+  - ShapeTarget
+  - PrepareWrite
+  - Commit
+  - ProjectResult
   responsibility:
     ReadSource: normalized_source_files_and_explicit_profile_metadata_to_readonly_source_batches
     Validate: headers_nonempty_sources_required_cell_positions_and_allowed_profile_metadata
@@ -50,7 +65,12 @@ persistence:
   data_model: StatAccommodationStatusDataModel
   key_service: SEQ_RPT
   rpt_seq: existing_hex_allocated_key_to_continuous_sequence
-  audit: {have_data: Y, active: N, user: Robot, serial: 1, trx_date: varchar_19_runtime}
+  audit:
+    have_data: Y
+    active: N
+    user: Robot
+    serial: 1
+    trx_date: varchar_19_runtime
 acceptance_db:
   bootstrap_contract_ref: shared.acceptance_db.bootstrap
   evidence_tier: B
@@ -59,60 +79,107 @@ acceptance_db:
   isolated_acceptance_database: IPWEB_ACCOMMODATION_SOP_20261001
   university_key_prefix: UNI-
   actual_callsite_dependencies:
-    - object_name: SYS_B_UNIVERSITY
-      required_by_callsite: true
-      object_role: university_lookup
-      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
-      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
-      seed_source: real_147_school_list_union
-      verification_query_or_assertion: source_school_ids_all_resolve
-    - object_name: SYS_RPT_MST
-      required_by_callsite: true
-      object_role: report_master_lookup
-      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatAccommodationStatusReferenceQueryService.cs]
-      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
-      seed_source: 114/1=RPTMST1141
-      verification_query_or_assertion: active_single_period_lookup_ready
-    - object_name: SSYS_COMBOBOX_LIST
-      required_by_callsite: true
-      object_role: county_lookup
-      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatAccommodationStatusReferenceQueryService.cs]
-      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md
-      seed_source: explicit_simulated_CITY_fixture_pending_real_SQL
-      verification_query_or_assertion: fixture_county_name_to_id_parity_real_reference_not_run
-    - object_name: SYS_SEQ
-      required_by_callsite: true
-      object_role: key_sequence
-      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatAccommodationStatusPersistence.cs]
-      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
-      seed_source: SEQ_RPT_NOW_VALUE_zero
-      verification_query_or_assertion: sequence_equal_committed_rows
-    - object_name: STAT_ACCOMMODATION_STATUS
-      required_by_callsite: true
-      object_role: target_report_raw_table
-      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatAccommodationStatusPersistence.cs]
-      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_ACCOMMODATION_STATUS.md
-      seed_source: empty_target
-      verification_query_or_assertion: complete_source329_rows_column_numeric_and_sequence_parity
+  - object_name: SYS_B_UNIVERSITY
+    required_by_callsite: true
+    object_role: university_lookup
+    callsite_refs:
+    - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+    seed_source: real_147_school_list_union
+    verification_query_or_assertion: source_school_ids_all_resolve
+  - object_name: SYS_RPT_MST
+    required_by_callsite: true
+    object_role: report_master_lookup
+    callsite_refs:
+    - src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatAccommodationStatusReferenceQueryService.cs
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+    seed_source: 114/1=RPTMST1141
+    verification_query_or_assertion: active_single_period_lookup_ready
+  - object_name: SSYS_COMBOBOX_LIST
+    required_by_callsite: true
+    object_role: county_lookup
+    callsite_refs:
+    - src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatAccommodationStatusReferenceQueryService.cs
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md
+    seed_source: explicit_simulated_CITY_fixture_pending_real_SQL
+    verification_query_or_assertion: fixture_county_name_to_id_parity_real_reference_not_run
+  - object_name: SYS_SEQ
+    required_by_callsite: true
+    object_role: key_sequence
+    callsite_refs:
+    - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatAccommodationStatusPersistence.cs
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+    seed_source: SEQ_RPT_NOW_VALUE_zero
+    verification_query_or_assertion: sequence_equal_committed_rows
+  - object_name: STAT_ACCOMMODATION_STATUS
+    required_by_callsite: true
+    object_role: target_report_raw_table
+    callsite_refs:
+    - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatAccommodationStatusPersistence.cs
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_ACCOMMODATION_STATUS.md
+    seed_source: empty_target
+    verification_query_or_assertion: complete_source329_rows_column_numeric_and_sequence_parity
 quality:
   acceptance_status: passed_reference_simulated
   reference_validation_mode: simulated
   real_reference_acceptance: NOT_RUN
   replacement_policy: rebuild_isolated_db_with_real_SQL_replay_same_sources_verify_every_column_numeric_total_and_actual_lookup_snapshot
-
 role_amendment:
-  date: "2026-10-02"
+  date: '2026-10-02'
   validate: unique_required_headers_nonempty_sources_required_cell_positions_profile_grade_N_1_and_semester_1_2_metadata_enum
   business_period: Apply_first_private_prescan_positive_year_raw_year_cross_profile_period_before_any_lookup
   aggregation: original_period_issue_order_code_row_field_for_structural_clean_input
   mixed_error_priority: structural_and_profile_metadata_errors_stop_at_Validate_period_issues_not_combined_across_stages
   percent_rules: original_CurrentCulture_NumberStyles_TryParse_fallback_zero_preserve_parsed_source_value
   percent_shape: target_decimal10_4_round4_away_from_zero_then_signed_capacity_check
-  percent_bounds: "-999999.9999..999999.9999 after rounding; no 0..100 cap"
+  percent_bounds: -999999.9999..999999.9999 after rounding; no 0..100 cap
   percent_error: InvalidPercent_with_original_source_row_and_ResidencePercent_field_before_Prepare
   prepare: technical_only_projection_no_rounding
   sequence: allocated_hex_Int64_minus_one_checked_Int32_nonnegative_all_DataTable_before_Bulk
-  sequence_readiness: "NOW_VALUE > MAX(target RPT_SEQ); no MAX repair"
-  legal_allocated_keys: "1..2147483648 -> RPT_SEQ0..2147483647"
-  preserves: [one_combined_plan_for_selected_profiles, source_order_and_grade, campus_county_duplicates, query_SQL_predicates_no_order_no_extra_active, missing_county_empty, negative_numeric, per_cell_fallback_zero, no_NFKC]
+  sequence_readiness: NOW_VALUE > MAX(target RPT_SEQ); no MAX repair
+  legal_allocated_keys: 1..2147483648 -> RPT_SEQ0..2147483647
+  preserves:
+  - one_combined_plan_for_selected_profiles
+  - source_order_and_grade
+  - campus_county_duplicates
+  - query_SQL_predicates_no_order_no_extra_active
+  - missing_county_empty
+  - negative_numeric
+  - per_cell_fallback_zero
+  - no_NFKC
   references: authorized_simulated_CITY_only_formal_NOT_RUN
+school89_amendment:
+  date: '2026-10-05'
+  source_facts: ../school/report-migration/stat-accommodation-status/source-facts-2026-10-05.json
+  scope: same_SHA_114_STAT_school8_166_school9_163_existing_importer_combined_plan
+  preserve:
+  - role_amendment_all_existing_rules
+  - ApplyBusinessRules_Effect_period_prescan_before_queries
+  - shared_v3_university_active_nonold_QuerySingle
+  - CurrentCulture_per_cell_TryParse_fallback_zero
+  - JSON_existing_20_field_plan_no_clock_no_DB_write
+  - SQL_one_batch_clock_and_one_transaction_all_selected_profiles
+  - RPT_SEQ_checked_hex_key_minus_one_nonnegative_Int32
+  sql_preconditions:
+    target: request_Mssql_and_plan_nonpreview_before_connection
+    schema: historical_ERD_exact_21_ordered_columns_types_varchar_lengths_nullable_decimal10_4_PK_RPT_SEQ_no_identity
+    identity_authority: offline_nonidentity_overlay_only_formal_unknown
+    sequence_read: same_transaction_UPDLOCK_ROWLOCK_NOW_VALUE_bigint_read_for_structured_domain_guard
+    sequence_readiness: NOW_VALUE_nonnegative_Int32_and_strictly_greater_than_MAX_RPT_SEQ_or_empty_minus_one_no_repair
+    allocation_capacity: long_arithmetic_NOW_plus_count_lte_2147483648
+    allocation_count: returned_keys_equal_plan_rows
+    terminal_key: 2147483648_maps_RPT_SEQ_Int32Max_existing_allocator_wraps_stored_NOW_to_Int32Min_next_call_rejects_exhausted_no_shared_allocator_change
+    atomicity: all_schema_readiness_capacity_and_all_DataTable_materialization_before_Bulk_same_context_transaction
+  evidence:
+    historical_sequence_gap: true
+    historical_limit: prior_27_assertion_red_9_controls_summary_and_TRX_SHA_missing_actual_snapshot_full_logs_discovery
+    remediation: isolated_compilable_stub_locked_existing_tests_snapshot_build_discovery_full_logs_exit_TRX_assertion_red_then_current_green_root_review
+    new_behavior: new_guard_cases_valid_RED_before_fill
+  acceptance:
+    schema_reference_mode: historical_ERD_offline_nonidentity_synthetic_school_master_county
+    sentinel: RPT_SEQ0_ACCOMMODATION_KEY000000000001_NOW_VALUE1
+    json: combined329_and_individual166_163_existing_20_plan_columns_database_and_sequence_unchanged
+    replay: combined329_two_rounds_no_reset
+    rollback: combined_late_second_profile_CHECK_and_each_individual_profile_CHECK_retry
+    compare: original_17_columns_normalized_JSON20_SQL21_with_batch_clock_8_numeric_sums_and_grade_county_buckets_refs_schema_PK_nonidentity_unchanged
+    formal: NOT_RUN

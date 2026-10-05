@@ -144,5 +144,5 @@ public sealed class StatAccommodationStatusRoleTests
     private sealed class Factory(Context context):IAccountingDbContextFactory
     {public IAccountingDbContext Create()=>context;}
     private sealed class Context:IAccountingDbContext
-    {public IDbConnection Connection=>throw new NotSupportedException();public IDbTransaction Transaction=>throw new NotSupportedException();public List<DataTable> Tables{get;}=[];public bool Committed{get;private set;}public void BulkInsert(DataTable table)=>Tables.Add(table);public void Commit()=>Committed=true;public void Dispose(){}}
+    {private readonly StatAccommodationStatusSchemaGuardTests.Fixture schema=new();public IDbConnection Connection=>schema.Context.Connection;public IDbTransaction Transaction=>schema.Context.Transaction;public List<DataTable> Tables{get;}=[];public bool Committed{get;private set;}public void BulkInsert(DataTable table)=>Tables.Add(table);public void Commit()=>Committed=true;public void Dispose(){}}
 }

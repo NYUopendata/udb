@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.12.0
+version: 1.13.0
 status: active
-last_updated: 2026-10-05
+last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_8
+  ordered_next: school_10
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: stat-university-area-of-land/acceptance-2026-10-05.md
+  active_slice_review: stat-accommodation-status/acceptance-2026-10-06.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.13.0
+    date: 2026-10-06
+    change_set: [school89_existing_shared_boundary_new_SOP_remediation_and_guard_acceptance]
+    status_delta: school8_school9_CLI_DONE_next_school10
   - version: 1.12.0
     date: 2026-10-05
     change_set: [school7_114_six_area_county_offline_acceptance]
@@ -336,10 +340,13 @@ slices:
     title: '校8.提供學生住宿人數及其比率-以「校」統計'
     legacy_form: FrmStatAccommodationStatus.cs
     target_tables: [STAT_ACCOMMODATION_STATUS]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: new_SOP_offline_source_acceptance_with_historical_sequence_gap
+    acceptance: stat-accommodation-status/acceptance-2026-10-06.md
+    limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
+    submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_9
     existing_target_command: student-stat-accommodation-status import
@@ -348,10 +355,13 @@ slices:
     title: '校9.提供一年級學生住宿人數及其比率-以「校」統計'
     legacy_form: FrmStatAccommodationStatus.cs
     target_tables: [STAT_ACCOMMODATION_STATUS]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: new_SOP_offline_source_acceptance_with_historical_sequence_gap
+    acceptance: stat-accommodation-status/acceptance-2026-10-06.md
+    limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
+    submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_10
     existing_target_command: student-sird-assistances-for-student import

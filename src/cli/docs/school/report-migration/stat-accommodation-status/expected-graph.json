@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "contractVersion": "0.4.0",
+  "contractSha256": "ab8d2eec88d97a3c29ebc42978a1a26a82f6aa94bd037fd89183291d3afc53ae",
+  "status": "approved_locked",
+  "source": "contract-derived current approved pipeline roles and source declarations before amendment implementation",
+  "pipelineType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook>"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusValidateStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook>",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource>"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusApplyBusinessRulesStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource>",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow>"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusShapeTargetStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow>",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow>"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusPrepareWriteStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow>",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.StatAccommodationStatusCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonStatAccommodationStatusPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlStatAccommodationStatusPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatAccommodationStatusDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatAccommodationStatusDataTable",
+    "IPWeb.AccountingImport.Cli.Queries.IStatAccommodationStatusReferenceQueryService",
+    "IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusCommitStage",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusImporter",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedErrorMapper",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipeline",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedPipelineContext",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedStageExecution",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedUnexpectedError",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusSeedValidationError",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Student.StatAccommodationStatusValidateStage",
+    "IPWeb.AccountingImport.Contracts.Student.IStatAccommodationStatusPersistence",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusCommitResult",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportOutcome",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusImportRequest",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRow",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusRuledRow",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceFile",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusSourceWorkbook",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValidatedSource",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusValues",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWritePlan",
+    "IPWeb.AccountingImport.Contracts.Student.StatAccommodationStatusWriteRow"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "StatAccommodationStatusImporter",
+      "StatAccommodationStatusSeedPipeline.Import"
+    ],
+    [
+      "StatAccommodationStatusSeedPipeline",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "StatAccommodationStatusApplyBusinessRulesStage",
+      "IStatAccommodationStatusReferenceQueryService.GetReportMasterKey"
+    ],
+    [
+      "StatAccommodationStatusApplyBusinessRulesStage",
+      "IStatAccommodationStatusReferenceQueryService.GetCountyId"
+    ],
+    [
+      "StatAccommodationStatusApplyBusinessRulesStage",
+      "IUniversityKeyResolver.Resolve"
+    ],
+    [
+      "StatAccommodationStatusCommitStage",
+      "IStatAccommodationStatusPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Observed graph does not prove data equivalence or interface dynamic dispatch; source tests and DB replay remain required."
+  ]
+}
