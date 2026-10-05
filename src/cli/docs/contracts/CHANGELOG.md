@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.104.0
+- Version: 1.105.0
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-03
 - Changelog:
+  - 1.105.0 / 2026-10-03: Lock school1-1 fees/charges contract before red and fill; retain text ranges, first-wins grain, shared-current university lookup with empty fallback, ordered school-system lookup, and independent DB identity assumption.
+    - School0.5: acceptance-only independent raw-source oracle; process-bound replay/rollback evidence and guarded readonly local-Docker transport. Runtime behavior unchanged.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
@@ -122,6 +124,20 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## school.fees_charges_standards.import
+
+### 0.1.0 - 2026-10-03
+
+Contract／QA review 後、red 前鎖定校1-1。ReadSource owns readonly source/reference DTO，Rules 純業務、Shape 容量與 VARCHAR YEAR、Prepare technical plan，Commit 單一 JSON/MSSQL port。兩 profile、文字費用、shared-current lookup 差異與 offline identity 假設明列；正式 schema／驗收尚未完成。
+
+0.2.0 provenance amendment（追加 red 前）：既有 --manifest 為校1-1必填，ReadSource先驗原始sourcePath可讀及source/output SHA-256，再lookup；分類以原完整來源路徑而非normalized檔名。Root與research cross-review已核准此protocol。
+
+0.3.0 review amendment（追加 red 前）：ReadSource effect clock沿immutable DTO傳遞；Prepare完整17欄provider-independent plan，SQL只替換實際business key。JSON output強制fresh+CreateNew防source覆寫；CP950離線collation假設與bootstrap核對明列。
+
+Shared preprocessor 3.1.0（追加 red 前）：新增school schema dispatch，沿用同一normalize_excel與engine；不新增專屬腳本或資料轉換。
+
+School0.4.0 clarification（追加red前）：legacy row.Cells physical Blank與顯示空白不同；readonly reader不以空字串／空白文字／formula終止，已觀察兩份來源皆無blank row。
 
 ## shared.acceptance_db.bootstrap
 

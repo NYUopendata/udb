@@ -17,7 +17,7 @@
 
 ## 二、骨架與測試基準
 
-建立可編譯骨架及測試，取得因功能尚未實作而失敗的有效 RED。
+建立可編譯骨架及測試，取得因功能尚未實作而失敗的有效 RED，並符合下列 Behavior RED 證據 Gate。
 
 Expected Graph 依核准契約建立，審查鎖定後進入實作。
 
@@ -57,3 +57,15 @@ Expected Graph 依核准契約建立，審查鎖定後進入實作。
 | 交接紀錄 | 尚未完成事項及接續位置 |
 
 同一規則僅維護於一個權威位置；其他文件以引用連結。歷史紀錄不得作為當前狀態或有效規則。
+
+## Behavior RED 證據 Gate
+
+此gate在fill前執行，適用所有表冊。先依已核准contract建立可編譯的DTO／boundary stub，再新增預期行為測試；stub不得以NotImplementedException代替行為assertion。每次必須留下：
+
+1. 明確預期執行的test IDs／theory cases及對應contract規則，包含來源test檔與stub的SHA-256。
+2. 同一份source snapshot的build成功（實際build exit 0，無compiler error），以及discovery成功且列出全部預期tests；不可把未找到測試當成功。
+3. 精確命令、原始完整stdout／stderr log、實際test process exit，以及TRX或該runner等價的逐test機器結果；不可只保留截斷preview。外層工具事件發布exit不是test process exit。
+4. 預期tests全部實際執行，無skip／abort／testhost異常；逐一review失敗是契約行為不成立造成的assertion，而非compile、dependency、discovery、環境或啟動失敗。unexpected pass須解釋或修正測試／stub後重跑，不能忽略；無關baseline失敗另列。
+5. Reviewer核對證據後才將gate記為有效RED並開始fill。工具一般FAILED、logic-bug分類、非零exit都不是TDD RED授權。
+
+若已填充後發現原RED缺證，保留historical_sequence_gap，啟動COE；隔離副本重建可編譯stub與鎖定的原測試，再取得真實assertion RED→現實作GREEN只能記為remediation_red_green，不得回填或宣稱原先test-first通過。人工review補救結論與新gate後再決定後續流程。

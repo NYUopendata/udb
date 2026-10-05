@@ -1,9 +1,9 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.5.0
 - Status: active
-- Last updated: 2026-05-21
+- Last updated: 2026-10-05
 - Changelog:
   - 1.3.0 / 2026-05-21: Moved the school rollout board to `school/report-migration/`.
   - 1.2.0 / 2026-05-20: Added school17 acceptance DB dependency inventory and evidence tier closeout.
@@ -11,6 +11,10 @@ Document metadata:
   - 1.0.0 / 2026-05-20: Established the school-series rollout board and recorded 校17 as the first shared-SOP pilot slice.
 
 ## Scope
+
+2026-10-05 更新：校1-1已依契約0.6完成指定真來源、隔離庫與synthetic reference驗收，為CLI_DONE；2JSON／雙輪6038列／兩profile各自回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。NBSP轉一般空白，CLI保留相容字、SQL沿用既有轉換。正式schema／reference未驗；下一張校1-2尚未開始。詳見[驗收紀錄](school11-acceptance-2026-10-05.md)。
+
+完整校務類18個暫定表冊身分及排序見[2026-10-03盤點](inventory-2026-10-03.md)。初版RED缺口及補救證據保留；校17歷史DONE不能當本輪新版SOP通過。
 
 這份 checklist 是目前 school / 課程網 CLI migration 的 active rollout board，位於 school report-family root。
 
@@ -28,6 +32,7 @@ Machine-readable checklist：`school-migration-checklist.yaml`
 
 | Report | Legacy source | Target tables | State | Evidence state | Next action |
 | --- | --- | --- | --- | --- | --- |
+| `school_1_1` / `校1-1` | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `DISCOVERED`, `CLI_DONE` | 契約0.6／RED→GREEN／架構review／2JSON／真來源雙輪SQL／兩profile回滾重試／獨立review PASS；限定隔離schema及模擬reference | 本slice完成；正式metadata/reference不在本離線作業範圍，禁止正式DB連線；校1-2尚未開始。 |
 | `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
 
 ## Gate Snapshot: 校17

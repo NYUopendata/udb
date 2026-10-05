@@ -7,6 +7,11 @@
 - 重複匯入結果依各表契約判定；連續驗收不得清空或重設，identity 空號與業務序號交易規則分開處理。
 - 保留既有架構驗證章節錨點，維持既有文件連結。
 
+## 1.19.1 / 2026-10-03
+
+- 精準附加Behavior RED證據gate：build／discovery成功、指定tests實際執行、完整log／TRX、逐項assertion原因review後才fill；generic失敗不得升格RED。
+- 原歷史缺證與隔離stub補救驗證分欄保存，不以事後mutation或green改写歷史test-first。此修訂以本分支1.19.0為基線，未引入其他分支identity改動。
+
 ## 1.18.0 / 2026-10-01
 
 - 加入使用者授權模擬reference的建置設定邊界與正式SQL新庫重播、actualkeys／numeric驗收條件；禁止把模擬簽核當正式對照驗收。

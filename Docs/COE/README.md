@@ -9,3 +9,4 @@ This folder contains COE records, models, and reusable process guidance.
 - [coe-agent-general-process.md](coe-agent-general-process.md) - General COE process and models.
 
 - [2026-10-01-cli-closeout-linux-legacy-hook-scope.md](2026-10-01-cli-closeout-linux-legacy-hook-scope.md) - CLI closeout與Linux legacy hook範圍限制及實際驗證。
+- [2026-10-03-school11-behavior-red-evidence-gap.md](2026-10-03-school11-behavior-red-evidence-gap.md) - 校1-1初版behavior RED缺證；本地補證與待決例外。

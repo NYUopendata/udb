@@ -1,0 +1,85 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-fees-charges-standards-hedb",
+      "fileNamePattern": ".*高教.*校1-1.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計",
+        "legacyForm": "FrmSirdSchoolFeesChargesStandards.cs",
+        "table": "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-1-學雜費收費基準-HEDB"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制代碼",
+          "學制班別",
+          "學費收費基準",
+          "雜費收費基準",
+          "備註"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制班別",
+        "學費收費基準",
+        "雜費收費基準",
+        "備註"
+      ],
+      "stopBefore": []
+    },
+    {
+      "id": "school-fees-charges-standards-tvedb",
+      "fileNamePattern": ".*技專.*校1-1.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計",
+        "legacyForm": "FrmSirdSchoolFeesChargesStandards.cs",
+        "table": "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-1-學雜費收費基準-TVEDB"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制名稱",
+          "學費收費基準",
+          "雜費收費基準",
+          "備註"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學費收費基準",
+        "雜費收費基準",
+        "備註"
+      ],
+      "stopBefore": []
+    }
+  ]
+}

@@ -43,6 +43,10 @@ The initial contract normalized a single `財2-1` source sheet into one acceptan
 - `expected_failure_without_traceback` requires expected validation failures to return structured failures without Python traceback output.
 - `overflow_blocks_artifacts` means non-empty cells beyond configured header width fail that mapping and prevent partial artifacts.
 
+## School Profile
+
+Shared contract 3.1.0 adds school schema dispatch only: `ipweb.school.normalization-config.v1`, `normalization-batch-result.v1`, `normalized-sheet.v1`, and `normalization-validation.v1`. The same normalize_excel entrypoint and engine execute school mappings; no family-specific parsing branch is added. Source path/hash and normalized output hash remain shared manifest provenance. 校1-1 uses two flat, unchanged-data mappings; third delivery is a candidate source, not approval metadata.
+
 ## Failure Bindings
 - `NoMatchingConfig` means no config mapping matched the source filename.
 - `SheetNotFound` means a matched mapping references a worksheet missing from the workbook.

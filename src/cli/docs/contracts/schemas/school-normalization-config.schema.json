@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.school.normalization-config.schema.json",
+  "title": "school_normalization_config",
+  "x-documentation": {
+    "version": "1.0.0",
+    "status": "implementation-in-progress",
+    "lastUpdated": "2026-10-03",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-10-03",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
+  "type": "object",
+  "required": ["schema", "mappings"],
+  "properties": {
+    "schema": { "const": "ipweb.school.normalization-config.v1" },
+    "mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "fileNamePattern", "sheetName", "sourceHeaders", "headers"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "fileNamePattern": { "type": "string", "minLength": 1 },
+          "sheetName": { "type": "string", "minLength": 1 },
+          "target": {
+            "type": "object",
+            "properties": {
+              "titleZh": { "type": "string", "minLength": 1 },
+              "legacyForm": { "type": "string", "minLength": 1 },
+              "table": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "fileNamePrefix": { "type": "string", "minLength": 1 },
+              "reportName": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          },
+          "sourceHeaders": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          },
+          "headers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "stopBefore": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

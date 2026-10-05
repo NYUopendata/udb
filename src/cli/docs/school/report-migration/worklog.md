@@ -1,5 +1,10 @@
 # School Report Migration Worklog
 
+最新結果：[2026-10-05校1-1隔離驗收完成](school11-acceptance-2026-10-05.md)。契約0.6、完整.NET 1589 passed／1 skipped、Python322 passed；兩來源各兩輪與各自bulk失敗回滾／retry PASS。離線作業，禁止正式DB連線。
+
+
+目前紀錄：[2026-10-03 worklog](worklog-2026-10-03.md)（refactor/school，18張盤點及校1-1，尚未SQL驗收）。以下保留2026-05校17歷史，不能當新版SOP通過證據。
+
 Document metadata:
 - Version: 0.6.0
 - Status: active

@@ -1,0 +1,31 @@
+{
+  "profiles": [
+    {
+      "profile": "school-fees-charges-standards-hedb",
+      "sourceRows": 1846,
+      "normalizedRows": 1846,
+      "fullSourceCellParity": true,
+      "blankDataRows": 0,
+      "referenceKind": "synthetic",
+      "resolvedDuplicates": 0,
+      "expectedRows": 1846,
+      "orderedBusinessSha256": "9a1989300f77eaf3d2d7952bb1b72454019786d3c760557adbd309a786ddf973",
+      "sourceHashUnchanged": true
+    },
+    {
+      "profile": "school-fees-charges-standards-tvedb",
+      "sourceRows": 1173,
+      "normalizedRows": 1173,
+      "fullSourceCellParity": true,
+      "blankDataRows": 0,
+      "referenceKind": "synthetic",
+      "resolvedDuplicates": 0,
+      "expectedRows": 1173,
+      "orderedBusinessSha256": "ae43d4b3367490ee061c2f8138c6992890c26645fb2f3525a9a74f767834498a",
+      "sourceHashUnchanged": true
+    }
+  ],
+  "totalRows": 3019,
+  "databaseAccess": false,
+  "sqlAcceptance": "NOT_RUN"
+}

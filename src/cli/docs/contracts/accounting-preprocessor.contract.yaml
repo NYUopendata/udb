@@ -4,11 +4,16 @@ kind: preprocessing_contract
 display_key: accounting_excel_normalization_preprocessor
 metadata:
   created_date: "2026-04-23"
-  version: "3.0.0"
+  version: "3.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingexcel_normalizationpreprocessor
   changelog:
+    - version: "3.1.0"
+      date: "2026-10-03"
+      category: additive_profile
+      change_set: school_schema_dispatch_same_normalization_engine
+      binding_ref: narratives/accounting-preprocessor.md#school-profile
     - version: "3.0.0"
       date: "2026-04-23"
       category: breaking_format
@@ -43,6 +48,7 @@ context:
   downstream:
     contract_ref: accounting.cash_flows_statement.import
 outcome:
+  additional_profile: ipweb.school.normalization-config.v1
   kind: normalized_acceptance_batch
   workbook_shape: single_sheet_xlsx_per_successful_mapping
   row_shape: one_header_row_plus_data_rows

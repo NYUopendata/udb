@@ -1,8 +1,27 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.3.0
+version: 1.5.0
 status: active
-last_updated: 2026-05-21
+last_updated: 2026-10-05
+current_inventory:
+  facts: inventory-2026-10-03.json
+  narrative: inventory-2026-10-03.md
+  ordered_next: school_1_2
+  inherited_sop: 1.19.0
+  reviewed_sop: 1.20.0
+  historical_school17_new_sop_acceptance: NOT_RUN
+  formal_schema_metadata: NOT_VERIFIED
+  active_slice_review: school11-acceptance-2026-10-05.md
+  active_handoff: handoff.md
+  active_worklog: worklog.md
 revision_log:
+  - version: 1.5.0
+    date: 2026-10-05
+    change_set: [school11_nbsp_source_preservation, school11_isolated_replay_rollback_acceptance]
+    status_delta: school11_CLI_DONE_offline_only_no_formal_database_connection
+  - version: 1.4.0
+    date: 2026-10-03
+    change_set: [school_18_report_inventory_and_first_slice_proposal]
+    status_delta: inventory_only_no_new_acceptance
   - version: 1.3.0
     date: 2026-05-21
     change_set:
@@ -50,6 +69,192 @@ gate_codes:
   - EVIDENCE_TIER_RECORDED
   - ROW_AND_NUMERIC_ACCEPTANCE
 slices:
+  - report_code: school_1_1
+    sheet: 校1-1
+    title: '校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計'
+    legacy_form: FrmSirdSchoolFeesChargesStandards.cs
+    target_tables: [SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS]
+    status: [DISCOVERED, CLI_DONE]
+    implementation_state: contract_0_6_NBSP_space_CLI_CJK_original_SQL_legacy_conversion_verified
+    historical_sequence_gap: retained_initial_compile_failure_not_behavior_RED
+    remediation_red_green: PASS_root_reviewed_same_original_10_cases
+    new_gate: SOP_1_19_1_review_PASS
+    bootstrap_state: original_isolated_container_no_reset_final_9057_business_rows_sentinel1_SEQ9057
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: PASS_real_source_to_JSON_and_isolated_MSSQL_two_rounds_both_profiles_rollback_retry
+    approved_decision: school11-source-preservation-decision-2026-10-05.md
+    evidence_refs: [school11-acceptance-2026-10-05.md, school11-acceptance-2026-10-05.json, school11-review-2026-10-03.md, school11-normalization-evidence-2026-10-03.json]
+    completed_gate_limits: offline_isolated_schema_synthetic_references_only_formal_DB_connection_prohibited_historical_sequence_gap_retained
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_1_2
+    sheet: 校1-2
+    title: '校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計 (111學年度起)'
+    legacy_form: FrmMoeTuitionFeeStandard.cs
+    target_tables: [MOE_TUITION_FEE_STANDARD]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_2
+    sheet: 校2
+    title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'
+    legacy_form: FrmSirdCompulsoryCourseCredits.cs
+    target_tables: [SIRD_COMPULSORY_COURSE_CREDITS]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_3
+    sheet: 校3
+    title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
+    legacy_form: FrmSirdGraduateCreditStructure.cs
+    target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_4
+    sheet: 校4
+    title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
+    legacy_form: FrmMoeLectureInfo.cs
+    target_tables: [MOE_LECTURE_INFO]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_5
+    sheet: 校5
+    title: '校5.圖書館統計-以「校」統計'
+    legacy_form: FrmStatUniversityLibeary.cs
+    target_tables: [STAT_UNIVERSITY_LIBEARY]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_6
+    sheet: 校6
+    title: '校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計'
+    legacy_form: FrmStatUniversityLibearyAvgFee.cs
+    target_tables: [STAT_UNIVERSITY_LIBEARY_AVG_FEE]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_7
+    sheet: 校7
+    title: '校7.校舍及校地面積-以「校」統計'
+    legacy_form: FrmStatUniversityAreaOfLand.cs
+    target_tables: [STAT_UNIVERSITY_AREA_OF_LAND]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_8
+    existing_target_command: student-stat-accommodation-status import
+    migration_action: preserve_approved_STAT_override_review_source_profile_not_SIRD_reimplementation
+    sheet: 校8
+    title: '校8.提供學生住宿人數及其比率-以「校」統計'
+    legacy_form: FrmStatAccommodationStatus.cs
+    target_tables: [STAT_ACCOMMODATION_STATUS]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_9
+    existing_target_command: student-stat-accommodation-status import
+    migration_action: review_source_profile_against_existing_importer_do_not_duplicate
+    sheet: 校9
+    title: '校9.提供一年級學生住宿人數及其比率-以「校」統計'
+    legacy_form: FrmStatAccommodationStatus.cs
+    target_tables: [STAT_ACCOMMODATION_STATUS]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_10
+    existing_target_command: student-sird-assistances-for-student import
+    migration_action: review_source_profile_against_existing_importer_do_not_duplicate
+    sheet: 校10
+    title: '校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計'
+    legacy_form: FrmSirdAssistancesForStudent.cs
+    target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_11
+    existing_target_command: student-sird-assistances-for-student import
+    migration_action: review_source_profile_against_existing_importer_do_not_duplicate
+    sheet: 校11
+    title: '校11.學校以「自籌經費」提供學生之助學金額-以「校」統計'
+    legacy_form: FrmSirdAssistancesForStudent.cs
+    target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_12
+    sheet: 校12
+    title: '校12.學雜費減免人數-以「校」統計'
+    legacy_form: FrmTuitionAndMiscellaneousFeesExemption.cs
+    target_tables: [MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_13
+    sheet: 校13
+    title: '校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計'
+    legacy_form: FrmSirdDirectorAndSupervisorList.cs
+    target_tables: [SIRD_DIRECTOR_AND_SUPERVISOR_LIST]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_14
+    sheet: 校14
+    title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
+    legacy_form: FrmSirdOpenDataWebSiteList.cs
+    target_tables: [SIRD_OPENDATA_WEBSITE_LIST]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_15
+    sheet: 校15
+    title: '校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計'
+    legacy_form: FrmForeignLanguageTeacherAndStudent.cs
+    target_tables: [SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_16
+    sheet: 校16
+    title: '校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計'
+    legacy_form: FrmMemberOfTheBoardRelativeByBlood.cs
+    target_tables: [sird_member_of_the_board_relatives_by_blood]
+    status: [DISCOVERED, CLI_PENDING]
+    completed_gates: []
+    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: candidate_inventory_only
+    inventory_reference: inventory-2026-10-03.json
   - report_code: school_17
     sheet: 校17
     title: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計

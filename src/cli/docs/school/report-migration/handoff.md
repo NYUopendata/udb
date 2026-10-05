@@ -1,5 +1,7 @@
 # School Report Migration Handoff
 
+目前交接：[2026-10-05 校1-1驗收完成](school11-acceptance-2026-10-05.md)。校1-1為CLI_DONE（限定真來源、隔離庫與synthetic reference）；NBSP轉空白，CLI保留相容字、SQL沿用既有轉換。2JSON／雙輪／兩profile各回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。正式schema/reference未驗。下一張為校1-2，本次未開始。以下為2026-05校17歷史交接，舊分支／mount／完成狀態不可直接沿用。
+
 Document metadata:
 - Version: 0.6.0
 - Status: active
