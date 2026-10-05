@@ -14,3 +14,7 @@
 既有guardrails在本slice充分覆蓋，未發現需改shared SOP的新風險。可重用設計經驗：同表不同profile可重用已審read/Commit/Project角色與持久化models，在中間business/shaped模型保留slice语意；Expected需納入共享節點，不能只按新型別名稱掃描。
 
 正式schema/reference仍NOT_VERIFIED/NOT_RUN；原Excel與其他驗收container未改。交付範圍與命令見delivery-files.json、usage.md、handoff.md。
+
+## 本次提交
+
+研7已提交 `6eddc39a8fc4f97c1ae3b3b98acd5c50198fdd2e`，未push；詳見[提交紀錄](commit-receipt.md)。四關及離線交付完成，正式schema/reference限制保留。

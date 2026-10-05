@@ -201,7 +201,7 @@ reports:
     python_passed: 406
     formal_schema: NOT_VERIFIED
     formal_reference: NOT_RUN
-    commit: pending_root_scoped_closeout
+    commit: 6eddc39a8fc4f97c1ae3b3b98acd5c50198fdd2e
 constraints:
   - Sources and historical SQL are read-only; historical SQL contains destructive statements and must not be executed.
   - One slice must complete independent SOP gates and closeout before starting the next.

@@ -37,7 +37,9 @@
     "src/cli/tests/IPWeb.ResearchImport.Cooperative.Tests/CooperativePipelineTests.cs",
     "src/cli/tests/IPWeb.ResearchImport.Cooperative.Tests/IPWeb.ResearchImport.Cooperative.Tests.csproj",
     "src/cli/tests/python/test_research_cooperative_acceptance.py",
-    "src/cli/tools/acceptance/research_cooperative_acceptance.py"
+    "src/cli/tools/acceptance/research_cooperative_acceptance.py",
+    "plan/reviews/migration-batch-closeout/2026-10-05-research7-second-agent-review.md",
+    "src/cli/docs/research/report-migration/cooperative/commit-receipt.md"
   ],
   "clean_tracked": [
     "src/cli/IPWeb.AccountingImport.slnx",
@@ -58,5 +60,6 @@
     "research-2 artifacts",
     "research-authorization artifacts"
   ],
-  "status": "root_reviewed_offline_complete_pending_scoped_stage_commit"
+  "status": "root_reviewed_offline_complete_committed",
+  "implementation_commit": "6eddc39a8fc4f97c1ae3b3b98acd5c50198fdd2e"
 }
