@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: school_teacher_teaching_ratio_persistence
 metadata:
   created_date: "2026-05-20"
-  version: "1.0.0"
+  version: "1.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratiopersistence
   changelog:
+    - version: "1.1.0"
+      date: "2026-10-06"
+      category: minor
+      change_set: guarded_dual_identity_atomic_materialization_JSON_new_path
+      binding_ref: narratives/school-teacher-teaching-ratio-persistence.md#version-110
     - version: "1.0.0"
       date: "2026-05-20"
       category: initial
@@ -84,3 +89,34 @@ acceptance:
       - full_time_teacher_teaching_ratio
       - part_time_teacher_teaching_ratio
       - allocation
+
+approved_2026_10_06_amendment:
+  provider_guard: mssql_explicit_nonpreview_and_json_preview_target_before_effect
+  reviewed_provider_guard_clarification:
+    json: request_Target_Json_and_request_DryRun_true_before_file_effect
+    compatibility: writePlan_DryRun_false_remains_accepted_for_existing_json_caller_artifact_unchanged
+    mssql: request_Target_Mssql_and_request_DryRun_false_and_writePlan_DryRun_false_before_context_creation
+  json:
+    output: new_file_only_CreateNew_no_overwrite_no_source_normalized_manifest_collision_or_symlink
+    original_source: if_optional_manifest_present_include_manifest_sourcePath_collision_guard
+    artifact_fields: existing_schema_and_counts_unchanged
+  schema:
+    primary: exact12_lowercase_columns_varchar_CP950_decimal10_2_length9_precision10_scale2_int10_0_all_NOT_NULL
+    detail: exact10_lowercase_columns_varchar_CP950_int10_0_all_NOT_NULL
+    keys: each_single_rpt_seq_primary_key_only_no_new_unique_business_key
+    identity: each_rpt_seq_synthetic_identity1_1_overlay_formal_metadata_NOT_VERIFIED_nonidentity_target_NOT_SUPPORTED
+    lengths: use_existing_DataTables_and_ERD_lengths_actual_varchar_CP950_bytes_not_string_length
+  identity_capacity:
+    source: each_sys_identity_columns_seed_increment_last_value_not_MAX_rpt_seq
+    limits: seed1_increment1_last_null_or_positive_Int32_long_remaining_capacity_for_each_table_before_bulk
+    terminal: Int32Max_last_key_allowed_next_nonempty_reject_empty_plan_no_bulk_or_identity_change
+    sequence: NONE_do_not_add_allocator_or_SYS_SEQ_business_query
+  values:
+    text: exact_CP950_roundtrip_no_bestfit_exception_and_actual_byte_length_prebulk
+    decimal: decimal10_2_fits_no_sql_silent_scale_rounding_or_overflow
+    clock: existing_single_batch_yyyy_SLASH_MM_SLASH_dd_SPACE_HH_mm_ss_same_for_both_tables
+  write_order: materialize_and_validate_BOTH_DataTables_before_either_bulk_then_ratio_bulk_detail_bulk_one_commit
+  failure: dispose_whole_transaction_no_commit_rows_unchanged_both_identity_counters_may_advance_no_reseed_or_reset
+  local_vs_sql_sequence: preserve_local_RptSeq_per_table_zero_based_JSON_DataTable_SQL_generated_identity_default_noKeepIdentity
+  formal_schema: NOT_VERIFIED
+  formal_references: NOT_RUN

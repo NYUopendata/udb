@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "contractVersion": "1.5.0",
+  "status": "approved_A_pending_root_QA_lock",
+  "source": "explicit unchanged current source type declarations and approved ApplyEffect amendment before guard fill",
+  "pipelineType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedPipeline",
+  "contractHashes": {
+    "src/cli/docs/contracts/school-teacher-teaching-ratio.contract.yaml": "5e0dd63ff09509755a7adb389f9b0c618ad30cab614d144eb787112c566cd17c",
+    "src/cli/docs/contracts/school-teacher-teaching-ratio-persistence.contract.yaml": "f71a22388a7ead593d20ac72dca89acdd43e688b2314de7280112086ef42ed85"
+  },
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.TeacherTeachingRatioCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.CourseTeachingAllocationDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonTeacherTeachingRatioPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlTeacherTeachingRatioPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.TeacherTeachingRatioDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.TeacherTeachingRatioDataTables",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioBusinessRulesResult",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioCommitStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioHeaderMapBuilder",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioImporter",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioPrepareWriteInput",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioProjectResultInput",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioProjectResultStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedErrorMapper",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedPipeline",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedPipelineContext",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedStageExecution",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedUnexpectedError",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedValidationError",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioValidateStage",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioValueParser",
+    "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioWorksheetReader",
+    "IPWeb.AccountingImport.Contracts.School.ITeacherTeachingRatioPersistence",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioBatch",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioCommitInput",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioField",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioImportOutcome",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioImportRequest",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioJsonArtifact",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioPersistenceTarget",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioRawRow",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioRow",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioSourceWorkbook",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioStageTrace",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioValidatedSourceWorkbook",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioValidationIssue",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioWorksheetRow",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioWritePlanAllocationRow",
+    "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioWritePlanRatioRow"
+  ],
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioSourceWorkbook"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioSourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioValidatedSourceWorkbook"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioValidatedSourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioBusinessRulesResult"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioBusinessRulesResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioBatch"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioBatch",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.TeacherTeachingRatioImportOutcome"
+    }
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "TeacherTeachingRatioSeedPipeline",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "TeacherTeachingRatioApplyBusinessRulesStage",
+      "IUniversityKeyResolver.Resolve"
+    ],
+    [
+      "TeacherTeachingRatioApplyBusinessRulesStage",
+      "IPeriodKeyResolver.Resolve"
+    ],
+    [
+      "TeacherTeachingRatioCommitStage",
+      "ITeacherTeachingRatioPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Graph cannot establish source decimal parity, formal identity metadata or rollback atomicity. Existing parser/resolver semantics intentionally preserved."
+  ]
+}

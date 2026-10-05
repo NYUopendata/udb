@@ -1,20 +1,25 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.19.0
+version: 1.20.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_17
+  ordered_next: null
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
-  historical_school17_new_sop_acceptance: NOT_RUN
+  school17_current_sop_acceptance: PASS_four_flat_profiles
+  historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md
+  active_slice_review: teacher-teaching-ratio/acceptance-2026-10-06.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.20.0
+    date: 2026-10-06
+    change_set: [school17_four_flat_dual_identity_current_SOP_acceptance, complete_18_identity_MD_YAML_parity_and_commit_links]
+    status_delta: all_18_approved_offline_scopes_CLI_DONE_no_next_slice_formal_and_deferred_limits_retained
   - version: 1.19.0
     date: 2026-10-06
     change_set: [school16_MOE_filters_identity_overlay_SEQ_unchanged_real_gap_acceptance]
@@ -127,6 +132,7 @@ gate_codes:
   - ROW_AND_NUMERIC_ACCEPTANCE
 slices:
   - report_code: school_1_1
+    submission_commit: 5fda00bd00cf6e5727087c09f71f8654f10147e1
     sheet: 校1-1
     title: '校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計'
     legacy_form: FrmSirdSchoolFeesChargesStandards.cs
@@ -145,6 +151,7 @@ slices:
     completed_gate_limits: offline_isolated_schema_synthetic_references_only_formal_DB_connection_prohibited_historical_sequence_gap_retained
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_1_2
+    submission_commit: 1127776564fb6c01cf2f687f1511cdfc29944a08
     sheet: 校1-2
     title: 學費、雜費收費基準-以學院統計
     legacy_form: FrmMoeTuitionFeeStandard.cs
@@ -172,6 +179,7 @@ slices:
       formal_reference: NOT_RUN
     submission: local_commit_containing_this_record_no_push
   - report_code: school_2
+    submission_commit: aad907788e4c903539028af384d90d95a1b21a01
     sheet: 校2
     title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'
     legacy_form: FrmSirdCompulsoryCourseCredits.cs
@@ -204,6 +212,7 @@ slices:
     completed_gate_limits: two_113_flat_sources_only_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_3
+    submission_commit: 28f9e9d148d72543e6593f9931c3c551cc1c28a5
     sheet: 校3
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
     legacy_form: FrmSirdGraduateCreditStructure.cs
@@ -236,6 +245,7 @@ slices:
     completed_gate_limits: two_114_flat_sources_YEAR_nvarchar12_overlay_numeric_General_limited_profile_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_4
+    submission_commit: 03cb6c935456b1ab2623a472557d618f9ec81f80
     sheet: 校4
     title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
     legacy_form: FrmMoeLectureInfo.cs
@@ -268,6 +278,7 @@ slices:
     completed_gate_limits: four_11302_11401_flat_profiles_CP950_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_5
+    submission_commit: c846893270156a9a8484a887d622660207d249ff
     sheet: 校5
     title: '校5.圖書館統計-以「校」統計'
     legacy_form: FrmStatUniversityLibeary.cs
@@ -298,6 +309,7 @@ slices:
     completed_gate_limits: selected_114_complete_23item_profile_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_6
+    submission_commit: 48c26c13b8afdbca1e42da224796f553fd3cd2cf
     sheet: 校6
     title: '校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計'
     legacy_form: FrmStatUniversityLibearyAvgFee.cs
@@ -328,6 +340,7 @@ slices:
     completed_gate_limits: selected_114_profile_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_7
+    submission_commit: c02c920d7a15a5abef8f609dcf50ab66c01de329
     sheet: 校7
     title: '校7.校舍及校地面積-以「校」統計'
     legacy_form: FrmStatUniversityAreaOfLand.cs
@@ -358,6 +371,7 @@ slices:
     completed_gate_limits: selected_114_complete_6item_profile_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_8
+    submission_commit: 624c8803fbe0184f25ed195c1c66fc4df52a3678
     existing_target_command: student-stat-accommodation-status import
     migration_action: preserve_approved_STAT_override_review_source_profile_not_SIRD_reimplementation
     sheet: 校8
@@ -373,6 +387,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_9
+    submission_commit: 624c8803fbe0184f25ed195c1c66fc4df52a3678
     existing_target_command: student-stat-accommodation-status import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
     sheet: 校9
@@ -388,6 +403,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_10
+    submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
     sheet: 校10
@@ -404,6 +420,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_11
+    submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
     sheet: 校11
@@ -420,6 +437,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_12
+    submission_commit: 282c5f97e5bdb7cc73075c51f37cbc3dcf9b6bb3
     sheet: 校12
     title: '校12.學雜費減免人數-以「校」統計'
     legacy_form: FrmTuitionAndMiscellaneousFeesExemption.cs
@@ -434,6 +452,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_13
+    submission_commit: 8e948bfb3d72909b62a2467fdf0386b1cb89e4ec
     sheet: 校13
     title: '校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計'
     legacy_form: FrmSirdDirectorAndSupervisorList.cs
@@ -448,6 +467,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_14
+    submission_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
     sheet: 校14
     title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
     legacy_form: FrmSirdOpenDataWebSiteList.cs
@@ -464,6 +484,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_15
+    submission_commit: 99d2132f183eda1efdd645415d6bba7ea9f09df8
     sheet: 校15
     title: '校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計'
     legacy_form: FrmForeignLanguageTeacherAndStudent.cs
@@ -482,6 +503,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_16
+    submission_commit: 077f39f3cd8969f275196bc0cf7679453b67f4dc
     sheet: 校16
     title: '校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計'
     legacy_form: FrmMemberOfTheBoardRelativeByBlood.cs
@@ -498,10 +520,11 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_17
+    submission_commit: 本紀錄所屬commit
     sheet: 校17
     title: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
     legacy_form: FrmStatTeacherTeachingRatio.cs
-    source_file: /home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx
+    historical_source_file: /home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx
     target_tables:
       - SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
       - SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
@@ -522,8 +545,25 @@ slices:
       - EVIDENCE_TIER_RECORDED
       - ROW_AND_NUMERIC_ACCEPTANCE
     remaining_gates: []
-    evidence_state: json_and_container_mssql_acceptance_recorded
-    acceptance_evidence:
+    evidence_state: four_flat_original_XML_JSON_SQL_current_SOP_root_independent_PASS
+    acceptance: teacher-teaching-ratio/acceptance-2026-10-06.md
+    historical_sequence_gap: retained_prior_compile_failure_not_assertion_RED
+    remediation_red_green: isolated_original13_assertion_RED_then_current13_GREEN_not_original_testfirst
+    new_guard_RED: 78_dotnet_xUnit_and_11_python_assertions_root_reviewed_before_fill
+    profiles:
+      technical_base: {source_rows: 147, data_source: TVEDB}
+      technical_correction: {source_rows: 8, data_source: TVEDB, policy: independent_append_not_merged_latest_dataset}
+      higher_113_2: {source_rows: 74, data_source: HEDB}
+      higher_114_1: {source_rows: 73, data_source: HEDB}
+    limits: both_identity1_1_synthetic_formal_schema_identity_reference_NOT_VERIFIED_nonidentity_targets_NOT_SUPPORTED
+    deferred: [original_course_network_row81_missing_counts, formula_cache_authority, original_multi_sheet_projection]
+    classification_correction: original_fullpath_regex_技_any_專_crosses_directory_filename_TVEDB_initial_oracle_MOE_error_retained
+    rollback: both_tables_rows_SEQ_unchanged_both_identity_gaps_preserved_no_reseed
+    final_rows: [907, 3625]
+    final_identity: [1209, 4833]
+    final_SEQ: 0
+    submission: local_commit_containing_this_record_no_push
+    historical_acceptance_evidence:
       container: accounting-import-mssql
       database: IPWEB_SCHOOL17_ACCEPTANCE_IT
       parity_anchor: /tmp/ipweb-school17-acceptance/school17-artifact.json

@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text.Json;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using IPWeb.AccountingImport.Cli.Accounting;
@@ -11,6 +13,7 @@ public sealed class TeacherTeachingRatioWorksheetReader
 
     public TeacherTeachingRatioSourceWorkbook Read(TeacherTeachingRatioImportRequest request)
     {
+        var originalPath = ValidateManifest(request);
         if (!File.Exists(request.FilePath))
         {
             throw new SchoolImportException(
@@ -37,17 +40,48 @@ public sealed class TeacherTeachingRatioWorksheetReader
         }
 
         var sheetName = sheet.Name?.Value ?? request.SheetName ?? "Sheet1";
-        if (TryReadFlatWorkbook(request.FilePath, sheetName, rows, out var flatWorkbook))
+        if (TryReadFlatWorkbook(originalPath, sheetName, rows, out var flatWorkbook))
         {
             return flatWorkbook;
         }
 
-        if (TryReadCourseNetworkWorkbook(request.FilePath, sheetName, rows, out var courseNetworkWorkbook))
+        if (TryReadCourseNetworkWorkbook(originalPath, sheetName, rows, out var courseNetworkWorkbook))
         {
             return courseNetworkWorkbook;
         }
 
-        return ReadFallbackWorkbook(request.FilePath, sheetName, rows);
+        return ReadFallbackWorkbook(originalPath, sheetName, rows);
+    }
+
+    private static string ValidateManifest(TeacherTeachingRatioImportRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.SourceManifestPath)) return request.FilePath;
+        try
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(request.SourceManifestPath));
+            var root = document.RootElement;
+            if (root.GetProperty("schema").GetString() != "ipweb.school.teacher-teaching-ratio.source-manifest.v1") throw new InvalidDataException("Manifest schema mismatch.");
+            var original = root.GetProperty("sourcePath").GetString()!;
+            var output = root.GetProperty("outputPath").GetString()!;
+            var paths = new[] { original, output, Path.GetFullPath(request.SourceManifestPath) };
+            if (paths.Any(p => !Path.IsPathFullyQualified(p)) || paths.Select(Path.GetFullPath).Distinct(StringComparer.Ordinal).Count() != 3 || Path.GetFullPath(output) != Path.GetFullPath(request.FilePath)) throw new InvalidDataException("Manifest paths must be distinct absolute paths matching input.");
+            foreach (var path in paths)
+            {
+                if (new FileInfo(path).LinkTarget is not null) throw new InvalidDataException("Symlinks are not supported.");
+                for (var parent = Directory.GetParent(path); parent is not null; parent = parent.Parent)
+                    if (parent.LinkTarget is not null) throw new InvalidDataException("Symlink directories are not supported.");
+            }
+            var sourceBytes = File.ReadAllBytes(original);
+            var outputBytes = File.ReadAllBytes(output);
+            var sourceHash = Convert.ToHexString(SHA256.HashData(sourceBytes));
+            var outputHash = Convert.ToHexString(SHA256.HashData(outputBytes));
+            if (!sourceHash.Equals(root.GetProperty("sourceSha256").GetString(), StringComparison.OrdinalIgnoreCase) || !outputHash.Equals(root.GetProperty("outputSha256").GetString(), StringComparison.OrdinalIgnoreCase) || !sourceBytes.AsSpan().SequenceEqual(outputBytes)) throw new InvalidDataException("Source and normalized bytes or SHA mismatch.");
+            return original;
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException)
+        {
+            throw new SchoolImportException([new("InvalidSourceManifest", ex.Message, null, null)]);
+        }
     }
 
     private static bool TryReadFlatWorkbook(

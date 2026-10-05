@@ -280,9 +280,11 @@ public sealed class TeacherTeachingRatioPersistenceTests
     {
         private int _bulkInsertCalls;
 
-        public IDbConnection Connection => throw new NotSupportedException();
+        private readonly TeacherTeachingRatioGuardTests.Fixture _metadata = new();
 
-        public IDbTransaction Transaction => throw new NotSupportedException();
+        public IDbConnection Connection => _metadata.Context.Connection;
+
+        public IDbTransaction Transaction => _metadata.Context.Transaction;
 
         public List<DataTable> BulkTables { get; } = [];
 

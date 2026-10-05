@@ -1,92 +1,46 @@
 # School Migration Checklist
 
-Document metadata:
-- Version: 1.19.0
-- Status: active
-- Last updated: 2026-10-06
-- Changelog:
-  - 1.3.0 / 2026-05-21: Moved the school rollout board to `school/report-migration/`.
-  - 1.2.0 / 2026-05-20: Added school17 acceptance DB dependency inventory and evidence tier closeout.
-  - 1.1.0 / 2026-05-20: Recorded school17 container MSSQL acceptance and promoted the pilot slice to `CLI_DONE`.
-  - 1.0.0 / 2026-05-20: Established the school-series rollout board and recorded 校17 as the first shared-SOP pilot slice.
+Version: 1.20.0 · Last updated: 2026-10-06
 
-## Scope
+Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。各表在**核准來源與隔離驗收範圍**均為 `CLI_DONE`，`ordered_next: null`。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
 
-目前以machine-readable清單1.19為權威：校16最新兩原件43/60完成，雙輪/2CHECK rollback retry/root獨立PASS，final310rows／identity413／SEQ0。identity1_1為synthetic overlay，正式metadata/reference未驗、nonidentity target不支援；rollbackgap如實保留不reseed。下一張校17先audit現source/SOP gaps，保existing importer。[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md)。
+`CLI_DONE` 不表示正式DB／部署或所有候選原件完成。正式schema／identity／reference未驗，各離線overlay、来源排除与功能deferred維持有效。資料庫不reset、production零連線／零寫入，未push。校17的commit欄以本紀錄所屬commit表示，避免自hash循環。
 
-歷史校15：校15 HEDB268/TVEDB168完成，2JSON/6SQL/2CHECK rollback retry與root獨立PASS，final1309/SEQ1309。HEDB row139兩字CP950不可逆SQL投影明示，source/JSON/DataTable原字保留、不稱Unicode全等價；正式Framework runtime/schema/reference未驗，nonidentity技術差異保留。下一張校16。[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md)。
+## 目前範圍及限制
 
-校14資料匯入已完成但HTTP/問題xlsx deferred，不稱UI全等價，[驗收](sird-opendata-website-list/acceptance-2026-10-06.md)。
+- 校3 YEAR／RPT_MST_KEY正式schema衝突仍未解；校10兩個技專來源因缺學期或非校grain排除，不補期或聚合。
+- 校14僅資料匯入，外部HTTP可達性與原件旁問題xlsx仍deferred，不稱UI全等價。
+- 校15僅已核U+F9E4／U+F969兩字在SQL CP950有損投影，source/JSON原字保留；正式Framework runtime未驗，不稱Unicode全等價。
+- 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17原始course-network row81缺counts、formula/cache與多sheet projection验收deferred；四flat（含修正8）各自append，不合併成最新dataset。
+- 校1-1、校8/9、校10/11、校17保historical_sequence_gap及隔離remediation，不能倒填原先testfirst。本輪新增行為有獨立有效assertionRED。
 
-校13董事／監察人兩來源已完成，[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md)。
+## 表冊清單
 
-校12學雜費減免人數兩個113跨期原件已完成，[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md)。
-
-校10／11三核准flat來源已完成，兩技專校10缺期或grain不同來源排除；[驗收](sird-assistances-for-student/acceptance-2026-10-06.md)。
-
-校8／9已完成指定114兩profile共329列新版SOP補验，[验收](stat-accommodation-status/acceptance-2026-10-06.md)。以下为历史進度。
-
-2026-10-05：校7指定114原件217列×6＝1302列，147校22縣市；有效RED／真Roslyn／JSON／雙輪／真CHECK回滾重試與root独立14欄及六sum重算PASS，final3907含sentinel／SEQ3907。identity overlay及synthetic refs，下一張校8由root派發。[驗收](stat-university-area-of-land/acceptance-2026-10-05.md)。
-
-2026-10-05：校6指定114原件147列完成動態年度、7decimal/3int、21欄JSON／雙輪／真CHECK回滾重試及root獨立原件重算；final442含sentinel／SEQ442。identity overlay及synthetic refs，下一張校7。[校6驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md)。
-
-2026-10-05：校5指定114原件147×23＝3,381列，有效RED、真Roslyn、JSON／雙輪／真CHECK回滾重試及root獨立原件逐欄重算PASS；final10,144含sentinel／SEQ10,144。identity overlay及synthetic refs，下一張校6。見[校5驗收](stat-university-libeary/acceptance-2026-10-05.md)。
-
-2026-10-05：校4四個113/2、114/1平面原件完成有效RED、真Roslyn、4JSON／雙輪／各rollback/retry及root獨立重算；final4,912含sentinel／SEQ4,912。限定CP950與identity離線overlay、synthetic references，下一張校5。見[校4驗收](moe-lecture-info/acceptance-2026-10-05.md)。以下為歷史slice狀態。
-
-2026-10-05：校3完成114高教5,713→57,130／技專3,104→31,010，兩JSON／雙輪／各來源回滾重試／root獨立重算PASS；final264,421含sentinel、SEQ290,872。限定YEAR離線overlay、有限numeric display與synthetic reference，正式schema衝突未解；下一張校4。見[校3驗收](graduate-credit-structure/acceptance-2026-10-05.md)。
-
-2026-10-05：校2已在school worktree完成113高教11,496列／技專7,061列的離線遷移；兩JSON、連續雙輪37,114筆、各自rollback/retry與root獨立重算PASS。正式schema/reference未驗，當時下一張校3。見[校2驗收](compulsory-course-credits/acceptance-2026-10-05.md)。
-
-2026-10-05 更新：校1-1已依契約0.6完成指定真來源、隔離庫與synthetic reference驗收，為CLI_DONE；2JSON／雙輪6038列／兩profile各自回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。NBSP轉一般空白，CLI保留相容字、SQL沿用既有轉換。正式schema／reference未驗；校1-2亦已完成離線驗收，當時下一張為校3。詳見[驗收紀錄](school11-acceptance-2026-10-05.md)。
-
-完整校務類18個暫定表冊身分及排序見[2026-10-03盤點](inventory-2026-10-03.md)。初版RED缺口及補救證據保留；校17歷史DONE不能當本輪新版SOP通過。
-
-這份 checklist 是目前 school / 課程網 CLI migration 的 active rollout board，位於 school report-family root。
-
-Shared SOP：`../../shared-workbook-normalization/migration-sop.md`
-
-Machine-readable checklist：`school-migration-checklist.yaml`
-
-## Status Legend
-
-- `DISCOVERED`：已完成盤點，確認這張表在 migration 範圍內。
-- `CLI_PENDING`：contract、實作或 acceptance gate 尚未全部關閉，不能標記完成。
-- `CLI_DONE`：shared SOP 所需 gate 已完成，包含 row/value/numeric MSSQL acceptance。
-
-## Slice Checklist
-
-| Report | Legacy source | Target tables | State | Evidence state | Next action |
+| 身分 | Legacy source | Target tables | 狀態 | 已驗範圍／證據 | Commit |
 | --- | --- | --- | --- | --- | --- |
-| `school_1_1` / `校1-1` | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `DISCOVERED`, `CLI_DONE` | 契約0.6／RED→GREEN／架構review／2JSON／真來源雙輪SQL／兩profile回滾重試／獨立review PASS；限定隔離schema及模擬reference | 本slice完成；正式metadata/reference不在本離線作業範圍，禁止正式DB連線；校1-2已完成，當時下一張為校3。 |
-| `school_1_2` / `校1-2` | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `DISCOVERED`, `CLI_DONE` | 114高教74→1184、技專73→285；雙輪、各自rollback/retry；模擬參照的離線SQL驗收完成 | [驗收紀錄](moe-tuition-fee-standard/acceptance-2026-10-05.md)，正式schema/identity未驗。 |
-| `school_2` / `校2` | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `DISCOVERED`, `CLI_DONE` | 113兩真來源；有效RED、Roslyn、2JSON、雙輪、兩來源各rollback/retry、root獨立重算PASS；synthetic reference | [驗收](compulsory-course-credits/acceptance-2026-10-05.md)，正式schema/identity/reference未驗；當時下一張校3。 |
-| `school_3` / `校3` | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `DISCOVERED`, `CLI_DONE` | 114兩原件；有效RED＋numeric增量RED、雙段SEQ/AREA gaps、2JSON、雙輪、各rollback/retry、root獨立PASS | [驗收](graduate-credit-structure/acceptance-2026-10-05.md)；YEAR overlay／正式schema未解，下一張校4。 |
-| `school_4` / `校4` | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `DISCOVERED`, `CLI_DONE` | 四原件113/2及114/1；有效RED、29types真Roslyn、4JSON、雙輪、各rollback/retry、root獨立PASS；CP950/identity與synthetic refs | [驗收](moe-lecture-info/acceptance-2026-10-05.md)；正式schema/reference未驗，下一張校5。 |
-| `school_5` / `校5` | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `DISCOVERED`, `CLI_DONE` | 114原件147×23項；82.NET/14Python RED、30types真Roslyn、JSON/雙輪/rollback/retry/root獨立PASS | [驗收](stat-university-libeary/acceptance-2026-10-05.md)；正式schema/identity/reference未驗，下一張校6。 |
-| `school_6` / `校6` | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `DISCOVERED`, `CLI_DONE` | 114原件147列；163.NET/14Python RED、29types真Roslyn、JSON/雙輪/rollback/retry/root獨立PASS | [驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md)；正式schema/identity/reference未驗，下一張校7。 |
-| `school_10`／`school_11` | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `DISCOVERED`, `CLI_DONE` | 三核准flat profiles；3JSON、雙輪、各回滾重試、root獨立PASS；歷史RED補救分列 | [驗收與排除來源](sird-assistances-for-student/acceptance-2026-10-06.md)；下一張校12。 |
-| `school_12` | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `DISCOVERED`, `CLI_DONE` | 兩flat113跨期整本；2JSON、雙輪、各回滾重試、root獨立PASS | [驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md)；下一張校13。 |
-| `school_13` | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `DISCOVERED`, `CLI_DONE` | 兩flat114來源；CURRENT/原日期/四role、雙輪及各回滾重試、root獨立PASS | [驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md)；下一張校14。 |
-| `school_14` | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `DISCOVERED`, `CLI_DONE` | 資料匯入完成；HTTP/問題xlsx deferred，不宣稱UI全等價；雙輪回滾重試/root PASS | [驗收](sird-opendata-website-list/acceptance-2026-10-06.md)；下一張校15。 |
-| `school_15` | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `DISCOVERED`, `CLI_DONE` | HEDB268/TVEDB168；兩字CP950有損SQL投影明示、Framework未驗；雙輪回滾/root PASS | [驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md)；下一張校16。 |
-| `school_16` | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `DISCOVERED`, `CLI_DONE` | 43/60、JSON9/SQL10、identity synthetic、SEQ0/gap明示、root PASS | [驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md)；正式metadata未驗、nonidentity不支援。 |
-| `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
+| `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `CLI_DONE` | 指定來源2 profiles；NBSP/CP950相容轉換、歷史RED補救；[驗收](school11-acceptance-2026-10-05.md) | `5fda00bd00cf` |
+| `school_1_2` / 校1-2 | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `CLI_DONE` | 114高教74→1184、技專73→285；[驗收](moe-tuition-fee-standard/acceptance-2026-10-05.md) | `1127776564fb` |
+| `school_2` / 校2 | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `CLI_DONE` | 113高教11496、技專7061；[驗收](compulsory-course-credits/acceptance-2026-10-05.md) | `aad907788e4c` |
+| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `CLI_DONE` | 114高教5713→57130、技專3104→31010；YEAR overlay/schema衝突未解；[驗收](graduate-credit-structure/acceptance-2026-10-05.md) | `28f9e9d148d7` |
+| `school_4` / 校4 | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `CLI_DONE` | 113/2與114/1四來源；CURRENT查詢及identity overlay；[驗收](moe-lecture-info/acceptance-2026-10-05.md) | `03cb6c935456` |
+| `school_5` / 校5 | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `CLI_DONE` | 114原件147×23項→3381；[驗收](stat-university-libeary/acceptance-2026-10-05.md) | `c84689327015` |
+| `school_6` / 校6 | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `CLI_DONE` | 114原件147；動態3年度與decimal；[驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md) | `48c26c13b8af` |
+| `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `CLI_DONE` | 114原件217×6→1302；147校/22縣市；[驗收](stat-university-area-of-land/acceptance-2026-10-05.md) | `c02c920d7a15` |
+| `school_8` / 校8 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `CLI_DONE` | 114全校住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
+| `school_9` / 校9 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `CLI_DONE` | 114一年級住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
+| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 與校11共三flat MOE67/HEDB374/TVEDB303；兩技專校10缺期/grain異排除；[驗收](sird-assistances-for-student/acceptance-2026-10-06.md) | `b64461e75b2d` |
+| `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 與校10共三flat；各獨立交易、B默认0 provenance明示；[驗收](sird-assistances-for-student/acceptance-2026-10-06.md) | `b64461e75b2d` |
+| `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `CLI_DONE` | 113跨兩學期：高教144→720、技專146→730；複合PK；[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md) | `282c5f97e5bd` |
+| `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `CLI_DONE` | 高教623/技專727→623/689；CURRENT首筆與原日期/四role；[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md) | `8e948bfb3d72` |
+| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `CLI_DONE` | 高教74/技專73→222/219；HTTP/問題xlsx deferred；[驗收](sird-opendata-website-list/acceptance-2026-10-06.md) | `98bd8fe7697a` |
+| `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `CLI_DONE` | 高教268/技專168；兩字CP950不可逆SQL投影、Framework未驗；[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md) | `99d2132f183e` |
+| `school_16` / 校16 | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `CLI_DONE` | 高教43/混合60；synthetic identity/noSEQ、nonidentity不支援；[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md) | `077f39f3cd89` |
+| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `CLI_DONE` | 四flat147/8/74/73；技職TVEDB、更正獨立append、雙identity/noSEQ；[驗收](teacher-teaching-ratio/acceptance-2026-10-06.md) | 本紀錄所屬commit |
 
-## Gate Snapshot: 校17
+## 校17本輪與歷史證據
 
-- [x] Contract entry exists and remains machine-readable.
-- [x] Legacy form/table equivalence is reviewed.
-- [x] Source headers are locked for legacy flat headers and 校17 course-network header block.
-- [x] XLSX DTO、business row、write plan、persistence data model 已分層。
-- [x] Persistence adapters cover JSON artifact provider 與 MSSQL dual-table bulk insert.
-- [x] DataTable column order、non-nullability、string max length 與 ERD DDL 對齊，並有 unit guards。
-- [x] Dry-run / JSON path 仍需做 DB reference lookup，但不寫 DB。
-- [x] Acceptance DB dependency inventory 已記錄，區分 actual call-site dependencies 與 shared baseline readiness。
-- [x] Source fixture governance 與 evidence tier 已記錄；目前為 Tier B，mounted source direct compare 不可得。
-- [x] Container MSSQL acceptance 已完成；`full_time_teacher_teaching_ratio`、`part_time_teacher_teaching_ratio`、`allocation` numeric sums 均與 parity anchor 一致。
+本輪原XML→NPOI→target2dp精度、四份bytecopy、JSON11/9／SQL12/10全欄與12success／4second-tableCHECK回滾重試由root独立覆核。final907/3625、identity1209/4833、SEQ0。兩技職來源因原fullpath `技.*專` 跨目錄／檔名命中而為TVEDB；首次MOE oracle mismatch保留，root核更正鎖鏈與同庫sentinelverified resume，runtime/Expected未改。
 
-Acceptance closeout notes：
-- Reused container：`accounting-import-mssql`；isolated DB：`IPWEB_SCHOOL17_ACCEPTANCE_IT`。
-- 因原先記錄的 mounted 156 原始檔在本次 runtime 不可見，DB gate 以 `/tmp/ipweb-school17-acceptance/school17-artifact.json` materialize 的等價 legacy workbook 完成 closeout。
-- Verifier：`src/cli/tools/verify_teacher_teaching_ratio_mssql_acceptance.py`，結果檔 `/tmp/ipweb-school17-mssql-acceptance/school17-mssql-verification.json`。
+2026-05歷史TierB以156-row JSON anchor形成fixture，舊mounted path當時不可得、曾用`accounting-import-mssql`／`IPWEB_SCHOOL17_ACCEPTANCE_IT`；此為歷史記錄，不能替代本輪四flat直接原件與新14381驗收。詳細historical fields保留於YAML，原course-network source目前可讀但其row81/formula/cache仍deferred。
+
+[校17驗收](teacher-teaching-ratio/acceptance-2026-10-06.md)、[交接](handoff-2026-10-06-school17.md)、[工作紀錄](worklog-2026-10-06-school17.md)、[共用SOP](../../shared-workbook-normalization/migration-sop.md)。

@@ -9,7 +9,8 @@ public sealed record TeacherTeachingRatioImportRequest(
     bool DryRun,
     string OutputFormat,
     TeacherTeachingRatioPersistenceTarget Target = TeacherTeachingRatioPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("school.teacher_teaching_ratio.persistence_target")]
 public enum TeacherTeachingRatioPersistenceTarget

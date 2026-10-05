@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: school_teacher_teaching_ratio_import
 metadata:
   created_date: "2026-05-20"
-  version: "1.4.0"
+  version: "1.5.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratioimport
   changelog:
+    - version: "1.5.0"
+      date: "2026-10-06"
+      category: minor
+      change_set: four_flat_source_provenance_ApplyEffect_identity_guard_SOP_remediation
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-150
     - version: "1.4.0"
       date: "2026-05-21"
       category: patch
@@ -226,3 +231,53 @@ quality:
     - sql_persistence_commits_ratio_and_allocation_tables
     - sql_persistence_does_not_commit_when_detail_bulk_insert_fails
     - acceptance_db_dependency_inventory_recorded
+
+approved_2026_10_06_amendment:
+  authority: ../school/report-migration/teacher-teaching-ratio/gate-a-audit-2026-10-06.md
+  source_facts: ../school/report-migration/teacher-teaching-ratio/source-audit-2026-10-06.json
+  precision_evidence: ../school/report-migration/teacher-teaching-ratio/flat-precision-parity-2026-10-06.json
+  selected_profiles:
+    technical_base: {source_rows: 147, periods: [113/2, 114/1], data_source: TVEDB, primary_rows: 147, detail_rows: 588, ratio_sums: ['10542.51', '4157.49'], allocation_sum: 209835}
+    technical_correction: {source_rows: 8, periods: [113/2, 114/1], data_source: TVEDB, primary_rows: 8, detail_rows: 32, ratio_sums: ['580.86', '219.14'], allocation_sum: 7296}
+    higher_113_2: {source_rows: 74, periods: [113/2], data_source: HEDB, primary_rows: 74, detail_rows: 296, ratio_sums: ['5575.07', '1824.93'], allocation_sum: 131795}
+    higher_114_1: {source_rows: 73, periods: [114/1], data_source: HEDB, primary_rows: 73, detail_rows: 292, ratio_sums: ['5502.20', '1797.80'], allocation_sum: 134806}
+  source_scope: each_flat_workbook_independent_append_transaction_no_correction_overlay_or_cross_source_merge_or_dedup
+  source_values: rawXML_numeric_precision_NPOI_formatted_multiply100_round2_AwayFromZero_parity_604ratio_cells_1208allocation_cells
+  deferred: original_course_network_raw_row81_missing_counts_formula_cache_authority_and_multisheet_projection_not_directly_accepted_this_round
+  compatibility: preserve_existing_course_network_and_bare_file_capability_do_not_rewrite_business_parser_or_resolvers
+  manifest:
+    option: optional_--manifest
+    request_member: optional_SourceManifestPath_at_end_preserves_existing_constructors
+    schema: ipweb.school.teacher-teaching-ratio.source-manifest.v1
+    byte_copy: original_and_output_different_fully_qualified_paths_new_outputs_no_symlinks_both_SHA_and_bytes_equal
+    metadata: original_path_output_path_both_SHA_source_profile
+    runtime: when_supplied_validate_integrity_before_workbook_read_use_original_path_for_existing_data_source_regex
+    without_manifest: existing_bare_file_reader_classification_behavior_unchanged
+  role_amendment: ApplyBusinessRules_Effect_only_no_query_relocation_or_error_priority_change
+  current_semantics_preserved:
+    year_semester: existing_ParseYear_ParseSemester_including_學年度_hyphen_and_1_2_上_下_rules
+    university: existing_shared_v3_ACTIVE_nonold_UniversityCode_QuerySingle_semantics_no_new_CURRENT_filter
+    period: existing_SYS_B_PERIOD_resolver_connection_role_ulist_QuerySingle_key_Trim_missing_failure
+    counts: existing_nonnegative_Int32_after_comma_removal_no_legacy_TryParse0_backport
+    ratios: existing_decimal_parse_percent_symbol_removal_times100_2dp_AwayFromZero_no_new_ratio_business_bounds
+    source_regex: existing_full_original_path_regex_order_MOE_HEDB_TVEDB_STAT_ACCOUNTING_fallback_MOE
+    error_priority: existing_structure_then_perrow_parseYear_semester_Pad4_university_period_ratios_counts_collect_issues_before_commit
+    allocation_order: FullRequired_FullElective_PartRequired_PartElective_four_per_source
+    transaction: append_both_tables_atomic_keep_repeated_business_id_valid
+  legacy_differences_recorded: CURRENT_first_gate_vs_current_v3_noCURRENT_Year_normalization_Count_strict_vs_TryParse0_Percent_accepted_syntax_and_query_priority_not_full_equivalence
+  behavior_red:
+    historical_status: historical_sequence_gap_prior_missing_types_build_failure_not_valid_assertion_RED
+    remediation: isolated_copy_compile_stub_locked_original_tests_valid_assertion_RED_then_current_original_tests_GREEN_not_relabel_original_testfirst
+    new_behavior: separate_this_round_assertion_RED_for_manifest_JSON_output_provider_schema_identity_capacity_CP950_materialization_and_ApplyEffect
+  acceptance:
+    current_evidence: original_source_to_JSON_to_SQL_all_fields_decimal_sums_NOT_only_historical_TierB_artifact
+    database: new_loopback_reviewed_bootstrap_identity_overlays_synthetic_refs_no_formal_connections
+    repeats: all_four_profiles_two_rounds_noreset_then_each_profile_second_table_late_CHECK_rollback_retry
+    identities: both_tables_metadata_before_failure_after_retry_gaps_preserved_no_reseed
+    sequence: no_SYS_SEQ_allocation_or_consumption_readonly_before_after_SEQ_evidence
+
+reviewed_source_classification_correction:
+  reason: unchanged_full_path_regex_技_any_專_spans_技職司_directory_to_專兼任_filename
+  previous_A_fact: technical_base_and_correction_MOE_was_incorrect_oracle_not_runtime_behavior
+  actual: both_technical_profiles_TVEDB_higher_profiles_HEDB
+  runtime_change: none_preserve_existing_InferDataSource_and_original_path_manifest

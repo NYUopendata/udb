@@ -85,3 +85,8 @@ Bootstrap contract 是 `shared.acceptance_db.bootstrap`。校17的 `SYS_B_UNIVER
 ## Quality Bindings
 
 最小驗證必須包含單列 header 匯入、課程網多列表頭壓平、缺少必要欄位 fail-stop、invalid `--university-lookup` mode fail-stop、dry-run 與 MSSQL target conflict guard、JSON artifact provider、MSSQL DataTable 欄位順序與 ERD DDL 一致性、雙表 commit 成功與 detail bulk insert fail-stop。
+
+
+## Version 1.5.0
+
+四flat各獨立append，optional manifest原path與bytecopy SHA，ApplyEffect只修角色；保current parser/sharedv3/period語意，明列legacy差異、historical_sequence_gap及隔離remediation。原始course-network row81/formula/cache直接驗收deferred，既有能力保留。
