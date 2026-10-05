@@ -168,7 +168,8 @@ reports:
     formal_schema: NOT_VERIFIED
     dotnet: 1747_PASS_1_FORMAL_SKIP
     python: 383_PASS_28_SUBTESTS
-    commit: PENDING_ROOT_SCOPED_COMMIT
+    commit: 68cd35dfd945574e849fba39d34fd56d8465f0b3
+    commit_receipt: spin-out/commit-receipt.md
   - id: research-7
     registry_id: report-6b648622b5cae0bb
     title: 研7.學校合作企業新事業部門

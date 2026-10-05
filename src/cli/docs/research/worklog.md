@@ -83,3 +83,5 @@ Root架構與final review分離；final finding以regression red→fix→全Pyth
 本輪完成研6Contract鎖版、61項有效RED＋root修正5項RED、67專屬GREEN、Observed32/7/360/0、全.NET1747PASS／1formalSKIP、Python383PASS／28subtests，17來源JSON/兩輪SQL/rollback/retry與root獨立source oracle通過。
 
 [研6worklog](report-migration/spin-out/worklog.md)、[研6handoff](report-migration/spin-out/handoff.md)、[驗收](report-migration/spin-out/acceptance.md)、[root驗收審查](report-migration/spin-out/root-acceptance-review.md)。以上新增研6狀態；前文研2／研3及研4／研5歷史紀錄與共同lineage保持。
+
+研6已提交 `68cd35dfd945574e849fba39d34fd56d8465f0b3`；範圍與保留項目見 `report-migration/spin-out/commit-receipt.md`。
