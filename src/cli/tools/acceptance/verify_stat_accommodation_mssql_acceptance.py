@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 from openpyxl import load_workbook
-from acceptance_db.current_university import snapshot_current_universities
+from acceptance_db.current_university import snapshot_source_universities
 
 COLUMNS = dict(RPT_SEQ='rptSeq', ACCOMMODATION_KEY='temporaryKey', ACCOMMODATION_SERIAL_KEY='serialKey',
     DATA_SOURCE='dataSource', RPT_MST_KEY='reportMasterKey', UNIVERSITY_KEY='universityKey', COUNTY_ID='countyId',
@@ -121,7 +121,7 @@ def main():
     if args.reference_mode == 'simulated' and not args.reference_fixture:
         parser.error('simulated mode requires an explicit reference fixture')
     counties_raw = sql_json(args, "SELECT DATA_NAME, DATA_ID FROM SSYS_COMBOBOX_LIST WHERE DATA_TYPE='CITY' FOR JSON PATH")
-    universities_raw = snapshot_current_universities(args, sql_json)
+    universities_raw = snapshot_source_universities(args, sql_json)
     masters = sql_json(args, "SELECT RPT_MST_KEY FROM SYS_RPT_MST WHERE YEAR='114' AND SEMESTER='1' AND ACTIVE='Y' FOR JSON PATH")
     assert len(masters) == 1, 'Replay requires an unambiguous active report master'
     assert len({r['DATA_NAME'] for r in counties_raw}) == len(counties_raw), 'Ambiguous CITY reference'
