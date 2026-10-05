@@ -1,0 +1,5 @@
+namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+public sealed record StatUniversityLibearyAvgFeeDataModel(int RPT_SEQ, string LIBEARY_AVG_FEE_KEY, int LIBEARY_AVG_FEE_SERIAL_KEY, int YEAR, string DATA_SOURCE, string UNIVERSITY_KEY, decimal CURRENT_BOOK_FEE, int CURRENT_STUDENT_COUNT, decimal CURRENT_STUDENT_AVG_FEE, decimal NEARLY_1_BOOK_FEE, int NEARLY_1_STUDENT_COUNT, decimal NEARLY_1_STUDENT_AVG_FEE, decimal NEARLY_2_BOOK_FEE, int NEARLY_2_STUDENT_COUNT, decimal NEARLY_2_STUDENT_AVG_FEE, decimal NEARLY_3_BOOK_FEE, string HAVE_DATA, string ACTIVE, string TRX_DATE, string TRX_USER_KEY, int TRX_USER_SERIAL_KEY)
+{
+    public static StatUniversityLibearyAvgFeeDataModel FromPlan(IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeePlanRow r, string key) => new(r.RptSeq, key, r.LibearyAvgFeeSerialKey, r.Year, r.DataSource, r.UniversityKey, r.CurrentBookFee, r.CurrentStudentCount, r.CurrentStudentAvgFee, r.Nearly1BookFee, r.Nearly1StudentCount, r.Nearly1StudentAvgFee, r.Nearly2BookFee, r.Nearly2StudentCount, r.Nearly2StudentAvgFee, r.Nearly3BookFee, r.HaveData, r.Active, r.TrxDate, r.TrxUserKey, r.TrxUserSerialKey);
+}

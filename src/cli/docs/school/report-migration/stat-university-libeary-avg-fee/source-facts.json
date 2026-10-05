@@ -1,0 +1,138 @@
+{
+  "status": "candidate_for_gate_a",
+  "profile": "STAT_114",
+  "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/近三年學校購買圖書資料費及其每生平均經費.xlsx",
+  "sha256": "0b5dda57e20dbb29efed93f02ab89a28a44c55eecd81345983c47b8c902a3d2f",
+  "sheets": [
+    "工作表4"
+  ],
+  "worksheet": "工作表4",
+  "headers": [
+    "學年度",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "110學年度購買圖書經費",
+    "110學年度學生數",
+    "110學年度每生平均圖書經費",
+    "111學年度購買圖書經費",
+    "111學年度學生數",
+    "111學年度每生平均圖書經費",
+    "112學年度購買圖書經費",
+    "112學年度學生數",
+    "112學年度每生平均圖書經費",
+    "近3學年度圖書經費之平均"
+  ],
+  "row_count": 147,
+  "column_count": 15,
+  "years": {
+    "114": 147
+  },
+  "unique_school_ids": 147,
+  "columns": [
+    {
+      "column": 5,
+      "header": "110學年度購買圖書經費",
+      "sum_before_rounding": "3377667812",
+      "sum_after_per_row_AwayFromZero0": "3377667812",
+      "min": "0",
+      "max": "230487021",
+      "fractional_rows": 0
+    },
+    {
+      "column": 6,
+      "header": "110學年度學生數",
+      "sum_before_rounding": "1171500",
+      "sum_after_per_row_AwayFromZero0": "1171500",
+      "min": "0",
+      "max": "32923",
+      "fractional_rows": 0
+    },
+    {
+      "column": 7,
+      "header": "110學年度每生平均圖書經費",
+      "sum_before_rounding": "585353",
+      "sum_after_per_row_AwayFromZero0": "585353",
+      "min": "0",
+      "max": "133775",
+      "fractional_rows": 0
+    },
+    {
+      "column": 8,
+      "header": "111學年度購買圖書經費",
+      "sum_before_rounding": "3453369472",
+      "sum_after_per_row_AwayFromZero0": "3453369472",
+      "min": "0",
+      "max": "240862168",
+      "fractional_rows": 0
+    },
+    {
+      "column": 9,
+      "header": "111學年度學生數",
+      "sum_before_rounding": "1130502",
+      "sum_after_per_row_AwayFromZero0": "1130502",
+      "min": "0",
+      "max": "33422",
+      "fractional_rows": 0
+    },
+    {
+      "column": 10,
+      "header": "111學年度每生平均圖書經費",
+      "sum_before_rounding": "508363",
+      "sum_after_per_row_AwayFromZero0": "508363",
+      "min": "0",
+      "max": "58326",
+      "fractional_rows": 0
+    },
+    {
+      "column": 11,
+      "header": "112學年度購買圖書經費",
+      "sum_before_rounding": "3532721897",
+      "sum_after_per_row_AwayFromZero0": "3532721897",
+      "min": "0",
+      "max": "243667823",
+      "fractional_rows": 0
+    },
+    {
+      "column": 12,
+      "header": "112學年度學生數",
+      "sum_before_rounding": "1089622",
+      "sum_after_per_row_AwayFromZero0": "1089622",
+      "min": "0",
+      "max": "33882",
+      "fractional_rows": 0
+    },
+    {
+      "column": 13,
+      "header": "112學年度每生平均圖書經費",
+      "sum_before_rounding": "518653",
+      "sum_after_per_row_AwayFromZero0": "518653",
+      "min": "0",
+      "max": "47106",
+      "fractional_rows": 0
+    },
+    {
+      "column": 14,
+      "header": "近3學年度圖書經費之平均",
+      "sum_before_rounding": "3454586390",
+      "sum_after_per_row_AwayFromZero0": "3454586390",
+      "min": "0",
+      "max": "238339004",
+      "fractional_rows": 0
+    }
+  ],
+  "numeric_formats": {
+    "General": 1617
+  },
+  "numeric_cell_count": 1617,
+  "cell_types": {
+    "s": 603,
+    "n": 1617
+  },
+  "merged_ranges": [],
+  "missing_cells": 0,
+  "blank_cells": 0,
+  "formula_count": 0,
+  "excluded": "112/113 annual flat sources and consolidated workbooks not accepted in this slice"
+}

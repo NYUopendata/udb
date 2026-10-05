@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.10.0
+version: 1.11.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_6
+  ordered_next: school_7
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: stat-university-libeary/acceptance-2026-10-05.md
+  active_slice_review: stat-university-libeary-avg-fee/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.11.0
+    date: 2026-10-05
+    change_set: [school6_114_dynamic_year_decimal_offline_acceptance]
+    status_delta: school6_CLI_DONE_next_school7
   - version: 1.10.0
     date: 2026-10-05
     change_set: [school5_114_23items_offline_acceptance_legacy_unfiltered_lookup]
@@ -266,11 +270,31 @@ slices:
     title: '校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計'
     legacy_form: FrmStatUniversityLibearyAvgFee.cs
     target_tables: [STAT_UNIVERSITY_LIBEARY_AVG_FEE]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: original_XML_and_root_openpyxl_21columns_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-stat-university-libeary-avg-fee.contract.yaml
+    branch: refactor/school
+    academic_years: [114]
+    profiles:
+      STAT_114: {source_rows: 147, target_rows_per_import: 147, current_year: 112, nearly_1_year: 111, nearly_2_year: 110}
+    acceptance_evidence:
+      container: udb-acceptance-school6-20261005
+      endpoint: 127.0.0.1:14372
+      database: IPWEB_SCHOOL6_20261005
+      source_facts: stat-university-libeary-avg-fee/source-facts.json
+      acceptance: stat-university-libeary-avg-fee/acceptance-2026-10-05.md
+      archive_manifest: stat-university-libeary-avg-fee/evidence/manifest.json
+      final_rows_including_sentinel: 442
+      final_sequence: 442
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: selected_114_profile_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_7
     sheet: 校7
     title: '校7.校舍及校地面積-以「校」統計'
