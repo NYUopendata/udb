@@ -1,7 +1,7 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.15.0
+- Version: 1.16.0
 - Status: active
 - Last updated: 2026-10-06
 - Changelog:
@@ -12,7 +12,9 @@ Document metadata:
 
 ## Scope
 
-目前以machine-readable清單1.15為權威：校12學雜費減免人數核准兩flat來源HEDB144／TVEDB146完成，各保113兩期，2JSON／6SQL／2CHECK回滾重試、root獨立PASS，final4351／SEQ4351。正式schema/reference未驗；下一張校13。[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md)。
+目前以machine-readable清單1.16為權威：校13董事／監察人核准114第三次HEDB623／TVEDB727→689完成，2正常JSON／6SQL／2CHECK回滾重試與synthetic emptySQL、root獨立PASS，final3937／SEQ3937。正式schema/reference未驗；下一張校14。[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md)。
+
+校12學雜費減免人數兩個113跨期原件已完成，[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md)。
 
 校10／11三核准flat來源已完成，兩技專校10缺期或grain不同來源排除；[驗收](sird-assistances-for-student/acceptance-2026-10-06.md)。
 
@@ -59,6 +61,7 @@ Machine-readable checklist：`school-migration-checklist.yaml`
 | `school_6` / `校6` | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `DISCOVERED`, `CLI_DONE` | 114原件147列；163.NET/14Python RED、29types真Roslyn、JSON/雙輪/rollback/retry/root獨立PASS | [驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md)；正式schema/identity/reference未驗，下一張校7。 |
 | `school_10`／`school_11` | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `DISCOVERED`, `CLI_DONE` | 三核准flat profiles；3JSON、雙輪、各回滾重試、root獨立PASS；歷史RED補救分列 | [驗收與排除來源](sird-assistances-for-student/acceptance-2026-10-06.md)；下一張校12。 |
 | `school_12` | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `DISCOVERED`, `CLI_DONE` | 兩flat113跨期整本；2JSON、雙輪、各回滾重試、root獨立PASS | [驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md)；下一張校13。 |
+| `school_13` | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `DISCOVERED`, `CLI_DONE` | 兩flat114來源；CURRENT/原日期/四role、雙輪及各回滾重試、root獨立PASS | [驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md)；下一張校14。 |
 | `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
 
 ## Gate Snapshot: 校17

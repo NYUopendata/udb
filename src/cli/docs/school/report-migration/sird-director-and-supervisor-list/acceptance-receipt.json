@@ -1,0 +1,145 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14377",
+  "database": "IPWEB_SCHOOL13_20261006",
+  "containerId": "de88df7cbe98dc7abe75f783182a44f832a5b79b249bd6dc6b2ca2f830496016",
+  "finalRows": 3937,
+  "finalSequence": 3937,
+  "replays": [
+    {
+      "label": "round1-hedb",
+      "rows": 623,
+      "sequenceBefore": 1,
+      "sequenceAfter": 624,
+      "all18Columns": true,
+      "numericSums": {
+        "Chairman/Female": 7,
+        "Chairman/Male": 35,
+        "Controller/Female": 10,
+        "Controller/Male": 48,
+        "Director/Female": 147,
+        "Director/Male": 372,
+        "PublicController/Female": 1,
+        "PublicController/Male": 3
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 689,
+      "sequenceBefore": 624,
+      "sequenceAfter": 1313,
+      "all18Columns": true,
+      "numericSums": {
+        "Chairman/Female": 13,
+        "Chairman/Male": 45,
+        "Controller/Female": 14,
+        "Controller/Male": 45,
+        "Director/Female": 181,
+        "Director/Male": 389,
+        "PublicController/Female": 1,
+        "PublicController/Male": 1
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 623,
+      "sequenceBefore": 1313,
+      "sequenceAfter": 1936,
+      "all18Columns": true,
+      "numericSums": {
+        "Chairman/Female": 7,
+        "Chairman/Male": 35,
+        "Controller/Female": 10,
+        "Controller/Male": 48,
+        "Director/Female": 147,
+        "Director/Male": 372,
+        "PublicController/Female": 1,
+        "PublicController/Male": 3
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 689,
+      "sequenceBefore": 1936,
+      "sequenceAfter": 2625,
+      "all18Columns": true,
+      "numericSums": {
+        "Chairman/Female": 13,
+        "Chairman/Male": 45,
+        "Controller/Female": 14,
+        "Controller/Male": 45,
+        "Director/Female": 181,
+        "Director/Male": 389,
+        "PublicController/Female": 1,
+        "PublicController/Male": 1
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 623,
+      "sequenceBefore": 2625,
+      "sequenceAfter": 3248,
+      "all18Columns": true,
+      "numericSums": {
+        "Chairman/Female": 7,
+        "Chairman/Male": 35,
+        "Controller/Female": 10,
+        "Controller/Male": 48,
+        "Director/Female": 147,
+        "Director/Male": 372,
+        "PublicController/Female": 1,
+        "PublicController/Male": 3
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 689,
+      "sequenceBefore": 3248,
+      "sequenceAfter": 3937,
+      "all18Columns": true,
+      "numericSums": {
+        "Chairman/Female": 13,
+        "Chairman/Male": 45,
+        "Controller/Female": 14,
+        "Controller/Male": 45,
+        "Director/Female": 181,
+        "Director/Male": 389,
+        "PublicController/Female": 1,
+        "PublicController/Male": 1
+      },
+      "existingUnchanged": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "hedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastRetainedRowConstraint": true,
+      "retry": true
+    },
+    {
+      "scope": "tvedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastRetainedRowConstraint": true,
+      "retry": true
+    }
+  ],
+  "emptyPlanProbe": {
+    "synthetic": true,
+    "sourceRows": 1,
+    "preparedRows": 0,
+    "committedRows": 0,
+    "allRowsAndSequenceUnchanged": true,
+    "sharedSqlBulkAdapter": "PASS_EMPTY_DATATABLE"
+  },
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

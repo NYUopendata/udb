@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "reader": "root independent openpyxl and literal legacy date mapping; no shared oracle imports",
+  "profiles": {
+    "hedb": {
+      "source": 623,
+      "retained": 623,
+      "filtered": 0,
+      "roleGender": {
+        "Director/Male": 372,
+        "Director/Female": 147,
+        "Controller/Male": 48,
+        "Chairman/Male": 35,
+        "Controller/Female": 10,
+        "Chairman/Female": 7,
+        "PublicController/Male": 3,
+        "PublicController/Female": 1
+      }
+    },
+    "tvedb": {
+      "source": 727,
+      "retained": 689,
+      "filtered": 38,
+      "roleGender": {
+        "Director/Male": 389,
+        "Director/Female": 181,
+        "Chairman/Male": 45,
+        "Controller/Female": 14,
+        "Controller/Male": 45,
+        "Chairman/Female": 13,
+        "PublicController/Female": 1,
+        "PublicController/Male": 1
+      }
+    }
+  },
+  "sourceByteCopy": "PASS",
+  "json17Fields": "PASS",
+  "sql18Fields": "PASS",
+  "batches": [
+    {
+      "label": "round1-hedb",
+      "rows": 623
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 689
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 623
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 689
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 623
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 689
+    }
+  ],
+  "rollbackSnapshots": "PASS",
+  "singleBatchClock": true,
+  "diagnostics": {
+    "hedb": 0,
+    "tvedb": 14
+  },
+  "emptyPlanProbe": "PASS",
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": "PASS",
+  "sentinelUnchanged": true,
+  "finalRows": 3937,
+  "finalSequence": 3937,
+  "scope": "114 third-delivery two profiles; nonidentity hex-minus-one overlay synthetic references offline only"
+}
