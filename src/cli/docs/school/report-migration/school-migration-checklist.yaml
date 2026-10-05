@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.14.0
+version: 1.15.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_12
+  ordered_next: school_13
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: sird-assistances-for-student/acceptance-2026-10-06.md
+  active_slice_review: tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.15.0
+    date: 2026-10-06
+    change_set: [school12_five_kinds_multi_period_whole_workbook_transaction_offline_acceptance]
+    status_delta: school12_CLI_DONE_selected_flat_profiles_next_school13
   - version: 1.14.0
     date: 2026-10-06
     change_set: [school1011_three_flat_profiles_MOE_amendment_new_SOP_remediation_SQL_guard]
@@ -404,10 +408,14 @@ slices:
     title: '校12.學雜費減免人數-以「校」統計'
     legacy_form: FrmTuitionAndMiscellaneousFeesExemption.cs
     target_tables: [MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: approved_two_flat_profiles_new_slice_test_first_offline_acceptance
+    acceptance: tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md
+    limits: selected_113_both_semesters_HEDB144_TVEDB146_nonidentity_overlay_synthetic_reference_no_formal_DB
+    excluded: [secondary_gender_money_sheet, merged_formula_presentation_workbooks]
+    submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_13
     sheet: 校13
