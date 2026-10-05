@@ -1,6 +1,6 @@
 schema: ipweb.research.migration-board.v1
-version: 0.8.0
-status: SEVEN_REPORTS_SCOPED_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+version: 0.9.1
+status: SCOPED_OFFLINE_ACCEPTED_LATEST_FORMAL_SNAPSHOT_ACCEPTED
 branch: refactor/research
 base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
 source_root: /home/cys/external/plan-work
@@ -20,10 +20,37 @@ counts:
   individual_report_workbooks: 109
   combined_workbooks: 25
   completed_migrations: 7
-  completion_scope: selected_source_profiles_raw_import_offline_acceptance_not_formal_or_all_workbooks
+  completion_scope: selected_source_profiles_raw_import_offline_only_formal_snapshot_results_are_separate
 next_slice: null
-next_action: none_in_approved_import_scope
+next_action: branch_integration_and_deployment_when_authorized
 acceptance_scope: research-2-import-scope-amendment.yaml
+formal_readonly_audit:
+  date: "2026-10-05"
+  evidence: formal-readonly/2026-10-05-review.md
+  summary: formal-readonly/2026-10-05-summary.json
+  target_column_contract: PASS_6_TABLES
+  identity_seed_increment: [1, 1]
+  reference: AUDITED_DUPLICATE_KEY_AND_HISTORICAL_EXCLUSION_LIMITS
+  source_replay: ACCEPTED_SELECTED_LATEST_PROFILES_SEE_FORMAL_SNAPSHOT_REPLAY_BELOW
+  production_writes: 0
+formal_snapshot_replay:
+  date: "2026-10-05"
+  status: PASS_SELECTED_LATEST_PROFILES_WITH_APPROVED_DUPLICATE_REJECTION
+  evidence: formal-replay/2026-10-05-acceptance.md
+  summary: formal-replay/2026-10-05-summary.json
+  source_year: 113
+  source_profiles: 12
+  importers: 6
+  schema_and_reference_bytes: PASS
+  json_and_first_sql: PASS_12_PROFILES
+  sql_two_run: PASS_8_PROFILES_RESEARCH1_3_4_5
+  repeat_rejection: PASS_4_PROFILES_RESEARCH6_7
+  acceptance_amendment: formal-replay/2026-10-05-repeat-import-amendment.yaml
+  failed_repeat_rollback: PASS_4_PROFILES
+  rollback_and_retry: PASS_6_SLICES
+  production_writes: 0
+  historical_formal_snapshot_replay: NOT_RUN
+  order_limit: Legacy FirstOrDefault is preserved; replay proves this snapshot only, not stable key selection across executions or servers.
 gates_scope: historical_research_1_only
 gates:
   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
@@ -45,16 +72,17 @@ gates:
   shared_lineage_id: 1e38d601f494f6c309f283d7e2981be711c36ace06bd3a8a36fcf5fb4aa2f739
 reports:
   - id: research-1
+    latest_formal_snapshot_profiles: [research1-0, research1-1]
     registry_id: report-8aea9fefcd254688
     title: 研1.學校承接各單位資助各類計畫經費及其每師平均承接金額
-    status: COMMITTED_OFFLINE_ACCEPTED_FORMAL_NOT_RUN
+    status: SCOPED_OFFLINE_ACCEPTED_LATEST_FORMAL_SNAPSHOT_REPLAY_PASS
     commit: e8ceb3f7453be605b832f9e363533f671a05bc6b
     source_profiles: [HEDB, TVEDB, MOE_TECHNOLOGICAL, MOE_DELETED_MARKER]
     workbook_count: 20
     legacy: ImportExcel/OpenData/Research/FrmSirdIndustryCooperativeResearchProject.cs
     target_tables: [SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT]
     binding: confirmed_legacy_and_sql
-    cli: IMPLEMENTED_OFFLINE_ACCEPTED_FORMAL_NOT_RUN
+    cli: IMPLEMENTED_OFFLINE_AND_LATEST_FORMAL_SNAPSHOT_ACCEPTED
     evidence: architecture-review.md
     receipts:
       dotnet_trx: /tmp/research-1-fullgreen/trx
@@ -69,9 +97,10 @@ reports:
       test: CurrentUniversityLookupSqlTests.Formal_key_and_current_school_boundaries_hold_in_a_rolled_back_transaction
       reason: IPWEB_UNIVERSITY_TEST_CONNECTION not provided; formal reference NOT_RUN
   - id: research-2
+    latest_formal_snapshot_profiles: [research1-0, research1-1]
     registry_id: report-8048056fd4ad1b65
     title: 研2.學校承接各單位資助產學合作計畫經費及其每師平均承接金額
-    status: ANNUAL_RAW_IMPORT_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+    status: SCOPED_OFFLINE_ACCEPTED_LATEST_FORMAL_SNAPSHOT_REPLAY_PASS
     source_profiles: [TVEDB, MOE_TECHNOLOGICAL, MOE_DELETED_MARKER]
     workbook_count: 2
     profile_kinds:
@@ -130,7 +159,7 @@ reports:
     annual_final_raw_rows: 44857
     annual_final_sequence: 44856
     annual_independent_review: PASS_WITH_DISCLOSED_LIMITS_10_PROFILES_294_EVIDENCE_HASHES
-    annual_commit: INCLUDED_IN_THIS_COMMIT
+    annual_commit: 88170a24ef0b4ddeec16e134a72501b8e287b2e0
     historical_derived_acceptance: PARTIAL_OUTSIDE_IMPORT_COMPLETION_SCOPE
     root_final_evidence_review: PASS_PARTIAL_INDEPENDENT_SOURCE_78_COHORT_RAW_ROLLBACK_TYPED_SQL
     root_post_replay_regression: 320_PYTHON_PASS_RUNNER0_EVENT_4e1cde3a-caca-40bd-8022-24ad995aaf10
@@ -144,9 +173,10 @@ reports:
     bundle_review: research-2-bootstrap-attempt2-review.md
     bundle_manifest_sha256: 9e35250276edc7fa222b795777b593c8d376b37ff3906fd54c193d394fe9bf88
   - id: research-3
+    latest_formal_snapshot_profiles: [research3-0, research3-1]
     registry_id: report-dc79638c742f6ea8
     title: 研3.學校申請專利新品種及授權件數
-    status: TWO_SELECTED_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+    status: SCOPED_OFFLINE_ACCEPTED_LATEST_FORMAL_SNAPSHOT_REPLAY_PASS
     source_profiles: [HEDB, TVEDB]
     workbook_count: 17
     legacy: ImportExcel/OpenData/Research/FrmSirdResearchAuthorization.cs
@@ -169,12 +199,13 @@ reports:
     dotnet_passed: 1918
     python_passed: 435
     formal_reference_skipped: 1
-    formal_schema: NOT_VERIFIED
-    formal_reference: NOT_RUN
+    formal_schema: VERIFIED_AND_REPLAYED_2026_10_05
+    formal_reference: LATEST_113_SNAPSHOT_REPLAY_PASS_WITH_LEGACY_ORDER_LIMIT
   - id: research-4
+    latest_formal_snapshot_profiles: [research4-0, research4-1]
     registry_id: report-594f8d6fdfeccc0c
     title: 研4.學校各種智慧財產權衍生運用總金額
-    status: TWO_CONTRACT_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+    status: SCOPED_OFFLINE_ACCEPTED_LATEST_FORMAL_SNAPSHOT_REPLAY_PASS
     source_profiles: [HEDB, TVEDB]
     workbook_count: 18
     legacy: ImportExcel/OpenData/Research/FrmSirdIntellectualProperty.cs
@@ -187,8 +218,8 @@ reports:
     observed_graph: intellectual-property/observed-graph-1.1.0-complete.json
     accepted_profiles: [hedb_113_third, tvedb_113_third]
     all_18_workbooks_accepted: false
-    formal_reference: NOT_VERIFIED
-    formal_schema: NOT_VERIFIED
+    formal_reference: LATEST_113_SNAPSHOT_REPLAY_PASS_WITH_LEGACY_ORDER_LIMIT
+    formal_schema: VERIFIED_AND_REPLAYED_2026_10_05
     offline_two_run: PASS_2772_AND_1628_ROWS_EACH_ROUND
     rollback_and_retry: PASS_ROWS_AND_SEQUENCE_RESTORED
     final_rows: 11573
@@ -196,9 +227,10 @@ reports:
     dotnet: 1681_PASS_1_FORMAL_SKIP
     commit: 13776dfb4
   - id: research-5
+    latest_formal_snapshot_profiles: [research5-0, research5-1]
     registry_id: report-3971fadf9c70bbc5
     title: 研5.專任教師獲資助學術研究計畫經費及其每師平均承接金額
-    status: TWO_CONTRACT_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+    status: SCOPED_OFFLINE_ACCEPTED_LATEST_FORMAL_SNAPSHOT_REPLAY_PASS
     source_profiles: [HEDB, TVEDB]
     workbook_count: 21
     legacy: ImportExcel/OpenData/Research/FrmSirdTeacherResearchSponsor.cs
@@ -213,8 +245,8 @@ reports:
     raw_workbooks: 18
     auxiliary_workbooks: 3
     all_historical_workbooks_accepted: false
-    formal_reference: NOT_VERIFIED
-    formal_schema: NOT_VERIFIED
+    formal_reference: LATEST_113_SNAPSHOT_REPLAY_PASS_WITH_LEGACY_ORDER_LIMIT
+    formal_schema: VERIFIED_AND_REPLAYED_2026_10_05
     offline_two_run: PASS_140733_AND_20646_ROWS_EACH_ROUND_ALL_20_COLUMNS
     rollback_and_retry: PASS_ROWS_AND_SEQUENCE_RESTORED
     source_lookup_boundaries: PASS_ACTUAL_SQL_MISSING_AMBIGUOUS_ZERO_WRITES
@@ -224,9 +256,10 @@ reports:
     python: 357_PASS_28_SUBTESTS
     commit: b9dafcb5e
   - id: research-6
+    latest_formal_snapshot_profiles: [research6-0, research6-1]
     registry_id: report-7ce865c230f69eb4
     title: 研6.學校衍生企業
-    status: ALL_17_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+    status: FORMAL_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK_PASS
     source_profiles: [HEDB, TVEDB]
     legacy_data_sources: [MOE, HEDB, TVEDB]
     workbook_count: 17
@@ -250,16 +283,17 @@ reports:
     final_main_rows: 2011
     final_employee_rows: 8041
     sequence_usage: NONE_SYS_SEQ_FULL_ROW_UNCHANGED
-    formal_reference: NOT_RUN
-    formal_schema: NOT_VERIFIED
+    formal_reference: LATEST_113_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK_PASS
+    formal_schema: VERIFIED_AND_REPLAYED_2026_10_05
     dotnet: 1747_PASS_1_FORMAL_SKIP
     python: 383_PASS_28_SUBTESTS
     commit: 68cd35dfd945574e849fba39d34fd56d8465f0b3
     commit_receipt: spin-out/commit-receipt.md
   - id: research-7
+    latest_formal_snapshot_profiles: [research7-0, research7-1]
     registry_id: report-6b648622b5cae0bb
     title: 研7.學校合作企業新事業部門
-    status: OFFLINE_ACCEPTED_ALL_14_PROFILES
+    status: FORMAL_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK_PASS
     source_profiles: [HEDB, TVEDB]
     workbook_count: 14
     legacy: ImportExcel/OpenData/Research/FrmSirdSpinOutAndCooperativeInfo.cs
@@ -285,12 +319,12 @@ reports:
     dotnet_passed: 1826
     formal_reference_skipped: 1
     python_passed: 406
-    formal_schema: NOT_VERIFIED
-    formal_reference: NOT_RUN
+    formal_schema: VERIFIED_AND_REPLAYED_2026_10_05
+    formal_reference: LATEST_113_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK_PASS
     commit: 6eddc39a8fc4f97c1ae3b3b98acd5c50198fdd2e
 constraints:
   - Sources and historical SQL are read-only; historical SQL contains destructive statements and must not be executed.
   - One slice must complete independent SOP gates and closeout before starting the next.
   - Candidate workbook availability is not approval of a business version.
-  - No formal database connection, no shared container reset, no push.
+  - Formal database access is SELECT-only; replay writes only to the new isolated acceptance database; no shared container reset or push.
   - Existing legacy research forms outside registry seven reports remain unmapped, not implicitly excluded or migrated.

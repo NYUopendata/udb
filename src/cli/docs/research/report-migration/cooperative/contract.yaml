@@ -1,8 +1,10 @@
 schema: ipweb.contract.v1
 id: research.cooperative
 metadata:
-  version: 1.0.0
-  status: root_reviewed_locked_for_skeleton
+  version: 1.0.1
+  status: root_reviewed_with_user_approved_repeat_acceptance_amendment
+  acceptance_amendment: ../formal-replay/2026-10-05-repeat-import-amendment.yaml
+  candidate_sha256_scope: original_1_0_0_reviewed_candidate_before_acceptance_amendment
   narrative: review.md
   bdd: business.feature.md
   lock_review: root-contract-review.md
@@ -858,6 +860,10 @@ persistence:
     trx_user_serial_key: 1
   audit: varchar19_yyyy/MM/dd_HH:mm:ss_batch_clock
   mode: append_no_deduplication_no_delete
+  repeat_import: reject_duplicate_unique_key_and_rollback_entire_transaction_preserve_existing_rows_references_and_SYS_SEQ
+  unique_keys:
+    main: [serial_number, year, id, data_source, university_key, category]
+    employees: [serial_number, info_id, employees]
   business_sequence: none_SYS_SEQ_unmodified
   identity: both_DB_owned_guard_no_KeepIdentity_independent_seeds
   atomicity: single_transaction_parent_bulk_then_child_bulk_fail_second_rolls_back_both
@@ -964,3 +970,13 @@ offline_acceptance:
   evidence: independent_original_Excel_reader_and_snapshot_oracle_JSON_and_SQL
   all14_sources: two_rounds_no_reset_independent_original_Excel_to_JSON_and_SQL_all_columns_count_sums;
     preserve_existing_category1_sentinel
+
+formal_snapshot_acceptance:
+  amendment: ../formal-replay/2026-10-05-repeat-import-amendment.yaml
+  source_year: 113
+  first_import: original_Excel_to_JSON_and_SQL_all_fields_match_existing_contract_transforms
+  repeat_import: unique_constraint_rejection_is_expected_existing_rows_and_references_and_SYS_SEQ_unchanged
+  identity_failure: gaps_permitted_no_identity_counter_rollback_requirement
+  evidence: ../formal-replay/2026-10-05-acceptance.md
+  status: PASS_SELECTED_LATEST_PROFILES_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK
+  historical_offline_fields_above: prior_simulated_fixture_results_not_a_formal_repeat_append_requirement

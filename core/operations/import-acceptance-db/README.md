@@ -16,7 +16,7 @@
 - Python 3.10+、Docker CLI 與本機 Linux Docker daemon (`unix:///var/run/docker.sock`)。
 - 本機已有 `mcr.microsoft.com/mssql/server:2022-latest` 映像；流程不自行下載映像。
 - 可供 SQL Server 使用的記憶體至少 2 GB、未使用的本機 TCP port。
-- 輸入 SQL 與 manifest hash 相符，資料庫名稱以 `IPWEB_` 開頭。
+- 輸入 SQL 與 manifest hash 相符，資料庫名稱以 `IPWEB_` 開頭；表名允許 ASCII 英文字母開頭、後接大小寫英文字母／數字／底線，保留原大小寫。
 
 ## 執行
 
