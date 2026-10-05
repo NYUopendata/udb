@@ -12,7 +12,7 @@
 | 2 | 研2 產學合作計畫經費 | 1 | 同表 derived view 候選 | 唯一具名檔標示已刪除；不可直接獨立建 importer |
 | 3 | 研3 專利、新品種、授權 | 17 | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | CLI_PENDING |
 | 4 | 研4 智慧財產權運用金額 | 18 | FrmSirdIntellectualProperty / SIRD_INTELLECTUAL_PROPERTY_STATISTICS | v1.1兩份契約來源離線驗收通過；七階段／警告／雙輪／rollback完成，本批提交，正式參照未驗證，非18份全覆蓋 |
-| 5 | 研5 教師學術研究資助 | 21 | FrmSirdTeacherResearchSponsor / SIRD_TEACHER_RESEARCH_SPONSOR | CLI_PENDING |
+| 5 | 研5 教師學術研究資助 | 21（18 raw＋3輔助） | FrmSirdTeacherResearchSponsor / SIRD_TEACHER_RESEARCH_SPONSOR | v1.1兩份113第三次來源離線驗收完成；七階段、20欄雙輪、rollback/retry通過，未commit；正式schema/reference未驗證 |
 | 6 | 研6 衍生企業 | 17 | FrmSirdSpinOutAndCooperativeInfo / info + employees，category 1 | CLI_PENDING |
 | 7 | 研7 合作企業新事業部門 | 14 | 同主明細表，category 2 | CLI_PENDING |
 

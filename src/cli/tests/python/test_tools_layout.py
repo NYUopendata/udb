@@ -47,7 +47,8 @@ def test_shared_engine_has_domain_neutral_name():
 def test_entrypoints_run_from_unrelated_working_directory(tmp_path):
     entries = [*sorted((TOOLS / "acceptance").glob("*.py")),
                *sorted((TOOLS / "excel").glob("*.py"))]
-    assert len(entries) == 22
+    assert len(entries) == 24
+    assert {"research_intellectual_property_acceptance.py", "research_teacher_research_sponsor_acceptance.py"} <= {entry.name for entry in entries}
     env = dict(os.environ)
     # Third-party dependency locations may remain; no tool directories are injected.
     for path in entries:

@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "contractVersion": "1.0.0",
+  "contractSha256": "bb4a50b261eb8e7f3f61be90c3a082b901a4271a88889e6643d3efbe2cabd94e",
+  "source": "locked contract, not observed implementation",
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.TeacherResearchSponsorCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonTeacherResearchSponsorPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlTeacherResearchSponsorPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.TeacherResearchSponsorDataTable",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorCommitStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorImporter",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorValidateStage",
+    "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorWarningState",
+    "IPWeb.AccountingImport.Contracts.Research.ITeacherResearchSponsorPersistence",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorCommitResult",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorOutcome",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorProject",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorRuled",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorShaped",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSource",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSourceRow",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSponsor",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorTargetRow",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorValidated",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorWarning",
+    "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorWritePlan"
+  ],
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorOutcome"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Program",
+      "target": "TeacherResearchSponsorCommand",
+      "kind": "entry"
+    },
+    {
+      "source": "TeacherResearchSponsorCommand",
+      "target": "TeacherResearchSponsorImporter",
+      "kind": "call"
+    },
+    {
+      "source": "TeacherResearchSponsorImporter",
+      "target": "TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSource",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorSource",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorValidated",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorValidated",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorRuled",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorRuled",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorShaped",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorShaped",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.Research.TeacherResearchSponsorOutcome",
+      "via": "IPWeb.AccountingImport.Cli.Research.TeacherResearchSponsorProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "ReadSource",
+      "target": "IUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "Commit",
+      "target": "ITeacherResearchSponsorPersistence",
+      "kind": "port-call"
+    }
+  ],
+  "limitations": [
+    "Graph alone cannot prove business equivalence, runtime dispatch or dependency purity."
+  ]
+}

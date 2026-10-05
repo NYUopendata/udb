@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.105.0
+- Version: 1.106.0
 - Status: implemented
-- Last updated: 2026-10-03
+- Last updated: 2026-10-05
 - Changelog:
+  - 1.106.0 / 2026-10-05: Research teacher-research-sponsor contract 1.1 locks seven stages, exact normalized-ID active/non-old source-school lookup, missing/ambiguous fail-before-write, Int32 warning semantics and nine-sponsor expansion. Historical 1.0 expected remains unchanged. Two real Excel profiles passed isolated twenty-column replay/rollback; formal schema/reference remain NOT_VERIFIED.
   - 1.105.0 / 2026-10-03: Research first-slice contract 1.2 binds original source identity through hash-verified normalization manifests, new-only JSON output, and provider-independent fifteen-column plans; root-reviewed 1.1 places readonly lookup snapshots in ReadSource. Shared normalization 3.1 adds research profile metadata without algorithm changes. Full green passed; isolated source/SQL acceptance remains pending.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.

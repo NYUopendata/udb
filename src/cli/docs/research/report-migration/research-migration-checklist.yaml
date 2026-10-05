@@ -1,6 +1,6 @@
 schema: ipweb.research.migration-board.v1
-version: 0.5.0
-status: research_1_committed_research_4_two_profiles_offline_accepted
+version: 0.6.0
+status: research_1_committed_research_4_and_5_two_profiles_offline_accepted
 branch: refactor/research
 base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
 source_root: /home/cys/external/plan-work
@@ -19,7 +19,7 @@ counts:
   unique_workbook_sha256: 131
   individual_report_workbooks: 108
   combined_workbooks: 26
-  completed_migrations: 2
+  completed_migrations: 3
 next_slice: research-2
 gates:
   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
@@ -112,13 +112,31 @@ reports:
   - id: research-5
     registry_id: report-3971fadf9c70bbc5
     title: 研5.專任教師獲資助學術研究計畫經費及其每師平均承接金額
-    status: INVENTORIED_CLI_PENDING
+    status: TWO_CONTRACT_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
     source_profiles: [HEDB, TVEDB]
     workbook_count: 21
     legacy: ImportExcel/OpenData/Research/FrmSirdTeacherResearchSponsor.cs
     target_tables: [SIRD_TEACHER_RESEARCH_SPONSOR]
     binding: confirmed_legacy_and_sql
-    cli: NOT_IMPLEMENTED
+    cli: IMPLEMENTED_SEVEN_STAGE_WITH_NONBLOCKING_WARNINGS
+    contract: teacher-research-sponsor/contract-1.1.0.yaml
+    evidence: teacher-research-sponsor/acceptance.md
+    expected_graph: teacher-research-sponsor/expected-graph-1.1.0.json
+    observed_graph: teacher-research-sponsor/observed-graph-1.1.0.json
+    accepted_profiles: [hedb_113_third, tvedb_113_third]
+    raw_workbooks: 18
+    auxiliary_workbooks: 3
+    all_historical_workbooks_accepted: false
+    formal_reference: NOT_VERIFIED
+    formal_schema: NOT_VERIFIED
+    offline_two_run: PASS_140733_AND_20646_ROWS_EACH_ROUND_ALL_20_COLUMNS
+    rollback_and_retry: PASS_ROWS_AND_SEQUENCE_RESTORED
+    source_lookup_boundaries: PASS_ACTUAL_SQL_MISSING_AMBIGUOUS_ZERO_WRITES
+    final_rows: 463492
+    final_sequence: 463491
+    dotnet: 1726_PASS_1_FORMAL_SKIP
+    python: 357_PASS_28_SUBTESTS
+    commit: INCLUDED_IN_THIS_COMMIT
   - id: research-6
     registry_id: report-7ce865c230f69eb4
     title: 研6.學校衍生企業

@@ -1,5 +1,10 @@
 # Session Handoff
 
+## 最新入口：研5（2026-10-05）
+
+研5兩份113第三次profile離線完成，本批提交、未push。見 [研5handoff](report-migration/teacher-research-sponsor/handoff.md) 與 [驗收結果](report-migration/teacher-research-sponsor/acceptance.md)。專用14355保留463492列／SEQ463491；正式schema/reference及其餘歷史profile未驗證。其他表冊未提交成果保留，不自動開始研6。
+
+
 ## 最新：研4（2026-10-04）
 
 研4兩份契約來源已完成離線驗收，本批提交；正式參照未驗證、非18份歷史來源全覆蓋。詳見 [研4驗收](report-migration/intellectual-property/acceptance.md)、[研4worklog](report-migration/intellectual-property/worklog.md) 與 [研4handoff](report-migration/intellectual-property/handoff.md)。其他未提交表冊成果維持獨立，不納入本次commit。

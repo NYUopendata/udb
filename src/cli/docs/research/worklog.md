@@ -1,5 +1,12 @@
 # Session Worklog
 
+## 最新：研5兩份契約來源離線完成（2026-10-05）
+
+Contract 1.1.0、有效RED、七階段實作及Expected／Observed無偏移；.NET1726通過／1正式跳過，Python357通過。兩真Excel每輪140733／20646筆、20欄雙輪與rollback/retry通過，14355庫最終463492列／SEQ463491。正式schema/reference未驗證、本批提交、未push。
+
+Coding共同lineage `a60eaaee209b266a47473e37893228655fc7e66db6e6d67525dd4e75ca3f7632`：[研5worklog](report-migration/teacher-research-sponsor/worklog.md)、[研5handoff](report-migration/teacher-research-sponsor/handoff.md)、[驗收證據](report-migration/teacher-research-sponsor/acceptance.md)。以下保留已提交歷史。
+
+
 ## 最新：研4（2026-10-04）
 
 研4兩份契約來源已完成離線驗收，本批提交；正式參照未驗證、非18份歷史來源全覆蓋。詳見 [研4驗收](report-migration/intellectual-property/acceptance.md)、[研4worklog](report-migration/intellectual-property/worklog.md) 與 [研4handoff](report-migration/intellectual-property/handoff.md)。其他未提交表冊成果維持獨立，不納入本次commit。
