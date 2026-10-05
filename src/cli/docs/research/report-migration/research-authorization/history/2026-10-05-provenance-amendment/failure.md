@@ -1,0 +1,1 @@
+真資料replay在原normalized比對即失敗：高教434個original numeric欄位由shared normalizer輸出inlineString但raw完全相同；技專61列完全相同。DB尚未寫入、schema guard負向尚未執行、target空與SEQ0。此為工具前置失敗，非runtime匯入失敗。

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.108.0
+- Version: 1.109.0
 - Status: implemented
 - Last updated: 2026-10-05
 - Changelog:
+  - 1.109.0 / 2026-10-05: Research authorization contract 1.0.1 locks two latest 11410 third-delivery profiles (data113), strict exact Int32 counts with structured InvalidCount, all-school snapshot and seven-stage/15-column transaction boundary; one-way original numeric to normalized text retains exact source lexical authority; offline schema/reference limits retained.
   - 1.108.0 / 2026-10-05: Research cooperative contract 1.0 locks category2, nine-column source profiles and seven Seed roles sharing the existing SpinOut read/query/persistence boundary; formal schema/reference remain unverified.
   - 1.107.0 / 2026-10-05: shared.university_lookup 3.0 removes presentation CURRENT eligibility for all source imports while retaining active/non-old master, existing four-character matching, DISTINCT candidates and per-report missing behavior. Exact-ID lookup is unchanged. Independent oracles and isolated SQL boundaries updated; historical formal evidence is not upgraded.
   - 1.106.0 / 2026-10-05: Research teacher-research-sponsor contract 1.1 locks seven stages, exact normalized-ID active/non-old source-school lookup, missing/ambiguous fail-before-write, Int32 warning semantics and nine-sponsor expansion. Historical 1.0 expected remains unchanged. Two real Excel profiles passed isolated twenty-column replay/rollback; formal schema/reference remain NOT_VERIFIED.

@@ -10,7 +10,7 @@
 | --- | --- | ---: | --- | --- |
 | 1 | 研1 各類計畫經費 | 20 | FrmSirdIndustryCooperativeResearchProject / SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT | v1.2 實作／green／三来源離線SQL驗收通過；最終review通過，本地已commit |
 | 2 | 研2 產學合作計畫經費 | 1 | 同表 derived view 候選 | 唯一具名檔標示已刪除；不可直接獨立建 importer |
-| 3 | 研3 專利、新品種、授權 | 17 | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | CLI_PENDING |
+| 3 | 研3 專利、新品種、授權 | 17（選定2） | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED |
 | 4 | 研4 智慧財產權運用金額 | 18 | FrmSirdIntellectualProperty / SIRD_INTELLECTUAL_PROPERTY_STATISTICS | v1.1兩份契約來源離線驗收通過；七階段／警告／雙輪／rollback完成，本批提交，正式參照未驗證，非18份全覆蓋 |
 | 5 | 研5 教師學術研究資助 | 21（18 raw＋3輔助） | FrmSirdTeacherResearchSponsor / SIRD_TEACHER_RESEARCH_SPONSOR | v1.1兩份113第三次來源離線驗收完成；七階段、20欄雙輪、rollback/retry通過，未commit；正式schema/reference未驗證 |
 | 6 | 研6 衍生企業 | 17 | FrmSirdSpinOutAndCooperativeInfo / info + employees，category 1 | CLI_PENDING |
@@ -47,3 +47,11 @@ Legacy form、file mapping、domain `ResearchProject` 與 plan-work 高教／技
 研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
 
 [研7驗收](cooperative/acceptance.md)、[root獨立複核](cooperative/root-acceptance-review.md)、[交接](cooperative/handoff.md)。先前其他表冊狀態與未決項保持。
+
+## 最新研3進度（2026-10-05）
+
+研3選定11410最新第三次兩來源，資料年度113，離線migration完成。Contract1.0.1／七階段／新research-authorization CLI；InvalidCount整批拒絕且公開原file/row/column/raw，原numeric精度不round。最新Observed為research-authorization/observed-graph-amended2.json，原numeric→normalizedtext僅同raw承載，其他歷史/failed圖保留。
+
+.NET1918PASS／1既有formal SKIP、Python435PASS；每輪123來源→861列，兩輪不reset、五schema／三sequence／十InvalidCount真CLI負向與bulk rollback/retry通過，最終2150列/SEQ2150。正式schema NOT_VERIFIED、reference NOT_RUN，113 SIM校與identity(101,3)/CP950僅offline。root獨立原XML／live SQL／negative／rollback／20lock審查PASS，待scoped commit，不push。
+
+[研3驗收](research-authorization/acceptance.md)、[交接](research-authorization/handoff.md)、[修訂](research-authorization/amendment.md)。研2及其他既有dirty保持；研7已提交不改。

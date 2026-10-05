@@ -1,6 +1,8 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == CooperativeCommand.Name
+return args.Length > 0 && args[0] == ResearchAuthorizationCommand.Name
+    ? ResearchAuthorizationCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == CooperativeCommand.Name
     ? CooperativeCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == SpinOutCommand.Name
     ? SpinOutCommand.Run(args, Console.Out, Console.Error)

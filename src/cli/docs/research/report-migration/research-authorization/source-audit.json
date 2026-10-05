@@ -1,0 +1,733 @@
+{
+  "schema": "ipweb.research.authorization.source-audit.v1",
+  "date": "2026-10-04",
+  "scope": "17 individual source workbooks; excludes combined workbooks and does not authorize a business version",
+  "method": "read-only openpyxl values plus direct XLSX XML numeric tokens; no normalization or DB execution",
+  "workbooks": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/研究類/111-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "fce0a28fa30d5e3b40703818e6160e394cf8ffab82fcf1f2243758db66ddcce2",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 58,
+      "expected_expanded_rows": 406,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "111"
+      ],
+      "source_school_count": 58,
+      "count_sums_in_header_order": [
+        787,
+        0,
+        38,
+        32,
+        0,
+        65,
+        0
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 580
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/研究類/111-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "5309e3dd7fd3ca78dd8b20eb283f370db803c36ec6dee46cf4e17d0814f36463",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 58,
+      "expected_expanded_rows": 406,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "111"
+      ],
+      "source_school_count": 58,
+      "count_sums_in_header_order": [
+        787,
+        0,
+        38,
+        32,
+        0,
+        67,
+        0
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 580
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/研究類/111-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "bbab0961989a7670f482717f89ee7430f8fc0a5ea10c1a06fdd11f49aed1d417",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 58,
+      "expected_expanded_rows": 406,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "111"
+      ],
+      "source_school_count": 58,
+      "count_sums_in_header_order": [
+        787,
+        0,
+        38,
+        32,
+        0,
+        67,
+        0
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 580
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/研究類/高教-110-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "e6cef5fd921c5ee53a4e5820d080561d28804ebdf2433dfcd27d75acb90421e1",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 55,
+      "expected_expanded_rows": 385,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "111"
+      ],
+      "source_school_count": 55,
+      "count_sums_in_header_order": [
+        993,
+        12,
+        317,
+        175,
+        3,
+        326,
+        8
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 165,
+        "n": 385
+      },
+      "raw_numeric_cell_count": 385,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/研究類/高教-110-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "36cecf121466a8b2892b5a36797873ef70bfb6284a489d728a52d7f1394a6a10",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 55,
+      "expected_expanded_rows": 385,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "111"
+      ],
+      "source_school_count": 55,
+      "count_sums_in_header_order": [
+        993,
+        12,
+        317,
+        175,
+        3,
+        326,
+        8
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 165,
+        "n": 385
+      },
+      "raw_numeric_cell_count": 385,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/研究類/高教-110-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "44941782260cc24ef532e98b04feec8eedff380c5dcae81512acd7f09754c5b8",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 55,
+      "expected_expanded_rows": 385,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "111"
+      ],
+      "source_school_count": 55,
+      "count_sums_in_header_order": [
+        993,
+        12,
+        317,
+        175,
+        3,
+        326,
+        8
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 165,
+        "n": 385
+      },
+      "raw_numeric_cell_count": 385,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/研究類/112-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "452c6f2828b144266e2f0ebfb78e5b34a650f66d19e60f8c31751b62ac2f9803",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 60,
+      "expected_expanded_rows": 420,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "112"
+      ],
+      "source_school_count": 60,
+      "count_sums_in_header_order": [
+        878,
+        0,
+        49,
+        24,
+        0,
+        72,
+        0
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 600
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/研究類/112-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "7fd2a0fe9dbbf12cfa8787c76a1a066c78472eb0dc1a99fe7a3a82a87f427252",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 60,
+      "expected_expanded_rows": 420,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "112"
+      ],
+      "source_school_count": 60,
+      "count_sums_in_header_order": [
+        878,
+        0,
+        49,
+        25,
+        0,
+        72,
+        0
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 600
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/研究類/112-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "5c317f995a927a8f2e7816999724124cc07f0d8bca87176747794303f73281bc",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 60,
+      "expected_expanded_rows": 420,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "112"
+      ],
+      "source_school_count": 60,
+      "count_sums_in_header_order": [
+        878,
+        0,
+        49,
+        25,
+        0,
+        72,
+        0
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 600
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/研究類/高教-112-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "3ba0c1d363727400fd23fee146c3a6cc8516434587de12fee4407191e02d0c6b",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 52,
+      "expected_expanded_rows": 364,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "112"
+      ],
+      "source_school_count": 52,
+      "count_sums_in_header_order": [
+        1064,
+        8,
+        266,
+        198,
+        0,
+        386,
+        1
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 156,
+        "n": 364
+      },
+      "raw_numeric_cell_count": 364,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/研究類/高教-112-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "fb505e6985e08e3e510de074b8ea74811162246fefed37aa04d65420d1fb6de2",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 52,
+      "expected_expanded_rows": 364,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "112"
+      ],
+      "source_school_count": 52,
+      "count_sums_in_header_order": [
+        1064,
+        8,
+        266,
+        198,
+        0,
+        386,
+        1
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 156,
+        "n": 364
+      },
+      "raw_numeric_cell_count": 364,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/研究類/113-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "0b8cd0a1a818eccabc62b94015b952b6235be18019920cc8a53c63d5d9e178c7",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 61,
+      "expected_expanded_rows": 427,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "113"
+      ],
+      "source_school_count": 61,
+      "count_sums_in_header_order": [
+        814,
+        0,
+        33,
+        19,
+        0,
+        61,
+        1
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 610
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "f3bf052342b23e231ed84aaa3de2bd4a9fa4705c7384c6f8286d3586b1e24a04",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 61,
+      "expected_expanded_rows": 427,
+      "profile_shape": "complete_11_columns",
+      "years": [
+        "113"
+      ],
+      "source_school_count": 61,
+      "count_sums_in_header_order": [
+        816,
+        0,
+        33,
+        18,
+        0,
+        61,
+        1
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 671
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/研究類/113-技專-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "16d42c040e746d7e3c08a5580958668b9afebe0cd3fc9a816af84ecbb4313ed2",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 61,
+      "expected_expanded_rows": 427,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "113"
+      ],
+      "source_school_count": 61,
+      "count_sums_in_header_order": [
+        816,
+        0,
+        33,
+        18,
+        0,
+        61,
+        1
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 610
+      },
+      "raw_numeric_cell_count": 0,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/研究類/高教-113-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "fc6a93c70cdcc7a7c1558d26795676932dae9f2148dbb8f1cf536d1a5d39d68f",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 52,
+      "expected_expanded_rows": 364,
+      "profile_shape": "missing_representative_unit_10_columns",
+      "years": [
+        "113"
+      ],
+      "source_school_count": 52,
+      "count_sums_in_header_order": [
+        947,
+        3,
+        234,
+        245,
+        0,
+        413,
+        5
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 156,
+        "n": 364
+      },
+      "raw_numeric_cell_count": 364,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "5af2f97f03da3adbe77069d6d616e46986d0e0d1f0c98fb8b59bd9563ae2be99",
+      "sheet": "工作表1",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 62,
+      "expected_expanded_rows": 434,
+      "profile_shape": "complete_11_columns",
+      "years": [
+        "113"
+      ],
+      "source_school_count": 52,
+      "count_sums_in_header_order": [
+        947,
+        3,
+        234,
+        245,
+        0,
+        413,
+        5
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 248,
+        "n": 434
+      },
+      "raw_numeric_cell_count": 434,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/研究類/高教-113-研3.專利、新品種、授權件數表.xlsx",
+      "sha256": "464bc66af33943d0588cd10109524853d51589a3fcb32031e2be59eb9b8b5cc4",
+      "sheet": "工作表2",
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "source_rows": 62,
+      "expected_expanded_rows": 434,
+      "profile_shape": "complete_11_columns",
+      "years": [
+        "113"
+      ],
+      "source_school_count": 52,
+      "count_sums_in_header_order": [
+        947,
+        3,
+        234,
+        245,
+        0,
+        413,
+        5
+      ],
+      "invalid_count_cells": [],
+      "blank_rows": [],
+      "merged_ranges": [],
+      "cell_types": {
+        "s": 248,
+        "n": 434
+      },
+      "raw_numeric_cell_count": 434,
+      "raw_numeric_noninteger_tokens": [],
+      "duplicate_business_keys": []
+    }
+  ]
+}

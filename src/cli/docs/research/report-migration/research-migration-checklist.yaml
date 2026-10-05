@@ -78,13 +78,30 @@ reports:
   - id: research-3
     registry_id: report-dc79638c742f6ea8
     title: 研3.學校申請專利新品種及授權件數
-    status: INVENTORIED_CLI_PENDING
+    status: TWO_SELECTED_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
     source_profiles: [HEDB, TVEDB]
     workbook_count: 17
     legacy: ImportExcel/OpenData/Research/FrmSirdResearchAuthorization.cs
     target_tables: [SIRD_RESEARCH_AUTHORIZATION_STATISTICS]
-    binding: confirmed_legacy_and_sql
-    cli: NOT_IMPLEMENTED
+    binding: confirmed_legacy_and_offline_erd_with_explicit_identity_overlay
+    cli: research-authorization
+    contract: research-authorization/contract.yaml
+    contract_version: 1.0.1
+    expected_graph: research-authorization/expected-graph.json
+    observed_graph: research-authorization/observed-graph-amended2.json
+    amendment_review: research-authorization/root-amendment-review.md
+    acceptance: research-authorization/acceptance.md
+    accepted_profiles: [tvedb_114_third, hedb_114_third]
+    source_rows_per_round: 123
+    target_rows_per_round: 861
+    final_rows: 2150
+    final_sequence: 2150
+    all_17_workbooks_accepted: false
+    dotnet_passed: 1918
+    python_passed: 435
+    formal_reference_skipped: 1
+    formal_schema: NOT_VERIFIED
+    formal_reference: NOT_RUN
   - id: research-4
     registry_id: report-594f8d6fdfeccc0c
     title: 研4.學校各種智慧財產權衍生運用總金額

@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "contractVersion": "1.0.1",
+  "contractSha256": "32b6382b5434f7bf65d6e3feae734f0e26936d8232cb6bf28b9248dbca53b657",
+  "source": "locked contract before filling implementation",
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.ResearchAuthorizationCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonResearchAuthorizationPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.ResearchAuthorizationDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlResearchAuthorizationPersistence",
+    "IPWeb.AccountingImport.Cli.Queries.DapperResearchAuthorizationUniversityQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.IResearchAuthorizationUniversityQueryService",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationCommitStage",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationDiagnosticState",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationImporter",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationValidateStage",
+    "IPWeb.AccountingImport.Contracts.Research.IResearchAuthorizationPersistence",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationBusinessRow",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationCell",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationCommitResult",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationIssue",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationOutcome",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationRuled",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationShaped",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationSource",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationSourceRow",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationTargetRow",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationUniversity",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationValidated",
+    "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationWritePlan"
+  ],
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationOutcome"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Program",
+      "target": "ResearchAuthorizationCommand",
+      "kind": "entry"
+    },
+    {
+      "source": "ResearchAuthorizationCommand",
+      "target": "ResearchAuthorizationImporter",
+      "kind": "call"
+    },
+    {
+      "source": "ResearchAuthorizationImporter",
+      "target": "TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationSource",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationSource",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationValidated",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationValidated",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationRuled",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationRuled",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationShaped",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationShaped",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.Research.ResearchAuthorizationOutcome",
+      "via": "IPWeb.AccountingImport.Cli.Research.ResearchAuthorizationProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "ReadSource",
+      "target": "IResearchAuthorizationUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "Commit",
+      "target": "IResearchAuthorizationPersistence",
+      "kind": "port-call"
+    },
+    {
+      "source": "SqlResearchAuthorizationPersistence",
+      "target": "ISysSequenceService",
+      "kind": "same-transaction-allocation"
+    },
+    {
+      "source": "SqlResearchAuthorizationPersistence",
+      "target": "IAccountingDbContext",
+      "kind": "same-transaction-bulk"
+    }
+  ],
+  "limits": [
+    "Structured errors, exact numeric parsing, DI dispatch and live SQL ordering require manual and runtime evidence."
+  ]
+}

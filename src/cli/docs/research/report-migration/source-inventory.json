@@ -4902,7 +4902,7 @@
       "path": "匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研3.專利、新品種、授權件數表.xlsx",
       "report_number": 3,
       "sha256": "f3bf052342b23e231ed84aaa3de2bd4a9fa4705c7384c6f8286d3586b1e24a04",
-      "selection": "candidate_not_approved",
+      "selection": "research3_11410_third_offline_accepted_formal_not_verified",
       "sheets": [
         {
           "name": "工作表1",
@@ -4923,7 +4923,8 @@
           ]
         }
       ],
-      "read_status": "readable"
+      "read_status": "readable",
+      "acceptance_evidence": "research-authorization/acceptance.md"
     },
     {
       "path": "匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研4.各種智慧財產權衍生運用總金額表.xlsx",
@@ -6119,7 +6120,7 @@
       "path": "匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研3.專利、新品種、授權件數表.xlsx",
       "report_number": 3,
       "sha256": "5af2f97f03da3adbe77069d6d616e46986d0e0d1f0c98fb8b59bd9563ae2be99",
-      "selection": "candidate_not_approved",
+      "selection": "research3_11410_third_offline_accepted_formal_not_verified",
       "sheets": [
         {
           "name": "工作表1",
@@ -6140,7 +6141,8 @@
           ]
         }
       ],
-      "read_status": "readable"
+      "read_status": "readable",
+      "acceptance_evidence": "research-authorization/acceptance.md"
     },
     {
       "path": "匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研5.專任教師獲資助「學術研究」計畫經費.xlsx",
