@@ -1,5 +1,7 @@
 # School Report Migration Worklog
 
+目前校2成果：[校2交接](handoff-2026-10-05-school2.md)、[校2工作紀錄](worklog-2026-10-05-school2.md)。school worktree內113兩來源離線驗收完成，下一張校3。以下舊slice內容保留供歷史追溯。
+
 校1-2已由誤置的research分支移回school，見[目前交接](handoff-2026-10-05-school12.md)；原驗收證據保留，未push。
 
 最新結果：[2026-10-05校1-1隔離驗收完成](school11-acceptance-2026-10-05.md)。契約0.6、完整.NET 1589 passed／1 skipped、Python322 passed；兩來源各兩輪與各自bulk失敗回滾／retry PASS。離線作業，禁止正式DB連線。

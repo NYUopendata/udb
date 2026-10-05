@@ -1,19 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.6.0
+version: 1.7.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_2
-  inherited_sop: 1.19.0
-  reviewed_sop: 1.20.0
+  ordered_next: school_3
+  historical_inherited_sop: 1.19.0
+  historical_reviewed_sop: 1.20.0
+  current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: moe-tuition-fee-standard/acceptance-2026-10-05.md
+  active_slice_review: compulsory-course-credits/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.7.0
+    date: 2026-10-05
+    change_set: [school2_113_HEDB_TVEDB_offline_acceptance]
+    status_delta: school2_CLI_DONE_next_school3
   - version: 1.6.0
     date: 2026-10-05
     change_set: [school12_relocated_from_research, school12_offline_acceptance_recorded]
@@ -123,11 +128,33 @@ slices:
     title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'
     legacy_form: FrmSirdCompulsoryCourseCredits.cs
     target_tables: [SIRD_COMPULSORY_COURSE_CREDITS]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: direct_original_JSON_SQL_two_rounds_each_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
+    academic_years: [113]
+    source_release: 11410_third
+    worktree: /home/cys/core/projects/udb-school
+    branch: refactor/school
+    profiles:
+      HEDB: {source_rows: 11496, target_rows_per_import: 11496}
+      TVEDB: {source_rows: 7061, target_rows_per_import: 7061}
+    acceptance_evidence:
+      container: udb-acceptance-school2-20261005
+      endpoint: 127.0.0.1:14367
+      database: IPWEB_SCHOOL2_20261005
+      source_facts: compulsory-course-credits/source-facts.json
+      acceptance: compulsory-course-credits/acceptance-2026-10-05.md
+      archive_manifest: compulsory-course-credits/evidence/manifest.json
+      final_rows_including_sentinel: 55672
+      final_sequence: 55672
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: two_113_flat_sources_only_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_3
     sheet: 校3
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'

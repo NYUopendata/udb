@@ -1,8 +1,10 @@
 # School Report Migration Handoff
 
+目前校2成果：[校2交接](handoff-2026-10-05-school2.md)、[校2工作紀錄](worklog-2026-10-05-school2.md)。school worktree內113兩來源離線驗收完成，下一張校3。以下舊slice內容保留供歷史追溯。
+
 校1-2已由誤置的research分支移回school，見[目前交接](handoff-2026-10-05-school12.md)；原驗收證據保留，未push。
 
-目前交接：[2026-10-05 校1-1驗收完成](school11-acceptance-2026-10-05.md)。校1-1為CLI_DONE（限定真來源、隔離庫與synthetic reference）；NBSP轉空白，CLI保留相容字、SQL沿用既有轉換。2JSON／雙輪／兩profile各回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。正式schema/reference未驗。校1-2亦已完成，下一張為校2。以下為2026-05校17歷史交接，舊分支／mount／完成狀態不可直接沿用。
+目前交接：[2026-10-05 校1-1驗收完成](school11-acceptance-2026-10-05.md)。校1-1為CLI_DONE（限定真來源、隔離庫與synthetic reference）；NBSP轉空白，CLI保留相容字、SQL沿用既有轉換。2JSON／雙輪／兩profile各回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。正式schema/reference未驗。校1-2亦已完成；此段為校2前歷史狀態。以下為2026-05校17歷史交接，舊分支／mount／完成狀態不可直接沿用。
 
 Document metadata:
 - Version: 0.6.0

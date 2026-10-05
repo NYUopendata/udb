@@ -22,7 +22,7 @@ def test_tool_responsibilities_are_separated():
     assert REQUIRED_VERIFIERS <= {p.name for p in (TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py")}
     assert (TOOLS / "acceptance/bootstrap_acceptance_db.py").is_file()
     assert (TOOLS / "acceptance/snapshot_student_references.py").is_file()
-    assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py"}
+    assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py", "normalize_compulsory_course_credits.py"}
     assert {p.name for p in TOOLS.glob("*.py")} == {"render_report_migration.py"}
 
 
@@ -57,7 +57,7 @@ def test_entrypoints_run_from_unrelated_working_directory(tmp_path):
     entries = [*sorted((TOOLS / "acceptance").glob("*.py")),
                *sorted((TOOLS / "excel").glob("*.py"))]
     assert REQUIRED_ACCEPTANCE <= {p.name for p in entries if p.parent.name == "acceptance"}
-    assert {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py"} <= {p.name for p in entries if p.parent.name == "excel"}
+    assert {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py", "normalize_compulsory_course_credits.py"} <= {p.name for p in entries if p.parent.name == "excel"}
     env = dict(os.environ)
     # Third-party dependency locations may remain; no tool directories are injected.
     for path in entries:

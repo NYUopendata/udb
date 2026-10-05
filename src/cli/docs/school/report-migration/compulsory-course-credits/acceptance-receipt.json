@@ -1,0 +1,115 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14367",
+  "database": "IPWEB_SCHOOL2_20261005",
+  "containerId": "20c47c37f119e6189d07c64b5b8760f16e923fa79e98560511d01d0eb6ef0b98",
+  "profiles": 2,
+  "replays": [
+    {
+      "label": "round1-profile0",
+      "sequenceBefore": 1,
+      "sequenceAfter": 11497,
+      "existingRowsUnchanged": true,
+      "rows": 11496,
+      "all18ColumnsCompared": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "188487.6",
+        "ELECTIVE_CREDITS": "243450.1"
+      },
+      "auditMin": "2026/10/05 21:48:00",
+      "auditMax": "2026/10/05 21:48:00"
+    },
+    {
+      "label": "round1-profile1",
+      "sequenceBefore": 11497,
+      "sequenceAfter": 18558,
+      "existingRowsUnchanged": true,
+      "rows": 7061,
+      "all18ColumnsCompared": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "196857.0",
+        "ELECTIVE_CREDITS": "156909.49"
+      },
+      "auditMin": "2026/10/05 21:48:03",
+      "auditMax": "2026/10/05 21:48:03"
+    },
+    {
+      "label": "round2-profile0",
+      "sequenceBefore": 18558,
+      "sequenceAfter": 30054,
+      "existingRowsUnchanged": true,
+      "rows": 11496,
+      "all18ColumnsCompared": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "188487.6",
+        "ELECTIVE_CREDITS": "243450.1"
+      },
+      "auditMin": "2026/10/05 21:48:06",
+      "auditMax": "2026/10/05 21:48:06"
+    },
+    {
+      "label": "round2-profile1",
+      "sequenceBefore": 30054,
+      "sequenceAfter": 37115,
+      "existingRowsUnchanged": true,
+      "rows": 7061,
+      "all18ColumnsCompared": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "196857.0",
+        "ELECTIVE_CREDITS": "156909.49"
+      },
+      "auditMin": "2026/10/05 21:48:09",
+      "auditMax": "2026/10/05 21:48:09"
+    },
+    {
+      "label": "retry-profile0",
+      "sequenceBefore": 37115,
+      "sequenceAfter": 48611,
+      "existingRowsUnchanged": true,
+      "rows": 11496,
+      "all18ColumnsCompared": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "188487.6",
+        "ELECTIVE_CREDITS": "243450.1"
+      },
+      "auditMin": "2026/10/05 21:48:18",
+      "auditMax": "2026/10/05 21:48:18"
+    },
+    {
+      "label": "retry-profile1",
+      "sequenceBefore": 48611,
+      "sequenceAfter": 55672,
+      "existingRowsUnchanged": true,
+      "rows": 7061,
+      "all18ColumnsCompared": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "196857.0",
+        "ELECTIVE_CREDITS": "156909.49"
+      },
+      "auditMin": "2026/10/05 21:48:28",
+      "auditMax": "2026/10/05 21:48:28"
+    }
+  ],
+  "rollbacks": [
+    {
+      "profile": 0,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 111443,
+      "identityAfterFailure": 111446,
+      "retry": true
+    },
+    {
+      "profile": 1,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 145934,
+      "identityAfterFailure": 145937,
+      "retry": true
+    }
+  ],
+  "finalRows": 55672,
+  "finalSequence": 55672,
+  "sourceAndNormalizedHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED"
+}
