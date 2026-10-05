@@ -85,6 +85,7 @@ reports:
     target_tables: [SIRD_RESEARCH_AUTHORIZATION_STATISTICS]
     binding: confirmed_legacy_and_offline_erd_with_explicit_identity_overlay
     cli: research-authorization
+    implementation_commit: 9aa327a43061d24cab7c11318b65aeecc6517d6d
     contract: research-authorization/contract.yaml
     contract_version: 1.0.1
     expected_graph: research-authorization/expected-graph.json

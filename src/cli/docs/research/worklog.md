@@ -101,3 +101,5 @@ Root架構與final review分離；final finding以regression red→fix→全Pyth
 .NET1918PASS／1既有formal SKIP、Python435PASS；每輪123來源→861列，兩輪不reset、五schema／三sequence／十InvalidCount真CLI負向與bulk rollback/retry通過，最終2150列/SEQ2150。正式schema NOT_VERIFIED、reference NOT_RUN，113 SIM校與identity(101,3)/CP950僅offline。root獨立原XML／live SQL／negative／rollback／20lock審查PASS，待scoped commit，不push。
 
 [研3驗收](report-migration/research-authorization/acceptance.md)、[交接](report-migration/research-authorization/handoff.md)、[修訂](report-migration/research-authorization/amendment.md)。研2及其他既有dirty保持；研7已提交不改。
+
+研3已提交 `9aa327a43061d24cab7c11318b65aeecc6517d6d`；[提交紀錄](report-migration/research-authorization/commit-receipt.md)。離線驗收完成，正式schema／reference未驗證，未push。

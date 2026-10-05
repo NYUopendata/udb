@@ -29,3 +29,5 @@ root核准Contract後鎖版，建立七階段stub、CLI與測試專案；build�
 修訂後完整.NET1918pass/1既有formal skip、Python435pass；新14361隔離容器與IPWEB_RESEARCH3_20261005以root審查SQL bootstrap一次，未執行04或後續reset。正式schema/reference未驗、SIM offline限定不變。驗收結果另見acceptance.md（完成後落位）。
 
 最終root獨立驗收PASS：原XML→15欄5batch、七合計、D02/B25與rollback snapshots、live DB2150列/SEQ2150及20lock全吻合。shared-head.patch只含研3共同文件增量，dirty-protection基線其餘檔案不變；scoped commit交root，不自行stage/commit/push。
+
+最新提交：`9aa327a43061d24cab7c11318b65aeecc6517d6d`，root最終獨立審查及scoped commit完成；詳見[提交紀錄](commit-receipt.md)。未push。

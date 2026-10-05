@@ -34,3 +34,5 @@
 ## Tests與審查
 
 .NET1918pass／1既有formal lookup skip，Python435pass；研3 92、研7控制79、unit/functional/integration/analyzer/architecture全綠。Contract／Expected／Observed／amendment均root審查通過；最終root獨立source XML逐15欄／5batch、live2150rows／七references／SEQ／20lock全部PASS；見root-acceptance-review.md、root-acceptance-audit.json。不自行commit／push，研2dirty保持。
+
+最新提交：`9aa327a43061d24cab7c11318b65aeecc6517d6d`，root最終獨立審查及scoped commit完成；詳見[提交紀錄](commit-receipt.md)。未push。
