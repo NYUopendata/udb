@@ -1,0 +1,11 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Contracts/Research/CooperativeContracts.cs": "dfca5e618c92038b52e2894e9e26ca0fa0b15d14eed5c3903987ca1e569a710e",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/CooperativeCommand.cs": "c820a2c4a977db05a4d4ac20183fd1550dd0ea401ef2def21beb2063dcc3e654",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Research/CooperativeImporter.cs": "69d1821ccd3b0a56d4c992b0f3cdb14f53de0a07c78eafe66c2ac27b5591f908",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Research/CooperativeStages.cs": "1cce9f59394284fc91ca171064c776b349afb37459533660ea570e9a9dbdf08a",
+  "src/cli/tests/IPWeb.ResearchImport.Cooperative.Tests/CooperativePipelineTests.cs": "cb9d4a9f15dddf012a689e5c0a37547a8c65ae149a89cdc1a5419b99f4db74fd",
+  "src/cli/tests/IPWeb.ResearchImport.Cooperative.Tests/CooperativeBehaviorTests.cs": "1f6b18b1ff214f7e6d1a5d2a0ec798d4744374f23609c528d2817b63d6b2bdb5",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "4a945f8b37234a3071ed15f1ced49e0f1d42237de55961e6cd2c563bec27922f",
+  "src/cli/docs/research/report-migration/cooperative/contract.yaml": "f3971d1fbb55f1f13c5361a8bf0b1bef77c907f2144a488e296960b30a63a223",
+  "src/cli/docs/research/report-migration/cooperative/expected-graph.json": "287230e17b5d66e4b9e9e613c9dc5edaea5363a48ff23bac65502011b7a190d9"
+}

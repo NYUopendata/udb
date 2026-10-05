@@ -41,3 +41,9 @@ Legacy form、file mapping、domain `ResearchProject` 與 plan-work 高教／技
 ## 最新研6進度（2026-10-05）
 
 上表研6的先前CLI_PENDING由本節及YAML研6entry更新：Contract1.0.0完整鎖版、骨架有效RED、Expected/Observed與root架構審查、全17來源596列／輪離線驗收皆完成。模擬完整cohort每輪另補371列，主967／從3868；兩輪不重設、從表真CHECK失敗使兩表rollback、retry通過，最終主2011／從8041。正式schema/reference未驗證；本輪尚待root scoped commit，未push。詳見[研6驗收](spin-out/acceptance.md)、[root獨立複核](spin-out/root-acceptance-review.md)、[交接](spin-out/handoff.md)。其餘表冊原狀態／未決項保留。
+
+## 最新研7進度（2026-10-05）
+
+研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
+
+[研7驗收](cooperative/acceptance.md)、[root獨立複核](cooperative/root-acceptance-review.md)、[交接](cooperative/handoff.md)。先前其他表冊狀態與未決項保持。

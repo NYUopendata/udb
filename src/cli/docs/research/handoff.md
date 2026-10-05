@@ -68,3 +68,9 @@ _(none)_
 [研6worklog](report-migration/spin-out/worklog.md)、[研6handoff](report-migration/spin-out/handoff.md)、[驗收](report-migration/spin-out/acceptance.md)、[root驗收審查](report-migration/spin-out/root-acceptance-review.md)。以上新增研6狀態；前文研2／研3及研4／研5歷史紀錄與共同lineage保持。
 
 研6已提交 `68cd35dfd945574e849fba39d34fd56d8465f0b3`；範圍與保留項目見 `report-migration/spin-out/commit-receipt.md`。
+
+## 最新研7交付（2026-10-05）
+
+研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
+
+[研7worklog](report-migration/cooperative/worklog.md)、[研7handoff](report-migration/cooperative/handoff.md)、[驗收](report-migration/cooperative/acceptance.md)、[root審查](report-migration/cooperative/root-acceptance-review.md)。既有研2、研3候選及其他dirty保持，未開始其他slice。
