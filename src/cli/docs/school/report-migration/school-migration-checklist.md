@@ -1,9 +1,9 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.12.0
+- Version: 1.14.0
 - Status: active
-- Last updated: 2026-10-05
+- Last updated: 2026-10-06
 - Changelog:
   - 1.3.0 / 2026-05-21: Moved the school rollout board to `school/report-migration/`.
   - 1.2.0 / 2026-05-20: Added school17 acceptance DB dependency inventory and evidence tier closeout.
@@ -11,6 +11,10 @@ Document metadata:
   - 1.0.0 / 2026-05-20: Established the school-series rollout board and recorded 校17 as the first shared-SOP pilot slice.
 
 ## Scope
+
+目前以machine-readable清單1.14為權威：校10／11核准三flat來源MOE67/HEDB374/TVEDB303完成，兩技專校10缺期或grain不同來源排除；下一張校12。3JSON／9SQL／3CHECK回滾重試、root獨立PASS，final4465／SEQ4465。正式schema/reference未驗。[验收](sird-assistances-for-student/acceptance-2026-10-06.md)。
+
+校8／9已完成指定114兩profile共329列新版SOP補验，[验收](stat-accommodation-status/acceptance-2026-10-06.md)。以下为历史進度。
 
 2026-10-05：校7指定114原件217列×6＝1302列，147校22縣市；有效RED／真Roslyn／JSON／雙輪／真CHECK回滾重試與root独立14欄及六sum重算PASS，final3907含sentinel／SEQ3907。identity overlay及synthetic refs，下一張校8由root派發。[驗收](stat-university-area-of-land/acceptance-2026-10-05.md)。
 
@@ -51,6 +55,7 @@ Machine-readable checklist：`school-migration-checklist.yaml`
 | `school_4` / `校4` | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `DISCOVERED`, `CLI_DONE` | 四原件113/2及114/1；有效RED、29types真Roslyn、4JSON、雙輪、各rollback/retry、root獨立PASS；CP950/identity與synthetic refs | [驗收](moe-lecture-info/acceptance-2026-10-05.md)；正式schema/reference未驗，下一張校5。 |
 | `school_5` / `校5` | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `DISCOVERED`, `CLI_DONE` | 114原件147×23項；82.NET/14Python RED、30types真Roslyn、JSON/雙輪/rollback/retry/root獨立PASS | [驗收](stat-university-libeary/acceptance-2026-10-05.md)；正式schema/identity/reference未驗，下一張校6。 |
 | `school_6` / `校6` | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `DISCOVERED`, `CLI_DONE` | 114原件147列；163.NET/14Python RED、29types真Roslyn、JSON/雙輪/rollback/retry/root獨立PASS | [驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md)；正式schema/identity/reference未驗，下一張校7。 |
+| `school_10`／`school_11` | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `DISCOVERED`, `CLI_DONE` | 三核准flat profiles；3JSON、雙輪、各回滾重試、root獨立PASS；歷史RED補救分列 | [驗收與排除來源](sird-assistances-for-student/acceptance-2026-10-06.md)；下一張校12。 |
 | `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
 
 ## Gate Snapshot: 校17

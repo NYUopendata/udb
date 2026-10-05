@@ -3,9 +3,9 @@ id: student.sird_assistances_for_student.import
 kind: cli_import_contract
 display_key: student_sird_assistances_for_student_import
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   created_date: "2026-10-01"
-  status: acceptance-complete
+  status: school1011_amendment_approved_implementation_pending
   reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
   changelog_ref: CHANGELOG.md#studentsird_assistances_for_studentimport
 bindings:
@@ -66,7 +66,7 @@ acceptance_db:
       seed_source: empty target
       verification_query_or_assertion: 303 source rows ->606 rows; count and two money fields parity
 quality:
-  acceptance_status: passed
+  acceptance_status: school1011_pending
 
 behavior:
   report_master_lookup: active_year_semester_unsorted_first_key_as_legacy
@@ -93,4 +93,27 @@ role_amendment:
   exception_scope: period_error_stage_moves_to_Apply_preserving_code_row_field_and_period_aggregation_only_for_structural_clean_input
   mixed_error_priority: Validate_structural_errors_failstop_before_Rules_so_period_issues_are_not_combined_with_MissingCell
   formal_reference: NOT_RUN
-  hedb_source: DEFERRED
+  hedb_source: school1011_pending
+
+school1011_amendment:
+  date: "2026-10-06"
+  authority: ../school/report-migration/sird-assistances-for-student/gate-a-proposal-2026-10-06.md
+  source_facts: ../school/report-migration/sird-assistances-for-student/source-facts-2026-10-06.json
+  legacy_acceptance_above: historical_TVEDB_303_only_not_current_three_profile_acceptance
+  profiles:
+    moe-school10: {data_source: MOE, source_rows: 67, source_columns: 9, normalized_columns: 11, period: "113/1", derived_B_male: 0, derived_B_female: 0, derived_reason: legacy_missing_header_Int32_model_default}
+    hedb-school11: {data_source: HEDB, source_rows: 374, source_columns: 13, normalized_columns: 13, period: "113/1"}
+    tvedb-school11: {data_source: TVEDB, source_rows: 303, source_columns: 13, normalized_columns: 13, period: "113/1"}
+  excluded: [technical_school10_department_7329_missing_semester, ministry_technical_school10_73_missing_semester_and_money, earlier_source_versions]
+  normalization: explicit_profile_exact_headers_source_cells_preserved_no_C_synthesis_no_overwrite_no_symlink
+  allowed_data_sources: [MOE, HEDB, TVEDB]
+  moe_reason: legacy_full_path_Education_Ministry_override_after_HEDB_and_TVEDB
+  workbook_boundary: independent_plan_and_transaction_per_profile_no_merge_no_dedup
+  approved_university_difference: shared_v3_active_nonold_QuerySingle_and_UniversityCode_pad4_vs_legacy_unfiltered_unpadded
+  sql_guard_order: [explicit_mssql_nonpreview, transaction_exact16columns_types_lengths_precision_scale_nullability_PK_nonidentity, sequence_UPDLOCK_current, sequence_domain, target_MAX_readiness, long_capacity, allocation_count, checked_hex_minus_one_materialized, single_bulk_commit]
+  money_schema: nullable_decimal_18_2
+  allocator_capacity: existing_Int32_NOW_0_to_2147483647_with_last_key_2147483648_then_terminal_NOW_minus2147483648_reject_next_batch
+  identity_authority: historical_ERD_nonidentity_offline_overlay_not_formal_live_metadata
+  historical_red: historical_sequence_gap_remediation_red_green_only
+  acceptance: pending_new_loopback_three_profiles_two_runs_noreset_each_real_check_rollback_retry
+  formal_reference: NOT_RUN

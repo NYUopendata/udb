@@ -16,8 +16,8 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
 {
     public SourceWorkbook Execute(SirdAssistancesForStudentImportRequest input)
     {
-        if (input.DataSource is not ("HEDB" or "TVEDB"))
-            throw new AccountingImportException([new("InvalidDataSource", "Data source must be HEDB or TVEDB.", null, "DataSource")]);
+        if (input.DataSource is not ("HEDB" or "TVEDB" or "MOE"))
+            throw new AccountingImportException([new("InvalidDataSource", "Data source must be HEDB, TVEDB or MOE.", null, "DataSource")]);
         return reader.Read(new ImportRequest(input.FilePath, input.SheetName,
             input.Target == ReportPersistenceTarget.Json, "json", null, input.Target, input.OutputPath));
     }
@@ -88,8 +88,13 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
                 throw new AccountingImportException([new("UniversityKeyNotFound", "Cannot resolve university key.", row.RowNumber, "UniversityId")]);
             var kind = Cell("助學措施類別") switch
             {
-                "大專校院弱勢學生助學金" => "A", "工讀助學金" => "E", "生活助學金" => "B",
-                "研究生獎助學金" => "F", "緊急紓困助學金" => "C", "住宿優惠" => "D", var raw => raw,
+                "大專校院弱勢學生助學金" => "A",
+                "工讀助學金" => "E",
+                "生活助學金" => "B",
+                "研究生獎助學金" => "F",
+                "緊急紓困助學金" => "C",
+                "住宿優惠" => "D",
+                var raw => raw,
             };
             rows.Add(new(row.RowNumber, key.Trim(), context?.Request.DataSource ?? "TVEDB", universityKey.Trim(), kind,
                 new(ParseLegacyInt(Cell("補助人數(次)男")), ParseLegacyInt(Cell("教育部補助經費(A)男")), ParseLegacyInt(Cell("學校自籌經費(B)男"))),

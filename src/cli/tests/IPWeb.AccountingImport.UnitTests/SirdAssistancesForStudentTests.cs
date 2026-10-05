@@ -81,7 +81,7 @@ public sealed class SirdAssistancesForStudentTests
         var source = Source("工讀助學金");
         source = source with { Rows = [source.Rows[0], source.Rows[0] with { RowNumber = 3 }] };
         var shaped = new SirdAssistancesForStudentShapeTargetStage().Execute(Rules(source));
-        Assert.Equal([("Male",2),("Male",3),("Female",2),("Female",3)], shaped.Select(r => (r.Gender,r.SourceRowNumber)));
+        Assert.Equal([("Male", 2), ("Male", 3), ("Female", 2), ("Female", 3)], shaped.Select(r => (r.Gender, r.SourceRowNumber)));
     }
     /// <summary>測試目標：表頭缺失或重複不能進入規則／寫入。</summary>
     [Theory]
@@ -154,6 +154,6 @@ public sealed class SirdAssistancesForStudentTests
     }
     private sealed class Report(bool missing = false) : ISirdAssistancesForStudentReportMasterQueryService
     {
-        public SirdAssistancesForStudentReportMasterKeyDto? GetKey(string year, string semester) => missing ? null : new("RPTMST"+year+semester);
+        public SirdAssistancesForStudentReportMasterKeyDto? GetKey(string year, string semester) => missing ? null : new("RPTMST" + year + semester);
     }
 }

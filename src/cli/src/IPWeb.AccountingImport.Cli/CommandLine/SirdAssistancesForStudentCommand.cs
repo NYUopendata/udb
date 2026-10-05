@@ -23,7 +23,7 @@ public static class SirdAssistancesForStudentCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-sird-assistances-for-student import --file <xlsx> [--sheet 工作表1] --data-source HEDB|TVEDB [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-sird-assistances-for-student import --file <xlsx> [--sheet 工作表1] --data-source HEDB|TVEDB|MOE [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -70,9 +70,9 @@ public static class SirdAssistancesForStudentCommand
         }
 
         var dataSource = values.GetValueOrDefault("--data-source");
-        if (dataSource is not ("HEDB" or "TVEDB"))
+        if (dataSource is not ("HEDB" or "TVEDB" or "MOE"))
         {
-            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("InvalidDataSource", "--data-source HEDB|TVEDB is required.", null, "DataSource")), JsonOptions));
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("InvalidDataSource", "--data-source HEDB|TVEDB|MOE is required.", null, "DataSource")), JsonOptions));
             return 2;
         }
         var request = new SirdAssistancesForStudentImportRequest(filePath, values.GetValueOrDefault("--sheet"), dataSource,

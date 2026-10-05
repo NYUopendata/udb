@@ -4,6 +4,7 @@ using IPWeb.AccountingImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Student;
 namespace IPWeb.AccountingImport.IntegrationTests;
+
 public sealed class SirdAssistancesForStudentImporterTests
 {
     private static readonly string[] Headers = ["學年度", "學期", "學校代碼", "助學措施類別", "補助人數(次)男", "補助人數(次)女",
@@ -62,6 +63,6 @@ public sealed class SirdAssistancesForStudentImporterTests
     }
     private sealed class Report(bool missing = false) : ISirdAssistancesForStudentReportMasterQueryService
     {
-        public SirdAssistancesForStudentReportMasterKeyDto? GetKey(string year, string semester) => missing ? null : new("RPTMST"+year+semester);
+        public SirdAssistancesForStudentReportMasterKeyDto? GetKey(string year, string semester) => missing ? null : new("RPTMST" + year + semester);
     }
 }

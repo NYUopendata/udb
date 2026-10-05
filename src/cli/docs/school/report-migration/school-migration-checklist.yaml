@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.13.0
+version: 1.14.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_10
+  ordered_next: school_12
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: stat-accommodation-status/acceptance-2026-10-06.md
+  active_slice_review: sird-assistances-for-student/acceptance-2026-10-06.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.14.0
+    date: 2026-10-06
+    change_set: [school1011_three_flat_profiles_MOE_amendment_new_SOP_remediation_SQL_guard]
+    status_delta: school10_school11_CLI_DONE_selected_profiles_next_school12
   - version: 1.13.0
     date: 2026-10-06
     change_set: [school89_existing_shared_boundary_new_SOP_remediation_and_guard_acceptance]
@@ -370,10 +374,14 @@ slices:
     title: '校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計'
     legacy_form: FrmSirdAssistancesForStudent.cs
     target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: three_approved_flat_profiles_offline_with_historical_sequence_gap
+    acceptance: sird-assistances-for-student/acceptance-2026-10-06.md
+    limits: selected_113_1_MOE67_HEDB374_TVEDB303_nonidentity_overlay_synthetic_reference_no_formal_DB
+    excluded: [ministry_technical_school10_73_missing_period_and_money, technical_school10_7329_department_grain_missing_period]
+    submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_11
     existing_target_command: student-sird-assistances-for-student import
@@ -382,10 +390,14 @@ slices:
     title: '校11.學校以「自籌經費」提供學生之助學金額-以「校」統計'
     legacy_form: FrmSirdAssistancesForStudent.cs
     target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: three_approved_flat_profiles_offline_with_historical_sequence_gap
+    acceptance: sird-assistances-for-student/acceptance-2026-10-06.md
+    limits: selected_113_1_MOE67_HEDB374_TVEDB303_nonidentity_overlay_synthetic_reference_no_formal_DB
+    excluded: [ministry_technical_school10_73_missing_period_and_money, technical_school10_7329_department_grain_missing_period]
+    submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_12
     sheet: 校12

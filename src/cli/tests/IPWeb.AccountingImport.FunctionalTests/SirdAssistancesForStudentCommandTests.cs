@@ -1,6 +1,7 @@
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.CommandLine;
 namespace IPWeb.AccountingImport.FunctionalTests;
+
 public sealed class SirdAssistancesForStudentCommandTests
 {
     /// <summary>測試目標：缺少output或不支援來源／target時在讀檔前明確失敗。</summary>

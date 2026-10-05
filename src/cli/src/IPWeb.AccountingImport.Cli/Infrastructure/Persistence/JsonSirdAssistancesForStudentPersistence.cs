@@ -2,6 +2,7 @@ using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Student;
 namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+
 public sealed class JsonSirdAssistancesForStudentPersistence : ISirdAssistancesForStudentPersistence
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { WriteIndented = true };
@@ -12,9 +13,12 @@ public sealed class JsonSirdAssistancesForStudentPersistence : ISirdAssistancesF
         var outputPath = Path.GetFullPath(request.OutputPath);
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
         var result = new SirdAssistancesForStudentPersistenceResult("json", plan.Rows.Count, plan.Rows.Count, false, outputPath);
-        File.WriteAllText(outputPath, JsonSerializer.Serialize(new {
+        File.WriteAllText(outputPath, JsonSerializer.Serialize(new
+        {
             schema = "ipweb.student.sird-assistances-for-student.persistence-artifact.v1",
-            persistence = result, writePlan = plan }, JsonOptions));
+            persistence = result,
+            writePlan = plan
+        }, JsonOptions));
         return result;
     }
 }
