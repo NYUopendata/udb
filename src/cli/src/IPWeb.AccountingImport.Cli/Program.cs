@@ -1,6 +1,8 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == GraduateCreditStructureCommand.Name
+return args.Length > 0 && args[0] == MoeLectureInfoCommand.Name
+    ? MoeLectureInfoCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == GraduateCreditStructureCommand.Name
     ? GraduateCreditStructureCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == CompulsoryCourseCreditsCommand.Name
     ? CompulsoryCourseCreditsCommand.Run(args, Console.Out, Console.Error)

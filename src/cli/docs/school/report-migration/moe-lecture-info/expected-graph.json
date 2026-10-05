@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "contractVersion": "0.1.1",
+  "contractSha256": "bc353c0ab0e53ff64cdf73acff32ad3ce7a4d7c2cad926948133e7c7c1faea1f",
+  "status": "approved_locked",
+  "source": "contract-derived before implementation",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoImporter",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoValidateStage",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoCommitStage",
+    "IPWeb.AccountingImport.Cli.School.MoeLectureInfoProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoSource",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoValidated",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoRuled",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoShaped",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoOutcome",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeLectureInfoDataModel",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.IMoeLectureInfoPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.MoeLectureInfoCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonMoeLectureInfoPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlMoeLectureInfoPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeLectureInfoDataTable",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoCell",
+    "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoPlanRow",
+    "IPWeb.AccountingImport.Cli.Queries.IMoeLectureInfoCurrentSchoolQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperMoeLectureInfoCurrentSchoolQueryService"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoSource",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoSource",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeLectureInfoOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.IMoeLectureInfoPersistence",
+      "kind": "port-call"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IMoeLectureInfoCurrentSchoolQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeLectureInfoReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.ISirdAssistancesForStudentReportMasterQueryService",
+      "kind": "reference-read"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

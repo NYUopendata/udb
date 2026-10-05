@@ -1,0 +1,261 @@
+{
+  "status": "candidate_not_approved",
+  "selection": "11410第二階段;高教0128最近修正版兩個平面單period檔;技職第二階段兩個平面單period檔;原始multiheader多sheet版本不直送legacy",
+  "profiles": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/校4.高教日間學士班以下學校課程授課人數11302.xlsx",
+      "sha256": "5fec9b05d14e223d00e091fb3871927fc7024b5fa02233d11844d7eb188c9530",
+      "profile": "HEDB_11302",
+      "sheets": [
+        "工作表1"
+      ],
+      "worksheet": "工作表1",
+      "headers": [
+        "學年度",
+        "學期",
+        "設立別",
+        "學校類別",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上"
+      ],
+      "row_count": 336,
+      "last_row": 337,
+      "column_count": 12,
+      "periods": {
+        "(113, 2)": 336
+      },
+      "system_values": [
+        "二專(日間)",
+        "五專(日間)",
+        "學士班(日間)"
+      ],
+      "subject_values": [
+        "共同科目",
+        "專業科目",
+        "通識科目"
+      ],
+      "course_values": [
+        "必修",
+        "必選修",
+        "選修"
+      ],
+      "sums": [
+        90036,
+        2406,
+        185
+      ],
+      "numeric_formats": {
+        "General": 1691
+      },
+      "cell_types": {
+        "s": 2353,
+        "n": 1691
+      },
+      "merged_ranges": [],
+      "missing_cells": 0,
+      "blank_cells": 0,
+      "duplicates": 0,
+      "numeric_integer_all": true,
+      "physical_cell_count": 4044,
+      "formula_count": 0
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/校4.高教日間學士班以下學校課程授課人數11401.xlsx",
+      "sha256": "39214c8d83ab52dd6ce238e7f652cd40c8a90b2465a22ae5329aff23ff00cb46",
+      "profile": "HEDB_11401",
+      "sheets": [
+        "工作表1"
+      ],
+      "worksheet": "工作表1",
+      "headers": [
+        "學年度",
+        "學期",
+        "設立別",
+        "學校類別",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上"
+      ],
+      "row_count": 337,
+      "last_row": 338,
+      "column_count": 12,
+      "periods": {
+        "(114, 1)": 337
+      },
+      "system_values": [
+        "二專(日間)",
+        "五專(日間)",
+        "學士班(日間)"
+      ],
+      "subject_values": [
+        "共同科目",
+        "專業科目",
+        "通識科目"
+      ],
+      "course_values": [
+        "必修",
+        "必選修",
+        "選修"
+      ],
+      "sums": [
+        90566,
+        2813,
+        249
+      ],
+      "numeric_formats": {
+        "General": 1692
+      },
+      "cell_types": {
+        "s": 2364,
+        "n": 1692
+      },
+      "merged_ranges": [],
+      "missing_cells": 0,
+      "blank_cells": 0,
+      "duplicates": 0,
+      "numeric_integer_all": true,
+      "physical_cell_count": 4056,
+      "formula_count": 0
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11302.xlsx",
+      "sha256": "394a7433de28527fbc1dc8049d158ce83adf9ef5cf6817ff67d2e4c2bc0e8b99",
+      "profile": "TVEDB_11302",
+      "sheets": [
+        "工作表2"
+      ],
+      "worksheet": "工作表2",
+      "headers": [
+        "學年度",
+        "學期",
+        "設立別",
+        "學校類別",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上"
+      ],
+      "row_count": 513,
+      "last_row": 514,
+      "column_count": 12,
+      "periods": {
+        "(113, 2)": 513
+      },
+      "system_values": [
+        "不分學制",
+        "二專(日間)",
+        "五專(日間)",
+        "學士班(日間)"
+      ],
+      "subject_values": [
+        "共同科目",
+        "專業科目",
+        "通識科目"
+      ],
+      "course_values": [
+        "必修",
+        "必選修",
+        "選修"
+      ],
+      "sums": [
+        69527,
+        333,
+        41
+      ],
+      "numeric_formats": {
+        "General": 2569
+      },
+      "cell_types": {
+        "s": 3599,
+        "n": 2569
+      },
+      "merged_ranges": [],
+      "missing_cells": 0,
+      "blank_cells": 0,
+      "duplicates": 0,
+      "numeric_integer_all": true,
+      "physical_cell_count": 6168,
+      "formula_count": 0
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11401.xlsx",
+      "sha256": "ac933d1e58f4133d6cdb257b1f8a7367fc89e768569cd87bea325ca0e2781f25",
+      "profile": "TVEDB_11401",
+      "sheets": [
+        "工作表3"
+      ],
+      "worksheet": "工作表3",
+      "headers": [
+        "學年度",
+        "學期",
+        "設立別",
+        "學校類別",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上"
+      ],
+      "row_count": 490,
+      "last_row": 491,
+      "column_count": 12,
+      "periods": {
+        "(114, 1)": 490
+      },
+      "system_values": [
+        "不分學制",
+        "二專(日間)",
+        "五專(日間部)",
+        "學士班(日間)"
+      ],
+      "subject_values": [
+        "共同科目",
+        "專業科目",
+        "專業科目 ",
+        "通識科目"
+      ],
+      "course_values": [
+        "必修",
+        "必選修",
+        "選修"
+      ],
+      "sums": [
+        71902,
+        682,
+        61
+      ],
+      "numeric_formats": {
+        "General": 2454
+      },
+      "cell_types": {
+        "s": 3438,
+        "n": 2454
+      },
+      "merged_ranges": [],
+      "missing_cells": 0,
+      "blank_cells": 0,
+      "duplicates": 0,
+      "numeric_integer_all": true,
+      "physical_cell_count": 5892,
+      "formula_count": 0
+    }
+  ]
+}

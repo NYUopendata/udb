@@ -1,7 +1,7 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: active
 - Last updated: 2026-10-05
 - Changelog:
@@ -11,6 +11,8 @@ Document metadata:
   - 1.0.0 / 2026-05-20: Established the school-series rollout board and recorded 校17 as the first shared-SOP pilot slice.
 
 ## Scope
+
+2026-10-05：校4四個113/2、114/1平面原件完成有效RED、真Roslyn、4JSON／雙輪／各rollback/retry及root獨立重算；final4,912含sentinel／SEQ4,912。限定CP950與identity離線overlay、synthetic references，下一張校5。見[校4驗收](moe-lecture-info/acceptance-2026-10-05.md)。以下為歷史slice狀態。
 
 2026-10-05：校3完成114高教5,713→57,130／技專3,104→31,010，兩JSON／雙輪／各來源回滾重試／root獨立重算PASS；final264,421含sentinel、SEQ290,872。限定YEAR離線overlay、有限numeric display與synthetic reference，正式schema衝突未解；下一張校4。見[校3驗收](graduate-credit-structure/acceptance-2026-10-05.md)。
 
@@ -40,6 +42,7 @@ Machine-readable checklist：`school-migration-checklist.yaml`
 | `school_1_2` / `校1-2` | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `DISCOVERED`, `CLI_DONE` | 114高教74→1184、技專73→285；雙輪、各自rollback/retry；模擬參照的離線SQL驗收完成 | [驗收紀錄](moe-tuition-fee-standard/acceptance-2026-10-05.md)，正式schema/identity未驗。 |
 | `school_2` / `校2` | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `DISCOVERED`, `CLI_DONE` | 113兩真來源；有效RED、Roslyn、2JSON、雙輪、兩來源各rollback/retry、root獨立重算PASS；synthetic reference | [驗收](compulsory-course-credits/acceptance-2026-10-05.md)，正式schema/identity/reference未驗；當時下一張校3。 |
 | `school_3` / `校3` | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `DISCOVERED`, `CLI_DONE` | 114兩原件；有效RED＋numeric增量RED、雙段SEQ/AREA gaps、2JSON、雙輪、各rollback/retry、root獨立PASS | [驗收](graduate-credit-structure/acceptance-2026-10-05.md)；YEAR overlay／正式schema未解，下一張校4。 |
+| `school_4` / `校4` | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `DISCOVERED`, `CLI_DONE` | 四原件113/2及114/1；有效RED、29types真Roslyn、4JSON、雙輪、各rollback/retry、root獨立PASS；CP950/identity與synthetic refs | [驗收](moe-lecture-info/acceptance-2026-10-05.md)；正式schema/reference未驗，下一張校5。 |
 | `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
 
 ## Gate Snapshot: 校17

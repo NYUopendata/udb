@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.8.0
+version: 1.9.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_4
+  ordered_next: school_5
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: graduate-credit-structure/acceptance-2026-10-05.md
+  active_slice_review: moe-lecture-info/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.9.0
+    date: 2026-10-05
+    change_set: [school4_four_profiles_offline_acceptance_CP950_identity_current_query]
+    status_delta: school4_CLI_DONE_next_school5
   - version: 1.8.0
     date: 2026-10-05
     change_set: [school3_114_HEDB_TVEDB_offline_acceptance_YEAR_overlay_numeric_display]
@@ -196,11 +200,33 @@ slices:
     title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
     legacy_form: FrmMoeLectureInfo.cs
     target_tables: [MOE_LECTURE_INFO]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: source_XML_oracle_offline_SQL_4profiles_root_independent_PASS
     inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-moe-lecture-info.contract.yaml
+    branch: refactor/school
+    profiles:
+      HEDB_11302: {source_rows: 336, accepted_rows: 317, target_rows_per_import: 317}
+      HEDB_11401: {source_rows: 337, accepted_rows: 317, target_rows_per_import: 317}
+      TVEDB_11302: {source_rows: 513, accepted_rows: 513, target_rows_per_import: 513}
+      TVEDB_11401: {source_rows: 490, accepted_rows: 490, target_rows_per_import: 490}
+    acceptance_evidence:
+      container: udb-acceptance-school4-20261005
+      endpoint: 127.0.0.1:14370
+      database: IPWEB_SCHOOL4_20261005
+      source_facts: moe-lecture-info/source-facts.json
+      acceptance: moe-lecture-info/acceptance-2026-10-05.md
+      archive_manifest: moe-lecture-info/evidence/manifest.json
+      final_rows_including_sentinel: 4912
+      final_sequence: 4912
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: four_11302_11401_flat_profiles_CP950_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_5
     sheet: 校5
     title: '校5.圖書館統計-以「校」統計'

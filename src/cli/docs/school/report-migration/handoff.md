@@ -1,5 +1,7 @@
 # School Report Migration Handoff
 
+目前校4成果：[交接](handoff-2026-10-05-school4.md)、[工作紀錄](worklog-2026-10-05-school4.md)。四個113/2、114/1來源離線驗收與root獨立重算PASS，下一張校5；僅CP950/identity overlay及synthetic refs。以下為歷史紀錄。
+
 目前校3成果：[交接](handoff-2026-10-05-school3.md)、[工作紀錄](worklog-2026-10-05-school3.md)。114兩來源離線驗收完成，下一張校4；YEAR overlay及正式schema衝突限制保留。下列校2及其他slice內容為歷史紀錄。
 
 目前校2成果：[校2交接](handoff-2026-10-05-school2.md)、[校2工作紀錄](worklog-2026-10-05-school2.md)。school worktree內113兩來源離線驗收完成，下一張校3。以下舊slice內容保留供歷史追溯。
