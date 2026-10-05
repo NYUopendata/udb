@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.9.0
+version: 1.10.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_5
+  ordered_next: school_6
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: moe-lecture-info/acceptance-2026-10-05.md
+  active_slice_review: stat-university-libeary/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.10.0
+    date: 2026-10-05
+    change_set: [school5_114_23items_offline_acceptance_legacy_unfiltered_lookup]
+    status_delta: school5_CLI_DONE_next_school6
   - version: 1.9.0
     date: 2026-10-05
     change_set: [school4_four_profiles_offline_acceptance_CP950_identity_current_query]
@@ -232,11 +236,31 @@ slices:
     title: '校5.圖書館統計-以「校」統計'
     legacy_form: FrmStatUniversityLibeary.cs
     target_tables: [STAT_UNIVERSITY_LIBEARY]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: original_XML_and_root_openpyxl_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-stat-university-libeary.contract.yaml
+    branch: refactor/school
+    academic_years: [114]
+    profiles:
+      STAT_114: {source_rows: 147, items_per_row: 23, target_rows_per_import: 3381}
+    acceptance_evidence:
+      container: udb-acceptance-school5-20261005
+      endpoint: 127.0.0.1:14371
+      database: IPWEB_SCHOOL5_20261005
+      source_facts: stat-university-libeary/source-facts.json
+      acceptance: stat-university-libeary/acceptance-2026-10-05.md
+      archive_manifest: stat-university-libeary/evidence/manifest.json
+      final_rows_including_sentinel: 10144
+      final_sequence: 10144
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: selected_114_complete_23item_profile_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_6
     sheet: 校6
     title: '校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計'
