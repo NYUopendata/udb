@@ -153,4 +153,4 @@ def test_cli_distinguishes_excluded_school_from_missing_reference(tmp_path,monke
         '--expected-rpt-seq-increment','3','--log-mode','copy'])
     assert result==(0 if present else 2)
     report=json.loads(capsys.readouterr().out)
-    if present:assert report['excludedCurrent']==['0007']
+    if present:assert report['excludedSourceMasters']==['0007']

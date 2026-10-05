@@ -298,22 +298,22 @@ def read_university_map(args: argparse.Namespace) -> dict[str, str]:
 SET NOCOUNT ON;
 SELECT DISTINCT
   RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4),
-  u.UNIVERSITY_KEY
+  u.UNIVERSITY_KEY,
+  u.UNIVERSITY_NAME
 FROM dbo.SYS_B_UNIVERSITY u
-WHERE u.ACTIVE='Y' AND ISNULL(u.IS_OLD,'N') <> 'Y'
-  AND u.UNIVERSITY_ID IN (
-    SELECT STAT_UNIVERSITY_ID FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL
-    WHERE UPPER(LTRIM(RTRIM(UNIVERSITY_STATE)))='CURRENT'
-  );
+WHERE u.ACTIVE='Y' AND ISNULL(u.IS_OLD,'N') <> 'Y';
 """.strip()
     result: dict[str, str] = {}
+    candidates: dict[str, tuple[str, str]] = {}
     for line in run_sqlcmd(args, query):
         values = line.split("\t")
-        if len(values) != 2:
+        if len(values) != 3:
             raise VerificationError(f"unexpected university query column count: {len(values)} in {line!r}")
-        if values[0] in result and result[values[0]] != values[1].strip():
-            raise VerificationError(f"ambiguous current university reference: {values[0]}")
-        result[values[0]] = values[1].strip()
+        candidate = (values[1].strip(), values[2].strip())
+        if values[0] in candidates and candidates[values[0]] != candidate:
+            raise VerificationError(f"ambiguous source university reference: {values[0]}")
+        candidates[values[0]] = candidate
+        result[values[0]] = candidate[0]
     return result
 
 

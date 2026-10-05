@@ -2,9 +2,9 @@ namespace IPWeb.AccountingImport.Cli.Queries;
 
 public interface IUniversityQueryService
 {
-    // Student/accounting/school imports use the shared CURRENT, active, non-old contract.
+    // Imports preserve the active, non-old source master key using existing four-character matching.
     UniversityKeyDto? GetUniversityKey(string universityId);
 
-    // Institutional evaluation retains its approved exact-ID, active, non-old contract.
+    // Institutional evaluation and research-5 retain approved exact-ID, active, non-old matching.
     UniversityKeyDto? GetUniversityKeyByNormalizedId(string universityId);
 }

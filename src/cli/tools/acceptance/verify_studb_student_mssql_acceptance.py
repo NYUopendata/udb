@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 from openpyxl import load_workbook
-from acceptance_db.current_university import snapshot_current_universities
+from acceptance_db.current_university import snapshot_source_universities
 
 CODES=['D','MR','MT','4R','4T','2R','2T','5']
 HEADERS=['設立別','學校類別','學校代碼','學校名稱','博士班','碩士班(日間)','碩士在職專班','學士班(日間)','學士班(進修)','二專(日間)','二專(進修)','五專']
@@ -67,7 +67,7 @@ def main():
     source_headers=rows(args.source,'114在學生',0)[0]
     assert source_headers==HEADERS[:2]+['學校統計處代碼']+HEADERS[3:]
     year=114
-    university_raw=snapshot_current_universities(args,sql_json)
+    university_raw=snapshot_source_universities(args,sql_json)
     assert len({r['ID'] for r in university_raw})==len(university_raw),'Ambiguous university reference'
     universities={r['ID']:r['K'] for r in university_raw}
     snapshot=dict(degreeSource='fixed_legacy_codes_no_lookup_no_simulation',universities=university_raw)

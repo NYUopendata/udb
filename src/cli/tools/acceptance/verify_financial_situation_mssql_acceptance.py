@@ -29,13 +29,10 @@ def read_university_map(args):
         SELECT DISTINCT RIGHT('00'+CAST(u.UNIVERSITY_ID AS varchar),4) code,
           u.UNIVERSITY_KEY ukey,u.UNIVERSITY_NAME
         FROM dbo.SYS_B_UNIVERSITY u
-        WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD <> 'Y') AND EXISTS (
-          SELECT 1 FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL m
-          WHERE m.STAT_UNIVERSITY_ID=u.UNIVERSITY_ID
-          AND UPPER(LTRIM(RTRIM(m.UNIVERSITY_STATE)))='CURRENT')
+        WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD <> 'Y')
         """)
     result={r['code']:r['ukey'] for r in rows}
-    if len(result)!=len(rows):raise ValueError('Ambiguous current university mapping')
+    if len(result)!=len(rows):raise ValueError('Ambiguous source university mapping')
     return result
 
 def read_state(args):
@@ -80,7 +77,7 @@ def main(argv=None):
             main_increment=args.expected_rpt_seq_increment,log_mode=args.log_mode,
             log_first=args.expected_first_log_rpt_seq,log_increment=args.expected_log_rpt_seq_increment)
         result=compare_state(wanted,read_state(args))
-        result.update(sourceRowCount=count,expandedRowCount=len(source),excludedCurrent=sorted(source_codes-lookup.keys()),
+        result.update(sourceRowCount=count,expandedRowCount=len(source),excludedSourceMasters=sorted(source_codes-lookup.keys()),
             sourceSha256=hashlib.sha256(Path(args.xlsx).read_bytes()).hexdigest(),
             beforeSha256=hashlib.sha256(before_bytes).hexdigest())
     except (ValueError,OSError,KeyError) as error:

@@ -32,11 +32,15 @@ class AccountingCurrentSchoolTests(unittest.TestCase):
             with self.subTest(flag=flag):
                 self.assertEqual({'0007': 'KEY'}, self.financial_lookup([('0007', 'KEY', 'School', 'Y', flag)]))
 
-    def test_financial_excludes_old_inactive_and_noncurrent_schools(self):
-        for active, old, materials in [('Y', 'Y', None), ('N', 'N', None),
-                                        ('Y', 'N', []), ('Y', 'N', [('0007', 'OLD')])]:
+    def test_financial_excludes_old_and_inactive_schools(self):
+        for active, old, materials in [('Y', 'Y', None), ('N', 'N', None)]:
             with self.subTest(active=active, old=old, materials=materials):
                 self.assertEqual({}, self.financial_lookup([('0007', 'KEY', 'School', active, old)], materials))
+
+    def test_financial_preserves_source_without_current_state(self):
+        for materials in ([], [('0007', 'Closed')], [('0007', 'Reorganized')]):
+            with self.subTest(materials=materials):
+                self.assertEqual({'0007': 'KEY'}, self.financial_lookup([('0007', 'KEY', 'School', 'Y', 'N')], materials))
 
     def test_financial_collapses_identical_rows_and_duplicate_current_materials(self):
         row = ('0007', 'KEY', 'School', 'Y', 'N')
@@ -48,19 +52,24 @@ class AccountingCurrentSchoolTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Ambiguous'):
                     self.financial_lookup([('0007', 'KEY', 'School', 'Y', 'N'), ('0007', key, name, 'Y', 'N')])
 
-    def test_both_oracles_require_current_non_old_master(self):
+    def test_both_oracles_require_source_non_old_master(self):
         for module in (cash, financial):
-            target, method, rows = (cash, 'run_sqlcmd', ['0007\tNEW']) if module is cash else (financial, 'read_query', [{'code':'0007','ukey':'NEW'}])
+            target, method, rows = (cash, 'run_sqlcmd', ['0007\tNEW\tNAME']) if module is cash else (financial, 'read_query', [{'code':'0007','ukey':'NEW'}])
             with patch.object(target, method, return_value=rows) as run:
                 self.assertEqual({'0007': 'NEW'}, module.read_university_map(SimpleNamespace()))
             query = run.call_args.args[1]
             self.assertIn('IS_OLD', query)
-            self.assertIn('CURRENT', query)
-            self.assertIn('OPENDATA_B_SBRD_UNIVERSITY_MTL', query)
+            self.assertNotIn('CURRENT', query)
+            self.assertNotIn('OPENDATA_B_SBRD_UNIVERSITY_MTL', query)
 
     def test_two_current_keys_do_not_use_first_or_last_row(self):
         for module in (cash, financial):
-            target, method, rows = (cash, 'run_sqlcmd', ['0007\tFIRST','0007\tLAST']) if module is cash else (financial, 'read_query', [{'code':'0007','ukey':'FIRST'},{'code':'0007','ukey':'LAST'}])
+            target, method, rows = (cash, 'run_sqlcmd', ['0007\tFIRST\tNAME','0007\tLAST\tNAME']) if module is cash else (financial, 'read_query', [{'code':'0007','ukey':'FIRST'},{'code':'0007','ukey':'LAST'}])
             with patch.object(target, method, return_value=rows):
                 with self.assertRaises(ValueError):
                     module.read_university_map(SimpleNamespace())
+
+    def test_cash_same_key_different_names_are_distinct_candidates(self):
+        with patch.object(cash, 'run_sqlcmd', return_value=['0007\tKEY\tFIRST', '0007\tKEY\tOTHER']):
+            with self.assertRaisesRegex(ValueError, 'ambiguous'):
+                cash.read_university_map(SimpleNamespace())
