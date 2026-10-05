@@ -1,0 +1,105 @@
+schema: ipweb.contract.v1
+id: school.foreign_language_teacher_and_student.import
+metadata:
+  version: 0.1.0
+  status: approved_gate_a_for_expected_lock
+  date: 2026-10-06
+source:
+  facts_ref: ../school/report-migration/foreign-language-teacher-and-student/source-facts-2026-10-06.json
+  approval_ref: ../school/report-migration/foreign-language-teacher-and-student/gate-a-proposal-2026-10-06.md
+  profiles:
+    HEDB: {first_sheet: 工作表1, year: '113', source_rows: 268, target_rows: 268, schools: 46, columns: 14, system_lookup: code, teacher_counts: six_counts_source_values}
+    TVEDB: {first_sheet: 工作表1, year: '113', source_rows: 168, target_rows: 168, schools: 26, columns: 11, system_lookup: name, teacher_counts: absent_both_legacy_model_default_zero_not_source_facts}
+  grain: physical_school_department_system_language_row_no_aggregation_deduplication
+  original_semester: ABSENT_both_selected_sources_not_inferred
+  normalization: new_byte_copy_manifest_both_SHA_exact_bytes_profile_default_provenance_no_added_cells
+  paths: fully_qualified_distinct_original_output_manifest_no_symlinks_new_outputs
+  first_sheet_only: true
+  selected_cell_profile: text_and_numeric_General_no_formula_merged_or_styled_numeric
+  termination: first_all_physical_cells_blank_row_or_legacy_blank_column_exceeds_physical_count_cell_stop
+  classification: original_full_path_case_sensitive_independent_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins_empty_default
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: Effect_manifest_first_sheet_physical_cells_original_path_classification
+    Validate: Pure_complete_approved_headers_and_physical_cells_teacher_default_profile
+    ApplyBusinessRules: Effect_per_physical_cell_lookup_and_strict_count_conversion_then_whole_workbook_raw_year_distinct_master_semester1
+    ShapeTarget: Pure_target_rows_CP950_reversibility_except_two_approved_department_codepoints_diagnostics_preserve_raw_strings
+    PrepareWrite: Pure_eighteen_plan_fields_local_preview_sequence_defaults_diagnostics
+    Commit: Effect_JSON_or_guarded_SQL_allocate_nonidentity_RptSeq_from_key_per_row_whole_second_clock_one_bulk_commit
+    ProjectResult: Pure_counts_stage_traces_and_nonblocking_diagnostics
+behavior:
+  required_headers: [學年度, 學校代碼, 學校名稱, 新制學系代碼, 學系名稱, 授課語言, 本國學生男, 本國學生女, 境外學生男, 境外學生女]
+  system_headers: at_least_one_of_學制代碼_學制名稱_both_allowed_source_physical_order_last_wins
+  ignored_headers: [學制班別名稱, 支援專任師資]
+  teacher_headers: both_專任師資_and_兼任師資_required_together_or_both_absent_explicit_TVEDB_profile_model_defaults0
+  optional_semester: 上_to1_下_to2_other_raw_read_but_not_used_for_master_or_target
+  complete_profile: all_present_headers_unique_known_and_every_row_has_physical_cell_no_missing_cell_default
+  text: dotnet_Trim_no_unicode_normalization_or_alias_for_學制班別名稱
+  school_id: PadLeft4_zero_never_truncate
+  lookups:
+    university: SYS_B_UNIVERSITY_RIGHT_00_plus_CAST_UNIVERSITY_ID_AS_VARCHAR_4_equals_parameterized_ID_unfiltered_first_key_Trim_missing_empty
+    system_code: SYS_SYSTEM_DET_SCHOOL_SYSTEM_equals_parameterized_raw_code_unfiltered_first_SYSTEM_DET_KEY_Trim_missing_empty
+    system_name: SYS_SYSTEM_DET_SYSTEM_NAME_equals_parameterized_raw_name_unfiltered_first_SYSTEM_DET_KEY_Trim_missing_empty
+    master: SYS_RPT_MST_ACTIVE_Y_YEAR_equals_parameterized_raw_year_SEMESTER_equals1_first_key_raw_untrimmed_missing_empty
+    master_order: after_all_row_cell_parsing_first_occurrence_raw_trimmed_year_Distinct_including_113_and0113_separate_queries_same_year_rows_assigned_same_master
+    year: raw_string_no_positive_year_or_preparse_SQL_implicit_integer_coercion_preserved
+    failure_priority: structure_then_source_row_physical_cell_lookup_or_count_parse_then_raw_year_master_lookup_then_target_encoding
+  count_headers: [本國學生男, 本國學生女, 境外學生男, 境外學生女, 專任師資, 兼任師資]
+  counts: strict_signed_Int32_int_Parse_CurrentCulture_negative_allowed_no_decimal_comma_or_invalid_fallback
+  missing_teacher: both_absent_default0_not_source_facts_no_support_teacher_target_column
+  encoding:
+    varchar: CP950_roundtrip_all_target_varchar_values
+    approved_exception_field: TEACHING_UNIT_CHINESE_NAME
+    approved_codepoints: {U+F9E4: U+7406, U+F969: U+6578}
+    bytes: {U+F9E4: B27A, U+F969: BCC6}
+    raw_values: source_normalized_JSON_and_DataTable_preserve_original_codepoints_no_NFKC_or_replacement
+    allowed_SQL_projection: driver_CP950_best_fit_only_the_two_approved_compatibility_characters
+    diagnostic: LegacyVarcharBestFitProjection_nonblocking_for_affected_source_row_field
+    other_irreversible: blocking_UnrepresentableVarchar_no_fallback_or_question_mark
+    live_boundary_gate: new_loopback_synthetic_System_Data_SqlClient_4_8_6_compatibility_vs_Microsoft_shared_bulk_vs_SQL_CAST_before_HEDB_acceptance
+    formal_legacy_framework_runtime: NOT_RUN_not_claimed_equal
+  diagnostics: separate_outcome_Diagnostics_not_error_Issues
+  repeat: append_each_row_no_dedup_source_merge
+persistence:
+  table: SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC
+  ddl_ref: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC.md
+  columns: [RPT_SEQ, DATA_SOURCE, RPT_MST_KEY, UNIVERSITY_KEY, TEACHING_UNIT_CHINESE_NAME, ISCED_ID, EDU_SYSTEM_ID, TEACHING_LANGUAGE, DOMESTIC_STUDENT_MALE_COUNT, DOMESTIC_STUDENT_FEMALE_COUNT, FOREIGN_STUDENT_MALE_COUNT, FOREIGN_STUDENT_FEMALE_COUNT, FULL_TIME_TEACHER, PART_TIME_TEACHER, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  int_columns: [RPT_SEQ, DOMESTIC_STUDENT_MALE_COUNT, DOMESTIC_STUDENT_FEMALE_COUNT, FOREIGN_STUDENT_MALE_COUNT, FOREIGN_STUDENT_FEMALE_COUNT, FULL_TIME_TEACHER, PART_TIME_TEACHER, TRX_USER_SERIAL_KEY]
+  nvarchar_lengths: {DATA_SOURCE: 12}
+  varchar_CP950_lengths: {RPT_MST_KEY: 12, UNIVERSITY_KEY: 12, TEACHING_UNIT_CHINESE_NAME: 300, ISCED_ID: 50, EDU_SYSTEM_ID: 12, TEACHING_LANGUAGE: 100, HAVE_DATA: 1, ACTIVE: 1, TRX_USER_KEY: 12}
+  datetime: {column: TRX_DATE, length: 8, precision: 23, scale: 3}
+  nullable: []
+  primary_key: [RPT_SEQ]
+  offline_identity: false
+  formal_identity: NOT_VERIFIED
+  business_key_column: NONE_do_not_invent
+  legacy_allocation: SEQ_RPT_count_keys_allocated_but_all_unused_and_unpersisted
+  rpt_seq: approved_SQL_allocated_hexkey_minus_one_technical_difference_from_legacy_per_batch_AutoIncrement
+  json: eighteen_plan_fields_no_TRX_DATE_or_business_key_preview_local_RPT_SEQ_new_output_only_raw_unicode
+  defaults: {HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  clock: once_per_source_output_row_DateTime_local_truncate_subsecond_to_preserve_legacy_GetSysDateTime_whole_seconds_actual_SQL_DATETIME
+  guards: [explicit_mssql_nonpreview, exact19schema_mixed_types_lengths_precision_scale_CP950_nonidentity_singlePK, current_SEQ_UPDLOCK_domain_long_capacity, persisted_RptSeq_nonnegative_and_overlay_readiness, allocated_count_12hex_legal_unique_contiguous, varchar_encoded_byte_lengths_and_approved_roundtrip, full_materialization_one_bulk_commit]
+  current_sequence: Int32_0_to2147483647
+  batch_capacity: current_plus_count_at_most2147483648_using_long
+  persisted_rpt_seq: Int32_0_to2147483647_no_persisted_business_key_to_compare
+  readiness: NOW_VALUE_at_least_max_existing_RPT_SEQ_plus1_long_or0_empty_target_no_auto_repair
+  terminal: last_key000080000000_only_used_to_RPT_SEQ2147483647_shared_NOW_wraps_minus2147483648_next_import_rejects
+  transaction: one_workbook_SEQ_and_bulk_same_transaction_rollback_both
+approved_differences:
+  - Complete approved physical header profile rejects absent physical cells rather than silent partial model defaults; TVEDB absent teacher headers retain explicit model defaults.
+  - Nonidentity RPT_SEQ uses allocated key minus one even though legacy allocated keys were unused; no new key column and no formal identity equivalence claim.
+  - Sequence and bulk share a transaction rather than separate legacy sequence persistence.
+  - Structured errors replace swallowed exceptions and the two approved CP950 irreversible characters produce an explicit diagnostic; JSON preserves original Unicode.
+  - SQL_DATETIME uses typed whole-second DateTime rather than legacy whole-second string coercion.
+acceptance:
+  references: synthetic72school_113semester1_master_and_separate_code_name_system_seeds_not_formal_or_inferred_source_semester
+  required: [original_NPOI5625cells_numeric1608_bytecopy_JSON18_SQL19, both_profile_counts_six_sums_and_teacher_default_provenance, CP950_synthetic_two_driver_shared_CAST_gate, row139_two_codepoint_source_to_DB_explicit_irreversible_projection, two_rounds_noreset, each_profile_late_CHECK_rollback_retry, per_row_whole_second_datetime_clock, schema_PK_refs_pins_sentinel_before_after]
+  formal_schema: NOT_VERIFIED
+  formal_references: NOT_RUN
+  formal_legacy_framework_runtime: NOT_RUN
+  excluded: [earlier_deliveries, production_connection, deployment, push]
+delivery:
+  command: foreign-language-teacher-and-student_import_file_manifest_target_output
+  normalizer: src/cli/tools/excel/normalize_foreign_language_teacher_and_student.py
+  evidence: ../school/report-migration/foreign-language-teacher-and-student/

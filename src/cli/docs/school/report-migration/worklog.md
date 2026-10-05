@@ -1,5 +1,7 @@
 # School Report Migration Worklog
 
+目前校15成果：[交接](handoff-2026-10-06-school15.md)、[工作紀錄](worklog-2026-10-06-school15.md)。兩原件268/168，雙輪/2rollback与root PASS，final1309/SEQ1309。HEDB row139兩字CP950投影與Framework未驗明示，不稱Unicode全等價；nonidentity技術差異/formal schema-ref未驗保留。下一張校16只讀Gate A。以下歷史紀錄。
+
 目前校14成果：[交接](handoff-2026-10-06-school14.md)、[工作紀錄](worklog-2026-10-06-school14.md)。兩原件74/73→222/219，雙輪/2rollback及root獨立PASS，final1324/SEQ1324。HTTP/問題xlsx deferred並明示未跑，不宣稱UI完整等價；nonidentity技術差異與正式metadata/reference未驗保留。下一張校15只讀Gate A。以下歷史紀錄。
 
 目前校13成果：[交接](handoff-2026-10-06-school13.md)、[工作紀錄](worklog-2026-10-06-school13.md)。114第三次兩原件623／727→623／689，雙輪／2rollback及emptySQL與root獨立PASS，final3937／SEQ3937。nonidentity技術差異明示、正式metadata/reference未驗；下一張校14只讀Gate A。以下為歷史紀錄。

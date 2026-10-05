@@ -1,0 +1,18 @@
+using IPWeb.AccountingImport.Contracts.Accounting;
+namespace IPWeb.AccountingImport.Contracts.School;
+
+public sealed record ForeignLanguageTeacherAndStudentCell(int Column, string Value, bool IsBlank = false);
+public sealed record ForeignLanguageTeacherAndStudentSourceRow(int RowNumber, IReadOnlyList<ForeignLanguageTeacherAndStudentCell> Cells);
+public sealed record ForeignLanguageTeacherAndStudentSource(string OriginalPath, string DataSource, IReadOnlyDictionary<int, string> Headers, IReadOnlyList<ForeignLanguageTeacherAndStudentSourceRow> Rows);
+public sealed record ForeignLanguageTeacherAndStudentValidated(ForeignLanguageTeacherAndStudentSource Source);
+public sealed record ForeignLanguageTeacherAndStudentDiagnostic(string Code, int SourceRowNumber, string Field);
+public sealed record ForeignLanguageTeacherAndStudentBusinessRow(int SourceRowNumber, string Year, string DataSource, string ReportMasterKey, string UniversityKey, string TeachingUnitChineseName, string IscedId, string EduSystemId, string TeachingLanguage, int DomesticStudentMaleCount, int DomesticStudentFemaleCount, int ForeignStudentMaleCount, int ForeignStudentFemaleCount, int FullTimeTeacher, int PartTimeTeacher);
+public sealed record ForeignLanguageTeacherAndStudentRuled(string OriginalPath, IReadOnlyList<ForeignLanguageTeacherAndStudentBusinessRow> Rows, IReadOnlyList<ForeignLanguageTeacherAndStudentDiagnostic> Diagnostics);
+public sealed record ForeignLanguageTeacherAndStudentTargetRow(string DataSource, string ReportMasterKey, string UniversityKey, string TeachingUnitChineseName, string IscedId, string EduSystemId, string TeachingLanguage, int DomesticStudentMaleCount, int DomesticStudentFemaleCount, int ForeignStudentMaleCount, int ForeignStudentFemaleCount, int FullTimeTeacher, int PartTimeTeacher);
+public sealed record ForeignLanguageTeacherAndStudentShaped(string OriginalPath, IReadOnlyList<ForeignLanguageTeacherAndStudentTargetRow> Rows, IReadOnlyList<ForeignLanguageTeacherAndStudentDiagnostic> Diagnostics);
+public sealed record ForeignLanguageTeacherAndStudentPlanRow(int RptSeq, string DataSource, string ReportMasterKey, string UniversityKey, string TeachingUnitChineseName, string IscedId, string EduSystemId, string TeachingLanguage, int DomesticStudentMaleCount, int DomesticStudentFemaleCount, int ForeignStudentMaleCount, int ForeignStudentFemaleCount, int FullTimeTeacher, int PartTimeTeacher, string HaveData, string Active, string TrxUserKey, int TrxUserSerialKey);
+public sealed record ForeignLanguageTeacherAndStudentWritePlan(bool DryRun, string OriginalPath, IReadOnlyList<ForeignLanguageTeacherAndStudentPlanRow> Rows, IReadOnlyList<ForeignLanguageTeacherAndStudentDiagnostic> Diagnostics);
+public sealed record ForeignLanguageTeacherAndStudentPersistenceResult(string Provider, int PreparedRowCount, int CommittedRowCount, string? ArtifactPath, bool HasDatabaseSideEffects);
+public sealed record ForeignLanguageTeacherAndStudentCommitResult(ForeignLanguageTeacherAndStudentPersistenceResult Persistence, IReadOnlyList<ForeignLanguageTeacherAndStudentDiagnostic> Diagnostics);
+public sealed record ForeignLanguageTeacherAndStudentOutcome(bool Success, int SourceRowCount, int PreparedRowCount, IReadOnlyList<ValidationIssue> Issues, IReadOnlyList<StageTrace> StageTraces, ForeignLanguageTeacherAndStudentPersistenceResult? Persistence, IReadOnlyList<ForeignLanguageTeacherAndStudentDiagnostic> Diagnostics);
+public interface IForeignLanguageTeacherAndStudentPersistence { ForeignLanguageTeacherAndStudentPersistenceResult Commit(ForeignLanguageTeacherAndStudentWritePlan plan, ImportRequest request); }
