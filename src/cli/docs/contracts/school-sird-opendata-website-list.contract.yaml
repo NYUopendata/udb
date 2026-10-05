@@ -1,0 +1,94 @@
+schema: ipweb.contract.v1
+id: school.sird_opendata_website_list.import
+metadata:
+  version: 0.1.0
+  status: approved_gate_a_for_expected_lock
+  date: 2026-10-06
+source:
+  facts_ref: ../school/report-migration/sird-opendata-website-list/source-facts-2026-10-06.json
+  approval_ref: ../school/report-migration/sird-opendata-website-list/gate-a-proposal-2026-10-06.md
+  profiles:
+    HEDB: {first_sheet: 工作表1, year: '114', source_rows: 74, target_rows: 222, schools: 74}
+    TVEDB: {first_sheet: 工作表1, year: '114', source_rows: 73, target_rows: 219, schools: 73}
+  grain: source_school_year_times_physical_URL_column_order_no_semester_or_report_master
+  normalization: new_byte_copy_manifest_original_and_output_SHA_and_exact_bytes
+  paths: fully_qualified_distinct_original_output_manifest_no_symlinks_new_outputs
+  first_sheet_only: true
+  selected_cell_profile: text_and_numeric_General_no_formula_merged_or_styled_numeric
+  termination: first_all_physical_cells_blank_row_or_legacy_blank_column_exceeds_physical_count_cell_stop
+  classification: original_basename_case_sensitive_independent_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins_empty_default_ignore_parent_path
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: Effect_manifest_and_first_sheet_physical_cells_original_basename_classification
+    Validate: Pure_nonempty_unique_six_or_seven_headers_and_complete_physical_cells
+    ApplyBusinessRules: Effect_complete_all_source_row_unfiltered_university_lookups_and_URL_expansion_with_nonblocking_diagnostics
+    ShapeTarget: Pure_strict_year_conversion_after_all_lookups_preserve_expanded_order
+    PrepareWrite: Pure_twelve_plan_fields_local_preview_sequence_defaults_diagnostics
+    Commit: Effect_JSON_or_guarded_SQL_allocate_materialize_per_output_row_clock_one_bulk_commit
+    ProjectResult: Pure_counts_stage_traces_and_nonblocking_diagnostics
+behavior:
+  required_headers: [學年度, 學校代碼, 學校名稱, 課程資訊公開網址, 採購案件公告網址, 學校資訊公開網址]
+  optional_header: 採購案件公告網址2
+  complete_profile: all_required_and_optional_when_present_exactly_once_each_row_physical_cell_required_unknown_headers_rejected
+  text: dotnet_Trim_each_physical_value_no_URL_interior_normalization_or_scheme_repair
+  school_id: PadLeft_4_zero_after_Trim_never_truncate_long_ID
+  university_query:
+    source: SYS_B_UNIVERSITY
+    predicate: SQL_RIGHT_00_plus_CAST_UNIVERSITY_ID_AS_VARCHAR_4_equals_parameterized_padded_ID
+    filters: none_no_active_old_current
+    duplicate: first_result_not_QuerySingle_no_order_added
+    key: first_key_Trim_missing_to_empty_string
+    timing: every_source_row_before_any_year_conversion
+  URL_mapping: {課程資訊公開網址: COURSE, 採購案件公告網址: PURCHASE, 採購案件公告網址2: PURCHASE2, 學校資訊公開網址: IR}
+  order: source_row_then_physical_header_column_order
+  empty_URL: COURSE_PURCHASE_IR_to_dash_with_nonblocking_BlankUrl_diagnostic_PURCHASE2_keep_empty
+  year: strict_signed_Int32_no_positive_ROC_rule_after_all_workbook_lookups
+  repeat: append_every_expanded_row_no_dedup_update_or_source_merge
+  diagnostics: separate_outcome_Diagnostics_not_error_Issues
+  network_sidecar:
+    scope: DEFERRED_not_UI_equivalence
+    reason: approved_data_import_scope_preserves_originals_readonly
+    external_HTTP: NOT_RUN_no_requests
+    original_adjacent_problem_xlsx: NOT_WRITTEN_never_overwrite_existing
+    visible_outcome: exactly_one_URL_ACCESSIBILITY_NOT_EVALUATED_nonblocking_diagnostic_per_valid_workbook
+    checklist: explicit_deferred_scope_not_full_UI_equivalence
+persistence:
+  table: SIRD_OPENDATA_WEBSITE_LIST
+  ddl_ref: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_OPENDATA_WEBSITE_LIST.md
+  columns: [RPT_SEQ, OPENDATA_WEBSITE_KEY, OPENDATA_WEBSITE_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, CATEGORY, WEB_ADDRESS, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  integer_columns: [RPT_SEQ, OPENDATA_WEBSITE_SERIAL_KEY, YEAR, TRX_USER_SERIAL_KEY]
+  remaining_type: nvarchar_utf16_metadata_max_length_twice_declared_length
+  lengths: {OPENDATA_WEBSITE_KEY: 12, DATA_SOURCE: 12, UNIVERSITY_KEY: 12, CATEGORY: 25, WEB_ADDRESS: 250, HAVE_DATA: 1, ACTIVE: 1, TRX_DATE: 19, TRX_USER_KEY: 12}
+  nullable: []
+  primary_key: [RPT_SEQ]
+  offline_identity: false
+  formal_identity: NOT_VERIFIED
+  rpt_seq: SQL_decoded_allocated_business_key_minus_one_not_legacy_batch_autoincrement_equivalence
+  json: twelve_plan_fields_no_runtime_TRX_DATE_preview_local_RPT_SEQ_empty_business_key_new_output_only
+  defaults: {OPENDATA_WEBSITE_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  clock: {invocations: once_per_expanded_output_row_SQL_adapter_not_per_source_row_or_workbook, source: local_DateTime, format: "yyyy/MM/dd HH:mm:ss"}
+  guards: [explicit_mssql_nonpreview, exact13schema_nonidentity_singlePK_utf16_byte_lengths, current_SEQ_UPDLOCK_domain_and_long_capacity, persisted_business_key_integrity_and_RPT_SEQ_consistency_and_readiness, allocated_count_legal_unique_contiguous, full_DataTable_materialization, single_bulk_commit]
+  current_sequence: Int32_0_to_2147483647
+  batch_capacity: current_plus_expanded_count_at_most_2147483648_using_long
+  existing_keys: exactly12hex_numeric1_to2147483648_and_RPT_SEQ_equals_decoded_minus1
+  readiness: NOW_VALUE_at_least_max_decoded_target_business_key_no_repair
+  allocation: unchanged_shared_allocator_exact_contiguous_current_plus1_through_pluscount
+  terminal: legal_last_key000080000000_with_RPT_SEQ2147483647_shared_NOW_wraps_minus2147483648_next_import_rejects
+  transaction: one_workbook_SEQ_and_bulk_same_transaction_rollback_both
+approved_differences:
+  - Complete physical six or seven header profile rejects missing cells or unknown headers rather than ragged legacy expansion.
+  - Nonidentity offline target uses global hexkey-minus-one RPT_SEQ; not claimed equivalent to legacy batch autoincrement or verified formal identity.
+  - Sequence and bulk are in one transaction rather than separate legacy sequence persistence.
+  - Structured errors and separate nonblocking diagnostics replace swallowed exceptions and console-only messages.
+  - External URL accessibility and adjacent problem xlsx are deferred and explicitly visible; no full UI equivalence claim.
+acceptance:
+  references: synthetic_unfiltered147school_union_only_no_report_master_dependency
+  required: [original_NPOI_allcells_to_bytecopy_JSON12_SQL13_every_field, source_school_year_category_counts, two_rounds_each_profile_noreset, late_real_CHECK_each_profile_rollback_retry, per_output_row_clock, global_business_key_and_RPT_SEQ, schema_PK_refs_sentinel_pins_before_after, deferred_network_diagnostic_and_original_no_writes]
+  formal_schema: NOT_VERIFIED
+  formal_references: NOT_RUN
+  excluded: [earlier_deliveries, existing_problem_xlsx, HTTP_accessibility_and_problem_xlsx_generation, production_connection, deployment, push]
+delivery:
+  command: sird-opendata-website-list_import_file_manifest_target_output
+  normalizer: src/cli/tools/excel/normalize_sird_opendata_website_list.py
+  evidence: ../school/report-migration/sird-opendata-website-list/

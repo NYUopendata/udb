@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "contractVersion": "0.1.0",
+  "contractSha256": "25f7339003b0450d360c8098055553d61f300da977f53bb3c256980852b11421",
+  "status": "approved_locked",
+  "source": "approved Gate A explicit role and type declaration before compiling stub",
+  "pipelineType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListImporter",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListCell",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListSource",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListValidated",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListDiagnostic",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListRuled",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListTargetRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListShaped",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListOutcome",
+    "IPWeb.AccountingImport.Contracts.School.ISirdOpenDataWebsiteListPersistence",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListValidateStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListCommitStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListProjectResultStage",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListImporter",
+    "IPWeb.AccountingImport.Cli.Queries.ISirdOpenDataWebsiteListQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperSirdOpenDataWebsiteListQueryService",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdOpenDataWebsiteListDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdOpenDataWebsiteListDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonSirdOpenDataWebsiteListPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlSirdOpenDataWebsiteListPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.SirdOpenDataWebsiteListCommand"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "SirdOpenDataWebsiteListImporter",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "SirdOpenDataWebsiteListApplyBusinessRulesStage",
+      "ISirdOpenDataWebsiteListQueryService.GetUniversityKey"
+    ],
+    [
+      "SirdOpenDataWebsiteListCommitStage",
+      "ISirdOpenDataWebsiteListPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Semantic graph does not establish source or SQL parity, dynamic dispatch, formal identity or live reference correctness."
+  ]
+}
