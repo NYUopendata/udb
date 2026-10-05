@@ -1,0 +1,91 @@
+{
+  "source_read_only": true,
+  "profiles": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校1-2.技專-日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+      "sha256": "54d6a627bd685c6e7ff3ba3ccc80bd5f0056df80a768a7f8ae4fb94176d21b94",
+      "source_rows": 73,
+      "header_row": 1,
+      "classification_columns": {
+        "F": "DB1",
+        "G": "DB4",
+        "H": "DB5",
+        "I": "DB6",
+        "J": "DB7",
+        "K": "DB8",
+        "L": "D25",
+        "M": "D26",
+        "N": "D27",
+        "O": "D28",
+        "P": "D21",
+        "Q": "D29",
+        "R": "D30",
+        "S": "D31"
+      },
+      "physical_fee_rows": 285,
+      "first_row_classifications": 4,
+      "legacy_fixed_allocation": 400,
+      "data_source": "MOE",
+      "years": [
+        114
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校1-2.高教日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+      "sha256": "b4e1dc024ccacec130715b54e452544ffa7f0429d5b31693c00009bcd3896104",
+      "source_rows": 74,
+      "header_row": 1,
+      "classification_columns": {
+        "F": "DB1",
+        "G": "DB2",
+        "H": "DB3",
+        "I": "DB4",
+        "J": "DB5",
+        "K": "DB6",
+        "L": "DB7",
+        "M": "DB8",
+        "N": "D25",
+        "O": "D26",
+        "P": "D27",
+        "Q": "D28",
+        "R": "D21",
+        "S": "D29",
+        "T": "D30",
+        "U": "D31"
+      },
+      "physical_fee_rows": 1184,
+      "first_row_classifications": 16,
+      "legacy_fixed_allocation": 1600,
+      "data_source": "HEDB",
+      "years": [
+        114
+      ]
+    }
+  ],
+  "classification_map": {
+    "日間學制學士班學雜費收費基準醫學系": "DB1",
+    "日間學制學士班學雜費收費基準牙醫學系": "DB2",
+    "日間學制學士班學雜費收費基準醫學院": "DB3",
+    "日間學制學士班學雜費收費基準工學院": "DB4",
+    "日間學制學士班學雜費收費基準理農學院": "DB5",
+    "日間學制學士班學雜費收費基準商學院": "DB6",
+    "日間學制學士班學雜費收費基準文法學院": "DB7",
+    "日間學制學士班學雜費收費基準其他": "DB8",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)工業類": "D21",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)商管類": "D22",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)醫護類": "D23",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)其他": "D24",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)護理類": "D25",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)衛生類": "D26",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)家事類": "D27",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)商業類": "D28",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)農業與食品類": "D29",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)餐旅類": "D30",
+    "日間學制副學士班學雜費收費基準(五專後2年、二專)藝術與設計類": "D31"
+  },
+  "reviewed_numeric_formats": {
+    "0": "General",
+    "49": "Text",
+    "3": "integer only; source observed HEDB A2:A75 YEAR=114; invariant N0; fractional rejected; root approved 2026-10-05"
+  }
+}

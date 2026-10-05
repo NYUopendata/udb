@@ -2,7 +2,7 @@
 
 ## 責任與目錄
 
-- `excel/`：原始 Excel 讀取與正規化。只有 `normalize_excel.py` 一個命令入口及其共用模組；不依賴驗收工具。
+- `excel/`：原始 Excel 讀取與正規化。`normalize_excel.py` 共用引擎與校1-2專屬 byte-copy adapter `normalize_moe_tuition_fee_standard.py`；不依賴驗收工具。
 - `acceptance/`：`verify_*_mssql_acceptance.py`、`bootstrap_acceptance_db.py`、`snapshot_student_references.py` 與 `acceptance_db/`。負責獨立比對、驗收資料庫 SQL 建置及正式對照資料的唯讀快照；不依賴正規化實作。
 - `render_report_migration.py`：表冊遷移進度投影，不屬於 Excel 前處理或驗收。
 
@@ -13,6 +13,10 @@
 `excel/workbook_normalization/` 是共用的工作簿正規化引擎，不隸屬單一業務領域。公開入口只有 `main`；共用讀取及轉換邏輯只有一份。
 
 `normalize_excel.py` 依 `--config` JSON 的 `schema` 選擇契約，目前支援 `ipweb.accounting.normalization-config.v1` 與 `ipweb.student.normalization-config.v1`，保留兩者既有產物 schema。未知、缺少或格式錯誤的 schema 必須拒絕，不推測領域、不輸出產物。表冊格式由 JSON mappings 描述；特殊轉換由共用引擎實作並由設定明確啟用。
+
+## 校1-2 實體儲存格保真
+
+平面來源直接使用 `python3 src/cli/tools/excel/normalize_moe_tuition_fee_standard.py source.xlsx output.xlsx manifest.json`。此 adapter 不經矩陣補空，保留技專來源缺席與實體空白儲存格的差異；output/manifest 必須是新路徑，原件唯讀。匯入時由專屬 CLI 核對 byte-copy 與雙 SHA。
 
 ## 執行入口
 

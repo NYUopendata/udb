@@ -1,0 +1,73 @@
+schema: ipweb.contract.v1
+id: school.moe_tuition_fee_standard.import
+metadata:
+  version: 0.1.0
+  status: approved_for_implementation
+source:
+  facts_ref: ../school/report-migration/moe-tuition-fee-standard/source-facts.json
+  profiles: [114_HEDB_flat, 114_MOE_technical_flat]
+  year: source_Int32_no_positive_only_restriction
+  worksheet: first_or_explicit_name
+  header: physical_row_1_exact_trimmed_legacy_names
+  normalization: byte_copy_with_original_path_and_both_sha256_manifest_no_cell_materialization
+  unsupported: multirow_headers_merged_cells_formulas_unreviewed_numeric_formats
+  readonly: original_and_normalized_never_overwrite
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: verify_manifest_hashes_and_identical_copy_read_physical_cells_materialize_shared_lookup_results_and_single_injected_clock
+    Validate: require_year_school_code_unique_headers_and_at_least_one_known_classification
+    ApplyBusinessRules: trim_like_legacy_Int32_year_materialized_lookup_source_order_classification_mapping
+    ShapeTarget: expand_only_present_classification_cells_preserve_order_and_duplicates_no_lookup_parse_or_IO
+    PrepareWrite: pure_create_13_field_PlanRows_materialized_audit_timestamp_defaults_placeholder_sequence
+    Commit: one_persistence_port_JSON_or_transactional_SQL
+    ProjectResult: summary_issues_traces
+behavior:
+  classification_map_ref: ../school/report-migration/moe-tuition-fee-standard/source-facts.json#/classification_map
+  classification_count: 19
+  physical_cells: absent_cell_emits_no_classification_explicit_blank_emits_empty_string
+  legacy_blank_break: stop_row_cell_iteration_when_blank_cell_zero_based_column_exceeds_physical_cell_count
+  termination: stop_at_first_physical_row_with_all_blank_cells
+  fee: trimmed_display_text_not_numeric_no_range_aggregation_no_NULL_literal_conversion
+  unicode: NBSP_to_ASCII_space_only_other_decodable_characters_preserved_no_normalization
+  data_source: full_original_path_case_sensitive_independent_matches_in_order_高教_HEDB_技專_TVEDB_統計處_STAT_教育部_MOE_last_match_wins_empty_if_none
+  lookup: shared.university_lookup_v3_source_master_active_nonold_no_CURRENT_requirement
+  missing_lookup: empty_string_key_as_legacy
+  unavailable_or_ambiguous_lookup: fail_stop_zero_commit
+  repeat: append_all_rows_no_dedup_or_update
+persistence:
+  table: MOE_TUITION_FEE_STANDARD
+  ddl_evidence: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_TUITION_FEE_STANDARD.md
+  columns: [RPT_SEQ, TUITION_FEE_STANDARD_KEY, TUITION_FEE_STANDARD_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, CLASSIFICATION, FEE, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  plan_row: Contracts.School.MoeTuitionFeeStandardPlanRow_persistence_maps_to_infrastructure_DataModel
+  datamodel: IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeTuitionFeeStandardDataModel
+  fee_nullable: true
+  varchar_codepage: 950
+  encoding: CLI_preserves_compatibility_characters_SQL_existing_conversion_accepted_no_global_bestfit
+  defaults: {TUITION_FEE_STANDARD_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  trx_date: yyyy/MM/dd_HH:mm:ss_single_materialized_local_clock
+  clock_difference: legacy_calls_clock_per_output_row_new_batch_uses_one_injected_ReadSource_timestamp
+  allocation: existing_SEQ_RPT_GetsysKey_actual_emitted_rows_in_same_transaction_as_bulk
+  legacy_allocation_difference: fixed_100_times_first_row_classification_count_not_preserved_because_not_actual_emitted_count
+  rpt_seq: database_owned_identity_only_verified_in_isolated_fixture_formal_identity_unknown_fail_guard_if_not_identity
+  rollback: rows_and_SEQ_RPT_unchanged_identity_gaps_allowed
+  json: no_database_writes_new_output_only_dry_run_preview
+acceptance:
+  mode: offline_isolated_loopback_SQL_only_no_formal_connections
+  references: simulated_active_nonold_source_masters_including_no_state_and_reorganized_cases_not_formal_snapshot
+  schema: historical_ERD_13_columns_nullable_FEE_fixture_identity_explicit_no_formal_identity_claim
+  required: [two_profiles_source_JSON_SQL_every_field_and_numeric_checksum, two_runs_no_reset, each_profile_real_bulk_failure_rollback_and_retry, original_and_normalized_hash_unchanged]
+exclusions: [school11, other_school_reports, source_edits, formal_schema_changes, production_release, push]
+delivery:
+  command: moe-tuition-fee-standard_import_--file_--manifest_--sheet_optional_--target_json_or_mssql_--output_for_json
+  normalization_tool: src/cli/tools/excel/normalize_moe_tuition_fee_standard.py
+  normalization_arguments: source_output_manifest
+  manifest_schema: ipweb.school.moe-tuition-fee-standard.source-manifest.v1
+  manifest_fields: [schema, sourcePath, sourceSha256, outputPath, outputSha256]
+  path_policy: fully_qualified_paths_original_never_modified_output_and_manifest_new_files_only_symlink_rejected
+  normalization_steps: reject_existing_destinations_then_byte_copy_original_and_write_both_hashes_no_reformatting
+  import_guard: schema_paths_both_hashes_and_byte_identical_original_normalized_required
+approved_difference_candidates:
+  - Duplicate headers and missing required header or all classification headers fail before commit instead of legacy incidental matching.
+  - Formulas, merged cells and unreviewed numeric display formats fail closed instead of relying on ambient Excel display formatting.
+  - Invalid source or reference failures return structured errors instead of legacy swallowed exceptions.

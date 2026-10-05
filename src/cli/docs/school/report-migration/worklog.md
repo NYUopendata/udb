@@ -1,5 +1,7 @@
 # School Report Migration Worklog
 
+校1-2已由誤置的research分支移回school，見[目前交接](handoff-2026-10-05-school12.md)；原驗收證據保留，未push。
+
 最新結果：[2026-10-05校1-1隔離驗收完成](school11-acceptance-2026-10-05.md)。契約0.6、完整.NET 1589 passed／1 skipped、Python322 passed；兩來源各兩輪與各自bulk失敗回滾／retry PASS。離線作業，禁止正式DB連線。
 
 
@@ -69,3 +71,7 @@ Document metadata:
 
 1. 後續若再開 school / 課程網 slice，可直接重用校17的 checklist、review packet、schema guard 與 MSSQL verifier pattern。
 2. 後續若要升級 school17 Tier A direct source-to-DB acceptance，需使用 `src/cli/tools/bootstrap_acceptance_db.py` 產生的 SQL bundle 初始化 container，再以 mounted raw source 直接重跑 MSSQL import 與 verifier。
+
+## 2026-10-05 校1-2
+
+於refactor/research完成高教與技專兩來源校1-2 migration；Gate A契約/Expected由root核定，Gate B 53.NET+5Python有效assertion RED後fill，Gate C fresh Roslyn/測試通過，Gate D專屬loopback環境先核guard，Gate E兩JSON/雙輪/各自rollback及retry通過。進度限114兩平面原件與模擬reference的離線驗收，不代表正式匯入。詳 [驗收紀錄](moe-tuition-fee-standard/acceptance-2026-10-05.md) 與 [交接](handoff-2026-10-05-school12.md)。

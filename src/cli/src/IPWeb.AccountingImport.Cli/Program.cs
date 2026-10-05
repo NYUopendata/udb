@@ -1,6 +1,8 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == "school-fees-charges-standards"
+return args.Length > 0 && args[0] == MoeTuitionFeeStandardCommand.Name
+    ? MoeTuitionFeeStandardCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "school-fees-charges-standards"
     ? SchoolFeesCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)

@@ -1,19 +1,23 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.5.0
+version: 1.6.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_1_2
+  ordered_next: school_2
   inherited_sop: 1.19.0
   reviewed_sop: 1.20.0
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: school11-acceptance-2026-10-05.md
+  active_slice_review: moe-tuition-fee-standard/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.6.0
+    date: 2026-10-05
+    change_set: [school12_relocated_from_research, school12_offline_acceptance_recorded]
+    status_delta: school12_CLI_DONE_next_school2
   - version: 1.5.0
     date: 2026-10-05
     change_set: [school11_nbsp_source_preservation, school11_isolated_replay_rollback_acceptance]
@@ -89,14 +93,31 @@ slices:
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_1_2
     sheet: 校1-2
-    title: '校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計 (111學年度起)'
+    title: 學費、雜費收費基準-以學院統計
     legacy_form: FrmMoeTuitionFeeStandard.cs
     target_tables: [MOE_TUITION_FEE_STANDARD]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
-    inventory_reference: inventory-2026-10-03.json
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    academic_years: [114]
+    profiles:
+      HEDB: {source_rows: 74, target_rows_per_import: 1184}
+      MOE_technical: {source_rows: 73, target_rows_per_import: 285}
+    worktree: /home/cys/core/projects/udb-school
+    branch: refactor/school
+    evidence_state: direct_original_to_json_and_isolated_sql_verified
+    acceptance_evidence:
+      container: udb-acceptance-school12-20261005
+      endpoint: 127.0.0.1:14365
+      database: IPWEB_SCHOOL12_20261005
+      source_facts: moe-tuition-fee-standard/source-facts.json
+      acceptance: moe-tuition-fee-standard/acceptance-2026-10-05.md
+      archive_manifest: moe-tuition-fee-standard/evidence/manifest.json
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_2
     sheet: 校2
     title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'

@@ -1,6 +1,8 @@
 # School Report Migration Handoff
 
-目前交接：[2026-10-05 校1-1驗收完成](school11-acceptance-2026-10-05.md)。校1-1為CLI_DONE（限定真來源、隔離庫與synthetic reference）；NBSP轉空白，CLI保留相容字、SQL沿用既有轉換。2JSON／雙輪／兩profile各回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。正式schema/reference未驗。下一張為校1-2，本次未開始。以下為2026-05校17歷史交接，舊分支／mount／完成狀態不可直接沿用。
+校1-2已由誤置的research分支移回school，見[目前交接](handoff-2026-10-05-school12.md)；原驗收證據保留，未push。
+
+目前交接：[2026-10-05 校1-1驗收完成](school11-acceptance-2026-10-05.md)。校1-1為CLI_DONE（限定真來源、隔離庫與synthetic reference）；NBSP轉空白，CLI保留相容字、SQL沿用既有轉換。2JSON／雙輪／兩profile各回滾及retry均PASS，最終9057業務列＋1sentinel、SEQ9057。正式schema/reference未驗。校1-2亦已完成，下一張為校2。以下為2026-05校17歷史交接，舊分支／mount／完成狀態不可直接沿用。
 
 Document metadata:
 - Version: 0.6.0
@@ -19,6 +21,10 @@ Document metadata:
   - 0.1.0 / 2026-05-19: Recorded the separate branch/worktree handoff for student report migration.
 
 ## Current State
+
+2026-10-05現行校1-2交接：[handoff-2026-10-05-school12.md](handoff-2026-10-05-school12.md)。下列校17工作樹與驗收資訊為歷史紀錄，不作為校1-2接續環境。
+
+## Historical School17 State
 
 School migration 已從乾淨的 `github1/master` 建立獨立工作樹。分支名稱仍保留最初的 `migration/student-report-migration` 歷史名稱，但本 packet 的文件分類與內容歸屬為 school / 課程網。
 
