@@ -37,3 +37,7 @@ Legacy form、file mapping、domain `ResearchProject` 與 plan-work 高教／技
 本 worktree 為 SOP 1.19.0；另已讀會計分支 1.20.0，採其 identity 修正守則：RPT_SEQ 若為 DB identity，應由 DB 產生，不得從 SYS_SEQ 業務 key 反算。現有 ERD DDL 未列 IDENTITY，須在 schema gate 列出離線 overlay 假設，不冒稱正式 metadata。沒有把會計分支 merge 或 cherry-pick 進來。
 
 三類工作共用主機，研究驗收必須使用專屬 DB／輸出，建立前先協調。歷史 SQL 含 DELETE／UPDATE，仅作唯讀證據，未執行。來源 `/home/cys/external/plan-work` 唯讀；`.venv` 與 `~$` 鎖檔排除。
+
+## 最新研6進度（2026-10-05）
+
+上表研6的先前CLI_PENDING由本節及YAML研6entry更新：Contract1.0.0完整鎖版、骨架有效RED、Expected/Observed與root架構審查、全17來源596列／輪離線驗收皆完成。模擬完整cohort每輪另補371列，主967／從3868；兩輪不重設、從表真CHECK失敗使兩表rollback、retry通過，最終主2011／從8041。正式schema/reference未驗證；本輪尚待root scoped commit，未push。詳見[研6驗收](spin-out/acceptance.md)、[root獨立複核](spin-out/root-acceptance-review.md)、[交接](spin-out/handoff.md)。其餘表冊原狀態／未決項保留。

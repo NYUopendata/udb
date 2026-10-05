@@ -1,0 +1,9 @@
+# 研6遷移守則補充
+
+- 主從交易驗收應把失敗注入從表，檢查主bulk確實曾執行、兩表全欄回復及成功retry；不能只在第一表失敗就宣稱主從原子性。
+- Legacy使用source-independent固定年度補零時，cohort為真實業務依賴。來源有值的學校聯集不能證明正式完整校群；模擬cohort需加入缺校與join邊界，並單獨標示source列與補零列。
+- 讀入已核定的原來源路徑須沿資料模型送到persistence，不可只用File.Exists推論不碰原來源；來源可在read後消失，仍須拒絕同絕對路徑。JSON驗收前後直接核DB快照不變。
+- 原始numeric cell只接受Contract聲明的格式；百分比等built-in格式可能改變legacy展示值，不能因XML為數字而無條件接受。
+- Bootstrap renderer能產出小寫target manifest不代表operation接受；跨工具metadata名稱政策須先核。模擬token亦須符合實際reference欄寬；生成fixture不享有schema例外。
+- Bootstrap seed交易失敗後保留receipt及新container，唯讀證明所有表空，重審精確修正SQL後只復原本輪目標；不可為了重跑清空其他庫或已完成匯入。
+- SQL驗收失敗須鎖定預期錯誤code／constraint與stage停止位置；schema負向每案復原並比完整sys.columns；保存before/failed/cleanup而非僅boolean。

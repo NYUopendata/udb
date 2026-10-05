@@ -1358,3 +1358,7 @@ Source program名稱保留於Rules、fixed-code target對應歸Shape；原numeri
 - [校務評鑑匯入敘事](narratives/institutional-evaluation.md)：驗收條件連結。
 - [校務評鑑測試設計](../evaluation-institutional-evaluation/test-design.md)：驗證範圍與操作程序。
 - [本次技專第二週期 evidence](../../../../core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/README.md)：來源、差異、G1 Docker MSSQL、第一次 G2 安全停止、View 部署及其後 G2 新連線驗收的完整紀錄。
+
+## 2026-10-05 research.spin_out 1.0.0
+
+Root-reviewed contract locks all 17 source profiles, active legacy full-cohort lookup, fixed 113 zero fill, seven Seed stages, main 14 / employee 9 ERD columns with trx_user, atomic parent-child persistence, warnings and explicit simulated-reference/identity overlay. Formal metadata and cohort remain NOT_VERIFIED. See research/report-migration/spin-out/root-contract-review.md.

@@ -1,0 +1,1111 @@
+schema: ipweb.contract.v1
+id: research.spin_out
+metadata:
+  version: 1.0.0
+  status: root_reviewed_locked_for_skeleton
+  narrative: review.md
+  bdd: business.feature.md
+  lock_review: root-contract-review.md
+  candidate_sha256: b64fd792e79224b7fe263ae648d2680881f158eabdad7474da5e13a0afdf69c4
+scope:
+  report: research-6
+  category: 1
+  command: spin-out
+  tables:
+  - sird_spin_out_and_cooperative_info
+  - sird_spin_out_and_cooperative_employees
+  excluded:
+  - research-7
+  - formal_database_access
+  - other_slice_changes
+  - kernel_changes
+  - source_mutation
+  - push
+source:
+  input: shared_normalized_workbook_and_verified_manifest
+  profiles:
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: cb05dddb377ccfcedbb046dd3b78c7c64192e1145f2f8d23bb138f172460157f
+    sheet: 工作表1
+    rows: 9
+    years:
+    - '111'
+    codes:
+    - '0025'
+    - '0033'
+    - '1018'
+    - '1026'
+    - '1034'
+    - '1037'
+    - '1041'
+    - '1060'
+    - '1084'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 90
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/研究類/技專-研6.學校衍生企業-以「校」統計.xlsx
+    sha256: f67ba678ac13e01c57b5f9eb0b2458862d38b28a7826d736dc0d3913aa941275
+    sheet: 工作表1
+    rows: 9
+    years:
+    - '111'
+    codes:
+    - '0025'
+    - '0033'
+    - '1018'
+    - '1026'
+    - '1034'
+    - '1037'
+    - '1041'
+    - '1060'
+    - '1084'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 90
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: cb05dddb377ccfcedbb046dd3b78c7c64192e1145f2f8d23bb138f172460157f
+    sheet: 工作表1
+    rows: 9
+    years:
+    - '111'
+    codes:
+    - '0025'
+    - '0033'
+    - '1018'
+    - '1026'
+    - '1034'
+    - '1037'
+    - '1041'
+    - '1060'
+    - '1084'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 90
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: bb499eaeaa21992de6b1744a5d9f2d31bf839854da162f771fed8452ce0a14d1
+    sheet: 工作表1
+    rows: 18
+    years:
+    - '111'
+    codes:
+    - '0002'
+    - '0003'
+    - '0005'
+    - '0006'
+    - '0007'
+    - 0008
+    - 0009
+    - '0013'
+    - '0036'
+    - '1001'
+    - '1002'
+    - '1004'
+    - '1005'
+    - '1007'
+    - '1008'
+    - '1009'
+    - '1028'
+    - '1033'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 54
+      n:General: 126
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/研究類/高教-研6.學校衍生企業-以「校」統計.xlsx
+    sha256: 9050cf160a278b0b658f57335310f7a50056df8e563549f332511c13eacd5a56
+    sheet: 工作表1
+    rows: 18
+    years:
+    - '111'
+    codes:
+    - '0002'
+    - '0003'
+    - '0005'
+    - '0006'
+    - '0007'
+    - 0008
+    - 0009
+    - '0013'
+    - '0036'
+    - '1001'
+    - '1002'
+    - '1004'
+    - '1005'
+    - '1007'
+    - '1008'
+    - '1009'
+    - '1028'
+    - '1033'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 54
+      n:General: 126
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/研究類/研6.高教學校衍生企業-以「校」統計.xlsx
+    sha256: a37bb18f1ef1c65375781a4eb7b4633a7e303bb08a273bca80647cbc92b92687
+    sheet: 工作表2
+    rows: 18
+    years:
+    - '111'
+    codes:
+    - '0002'
+    - '0003'
+    - '0005'
+    - '0006'
+    - '0007'
+    - 0008
+    - 0009
+    - '0013'
+    - '0036'
+    - '1001'
+    - '1002'
+    - '1004'
+    - '1005'
+    - '1007'
+    - '1008'
+    - '1009'
+    - '1028'
+    - '1033'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 54
+      n:General: 126
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: ed0fffd569838145598670c791dbd90bb57c5b76c72f8ba79ce759a5244dcb9a
+    sheet: 工作表2
+    rows: 75
+    years:
+    - '112'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1077'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 281
+      n:@: 469
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 33d8bceb3debc7693fda829b4fd6437160a82f3b54ea87dcb9f1b7a0ed74f19a
+    sheet: 工作表2
+    rows: 75
+    years:
+    - '112'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1077'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 281
+      n:@: 469
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 4da0eb21dd3d0259c3c41baaa287d013bdf6489b053ec54c828e0038c099271d
+    sheet: 工作表1
+    rows: 75
+    years:
+    - '112'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1077'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 281
+      n:@: 469
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 33f0b6ceabab079f64a6b7b7694d5b141c57e5c28fb42b416f7a3814fa954145
+    sheet: 工作表2
+    rows: 15
+    years:
+    - '112'
+    codes:
+    - '0002'
+    - '0003'
+    - '0004'
+    - '0005'
+    - '0007'
+    - 0008
+    - '0013'
+    - '0015'
+    - 0018
+    - '1004'
+    - '1007'
+    - '1009'
+    - '1028'
+    - '1029'
+    - '1033'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 45
+      n:General: 105
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 5839b81bf39bb12a631f7f6b5833d60bd7e02a905e4e950895ea81b44c736f2b
+    sheet: 工作表1
+    rows: 15
+    years:
+    - '112'
+    codes:
+    - '0002'
+    - '0003'
+    - '0004'
+    - '0005'
+    - '0007'
+    - 0008
+    - '0013'
+    - '0015'
+    - 0018
+    - '1004'
+    - '1007'
+    - '1009'
+    - '1028'
+    - '1029'
+    - '1033'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 45
+      n:General: 105
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 41cd2827650bccc4b1bb03825c7af357cc68fb758fb8b1543261493027a1967a
+    sheet: 工作表1
+    rows: 74
+    years:
+    - '113'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 257
+      n:@: 483
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 04637d42b38250da69d5ccc0d94f1561c7725048019355d36a564aaeced0845f
+    sheet: 工作表1
+    rows: 73
+    years:
+    - '113'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 261
+      n:@: 469
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: b9cf55c39d7c34ed06429f36f8d77c9b6b15d6cf28182a429e01ee430b15db34
+    sheet: 工作表2
+    rows: 74
+    years:
+    - '113'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 264
+      n:@: 476
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: 573da47c8a202119f150ed3759fa10c1212dfd347a6eeffdc2d1f74ff5c23faa
+    sheet: 工作表1
+    rows: 13
+    years:
+    - '113'
+    codes:
+    - '0002'
+    - '0003'
+    - '0005'
+    - '0007'
+    - '0012'
+    - '0013'
+    - '0015'
+    - '0031'
+    - '1007'
+    - '1009'
+    - '1019'
+    - '1028'
+    - '1029'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 39
+      n:General: 91
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: b16525ec873b3fb9bad7a5497e4a6c1428644242ceef5971f5740ce57321a28e
+    sheet: 工作表2
+    rows: 13
+    years:
+    - '113'
+    codes:
+    - '0002'
+    - '0003'
+    - '0005'
+    - '0007'
+    - '0012'
+    - '0013'
+    - '0015'
+    - '0031'
+    - '1007'
+    - '1009'
+    - '1019'
+    - '1028'
+    - '1029'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:@: 39
+      n:General: 91
+    duplicates: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/研究類/研6.教育部學校衍生企業-以「校」統計.xlsx
+    sha256: bb35d7014e43dec48d9853e3dfe8f1d9f42a302035f56f1da07babd3e58cd991
+    sheet: 工作表1
+    rows: 13
+    years:
+    - '113'
+    codes:
+    - '0002'
+    - '0003'
+    - '0005'
+    - '0007'
+    - '0012'
+    - '0013'
+    - '0015'
+    - '0031'
+    - '1007'
+    - '1009'
+    - '1019'
+    - '1028'
+    - '1029'
+    blank_investment: []
+    unsupported: []
+    max_money_scale: 0
+    cell_types:
+      s:General: 39
+      n:General: 91
+    duplicates: []
+  headers:
+  - 年度
+  - 學校代碼
+  - 學校名稱
+  - 衍生企業數
+  - 衍生企業資本額組成之學校資源投入總金額
+  - 衍生企業回饋學校之總金額
+  - 專任教師兼職
+  - 專任教師借調
+  - 在學學生
+  - 畢業學生
+  header_mapping: ten_unique_exact_trimmed_names
+  read_policy: first_physical_blank_row_terminates_preserve_source_order_and_duplicates
+  unsupported_cells:
+  - formula
+  - error
+  - boolean
+  - date
+  - merged
+  numeric: original_numeric_exact_decimal_invariant_no_rounding_identifiers_text_preserve_zeros
+  provenance: original_and_normalized_SHA256_and_original_cells_compare_before_any_query
+  data_source: legacy_ordered_regex_on_original_full_path_MOE_HEDB_TVEDB_STAT_ACCOUNTING_default_MOE
+  data_source_priority:
+  - regex: 教.*育.*部
+    value: MOE
+  - regex: 高.*教
+    value: HEDB
+  - regex: 技.*專
+    value: TVEDB
+  - regex: 統.*計.*處
+    value: STAT
+  - regex: 會.*計.*處
+    value: ACCOUNTING
+  data_source_evaluation: last_matching_regex_on_original_full_path_wins_default_MOE
+  rejection_timing:
+    provenance_and_unsupported: ReadSource_before_query
+    header_and_width: Validate_after_snapshot_read_before_any_write
+architecture:
+  executor: Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor
+  definition: TrackedPipelineDefinition
+  stages:
+  - role: ReadSource
+    input: ImportRequest
+    output: SpinOutSource
+    responsibilities:
+    - verify_provenance
+    - read_original_and_normalized_cells
+    - materialize_entire_readonly_university_snapshot
+  - role: Validate
+    input: SpinOutSource
+    output: SpinOutValidated
+    responsibilities:
+    - unique_headers
+    - ten_column_row_shape
+    - reject_out_of_scope_category2_blank_investment
+  - role: ApplyBusinessRules
+    input: SpinOutValidated
+    output: SpinOutRuled
+    responsibilities:
+    - parse_year_counts_money
+    - resolve_active_snapshot_FirstOrDefault
+    - append_missing_cohort_fixed113_zero_records
+    - collect_warnings
+  - role: ShapeTarget
+    input: SpinOutRuled
+    output: SpinOutShaped
+    responsibilities:
+    - one_parent_four_ordered_children
+    - deterministic_id
+  - role: PrepareWrite
+    input: SpinOutShaped
+    output: SpinOutWritePlan
+    responsibilities:
+    - exact_14_and_9_column_models
+    - precision_and_capacity_guards
+    - one_clock_per_batch
+  - role: Commit
+    input: SpinOutWritePlan
+    output: SpinOutCommitResult
+    responsibilities:
+    - invoke_only_persistence_port
+  - role: ProjectResult
+    input: SpinOutCommitResult
+    output: SpinOutOutcome
+    responsibilities:
+    - summary_trace_warnings
+  query: new_slice_ISpinOutUniversityQueryService_LoadSnapshot_Dapper_preserves_legacy_SQL_all_joins_ACTIVE_only_orderby_UNIVERSITY_ID
+  persistence: ISpinOutPersistence_JSON_or_SQL
+  models: readonly_source_rows_immutable_business_entities_shaped_parent_child_exact_lowercase_persistence_records
+  forbidden:
+  - DB_access_in_pure_stages
+  - second_executor
+  - eighth_stage
+  - business_logic_in_command
+business:
+  school_lookup: trim_source_ID_padleft4_exact_first_match_in_snapshot_including_old_and_nonCURRENT
+  cohort: HEDB_EducationSystem_not_技專校院_including_null_other_datasource_only_技專校院
+  zero_fill: iterate_snapshot_order_skip_when_ANY_current_report_row_UniversityId_matches_append_one_missing_school_then_next_duplicate_skips
+  zero_year: 113
+  source_year: unsigned_digits_Int32
+  counts: legacy_Int32_TryParse_failure_zero_with_located_warning_negative_preserved_with_warning
+  money: legacy_decimal_parse_numeric_grammar_negative_preserved_with_warning_no_rounding
+  money_schema: decimal15_2_max_abs_9999999999999_99_excess_nonzero_scale_reject_before_write
+  id: '{year}-MOE-r6-{resolved_UniversityId}-1'
+  category: source_investment_nonempty_required_no_category2_in_research6
+  employees:
+  - part-time
+  - secondment
+  - undergraduate
+  - graduate
+  serial_number: 1
+  unknown_school: fail_with_source_location_entire_batch_no_writes_due_required_university_key_schema
+  ambiguous_school: preserve_legacy_FirstOrDefault_do_not_add_nonold_or_CURRENT_filters
+warnings:
+  codes:
+  - InvalidCountZeroed
+  - NegativeCount
+  - NegativeMoney
+  location: source_row_field_school_year_or_zero_fill_school_origin
+  lifetime: per_import_immutable_preserved_on_later_failure
+  fields:
+    InvalidCountZeroed:
+    - 衍生企業數
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    NegativeCount:
+    - 衍生企業數
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    NegativeMoney:
+    - 衍生企業資本額組成之學校資源投入總金額
+    - 衍生企業回饋學校之總金額
+  granularity: one_code_per_offending_cell_with_original_source_row_field_year_school_raw_value;
+    generated_zero_rows_never_warn
+  failure: capture_each_collected_warning_in_per_import_state_before_possible_later_parse_schema_commit_failure
+persistence:
+  schema_sources:
+  - Docs/ERD/HEIP_114_PRODUCTION/tables/sird_spin_out_and_cooperative_info.md
+  - Docs/ERD/HEIP_114_PRODUCTION/tables/sird_spin_out_and_cooperative_employees.md
+  schema_conflict: both_ERD_trx_user_vs_legacy_TRX_USER_KEY_root_reviewed_ERD_trx_user_with_Robot_value
+  fixed:
+    active: N
+    trx_user: Robot
+    trx_user_serial_key: 1
+  audit: varchar19_yyyy/MM/dd_HH:mm:ss_batch_clock
+  mode: append_no_deduplication_no_delete
+  business_sequence: none_SYS_SEQ_unmodified
+  identity: both_DB_owned_guard_no_KeepIdentity_independent_seeds
+  atomicity: single_transaction_parent_bulk_then_child_bulk_fail_second_rolls_back_both
+  json: new_artifact_object_with_main_and_employees_arrays
+  dry_run: no_writes_MSSQL_conflict_before_source_query_adapter_construction
+  main_columns:
+  - name: rpt_seq
+    sql_type: int
+    nullable: false
+  - name: serial_number
+    sql_type: int
+    nullable: false
+  - name: year
+    sql_type: int
+    nullable: false
+  - name: id
+    sql_type: varchar
+    nullable: false
+    length: 20
+  - name: data_source
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: university_key
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: category
+    sql_type: int
+    nullable: false
+  - name: count
+    sql_type: int
+    nullable: false
+  - name: investment
+    sql_type: decimal
+    nullable: false
+    precision: 15
+    scale: 2
+  - name: feedback_fund
+    sql_type: decimal
+    nullable: false
+    precision: 15
+    scale: 2
+  - name: active
+    sql_type: varchar
+    nullable: false
+    length: 1
+  - name: trx_date
+    sql_type: varchar
+    nullable: false
+    length: 19
+  - name: trx_user
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: trx_user_serial_key
+    sql_type: int
+    nullable: false
+  employee_columns:
+  - name: rpt_seq
+    sql_type: int
+    nullable: false
+  - name: serial_number
+    sql_type: int
+    nullable: false
+  - name: info_id
+    sql_type: varchar
+    nullable: false
+    length: 25
+  - name: employees
+    sql_type: varchar
+    nullable: false
+    length: 15
+  - name: count
+    sql_type: int
+    nullable: false
+  - name: active
+    sql_type: varchar
+    nullable: false
+    length: 1
+  - name: trx_date
+    sql_type: varchar
+    nullable: false
+    length: 19
+  - name: trx_user
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: trx_user_serial_key
+    sql_type: int
+    nullable: false
+  json_safety:
+  - absolute_output_path_must_differ_from_original_normalized_manifest
+  - reject_existing_file_directory_or_symlink_before_query_and_at_commit
+  - FileMode_CreateNew_atomic_collision_guard_no_overwrite
+  - artifact_contains_both_arrays_and_preserves_exact_property_names_decimal_values
+offline_acceptance:
+  overlay: ROOT_REVIEWED_NOT_FORMAL_identity_parent101_step3_child1001_step7_Chinese_Taiwan_Stroke_CI_AS
+  reference: ROOT_REVIEWED_explicit_source_union_active_roster_fixture_plus_missing_school_per_education_system_old_and_nonCURRENT_sentinels_no_claim_of_formal_cohort
+  formal_reference: NOT_RUN
+  formal_schema: NOT_VERIFIED
+  all17_sources: two_rounds_without_reset_each_source_row_plus_simulated_missing_cohort_compare_all_fields_count_money_counts_sums
+  rollback: CHECK_failure_in_child_after_parent_bulk_both_tables_exact_old_rows_unchanged_SYS_SEQ_unmodified_retry_pass
+  evidence: independent_original_Excel_reader_and_snapshot_oracle_JSON_and_SQL

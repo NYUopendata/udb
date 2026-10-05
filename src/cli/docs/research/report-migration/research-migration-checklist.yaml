@@ -1,6 +1,6 @@
 schema: ipweb.research.migration-board.v1
 version: 0.6.0
-status: research_1_committed_research_4_and_5_two_profiles_offline_accepted
+status: research_6_all_17_profiles_offline_accepted
 branch: refactor/research
 base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
 source_root: /home/cys/external/plan-work
@@ -19,7 +19,7 @@ counts:
   unique_workbook_sha256: 131
   individual_report_workbooks: 108
   combined_workbooks: 26
-  completed_migrations: 3
+  completed_migrations: 4
 next_slice: research-2
 gates:
   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
@@ -140,14 +140,35 @@ reports:
   - id: research-6
     registry_id: report-7ce865c230f69eb4
     title: 研6.學校衍生企業
-    status: INVENTORIED_CLI_PENDING
+    status: ALL_17_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
     source_profiles: [HEDB, TVEDB]
+    legacy_data_sources: [MOE, HEDB, TVEDB]
     workbook_count: 17
     legacy: ImportExcel/OpenData/Research/FrmSirdSpinOutAndCooperativeInfo.cs
     target_tables: [sird_spin_out_and_cooperative_info, sird_spin_out_and_cooperative_employees]
     category: 1
-    binding: confirmed_sql_legacy_details_pending
-    cli: NOT_IMPLEMENTED
+    binding: root_reviewed_legacy_main_detail_and_fixed113_zero_fill
+    cli: IMPLEMENTED_SEVEN_STAGE_ATOMIC_MAIN_AND_EMPLOYEES
+    contract: spin-out/contract.yaml
+    expected_graph: spin-out/expected-graph.json
+    observed_graph: spin-out/observed-graph-corrected.json
+    evidence: spin-out/acceptance.md
+    independent_review: spin-out/root-acceptance-review.md
+    accepted_profiles: all_17_inventory_workbooks_111_112_113
+    source_rows_per_round: 596
+    simulated_zero_fill_rows_per_round: 371
+    main_rows_per_round: 967
+    employee_rows_per_round: 3868
+    offline_two_run: PASS_14_AND_9_COLUMNS_ALL_17_PROFILES_NO_RESET
+    rollback_and_retry: PASS_SECOND_TABLE_CHECK_ROLLBACK_BOTH_TABLES_RETRY
+    final_main_rows: 2011
+    final_employee_rows: 8041
+    sequence_usage: NONE_SYS_SEQ_FULL_ROW_UNCHANGED
+    formal_reference: NOT_RUN
+    formal_schema: NOT_VERIFIED
+    dotnet: 1747_PASS_1_FORMAL_SKIP
+    python: 383_PASS_28_SUBTESTS
+    commit: PENDING_ROOT_SCOPED_COMMIT
   - id: research-7
     registry_id: report-6b648622b5cae0bb
     title: 研7.學校合作企業新事業部門

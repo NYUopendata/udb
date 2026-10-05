@@ -60,3 +60,9 @@ _(none)_
 - `build collect -> execute --catalog /tmp/research-1-build-catalog.json --target research-cli`
 - `test run --type pytest --project src/cli/tests/python`
 - `research_industry_acceptance.py verify-replay`
+
+## 最新研6交接（2026-10-05）
+
+研6全17來源離線驗收完成，root四gate獨立PASS；主2011／從8041，正式schema/reference尚未驗證。待root選擇性stage/hooks/commit後記錄實際hash，禁止push，不開始研7。
+
+[研6worklog](report-migration/spin-out/worklog.md)、[研6handoff](report-migration/spin-out/handoff.md)、[驗收](report-migration/spin-out/acceptance.md)、[root驗收審查](report-migration/spin-out/root-acceptance-review.md)。以上新增研6狀態；前文研2／研3及研4／研5歷史紀錄與共同lineage保持。

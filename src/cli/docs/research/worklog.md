@@ -77,3 +77,9 @@ Root架構與final review分離；final finding以regression red→fix→全Pyth
 - `build collect -> execute --catalog /tmp/research-1-build-catalog.json --target research-cli`
 - `test run --type pytest --project src/cli/tests/python`
 - `research_industry_acceptance.py verify-replay`
+
+## 最新研6工作紀錄（2026-10-05）
+
+本輪完成研6Contract鎖版、61項有效RED＋root修正5項RED、67專屬GREEN、Observed32/7/360/0、全.NET1747PASS／1formalSKIP、Python383PASS／28subtests，17來源JSON/兩輪SQL/rollback/retry與root獨立source oracle通過。
+
+[研6worklog](report-migration/spin-out/worklog.md)、[研6handoff](report-migration/spin-out/handoff.md)、[驗收](report-migration/spin-out/acceptance.md)、[root驗收審查](report-migration/spin-out/root-acceptance-review.md)。以上新增研6狀態；前文研2／研3及研4／研5歷史紀錄與共同lineage保持。
