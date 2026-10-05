@@ -1,0 +1,196 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14380",
+  "database": "IPWEB_SCHOOL16_20261006",
+  "containerId": "2d577ba277373bdabdaa199f1b61c7e849673539a96fd711b1e755e92c0fde8c",
+  "finalRows": 310,
+  "finalSequence": 0,
+  "finalIdentity": {
+    "name": "rpt_seq",
+    "seed": 1,
+    "increment": 1,
+    "last": 413
+  },
+  "replays": [
+    {
+      "label": "round1-hedb113",
+      "rows": 43,
+      "sequenceBefore": 0,
+      "sequenceAfter": 0,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 1
+      },
+      "identityAfter": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 44
+      },
+      "all10Columns": true,
+      "countSum": 34,
+      "existingUnchanged": true,
+      "oneBatchSlashClock": true
+    },
+    {
+      "label": "round1-mixed114",
+      "rows": 60,
+      "sequenceBefore": 0,
+      "sequenceAfter": 0,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 44
+      },
+      "identityAfter": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 104
+      },
+      "all10Columns": true,
+      "countSum": 151,
+      "existingUnchanged": true,
+      "oneBatchSlashClock": true
+    },
+    {
+      "label": "round2-hedb113",
+      "rows": 43,
+      "sequenceBefore": 0,
+      "sequenceAfter": 0,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 104
+      },
+      "identityAfter": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 147
+      },
+      "all10Columns": true,
+      "countSum": 34,
+      "existingUnchanged": true,
+      "oneBatchSlashClock": true
+    },
+    {
+      "label": "round2-mixed114",
+      "rows": 60,
+      "sequenceBefore": 0,
+      "sequenceAfter": 0,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 147
+      },
+      "identityAfter": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 207
+      },
+      "all10Columns": true,
+      "countSum": 151,
+      "existingUnchanged": true,
+      "oneBatchSlashClock": true
+    },
+    {
+      "label": "hedb113-retry",
+      "rows": 43,
+      "sequenceBefore": 0,
+      "sequenceAfter": 0,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 250
+      },
+      "identityAfter": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 293
+      },
+      "all10Columns": true,
+      "countSum": 34,
+      "existingUnchanged": true,
+      "oneBatchSlashClock": true
+    },
+    {
+      "label": "mixed114-retry",
+      "rows": 60,
+      "sequenceBefore": 0,
+      "sequenceAfter": 0,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 353
+      },
+      "identityAfter": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 413
+      },
+      "all10Columns": true,
+      "countSum": 151,
+      "existingUnchanged": true,
+      "oneBatchSlashClock": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "hedb113",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastSourceRowConstraint": true,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 207
+      },
+      "identityAfterFailure": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 250
+      },
+      "identityGapPreservedNoReseed": true,
+      "retry": true
+    },
+    {
+      "scope": "mixed114",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastSourceRowConstraint": true,
+      "identityBefore": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 293
+      },
+      "identityAfterFailure": {
+        "name": "rpt_seq",
+        "seed": 1,
+        "increment": 1,
+        "last": 353
+      },
+      "identityGapPreservedNoReseed": true,
+      "retry": true
+    }
+  ],
+  "clock": "ONCE_PER_BATCH_yyyy/MM/dd HH:mm:ss",
+  "emptySQLUnchanged": true,
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "identityOverlay": "SYNTHETIC_IDENTITY_1_1_NOT_FORMAL_METADATA",
+  "nonidentityTarget": "NOT_SUPPORTED"
+}

@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "reader": "root independent openpyxl field mapping; no worker oracle imports",
+  "profiles": {
+    "hedb113": {
+      "source": 43,
+      "year": 113,
+      "countSum": 34
+    },
+    "mixed114": {
+      "source": 60,
+      "year": 114,
+      "countSum": 151
+    }
+  },
+  "sourceByteCopy": "PASS",
+  "json9LocalSequenceFields": "PASS",
+  "sql10GeneratedIdentityFields": "PASS",
+  "batches": [
+    {
+      "label": "round1-hedb113",
+      "rows": 43,
+      "identityStart": 2,
+      "identityEnd": 44
+    },
+    {
+      "label": "round1-mixed114",
+      "rows": 60,
+      "identityStart": 45,
+      "identityEnd": 104
+    },
+    {
+      "label": "round2-hedb113",
+      "rows": 43,
+      "identityStart": 105,
+      "identityEnd": 147
+    },
+    {
+      "label": "round2-mixed114",
+      "rows": 60,
+      "identityStart": 148,
+      "identityEnd": 207
+    },
+    {
+      "label": "hedb113-retry",
+      "rows": 43,
+      "identityStart": 251,
+      "identityEnd": 293
+    },
+    {
+      "label": "mixed114-retry",
+      "rows": 60,
+      "identityStart": 354,
+      "identityEnd": 413
+    }
+  ],
+  "rollbackRowsAndSequence": "PASS",
+  "identityGaps": [
+    {
+      "profile": "hedb113",
+      "before": 207,
+      "afterFailure": 250
+    },
+    {
+      "profile": "mixed114",
+      "before": 293,
+      "afterFailure": 353
+    }
+  ],
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": "PASS",
+  "sentinelUnchanged": true,
+  "emptyPlanUnchanged": true,
+  "finalRows": 310,
+  "finalSequence": 0,
+  "finalIdentity": 413,
+  "scope": "two latest flat year113/year114 profiles; synthetic identity1_1 only; formal identity unverified"
+}

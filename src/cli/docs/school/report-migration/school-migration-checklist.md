@@ -1,7 +1,7 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.18.0
+- Version: 1.19.0
 - Status: active
 - Last updated: 2026-10-06
 - Changelog:
@@ -12,7 +12,9 @@ Document metadata:
 
 ## Scope
 
-目前以machine-readable清單1.18為權威：校15 HEDB268/TVEDB168完成，2JSON/6SQL/2CHECK rollback retry與root獨立PASS，final1309/SEQ1309。HEDB row139兩字CP950不可逆SQL投影明示，source/JSON/DataTable原字保留、不稱Unicode全等價；正式Framework runtime/schema/reference未驗，nonidentity技術差異保留。下一張校16。[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md)。
+目前以machine-readable清單1.19為權威：校16最新兩原件43/60完成，雙輪/2CHECK rollback retry/root獨立PASS，final310rows／identity413／SEQ0。identity1_1為synthetic overlay，正式metadata/reference未驗、nonidentity target不支援；rollbackgap如實保留不reseed。下一張校17先audit現source/SOP gaps，保existing importer。[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md)。
+
+歷史校15：校15 HEDB268/TVEDB168完成，2JSON/6SQL/2CHECK rollback retry與root獨立PASS，final1309/SEQ1309。HEDB row139兩字CP950不可逆SQL投影明示，source/JSON/DataTable原字保留、不稱Unicode全等價；正式Framework runtime/schema/reference未驗，nonidentity技術差異保留。下一張校16。[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md)。
 
 校14資料匯入已完成但HTTP/問題xlsx deferred，不稱UI全等價，[驗收](sird-opendata-website-list/acceptance-2026-10-06.md)。
 
@@ -68,6 +70,7 @@ Machine-readable checklist：`school-migration-checklist.yaml`
 | `school_13` | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `DISCOVERED`, `CLI_DONE` | 兩flat114來源；CURRENT/原日期/四role、雙輪及各回滾重試、root獨立PASS | [驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md)；下一張校14。 |
 | `school_14` | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `DISCOVERED`, `CLI_DONE` | 資料匯入完成；HTTP/問題xlsx deferred，不宣稱UI全等價；雙輪回滾重試/root PASS | [驗收](sird-opendata-website-list/acceptance-2026-10-06.md)；下一張校15。 |
 | `school_15` | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `DISCOVERED`, `CLI_DONE` | HEDB268/TVEDB168；兩字CP950有損SQL投影明示、Framework未驗；雙輪回滾/root PASS | [驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md)；下一張校16。 |
+| `school_16` | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `DISCOVERED`, `CLI_DONE` | 43/60、JSON9/SQL10、identity synthetic、SEQ0/gap明示、root PASS | [驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md)；正式metadata未驗、nonidentity不支援。 |
 | `school_17` / `校17` | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `DISCOVERED`, `CLI_DONE` | contract、reverse analysis、schema guard、functional/unit tests、156 JSON acceptance、container MSSQL acceptance、verifier output 已記錄 | 作為後續 school slice 的 shared-SOP reference slice。 |
 
 ## Gate Snapshot: 校17

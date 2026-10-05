@@ -22,7 +22,7 @@ def test_tool_responsibilities_are_separated():
     assert REQUIRED_VERIFIERS <= {p.name for p in (TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py")}
     assert (TOOLS / "acceptance/bootstrap_acceptance_db.py").is_file()
     assert (TOOLS / "acceptance/snapshot_student_references.py").is_file()
-    assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py", "normalize_compulsory_course_credits.py", "normalize_graduate_credit_structure.py", "normalize_moe_lecture_info.py", "normalize_stat_university_libeary.py", "normalize_stat_university_libeary_avg_fee.py", "normalize_stat_university_area_of_land.py", "normalize_sird_assistances_for_student.py", "normalize_tuition_and_miscellaneous_fees_exemption.py", "normalize_sird_director_and_supervisor_list.py", "normalize_sird_opendata_website_list.py", "normalize_foreign_language_teacher_and_student.py"}
+    assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py", "normalize_compulsory_course_credits.py", "normalize_graduate_credit_structure.py", "normalize_moe_lecture_info.py", "normalize_stat_university_libeary.py", "normalize_stat_university_libeary_avg_fee.py", "normalize_stat_university_area_of_land.py", "normalize_sird_assistances_for_student.py", "normalize_tuition_and_miscellaneous_fees_exemption.py", "normalize_sird_director_and_supervisor_list.py", "normalize_sird_opendata_website_list.py", "normalize_foreign_language_teacher_and_student.py", "normalize_member_of_the_board_relatives_by_blood.py"}
     assert {p.name for p in TOOLS.glob("*.py")} == {"render_report_migration.py"}
 
 
@@ -57,7 +57,7 @@ def test_entrypoints_run_from_unrelated_working_directory(tmp_path):
     entries = [*sorted((TOOLS / "acceptance").glob("*.py")),
                *sorted((TOOLS / "excel").glob("*.py"))]
     assert REQUIRED_ACCEPTANCE <= {p.name for p in entries if p.parent.name == "acceptance"}
-    assert {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py", "normalize_compulsory_course_credits.py", "normalize_graduate_credit_structure.py", "normalize_moe_lecture_info.py", "normalize_stat_university_libeary.py", "normalize_stat_university_libeary_avg_fee.py", "normalize_stat_university_area_of_land.py", "normalize_sird_assistances_for_student.py", "normalize_tuition_and_miscellaneous_fees_exemption.py", "normalize_sird_director_and_supervisor_list.py", "normalize_sird_opendata_website_list.py", "normalize_foreign_language_teacher_and_student.py"} <= {p.name for p in entries if p.parent.name == "excel"}
+    assert {"normalize_excel.py", "normalize_moe_tuition_fee_standard.py", "normalize_compulsory_course_credits.py", "normalize_graduate_credit_structure.py", "normalize_moe_lecture_info.py", "normalize_stat_university_libeary.py", "normalize_stat_university_libeary_avg_fee.py", "normalize_stat_university_area_of_land.py", "normalize_sird_assistances_for_student.py", "normalize_tuition_and_miscellaneous_fees_exemption.py", "normalize_sird_director_and_supervisor_list.py", "normalize_sird_opendata_website_list.py", "normalize_foreign_language_teacher_and_student.py", "normalize_member_of_the_board_relatives_by_blood.py"} <= {p.name for p in entries if p.parent.name == "excel"}
     env = dict(os.environ)
     # Third-party dependency locations may remain; no tool directories are injected.
     for path in entries:
