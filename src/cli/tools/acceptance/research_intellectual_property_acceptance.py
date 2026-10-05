@@ -233,9 +233,9 @@ class IsolatedSql:
             if kind == 'varchar' and c['collation_name'] != 'Chinese_Taiwan_Stroke_CI_AS': raise ValueError('Text collation differs')
         if columns[0]['seed'] != 101 or columns[0]['increment'] != 3 or columns[7]['precision'] != 20 or columns[7]['scale'] != 2:
             raise ValueError('Identity or numeric metadata differs')
-        current = self.execute("SELECT RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4) code,u.UNIVERSITY_KEY [key] FROM dbo.SYS_B_UNIVERSITY u WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD<>'Y') AND EXISTS (SELECT 1 FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL m WHERE m.STAT_UNIVERSITY_ID=u.UNIVERSITY_ID AND UPPER(LTRIM(RTRIM(m.UNIVERSITY_STATE)))='CURRENT') FOR JSON PATH", True)
-        if len(current) != len(keys) or {r['code']:r['key'] for r in current} != keys: raise ValueError('School reference differs')
-        return dict(facts, columns=columns, currentSchools=len(keys), formalMetadata='NOT_VERIFIED', formalReference='NOT_VERIFIED')
+        source = self.execute("SELECT DISTINCT RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4) code,u.UNIVERSITY_KEY [key],u.UNIVERSITY_NAME [name] FROM dbo.SYS_B_UNIVERSITY u WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD<>'Y') FOR JSON PATH", True)
+        if len(source) != len(keys) or {r['code']:r['key'] for r in source} != keys: raise ValueError('School reference differs')
+        return dict(facts, columns=columns, sourceSchools=len(keys), formalMetadata='NOT_VERIFIED', formalReference='NOT_VERIFIED')
 
 
 def verify_replay(args):

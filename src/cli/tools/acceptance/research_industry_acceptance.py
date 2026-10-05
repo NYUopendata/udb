@@ -218,10 +218,10 @@ class IsolatedSql:
             raise ValueError('Database/collation/codepage differs')
         metadata = self.execute(f"SELECT c.name,TYPE_NAME(c.user_type_id) [type],c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,CONVERT(int,i.seed_value) seed,CONVERT(int,i.increment_value) increment FROM sys.columns c LEFT JOIN sys.identity_columns i ON i.object_id=c.object_id AND i.column_id=c.column_id WHERE c.object_id=OBJECT_ID('dbo.{TABLE}') ORDER BY c.column_id FOR JSON PATH,INCLUDE_NULL_VALUES",True)
         verify_schema(metadata,seed,increment)
-        current = self.execute("SELECT RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4) code,u.UNIVERSITY_KEY [key] FROM dbo.SYS_B_UNIVERSITY u WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD<>'Y') AND EXISTS (SELECT 1 FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL m WHERE m.STAT_UNIVERSITY_ID=u.UNIVERSITY_ID AND UPPER(LTRIM(RTRIM(m.UNIVERSITY_STATE)))='CURRENT') ORDER BY u.UNIVERSITY_ID FOR JSON PATH",True)
-        if len(current)!=len(school_keys) or {r['code']:r['key'] for r in current} != school_keys:
-            raise ValueError('Current school reference coverage/uniqueness differs')
-        return dict(facts,columns=metadata,currentSchools=len(current),referenceMode='simulated_explicit_keys',formalReference='NOT_RUN')
+        source = self.execute("SELECT DISTINCT RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4) code,u.UNIVERSITY_KEY [key],u.UNIVERSITY_NAME [name] FROM dbo.SYS_B_UNIVERSITY u WHERE u.ACTIVE='Y' AND (u.IS_OLD IS NULL OR u.IS_OLD<>'Y') ORDER BY code FOR JSON PATH",True)
+        if len(source)!=len(school_keys) or {r['code']:r['key'] for r in source} != school_keys:
+            raise ValueError('Source school reference coverage/uniqueness differs')
+        return dict(facts,columns=metadata,sourceSchools=len(source),referenceMode='simulated_explicit_keys',formalReference='NOT_RUN')
 
 
 def render_bundle(args):

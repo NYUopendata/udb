@@ -11,19 +11,20 @@ namespace IPWeb.AccountingImport.IntegrationTests;
 public sealed class CurrentUniversityLookupSqlTests
 {
     [LocalUniversitySqlFact]
-    public void Formal_key_and_current_school_boundaries_hold_in_a_rolled_back_transaction()
+    public void Source_master_boundaries_hold_independently_of_presentation_state_in_a_rolled_back_transaction()
     {
-        var value = Environment.GetEnvironmentVariable("IPWEB_UNIVERSITY_TEST_CONNECTION")!;
+        var isolated = Environment.GetEnvironmentVariable("IPWEB_SOURCE_UNIVERSITY_TEST_CONNECTION");
+        var value = isolated ?? Environment.GetEnvironmentVariable("IPWEB_UNIVERSITY_TEST_CONNECTION")!;
         var settings = new SqlConnectionStringBuilder(value);
-        Assert.Equal("127.0.0.1,14335", settings.DataSource);
-        Assert.StartsWith("IPWEB_STUDENT_REAL_", settings.InitialCatalog);
+        Assert.Equal(isolated is null ? "127.0.0.1,14335" : "127.0.0.1,14356", settings.DataSource);
+        Assert.StartsWith(isolated is null ? "IPWEB_STUDENT_REAL_" : "IPWEB_SOURCE_LOOKUP_", settings.InitialCatalog);
         using var connection = new SqlConnection(value);
         connection.Open();
         using var transaction = connection.BeginTransaction();
         try
         {
             var service = new DapperUniversityQueryService(new Factory(connection, transaction));
-            Assert.Equal("00001820B2E6", service.GetUniversityKey("0007")?.UNIVERSITY_KEY);
+            Assert.Equal(isolated is null ? "00001820B2E6" : "UT-0007", service.GetUniversityKey("0007")?.UNIVERSITY_KEY);
             Assert.Equal(0, connection.ExecuteScalar<int>("SELECT COUNT(*) FROM SYS_B_UNIVERSITY WHERE UNIVERSITY_ID='Z901'", transaction: transaction));
             void Execute(string sql) => connection.Execute(sql, transaction: transaction);
             Execute("""
@@ -39,8 +40,21 @@ public sealed class CurrentUniversityLookupSqlTests
                        ('TESTNEW00001','TESTNEW00001','Public','Reg','Z901','Fixture','CURRENT','Y','N');
                 """);
             Assert.Equal("TESTNEW00001", service.GetUniversityKey("Z901")?.UNIVERSITY_KEY);
+            Execute("""
+                INSERT INTO SYS_B_UNIVERSITY
+                (UNIVERSITY_KEY, UNIVERSITY_SERIAL_KEY, UNIVERSITY_ID, UNIVERSITY_NAME,
+                 UNIVERSITY_TYPE, UNIVERSITY_KIND, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, IS_OLD)
+                VALUES ('TESTNEW00001',2,'Z901',N'Lookup fixture','Reg','Public','Y','2026/10/05','Robot',1,'N');
+                """);
+            Assert.Equal("TESTNEW00001", service.GetUniversityKey("Z901")?.UNIVERSITY_KEY);
+            Assert.Throws<InvalidOperationException>(() => service.GetUniversityKeyByNormalizedId("Z901"));
+            Execute("UPDATE SYS_B_UNIVERSITY SET UNIVERSITY_NAME=N'Different name' WHERE UNIVERSITY_KEY='TESTNEW00001' AND UNIVERSITY_SERIAL_KEY=2");
+            Assert.Throws<InvalidOperationException>(() => service.GetUniversityKey("Z901"));
+            Execute("DELETE FROM SYS_B_UNIVERSITY WHERE UNIVERSITY_KEY='TESTNEW00001' AND UNIVERSITY_SERIAL_KEY=2");
             Execute("UPDATE OPENDATA_B_SBRD_UNIVERSITY_MTL SET UNIVERSITY_STATE='Closed' WHERE STAT_UNIVERSITY_ID='Z901'");
-            Assert.Null(service.GetUniversityKey("Z901"));
+            Assert.Equal("TESTNEW00001", service.GetUniversityKey("Z901")?.UNIVERSITY_KEY);
+            Execute("UPDATE OPENDATA_B_SBRD_UNIVERSITY_MTL SET UNIVERSITY_STATE='Reorganized', UNIVERSITY_GROUP_KEY='SUCCESSOR' WHERE STAT_UNIVERSITY_ID='Z901'");
+            Assert.Equal("TESTNEW00001", service.GetUniversityKey("Z901")?.UNIVERSITY_KEY);
             Execute("UPDATE OPENDATA_B_SBRD_UNIVERSITY_MTL SET UNIVERSITY_STATE='Current' WHERE STAT_UNIVERSITY_ID='Z901'");
             Execute("UPDATE SYS_B_UNIVERSITY SET ACTIVE='N' WHERE UNIVERSITY_KEY='TESTNEW00001'");
             Assert.Null(service.GetUniversityKey("Z901"));
@@ -53,8 +67,18 @@ public sealed class CurrentUniversityLookupSqlTests
             var issue = Assert.Single(Assert.Throws<AccountingImportException>(() =>
                 new LegacyUniversityKeyResolver(service).Resolve("Z901", 17)).Issues);
             Assert.Equal("UniversityLookupUnavailable", issue.Code);
+            Execute("UPDATE SYS_B_UNIVERSITY SET IS_OLD='Y' WHERE UNIVERSITY_KEY='TESTOLD00001'");
             Execute("DELETE FROM OPENDATA_B_SBRD_UNIVERSITY_MTL WHERE STAT_UNIVERSITY_ID='Z901'");
-            Assert.Null(service.GetUniversityKey("Z901"));
+            Assert.Equal("TESTNEW00001", service.GetUniversityKey("Z901")?.UNIVERSITY_KEY);
+            Assert.Equal("TESTNEW00001", service.GetUniversityKeyByNormalizedId("Z901")?.UNIVERSITY_KEY);
+            Execute("UPDATE SYS_B_UNIVERSITY SET UNIVERSITY_ID='91' WHERE UNIVERSITY_KEY='TESTNEW00001'");
+            Assert.Equal("TESTNEW00001", service.GetUniversityKey("0091")?.UNIVERSITY_KEY);
+            Assert.Null(service.GetUniversityKey("91"));
+            Assert.Equal("TESTNEW00001", service.GetUniversityKeyByNormalizedId("91")?.UNIVERSITY_KEY);
+            Assert.Null(service.GetUniversityKeyByNormalizedId("0091"));
+            Execute("UPDATE SYS_B_UNIVERSITY SET UNIVERSITY_ID='1R03' WHERE UNIVERSITY_KEY='TESTNEW00001'");
+            Assert.Equal("TESTNEW00001", service.GetUniversityKey("1R03")?.UNIVERSITY_KEY);
+            Assert.Null(service.GetUniversityKey("1R03' OR 1=1 --"));
             Assert.Null(service.GetUniversityKey("ZZZZ"));
         }
         finally
@@ -95,7 +119,8 @@ public sealed class LocalUniversitySqlFactAttribute : FactAttribute
 {
     public LocalUniversitySqlFactAttribute()
     {
-        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("IPWEB_UNIVERSITY_TEST_CONNECTION")))
-            Skip = "Requires the isolated formal-reference container via IPWEB_UNIVERSITY_TEST_CONNECTION.";
+        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("IPWEB_UNIVERSITY_TEST_CONNECTION")) &&
+            string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("IPWEB_SOURCE_UNIVERSITY_TEST_CONNECTION")))
+            Skip = "Requires an explicit isolated source-lookup fixture or historical formal-reference container.";
     }
 }

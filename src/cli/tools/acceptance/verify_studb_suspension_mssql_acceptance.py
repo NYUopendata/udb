@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 from openpyxl import load_workbook
-from acceptance_db.current_university import snapshot_current_universities
+from acceptance_db.current_university import snapshot_source_universities
 
 NUMERIC=['totalSuspensionByYear','originalSchool','otherSchool','notStudying','originalSameDegree','originalDifferentDegree','otherSameDegree','otherDifferentDegree']
 COLUMNS=dict(RPT_SEQ='rptSeq',YEAR='year',DATA_SOURCE='dataSource',UNIVERSITY_KEY='universityKey',EDU_SYSTEM_ID='educationSystemId',
@@ -82,7 +82,7 @@ def main():
     header=rows(args.source,'休學(全)',0)[0][5]
     year=int(re.fullmatch(r'(\d+)學年度至學期底總休學人數',header)[1]);assert year==113
     degrees_raw=sql_json(args,'SELECT HEIP_EDU_SYSTEM_NAME AS N,HEIP_EDU_SYSTEM AS K FROM SYS_HEIP_EDU_SYSTEM FOR JSON PATH')
-    university_raw=snapshot_current_universities(args,sql_json)
+    university_raw=snapshot_source_universities(args,sql_json)
     assert len({r['ID'] for r in university_raw})==len(university_raw),'Ambiguous university reference'
     degrees=degree_lookup(degrees_raw);universities={r['ID']:r['K'] for r in university_raw}
     if args.reference_mode=='simulated':
