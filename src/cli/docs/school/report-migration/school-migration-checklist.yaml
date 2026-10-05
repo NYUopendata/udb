@@ -1,20 +1,24 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.11.0
+version: 1.12.0
 status: active
 last_updated: 2026-10-05
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_7
+  ordered_next: school_8
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   historical_school17_new_sop_acceptance: NOT_RUN
   formal_schema_metadata: NOT_VERIFIED
-  active_slice_review: stat-university-libeary-avg-fee/acceptance-2026-10-05.md
+  active_slice_review: stat-university-area-of-land/acceptance-2026-10-05.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.12.0
+    date: 2026-10-05
+    change_set: [school7_114_six_area_county_offline_acceptance]
+    status_delta: school7_CLI_DONE_next_school8
   - version: 1.11.0
     date: 2026-10-05
     change_set: [school6_114_dynamic_year_decimal_offline_acceptance]
@@ -300,11 +304,31 @@ slices:
     title: '校7.校舍及校地面積-以「校」統計'
     legacy_form: FrmStatUniversityAreaOfLand.cs
     target_tables: [STAT_UNIVERSITY_AREA_OF_LAND]
-    status: [DISCOVERED, CLI_PENDING]
-    completed_gates: []
-    remaining_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    evidence_state: candidate_inventory_only
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: original_XML_and_root_openpyxl_14columns_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-stat-university-area-of-land.contract.yaml
+    branch: refactor/school
+    academic_years: [114]
+    profiles:
+      STAT_114: {source_rows: 217, target_rows_per_import: 1302, unique_schools: 147, counties: 22}
+    acceptance_evidence:
+      container: udb-acceptance-school7-20261005
+      endpoint: 127.0.0.1:14373
+      database: IPWEB_SCHOOL7_20261005
+      source_facts: stat-university-area-of-land/source-facts.json
+      acceptance: stat-university-area-of-land/acceptance-2026-10-05.md
+      archive_manifest: stat-university-area-of-land/evidence/manifest.json
+      final_rows_including_sentinel: 3907
+      final_sequence: 3907
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: selected_114_complete_6item_profile_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
   - report_code: school_8
     existing_target_command: student-stat-accommodation-status import
     migration_action: preserve_approved_STAT_override_review_source_profile_not_SIRD_reimplementation

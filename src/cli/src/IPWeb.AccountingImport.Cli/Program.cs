@@ -1,6 +1,8 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == StatUniversityLibearyAvgFeeCommand.Name
+return args.Length > 0 && args[0] == StatUniversityAreaOfLandCommand.Name
+    ? StatUniversityAreaOfLandCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == StatUniversityLibearyAvgFeeCommand.Name
     ? StatUniversityLibearyAvgFeeCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == StatUniversityLibearyCommand.Name
     ? StatUniversityLibearyCommand.Run(args, Console.Out, Console.Error)

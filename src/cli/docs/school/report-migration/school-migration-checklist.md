@@ -1,7 +1,7 @@
 # School Migration Checklist
 
 Document metadata:
-- Version: 1.11.0
+- Version: 1.12.0
 - Status: active
 - Last updated: 2026-10-05
 - Changelog:
@@ -11,6 +11,8 @@ Document metadata:
   - 1.0.0 / 2026-05-20: Established the school-series rollout board and recorded 校17 as the first shared-SOP pilot slice.
 
 ## Scope
+
+2026-10-05：校7指定114原件217列×6＝1302列，147校22縣市；有效RED／真Roslyn／JSON／雙輪／真CHECK回滾重試與root独立14欄及六sum重算PASS，final3907含sentinel／SEQ3907。identity overlay及synthetic refs，下一張校8由root派發。[驗收](stat-university-area-of-land/acceptance-2026-10-05.md)。
 
 2026-10-05：校6指定114原件147列完成動態年度、7decimal/3int、21欄JSON／雙輪／真CHECK回滾重試及root獨立原件重算；final442含sentinel／SEQ442。identity overlay及synthetic refs，下一張校7。[校6驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md)。
 

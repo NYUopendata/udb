@@ -1,0 +1,131 @@
+schema: ipweb.contract.v1
+id: school.stat_university_area_of_land.import
+metadata:
+  version: 0.1.0
+  status: approved_by_root_offline_scope
+source:
+  facts_ref: ../school/report-migration/stat-university-area-of-land/source-facts.json
+  profiles:
+  - STAT_114
+  worksheet: first_only
+  normalization: byte_identical_copy_manifest_original_and_output_SHA256_absolute_paths_no_symlinks
+  structure: row1_unique_trimmed_headers_no_merge_no_formula_preserve_physical_cells
+  numeric_support: General_finite_Int32_integer_cells_render_invariant_integer_other_numeric_reject
+  scope: 114_original_flat_complete_6_item_profile_year_school_county_required_only
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: manifest_verified_physical_cells_reused_school_and_county_lookup_materialized_per_item_clock
+    Validate: required_headers_nonempty_complete_6_items_each_row
+    ApplyBusinessRules: trim_PadLeft4_year_and_counts_Int32_parse_map_preserve_physical_order_no_filters
+    ShapeTarget: flatten_each_school_items_in_order_pure
+    PrepareWrite: pure_14_columns_defaults_placeholder_keys
+    Commit: JSON_or_atomic_SQL_SEQ_RPT_and_bulk
+    ProjectResult: counts_issues_traces
+behavior:
+  authority:
+  - ImportExcel/OpenData/School/FrmStatUniversityAreaOfLand.cs
+  - ImportExcel/Public.cs
+  row_end: first_physical_all_blank_row_terminates
+  cell_end: explicit_blank_zero_based_column_exceeds_physical_cell_count_terminates
+  school_id: Trim_PadLeft4_0_no_truncation
+  key_lookup: slice_parameterized_RIGHT_00_plus_CAST_ID_AS_VARCHAR_4_first_without_order_trim_missing_empty_no_ACTIVE_IS_OLD_current_filter_no_ambiguity_rejection
+  year: each_source_row_Int32_parse_no_first_row_override
+  items:
+    校舍總樓地板面積: A
+    校地面積總計: E
+    校舍基地: F
+    露天運動場地: G
+    其他校地: H
+    無法使用校地: I
+  item_order: physical_cell_order_not_mapping_order
+  duplicates: retain_all_no_current_filter_no_dedup
+  data_source: original_full_path_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins_default_empty
+  repeat: append_new_business_keys
+  unicode: Trim_only_no_NFKC_no_internal_space_normalization
+  area: Int32_zh_TW_AllowParentheses_AllowThousands_AllowDecimalPoint_AllowLeadingSign_then_decimal10_2_range_guard_abs_lte_99999999
+  county: Regex_remove_all_Unicode_Nd_and_ASCII_hyphen_then_Trim_CITY_name_TOP1_unsorted_no_active_return_untrimmed_null_empty_reuse_GetCountyId_only
+  ignored: 小計_and_other_unrecognized_headers
+persistence:
+  table: STAT_UNIVERSITY_AREA_OF_LAND
+  columns:
+  - RPT_SEQ
+  - LAND_KEY
+  - LAND_SERIAL_KEY
+  - YEAR
+  - DATA_SOURCE
+  - UNIVERSITY_KEY
+  - COUNTY_ID
+  - ARCHITECTRUE_TYPE
+  - AREA
+  - HAVE_DATA
+  - ACTIVE
+  - TRX_DATE
+  - TRX_USER_KEY
+  - TRX_USER_SERIAL_KEY
+  schema_authority: historical_ERD_2026_02_12_formal_current_unknown
+  varchar_lengths:
+    LAND_KEY: 12
+    DATA_SOURCE: 12
+    UNIVERSITY_KEY: 12
+    HAVE_DATA: 1
+    ACTIVE: 1
+    TRX_DATE: 19
+    TRX_USER_KEY: 12
+    COUNTY_ID: 12
+    ARCHITECTRUE_TYPE: 100
+  integers:
+  - RPT_SEQ
+  - LAND_SERIAL_KEY
+  - YEAR
+  - TRX_USER_SERIAL_KEY
+  nullable:
+  - AREA
+  primary_key:
+  - RPT_SEQ
+  offline_overlay: RPT_SEQ_database_owned_identity_current_formal_identity_unknown
+  sequence: first_item_count_times_source_rows_equals_actual_complete_profile_only_SEQ_RPT_same_transaction_uppercase_hex12
+  defaults:
+    LAND_SERIAL_KEY: 1
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+  clock: ReadSource_each_recognized_item_local_yyyy/MM/dd_HH:mm:ss
+  json: zero_based_RptSeq_empty_business_key_no_DB_write_no_sequence
+  guard: exact_14_columns_types_lengths_nullability_identity_PK_before_sequence
+  rollback: SEQ_and_inserted_rows_revert_existing_data_unchanged_identity_gaps_allowed
+  decimals:
+    AREA:
+      precision: 10
+      scale: 2
+proposed_technical_changes:
+- Complete 6-item row profile; missing cells, heterogeneous item counts and empty
+  batch fail closed before sequence instead of legacy underallocation/overallocation/null
+  exceptions.
+- Parameterized slice query preserves legacy first match without active/nonold predicates.
+- Atomic sequence and bulk replace separately allocated legacy sequence.
+- ReadSource materializes references and each item clock before pure stages.
+- Manifest, unsupported format and structure structured failures replace legacy swallowed
+  exceptions.
+- Offline identity overlay does not prove formal schema.
+- Area Int32 values outside DECIMAL(10,2) integral range reject before sequence.
+acceptance:
+  environment: new_isolated_loopback_school7_database
+  references: explicit_synthetic_source_derived_keys
+  required:
+  - original_JSON_SQL_all_14_columns_and_6_area_sums
+  - two_rounds_no_reset
+  - true_SQL_CHECK_failure_rollback_retry
+  - schema_PK_identity_and_reference_probes
+  - source_hash_unchanged
+exclusions:
+- other_years_and_consolidated_workbooks
+- formal_schema_or_references
+- source_edits
+- deployment
+- push
+delivery:
+  command: stat-university-area-of-land_import
+  normalization_tool: src/cli/tools/excel/normalize_stat_university_area_of_land.py
+  manifest_schema: ipweb.school.stat-university-area-of-land.source-manifest.v1
