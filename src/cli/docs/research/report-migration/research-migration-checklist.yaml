@@ -1,6 +1,6 @@
 schema: ipweb.research.migration-board.v1
-version: 0.7.0
-status: research_7_all_14_profiles_offline_accepted
+version: 0.8.0
+status: SEVEN_REPORTS_SCOPED_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
 branch: refactor/research
 base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
 source_root: /home/cys/external/plan-work
@@ -17,10 +17,14 @@ counts:
   candidate_workbooks: 134
   readable_workbooks: 134
   unique_workbook_sha256: 131
-  individual_report_workbooks: 108
-  combined_workbooks: 26
-  completed_migrations: 5
-next_slice: research-2
+  individual_report_workbooks: 109
+  combined_workbooks: 25
+  completed_migrations: 7
+  completion_scope: selected_source_profiles_raw_import_offline_acceptance_not_formal_or_all_workbooks
+next_slice: null
+next_action: none_in_approved_import_scope
+acceptance_scope: research-2-import-scope-amendment.yaml
+gates_scope: historical_research_1_only
 gates:
   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
   legacy_behavior_review: RESEARCH_1_REVIEWED_WITH_EXPLICIT_DIFFERENCES
@@ -67,14 +71,78 @@ reports:
   - id: research-2
     registry_id: report-8048056fd4ad1b65
     title: 研2.學校承接各單位資助產學合作計畫經費及其每師平均承接金額
-    status: INVENTORIED_DERIVED_BINDING_REVIEW_PENDING
+    status: ANNUAL_RAW_IMPORT_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
     source_profiles: [TVEDB, MOE_TECHNOLOGICAL, MOE_DELETED_MARKER]
-    workbook_count: 1
+    workbook_count: 2
+    profile_kinds:
+      - cross_year_derived_output_105_112_652_rows_11_columns
+      - deleted_marked_output_105_112_646_rows_13_columns
     legacy: ImportExcel/OpenData/Research/FrmSirdIndustryCooperativeResearchProject.cs
     target_tables: [SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT]
     binding: candidate_shared_table_derived_view_not_independent_import
-    cli: NOT_IMPLEMENTED
-    restriction: The only individually named workbook is marked deleted. Inspect combined-sheet and downstream view evidence before approval; do not manufacture a second importer.
+    cli: REUSES_RESEARCH_1_IMPORTER_NO_SECOND_IMPORTER
+    restriction: Cross-year output was previously misclassified as combined; it is a derived-output candidate, not proof of raw/teacher source coverage. Keep deleted output excluded; no second importer or unapproved view fixes.
+    design_candidate: research-2.contract.candidate.yaml
+    qa_candidate: research-2-design-review.md
+    contract: research-2.contract.yaml
+    behavior_red: research-2-behavior-red.md
+    source_coverage: research-2-source-coverage.md
+    accepted_profile: tvedb_112_78_schools_candidate_test_corpus
+    numeric_source_comparison: HISTORICAL_112_ALL_78_MATCH_PIPELINE_VERIFIED
+    metadata_source_comparison: HISTORICAL_DIFFERENCES_OUTSIDE_RAW_IMPORT_SCOPE
+    deferred_profiles: historical_derived_view_teacher_inputs_outside_import_scope
+    base_23_red: ROOT_VALID_RED_PASS
+    base_pure_fill_authorized: true
+    extension_red: ROOT_VALID_RED_PASS
+    extension_fill_authorized: true
+    pure_review: ROOT_PASS_WITH_DECLARED_ASCII_NUMERIC_LIMITS
+    green: 75_SLICE_CASES_320_FULL_PYTHON_PASS
+    green_scope: including_R16_and_school_metadata_alphanumeric_amendment
+    classification_red: research-2-classification-red.md
+    classification_red_result: ROOT_VALID_RED_PASS_FILLED
+    classification_fill_authorized: true
+    school_metadata_code_red: research-2-school-code-red.md
+    pure_green_receipt: /tmp/research-2-pure-green.xml
+    full_python_receipt: /tmp/research-2-school-code-fullgreen.log
+    root_replay_receipt: /tmp/research-2-root-pure-green
+    db_design: research-2-db-design-candidate.md
+    db_authorized: true
+    import_authorized: true
+    import_scope_authority: research-2-import-scope-amendment.yaml
+    db_operation_receipt: src/cli/.local/udb-acceptance-research-derived-20261003/result.json
+    readonly_bootstrap_gate: research-2-bootstrap-readonly-gate.md
+    root_readonly_gate: INDEPENDENT_REPLAY_PASS_MATCHING_RECEIPT
+    view_definition: ORIGINAL_SQL_CANONICAL_SHA_MATCH_NEW_READONLY_EVIDENCE
+    replay_candidate: research-2-replay-plan.md
+    replay_attempt1: normalization_success_then_expected_output_header_trailing_space_guard_stop_before_json_or_db_mutation
+    replay_attempt2: PASS_JSON_8004_ROWS_DOUBLE_APPEND_ROLLBACK_RETRY_COMPLETE_EVIDENCE
+    acceptance_evidence: research-2-acceptance.md
+    typed_sql: PASS_27_QUERY_3_SCALAR_3_CLIENT_PERSISTENT_UNCHANGED
+    historical_replay_fields_scope: final_raw_rows_and_final_business_sequence_and_root_review_fields_below_describe_2026_10_03_derived_replay_not_current_annual_replay
+    final_raw_rows: 24013
+    final_business_sequence: 24012
+    completion: ANNUAL_RAW_IMPORT_OFFLINE_ACCEPTED
+    annual_acceptance: research-2-annual-import-acceptance.md
+    latest_data_year: 113
+    latest_accepted_profiles: [hedb-113-third, tvedb-113-third]
+    historical_independent_years_accepted: [112, 111, 110, 109, 108, 107, 106, 105]
+    annual_profile_count: 10
+    annual_final_raw_rows: 44857
+    annual_final_sequence: 44856
+    annual_independent_review: PASS_WITH_DISCLOSED_LIMITS_10_PROFILES_294_EVIDENCE_HASHES
+    annual_commit: INCLUDED_IN_THIS_COMMIT
+    historical_derived_acceptance: PARTIAL_OUTSIDE_IMPORT_COMPLETION_SCOPE
+    root_final_evidence_review: PASS_PARTIAL_INDEPENDENT_SOURCE_78_COHORT_RAW_ROLLBACK_TYPED_SQL
+    root_post_replay_regression: 320_PYTHON_PASS_RUNNER0_EVENT_4e1cde3a-caca-40bd-8022-24ad995aaf10
+    root_dotnet_regression: 1597_PASS_1_FORMAL_REFERENCE_SKIP_0_FAIL_RUNNER0_EVENT_20fbbd47-a73d-44ef-a412-2685f79099d8
+    dotnet_warning_scope: existing_tests_nullable_and_xunit_warnings_retained_not_zero_warning_suite
+    handoff_lineage: c028cc69f370230a887601fc51fbdd12ee2a71133893d1e22fabac3a8d9e6fae
+    adapter_source_review: ROOT_14_PLUS_3_BOUNDS_VALID_RED_PASS_FILLED
+    adapter_source_green: research-2-source-green.md
+    bundle_rendered: true
+    bundle_status: ATTEMPT2_ROOT_REVIEW_PASS_APPLIED_00_01_02_03_90_ATTEMPT1_FAILED_PRESERVED
+    bundle_review: research-2-bootstrap-attempt2-review.md
+    bundle_manifest_sha256: 9e35250276edc7fa222b795777b593c8d376b37ff3906fd54c193d394fe9bf88
   - id: research-3
     registry_id: report-dc79638c742f6ea8
     title: 研3.學校申請專利新品種及授權件數
@@ -126,7 +194,7 @@ reports:
     final_rows: 11573
     final_sequence: 11572
     dotnet: 1681_PASS_1_FORMAL_SKIP
-    commit: INCLUDED_IN_THIS_COMMIT
+    commit: 13776dfb4
   - id: research-5
     registry_id: report-3971fadf9c70bbc5
     title: 研5.專任教師獲資助學術研究計畫經費及其每師平均承接金額
@@ -154,7 +222,7 @@ reports:
     final_sequence: 463491
     dotnet: 1726_PASS_1_FORMAL_SKIP
     python: 357_PASS_28_SUBTESTS
-    commit: INCLUDED_IN_THIS_COMMIT
+    commit: b9dafcb5e
   - id: research-6
     registry_id: report-7ce865c230f69eb4
     title: 研6.學校衍生企業

@@ -3,6 +3,37 @@
   "source_root": "/home/cys/external/plan-work",
   "source_read_only": true,
   "file_count": 134,
+  "shared_dependency_candidates": [
+    {
+      "role": "research_2_actual_teacher_denominator",
+      "path": "匯入資料/11210/資訊公開/統計處/教職類/專兼任教師整合數據.xlsx",
+      "sha256": "56ec251267ea6eac416a9ecf38ecdb5a36bf52ab4571cb482029affb91104f0e",
+      "sheet": "工作表1",
+      "columns": 17,
+      "data_rows": 59742,
+      "trailing_physical_blank_rows": 26,
+      "years": [
+        112
+      ],
+      "matched_research_2_schools": 78,
+      "selection": "candidate_test_corpus_not_formal_release"
+    },
+    {
+      "role": "research_2_independent_school_metadata",
+      "path": "匯入資料/11210/資訊公開/教育部/會計處/私立會計/(1階)(會計私立-嘉芸)財2-1至財2-3.xlsx",
+      "sha256": "cf905969468dc4334887cb0aa93e8a8a680661273b94659b0bb6dfe59f45d1e1",
+      "sheet": "學校清單",
+      "cohort_schools": 78,
+      "exact_metadata_matches": 74,
+      "name_version_mismatches": [
+        "1042",
+        "1052",
+        "1084",
+        "1185"
+      ],
+      "selection": "single_version_candidate_not_mixed_no_full_parity"
+    }
+  ],
   "files": [
     {
       "path": "匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/研究類.xlsx",
@@ -5148,6 +5179,20 @@
     {
       "path": "匯入資料/11410/資訊公開/技專/第二次/研究類/105-112-技專-研1.學校承接各單位資助「各類計畫經費」 - 複製.xlsx",
       "report_number": 1,
+      "profile_kind": "historical_research_1_raw_supports_research_2_numeric_comparison",
+      "years": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "data_rows": 667,
+      "unique_school_years": 667,
+      "matched_research_2_output_school_years": 652,
       "sha256": "9e4ac0bb82097a7976fce0dd8ff578459a2946b97d8c844993f8c052372abd0e",
       "selection": "candidate_not_approved",
       "sheets": [
@@ -5208,7 +5253,20 @@
     },
     {
       "path": "匯入資料/11410/資訊公開/技專/第二次/研究類/105-112研2學校承接各單位資料「產學合作」計畫經費及其每師平均承接金額-以「校」統計.xlsx",
-      "report_number": null,
+      "report_number": 2,
+      "profile_kind": "cross_year_derived_report_output_candidate",
+      "years": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "verified_data_rows": 652,
+      "inventory_correction": "Previously grouped as combined because filename starts with a year range; source header and report title bind it to research-2, not direct raw import coverage.",
       "sha256": "56ea308746fc98a5eaf1284d2ffdc06b47d316e7122329258f08f4e1049e6ea3",
       "selection": "candidate_not_approved",
       "sheets": [

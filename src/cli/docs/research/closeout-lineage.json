@@ -1,20 +1,46 @@
 {
   "schema": "ipweb.research.closeout-lineage.v1",
-  "bundle": "0e1adb70-8b8e-4b37-9860-08a035985d5e",
-  "sharedLineage": "1e38d601f494f6c309f283d7e2981be711c36ace06bd3a8a36fcf5fb4aa2f739",
+  "bundle": "8578842e-5878-49ee-a5fe-fddc7baf8f69",
+  "sharedLineage": "c028cc69f370230a887601fc51fbdd12ee2a71133893d1e22fabac3a8d9e6fae",
+  "supersededResearch2Lineage": "092655b39f40030ec8ce219366b96778c21a389618cdc89cd4ee2d396ee0a1ef",
+  "predecessor": {
+    "bundle": "0e1adb70-8b8e-4b37-9860-08a035985d5e",
+    "sharedLineage": "1e38d601f494f6c309f283d7e2981be711c36ace06bd3a8a36fcf5fb4aa2f739",
+    "commit": "682a5b88608743be94a289a894983b19423120b9"
+  },
+  "status": "historical_research_2_derived_render_preserved",
+  "validatedBundle": "/tmp/session-validated-bundle-b4dox42m.json",
+  "worklogReceipt": "/tmp/worklog-receipt-ufo3d1p2.json",
   "formatting": "Only trailing whitespace stripped from rendered projections; raw renders and tool receipts preserved locally.",
   "projections": [
     {
       "projection": "src/cli/docs/research/worklog.md",
-      "rawRender": ".local/research-1-acceptance/worklog-rendered.md",
-      "rawSha256": "6a92c80f3a8f5da612c728e6888d694de74977b0a1e26a6d04f8b1edda6c64c0",
-      "canonicalSha256": "bc6a35d61f97f1cc52510b3f6a6eae4c529320c1d8426a18c715675370dfe506"
+      "rawRender": "src/cli/.local/research-2-acceptance/worklog-rendered-final.md",
+      "rawSha256": "23f2474c15bc2bcfcd07de41ff9ccf10ff89ea27211cf7c13e5bfd3cb7774a10",
+      "canonicalSha256": "7643fc65fa6aec05ed3158addc0fae31544117087508cbd597d0928c4fc91af0"
     },
     {
       "projection": "src/cli/docs/research/handoff.md",
-      "rawRender": ".local/research-1-acceptance/handoff-rendered.md",
-      "rawSha256": "aa90ef288ef4ed4563ef72f1e733fccaf51cd4240d0eca75ff5529c3f23da5b8",
-      "canonicalSha256": "ee94b6a73cc79db514ab480cf8aa2a137e2881c8216adb544f91deebf47de070"
+      "rawRender": "src/cli/.local/research-2-acceptance/handoff-rendered-final.md",
+      "rawSha256": "d2b9436a150412230053ee86346c0be8a597169399adf7a1642b7d618f57d22a",
+      "canonicalSha256": "1090484cae49e65d370c432a30d459444973cf2a273a8ad2c0505035fefbb854"
     }
-  ]
+  ],
+  "projectionScope": "Original rawRender/canonicalSha256 pairs below describe the historical derived-view handoff, not current projections.",
+  "annualImportCloseout": {
+    "scopeAmendment": "src/cli/docs/research/report-migration/research-2-import-scope-amendment.yaml",
+    "acceptance": "src/cli/docs/research/report-migration/research-2-annual-import-acceptance.md",
+    "commit": "INCLUDED_IN_THIS_COMMIT",
+    "projectionMode": "reviewed_annual_scope_update_preserves_historical_render_receipts",
+    "projections": [
+      {
+        "path": "src/cli/docs/research/handoff.md",
+        "sha256": "de8d73203730ec8ecdeb7c867e7e4eadd41d635ee0f778b8fdd110d8970e47ae"
+      },
+      {
+        "path": "src/cli/docs/research/worklog.md",
+        "sha256": "32090487a62ea799e517d1900c638f88f997591d33bbf9b285ef969c170fd794"
+      }
+    ]
+  }
 }
