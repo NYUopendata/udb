@@ -23,7 +23,7 @@ public static class StatAccommodationStatusCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-stat-accommodation-status import [--all-file <校8.normalized.xlsx> --all-manifest <manifest.json>] [--freshman-file <校9.xlsx>] [--file <xlsx> --grade N|1 --sheet <name> --manifest <manifest.json>] [--semester 1|2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-stat-accommodation-status import [--all-file <校8.normalized.xlsx> --all-manifest <manifest.json>] [--freshman-file <校9.normalized.xlsx> --freshman-manifest <manifest.json>] [--file <xlsx> --grade N|1 --sheet <name> --manifest <manifest.json>] [--semester 1|2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -39,7 +39,7 @@ public static class StatAccommodationStatusCommand
         if (values.TryGetValue("--all-file", out var all) && !string.IsNullOrWhiteSpace(all))
             sources.Add(new(all, "校8 ", "N", semester, values.GetValueOrDefault("--all-manifest")));
         if (values.TryGetValue("--freshman-file", out var freshmen) && !string.IsNullOrWhiteSpace(freshmen))
-            sources.Add(new(freshmen, "校9", "1", semester));
+            sources.Add(new(freshmen, "校9", "1", semester, values.GetValueOrDefault("--freshman-manifest")));
         if (values.TryGetValue("--file", out var file) && !string.IsNullOrWhiteSpace(file))
         {
             var grade = values.GetValueOrDefault("--grade");
@@ -85,9 +85,9 @@ public static class StatAccommodationStatusCommand
             return 2;
         }
 
-        if (sources.Any(x => x.Grade == "N" && string.IsNullOrWhiteSpace(x.SourceManifestPath)))
+        if (sources.Any(x => string.IsNullOrWhiteSpace(x.SourceManifestPath)))
         {
-            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("InvalidNormalizedInput", "校8 requires --all-manifest or --manifest for its source.", null, "SourceManifestPath")), JsonOptions));
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("InvalidNormalizedInput", "校8/9 require their own --all-manifest, --freshman-manifest or --manifest.", null, "SourceManifestPath")), JsonOptions));
             return 2;
         }
 

@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4、校5、校6、校7與校8已完成核准離線profiles，合計8完成／10待補齊。校8共用JSON→Python→固定20欄CLI，166原列與17欄、5行表頭／14merge全原格對帳，JSON／SQL雙輪／真rollback及retry通過；數值原lexeme与小計保全。既存1317→1815，新增498，SEQ同數。.NET3173 PASS＋1既有NotExecuted，Python626 PASS＋28subtests，另3原件loss controls PASS；Roslyn34types／7bindings／654calls／零差異，先經架構與SHA fail-fast gate才SQL。[校8證據](stat-accommodation-status/school8-normalization/README.md)。
+校1-1、校1-2、校2、校4、校5、校6、校7、校8與校9已完成核准離線profiles，合計9完成／9待補齊。校9共用JSON→Python→固定20欄CLI，163原列／17欄及全部header原格獨立對帳，JSON／SQL雙輪／真rollback及retry通過。既存1815→2304，新增489，SEQ同數。.NET3202 PASS＋1既有NotExecuted，Python632 PASS＋28subtests（含3原件loss controls）；Roslyn34types／7bindings／653calls／零差異，架構與SHA fail-fast gate通過才SQL。[校9證據](stat-accommodation-status/school9-normalization/README.md)。
 
-本批已提交 `b2c1695ff136f4328bd187f49bdec021258d8753`，下一項校9。校9仍走歷史Grade=1入口、尚未補齊本輪；不得以combined既有測試替代校9獨立驗收。正式資料庫未連線，正式schema／reference未驗。校3正式Issue327仍pending、維持舊匯入；校15及校17既有裁定不變。JSON首次僅assert DB未變，後補一次唯讀重播及完整before/after快照，無重跑SQL寫入。
+本批待root覆核提交，提交後下一项校10。住宿兩grade皆固定格式且各自manifest必填；combined單transaction保留，Integration證明單commit與後來源失敗零lookup/commit。正式資料庫未連線，正式schema／reference未驗。校3正式Issue327仍pending、維持舊匯入；校15及校17既有裁定不變。
 
 ## 歷史紀錄
 

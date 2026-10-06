@@ -34,11 +34,10 @@ public sealed class School8NormalizedTests
         Assert.Equal(2,exit);Assert.Contains("InvalidNormalizedInput",output.ToString());
     }
     [Fact]
-    public void Grade1_historical_flat_input_remains_unchanged_control()
+    public void Grade1_historical_flat_input_is_superseded_by_required_normalization()
     {
         var path=TestWorkbookFactory.CreateWorkbook("fresh.xlsx","Data",[Fields,Values(0)]);
-        var source=new StatAccommodationStatusReadSourceStage(new OpenXmlWorksheetReader()).Execute(new([new(path,"Data","1")]));
-        Assert.Single(source);Assert.Equal(Fields,source[0].Source.Headers);Assert.Single(source[0].Source.Rows);
+        Assert.Throws<AccountingImportException>(()=>new StatAccommodationStatusReadSourceStage(new OpenXmlWorksheetReader()).Execute(new([new(path,"Data","1")])));
     }
     [Theory]
     [InlineData("configSha256")]

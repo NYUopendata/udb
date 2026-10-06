@@ -1,0 +1,40 @@
+{
+  "status": "PASS_RED_GATE",
+  "reviewer": "root",
+  "sourceSnapshotCount": 30,
+  "allSourceAndEvidenceSHA256Verified": true,
+  "trxCounters": [
+    {
+      "total": "29",
+      "executed": "29",
+      "passed": "0",
+      "failed": "29",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    }
+  ],
+  "pythonCounters": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "13",
+      "time": "0.862",
+      "timestamp": "2026-10-06T14:23:11.585935+08:00",
+      "hostname": "cys-dell"
+    }
+  ],
+  "notes": "29 C# assertion RED; 13 existing Python controls PASS; no Python runtime extension",
+  "fillAuthorized": true
+}

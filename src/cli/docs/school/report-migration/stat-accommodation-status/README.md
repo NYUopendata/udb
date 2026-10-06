@@ -1,6 +1,6 @@
 # 校8／9學生住宿
 
-目前校8 Grade=N 已補共用Python+JSON、固定20欄必填manifest與原件166列離線驗收，見[校8本輪證據](school8-normalization/README.md)。校9 Grade=1仍保歷史入口，逐表補齊待辦不因本批關閉。以下為原校8/9批次歷史證據。
+目前校8與校9皆完成共用Python+JSON、固定20欄必填各自manifest及獨立原件離線驗收，見[校8](school8-normalization/README.md)、[校9](school9-normalization/README.md)。住宿原表heuristic/fallback已移除，combined單transaction不變；以下為舊批次歷史證據。
 
 沿用student-stat-accommodation-status import共用boundary，契約0.4只補SQL schema/readiness/target guard。指定114兩profiles合計329列，整批一transaction；RPT_SEQ維持hex key−1，nonidentity為離線overlay。
 

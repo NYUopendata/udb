@@ -25,18 +25,9 @@ public sealed class StatAccommodationStatusReadSourceStage(OpenXmlWorksheetReade
         foreach (var file in input.Files)
         {
             SourceWorkbook source;
-            if (file.Grade == "N")
-            {
-                try { source = ReadNormalized(file, out var count); sourceCount += count; }
-                catch (Exception ex) when (ex is not OutOfMemoryException)
-                { throw new AccountingImportException([new("InvalidNormalizedInput", "校8須共用Python固定20文字欄與完整manifest/config/header/data來源追溯。", null, null)]); }
-            }
-            else
-            {
-                // Transitional grade 1 path is separately migrated in school 9.
-                source = reader.Read(new ImportRequest(file.FilePath, file.SheetName, input.Target == ReportPersistenceTarget.Json, "json", null, input.Target, input.OutputPath));
-                sourceCount += source.Rows.Count;
-            }
+            try { source = ReadNormalized(file, out var count); sourceCount += count; }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            { throw new AccountingImportException([new("InvalidNormalizedInput", "校8/9須共用Python固定20文字欄與各自manifest/config/header/data完整來源追溯。", null, null)]); }
             result.Add(new(source,file.Grade,file.Semester));
         }
         context?.SetSourceRowCount(sourceCount);
@@ -65,7 +56,7 @@ public sealed class StatAccommodationStatusReadSourceStage(OpenXmlWorksheetReade
         using var config = JsonDocument.Parse(File.ReadAllText(configPath));
         var id = root.GetProperty("configId").GetString();
         if (config.RootElement.GetProperty("schema").GetString() != "ipweb.school.normalization-config.v1" ||
-            id is not ("school-stat-accommodation-status-all-114"))
+            id != (input.Grade == "N" ? "school-stat-accommodation-status-all-114" : input.Grade == "1" ? "school-stat-accommodation-status-freshmen-114" : null))
             throw new InvalidDataException("Unknown normalized profile.");
         var mappings = config.RootElement.GetProperty("mappings").EnumerateArray().Where(m => m.GetProperty("id").GetString() == id).ToArray();
         if (mappings.Length != 1 || !JsonElement.DeepEquals(mappings[0], root.GetProperty("configMapping")))

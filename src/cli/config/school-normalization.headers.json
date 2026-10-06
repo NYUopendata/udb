@@ -2533,6 +2533,266 @@
           }
         }
       }
+    },
+    {
+      "id": "school-stat-accommodation-status-freshmen-114",
+      "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+      "sheetName": "校9",
+      "target": {
+        "titleZh": "統計處學生住宿-all",
+        "legacyForm": "FrmStatAccommodationStatus.cs",
+        "table": "STAT_ACCOMMODATION_STATUS",
+        "dataSource": "STAT"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校9-STAT114"
+      },
+      "sourceHeaders": [
+        [
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率"
+        ],
+        [
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "一年級學生申請學校宿舍人數",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "學校提供一年級學生實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "一年級學生申請學校宿舍人數",
+          "自有宿舍住宿人數",
+          "自有宿舍住宿人數",
+          "自有宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "學校提供一年級學生實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "一年級學生申請學校宿舍人數",
+          "小計(A)",
+          "男",
+          "女",
+          "小計(B)",
+          "男",
+          "女",
+          "小計(C )",
+          "男",
+          "女",
+          "學校提供一年級學生實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校名稱",
+        "縣市名稱",
+        "申請學校宿舍人數",
+        "自有宿舍住宿人數小計",
+        "自有宿舍住宿人數男",
+        "自有宿舍住宿人數女",
+        "學校租賃宿舍住宿人數小計",
+        "學校租賃宿舍住宿人數男",
+        "學校租賃宿舍住宿人數女",
+        "學生校外租屋人數小計",
+        "學生校外租屋人數男",
+        "學生校外租屋人數女",
+        "學校提供住宿之比例",
+        "學校代碼",
+        "存在欄位順序"
+      ],
+      "stopBefore": [
+        "統計說明",
+        "備註",
+        "資料來源"
+      ],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "設立別"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校類別"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "縣市名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "申請學校宿舍人數"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "自有宿舍住宿人數小計"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "自有宿舍住宿人數男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "自有宿舍住宿人數女"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "學校租賃宿舍住宿人數小計"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "學校租賃宿舍住宿人數男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "學校租賃宿舍住宿人數女"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "學生校外租屋人數小計"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "學生校外租屋人數男"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "學生校外租屋人數女"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "學校提供住宿之比例"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "學校代碼"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "headerMergedRanges": [
+          "A1:Q1",
+          "A2:Q2",
+          "A3:A5",
+          "B3:B5",
+          "C3:C5",
+          "D3:D5",
+          "E3:E5",
+          "F3:F5",
+          "G3:L3",
+          "G4:I4",
+          "J4:L4",
+          "M3:O4",
+          "P3:P5",
+          "Q3:Q5"
+        ],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "169": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#####0;\\-####0;\"-\""
+          },
+          "170": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "###,##0.00"
+          }
+        }
+      }
     }
   ]
 }
