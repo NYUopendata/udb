@@ -952,6 +952,7 @@ slices:
       historical_identity_413_to_live_1353_cause: UNKNOWN_PRESERVED_GUARD_FAILURE_ROOT_APPROVED
       formal_connection: NONE
   - report_code: school_17
+    submission_commit: 6a293d6f7d2e7c2b59e6c5be3b1aee2e25d967f7
     preceding_submission_commit: 7e836ed3a24485d8c3faed3d894d9ab87d6e13ec
     sheet: 校17
     title: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
@@ -1023,7 +1024,7 @@ slices:
       evidence_tier: B
       source_replay_artifact: /tmp/ipweb-school17-evidence-review/source-replay-artifact.json
       direct_mounted_source_compare: unavailable
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: teacher-teaching-ratio/normalization/completion-receipt.json
       original_data_rows: 746

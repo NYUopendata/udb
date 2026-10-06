@@ -6,7 +6,7 @@
 
 校17七原件746列／13754原格→固定9欄，596保留、150明示排除；原校碼1195、公式cache原文字及完整原列保留。JSON11／9與SQL12／10原件全欄核對、兩輪追加及7次明細表lateCHECK雙表回滾／重試通過；歷史1789／7153→3577／14305，SEQ0、identity3312／10245→5696／19781，缺號不重設。首baseline float／Decimal比較harness誤判及identity歷史漂移均保留，後者原因UNKNOWN，兩次完整live狀態相同後核准續驗。
 
-3425.NET PASS＋1既有未執行、Python701＋28subtests、3原件loss controls；Roslyn46／7／681 errors=[]及runtime/assembly SHA gate在SQL前。[校17完整證據](teacher-teaching-ratio/normalization/README.md)。校17待root覆核提交，之後核对18項總結；正式資料庫零連線、零寫入。
+3425.NET PASS＋1既有未執行、Python701＋28subtests、3原件loss controls；Roslyn46／7／681 errors=[]及runtime/assembly SHA gate在SQL前。[校17完整證據](teacher-teaching-ratio/normalization/README.md)。校17已覆核並提交 `6a293d6f7d2e7c2b59e6c5be3b1aee2e25d967f7`，18項總清單已核對；正式資料庫零連線、零寫入。
 
 ## 歷史紀錄
 

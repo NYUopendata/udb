@@ -27,3 +27,5 @@
 驗收結果：7個JSON完整before／after相同；21個成功批次及7個lateCHECK回滾均通過，既存兩表資料、reference／schema／SEQ不變。最終兩表3,577／14,305列，identity5,696／19,781。root獨立原件、全SHA及雙表逐欄核對通過。完整記錄見[完成receipt](completion-receipt.json)與[封存清單](evidence-archive.json)，本批待提交。
 
 初Python RED未先單獨compile／discovery，已保留並另執行compile→discovery→相同測試有效RED；不冒稱初次流程完整。首次GREEN揭露schema舊欄位缺宣告、既有raw／byte-copy fixture與新契約不合、缺manifest在ReadSource前失敗無trace，皆保留首次失敗並如實適配既有測試。新26項測試未改；補充RED各自保留前實作快照。格式追溯補正前的normalize／fullsuite留在pre-format證據，最終驗收綁normalized-final與final-code。
+
+實作已提交 `6a293d6f7d2e7c2b59e6c5be3b1aee2e25d967f7`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。

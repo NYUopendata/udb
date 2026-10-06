@@ -2,7 +2,7 @@
 
 Version: 1.39.0 · Last updated: 2026-10-06
 
-依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為17項完成、1項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14、校15、校16與校17已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[最新校17證據](teacher-teaching-ratio/normalization/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校17本批待覆核提交；18項核准來源前置與離線驗收均已補齊，僅校3正式相容性另案pending。初始缺口歷史見[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為17項完成、1項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14、校15、校16與校17已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[最新校17證據](teacher-teaching-ratio/normalization/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校17已提交 `6a293d6f7d2e`；18項核准來源前置與離線驗收均已補齊，僅校3正式相容性另案pending。初始缺口歷史見[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
 `MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示仍有來源驗收或正式相容性阻礙；目前僅校3正式Issue327未解。既有歷史CLI／SQL證據保留；正式schema、identity、reference及部署狀態依各表限制。本次只連隔離school驗收庫，未連正式資料庫。校3正式匯入維持舊程式。
 
@@ -35,7 +35,7 @@ Version: 1.39.0 · Last updated: 2026-10-06
 | `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `MIGRATION_DONE` | 兩原件147列→441；固定10欄、原6/7欄完整報告、原件JSON/SQL2輪/rollback/retry及受控HTTP；[證據](sird-opendata-website-list/physical-projection/README.md) | f8e62362dbbc |
 | `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `MIGRATION_DONE` | 兩原件436列／5625原格→固定17欄；原件JSON18／SQL19雙輪rollback/retry，技專教師0僅CLI，CP950兩字SQL投影為接受限制；[證據](foreign-language-teacher-and-student/physical-projection/README.md) | 65b1b842f27e |
 | `school_16` / 校16 | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `MIGRATION_DONE` | 103原列／630原格→固定6欄；原件JSON9／SQL10雙輪rollback/retry，identity gaps保留、SEQ0；[證據](member-of-the-board-relatives-by-blood/physical-projection/README.md) | 930730831dc6 |
-| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`；`SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `MIGRATION_DONE` | 7原件746列／13754原格→596＋2384每輪；固定9欄必要manifest、原件JSON／雙表SQL雙輪＋7lateCHECK/retry；[證據](teacher-teaching-ratio/normalization/README.md) | 待本批commit |
+| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`；`SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `MIGRATION_DONE` | 7原件746列／13754原格→596＋2384每輪；固定9欄必要manifest、原件JSON／雙表SQL雙輪＋7lateCHECK/retry；[證據](teacher-teaching-ratio/normalization/README.md) | 6a293d6f7d2e |
 
 ## Python 前處理範圍
 
