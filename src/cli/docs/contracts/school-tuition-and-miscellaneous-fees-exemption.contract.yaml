@@ -1,8 +1,8 @@
 schema: ipweb.contract.v1
 id: school.tuition_and_miscellaneous_fees_exemption.import
 metadata:
-  version: 0.1.0
-  status: approved_for_stub_red
+  version: 0.2.0
+  status: shared_normalization_approved_for_red
   date: 2026-10-06
 source:
   facts_ref: ../school/report-migration/tuition-and-miscellaneous-fees-exemption/source-facts-2026-10-06.json
@@ -10,9 +10,9 @@ source:
   profiles:
     HEDB: {first_sheet: 工作表2, rows: 144, columns: 9, target_rows: 720, periods: ['113/1', '113/2']}
     TVEDB: {first_sheet: 工作表1, rows: 146, columns: 11, target_rows: 730, periods: ['113/1', '113/2']}
-  normalization: new_byte_copy_and_manifest_no_source_cell_rewrite_both_hashes_and_identical_bytes_verified_at_import
+  normalization: shared_JSON_physicalProjection_fixed12_with_source_config_output_hashes_full_original_row_cell_ledger
   path_policy: absolute_original_and_output_distinct_no_symlinks_no_existing_output_or_manifest
-  scope: first_physical_worksheet_only_complete_five_kind_profile
+  scope: explicitly_mapped_approved_first_worksheet_complete_five_kind_profile_secondary_sheet_excluded
   unsupported: [secondary_gender_sheet, presentation_multirow_or_merged_headers, formulas, non_General_numeric_format]
   termination: first_all_physical_cells_blank_row
   legacy_cell_scan: stop_on_blank_cell_when_zero_based_column_exceeds_physical_cell_count
@@ -21,7 +21,7 @@ source:
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: Effect_manifest_paths_hashes_byte_identity_physical_cells_and_original_path_classification
+    ReadSource: Effect_fixed12_manifest_config_source_output_binding_full_ledger_semantic_presence_and_original_path_classification
     Validate: Pure_nonempty_unique_headers_required_period_school_and_five_kind_headers_and_physical_cells
     ApplyBusinessRules: Effect_all_counts_strict_Int32_before_any_query_then_university_and_distinct_raw_period_readonly_queries
     ShapeTarget: Pure_source_major_and_physical_kind_column_order_expand_five_rows
@@ -80,5 +80,21 @@ acceptance:
   excluded: [formal_deployment, production_connection, push, other_reports]
 delivery:
   command: moe-tuition-and-miscellaneous-fees-exemption_import_--file_--manifest_--target_--output_for_JSON
-  normalizer: src/cli/tools/excel/normalize_tuition_and_miscellaneous_fees_exemption.py
+  normalizer: src/cli/tools/excel/normalize_excel.py
   evidence: ../school/report-migration/tuition-and-miscellaneous-fees-exemption/
+
+shared_normalization_amendment:
+  authority: user_shared_Python_JSON_fixed_CLI_and_root_approved_2026_10_06
+  fixed_columns: [原始列號, 原始列序, 學年度, 學期, 學校代碼, 名稱, 低收入戶學生人數, 中低收入戶學生人數, 身心障礙學生及身心障礙人士子女人數, 特殊境遇家庭之子女人數, 原住民學生人數, 存在欄位順序]
+  mapping: school-normalization.headers.json_two_explicit_sheet_and_source_header_profiles
+  numeric: Python_existing_finite_Int32_General_display_policy_only_no_business_defaults
+  structure: Python_blank_tail_and_stop_policy_with_full_excluded_original_row_inventory
+  presence: JSON_array_unique_fixed_semantic_headers_in_original_physical_cell_order
+  source_count: entire_source_inventory_including_excluded_rows_never_flat_count
+  cli: no_original_geometry_or_numeric_display_or_blank_tail_logic_no_bytecopy_raw_fallback
+  validation: five_required_counts_physical_presence_no_missing_zero_explicit_blank_InvalidInteger
+  original_classification: unchanged_case_sensitive_original_path_last_match_wins_business_semantics
+  ledger: all_original_cells_including_not_selected_設立別_類別_and_full_header_cells
+  oracle: independent_raw_original_Excel_not_normalized_or_mapping_execution
+  repeats: append_two_rounds_each_profile_CHECK_rollback_retry_noreset_keep_existing_composite_keys
+  schema_and_business: unchanged_per_row_clock_raw_school_code_mixed_113_periods_original_1195_1085

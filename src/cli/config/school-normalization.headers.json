@@ -3020,6 +3020,204 @@
           "學校自籌經費(B)女"
         ]
       }
+    },
+    {
+      "id": "school-tuition-fees-exemption-hedb-113",
+      "fileNamePattern": ".*校12-學雜費減免人數數據\\.xlsx$",
+      "sheetName": "工作表2",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "名稱",
+          "低收入戶學生人數",
+          "中低收入戶學生人數",
+          "身心障礙學生及身心障礙人士子女人數",
+          "特殊境遇家庭之子女人數",
+          "原住民學生人數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "名稱",
+        "低收入戶學生人數",
+        "中低收入戶學生人數",
+        "身心障礙學生及身心障礙人士子女人數",
+        "特殊境遇家庭之子女人數",
+        "原住民學生人數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校12-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "中低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "身心障礙學生及身心障礙人士子女人數"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "特殊境遇家庭之子女人數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "原住民學生人數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校12學雜費減免-hedb",
+        "legacyForm": "FrmTuitionAndMiscellaneousFeesExemption.cs",
+        "table": "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-tuition-fees-exemption-tvedb-113",
+      "fileNamePattern": ".*校12-技專學雜費減免人數數據\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "類別",
+          "學校代碼",
+          "名稱",
+          "低收入戶學生人數",
+          "中低收入戶學生人數",
+          "身心障礙學生及身心障礙人士子女人數",
+          "特殊境遇家庭之子女人數",
+          "原住民學生人數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "名稱",
+        "低收入戶學生人數",
+        "中低收入戶學生人數",
+        "身心障礙學生及身心障礙人士子女人數",
+        "特殊境遇家庭之子女人數",
+        "原住民學生人數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校12-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "中低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "身心障礙學生及身心障礙人士子女人數"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "特殊境遇家庭之子女人數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "原住民學生人數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校12學雜費減免-tvedb",
+        "legacyForm": "FrmTuitionAndMiscellaneousFeesExemption.cs",
+        "table": "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
+        "dataSource": "TVEDB"
+      }
     }
   ]
 }
