@@ -813,6 +813,7 @@ slices:
       final_rows_and_sequence: 7873
       formal_connection: NONE
   - report_code: school_14
+    submission_commit: f8e62362dbbc3ba0f2872d189134f1b7d96a878a
     preceding_submission_commit: 74a6563f77367c0b23ae0a3d6d72231569c1d325
     historical_data_import_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
     sheet: 校14
@@ -838,7 +839,7 @@ slices:
     excluded: [earlier_deliveries, existing_problem_xlsx]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: sird-opendata-website-list/physical-projection/completion-receipt.json
       original_rows: 147

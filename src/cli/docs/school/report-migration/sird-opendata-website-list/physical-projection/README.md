@@ -21,3 +21,5 @@ CLI僅讀固定10文字欄與必填manifest／config／來源雜湊，沒有原�
 - [受控HTTP驗收](reproduce/run_http_probe.py)
 
 前處理使用 `tools/excel/normalize_excel.py --source <原始Excel> --config config/school-normalization.headers.json --out <新目錄>`；兩真來源mapping為`school-sird-opendata-website-list-hedb-114`／`-tvedb-114`，受控七欄為`-controlled-seven-114`。CLI使用`sird-opendata-website-list import --file <固定平面Excel> --manifest <manifest.json> --target json --output <新JSON> --report-output <新報告.xlsx>`；離線驗收明示`--skip-url-checks`，正常使用預設檢查HTTP。
+
+實作已提交 `f8e62362dbbc3ba0f2872d189134f1b7d96a878a`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
