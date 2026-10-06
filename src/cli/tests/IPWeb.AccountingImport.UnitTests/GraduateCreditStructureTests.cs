@@ -105,7 +105,7 @@ public sealed class GraduateCreditStructureTests : IDisposable
     [Fact]
     public void Table_uses_explicit_YEAR_overlay_and_20_columns()
     { using var t = GraduateCreditStructureDataTable.Create([]); Assert.Equal(20, t.Columns.Count); Assert.Equal("YEAR", t.Columns[3].ColumnName); Assert.Equal("AREA_ID", t.Columns[19].ColumnName); Assert.True(t.Columns[6].AllowDBNull); Assert.False(t.Columns[8].AllowDBNull); Assert.Equal(typeof(decimal), t.Columns[13].DataType); }
-    private ImportRequest Workbook(string mode = "valid", string? numeric = null)
+    private ImportRequest Workbook(string mode = "valid", string? numeric = null, string? display = null)
     {
         Directory.CreateDirectory(dir); var original = Path.Combine(dir, "高教.xlsx");
         using (var doc = SpreadsheetDocument.Create(original, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
@@ -121,15 +121,41 @@ public sealed class GraduateCreditStructureTests : IDisposable
             if (mode == "merge") ws.Worksheet.Append(new MergeCells(new MergeCell { Reference = "A1:B1" }));
             book.Workbook.Append(new Sheets(new Sheet { Id = book.GetIdOfPart(ws), SheetId = 1, Name = "data" }));
         }
-        var copy = Path.Combine(dir, "copy.xlsx"); File.Copy(original, copy); string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
-        var manifest = Path.Combine(dir, "manifest.json"); File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.graduate-credit-structure.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = mode == "path" ? original : copy, outputSha256 = Hash(copy) }));
-        if (mode == "hash") File.AppendAllText(copy, "bad");
-        if (mode == "symlink") { File.Delete(copy); File.CreateSymbolicLink(copy, original); }
+        var copy=Path.Combine(dir,"copy.xlsx");
+        string[] fields=["學年度","學校代碼","學院名稱","學系代碼(舊制統計處)","學系代碼(新制統計處代碼)","學系名稱","學制名稱","學制代碼",..GraduateCreditStructureApplyBusinessRulesStage.CreditMapping.Keys];
+        string[] fixedHeaders=["原始列號","原始列序",..fields,"存在欄位順序"];
+        string[] rawHeaders=[..Common,"畢業總學分數"];string[] raw=["114","1","院","I","系","學士班","RB1",numeric??"128"];
+        var values=raw.ToArray();values[7]=display??numeric??"128";
+        var flat=fields.Select(h=>Array.IndexOf(rawHeaders,h) is var i&&i>=0?values[i]:"").ToArray();
+        using(var doc=SpreadsheetDocument.Create(copy,DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        {
+            var book=doc.AddWorkbookPart();book.Workbook=new Workbook();var ws=book.AddNewPart<WorksheetPart>();var data=new SheetData();ws.Worksheet=new Worksheet(data);
+            Cell C(int c,int r,string v)=>new(){CellReference=$"{(char)('A'+c)}{r}",DataType=CellValues.InlineString,InlineString=new InlineString(new Text(v))};
+            data.Append(new Row(fixedHeaders.Select((v,i)=>C(i,1,v))){RowIndex=1});
+            string[] row=["2","0",..flat,JsonSerializer.Serialize(rawHeaders)];var cells=row.Select((v,i)=>C(i,2,v)).ToArray();
+            if(mode=="formula")cells[19].CellFormula=new CellFormula("1+1");
+            if(mode is "format" or "numeric-output")cells[19]=new Cell(){CellReference="T2",CellValue=new CellValue(numeric??"128")};
+            data.Append(new Row(cells){RowIndex=2});if(mode=="merge")ws.Worksheet.Append(new MergeCells(new MergeCell(){Reference="A1:B1"}));
+            book.Workbook.Append(new Sheets(new Sheet(){Id=book.GetIdOfPart(ws),SheetId=1,Name="data"}));
+        }
+        string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+        var profile="binary64-g15-finite-abs-lt-1e8-scale-lte-2";
+        var policy=new{columns=rawHeaders.Select((h,i)=>new{sourceColumn=i+1,targetHeader=h}),sourceRowHeader="原始列號",sourceRowOrdinalHeader="原始列序",rowInventoryPolicy="physical-rows",presenceHeader="存在欄位順序",formulaPolicy="reject",mergedPolicy="reject",blankRowPolicy="stop-and-report-remainder",blankTailPolicy="stop-when-blank-column-index-exceeds-physical-cell-count",numericFormats=new Dictionary<string,string>{{"0",profile},{"49",profile}}};
+        var mapping=new{id="school-graduate-credit-structure-hedb",fileNamePattern=".*",sheetName="data",sourceHeaders=new[]{rawHeaders},headers=fixedHeaders,physicalProjection=policy};
+        var config=Path.Combine(dir,"config.json");File.WriteAllText(config,JsonSerializer.Serialize(new{schema="ipweb.school.normalization-config.v1",mappings=new[]{mapping}}));
+        var row3cells=new[]{new{coordinate="A3",column=1,value="",rawValue="",physicalBlank=true,numberFormatId=0,type=(string?)null}};
+        var row7cells=new[]{new{coordinate="A7",column=1,value="114",rawValue="114",physicalBlank=false,numberFormatId=0,type="inlineStr"}};
+        object[] ledger=[new{sourceRow=2,sourceRowOrdinal=0,sourceValues=raw,sourceCells=raw.Select((v,i)=>new{coordinate=$"{(char)('A'+i)}2",column=i+1,value=values[i],rawValue=v,physicalBlank=false,numberFormatId=0,type=i==7&&numeric is not null?null:"inlineStr"}).ToArray(),outputs=rawHeaders.Select((h,i)=>new{outputRow=2,targetHeader=h,sourceCoordinate=$"{(char)('A'+i)}2",value=values[i]}).ToArray(),omittedCells=Array.Empty<object>()},
+            new{sourceRow=3,sourceRowOrdinal=1,sourceValues=new[]{""},sourceCells=row3cells,outputs=Array.Empty<object>(),omittedCells=new[]{new{coordinate="A3",reason="after-first-physical-blank-row"}}},
+            new{sourceRow=7,sourceRowOrdinal=2,sourceValues=new[]{"114"},sourceCells=row7cells,outputs=Array.Empty<object>(),omittedCells=new[]{new{coordinate="A7",reason="after-first-physical-blank-row"}}}];
+        object[] excluded=[new{sourceRow=3,sourceRowOrdinal=1,sourceValues=new[]{""},sourceCells=row3cells,reason="after-first-physical-blank-row"},new{sourceRow=7,sourceRowOrdinal=2,sourceValues=new[]{"114"},sourceCells=row7cells,reason="after-first-physical-blank-row"}];
+        var manifest=Path.Combine(dir,"manifest.json");File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.normalized-sheet.v1",normalizationMode="physicalProjection",sourcePath=original,sourceSha256=Hash(original),sourceSheet="data",outputPath=mode=="path"?original:copy,outputSha256=Hash(copy),outputSheet="data",configPath=config,configSha256=Hash(config),configId=mapping.id,configMapping=mapping,headers=fixedHeaders,dataRowCount=1,sourceRowCount=3,sourceRowLedger=ledger,excludedRows=excluded,sourcePhysicalRowNumbers=new[]{1,2,3,7},sourceLastRowNumber=7}));
+        if(mode=="hash")File.AppendAllText(copy,"bad");if(mode=="symlink"){File.Delete(copy);File.CreateSymbolicLink(copy,original);}
         return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
     }
     [Fact]
     public void Read_preserves_LastRowNum_budget_and_reference_values()
-    { var q = Workbook(); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns(new UniversityKeyDto("K", "N")); var s = Substitute.For<ISchoolFeesSystemQueryService>(); s.ByCode("RB1").Returns(new SchoolFeesSystemDto(" CODE ")); var r = new GraduateCreditStructureReadSourceStage(u, s, () => new(2026, 10, 5, 12, 0, 0), new(q)).Execute(q); var row = Assert.Single(r.Rows); Assert.Equal(6, r.AreaAllocationCount); Assert.Equal("K", row.UniversityKey); Assert.Equal("CODE", row.SystemKeys[6]); Assert.Equal(Audit, row.AuditDates[7]); Assert.Equal(0, row.AreaOrdinal); }
+    { var q = Workbook(); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns(new UniversityKeyDto("K", "N")); var s = Substitute.For<ISchoolFeesSystemQueryService>(); s.ByCode("RB1").Returns(new SchoolFeesSystemDto(" CODE ")); var r = new GraduateCreditStructureReadSourceStage(u, s, () => new(2026, 10, 5, 12, 0, 0), new(q)).Execute(q); var row = Assert.Single(r.Rows); Assert.Equal(6, r.AreaAllocationCount); Assert.Equal("K", row.UniversityKey); Assert.Equal("CODE", row.SystemKeys[7]); Assert.Equal(Audit, row.AuditDates[17]); Assert.Equal(0, row.AreaOrdinal); }
     [Theory]
     [InlineData("hash")]
     [InlineData("formula")]
@@ -143,11 +169,11 @@ public sealed class GraduateCreditStructureTests : IDisposable
     [InlineData("154.19999999999999", "154.2")]
     [InlineData("-154.19999999999999", "-154.2")]
     [InlineData("0.10000000000000001", "0.1")]
-    public void Numeric_display_removes_Excel_storage_tail(string raw, string expected)
+    public void Read_preserves_Python_materialized_display_text(string raw, string expected)
     {
-        var q = Workbook(numeric: raw);
+        var q = Workbook(numeric: raw, display: expected);
         var source = new GraduateCreditStructureReadSourceStage(Substitute.For<IUniversityQueryService>(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q);
-        Assert.Equal(expected, Assert.Single(source.Rows).Cells.Single(c => c.Column == 7).Value);
+        Assert.Equal(expected, Assert.Single(source.Rows).Cells.Single(c => c.Column == 17).Value);
     }
     [Theory]
     [InlineData("123.45678901234567")]
@@ -155,11 +181,11 @@ public sealed class GraduateCreditStructureTests : IDisposable
     [InlineData("-0.001")]
     [InlineData("100000000")]
     [InlineData("-100000000")]
-    public void Numeric_display_rejects_unreviewed_precision_or_range(string raw)
+    public void Read_rejects_numeric_cells_in_fixed_text_format(string raw)
     {
-        var q = Workbook(numeric: raw);
+        var q = Workbook(mode: "numeric-output", numeric: raw);
         var exception = Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(Substitute.For<IUniversityQueryService>(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q));
-        Assert.Contains(exception.Issues, issue => issue.Code == "UnsupportedNumericPrecision");
+        Assert.Contains(exception.Issues, issue => issue.Code == "InvalidNormalizedInput");
     }
     [Fact]
     public void Lookup_failure_is_structured()

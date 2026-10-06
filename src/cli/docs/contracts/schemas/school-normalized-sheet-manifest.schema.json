@@ -176,6 +176,24 @@
         "type": "integer",
         "minimum": 2
       }
+    },
+    "sourcePhysicalRowNumbers": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "prefixItems": [
+        {
+          "const": 1
+        }
+      ],
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "sourceLastRowNumber": {
+      "type": "integer",
+      "minimum": 2
     }
   },
   "additionalProperties": false,
@@ -328,6 +346,10 @@
                   "items": {
                     "type": "object"
                   }
+                },
+                "sourceRowOrdinal": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "additionalProperties": false
@@ -356,6 +378,32 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "required": [
+          "sourcePhysicalRowNumbers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sourceRowLedger": {
+            "items": {
+              "required": [
+                "sourceRowOrdinal"
+              ]
+            }
+          }
+        }
+      }
     }
-  ]
+  ],
+  "dependentRequired": {
+    "sourcePhysicalRowNumbers": [
+      "sourceLastRowNumber"
+    ],
+    "sourceLastRowNumber": [
+      "sourcePhysicalRowNumbers"
+    ]
+  }
 }

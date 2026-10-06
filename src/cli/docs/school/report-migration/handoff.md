@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2與校2完整migration已完成核准離線profiles，合計3完成／15待補齊。校2共用JSON→Python physicalProjection→固定13欄CLI，18557原列逐欄核對原件；最終碼隔離驗收保留111343列，雙輪及兩来源真回滾／重試新增55671至167014列。root獨立原件覆核PASS；3033個.NET測試（另1既有skip）、560個Python測試＋28subtests及fresh Roslyn比較通過。詳見[校2證據](compulsory-course-credits/physical-projection/README.md)。
+校1-1、校1-2與校2完整migration維持3完成／15待補齊。校3共用JSON→Python physicalProjection→固定21欄CLI及8817原列原格追溯已補齊；兩原件獨立OOXML逐欄比對2JSON／雙輪SQL／兩來源真回滾重試通過。既存264421→528841列，新增264420；SEQ290872→581743。3054個.NET測試（另1既有NotExecuted）、573個Python測試＋28subtests及fresh Roslyn28types／7bindings／479calls／零差異。詳見[校3證據](graduate-credit-structure/physical-projection/README.md)。
 
-本批待root最終覆核與commit，之後下一項校3。正式資料庫未連線；正式schema/reference限制保留。校3正式舊匯入、校15已接受CP950限制、校17原碼1195及兩問題列隔離決議不變。
+Root獨立openpyxl原件覆核與第二agent review均PASS；本批待commit，之後下一項校4。校3仍為MIGRATION_PENDING：YEAR僅離線overlay，正式RPT_MST_KEY相容性Issue327未解，正式匯入維持舊程式。本批沒有正式DB連線或寫入。校15已接受CP950限制、校17原碼1195及兩問題列隔離決議不變。
 
 ## 歷史紀錄
 

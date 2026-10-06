@@ -1,4 +1,8 @@
-"""Preserve physical XLSX cells for the approved flat school 3 profiles."""
+"""Legacy evidence-only physical XLSX copy tool.
+
+The current CLI rejects this legacy manifest. Use normalize_excel.py with the
+shared school JSON mapping for the supported physicalProjection pipeline.
+"""
 import argparse,hashlib,json,shutil
 from pathlib import Path
 

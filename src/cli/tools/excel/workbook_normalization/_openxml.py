@@ -275,3 +275,13 @@ def read_cell_facts(path: Path, sheet: SheetInfo) -> dict:
             fact["formula"] = ""
         result[coordinate] = fact
     return result
+
+
+def read_physical_row_numbers(path: Path, sheet: SheetInfo) -> list[int]:
+    """Actual row elements, including empty rows; never worksheet dimension or padded matrix."""
+    with zipfile.ZipFile(path) as archive:
+        root = ET.fromstring(archive.read(sheet.path))
+    numbers = [int(row.get('r', '0')) for row in root.findall(f'.//{{{MAIN_NS}}}row')]
+    if not numbers or numbers[0] != 1 or any(n <= 0 for n in numbers) or numbers != sorted(set(numbers)):
+        raise NormalizationError('InvalidPhysicalRowInventory', 'Physical rows must be unique, ordered and start with header row one.')
+    return numbers

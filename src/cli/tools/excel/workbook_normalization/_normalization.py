@@ -16,10 +16,11 @@ def normalize_with_rule(
     rule: NormalizationRule,
     merged_ranges: list[MergedCellRange] | None = None,
     cell_facts: dict | None = None,
+    physical_row_numbers: list[int] | None = None,
 ) -> NormalizedSheet:
     if rule.physical_projection is not None:
         from ._physical_projection import normalize_physical_projection
-        return normalize_physical_projection(matrix, rule, cell_facts or {}, merged_ranges or [])
+        return normalize_physical_projection(matrix, rule, cell_facts or {}, merged_ranges or [], physical_row_numbers)
     if rule.unpivot is not None:
         from ._unpivot import normalize_unpivot
         return normalize_unpivot(matrix, rule, cell_facts or {}, merged_ranges or [])

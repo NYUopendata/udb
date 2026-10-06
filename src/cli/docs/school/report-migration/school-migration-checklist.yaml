@@ -1,11 +1,11 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.24.0
+version: 1.25.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_3
+  ordered_next: school_4
   pending_slices: [ school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: compulsory-course-credits/physical-projection/README.md
+  active_slice_review: graduate-credit-structure/physical-projection/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_latest_SOP_original_excel_JSON_SQL_acceptance_other15_static_audit
+  audit_kind: school1_1_school1_2_school2_done_school3_offline_PASS_formal_pending_other14_static_audit
   migration_complete_count: 3
   migration_pending_count: 15
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.25.0
+    date: 2026-10-06
+    change_set: [school3_shared_physical_projection_inventory_G15_fixed_CLI_original_ledger_offline_acceptance]
+    status_delta: 3_migration_done_15_pending_school3_offline_PASS_formal_issue327_pending
   - version: 1.24.0
     date: 2026-10-06
     change_set: [school2_shared_physical_projection_presence_order_fixed_CLI_original_ledger_acceptance]
@@ -300,20 +304,22 @@ slices:
     target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
     status: [DISCOVERED, MIGRATION_PENDING]
     historical_cli_status: CLI_PENDING
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_INVENTORY_G15
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_two_approved_114_profiles_YEAR_offline_overlay_only
+    latest_sop_end_to_end_status: PASS_OFFLINE_ONLY_FORMAL_PENDING
     reassessment: sop-reaudit-2026-10-06.md
     historical_offline_completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED]
-    remaining_gates: [SCHEMA_TYPE_LENGTH_CONTRACT, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
-    evidence_state: historical_YEAR_overlay_offline_PASS_current_formal_compatibility_PENDING
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_OFFLINE_END_TO_END_ACCEPTANCE]
+    remaining_gates: [FORMAL_SCHEMA_RPT_MST_KEY_COMPATIBILITY, FORMAL_COMPATIBILITY_REACCEPTANCE]
+    latest_sop_evidence: graduate-credit-structure/physical-projection/README.md
+    closeout_status: root_review_commit_pending
+    evidence_state: original_Excel_JSON_SQL_two_rounds_rollback_retry_YEAR_overlay_PASS_formal_PENDING
     tracking_issue: https://github.com/NYUopendata/udb/issues/327
     production_import_policy: RETAIN_LEGACY_IMPORTER_UNCHANGED
-    runtime_change: NONE
+    runtime_change: SHARED_PYTHON_FIXED_CLI_INPUT_ONLY_FORMAL_WRITER_UNCHANGED
     formal_observation:
       checked_at: '2026-10-06T08:54:30+08:00'
       schema: RPT_MST_KEY_nvarchar12_NOT_NULL_no_YEAR
@@ -337,10 +343,12 @@ slices:
       endpoint: 127.0.0.1:14369
       database: IPWEB_SCHOOL3_20261005
       source_facts: graduate-credit-structure/source-facts.json
-      acceptance: graduate-credit-structure/acceptance-2026-10-05.md
-      archive_manifest: graduate-credit-structure/evidence/manifest.json
-      final_rows_including_sentinel: 264421
-      final_sequence: 290872
+      acceptance: graduate-credit-structure/physical-projection/README.md
+      archive_manifest: graduate-credit-structure/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 528841
+      final_code_initial_rows: 264421
+      final_code_added_rows: 264420
+      final_sequence: 581743
       reference_mode: SIMULATED_SOURCE_DERIVED
       formal_schema: NOT_VERIFIED_YEAR_vs_RPT_MST_KEY_conflict_unresolved
       formal_identity: NOT_VERIFIED

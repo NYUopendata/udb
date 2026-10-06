@@ -1,21 +1,21 @@
 schema: ipweb.contract.v1
 id: school.graduate_credit_structure.import
-metadata: {version: 0.2.0, status: approved_by_root_for_this_offline_scope}
+metadata: {version: 0.3.0, status: approved_by_root_for_this_offline_scope}
 source:
   facts_ref: ../school/report-migration/graduate-credit-structure/source-facts.json
   profiles: [114_HEDB_flat_11410_third, 114_TVEDB_flat_11410_third]
-  worksheet: first_or_explicit_name
-  normalization: byte_identical_copy_manifest_original_and_output_SHA256_paths_no_symlinks
-  shape: row_1_unique_trimmed_headers_no_merged_formula_only_General_or_text_numeric_format
+  worksheet: mapping_sourceSheet_outputSheet_bound_explicit_override_must_match
+  normalization: shared_JSON_physicalProjection_source_config_mapping_output_SHA256_no_symlinks
+  shape: fixed_21_text_columns_contiguous_normalized_rows_no_formula_merge
   presence: preserve_physical_cells_explicit_blank_absent_distinction
-  numeric_display: ReadSource_double_G15_invariant_only_finite_abs_lt_100000000_and_decimal_scale_lte_2_else_UnsupportedNumericPrecision
+  numeric_display: Python_JSON_opt_in_binary64_G15_invariant_finite_abs_lt_100000000_decimal_scale_lte_2_only_numeric_cells_format_0_49
   numeric_scope: selected_profiles_NPOI_2_7_zh_TW_verified_decimal_equivalence_not_general_formatter_support
   text_credits: preserve_original_text_decimal_parse_without_G15_or_rounding
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: verify_manifest_read_physical_cells_materialize_university_system_lookup_and_per_credit_cell_clock_capture_last_row_and_physical_ordinals
-    Validate: required_year_school_department_name_system_and_Total_header_unique_no_empty_valid_batch
+    ReadSource: verify_fixed_format_provenance_inventory_ordinal_extent_then_materialize_university_system_lookup_and_per_credit_cell_clock
+    Validate: fixed_semantic_fields_no_empty_valid_batch_name_Total_presence_checked_in_Rules
     ApplyBusinessRules: legacy_trim_decimal_mapping_name_filter_defaults_no_dedup
     ShapeTarget: flatten_each_present_credit_in_physical_order_keep_source_ordinal_no_IO
     PrepareWrite: pure_plan_rows_target_defaults_placeholder_keys_and_area_ordinals
@@ -23,11 +23,11 @@ pipeline:
     ProjectResult: source_and_prepared_counts_issues_traces
 behavior:
   authority: FrmSirdGraduateCreditStructure_Processor_delegates_NoCenterSpecification_implementation_over_comment
-  row_end: first_physical_all_blank_row_terminates
-  cell_end: explicit_blank_zero_based_column_exceeds_physical_cell_count_terminates
+  row_end: Python_first_physical_all_blank_row_stops_output_report_stop_and_remaining_physical_rows
+  cell_end: Python_declared_blank_tail_policy_reports_all_omitted_cells
   year: trimmed_string_not_integer_no_semester_mapping_no_report_master_lookup
   school: trim_PadLeft_4_zero_shared_university_v3_missing_empty
-  system: physical_name_code_last_wins_SYS_SYSTEM_DET_first_match_no_active_filter_missing_empty
+  system: semantic_presence_order_name_code_last_wins_SYS_SYSTEM_DET_first_match_no_active_filter_missing_empty
   fields:
     學院名稱: COLLAGE_NAME
     學系代碼(舊制統計處): DEPARTMENT_ID
@@ -77,5 +77,21 @@ approved_by_root_for_this_offline_scope:
 exclusions: [other_school_reports, source_edits, formal_schema_or_reference_acceptance, deployment, push]
 delivery:
   command: graduate-credit-structure_import
-  normalization_tool: src/cli/tools/excel/normalize_graduate_credit_structure.py
-  manifest_schema: ipweb.school.graduate-credit-structure.source-manifest.v1
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  profiles: [school-graduate-credit-structure-hedb, school-graduate-credit-structure-tvedb]
+  headers: [原始列號, 原始列序, 學年度, 學校代碼, 學院名稱, 學系代碼(舊制統計處), 學系代碼(新制統計處代碼), 學系名稱, 學制名稱, 學制代碼, 畢業專業學分數必修, 畢業專業學分數選修, 畢業通識/共同學分數必修, 畢業通識/共同學分數選修, 畢業實習學分數校內必修, 畢業實習學分數校內選修, 畢業實習學分數校外必修, 畢業實習學分數校外選修, 其他畢業學分數, 畢業總學分數, 存在欄位順序]
+  presence: unique_fixed_semantic_header_JSON_array_same_order_as_original_cells_minus_declared_omissions
+  row_inventory: opt_in_physical_rows_including_empty_row_elements_no_matrix_gap_rows_no_dimension_extent
+  row_ordinal: zero_based_nonheader_physical_row_enumeration_reported_in_ledger_and_fixed_column
+  extent: sourcePhysicalRowNumbers_including_header_and_sourceLastRowNumber_max_physical_row_not_dimension
+  area_binding: CLI_AreaAllocationCount_sourceLastRowNumber_minus_1_AreaOrdinal_fixed_original_row_ordinal
+  ledger: full_original_values_types_formats_numeric_display_separate_all_rows_and_cells_have_disjoint_disposition
+  business_exclusions: NoCenter_stays_CLI_original_Excel_oracle_records_full_rows_reasons_and_AREA_gaps
+  validation: fixed_format_and_source_config_mapping_output_hashes_inventory_count_presence_order_before_reference_queries
+  expected: independent_original_Excel_not_normalized_not_mapping_runtime_every_JSON_SQL_field_and_row_disposition
+  formal_status: MIGRATION_PENDING_Issue327_YEAR_overlay_only_formal_legacy_import_retained

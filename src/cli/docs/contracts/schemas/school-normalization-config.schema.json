@@ -374,13 +374,38 @@
                 "const": "stop-when-blank-column-index-exceeds-physical-cell-count"
               },
               "numericFormats": {
-                "const": {
-                  "0": "invariant-general",
-                  "49": "text"
-                }
+                "oneOf": [
+                  {
+                    "const": {
+                      "0": "invariant-general",
+                      "49": "text"
+                    }
+                  },
+                  {
+                    "const": {
+                      "0": "binary64-g15-finite-abs-lt-1e8-scale-lte-2",
+                      "49": "binary64-g15-finite-abs-lt-1e8-scale-lte-2"
+                    }
+                  }
+                ]
+              },
+              "sourceRowOrdinalHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rowInventoryPolicy": {
+                "const": "physical-rows"
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "dependentRequired": {
+              "sourceRowOrdinalHeader": [
+                "rowInventoryPolicy"
+              ],
+              "rowInventoryPolicy": [
+                "sourceRowOrdinalHeader"
+              ]
+            }
           }
         },
         "additionalProperties": false,
