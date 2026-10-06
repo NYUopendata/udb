@@ -224,8 +224,11 @@ def read_cell_facts(path: Path, sheet: SheetInfo) -> dict:
     with zipfile.ZipFile(path) as archive:
         root = ET.fromstring(archive.read(sheet.path))
         formats = [0]
+        format_codes = {0: "General", 49: "@"}
+        shared_values = read_shared_strings(archive)
         if 'xl/styles.xml' in archive.namelist():
             styles = ET.fromstring(archive.read('xl/styles.xml'))
+            format_codes.update({int(x.get('numFmtId')): x.get('formatCode') for x in styles.findall(f'{{{MAIN_NS}}}numFmts/{{{MAIN_NS}}}numFmt')})
             formats = [int(x.get('numFmtId', '0')) for x in styles.findall(f'{{{MAIN_NS}}}cellXfs/{{{MAIN_NS}}}xf')] or [0]
     cells = root.findall(f".//{{{MAIN_NS}}}c")
     anchors = {}
@@ -248,6 +251,8 @@ def read_cell_facts(path: Path, sheet: SheetInfo) -> dict:
                     cachedValue=cell.findtext(f"{{{MAIN_NS}}}v"), type=cell.attrib.get("t"),
                     physicalBlank=cell.find(f"{{{MAIN_NS}}}v") is None and cell.find(f"{{{MAIN_NS}}}is") is None and cell.attrib.get("t") is None and node is None,
                     numberFormatId=formats[int(cell.get('s', '0'))] if int(cell.get('s', '0')) < len(formats) else None)
+        fact['numberFormatCode'] = format_codes.get(fact['numberFormatId'])
+        fact['decodedRawValue'] = read_cell_text(cell, shared_values)
         if node is not None and node.get("t") == "shared":
             if node.get("si") not in anchors:
                 raise NormalizationError("SharedFormulaInvalid", "Missing same-sheet shared formula anchor.")

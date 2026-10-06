@@ -10,22 +10,39 @@ def fail(code,message):raise NormalizationError('PhysicalProjection'+code,messag
 def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=None):
  from ._normalization import find_header_block
  p=rule.physical_projection
- if not isinstance(p,dict) or p.get('formulaPolicy')!='reject' or p.get('mergedPolicy')!='reject' or p.get('numericFormats') not in ({'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'}) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
- if merged:fail('MergedCellsNotAllowed','Merged source cells are not supported.')
+ if not isinstance(p,dict):fail('InvalidConfig','Physical projection policy required.')
+ multi=p.get('mergedPolicy')=='declared-header-only'
+ formats=p.get('numericFormats')
+ lexical=isinstance(formats,dict) and bool(formats) and all(str(k).isdigit() and isinstance(v,dict) and set(v)=={'policy','formatCode'} and v['policy']=='finite-raw-lexeme' and isinstance(v['formatCode'],str) and v['formatCode'] for k,v in formats.items())
+ if p.get('formulaPolicy')!='reject' or p.get('mergedPolicy') not in ('reject','declared-header-only') or (not lexical and formats not in ({'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'})) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
+ header=find_header_block(matrix,rule.source_headers)
+ header_end=header+len(rule.source_headers)
+ if multi:
+  from ._openxml import column_name
+  if header!=0 or p.get('headerRows')!=list(range(1,header_end+1)) or not isinstance(p.get('headerMergedRanges'),list):fail('InvalidConfig','Declared contiguous original header rows required.')
+  if any(m.end_row>=header_end or m.start_row<0 for m in merged):fail('MergedCellsNotAllowed','Data merges are not supported.')
+  merge_names=[f'{column_name(m.start_col+1)}{m.start_row+1}:{column_name(m.end_col+1)}{m.end_row+1}' for m in merged]
+  if len(set(p['headerMergedRanges']))!=len(p['headerMergedRanges']) or sorted(merge_names)!=sorted(p['headerMergedRanges']):fail('HeaderMergeMismatch','Header merge inventory differs.')
+  if any(f.get('formula') is not None for f in facts.values()):fail('FormulaNotAllowed','Original formulas are not supported.')
+ elif merged:fail('MergedCellsNotAllowed','Merged source cells are not supported.')
  columns=p.get('columns');row_header=p.get('sourceRowHeader');presence_header=p.get('presenceHeader')
  ordinal_header=p.get('sourceRowOrdinalHeader');physical_inventory=p.get('rowInventoryPolicy')=='physical-rows'
  if (ordinal_header is not None or p.get('rowInventoryPolicy') is not None) and (not physical_inventory or ordinal_header not in rule.headers or ordinal_header in (row_header,presence_header) or not physical_row_numbers):fail('InvalidConfig','Physical inventory and a distinct ordinal header must be enabled together.')
- if not isinstance(columns,list) or not columns or len(rule.source_headers)!=1 or row_header not in rule.headers or presence_header not in rule.headers or row_header==presence_header or len(set(rule.headers))!=len(rule.headers):fail('InvalidConfig','Unique fixed headers and mappings required.')
+ if not isinstance(columns,list) or not columns or (not multi and len(rule.source_headers)!=1) or row_header not in rule.headers or presence_header not in rule.headers or row_header==presence_header or len(set(rule.headers))!=len(rule.headers):fail('InvalidConfig','Unique fixed headers and mappings required.')
  lookup={};targets=set()
  for item in columns:
   c=item.get('sourceColumn');t=item.get('targetHeader')
   if type(c) is not int or not 1<=c<=len(rule.source_headers[0]) or c in lookup or t not in rule.headers or t in (row_header,presence_header,ordinal_header) or t in targets:fail('InvalidConfig','Columns must map uniquely to fixed semantic headers.')
   lookup[c]=t;targets.add(t)
- header=find_header_block(matrix,rule.source_headers);by_row={}
- if physical_inventory and (header!=0 or physical_row_numbers[0]!=1):fail('InvalidConfig','Physical inventory requires original header row one.')
+ by_row={};header_cells={}
+ if physical_inventory and (header!=0 or physical_row_numbers[:header_end]!=list(range(1,header_end+1))):fail('InvalidConfig','Physical inventory requires original header row one.')
  for coordinate,f in facts.items():
   r,c=cell_position(coordinate);r+=1;c+=1
-  if r<=header+1:continue
+  if r<=header_end:
+   if multi:
+    value=f.get('decodedRawValue','')
+    header_cells.setdefault(r,[]).append(dict(coordinate=coordinate,column=c,rawValue=value,value=value,physicalBlank=bool(f.get('physicalBlank')),numberFormatId=f.get('numberFormatId'),numberFormatCode=f.get('numberFormatCode'),type=f.get('type')))
+   continue
   if c>len(rule.source_headers[0]):fail('UnknownSourceColumn',coordinate)
   raw=pad_row(list(matrix[r-1]) if r<=len(matrix) else [],c)[c-1]
   if f.get('formula') is not None:fail('FormulaNotAllowed',coordinate)
@@ -33,8 +50,12 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
   value=raw
   if not f.get('physicalBlank') and f.get('type') in (None,'n') and raw:
    if str(f.get('numberFormatId')) not in p['numericFormats']:fail('UnsupportedNumericFormat',coordinate)
+   if lexical and f.get('numberFormatCode')!=formats[str(f.get('numberFormatId'))]['formatCode']:fail('UnsupportedNumericFormat',coordinate)
    try:
-    if p['numericFormats'][str(f.get('numberFormatId'))]=='binary64-g15-finite-abs-lt-1e8-scale-lte-2':
+    if lexical:
+     number=Decimal(raw)
+     if not number.is_finite():fail('UnsupportedNumericPrecision',coordinate)
+    elif p['numericFormats'][str(f.get('numberFormatId'))]=='binary64-g15-finite-abs-lt-1e8-scale-lte-2':
      binary=float(raw)
      if not math.isfinite(binary):fail('UnsupportedNumericPrecision',coordinate)
      number=Decimal(format(binary,'.15g'))
@@ -45,15 +66,18 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
     else:
      number=Decimal(raw)
      if not number.is_finite():raise InvalidOperation()
-    value=format(number,'f')
-    if '.' in value:value=value.rstrip('0').rstrip('.')
-    if number==0:value='0'
+    if not lexical:
+     value=format(number,'f')
+     if '.' in value:value=value.rstrip('0').rstrip('.')
+     if number==0:value='0'
    except (InvalidOperation,ValueError,OverflowError):
-    fail('UnsupportedNumericPrecision' if p['numericFormats'][str(f.get('numberFormatId'))].startswith('binary64') or p['numericFormats'][str(f.get('numberFormatId'))]=='finite-int32-integer' else 'UnsupportedNumericFormat',coordinate)
-  by_row.setdefault(r,[]).append(dict(coordinate=coordinate,column=c,rawValue=raw,value=value,physicalBlank=bool(f.get('physicalBlank')),numberFormatId=f.get('numberFormatId'),type=f.get('type')))
+    fail('UnsupportedNumericPrecision' if lexical or p['numericFormats'][str(f.get('numberFormatId'))].startswith('binary64') or p['numericFormats'][str(f.get('numberFormatId'))]=='finite-int32-integer' else 'UnsupportedNumericFormat',coordinate)
+  stored=dict(coordinate=coordinate,column=c,rawValue=raw,value=value,physicalBlank=bool(f.get('physicalBlank')),numberFormatId=f.get('numberFormatId'),type=f.get('type'))
+  if multi:stored['numberFormatCode']=f.get('numberFormatCode')
+  by_row.setdefault(r,[]).append(stored)
  if not by_row:fail('NoDataRows','No physical source rows.')
- first,last=header+2,(physical_row_numbers[-1] if physical_inventory else max(by_row));data=[];ledger=[];excluded=[];source=[];numbers=[];stopped=False
- inventory_numbers=physical_row_numbers[1:] if physical_inventory else range(first,last+1)
+ first,last=header_end+1,(physical_row_numbers[-1] if physical_inventory else max(by_row));data=[];ledger=[];excluded=[];source=[];numbers=[];stopped=False
+ inventory_numbers=[n for n in physical_row_numbers if n>header_end] if physical_inventory else range(first,last+1)
  if physical_inventory and any(n not in physical_row_numbers for n in by_row):fail('InvalidPhysicalRowInventory','Cell row outside physical row inventory.')
  for ordinal,number in enumerate(inventory_numbers):
   cells=by_row.get(number,[]);raw_values=list(matrix[number-1]) if number<=len(matrix) else [];source.append(raw_values)
@@ -79,4 +103,5 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
   ledger.append(entry)
  metadata=dict(normalizationMode='physicalProjection',sourceRowCount=len(ledger),sourceRowLedger=ledger,excludedRows=excluded,sourceRowNumbers=numbers)
  if physical_inventory:metadata.update(sourcePhysicalRowNumbers=physical_row_numbers,sourceLastRowNumber=last)
- return NormalizedSheet(rule.id,list(rule.headers),data,source,data,[header+1],first,last,['physicalProjectionWithPresence'],metadata)
+ if multi:metadata.update(sourceHeaderLedger=[dict(sourceRow=n,sourceValues=list(matrix[n-1]),sourceCells=header_cells.get(n,[])) for n in range(1,header_end+1)],sourceHeaderMergedRanges=sorted(merge_names))
+ return NormalizedSheet(rule.id,list(rule.headers),data,source,data,list(range(header+1,header_end+1)),first,last,['physicalProjectionWithPresence'],metadata)

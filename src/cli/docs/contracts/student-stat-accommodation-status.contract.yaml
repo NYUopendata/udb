@@ -3,9 +3,9 @@ id: student.stat_accommodation_status.import
 kind: cli_import_contract
 display_key: student_stat_accommodation_status_import
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   created_date: '2026-10-01'
-  status: school89_amendment_approved_implementation_pending
+  status: school8_normalized_boundary_approved_school9_historical_pending
   reviewers:
   - closeout_review_contract_qa_2026_10_01
   - closeout_review_final_pass_2026_10_01
@@ -183,3 +183,24 @@ school89_amendment:
     rollback: combined_late_second_profile_CHECK_and_each_individual_profile_CHECK_retry
     compare: original_17_columns_normalized_JSON20_SQL21_with_batch_clock_8_numeric_sums_and_grade_county_buckets_refs_schema_PK_nonidentity_unchanged
     formal: NOT_RUN
+
+school8_normalization_amendment:
+  scope: grade_N_only_166_rows_school9_grade1_unchanged_pending_separate_acceptance
+  mapping: school-stat-accommodation-status-all-114
+  config: src/cli/config/school-normalization.headers.json
+  source_sheet: '校8 '
+  source_header_rows: [1, 2, 3, 4, 5]
+  source_data_start: 6
+  source_geometry: exact_JSON_header_merges_only_reject_data_merges_and_any_formula
+  numeric: explicit_numFmtId_and_code_allowlist_finite_raw_OOXML_numeric_lexeme_preserve_no_float_recalculation
+  output: fixed_20_text_columns_row_ordinal_existing_17_semantic_fields_presence
+  provenance: required_school_manifest_actual_config_mapping_SHA_id_sheet_headers_counts_source_output_bound
+  source_inventory: all_physical_header_and_data_rows_including_zero_output_exclusions
+  header_ledger: every_header_physical_cell_coordinate_raw_value_type_format_and_exact_merge_inventory
+  data_ledger: each_original_cell_unique_output_or_reasoned_omission_preserve_17_fields_including_subtotals
+  CLI: private_grade_N_fixed_reader_no_OpenXmlWorksheetReader_heuristic_no_raw_fallback
+  command: all_file_requires_all_manifest_file_gradeN_requires_manifest_N_rejects_grade1_mapping
+  shared_transition: grade1_uses_existing_reader_until_school9_separate_migration_combined_N_part_strict
+  source_file_DTO: append_optional_SourceManifestPath_for_source_compatible_callers_N_requires_value
+  business: existing_period_lookup_county_Int32_and_decimal_default0_percent_round4_unchanged
+  acceptance: original_Excel_independent_expected_to_JSON_SQL_all_fields_order_rows_no_normalized_expected

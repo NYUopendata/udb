@@ -194,6 +194,54 @@
     "sourceLastRowNumber": {
       "type": "integer",
       "minimum": 2
+    },
+    "sourceHeaderLedger": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceRow",
+          "sourceValues",
+          "sourceCells"
+        ],
+        "properties": {
+          "sourceRow": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceCells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "coordinate",
+                "column",
+                "rawValue",
+                "value",
+                "physicalBlank",
+                "numberFormatId",
+                "numberFormatCode",
+                "type"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sourceHeaderMergedRanges": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false,
@@ -404,6 +452,12 @@
     ],
     "sourceLastRowNumber": [
       "sourcePhysicalRowNumbers"
+    ],
+    "sourceHeaderLedger": [
+      "sourceHeaderMergedRanges"
+    ],
+    "sourceHeaderMergedRanges": [
+      "sourceHeaderLedger"
     ]
   }
 }

@@ -1,6 +1,6 @@
 # 校務表冊 Python 前處理盤點
 
-最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6與校7已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
+最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6、校7與校8已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
 
 ## 判讀方式
 
@@ -20,7 +20,7 @@
 | 校5 | 共用JSON physicalProjection、固定28欄與全原格ledger，跨Z座標驗證 | 有，147原列／3381項獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校6 | 共用JSON明列110／111／112語意映射、固定15欄與完整原格ledger | 有，147原列獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校7 | 共用JSON固定12欄、縣市與6面積原格順序、小計保全ledger | 有，217原列／1302筆獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校8 | 5層表頭攤平為17欄；與校9共用統計處住宿流程 | 有 | `config/student-normalization.headers.json` 的 `student-stat-accommodation-status-all` |
+| 校8 | 共用JSON宣告5行表頭／merge、有限原XML lexeme，固定20欄與全原格ledger | 有，166原列獨立對帳通過 | `config/school-normalization.headers.json` 的 `school-stat-accommodation-status-all-114` |
 | 校9 | 5層表頭攤平為17欄；來源sheet校9 | 有 | `config/student-normalization.headers.json` 的 `student-stat-accommodation-status-freshmen` |
 | 校10 | 4來源profile專用欄位別名、明定期別、核准缺額預設；明細保留，.NET Rules加總 | 無，mapping目前在專用Python中 | `tools/excel/normalize_sird_assistances_for_student.py` |
 | 校11 | 同校10專用來源轉換；不同資料來源與報表身分 | 無，mapping目前在專用Python中 | `tools/excel/normalize_sird_assistances_for_student.py` |

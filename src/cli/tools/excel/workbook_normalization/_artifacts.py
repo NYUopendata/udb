@@ -107,6 +107,10 @@ def write_normalized_artifacts(
             if "sourceRowLedger" in normalized.projection_metadata:
                 report["sourceRowLedger"] = normalized.projection_metadata["sourceRowLedger"]
 
+        if normalized.projection_metadata is not None:
+            for key in ("sourceHeaderLedger", "sourceHeaderMergedRanges"):
+                if key in normalized.projection_metadata: report[key] = normalized.projection_metadata[key]
+
         for artifact, payload in [(manifest_path, manifest), (report_path, report)]:
             text = json.dumps(payload, ensure_ascii=False, indent=2)
             if artifact in handles:

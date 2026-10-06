@@ -6,7 +6,7 @@ namespace IPWeb.AccountingImport.Contracts.Student;
 public sealed record StatAccommodationStatusImportRequest(IReadOnlyList<StatAccommodationStatusSourceFile> Files, ReportPersistenceTarget Target = ReportPersistenceTarget.Json, string? OutputPath = null);
 
 [DataContract("student.stat_accommodation_status.sourcefile")]
-public sealed record StatAccommodationStatusSourceFile(string FilePath, string? SheetName, string Grade, string Semester = "1");
+public sealed record StatAccommodationStatusSourceFile(string FilePath, string? SheetName, string Grade, string Semester = "1", string? SourceManifestPath = null);
 
 [DataContract("student.stat_accommodation_status.sourceworkbook")]
 public sealed record StatAccommodationStatusSourceWorkbook(SourceWorkbook Source, string Grade, string Semester);

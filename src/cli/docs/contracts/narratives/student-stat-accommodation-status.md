@@ -1,6 +1,12 @@
 # 統計處學生住宿
 
-Version: 0.3.0；2026-10-01；acceptance-complete-reference-simulated。
+Version: 0.5.0；2026-10-06；校8固定格式，校9歷史入口待補。
+
+校8 Grade=N 必須先以 `school-normalization.headers.json` 的 `school-stat-accommodation-status-all-114` 經共用 `normalize_excel.py` 轉換，再由 CLI 讀固定20欄及必填manifest。`--all-file` 搭配 `--all-manifest`；單檔 `--file --grade N` 搭配 `--manifest`。原工作表「校8 」尾端空白、五列表頭與14個合併範圍皆由JSON鎖定；資料合併、公式、未核准數值格式及非有限值拒絕。數值保原OOXML有限lexeme，不做浮點重格式化；原表頭及資料格raw值、型別、格式與每列去向完整保留。CLI不判讀原始表頭或格式，僅驗固定欄、來源追溯及完整ledger，再執行既有業務。
+
+本次僅校8：166來源列對166target，保校區明細、既有數值解析與round4、縣市／大學／報期reference查詢及SEQ語意。校9 Grade=1仍走歷史讀取入口，獨立migration待下批；combined同時使用時只校8強制對應的all-manifest，校9manifest不得挪用。歷史兩表329列驗收不可代替本次校8獨立驗收。
+
+以下為歷史業務與驗收記錄；原格式讀取描述以以上0.5契約為準。
 
 使用者明示住宿採STAT來源，原SIRD路徑不遷移。校8全體166列GRADE=N，校9一年級163列GRADE=1；source為114/年度資料，本批SEMESTER=1由source profile明示metadata（此來源的對接決策，不是所有STAT通則），不擅自插入或改寫Excel資料值。Legacy原匯入檔需flat semester，raw校8/9無此欄；本contract明載年度STAT profile對接，來源依據已補：統計處提供的兩份flat校務xlsx所有329列均114/1，移除學期／排列欄位後逐cell與raw校8／校9完全一致；source-facts保存hash與fullprojection。review後才實作。
 
