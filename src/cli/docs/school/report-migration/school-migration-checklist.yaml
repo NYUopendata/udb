@@ -595,6 +595,7 @@ slices:
       formal_schema: NOT_VERIFIED_OFFLINE_OVERLAY
       formal_reference: NOT_RUN
   - report_code: school_9
+    submission_commit: 938b721017f86462a306a480b1baff53aea4b13f
     historical_submission_commit: 624c8803fbe0184f25ed195c1c66fc4df52a3678
     existing_target_command: student-stat-accommodation-status import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
@@ -618,7 +619,7 @@ slices:
     limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: stat-accommodation-status/school9-normalization/completion-receipt.json
       original_rows: 163

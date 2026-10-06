@@ -16,3 +16,5 @@ dotnet IPWeb.AccountingImport.Cli.dll student-stat-accommodation-status import -
 完整命令、RED source snapshots、TRX/XML、Roslyn、原件ledger及SQL/JSON before/after完整快照將在evidence archives，排除appsettings與credentials。重播必須先以run_after_gate.py驗架構/runtime/assembly SHA，禁止reset既存資料。提交hash由root實作commit後回填。
 
 最終驗收：163列JSON與SQL兩輪/rollback/retry全部通過，1815→2304，新增489且SEQ同數，既存資料保持。原件loss controls3案涵蓋丟列、重列、同總和換值。.NET3202 PASS＋1既有未執行；Python632 PASS＋28subtests；freshgraph34types／7bindings／653calls／errors=[]。JSON副作用驗收首次即保存完整before/after，不須補跑。
+
+實作已提交 `938b721017f86462a306a480b1baff53aea4b13f`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
