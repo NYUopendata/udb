@@ -3,8 +3,9 @@
 Document metadata:
 - Version: 5.0.0
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-06
 - Changelog:
+  - 2026-10-06: 校正現行學校查詢說明，對齊已核准的 shared.university_lookup 3.0.0；不變更 runtime。
   - 5.0.0 / 2026-10-02: Remove the lookup selector under runtime2.0; shared-university-lookup2.1 remains authoritative.
   - 3.4.0 / 2026-04-29: Replaced cash-flow Seed adapter wrappers with direct Seed stage interfaces.
   - 3.3.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-1`.
@@ -17,7 +18,7 @@ Document metadata:
 
 ## Version 5.0.0
 
-學校查詢只有一個QueryService行為，依shared-university-lookup2.1的active／non-old／CURRENT條件。`--university-lookup`不再接受，拒絕語意由runtime2.0定義。歷史版本的passthrough與雙策略敘述不適用目前版本。
+學校查詢只有一個 QueryService 行為，依 [shared.university_lookup 3.0.0](../shared-university-lookup.contract.yaml) 保留既有四字元匹配、ACTIVE=Y、IS_OLD 為 NULL 或非 Y、DISTINCT key/name 與唯一候選拒絕。CURRENT／state 屬呈現端事項；Closed、Reorganized 或無 state 的合格來源仍回傳來源 master key，各表缺校策略不變。`--university-lookup` 不再接受，拒絕語意由 runtime2.0 定義。3.0 取代歷史 2.1 的 CURRENT 資格；歷史版本的 passthrough 與雙策略敘述不適用目前版本。
 
 ## Version 3.4.0
 `cash-flows import` is the first direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `CashFlowsSeedPipeline` binds `ReadSourceStage`, `ValidateStage`, `ApplyBusinessRulesStage`, `ShapeTargetStage`, `PrepareWriteStage`, `CommitStage`, and `ProjectResultStage` without `CashFlowsSeed*Stage` adapter wrappers.
@@ -84,7 +85,7 @@ The initial scope was a deterministic dry-run write plan for `ACCOUNTING_CASH_FL
 ## Rule Bindings
 - `file_name` is the only source for resolving `YEAR_TYPE`; unmatched file names produce `N/A`.
 - `data_source.resolver = file_name` maps file naming to the import data source; unmatched file names produce `N/A`.
-- `university_key.strategy = single_query_service` uses shared-university-lookup2.1; no alternate CLI selector exists.
+- `university_key.strategy = single_query_service` uses shared.university_lookup 3.0.0 source-master eligibility without a CURRENT/state requirement; no alternate CLI selector exists.
 - `compatibility_trace_mode = Legacy` is an artifact label, not an alternate strategy.
 - `UniversityLookupUnavailable` is emitted when the required query connection is unavailable.
 - A missing university record maps to an empty key, matching legacy `Public.GetUniversityKey`.

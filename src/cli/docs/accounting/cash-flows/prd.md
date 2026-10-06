@@ -3,8 +3,9 @@
 Document metadata:
 - Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-06
 - Changelog:
+  - 2026-10-06: 校正現行學校查詢說明，對齊已核准的 shared.university_lookup 3.0.0；不變更 runtime。
   - 2.0.0 / 2026-10-02: Bind current provider and single-query-service behavior; preserve initial prototype context as history.
   - 1.1.0 / 2026-04-23: Added config-driven preprocessing scope, optional read-only university lookup, shared domain boundary, and lookup failure constraints.
   - 1.0.0 / 2026-04-23: Established the initial 財2-1 dry-run import PRD.
@@ -18,7 +19,7 @@ Source Excel 先經 Python 前處理，不修改原檔，並由 JSON config 宣�
 - CLI讀normalized `財2-1` xlsx，依明示target輸出JSON artifact或MSSQL寫入，stdout輸出summary。
 - write plan 保留 legacy 主要語意：年度、學校代碼補零、學校可用資金、業務/投資/融資現金流、匯率變動、合計、`HAVE_DATA=Y`、`ACTIVE=N`、`TRX_USER_KEY=Robot`。
 - JSON／dry-run仍查學校，MSSQL由交易內SEQ_RPT配號。不存在passthrough公開模式。
-- 學校查詢遵循shared-university-lookup2.1的active／non-old／CURRENT條件；不存在可選策略，`--university-lookup`依runtime2.0拒絕。無匹配沿既有報表empty-key處理，不自行改為新業務錯誤。
+- 學校查詢遵循 [shared.university_lookup 3.0.0](../../contracts/shared-university-lookup.contract.yaml)：保留既有四字元匹配、ACTIVE=Y、IS_OLD 為 NULL 或非 Y、DISTINCT key/name 與唯一候選拒絕；不以 CURRENT／state 限制來源 master，Closed、Reorganized 或無 state 的合格來源仍回傳來源 key。不存在可選策略，`--university-lookup` 依 runtime2.0 拒絕。無匹配沿既有報表 empty-key 處理，不自行改為新業務錯誤。
 
 ## Constraints
 - 原始 Excel 不得被修改，前處理必須回報 source hash 前後一致。

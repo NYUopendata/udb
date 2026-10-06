@@ -18,7 +18,9 @@
 
 ## 現行處置
 
-2026-10-02已依runtime2.0移除十個會計command的lookup selector；舊token在IO前拒絕，Mode=Legacy只保留artifact相容。SQL遵循使用者後續核准的shared-university-lookup2.1，保留CURRENT／IS_OLD與既有匹配，不套用下列舊草案的SQL重寫。shared resolver仍被學生command使用，不在會計範圍內改其API。最新驗證見`src/cli/docs/accounting/stage-role-refactor-2026-10-02/audit-board.yaml`與`plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md`。
+2026-10-06 文件校正（候選，待 PR review）：2026-10-02 已依 runtime2.0 移除十個會計 command 的 lookup selector；舊 token 在 IO 前拒絕，Mode=Legacy 只保留 artifact 相容。學校查詢依使用者已核准的 [shared.university_lookup 3.0.0](../../src/cli/docs/contracts/shared-university-lookup.contract.yaml)，保留既有四字元匹配、ACTIVE=Y、IS_OLD 為 NULL 或非 Y，以及 DISTINCT key/name 與唯一候選拒絕。CURRENT／state 屬呈現端事項；Closed、Reorganized 或無 state 的合格來源仍回傳來源 master key，不映射至後繼學校。各表缺校策略、exact-ID 方法與共用 resolver API 保持不變，下列歷史 exact-ID 提案不作為現行規則。
+
+最新驗證見 [2026-10-05 source lookup sync](../../plan/reviews/migration-batch-closeout/2026-10-05-source-lookup-sync.md)：隔離 SQL lookup 已驗證；未宣稱目前正式資料庫或全部來源活頁簿重播通過。本次僅校正文書，Python oracle 的 collation 差異另由 [PR #325 review](https://github.com/NYUopendata/udb/pull/325#discussion_r4181889646) 追蹤。
 
 ## 歷史分析 — 2026-07-14
 
@@ -49,7 +51,7 @@
 
 ## 參考來源
 
-- [Accounting CLI 學校查詢策略語意不一致 Issue](../../external/issues/accounting-university-lookup-strategy-issue.md)：正式待處理範圍與完成條件。
+- [Accounting CLI 學校查詢策略語意不一致 Issue](../../external/issues/accounting-university-lookup-strategy-issue.md)：外部問題來源與歷史提案；現行規則以上述 3.0 契約為準。
 - `src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/`：10 個受影響子命令的實作位置。
 - `src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs`：現行學校查詢 SQL。
 - `src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs`：現行 resolver 行為。
