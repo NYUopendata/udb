@@ -17,3 +17,5 @@
 - [獨立驗收程式](reproduce/run_acceptance.py)
 
 前處理使用 `tools/excel/normalize_excel.py --source <原始Excel> --config config/school-normalization.headers.json --out <新目錄>`；兩來源分別選明確`school-sird-director-and-supervisor-list-hedb-114`與`-tvedb-114` mapping、工作表1／2。CLI使用`sird-director-and-supervisor-list import --file <固定平面Excel> --manifest <manifest.json> --target json --output <新JSON>`。
+
+實作已提交 `4120740bff7034928efea86b3b6b81d05e3eac0b`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。

@@ -770,6 +770,7 @@ slices:
       final_rows_and_sequence: 8701
       formal_connection: NONE
   - report_code: school_13
+    submission_commit: 4120740bff7034928efea86b3b6b81d05e3eac0b
     preceding_submission_commit: 8e948bfb3d72909b62a2467fdf0386b1cb89e4ec
     sheet: 校13
     title: '校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計'
@@ -792,7 +793,7 @@ slices:
     excluded: [earlier_deliveries, exception_only_lists]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: sird-director-and-supervisor-list/physical-projection/completion-receipt.json
       original_rows: 1350
