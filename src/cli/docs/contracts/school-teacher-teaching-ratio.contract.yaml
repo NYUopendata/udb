@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: school_teacher_teaching_ratio_import
 metadata:
   created_date: "2026-05-20"
-  version: "1.6.0"
+  version: "1.7.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratioimport
@@ -111,31 +111,13 @@ command:
       default: legacy
 source:
   accepted_shapes:
-    - shape: importexcel_flat_headers
-      header_row: first_nonblank_row
-      required_headers:
-        - 學年度
-        - 學期
-        - 學校代碼
-        - 專任教師授課數必修
-        - 專任教師授課數選修
-        - 兼任教師授課數必修
-        - 兼任教師授課數選修
-        - 專任教師授課比率
-        - 兼任教師授課比率
-    - shape: course_network_school17_header_block
-      title_prefix: 校17.學校課程數由專兼任教師授課數及其比率
-      header_block_rows: 3
-      normalized_headers:
-        - 學年度
-        - 學期
-        - 學校代碼
-        - 專任教師授課數必修
-        - 專任教師授課數選修
-        - 兼任教師授課數必修
-        - 兼任教師授課數選修
-        - 專任教師授課比率
-        - 兼任教師授課比率
+    - shape: shared_projection_fixed_9_text_columns
+      header_row: 1
+      manifest: required_shared_v1_with_all_physical_cells_v1
+      raw_excel_fallback: forbidden
+      headers: [學年度, 學期, 學校代碼, 專任教師授課數必修, 專任教師授課數選修, 兼任教師授課數必修, 兼任教師授課數選修, 專任教師授課比率, 兼任教師授課比率]
+  original_formats: Python_JSON_only_seven_approved_profiles
+  source_row_count: complete_original_data_window_including_selection_and_quarantine
 pipeline:
   runtime_contract_ref: accounting.cli_runtime.environment
   runtime_mode: infrastructure_seed_data_pipeline_direct
@@ -246,13 +228,13 @@ approved_2026_10_06_amendment:
   deferred: original_course_network_raw_row81_missing_counts_formula_cache_authority_and_multisheet_projection_not_directly_accepted_this_round
   compatibility: preserve_existing_course_network_and_bare_file_capability_do_not_rewrite_business_parser_or_resolvers
   manifest:
-    option: optional_--manifest
+    option: historical_optional_--manifest_superseded_by_normalization_1_7
     request_member: optional_SourceManifestPath_at_end_preserves_existing_constructors
     schema: ipweb.school.teacher-teaching-ratio.source-manifest.v1
     byte_copy: original_and_output_different_fully_qualified_paths_new_outputs_no_symlinks_both_SHA_and_bytes_equal
     metadata: original_path_output_path_both_SHA_source_profile
     runtime: when_supplied_validate_integrity_before_workbook_read_use_original_path_for_existing_data_source_regex
-    without_manifest: existing_bare_file_reader_classification_behavior_unchanged
+    without_manifest: rejected_since_1_7_InvalidSourceManifest
   role_amendment: ApplyBusinessRules_Effect_only_no_query_relocation_or_error_priority_change
   current_semantics_preserved:
     year_semester: existing_ParseYear_ParseSemester_including_學年度_hyphen_and_1_2_上_下_rules
@@ -294,3 +276,17 @@ approved_flatten_2026_10_06:
   formula_policy: original_XML_cache_no_recalculation_same_row_formula_and_target_2dp_consistency
   acceptance: seven_independent_append_profiles_596_primary_2384_detail_per_round_two_runs_late_failure_retry_no_reset
   source_scope_exception: earlier_113_full_year_workbook_is_different_version_not_reinterpreted_as_semester
+
+normalization_1_7:
+  authority: ../school/report-migration/teacher-teaching-ratio/normalization/contract.md
+  manifest_schema: ipweb.school.normalized-sheet.v1
+  required_policy: projection.ledgerPolicy=all-physical-cells-v1
+  fixed_output: nine_exact_headers_and_text_cells_contiguous_rows_no_extra_cells_or_formulas
+  metadata: sourceWorksheetLedger_and_scopeExcluded_bound_to_config_source_output_SHA
+  source_row_count: 746_original_data_rows_596_retained_150_explicit_excluded
+  selected_worksheet_scope: all_physical_cells_including_headers_history_columns_and_after_boundary
+  other_worksheets: explicit_scopeExcluded_names_and_original_file_SHA
+  losslessness: independently_read_original_Excel_then_compare_every_JSON_and_two_SQL_business_field_in_order
+  precision: original_numeric_cache_lexemes_preserved_then_existing_CLI_decimal_fraction_times_100_round_2_away_from_zero
+  compatibility: remove_raw_header_scan_course_network_fallback_and_legacy_bytecopy_manifest
+  preserved_business: lookup_source_classification_counts_ratios_double_table_append_atomicity_identity_no_SEQ

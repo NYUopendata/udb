@@ -1,12 +1,12 @@
 # 校務表冊 Python 前處理盤點
 
-最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14、校15與校16已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
+最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14、校15、校16與校17已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。初始歷史盤點見[全表重查](sop-reaudit-2026-10-06.md)，不代表目前待辦。18項均已完成各自核准來源的共用前置、固定CLI與原件離線對帳；正式相容性及未驗來源另依各表限制。
 
 ## 判讀方式
 
 「有 Python 工具」、「Python 確實轉換欄位」與「JSON 結構規格驅動共用 Python flatten」為不同完成程度。manifest 是來源與產物紀錄，本身不代表存在輸入結構 mapping。
 
-18 個表冊身分都有 Python 前處理路徑。目前18 個身分使用共用 JSON mapping，0 個使用專用轉換程式，0 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
+18 個表冊身分都有 Python 前處理路徑。目前18 個身分使用共用 JSON mapping，0 個使用專用轉換程式，0 個僅複製既有平面來源及建立來源雜湊紀錄；共用前置完成限各表已核准來源，不表示所有年度或正式環境均已驗。
 
 ## 清單
 
@@ -29,11 +29,10 @@
 | 校14 | 共用JSON固定10文字欄、PURCHASE2缺欄與空格區分、完整原6/7欄報告projection；HTTP與業務留CLI | 有，147原列／441URL與受控HTTP/報告已驗 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校15 | 共用JSON固定17欄、全原列原格與缺欄追溯；原字不改，技專教師0與reference保CLI | 有，436原列／5625原格已驗，SQL兩字投影明示 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校16 | 共用JSON固定6欄、兩同名來源明示config、原格not-selected保全；格式3數值千分位、字串不改 | 有，103原列／630原格已驗 | `config/school-normalization.headers.json`；`config/school-board-relatives-114-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校17 | 本輪增加3原表與4平面表JSON mapping；多層表頭、欄位區塊投影、學校類別篩選、精確問題列隔離、cache及來源追溯 | 有 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py`；舊flat工具保留相容 |
+| 校17 | 共用JSON固定9欄必要manifest，746原資料列及13754全原格ledger，兩問題列及類別排除明示 | 有，7profiles原件到JSON與雙SQL表已驗；596保留／150排除 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 
 ## 限制與後續
 
-- 校8／9的mapping歷史上放在student設定中，仍屬校務表冊；不能只搜尋school設定判定遺漏。
-- 8個複製流程足以接收已是平面的已驗來源，但尚未提供JSON結構規格驅動的原始複合表轉換，未驗來源格式不可推定支援。
-- 校10／11已有Python實質欄位轉換；將規則搬入共用JSON層仍是不同工作。
-- 本盤點描述Python層；最新migration狀態以全表重查為準，既有正式schema／參照或發布限制保留；校3正式結構問題仍另案揭露並維持舊匯入。
+- 18項均已完成核准來源的共用JSON前置與固定CLI；未驗年度或其他來源格式不推定支援。
+- 校10／11依各自來源整理格式，篩選與學校grain加總仍由CLI執行；校8／9目前mapping位於school設定。
+- 最新狀態以[目前清單](school-migration-checklist.md)為準，初始缺口保留於歷史全表重查。正式schema／reference與發布限制各自保留；校3正式結構問題仍另案揭露並維持舊匯入。

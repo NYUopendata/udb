@@ -36,7 +36,7 @@ public sealed class TeacherTeachingRatioProjectionManifestTests
     [InlineData("headers", "Output headers mismatch")]
     [InlineData("sheet", "Output sheet mismatch")]
     [InlineData("projection-version", "Projection version mismatch")]
-    [InlineData("actual-headers", "Output headers mismatch")]
+    [InlineData("actual-headers", "Fixed rows require nine contiguous cells")]
     public void Projection_metadata_tampering_is_rejected_with_specific_reason(string mode, string expected)
     {
         using var f = new Fixture("高教");
@@ -58,12 +58,15 @@ public sealed class TeacherTeachingRatioProjectionManifestTests
         public Fixture(string prefix)
         {
             Directory.CreateDirectory(Folder);
-            Source = TestWorkbookFactory.CreateWorkbook(prefix + "-專兼任-" + Guid.NewGuid() + ".xlsx", "Original", [["Original raw"], ["1195"]]);
+            Source = TestWorkbookFactory.CreateWorkbook(prefix + "-專兼任-" + Guid.NewGuid() + ".xlsx", "Original", Enumerable.Range(1,58).Select(_ => (IReadOnlyList<string>)new[]{"Original header"}).Append(new[]{"113", "下", "1195", "1", "2", "3", "4", ".3", ".7"}).ToArray());
             Output = TestWorkbookFactory.CreateWorkbook("projection-" + Guid.NewGuid() + ".xlsx", "Data", [Headers, ["113", "下", "1195", "1", "2", "3", "4", ".3", ".7"]]);
             Config = Path.Combine(Folder, "mapping.json"); Manifest = Path.Combine(Folder, "manifest.json");
-            Mapping = new() { ["id"] = "school17-higher-raw-113-2", ["sheetName"] = "Original", ["headers"] = Headers, ["target"] = new { table = "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO" }, ["projection"] = new { outputColumns = new[] { 1, 2, 5, 7, 8, 9, 10, 11, 12 } } };
+            Mapping = new() { ["id"] = "school17-higher-raw-113-2", ["sheetName"] = "Original", ["headers"] = Headers, ["target"] = new { table = "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO" }, ["projection"] = new { ledgerPolicy = "all-physical-cells-v1", outputColumns = Enumerable.Range(1,9).ToArray() } };
             WriteConfig();
-            Data = new() { ["schema"] = "ipweb.school.normalized-sheet.v1", ["projectionVersion"] = 1, ["configId"] = Mapping["id"], ["configMapping"] = Mapping, ["configPath"] = Config, ["configSha256"] = Hash(Config), ["sourcePath"] = Source, ["sourceSha256"] = Hash(Source), ["outputPath"] = Output, ["outputSha256"] = Hash(Output), ["sourceSheet"] = "Original", ["outputSheet"] = "Data", ["headers"] = Headers, ["dataRowCount"] = 1, ["sourceHeaderRows"] = new[] { 1, 2, 3 }, ["sourceRowNumbers"] = new[] { 59 }, ["excludedRows"] = Array.Empty<object>(), ["formulaChecks"] = Array.Empty<object>() };
+            Data = new() { ["schema"] = "ipweb.school.normalized-sheet.v1", ["projectionVersion"] = 1, ["configId"] = Mapping["id"], ["configMapping"] = Mapping, ["configPath"] = Config, ["configSha256"] = Hash(Config), ["sourcePath"] = Source, ["sourceSha256"] = Hash(Source), ["outputPath"] = Output, ["outputSha256"] = Hash(Output), ["sourceSheet"] = "Original", ["outputSheet"] = "Data", ["headers"] = Headers, ["dataRowCount"] = 1, ["sourceHeaderRows"] = Enumerable.Range(1,58).ToArray(), ["sourceDataStartRow"] = 59, ["sourceDataEndRow"] = 59, ["sourceRowNumbers"] = new[] { 59 }, ["excludedRows"] = Array.Empty<object>(), ["formulaChecks"] = Array.Empty<object>() };
+            var physical = Enumerable.Range(1,59).Select(n => new { sourceRow=n, cells=(n==59?new[]{"113","下","1195","1","2","3","4",".3",".7"}:new[]{"Original header"}).Select((v,c) => new Dictionary<string,object?> { ["coordinate"]=$"{(char)('A'+c)}{n}", ["rawValue"]=v, ["type"]="inlineStr", ["cachedValue"]=null, ["formula"]="", ["formulaPresent"]=false, ["formulaAttributes"]=new{}, ["styleIndex"]=0, ["numberFormatCode"]="General", ["disposition"]=n==59?"retained-output":"header" }.Concat(n==59?new[]{new KeyValuePair<string,object?>("outputColumn",c+1)}:Array.Empty<KeyValuePair<string,object?>>()).ToDictionary(x=>x.Key,x=>x.Value)).ToArray() }).ToArray();
+            Data["sourceWorksheetLedger"]=new { version=1, physicalCellCount=67, physicalRows=physical, dataRows=new[]{new{sourceRow=59,kind="retained",outputRow=2}}, merges=Array.Empty<string>() };
+            Data["scopeExcluded"]=Array.Empty<object>();
             Write();
         }
         private static string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant();

@@ -24,7 +24,7 @@ public sealed class TeacherTeachingRatioReadSourceStage(
             RequiredContext(),
             static _ => 1,
             static output => output.Rows.Count,
-            output => RequiredContext().SetSourceRowCount(output.Rows.Count));
+            output => RequiredContext().SetSourceRowCount(output.OriginalSourceRowCount ?? output.Rows.Count));
 
     private TeacherTeachingRatioSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");

@@ -10,7 +10,7 @@ public sealed class TeacherTeachingRatioManifestTests
     [InlineData("高教", "HEDB")]
     [InlineData("技專", "TVEDB")]
     [InlineData("教育部", "MOE")]
-    public void Manifest_restores_original_path_classification_not_normalized_temp_name(string prefix, string expected) { using var f = new Fixture(prefix); var source = new TeacherTeachingRatioWorksheetReader().Read(f.Request()); Assert.Equal(f.Source, source.FilePath); Assert.Equal(expected, TeacherTeachingRatioValueParser.InferDataSource(source.FilePath)); Assert.Single(source.Rows); }
+    public void Historical_bytecopy_manifest_is_rejected_while_source_classification_stays_business(string prefix, string expected) { using var f = new Fixture(prefix); var error = Assert.Throws<SchoolImportException>(() => new TeacherTeachingRatioWorksheetReader().Read(f.Request())); Assert.Contains(error.Issues, i => i.Code == "InvalidSourceManifest"); Assert.Equal(expected, TeacherTeachingRatioValueParser.InferDataSource(f.Source)); }
     [Theory]
     [InlineData("schema")]
     [InlineData("sourcehash")]

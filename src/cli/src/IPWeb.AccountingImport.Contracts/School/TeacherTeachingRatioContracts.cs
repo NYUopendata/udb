@@ -25,7 +25,8 @@ public sealed record TeacherTeachingRatioSourceWorkbook(
     string SheetName,
     IReadOnlyList<string> Headers,
     IReadOnlyList<TeacherTeachingRatioWorksheetRow> Rows,
-    string SourceShape);
+    string SourceShape,
+    int? OriginalSourceRowCount = null);
 
 [DataContract("school.teacher_teaching_ratio.worksheet_row")]
 public sealed record TeacherTeachingRatioWorksheetRow(

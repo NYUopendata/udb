@@ -3,7 +3,7 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from ._models import NormalizationError, NormalizedSheet
 from ._text import is_blank, is_metadata_row, pad_row
-from ._openxml import column_name
+from ._openxml import column_name, cell_position
 
 
 def fail(code, message):
@@ -16,6 +16,8 @@ def validate_projection(rule):
         fail('InvalidProjectionConfig', 'projection must be an object.')
     def indices(values, limit=None):
         return isinstance(values, list) and bool(values) and all(type(v) is int and v > 0 and (limit is None or v <= limit) for v in values) and len(set(values)) == len(values)
+    if 'ledgerPolicy' in p and p['ledgerPolicy'] != 'all-physical-cells-v1':
+        fail('InvalidProjectionConfig', 'Unknown projection ledger policy.')
     source = p.get('sourceColumns')
     output = p.get('outputColumns')
     if not indices(source) or source != sorted(source) or not indices(output, len(source)) or len(output) != len(rule.headers):
@@ -49,7 +51,7 @@ def validate_projection(rule):
     return p
 
 
-def normalize_projection(matrix, rule, cell_facts):
+def normalize_projection(matrix, rule, cell_facts, merged_ranges=None, physical_row_numbers=None):
     from ._normalization import find_header_block
     p = validate_projection(rule)
     physical = [list(row) for row in matrix]
@@ -136,4 +138,36 @@ def normalize_projection(matrix, rule, cell_facts):
         fail('ExclusionNotMatched', 'Each explicit approved exclusion must match exactly one source row.')
     if not output_rows:
         fail('NoDataRows', 'Projection selected no importable rows.')
-    return NormalizedSheet(rule.id, list(rule.headers), output_rows, source_rows, [list(r) for r in output_rows], list(range(header + 1, start + 1)), start + 1, end, ['configuredColumnProjection', 'configuredRowSelection', 'approvedRowQuarantine', 'validatedCachedRatios'], dict(projectionVersion=1, sourceRowNumbers=source_numbers, excludedRows=excluded, formulaChecks=formulas))
+    metadata = dict(projectionVersion=1, sourceRowNumbers=source_numbers, excludedRows=excluded, formulaChecks=formulas)
+    if p.get('ledgerPolicy') == 'all-physical-cells-v1':
+        metadata['sourceWorksheetLedger'] = projection_ledger(p, cell_facts, physical_row_numbers, merged_ranges or [], start, end, source_numbers, excluded)
+    return NormalizedSheet(rule.id, list(rule.headers), output_rows, source_rows, [list(r) for r in output_rows], list(range(header + 1, start + 1)), start + 1, end, ['configuredColumnProjection', 'configuredRowSelection', 'approvedRowQuarantine', 'validatedCachedRatios'], metadata)
+
+
+def projection_ledger(p, facts, row_numbers, merges, start, end, retained, excluded):
+    if row_numbers is None:
+        fail('InvalidPhysicalRowInventory', 'Whole-sheet ledger requires physical row inventory.')
+    kept = {n: i + 2 for i, n in enumerate(retained)}
+    rejected = {x['sourceRow']: x for x in excluded}
+    columns = {p['sourceColumns'][c - 1]: i + 1 for i, c in enumerate(p['outputColumns'])}
+    rows = {n: dict(sourceRow=n, cells=[]) for n in row_numbers}
+    for coordinate, fact in facts.items():
+        row, col = cell_position(coordinate); row += 1; col += 1
+        if row not in rows:
+            fail('InvalidPhysicalRowInventory', 'Cell references a row outside physical inventory.')
+        if row <= start: disposition = 'header'
+        elif row > end: disposition = 'after-data-boundary'
+        elif col not in p['sourceColumns']: disposition = 'outside-source-range'
+        elif row in rejected: disposition = rejected[row]['kind']
+        elif col in columns: disposition = 'retained-output'
+        else: disposition = 'source-column-not-selected'
+        cell = dict(coordinate=coordinate, rawValue=fact['decodedRawValue'], type=fact.get('type'), cachedValue=fact.get('cachedValue'), formula=fact.get('rawFormula') or '', formulaPresent=fact.get('formulaPresent', False), formulaAttributes=fact.get('formulaAttributes', {}), styleIndex=fact.get('styleIndex', 0), numberFormatCode=fact.get('numberFormatCode') or '', numberFormatId=fact.get('numberFormatId'), disposition=disposition)
+        if disposition == 'retained-output': cell['outputColumn'] = columns[col]
+        rows[row]['cells'].append(cell)
+    data = []
+    for n in row_numbers:
+        if start < n <= end:
+            if n in kept: data.append(dict(sourceRow=n, kind='retained', outputRow=kept[n]))
+            elif n in rejected: data.append(dict(sourceRow=n, kind='excluded', reason=rejected[n]['reason']))
+            else: fail('InvalidPhysicalRowInventory', 'Data row lacks a disposition.')
+    return dict(version=1, physicalCellCount=len(facts), physicalRows=list(rows.values()), dataRows=data, merges=[f'{column_name(m.start_col + 1)}{m.start_row + 1}:{column_name(m.end_col + 1)}{m.end_row + 1}' for m in merges])

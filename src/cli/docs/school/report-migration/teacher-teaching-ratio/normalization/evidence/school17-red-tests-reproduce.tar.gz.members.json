@@ -1,0 +1,1082 @@
+[
+  {
+    "path": "local/excluded-red/build.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/excluded-red/build.log",
+    "sha256": "a5000d2c33e083069f13504169fd3e2b63c35609bb4f4b99fdfaa5eea33c623e",
+    "bytes": 46952
+  },
+  {
+    "path": "local/excluded-red/discovery.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/excluded-red/discovery.log",
+    "sha256": "5cd4e2a5dd570f6b96786418343b9f92ad4923a036db6740582844853c5f2868",
+    "bytes": 557
+  },
+  {
+    "path": "local/excluded-red/receipt.json",
+    "sha256": "e4b02de3b439e8c40d0ff8bfdcd8e06574f551e6bc4068a37411d8df84db4bd0",
+    "bytes": 3813
+  },
+  {
+    "path": "local/excluded-red/red.trx",
+    "sha256": "6918ef36d82f553e3b972f0a952624190fe58059d3d58eb90b1c4c577f1b7070",
+    "bytes": 9012
+  },
+  {
+    "path": "local/excluded-red/run.sh",
+    "sha256": "644fa147c1f21fdfb756483ba35cbbadae677b65ffc6e98921dc0302635f7882",
+    "bytes": 873
+  },
+  {
+    "path": "local/excluded-red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+    "sha256": "1d25a3a14fd89d26d071c20990769666035f71e98672d95ec225f5f0d06e6784",
+    "bytes": 12925
+  },
+  {
+    "path": "local/excluded-red/source-snapshot/src/cli/tests/IPWeb.AccountingImport.FunctionalTests/TeacherTeachingRatioExcludedLedgerTests.cs",
+    "sha256": "4f8b83bead2edb25aa3b3531a42fd3141904b26dadf46bd22683a38f52334fde",
+    "bytes": 1153
+  },
+  {
+    "path": "local/excluded-red/source-snapshot/src/cli/tests/IPWeb.AccountingImport.FunctionalTests/TeacherTeachingRatioNormalizedTests.cs",
+    "sha256": "7601c7a65ce9e4d9d38fba1dbb5b8af38c9e79b51eb9bf8dfa11888763816bd4",
+    "bytes": 11194
+  },
+  {
+    "path": "local/excluded-red/test.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/excluded-red/test.log",
+    "sha256": "20f89c80702cc1896d66297d488c698b4311badb08d359fa169ea20b8297eb70",
+    "bytes": 2672
+  },
+  {
+    "path": "local/final-code/architecture.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/final-code/architecture.log",
+    "sha256": "54aa62c39216458d74c71caf34bad61502a86acb6f88d488044b78b1753b1be3",
+    "bytes": 57
+  },
+  {
+    "path": "local/final-code/assembly-hashes.json",
+    "sha256": "3324de4dd609953e5d6ba1c445738882aca797cdd2dd80487e2eeef79f334fd2",
+    "bytes": 482
+  },
+  {
+    "path": "local/final-code/build.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final-code/build.log",
+    "sha256": "d597a9191c285ea289084c1d58a80ceddddd8ab6842e075afd8a5e09cc1f7c63",
+    "bytes": 1659
+  },
+  {
+    "path": "local/final-code/dotnet-test.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final-code/dotnet-test.log",
+    "sha256": "f4b77e88fe77ae45f41d13c9cad4f954b74a696bb81ec8ff15d537f8550c0eb3",
+    "bytes": 3004
+  },
+  {
+    "path": "local/final-code/observed.json",
+    "sha256": "35235f808e25fac60d973f30e94cbaa303e2d62c23a8b6b548f5aa8819340962",
+    "bytes": 446523
+  },
+  {
+    "path": "local/final-code/python-test.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final-code/python-test.log",
+    "sha256": "e2dd4e6e9afd58d64eedf8e08425bc0cd1fc9fcbb4f37ccfe4bcfaafb324a996",
+    "bytes": 885
+  },
+  {
+    "path": "local/final-code/python.xml",
+    "sha256": "14210f9f47ec9e987b57292e5194ab4fb44d73181031a5e3f2270c6a5ce2c2cd",
+    "bytes": 118638
+  },
+  {
+    "path": "local/final-code/roslyn-collect.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final-code/roslyn-collect.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "local/final-code/roslyn-inputs/IP.Report.Domain.json",
+    "sha256": "301f95a0ef895fa2499adbbe3ebf8f895199362e6874d9a7659982a8ffd825d7",
+    "bytes": 336505
+  },
+  {
+    "path": "local/final-code/roslyn-inputs/IPWeb.AccountingImport.Cli.json",
+    "sha256": "d53fe0816da24f6ca37875c37bd37685f6e7a66bfd92b5a72a074426b7601a1e",
+    "bytes": 967843
+  },
+  {
+    "path": "local/final-code/roslyn-inputs/IPWeb.AccountingImport.Contracts.json",
+    "sha256": "9965e4a3ae0756d64a574e5968a08061ae344e3ead320a727cb897e62091f35b",
+    "bytes": 382998
+  },
+  {
+    "path": "local/final-code/roslyn.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final-code/roslyn.json",
+    "sha256": "dba45c066c01594c3c3b48f5442ec7b7a189c371a3fcd1d54db1b75a62d9b672",
+    "bytes": 20430683
+  },
+  {
+    "path": "local/final-code/roslyn.log",
+    "sha256": "9d781c3311954eaf835537042bb994383b459557bbc6c76401d552b580069eba",
+    "bytes": 301
+  },
+  {
+    "path": "local/final-code/run.sh",
+    "sha256": "dc083580b39f981f8adb8e69d27208ddf39055f5b1bece141336ce985810b368",
+    "bytes": 1140
+  },
+  {
+    "path": "local/final-code/runtime-hashes.json",
+    "sha256": "b0f29ff1c6664dce150c019bbf2bfdfb6f082c1287c33fe1ddbe11491a818f33",
+    "bytes": 5237
+  },
+  {
+    "path": "local/final-code/school17-final_net10.0_20261006161721.trx",
+    "sha256": "44981e9f68b8ad292ac176125421e8bd9025173be875cd7ab8a08d1391c78503",
+    "bytes": 146159
+  },
+  {
+    "path": "local/final-code/school17-final_net10.0_20261006161724.trx",
+    "sha256": "be218687ebea8845344ddb208b0aa479b8dd19a7d6988b81df94973a02fd6496",
+    "bytes": 15095
+  },
+  {
+    "path": "local/final-code/school17-final_net10.0_20261006161725.trx",
+    "sha256": "b257479223f754652c5da13dbdf066a78ef2778a0cc83b05a3ca20d2f9eceb68",
+    "bytes": 1227675
+  },
+  {
+    "path": "local/final-code/school17-final_net10.0_20261006161726.trx",
+    "sha256": "64ddbcf4cdfe4e70e8fb118457ac32884409cf15e301f634b4d1cf2ad7ac3924",
+    "bytes": 3950762
+  },
+  {
+    "path": "local/final-code/school17-final_net10.0_20261006161728.trx",
+    "sha256": "3b14e210192d09018d4fff501f646ae97f3dda250e7295210cc97320b788bb6f",
+    "bytes": 64110
+  },
+  {
+    "path": "local/final/build.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final/build.log",
+    "sha256": "434e2522d16cb67d3c52b7b6773429488018670fae0d5f65583eeb892f062277",
+    "bytes": 77729
+  },
+  {
+    "path": "local/final/dotnet-test.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final/dotnet-test.log",
+    "sha256": "92318f4ce3bf7d3ff4bc6d960f299cfdb79f44d1ef72f1e9bc0a21760cb1aa65",
+    "bytes": 2979
+  },
+  {
+    "path": "local/final/observed.json",
+    "sha256": "35235f808e25fac60d973f30e94cbaa303e2d62c23a8b6b548f5aa8819340962",
+    "bytes": 446523
+  },
+  {
+    "path": "local/final/python-test.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final/python-test.log",
+    "sha256": "eb6c20c11b1f7d73885f9047ac517a1ebac59be2b0449c7659b933e3e0ef3838",
+    "bytes": 885
+  },
+  {
+    "path": "local/final/python.xml",
+    "sha256": "d0e5ca29279101cfe3578748a2db714bef411a93970a68badc29e5ae0ac96c09",
+    "bytes": 118177
+  },
+  {
+    "path": "local/final/roslyn-collect.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final/roslyn-collect.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "local/final/roslyn-inputs/IP.Report.Domain.json",
+    "sha256": "301f95a0ef895fa2499adbbe3ebf8f895199362e6874d9a7659982a8ffd825d7",
+    "bytes": 336505
+  },
+  {
+    "path": "local/final/roslyn-inputs/IPWeb.AccountingImport.Cli.json",
+    "sha256": "d53fe0816da24f6ca37875c37bd37685f6e7a66bfd92b5a72a074426b7601a1e",
+    "bytes": 967843
+  },
+  {
+    "path": "local/final/roslyn-inputs/IPWeb.AccountingImport.Contracts.json",
+    "sha256": "9965e4a3ae0756d64a574e5968a08061ae344e3ead320a727cb897e62091f35b",
+    "bytes": 382998
+  },
+  {
+    "path": "local/final/roslyn.exit",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  {
+    "path": "local/final/roslyn.json",
+    "sha256": "dba45c066c01594c3c3b48f5442ec7b7a189c371a3fcd1d54db1b75a62d9b672",
+    "bytes": 20430683
+  },
+  {
+    "path": "local/final/roslyn.log",
+    "sha256": "9d781c3311954eaf835537042bb994383b459557bbc6c76401d552b580069eba",
+    "bytes": 301
+  },
+  {
+    "path": "local/final/run.sh",
+    "sha256": "4c5326ecaee71082d3ecd753ac147e8bcda6f8835ef67e676cb051841fecaf8b",
+    "bytes": 1135
+  },
+  {
+    "path": "local/final/school17-final_net10.0_20261006161542.trx",
+    "sha256": "a27945fd9b4a5dcef15de438192eb5f81efb807d34faf4e34248ff7185955422",
+    "bytes": 146159
+  },
+  {
+    "path": "local/final/school17-final_net10.0_20261006161545.trx",
+    "sha256": "3de91c78ed1f785d29ff83e8dea36248c8a4911a090db1d41526f587d88064b8",
+    "bytes": 1227675
+  },
+  {
+    "path": "local/final/school17-final_net10.0_20261006161546.trx",
+    "sha256": "d82e103c590b8b7a3af7333b77f361984e377d99dc006029c009813c0ba4cf12",
+    "bytes": 15095
+  },
+  {
+    "path": "local/final/school17-final_net10.0_20261006161547.trx",
+    "sha256": "3296615123c73af583c50b2ea78df07200d141a6a717b128e376e6194b6366b0",
+    "bytes": 3950762
+  },
+  {
+    "path": "local/final/school17-final_net10.0_20261006161549.trx",
+    "sha256": "c866b30ee78efa9079234158a1f846012da59c1ba1368182a7d9ba6bb2088212",
+    "bytes": 64110
+  },
+  {
+    "path": "local/focused/adapt-build.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/adapt-build.log",
+    "sha256": "50174a84e1e47bf3661c7323a2b8dcbd28bda7956d7d197b7c74b5e2bb0fc99c",
+    "bytes": 46952
+  },
+  {
+    "path": "local/focused/build.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/build.log",
+    "sha256": "69dd2cc723525fe4e8bcfd18e84520ff34278b83d7949e307318825e3eeaa64c",
+    "bytes": 65706
+  },
+  {
+    "path": "local/focused/final-build.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/final-build.log",
+    "sha256": "ce98ad98c8b73c565ea6a1cc5a06e02ee8f2b268c4cb43eed95ab76782b2c2c0",
+    "bytes": 66362
+  },
+  {
+    "path": "local/focused/format-green.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/format-green.log",
+    "sha256": "e793a6bbca4bd72ba4411808efead48c55907242c6d92e9e3460844a42eb5b93",
+    "bytes": 99
+  },
+  {
+    "path": "local/focused/format-green.xml",
+    "sha256": "1be9169932def2ff3bbe586a4418a71f3c66fb3919d2d88368b0699a34432c6f",
+    "bytes": 3217
+  },
+  {
+    "path": "local/focused/green.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/green.log",
+    "sha256": "525d0d9c416bf7719d0ecdef6c056c60583177a357c40f7e1572004c84d1cdf8",
+    "bytes": 494
+  },
+  {
+    "path": "local/focused/green.trx",
+    "sha256": "81e53798a1e1f96f0c9b673531ef6de8c899d516a7767cacb4e5f1ce9c15a252",
+    "bytes": 43814
+  },
+  {
+    "path": "local/focused/python-green.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/python-green.log",
+    "sha256": "8c02e76eeaadd4a5b53037530000aea7821db3ee45333660667ce2c19c2dab92",
+    "bytes": 99
+  },
+  {
+    "path": "local/focused/python-green.xml",
+    "sha256": "311f2adfa9f129b4a8de3b09b35c973173a2dc0318f44bcf25e930a22f5eefec",
+    "bytes": 8491
+  },
+  {
+    "path": "local/focused/python.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/python.log",
+    "sha256": "7bd56beb73a377f979e0624d72950d149554b3469b1abdfe62e9671f7c77c224",
+    "bytes": 5149
+  },
+  {
+    "path": "local/focused/python.xml",
+    "sha256": "a0b7c0e280a5a3e637ee7265f488a74e5abb9cd2cb47a33c26a9457ebcd06349",
+    "bytes": 14824
+  },
+  {
+    "path": "local/focused/related-adapt.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/related-adapt.log",
+    "sha256": "878a35ad45936092bec189b3e172df13122ba1cfeccc572174fe09eaff8b4eed",
+    "bytes": 1638
+  },
+  {
+    "path": "local/focused/related-adapt.trx",
+    "sha256": "9ef81361dafb68b49ba9fbeaf1ee87f4c93151b542da82df00c81c3e53d30432",
+    "bytes": 107321
+  },
+  {
+    "path": "local/focused/related-final.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/related-final.log",
+    "sha256": "90663134c4f8b2aa657466babdfe30e96c601cc69d6727296a479fcbad914492",
+    "bytes": 502
+  },
+  {
+    "path": "local/focused/related-final.trx",
+    "sha256": "6cabb417b7e92096ac8763c9b1cff826f566a573b4bc0cec40ade565ede2e8a8",
+    "bytes": 108341
+  },
+  {
+    "path": "local/focused/related.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/focused/related.log",
+    "sha256": "2e4b224a82233ee1abe4fe9a0d58e9caf86d426a16a29f736ac6c457ead383c2",
+    "bytes": 23190
+  },
+  {
+    "path": "local/focused/related_net10.0_20261006161225.trx",
+    "sha256": "11ecbb78f3902f70fc029d5b303970c261bb20a0ba62537658020f835101259c",
+    "bytes": 1762
+  },
+  {
+    "path": "local/focused/related_net10.0_20261006161226.trx",
+    "sha256": "f7a6d3d2377580eb7fbc4db196cc07656e17fcec0bbe10e7e2ae8dbb9d02962b",
+    "bytes": 1746
+  },
+  {
+    "path": "local/focused/related_net10.0_20261006161227.trx",
+    "sha256": "b000689b8476adc40b41b052ba66aa95af162369d632412d951cd8890f97c467",
+    "bytes": 1758
+  },
+  {
+    "path": "local/focused/related_net10.0_20261006161228.trx",
+    "sha256": "d91e23c2e9412a06b79d4dbef3eb05c3d7eb498c429631b795e517ca9c04bf4c",
+    "bytes": 142628
+  },
+  {
+    "path": "local/focused/related_net10.0_20261006161229.trx",
+    "sha256": "d7ae19d1d8cfb706bf931fc969ed9bb71eb0366d4c679c16e0711d9b9a899e7b",
+    "bytes": 115711
+  },
+  {
+    "path": "local/format-red/compile.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/format-red/compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "local/format-red/discovery.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/format-red/discovery.log",
+    "sha256": "eb3a02734ce4d299c48c950a23ab046c7765ae4fc2a954814bb721b32f8beed1",
+    "bytes": 369
+  },
+  {
+    "path": "local/format-red/receipt.json",
+    "sha256": "62913c30af099f0dd350372f4318b75c16f052d72dc6165c01977c4e8c85c0fe",
+    "bytes": 4258
+  },
+  {
+    "path": "local/format-red/red.xml",
+    "sha256": "209738c6e0f8b970b76fbe4a341f8920c1550934d697b0cece8e476229b318dd",
+    "bytes": 4246
+  },
+  {
+    "path": "local/format-red/run.sh",
+    "sha256": "d200113336084f31860c77d6a2aa9db14117b73bdf9889b809fbcf172892476f",
+    "bytes": 685
+  },
+  {
+    "path": "local/format-red/source-snapshot/src/cli/tests/python/test_projection_number_format_facts.py",
+    "sha256": "9bece69d56a7722746c1beee32536cf25f360837018c3c5ad3d47b24bf219099",
+    "bytes": 1733
+  },
+  {
+    "path": "local/format-red/source-snapshot/src/cli/tests/python/test_projection_physical_ledger.py",
+    "sha256": "85355c3cced903987d34978a7de32307ae5e4c20c010eb3a64db7ac681ba59e6",
+    "bytes": 4868
+  },
+  {
+    "path": "local/format-red/source-snapshot/src/cli/tests/python/test_school17_shared_projection.py",
+    "sha256": "150329eaf38c2dc1edf88d0e353dca44acf507cc50b549c9ad8aaf16423465cd",
+    "bytes": 11317
+  },
+  {
+    "path": "local/format-red/source-snapshot/src/cli/tools/excel/workbook_normalization/_openxml.py",
+    "sha256": "94d48f393c3c93546d6dc0e0d558994844adc33783d8e6c98294e23e297974e1",
+    "bytes": 13808
+  },
+  {
+    "path": "local/format-red/source-snapshot/src/cli/tools/excel/workbook_normalization/_projection.py",
+    "sha256": "c39512170df23feca9fcf1835e7093c2d85bff34414c7fa10cf2e8706baa8e76",
+    "bytes": 11779
+  },
+  {
+    "path": "local/format-red/test.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/format-red/test.log",
+    "sha256": "59bb1cdd0e7c0a857384c31c9d5f04522474d203e7fc70311591b26e388813bc",
+    "bytes": 4009
+  },
+  {
+    "path": "local/loss-controls/result.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/loss-controls/result.log",
+    "sha256": "e4dc4cee472aba3bc64915fe7ce65f0b6cf7f3dd87b3fa70f6abb4316c90385f",
+    "bytes": 98
+  },
+  {
+    "path": "local/loss-controls/result.xml",
+    "sha256": "f1794501238799b3ea2defed615eb6527932cc0e815b5acae9645fa994eed1b0",
+    "bytes": 902
+  },
+  {
+    "path": "local/normalized/higher_113_2.command.json",
+    "sha256": "68df12d4ae74863451089cb216b8773cc8c7769a913f9c34e1d4083517222016",
+    "bytes": 627
+  },
+  {
+    "path": "local/normalized/higher_113_2.log",
+    "sha256": "ceba4fefe6b24bda7e10e2e37f93a476074d21d6e73dd1e349188ab4c4e11f63",
+    "bytes": 1171
+  },
+  {
+    "path": "local/normalized/higher_113_2/校務類-校17-higher_113_2-工作表1-school17-higher-113-2-18634cfac845.manifest.json",
+    "sha256": "f81851634ac8fe2879b9c1f34788f07192b6502dcb4e446b2ce25b0745f6ce45",
+    "bytes": 289252
+  },
+  {
+    "path": "local/normalized/higher_113_2/校務類-校17-higher_113_2-工作表1-school17-higher-113-2-18634cfac845.normalized.xlsx",
+    "sha256": "fd5bead0b35452bdc0c78c632619edef0f8995f5caf0ac295b87fd0e97939434",
+    "bytes": 6500
+  },
+  {
+    "path": "local/normalized/higher_113_2/校務類-校17-higher_113_2-工作表1-school17-higher-113-2-18634cfac845.validation-report.json",
+    "sha256": "62566fa548afcf11403b20bef13046a8585d65e78bf2d83db0ef8c62f1db4c62",
+    "bytes": 1784
+  },
+  {
+    "path": "local/normalized/higher_114_1.command.json",
+    "sha256": "c2ab88fe9cde049c1ba2f459b3812715ebbd7aac1ec2faa27e450c7ece7f80ec",
+    "bytes": 627
+  },
+  {
+    "path": "local/normalized/higher_114_1.log",
+    "sha256": "9f90fe5cd1fc096923738452af262ceda0bbb9f2c9e7a903fb6644d366dd2f82",
+    "bytes": 1171
+  },
+  {
+    "path": "local/normalized/higher_114_1/校務類-校17-higher_114_1-工作表2-school17-higher-114-1-01542633e522.manifest.json",
+    "sha256": "13a8c4a0c2d928470195c16805f7db46093084f75404e78a18cbf64ad1f1cb91",
+    "bytes": 285590
+  },
+  {
+    "path": "local/normalized/higher_114_1/校務類-校17-higher_114_1-工作表2-school17-higher-114-1-01542633e522.normalized.xlsx",
+    "sha256": "129a76d8a412f431cd1293c5de57dd986f2e134f7aadbb8927b067cb7b759e76",
+    "bytes": 6431
+  },
+  {
+    "path": "local/normalized/higher_114_1/校務類-校17-higher_114_1-工作表2-school17-higher-114-1-01542633e522.validation-report.json",
+    "sha256": "79c53b2de5f9ca18d1e872232a7593a0a6bd45c6d974c0140aa85b7d2fa66dac",
+    "bytes": 1784
+  },
+  {
+    "path": "local/normalized/higher_raw_113_2.command.json",
+    "sha256": "575cde73cfb535b2638154a823e917255eb6bd3b438f7a7fe0640bd0e3192120",
+    "bytes": 636
+  },
+  {
+    "path": "local/normalized/higher_raw_113_2.log",
+    "sha256": "1b0074d0cba0fc4910b40f89f28df761bbfe8f86f6e71ae7a6bde943843c9ad8",
+    "bytes": 1216
+  },
+  {
+    "path": "local/normalized/higher_raw_113_2/校務類-校17-higher_raw_113_2-工作表1-school17-higher-raw-113-2-557e1d4a86da.manifest.json",
+    "sha256": "2986adcbbefb37a42817d6b1ddfd5688fa05bc8a564577e48d7a48e6d26d06c4",
+    "bytes": 1963135
+  },
+  {
+    "path": "local/normalized/higher_raw_113_2/校務類-校17-higher_raw_113_2-工作表1-school17-higher-raw-113-2-557e1d4a86da.normalized.xlsx",
+    "sha256": "381a70d02e0dc6f5ee218d02cd2341c3595d262e880f41fc01e685d6d00a6e05",
+    "bytes": 6500
+  },
+  {
+    "path": "local/normalized/higher_raw_113_2/校務類-校17-higher_raw_113_2-工作表1-school17-higher-raw-113-2-557e1d4a86da.validation-report.json",
+    "sha256": "1958f5c90f5d20dac48d274bb586eff793f619d0d3bbb22ea69cd988a4bd125c",
+    "bytes": 81847
+  },
+  {
+    "path": "local/normalized/higher_raw_114_1.command.json",
+    "sha256": "31dc68ac0686cb38e2aa42bd14ddc8dd05ac5948e06a2ac1a0363b5a42b94df2",
+    "bytes": 630
+  },
+  {
+    "path": "local/normalized/higher_raw_114_1.log",
+    "sha256": "e267467fd39f02bb5aea1c99db47452b0678afd20dfa004398da1b11937ed8b5",
+    "bytes": 1210
+  },
+  {
+    "path": "local/normalized/higher_raw_114_1/校務類-校17-higher_raw_114_1-工作表1-school17-higher-raw-114-1-9080444af4d5.manifest.json",
+    "sha256": "546e7ab746f863b034130e8cd9c5b74c8438b23f1bd6a3422d64347d1cba4862",
+    "bytes": 1957002
+  },
+  {
+    "path": "local/normalized/higher_raw_114_1/校務類-校17-higher_raw_114_1-工作表1-school17-higher-raw-114-1-9080444af4d5.normalized.xlsx",
+    "sha256": "26e40f0e3a0f3d7cd769c2cb3b4fde20f9288a6410b52a3c703717736105dca5",
+    "bytes": 6429
+  },
+  {
+    "path": "local/normalized/higher_raw_114_1/校務類-校17-higher_raw_114_1-工作表1-school17-higher-raw-114-1-9080444af4d5.validation-report.json",
+    "sha256": "f071eafe4af29d0b3f417d91073dde83eae856f2dc432dbdefa5c141f7423416",
+    "bytes": 78946
+  },
+  {
+    "path": "local/normalized/profiles.json",
+    "sha256": "530a36a3157c87462eb26a257f7f805db26be845271e47d54a183828d60060f5",
+    "bytes": 2293
+  },
+  {
+    "path": "local/normalized/technical_base.command.json",
+    "sha256": "0252eb4e0e04609361594268c9c843a1edc57dd37d193f86eec7b7b3c0770ce7",
+    "bytes": 617
+  },
+  {
+    "path": "local/normalized/technical_base.log",
+    "sha256": "196dffb825c2091a7ca028643a9e68d537e3ad2bb23b2a1e9966d1d703bc8397",
+    "bytes": 1180
+  },
+  {
+    "path": "local/normalized/technical_base/校務類-校17-technical_base-工作表2-school17-technical-base-2140664dd8a5.manifest.json",
+    "sha256": "5f317af617d3983f31d2c8d4ed8c5d3b546835d6a221eb6539dffdaf669572a0",
+    "bytes": 568374
+  },
+  {
+    "path": "local/normalized/technical_base/校務類-校17-technical_base-工作表2-school17-technical-base-2140664dd8a5.normalized.xlsx",
+    "sha256": "d0c9f482961d9689ede9cc34e96927a0e9cabc056dd9b490e3dc209193ed0e7d",
+    "bytes": 11256
+  },
+  {
+    "path": "local/normalized/technical_base/校務類-校17-technical_base-工作表2-school17-technical-base-2140664dd8a5.validation-report.json",
+    "sha256": "b00b230f1c43f61ab3944d0dfb4a067d672c895134b8ca85b97e4eb62eabbbc9",
+    "bytes": 1782
+  },
+  {
+    "path": "local/normalized/technical_correction.command.json",
+    "sha256": "fe124a11b9b0dc9af8c76b84c0559b890f7b7ef22e9459f2756980d22ab74b5f",
+    "bytes": 632
+  },
+  {
+    "path": "local/normalized/technical_correction.log",
+    "sha256": "25d2fa91190d7c06a1e956a65efa7ccbe77afde15a4d83dcdd25ea7486bb7032",
+    "bytes": 1247
+  },
+  {
+    "path": "local/normalized/technical_correction/校務類-校17-technical_correction-工作表1-school17-technical-correction-a3b027134721.manifest.json",
+    "sha256": "df035838ee24bdf498c71ec6c63ee27f39e4449cafc4363dbebe096ace0c128b",
+    "bytes": 37832
+  },
+  {
+    "path": "local/normalized/technical_correction/校務類-校17-technical_correction-工作表1-school17-technical-correction-a3b027134721.normalized.xlsx",
+    "sha256": "7fb6132f20b39ed3f3a0624d6980f86ae17b8e121a16c643d0a1fe9f500b7d94",
+    "bytes": 2230
+  },
+  {
+    "path": "local/normalized/technical_correction/校務類-校17-technical_correction-工作表1-school17-technical-correction-a3b027134721.validation-report.json",
+    "sha256": "001092f2c3855928949796b193b33c87b718b4bc2c8cdf6dc134a92c8f0af9b9",
+    "bytes": 1801
+  },
+  {
+    "path": "local/normalized/technical_raw.command.json",
+    "sha256": "89e6a685e191d655392db9c24c211d443b2fcb77c4c91c51389868240c636604",
+    "bytes": 640
+  },
+  {
+    "path": "local/normalized/technical_raw.log",
+    "sha256": "51d50115a87c052e1ff4f44becefeed2ee3c2877e12aeceb3f0383e09907f703",
+    "bytes": 1174
+  },
+  {
+    "path": "local/normalized/technical_raw/校務類-校17-technical_raw-校17-school17-technical-raw-2140664dd8a5.manifest.json",
+    "sha256": "775d192d728d2979528d3f6f8f07f63276601bfa81e6d4d161c0ee55e576792e",
+    "bytes": 796396
+  },
+  {
+    "path": "local/normalized/technical_raw/校務類-校17-technical_raw-校17-school17-technical-raw-2140664dd8a5.normalized.xlsx",
+    "sha256": "d1a77ad49dce2981d7edb2ba29612d9645d123002c0bbe7aaafd0157faf3f212",
+    "bytes": 11243
+  },
+  {
+    "path": "local/normalized/technical_raw/校務類-校17-technical_raw-校17-school17-technical-raw-2140664dd8a5.validation-report.json",
+    "sha256": "5e9cdec1fa30a40cc8e3e8dbb20fedb6381c1a4d6d329c09ef429191f18a9dcb",
+    "bytes": 2473
+  },
+  {
+    "path": "local/red/build.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/build.log",
+    "sha256": "4b1ab1f365aa437dfd991bffaec30db4aa044d8e3a8fc063fcd10ff385c3a656",
+    "bytes": 64520
+  },
+  {
+    "path": "local/red/discovery.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/discovery.log",
+    "sha256": "4dcce40b7a8fba8ea8fef8e877631de29d62a4c8a75fae0591d246dc0e8cd219",
+    "bytes": 4253
+  },
+  {
+    "path": "local/red/python-compile.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/python-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "local/red/python-discovery.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/python-discovery.log",
+    "sha256": "0e0c0418043597e1ea2ee9a5c7473e0c8681f5e0332b5aa1867e17a6f86e4c93",
+    "bytes": 1900
+  },
+  {
+    "path": "local/red/python-verification.sh",
+    "sha256": "ca1d214a8dc2dbd89dead9fea3946b7a01aa2cef449308b5042ebc0c167a9306",
+    "bytes": 728
+  },
+  {
+    "path": "local/red/python-verified.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/python-verified.log",
+    "sha256": "71ee7dd9e7e5888b9e0297d30745c12645c207c7eb4ba5432516e4af7822dd26",
+    "bytes": 19964
+  },
+  {
+    "path": "local/red/python-verified.xml",
+    "sha256": "1cfbfee7d4ba7aee9a7eead9807ca8abeb15afbb7169769f5c7a82f850fea12a",
+    "bytes": 26151
+  },
+  {
+    "path": "local/red/python.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/python.log",
+    "sha256": "0885b59508bb2c6ea7a69b7ce00cedaa518f6eb80148589bc93a27b4427f75bd",
+    "bytes": 19964
+  },
+  {
+    "path": "local/red/python.xml",
+    "sha256": "c0b2082926a5f19b1b2505fd8eb0cfcef316dbacf8b4e54caf9834ea1cc7f9a5",
+    "bytes": 26151
+  },
+  {
+    "path": "local/red/receipt.json",
+    "sha256": "49c4b0bd4632bfe5097dd55a1683d14f76c0137d5cd071a4df633af48d730b7a",
+    "bytes": 51183
+  },
+  {
+    "path": "local/red/red.trx",
+    "sha256": "9e85a540a2a85f5fd37c8478316a6f2c934d19c5feb10d04c287760382c9e0e8",
+    "bytes": 94400
+  },
+  {
+    "path": "local/red/run.sh",
+    "sha256": "2eb25474b938a7ed4e3acd76d9f9958b3ba9b167dad3c3d7f136b52a4f98ffa1",
+    "bytes": 1056
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/config/school-normalization.headers.json",
+    "sha256": "72b8749d744a04fed71b220955c14ef6322449ac8db1ab51ee9a6f2ae4fd99dc",
+    "bytes": 112830
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/contracts/narratives/school-teacher-teaching-ratio.md",
+    "sha256": "a7013c2ec517815be4675ae98dde35b6797396f155ab4e7b7d2a68b4c3a10c4b",
+    "bytes": 8166
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/contracts/schemas/school-normalization-config.schema.json",
+    "sha256": "2b29a4c3c8066323341831122dc7fe7e186614eff5bc0b73aa1afb2cd5a46d82",
+    "bytes": 16350
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/contracts/schemas/school-normalized-sheet-manifest.schema.json",
+    "sha256": "1ade73286abe56db7d25f9f0e4d87bd1b1ca5d516655f49cae4f2147ccf02ae2",
+    "bytes": 19509
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/contracts/school-teacher-teaching-ratio.contract.yaml",
+    "sha256": "29f4761d5891008b54a5558bbc755b643ac1658e754c5f318885abb36ace7488",
+    "bytes": 15129
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/contract.md",
+    "sha256": "92555a7e40507c1ed7145f5b93a2fb635a0b1d150558984427497f746c765d1f",
+    "bytes": 2849
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/expected-graph.json",
+    "sha256": "1e49217ce497c87ea1aa7a81439e6fabe497b6d80f0d994c29dd2db370286ff2",
+    "bytes": 7487
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/expected-scope-diff.json",
+    "sha256": "6db90e304e030d3b5b5955f5642f29afd1f7bb688907e3095e29eaba29fc8434",
+    "bytes": 515
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioHeaderMapBuilder.cs",
+    "sha256": "c8eaab17173ab16b7daf8ad429b5160ce00e95a92557352dc7c7df58407c691c",
+    "bytes": 3768
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioImporter.cs",
+    "sha256": "c94c426fb02fdd059a35ea09d253c243579462fc95c7f7d504833177dbdff839",
+    "bytes": 1192
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioPipelineStages.cs",
+    "sha256": "0eecbc16d0e82dd3b0e13888b452dda2b93b400fd9b1ad424928fb1ffae337f6",
+    "bytes": 17142
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioSeedPipeline.cs",
+    "sha256": "c4e14d5e88954d76fb6b5c867fd93db85b2807b6aa1c229f8e890bf62429bdad",
+    "bytes": 3282
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioSeedPipelineSupport.cs",
+    "sha256": "368dbc1c82d9e275bc636a1f2bde10fcda983c16429637612aa7f5a0f70ae8c7",
+    "bytes": 3460
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioValueParser.cs",
+    "sha256": "7672a25daa4c4f65004259c71735e8c7ebbf8268af4da400e36d59521518cfd5",
+    "bytes": 4362
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+    "sha256": "8fa1681cf0f0956ba61e4e8c1db480f5d5db3bb8331883ee399c3295675ca7b9",
+    "bytes": 19402
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/src/IPWeb.AccountingImport.Contracts/School/TeacherTeachingRatioContracts.cs",
+    "sha256": "befb4b3d90c434ed971ee13cf738827e8320a8a46825fe7c0df8f742746c44fc",
+    "bytes": 5956
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tests/IPWeb.AccountingImport.FunctionalTests/TeacherTeachingRatioNormalizedTests.cs",
+    "sha256": "7601c7a65ce9e4d9d38fba1dbb5b8af38c9e79b51eb9bf8dfa11888763816bd4",
+    "bytes": 11194
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tests/python/test_projection_physical_ledger.py",
+    "sha256": "85355c3cced903987d34978a7de32307ae5e4c20c010eb3a64db7ac681ba59e6",
+    "bytes": 4868
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tests/python/test_school17_shared_projection.py",
+    "sha256": "150329eaf38c2dc1edf88d0e353dca44acf507cc50b549c9ad8aaf16423465cd",
+    "bytes": 11317
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/__init__.py",
+    "sha256": "af37fab003913da4c4c3d7f03371367a83c9189a6d35746ba90743c7ba8f546f",
+    "bytes": 128
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_artifacts.py",
+    "sha256": "a1d5e90dd3fb0cf31f4a487b8d5101e7e29756c1eea7751866a51eccc5edad78",
+    "bytes": 8982
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_config.py",
+    "sha256": "280449ef3e13988c42f160f3dba4dc2ab2ebc3c3e2bc2db5b87c8c3d16cd3a9e",
+    "bytes": 5585
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_models.py",
+    "sha256": "d356d99bfd460aac59c1a212071b3298326899ca87a25a405f8f39853da8646b",
+    "bytes": 1531
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_normalization.py",
+    "sha256": "be13f11a7e5f269d617f49d130cd86f0a142e2ed564479454d5d6ce89c2c4dd1",
+    "bytes": 6802
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_openxml.py",
+    "sha256": "854dfcfc075c9ee52713bf2692b3a0f5b9a03c5bb79993fe924c11e8c3e2e7c4",
+    "bytes": 13550
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_physical_projection.py",
+    "sha256": "970553842360fd37a153e22248e2215ccf92f6d35c4eeaab728a4f71eaa0d35d",
+    "bytes": 11037
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_projection.py",
+    "sha256": "8f764f6b007cd34ae249bd74834805d4a832ccbac7e4612c94cfa6596b037330",
+    "bytes": 9135
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_text.py",
+    "sha256": "48c4baf62b0b5bddb9e3aa43b558c4591fb68f2b2cbc729e36f6f67765672b12",
+    "bytes": 1689
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/_unpivot.py",
+    "sha256": "4567eb78c3f31417a067b78f90915f3d61c8e6f2e2d5dcde6a5e6a8caf05cd60",
+    "bytes": 5714
+  },
+  {
+    "path": "local/red/source-snapshot/src/cli/tools/excel/workbook_normalization/orchestrator.py",
+    "sha256": "c9bb43ca5339536f17d52e61964fca84f6fca05f65ad88dfb5b8481fff779b12",
+    "bytes": 6527
+  },
+  {
+    "path": "local/red/test.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes": 2
+  },
+  {
+    "path": "local/red/test.log",
+    "sha256": "842f654a264982214b0d5cde0a20926a0f010698d4787864cf7d9ab35684cf28",
+    "bytes": 27122
+  },
+  {
+    "path": "local/root-reproduce/ledger.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/root-reproduce/ledger.log",
+    "sha256": "74f266e23fdd6cf091d8565b20e4a380d0a1caf8699f6e1f0ba44097882ff113",
+    "bytes": 1370
+  },
+  {
+    "path": "local/root-reproduce/sql-review.json",
+    "sha256": "115a4ab729a72346d2673800f8dde2ee9b97cb38089cd3ff16a1f5283e90a49c",
+    "bytes": 2027
+  },
+  {
+    "path": "local/root-reproduce/sql.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  {
+    "path": "local/root-reproduce/sql.log",
+    "sha256": "7e10ee047bec9881997dbcd644ce7499d3132016b19f7fb6131f1cd02b61fa62",
+    "bytes": 1617
+  },
+  {
+    "path": "reproduce/normalize_sources.py",
+    "sha256": "582f28941d4701be5f38cc5eae9407a26d545a5ede77eeae61a7d22127455311",
+    "bytes": 1679
+  },
+  {
+    "path": "reproduce/original_oracle.py",
+    "sha256": "73b7435708848d5a0c9b88aa2f9c874f2beb69601c7b51a9d0cad66f6421fc83",
+    "bytes": 7971
+  },
+  {
+    "path": "reproduce/read_baseline.py",
+    "sha256": "1736e153f13410082ffabda2f839ba99a6d2333cc79ca35869a89717d02b5f41",
+    "bytes": 2255
+  },
+  {
+    "path": "reproduce/root-preread-original.json.gz",
+    "sha256": "f269d26217c16b434c0b1d0ec651afa6e4e4fdfa5705ccaf8013f930df7c0b60",
+    "bytes": 167015
+  },
+  {
+    "path": "reproduce/root_original_ledger_review.py",
+    "sha256": "d3d9283015321f2682ed8e5a79fc2c5fa49365c07d86bc00c0d0ff3827501bc7",
+    "bytes": 4812
+  },
+  {
+    "path": "reproduce/root_original_sql_review.py",
+    "sha256": "f52d1fbb664466ec84e49d0f2396b4d62c9fe870f180e0d948bbf155c8483d6e",
+    "bytes": 5462
+  },
+  {
+    "path": "reproduce/root_preread.py",
+    "sha256": "5004f4c597baa292af3a55537414fc413c86badb21645f0bf6e2fbe56ed9d657",
+    "bytes": 4649
+  },
+  {
+    "path": "reproduce/run_acceptance.py",
+    "sha256": "0ea4c13c100453857260f95b981a3377ac1d7a1615d61ccc5a773f19b62dbb90",
+    "bytes": 11308
+  },
+  {
+    "path": "reproduce/run_after_gate.py",
+    "sha256": "48454261140e7cbdc07c517c9c350ddeb8fb4d3476d0519d5b39223db9a4603e",
+    "bytes": 1629
+  },
+  {
+    "path": "reproduce/test_original_loss_controls.py",
+    "sha256": "f8ca92d58d16e59b185218b48db29d11cbf03e8819d6215ebdaedb4ddda38db6",
+    "bytes": 1095
+  },
+  {
+    "path": "reviews/school17-normalization-baseline-review.json",
+    "sha256": "489af53e273de2cbc6ea3e21a6362fce64879261e02e2b505ce1adc5600b2886",
+    "bytes": 798
+  },
+  {
+    "path": "reviews/school17-normalization-excluded-red-review.json",
+    "sha256": "3429fba8384f2f8ee36e10a9e81ef840eb8f77f6c4847075c174edb40e6ca22f",
+    "bytes": 387
+  },
+  {
+    "path": "reviews/school17-normalization-format-red-review.json",
+    "sha256": "7a10ef832be6808e09249f30c3b52ef47db7fd7eac861cd664fb791e911673d7",
+    "bytes": 344
+  },
+  {
+    "path": "reviews/school17-normalization-original-excel-review.json",
+    "sha256": "ed615aa5253dd4107837909962912c7c235a2ff3bcbbc9ac33cf8be2b04f3873",
+    "bytes": 4211
+  },
+  {
+    "path": "reviews/school17-normalization-red-review.json",
+    "sha256": "3ab2b7d64ccbc6480ef3650cd5bad890d99d2678d60b5604b68258b265828ec9",
+    "bytes": 610
+  },
+  {
+    "path": "reviews/school17-normalization-second-agent-review-prompt.md",
+    "sha256": "a6784ba5691a7419f2e2ba961cac5287667852ea42bb0ff4a7860f483ba11315",
+    "bytes": 510
+  },
+  {
+    "path": "reviews/school17-normalization-second-agent-review.md",
+    "sha256": "1e96a383a95b3e8ad19e44f025727f9f2bdaec426d2fb0e7654f3b2737ad91b4",
+    "bytes": 1331
+  }
+]

@@ -1,5 +1,7 @@
 # 校17專兼任教師授課比率
 
+目前CLI只接受共用Python固定9欄與必要manifest，七原件完整746列／13754格追溯與原件雙表驗收見[最新證據](normalization/README.md)。下列早期流程與驗收保留為歷史；raw／bare-file／byte-copy入口已移除。
+
 三份原始多工作表來源及四份既有平面表，已支援 JSON 結構規格驅動共用 Python flatten，再交由 `teacher-teaching-ratio` CLI 匯入。來源規格見 [school-normalization.headers.json](../../../../config/school-normalization.headers.json)。
 
 - 原始檔明定工作表、欄位區塊、三層表頭與高教／技職類別；保留 XML 儲存精度及經檢核的公式快取，不重新計算輸出。

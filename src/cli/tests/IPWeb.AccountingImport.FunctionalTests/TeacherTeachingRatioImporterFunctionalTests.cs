@@ -22,7 +22,7 @@ public sealed class TeacherTeachingRatioImporterFunctionalTests
                 persistence,
                 new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["1043"] = "UNI-1043" }),
                 new ResolvedPeriodKeyResolver())
-            .Import(new TeacherTeachingRatioImportRequest(path, "工作表1", true, "json", TeacherTeachingRatioPersistenceTarget.Json));
+            .Import(TeacherTeachingRatioTestNormalizer.Normalize(path, "工作表1", false));
 
         Assert.True(outcome.Success);
         Assert.Equal(1, outcome.SourceRowCount);
@@ -56,7 +56,7 @@ public sealed class TeacherTeachingRatioImporterFunctionalTests
     }
 
     [Fact]
-    public void Import_course_network_header_block_flattens_to_legacy_command_shape()
+    public void Python_course_network_projection_then_fixed_CLI_preserves_business_plan()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
             "課程網校17原始資料.xlsx",
@@ -74,7 +74,7 @@ public sealed class TeacherTeachingRatioImporterFunctionalTests
                 persistence,
                 new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["1043"] = "UNI-1043" }),
                 new ResolvedPeriodKeyResolver())
-            .Import(new TeacherTeachingRatioImportRequest(path, "校17", true, "json", TeacherTeachingRatioPersistenceTarget.Json));
+            .Import(TeacherTeachingRatioTestNormalizer.Normalize(path, "校17", true));
 
         Assert.True(outcome.Success);
         var writePlan = persistence.LastWritePlan!;
@@ -85,7 +85,7 @@ public sealed class TeacherTeachingRatioImporterFunctionalTests
     }
 
     [Fact]
-    public void Import_missing_required_header_halts_before_prepare_write()
+    public void Import_without_normalized_manifest_halts_before_prepare_write()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
             "校17-missing-header.xlsx",
@@ -102,8 +102,8 @@ public sealed class TeacherTeachingRatioImporterFunctionalTests
             .Import(new TeacherTeachingRatioImportRequest(path, "工作表1", true, "json", TeacherTeachingRatioPersistenceTarget.Json));
 
         Assert.False(outcome.Success);
-        Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == TeacherTeachingRatioField.PartTimeTeacherAllocationRatio.ToString());
-        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.Contains(outcome.Issues, issue => issue.Code == "InvalidSourceManifest");
+        Assert.Empty(outcome.StageTraces);
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 

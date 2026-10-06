@@ -265,6 +265,9 @@
                   },
                   "additionalProperties": false
                 }
+              },
+              "ledgerPolicy": {
+                "const": "all-physical-cells-v1"
               }
             },
             "additionalProperties": false

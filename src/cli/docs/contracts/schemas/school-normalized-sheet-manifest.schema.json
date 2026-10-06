@@ -296,6 +296,223 @@
       "items": {
         "type": "string"
       }
+    },
+    "sourceWorksheetLedger": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "physicalCellCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "physicalRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceRow": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "coordinate": {
+                      "type": "string",
+                      "pattern": "^[A-Z]+[1-9][0-9]*$"
+                    },
+                    "rawValue": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cachedValue": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "formula": {
+                      "type": "string"
+                    },
+                    "formulaPresent": {
+                      "type": "boolean"
+                    },
+                    "formulaAttributes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "styleIndex": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "numberFormatCode": {
+                      "type": "string"
+                    },
+                    "disposition": {
+                      "enum": [
+                        "header",
+                        "retained-output",
+                        "source-column-not-selected",
+                        "outside-source-range",
+                        "selection",
+                        "approved-problem",
+                        "after-data-boundary"
+                      ]
+                    },
+                    "outputColumn": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "numberFormatId": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "coordinate",
+                    "rawValue",
+                    "type",
+                    "cachedValue",
+                    "formula",
+                    "formulaPresent",
+                    "formulaAttributes",
+                    "styleIndex",
+                    "numberFormatCode",
+                    "disposition",
+                    "numberFormatId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "sourceRow",
+              "cells"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dataRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceRow": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "kind": {
+                "enum": [
+                  "retained",
+                  "excluded"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "outputRow": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "sourceRow",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "merges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "physicalCellCount",
+        "physicalRows",
+        "dataRows",
+        "merges"
+      ],
+      "additionalProperties": false
+    },
+    "scopeExcluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sheetName": {
+            "type": "string"
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reason": {
+            "const": "not-selected-worksheet"
+          }
+        },
+        "required": [
+          "sheetName",
+          "sourceSha256",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "projectionVersion": {
+      "const": 1
+    },
+    "formulaChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "coordinate",
+          "formula",
+          "cachedValue",
+          "sourceRow",
+          "sharedFormulaAnchor"
+        ],
+        "properties": {
+          "coordinate": {
+            "type": "string"
+          },
+          "formula": {
+            "type": "string"
+          },
+          "cachedValue": {
+            "type": "string"
+          },
+          "sourceRow": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sharedFormulaAnchor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false,

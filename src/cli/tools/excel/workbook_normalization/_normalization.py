@@ -26,7 +26,7 @@ def normalize_with_rule(
         return normalize_unpivot(matrix, rule, cell_facts or {}, merged_ranges or [])
     if rule.projection is not None:
         from ._projection import normalize_projection
-        return normalize_projection(matrix, rule, cell_facts or {})
+        return normalize_projection(matrix, rule, cell_facts or {}, merged_ranges or [], physical_row_numbers)
     header_index = find_header_block(matrix, rule.source_headers)
     header_row_count = len(rule.source_headers)
     data_start_index = header_index + header_row_count

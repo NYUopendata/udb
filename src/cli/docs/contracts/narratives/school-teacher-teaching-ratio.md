@@ -1,9 +1,9 @@
 # Contract Narrative: SCHOOL_TEACHER_TEACHING_RATIO
 
 Document metadata:
-- Version: 1.4.0
+- Version: 1.7.0
 - Status: implemented
-- Last updated: 2026-05-21
+- Last updated: 2026-10-06
 - Contract binding: `../school-teacher-teaching-ratio.contract.yaml`
 - Changelog:
   - 1.4.0 / 2026-05-21: Recorded production connection split for HEIP target/university lookup versus IP period lookup, plus production `rpt_seq` IDENTITY acceptance.
@@ -11,6 +11,10 @@ Document metadata:
   - 1.2.0 / 2026-05-20: Bound the school17 acceptance DB dependency inventory and evidence tier to the shared acceptance DB bootstrap contract.
   - 1.1.0 / 2026-05-20: Synced the machine-readable command options with `--university-lookup` and bound persistence/schema quality guards required by the shared SOP.
   - 1.0.0 / 2026-05-20: Established 校17 CLI import contract from ImportExcel reverse analysis and 156 source-file evidence.
+
+## Version 1.7.0
+
+目前CLI僅接受shared Python projection的固定9欄及必要manifest；原表格式辨識與byte-copy入口屬歷史行為，已由[固定輸入契約](../../school/report-migration/teacher-teaching-ratio/normalization/contract.md)取代。七profile共746原資料列，596保留、150附原列原因排除；原件selected worksheet全13754實體格對帳，其他工作表明列排除範圍。比例2dp與雙表追加/identity業務保持不變。以下舊版本敘述為歷史證據，不作目前原格式入口授權。
 
 ## Version 1.4.0
 
