@@ -30,6 +30,6 @@ public sealed class SqlSpinOutPersistence(IAccountingDbContextFactory contextFac
   }
   context.BulkInsert(main);context.BulkInsert(employees);context.Commit();
   var count=plan.Main.Length+plan.Employees.Length;return new("mssql",count,count,null,true);
-  static void Mismatch()=>throw new AccountingImportException([new("TargetSchemaMismatch","研6目標須符合14/9欄ERD、decimal(15,2)、CP950及DB-owned identity。",null,null)]);
+  static void Mismatch()=>throw new AccountingImportException([new("TargetSchemaMismatch","研6／研7共用目標須符合14/9欄ERD、decimal(15,2)、CP950及DB-owned identity。",null,null)]);
  }
 }
