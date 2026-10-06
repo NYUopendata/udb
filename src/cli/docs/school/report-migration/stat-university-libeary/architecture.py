@@ -8,7 +8,15 @@ CONTRACTS='IPWeb.AccountingImport.Contracts.School.'
 def save(p,x):
  with p.open('x') as f:json.dump(x,f,ensure_ascii=False,indent=2);f.write('\n')
 def observe(a):
- g=json.loads(a.roslyn.read_text());e=json.loads(a.baseline.read_text());scope=set(e['types']);types=[t for t in g['types'] if t['id'] in scope or ('StatUniversityLibeary' in t['id'] and t.get('file'))];bindings=[{k:b[k] for k in ['role','stageType','inputType','outputType']} for b in g['stageBindings'] if b['pipelineType']==CLI+'School.StatUniversityLibearyImporter'];calls=[c for c in g['calls'] if any(c['source'].startswith('M:'+t+'.') or c['source'].startswith('F:'+t+'.') for t in scope) or ('Program.cs' in c['file'] and 'StatUniversityLibeary' in c['target'])];errors=[]
+ g=json.loads(a.roslyn.read_text());e=json.loads(a.baseline.read_text());scope=set(e['types'])
+ source_files={t['file'] for t in g['types'] if t['id'] in scope and t.get('file')}
+ def owns_file(file):
+  if not file:return False
+  stem=Path(file).stem
+  return file in source_files or (stem.startswith('StatUniversityLibeary') and not stem.startswith('StatUniversityLibearyAvgFee'))
+ types=[t for t in g['types'] if t['id'] in scope or owns_file(t.get('file'))]
+ bindings=[{k:b[k] for k in ['role','stageType','inputType','outputType']} for b in g['stageBindings'] if b['pipelineType']==CLI+'School.StatUniversityLibearyImporter']
+ calls=[c for c in g['calls'] if any(c['source'].startswith('M:'+t+'.') or c['source'].startswith('F:'+t+'.') for t in scope) or ('Program.cs' in c['file'] and 'StatUniversityLibeary' in c['target'] and 'StatUniversityLibearyAvgFee' not in c['target'])];errors=[]
  if e['contractSha256']!=hashlib.sha256(a.contract.read_bytes()).hexdigest():errors.append('contract_hash_changed')
  if bindings!=e['bindings']:errors.append('stage_bindings_drift')
  actual={t['id'] for t in types}

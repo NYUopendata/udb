@@ -1,22 +1,22 @@
 schema: ipweb.contract.v1
 id: school.stat_university_libeary.import
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   status: approved_by_root_offline_scope
 source:
   facts_ref: ../school/report-migration/stat-university-libeary/source-facts.json
   profiles:
   - STAT_114
-  worksheet: first_only
-  normalization: byte_identical_copy_manifest_original_and_output_SHA256_absolute_paths_no_symlinks
-  structure: row1_unique_trimmed_headers_no_merge_no_formula_preserve_physical_cells
-  numeric_support: General_finite_Int32_integer_cells_render_invariant_integer_other_numeric_reject
+  worksheet: sourceSheet_outputSheet_JSON_mapping_bound_工作表1
+  normalization: shared_JSON_physicalProjection_fixed28_text_columns_full_source_inventory_and_config_provenance
+  structure: Python_exact_28_source_headers_no_merge_no_formula_CLI_fixed28_columns_no_original_geometry
+  numeric_support: Python_JSON_finite_int32_integer_General_only_raw_and_display_separate_other_numeric_reject
   scope: 114_original_flat_complete_23_item_profile_only
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: manifest_verified_physical_cells_slice_key_lookup_materialized_per_item_clock
-    Validate: required_headers_nonempty_complete_23_items_each_row
+    ReadSource: fixed_normalized_text_presence_full_cell_partition_then_slice_key_lookup_per_item_clock
+    Validate: fixed25_semantic_headers_nonempty_presence_requires_year_school_and_all23_items_each_row
     ApplyBusinessRules: trim_PadLeft4_year_and_counts_Int32_parse_map_preserve_physical_order_no_filters
     ShapeTarget: flatten_each_school_items_in_order_pure
     PrepareWrite: pure_13_columns_defaults_placeholder_keys
@@ -26,8 +26,8 @@ behavior:
   authority:
   - ImportExcel/OpenData/School/FrmStatUniversityLibeary.cs
   - ImportExcel/Public.cs
-  row_end: first_physical_all_blank_row_terminates
-  cell_end: explicit_blank_zero_based_column_exceeds_physical_cell_count_terminates
+  row_end: Python_first_physical_blank_stops_output_report_stop_and_all_remaining_original_rows
+  cell_end: Python_declared_blank_tail_policy_no_CLI_geometry
   school_id: Trim_PadLeft4_0_no_truncation
   key_lookup: slice_parameterized_RIGHT_00_plus_CAST_ID_AS_VARCHAR_4_first_without_order_trim_missing_empty_no_ACTIVE_IS_OLD_current_filter_no_ambiguity_rejection
   year: each_source_row_Int32_parse_no_first_row_override
@@ -121,7 +121,7 @@ proposed_technical_changes:
   exceptions.
 - Offline identity overlay does not prove formal schema.
 acceptance:
-  environment: new_isolated_loopback_school5_database
+  environment: existing_isolated_loopback_school5_database_append_no_reset
   references: explicit_synthetic_source_derived_keys
   required:
   - original_JSON_SQL_all_13_columns_and_23_count_sums
@@ -137,5 +137,22 @@ exclusions:
 - push
 delivery:
   command: stat-university-libeary_import
-  normalization_tool: src/cli/tools/excel/normalize_stat_university_libeary.py
-  manifest_schema: ipweb.school.stat-university-libeary.source-manifest.v1
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  id: school-stat-university-libeary-stat-114
+  fixed_headers: original_row_original_ordinal_year_school_code_23_original_item_names_presence_JSON_array
+  column_count: 28
+  column_coordinates: contiguous_A_through_Z_AA_AB_base26_Excel_column_names_not_single_char_cast
+  presence: unique_known_semantic_headers_ordered_like_original_selected_physical_cells
+  missing_item: IncompleteItemProfile_no_zero_or_null_fill
+  explicit_blank_item: InvalidCount
+  provenance: required_manifest_source_output_config_hashes_actual_configMapping_id_sheet_fixed_headers_data_count_bound
+  cell_partition: each_original_cell_once_output_or_explicit_omission_original_raw_type_format_coordinate_retained
+  unused_fields: original_establishment_school_type_school_name_preserved_with_not_selected_reason
+  inventory: actual_physical_row_numbers_including_empty_rows_and_stopped_remainder_no_dimension_padding
+  reference_guard: complete_normalized_contract_before_lookup_or_clock
+  DTO_column: fixed_semantic_index_not_original_Excel_column
+  expected_authority: independent_original_Excel_all147_rows_23_items_not_normalized_or_mapping_execution

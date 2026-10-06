@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.26.0
+version: 1.27.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_5
-  pending_slices: [ school_3, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
+  ordered_next: school_6
+  pending_slices: [ school_3, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: moe-lecture-info/physical-projection/README.md
+  active_slice_review: stat-university-libeary/physical-projection/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_school4_done_school3_offline_PASS_formal_pending_other13_static_audit
-  migration_complete_count: 4
-  migration_pending_count: 14
+  audit_kind: school1_1_school1_2_school2_school4_school5_done_school3_offline_PASS_formal_pending_other12_static_audit
+  migration_complete_count: 5
+  migration_pending_count: 13
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.27.0
+    date: 2026-10-06
+    change_set: [school5_shared_physical_projection_fixed_28_columns_original_ledger_acceptance_architecture_scope_remediation]
+    status_delta: 5_migration_done_13_pending_school3_formal_issue327_pending
   - version: 1.26.0
     date: 2026-10-06
     change_set: [school4_shared_physical_projection_Int32_fixed_CLI_original_ledger_four_profile_acceptance]
@@ -407,22 +411,24 @@ slices:
     completed_gate_limits: four_11302_11401_flat_profiles_CP950_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_5
-    submission_commit: c846893270156a9a8484a887d622660207d249ff
+    historical_submission_commit: c846893270156a9a8484a887d622660207d249ff
     sheet: 校5
     title: '校5.圖書館統計-以「校」統計'
     legacy_form: FrmStatUniversityLibeary.cs
     target_tables: [STAT_UNIVERSITY_LIBEARY]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILE
+    completed_gate_scope: latest_SOP_approved_114_complete_23item_profile
+    latest_sop_end_to_end_status: PASS
     reassessment: sop-reaudit-2026-10-06.md
-    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: stat-university-libeary/physical-projection/README.md
+    closeout_status: REVIEWED_PENDING_COMMIT
     evidence_state: original_XML_and_root_openpyxl_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-stat-university-libeary.contract.yaml
@@ -435,10 +441,12 @@ slices:
       endpoint: 127.0.0.1:14371
       database: IPWEB_SCHOOL5_20261005
       source_facts: stat-university-libeary/source-facts.json
-      acceptance: stat-university-libeary/acceptance-2026-10-05.md
-      archive_manifest: stat-university-libeary/evidence/manifest.json
-      final_rows_including_sentinel: 10144
-      final_sequence: 10144
+      acceptance: stat-university-libeary/physical-projection/README.md
+      archive_manifest: stat-university-libeary/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 20287
+      final_code_initial_rows: 10144
+      final_code_added_rows: 10143
+      final_sequence: 20287
       reference_mode: SIMULATED_SOURCE_DERIVED
       formal_schema: NOT_VERIFIED
       formal_identity: NOT_VERIFIED

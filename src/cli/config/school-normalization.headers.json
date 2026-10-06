@@ -1885,6 +1885,193 @@
           "0": "finite-int32-integer"
         }
       }
+    },
+    {
+      "id": "school-stat-university-libeary-stat-114",
+      "fileNamePattern": "^114學年度大專校院及宗教研修學院圖書館統計\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "總類",
+          "哲學類",
+          "宗教類",
+          "自然科學類",
+          "應用科學類",
+          "社會科學類",
+          "史地類(含世界史地類)",
+          "語言文學類",
+          "藝術類",
+          "外文圖書",
+          "期刊合訂本(含未以圖書編目/冊數)",
+          "線上資料庫(種)",
+          "光碟及其他類型資料庫(種)",
+          "電子期刊(種)",
+          "電子書(種)",
+          "視聽資料(件)",
+          "報紙(種)",
+          "期刊中日文(種)",
+          "期刊西文(種)",
+          "圖書閱覽座位數",
+          "借書(含視聽資料及其他館藏)人次",
+          "圖書(含視聽資料及其他館藏)借閱冊數",
+          "線上及光碟資料庫(含電子書及電子期刊)人次"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "總類",
+        "哲學類",
+        "宗教類",
+        "自然科學類",
+        "應用科學類",
+        "社會科學類",
+        "史地類(含世界史地類)",
+        "語言文學類",
+        "藝術類",
+        "外文圖書",
+        "期刊合訂本(含未以圖書編目/冊數)",
+        "線上資料庫(種)",
+        "光碟及其他類型資料庫(種)",
+        "電子期刊(種)",
+        "電子書(種)",
+        "視聽資料(件)",
+        "報紙(種)",
+        "期刊中日文(種)",
+        "期刊西文(種)",
+        "圖書閱覽座位數",
+        "借書(含視聽資料及其他館藏)人次",
+        "圖書(含視聽資料及其他館藏)借閱冊數",
+        "線上及光碟資料庫(含電子書及電子期刊)人次",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校5-STAT114"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "總類"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "哲學類"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "宗教類"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "自然科學類"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "應用科學類"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "社會科學類"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "史地類(含世界史地類)"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "語言文學類"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "藝術類"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "外文圖書"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "期刊合訂本(含未以圖書編目/冊數)"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "線上資料庫(種)"
+          },
+          {
+            "sourceColumn": 18,
+            "targetHeader": "光碟及其他類型資料庫(種)"
+          },
+          {
+            "sourceColumn": 19,
+            "targetHeader": "電子期刊(種)"
+          },
+          {
+            "sourceColumn": 20,
+            "targetHeader": "電子書(種)"
+          },
+          {
+            "sourceColumn": 21,
+            "targetHeader": "視聽資料(件)"
+          },
+          {
+            "sourceColumn": 22,
+            "targetHeader": "報紙(種)"
+          },
+          {
+            "sourceColumn": 23,
+            "targetHeader": "期刊中日文(種)"
+          },
+          {
+            "sourceColumn": 24,
+            "targetHeader": "期刊西文(種)"
+          },
+          {
+            "sourceColumn": 25,
+            "targetHeader": "圖書閱覽座位數"
+          },
+          {
+            "sourceColumn": 26,
+            "targetHeader": "借書(含視聽資料及其他館藏)人次"
+          },
+          {
+            "sourceColumn": 27,
+            "targetHeader": "圖書(含視聽資料及其他館藏)借閱冊數"
+          },
+          {
+            "sourceColumn": 28,
+            "targetHeader": "線上及光碟資料庫(含電子書及電子期刊)人次"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
     }
   ]
 }

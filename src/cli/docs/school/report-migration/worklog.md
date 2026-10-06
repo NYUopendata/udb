@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2與校4完整migration已完成核准離線profiles，合計4完成／14待補齊。校4共用JSON→Python physicalProjection→固定13欄CLI，四原件1676列逐格及業務去向對帳；4JSON、雙輪SQL、四來源真回滾重試通過。既存4912→9823列，新增4911，SEQ同數。3077個.NET測試（另1既有NotExecuted）、589個Python測試＋28subtests、fresh Roslyn29types／7bindings／483calls／零差異。詳見[校4證據](moe-lecture-info/physical-projection/README.md)。
+校1-1、校1-2、校2、校4與校5已完成核准離線profiles，合計5完成／13待補齊。校5共用JSON→Python physicalProjection→固定28欄CLI，147原列／3381項獨立對帳，JSON、SQL雙輪、真回滾重試PASS。既存10144→20287列，新增10143，SEQ同數。全套.NET3100 PASS＋1既有NotExecuted，Python595 PASS＋28subtests；另6個架構scope／fail-fast回歸PASS。Roslyn30types／7bindings／461calls／零差異。詳見[校5證據](stat-university-libeary/physical-projection/README.md)。
 
-Root獨立openpyxl原件覆核及第二agent review均PASS；本批已提交 `db810fe947a4a565840f81710729da6080231340`，下一項校5。正式資料庫未連線；正式schema／identity／collation／reference未驗限制保留。校3前置／固定CLI／離線驗收PASS但正式Issue327未解，維持MIGRATION_PENDING與舊匯入。校15已接受CP950限制、校17原碼1195及兩問題列隔離決議不變。
+架構工具初次誤含校6而FAIL，外層shell未fail-fast仍啟動隔離SQL；原FAIL與順序偏差完整保留。修正source scope後PASS，runtime／assembly SHA未變，補驗fail-fast拒絕啟動，未重跑SQL。Root原件獨立覆核PASS，本批待root提交，之後下一項校6。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；既有校15與校17裁定不變。
 
 ## 歷史紀錄
 
