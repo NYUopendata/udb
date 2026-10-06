@@ -34,7 +34,7 @@ public sealed class SirdAssistancesForStudentCorrectionTests
     {var v=Assert.Single(Rules("technical-non-a",Row(2,count:"bad",money:"2147483648"),Row(3,count:"-5",money:"-7")));Assert.Equal(-5,v.Male.Count);Assert.Equal(-7m,(decimal)v.Male.MoeDollar);}
     [Fact]public void All_A_database_is_empty_plan_without_reference_lookup()
     {Assert.Empty(Rules("technical-non-a",Row(2,"A",school:"0001")));}
-    [Theory][InlineData("MOE",null,null,ReportPersistenceTarget.Json,"InvalidDataSource")][InlineData("TVEDB",null,null,ReportPersistenceTarget.Mssql,"SourceProfileRequired")][InlineData("TVEDB","higher-a",null,ReportPersistenceTarget.Json,"SourceProfileMismatch")][InlineData("TVEDB","technical-a",null,ReportPersistenceTarget.Json,"SourceManifestRequired")]
+    [Theory][InlineData("MOE",null,null,ReportPersistenceTarget.Json,"InvalidDataSource")][InlineData("TVEDB",null,null,ReportPersistenceTarget.Mssql,"SourceProfileRequired")][InlineData("TVEDB","higher-a",null,ReportPersistenceTarget.Json,"SourceProfileMismatch")][InlineData("TVEDB","technical-a",null,ReportPersistenceTarget.Json,"InvalidNormalizedInput")]
     public void Source_preflight_fails_before_file_open(string sector,string? profile,string? manifest,ReportPersistenceTarget target,string code)
     {var e=Record.Exception(()=>new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(new("/nonexistent.xlsx",null,sector,target,SourceProfile:profile,SourceManifestPath:manifest)));Assert.IsType<AccountingImportException>(e);Assert.Contains(((AccountingImportException)e!).Issues,i=>i.Code==code);}
     [Theory][InlineData("existing")][InlineData("source")][InlineData("manifest")][InlineData("symlink")][InlineData("mssql")]

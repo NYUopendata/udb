@@ -34,6 +34,17 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
   c=item.get('sourceColumn');t=item.get('targetHeader')
   if type(c) is not int or not 1<=c<=len(rule.source_headers[0]) or c in lookup or t not in rule.headers or t in (row_header,presence_header,ordinal_header) or t in targets:fail('InvalidConfig','Columns must map uniquely to fixed semantic headers.')
   lookup[c]=t;targets.add(t)
+ derived_policy='constantColumns' in p or 'absentColumns' in p
+ constants=p.get('constantColumns',[]);absent=p.get('absentColumns',[])
+ if not isinstance(constants,list) or not isinstance(absent,list):fail('InvalidConfig','Derived/absent declarations must be lists.')
+ derived_targets=set();reserved={row_header,presence_header,ordinal_header}
+ for item in constants:
+  if not isinstance(item,dict) or set(item)!={'targetHeader','value','reason'}:fail('InvalidConfig','Explicit constant metadata declaration required.')
+  t=item['targetHeader']
+  if not isinstance(t,str) or t not in rule.headers or t in reserved or t in targets or t in derived_targets or not isinstance(item['value'],str) or not item['value'] or item['reason']!='profile-metadata':fail('InvalidConfig','Constants must be unique text metadata outside physical mappings.')
+  derived_targets.add(t)
+ if any(not isinstance(t,str) or t not in rule.headers or t in reserved or t in targets or t in derived_targets for t in absent) or len(set(absent))!=len(absent):fail('InvalidConfig','Absent columns must be unique unmapped semantic headers.')
+ if derived_policy and set(rule.headers)!=targets|derived_targets|set(absent)|reserved:fail('InvalidConfig','Every semantic column requires physical, constant or absent disposition.')
  by_row={};header_cells={}
  if physical_inventory and (header!=0 or physical_row_numbers[:header_end]!=list(range(1,header_end+1))):fail('InvalidConfig','Physical inventory requires original header row one.')
  for coordinate,f in facts.items():
@@ -83,6 +94,7 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
   cells=by_row.get(number,[]);raw_values=list(matrix[number-1]) if number<=len(matrix) else [];source.append(raw_values)
   entry=dict(sourceRow=number,sourceValues=raw_values,sourceCells=cells,outputs=[],omittedCells=[])
   if physical_inventory:entry['sourceRowOrdinal']=ordinal
+  if derived_policy:entry.update(derivedColumns=[],missingColumns=[dict(targetHeader=h,reason='source-column-absent') for h in absent])
   if not cells or all(c['physicalBlank'] for c in cells):stopped=True
   if stopped:
    excluded.append(dict(sourceRow=number,sourceValues=raw_values,sourceCells=cells,reason='after-first-physical-blank-row'))
@@ -99,6 +111,8 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
      row[target]=cell['value'];presence.append(target)
      entry['outputs'].append(dict(outputRow=len(data)+2,targetHeader=target,sourceCoordinate=cell['coordinate'],value=cell['value']))
     else:entry['omittedCells'].append(dict(coordinate=cell['coordinate'],reason='not-selected-column'))
+   for item in constants:
+    row[item['targetHeader']]=item['value'];entry['derivedColumns'].append(dict(outputRow=len(data)+2,**item))
    row[presence_header]=json.dumps(presence,ensure_ascii=False,separators=(',',':'));data.append([row[h] for h in rule.headers]);numbers.append(number)
   ledger.append(entry)
  metadata=dict(normalizationMode='physicalProjection',sourceRowCount=len(ledger),sourceRowLedger=ledger,excludedRows=excluded,sourceRowNumbers=numbers)

@@ -1,6 +1,14 @@
 # SIRD 學生助學措施匯入
 
-現行契約 0.4 及核准差異見[修訂契約](../../school/report-migration/sird-assistances-for-student/correction-contract-2026-10-06.md)；來源 A／非 A 分流、系所學制明細聚合、HEDB／TVEDB sector、D alias、正式 identity／unique constraint 與重複拒絕是現行行為。[本次四來源驗收](../../school/report-migration/sird-assistances-for-student/correction-acceptance-2026-10-06.md)取代舊三來源 nonidentity append 結論。
+現行契約0.5：校10限高教司67列higher-a與技職司73列technical-a，均共用 `normalize_excel.py`＋school JSON mapping→固定14文字欄→CLI。所有target須明示SourceProfile；兩A profile須shared manifest/config/source/output雜湊與完整ledger，原表heuristic及v2 A入口停止接受。兩non-A仍保v2歷史入口，校11下一批獨立補齊，不因本批完成。
+
+原件113/1不由目錄推年。技職缺學期以JSON `constantColumns`明示1，逐列derived原因profile-metadata，與physical presence分開；缺經費欄在JSON `absentColumns`與每列missingColumns記source-column-absent，Python留空，CLI沿既有Int32解析失敗0。數值保有限原XML lexeme、格式0/49及技職3明列；全部原格與不匯入的設立別／學校類別保原值及去向。
+
+使用者裁定A／非A來源分流、正式無系所／學制欄、明細按正式grain加總仍在CLI，先出現順序與Male後Female不變。16欄identity／五欄unique政策不变；首次成功、第二次重複整批拒絕，不能宣稱append雙成功。原件expected獨立讀sourcePath，非舊normalized-output projector。每profile真CHECK rollback→retry成功→duplicate拒絕，另synthetic新校9999先於既有key的混合批完整rollback；此fixture不改原件。
+
+新隔離DB保舊庫完整不變。舊庫歷史identity4259與live4911不同，原guard FAIL與快照保留；完整1701列及SEQ與歷史相同，identity差異原因未確認、不reset。root核准live4911作基線後，前後全state相同。正式DB未連線；正式shape採既有唯讀快照，reference仍模擬。
+
+校10新證據見[固定格式驗收](../../school/report-migration/sird-assistances-for-student/school10-normalization/README.md)。0.4修訂中業務與schema規則仍有效，其A v2與裸JSON入口由本版取代；[歷史四來源驗收](../../school/report-migration/sird-assistances-for-student/correction-acceptance-2026-10-06.md)不能冒稱本輪校11完成。
 
 以下 0.2／0.3 敘述均為歷史資料，不作目前行為契約。
 Version: 0.2.0；2026-10-01；status: acceptance-complete。

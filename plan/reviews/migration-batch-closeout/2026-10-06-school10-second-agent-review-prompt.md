@@ -1,0 +1,3 @@
+# 校10獨立審查範圍
+
+Root獨立覆核school_normalization：两A原件67/73列直接重算group與男女順序，13業務欄對JSON/SQL，不import受測normalizer/projector。原header/data實體格逐格、constant與missing原因完整核對。新隔離DB16欄identity1/1＋正式五欄UK，CHECK→retry→duplicate拒絕、mixed新舊全回滾；舊DB完整state不變；校11有效v2保留pending。

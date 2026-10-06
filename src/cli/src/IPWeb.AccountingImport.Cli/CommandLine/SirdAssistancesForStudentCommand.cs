@@ -75,6 +75,11 @@ public static class SirdAssistancesForStudentCommand
             output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("InvalidDataSource", "--data-source HEDB|TVEDB is required.", null, "DataSource")), JsonOptions));
             return 2;
         }
+        if (string.IsNullOrWhiteSpace(values.GetValueOrDefault("--source-profile")))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("SourceProfileRequired", "--source-profile is required for every target.", null, "SourceProfile")), JsonOptions));
+            return 2;
+        }
         var request = new SirdAssistancesForStudentImportRequest(filePath, values.GetValueOrDefault("--sheet"), dataSource,
             target, values.GetValueOrDefault("--output"), values.GetValueOrDefault("--source-profile"), values.GetValueOrDefault("--manifest"));
 

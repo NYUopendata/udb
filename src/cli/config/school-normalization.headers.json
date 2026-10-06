@@ -2793,6 +2793,233 @@
           }
         }
       }
+    },
+    {
+      "id": "school-sird-assistances-higher-a-113-1",
+      "fileNamePattern": ".*校10\\.獲弱勢.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校10弱勢助學-higher-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校10-higher-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)男",
+          "補助人數(次)女",
+          "教育部補助經費(A)男",
+          "教育部補助經費(A)女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "教育部補助經費(A)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [],
+        "absentColumns": [
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女"
+        ]
+      }
+    },
+    {
+      "id": "school-sird-assistances-technical-a-113-1",
+      "fileNamePattern": ".*113-技專校10.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校10弱勢助學-technical-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校10-technical-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)男",
+          "補助人數(次)女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "補助人數(次)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [
+          {
+            "targetHeader": "學期",
+            "value": "1",
+            "reason": "profile-metadata"
+          }
+        ],
+        "absentColumns": [
+          "教育部補助經費(A)男",
+          "教育部補助經費(A)女",
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女"
+        ]
+      }
     }
   ]
 }

@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4、校5、校6、校7、校8與校9已完成核准離線profiles，合計9完成／9待補齊。校9共用JSON→Python→固定20欄CLI，163原列／17欄及全部header原格獨立對帳，JSON／SQL雙輪／真rollback及retry通過。既存1815→2304，新增489，SEQ同數。.NET3202 PASS＋1既有NotExecuted，Python632 PASS＋28subtests（含3原件loss controls）；Roslyn34types／7bindings／653calls／零差異，架構與SHA fail-fast gate通過才SQL。[校9證據](stat-accommodation-status/school9-normalization/README.md)。
+校1-1、校1-2、校2、校4至校10已完成核准離線profiles，合計10完成／8待補齊。校10共用JSON→Python→固定14欄CLI，兩A原件140列／280target、constant與absent原因全對帳；原件JSON／真CHECK rollback→retry成功→第二次duplicate整批拒絕，mixed新舊key完整rollback。新庫281列／SEQ281／identity707；舊庫1701／1701／4911全state前後不變。歷史identity4259與live4911差異原因未明，guard FAIL證據保留，無reset。.NET3231 PASS＋1既有NotExecuted，Python645 PASS＋28subtests，另3原件loss controls；Roslyn33types／7bindings／811calls／零差異，架構與SHA gate先於SQL。[校10證據](sird-assistances-for-student/school10-normalization/README.md)。
 
-本批已提交 `938b721017f86462a306a480b1baff53aea4b13f`，下一項校10。住宿兩grade皆固定格式且各自manifest必填；combined單transaction保留，Integration證明單commit與後來源失敗零lookup/commit。正式資料庫未連線，正式schema／reference未驗。校3正式Issue327仍pending、維持舊匯入；校15及校17既有裁定不變。
+本批待root覆核提交，提交後下一項校11。兩non-A仍歷史v2入口，校11pending；不得將本批兩A驗收算四profile完成。正式資料庫零連線，shape用既有唯讀快照、reference模擬；校3正式Issue327仍pending、維持舊匯入。
 
 ## 歷史紀錄
 

@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Cli.Student;
@@ -18,7 +20,7 @@ public sealed class SirdAssistancesForStudentImporterTests
         {
             var persistence = new RecordingPersistence();
             var importer = new SirdAssistancesForStudentImporter(new OpenXmlWorksheetReader(), new University(), new Report(), persistence);
-            var result = importer.Import(new(file, "Sheet1", "TVEDB"));
+            var result = importer.Import(new(file, "Sheet1", "TVEDB",SourceProfile:"technical-non-a",SourceManifestPath:Manifest(file)));
             Assert.True(result.Success);
             Assert.Equal(1, persistence.Calls);
             Assert.Equal(1, result.SourceRowCount);
@@ -35,19 +37,25 @@ public sealed class SirdAssistancesForStudentImporterTests
     [InlineData(false)]
     public void Precommit_failure_never_calls_persistence(bool badHeader)
     {
-        var file = TestWorkbookFactory.CreateWorkbook([badHeader ? Headers[1..] : Headers,
+        var file = TestWorkbookFactory.CreateWorkbook([badHeader ? Headers[..^1] : Headers,
             ["113", "1", "0001", "生活助學金", "3", "4", "100", "200", "300", "400"]], "Sheet1", "assistance.xlsx");
         try
         {
             var persistence = new RecordingPersistence();
             var importer = new SirdAssistancesForStudentImporter(new OpenXmlWorksheetReader(), new University(), new Report(!badHeader), persistence);
-            var result = importer.Import(new(file, "Sheet1", "TVEDB"));
+            var result = importer.Import(new(file, "Sheet1", "TVEDB",SourceProfile:"technical-non-a",SourceManifestPath:Manifest(file)));
             Assert.False(result.Success);
             Assert.Equal(0, persistence.Calls);
             Assert.DoesNotContain(result.StageTraces, t => t.Stage == "Commit");
             Assert.Contains(result.Issues, i => i.Code == (badHeader ? "MissingRequiredHeader" : "ReportMasterLookupNotFound"));
         }
         finally { Directory.Delete(Path.GetDirectoryName(file)!, true); }
+    }
+    private static string Manifest(string output)
+    {
+        var source=output+".original.xlsx";File.Copy(output,source);var manifest=output+".manifest.json";
+        string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+        File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.assistances.source-manifest.v2",profile="technical-non-a",dataSource="TVEDB",sourcePath=source,sourceSha256=Hash(source),outputPath=output,outputSha256=Hash(output),period=new{year="113",semester="1"}}));return manifest;
     }
     private sealed class RecordingPersistence : ISirdAssistancesForStudentPersistence
     {

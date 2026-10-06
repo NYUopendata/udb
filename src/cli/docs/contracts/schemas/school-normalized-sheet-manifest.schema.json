@@ -165,7 +165,61 @@
       "minimum": 1
     },
     "sourceRowLedger": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "derivedColumns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "outputRow",
+                "targetHeader",
+                "value",
+                "reason"
+              ],
+              "properties": {
+                "outputRow": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "targetHeader": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "string"
+                },
+                "reason": {
+                  "const": "profile-metadata"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "missingColumns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "targetHeader",
+                "reason"
+              ],
+              "properties": {
+                "targetHeader": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "const": "source-column-absent"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
     },
     "excludedRows": {
       "type": "array"
@@ -327,6 +381,55 @@
                   "items": {
                     "type": "object"
                   }
+                },
+                "derivedColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "targetHeader",
+                      "value",
+                      "reason"
+                    ],
+                    "properties": {
+                      "outputRow": {
+                        "type": "integer",
+                        "minimum": 2
+                      },
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "const": "profile-metadata"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "missingColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "targetHeader",
+                      "reason"
+                    ],
+                    "properties": {
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "const": "source-column-absent"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
                 }
               },
               "additionalProperties": false
@@ -398,6 +501,55 @@
                 "sourceRowOrdinal": {
                   "type": "integer",
                   "minimum": 0
+                },
+                "derivedColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "targetHeader",
+                      "value",
+                      "reason"
+                    ],
+                    "properties": {
+                      "outputRow": {
+                        "type": "integer",
+                        "minimum": 2
+                      },
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "const": "profile-metadata"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "missingColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "targetHeader",
+                      "reason"
+                    ],
+                    "properties": {
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "const": "source-column-absent"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
                 }
               },
               "additionalProperties": false

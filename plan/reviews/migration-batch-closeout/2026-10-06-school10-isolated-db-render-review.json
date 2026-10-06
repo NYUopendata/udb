@@ -1,0 +1,40 @@
+{
+  "status": "APPROVED_APPLY_NEW_ISOLATED_DB_AFTER_BASELINE_RECONFIRM",
+  "reviewer": "root",
+  "newDatabase": "IPWEB_SCHOOL1011_SCHOOL10_FIXED_20261006",
+  "oldDatabase": "IPWEB_SCHOOL1011_CORRECTION_20261006",
+  "endpoint": "127.0.0.1,14382",
+  "containerId": "9162c26e934a2f34f50a69086be98a8269feb0c116397a05782155ef7ca53e56",
+  "sqlHashes": {
+    "03-reference-seed.sql": "194cb71f40bf1784e4c40e31ec4d4011b3e87a23da1057cc0a4382abf6a0f6ac",
+    "01-shared-reference-schema.sql": "c60500ceec527d1e9b3a678b05b445198f9186da0b5058a579dc3a56e6becd5a",
+    "02-slice-target-schema.sql": "705328ba2ab25e4bd3fb99858decc432caaf1878c15a59d4e485c57166be0f16",
+    "90-verify-bootstrap.sql": "0744c32a2787fcbc973de4afb088f1166561530ed6eb0912459703a355aa1161",
+    "00-create-database.sql": "80fd6e75cb0769862857fb268949e6d4d8c4827fe4d7cf48cd0a6193397a0c37"
+  },
+  "schema": "16 columns, identity(1,1), RPT_SEQ PK, formal ordered five-column unique constraint, CP950",
+  "noDestructiveStatements": true,
+  "existingNewDatabaseMustThrow": true,
+  "requiresBeforeApply": [
+    "reconfirm entire old live state unchanged",
+    "confirm new database does not exist",
+    "verify exact loopback container and approved SQL SHA"
+  ],
+  "oldDatabaseLiveBaseline": {
+    "rows": 1701,
+    "sequence": 1701,
+    "identity": 4911,
+    "path": "src/cli/.local/school10-normalization/old-db-baseline/old-state-before.json",
+    "sha256": "61fd10c48064428d0f51557d35a98f748711fc1ec8b4c632f80b46f0f026474b",
+    "rowsAndSequenceEqualHistoricalArchive": true,
+    "historicalIdentity": 4259,
+    "identityDifferenceRootCause": "UNCONFIRMED_PRESERVE_NO_RESET"
+  },
+  "architecture": {
+    "types": 33,
+    "bindings": 7,
+    "calls": 811,
+    "errors": []
+  },
+  "buildAndFullSuites": "PASS"
+}

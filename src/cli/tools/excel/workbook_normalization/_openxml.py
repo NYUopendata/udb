@@ -224,7 +224,7 @@ def read_cell_facts(path: Path, sheet: SheetInfo) -> dict:
     with zipfile.ZipFile(path) as archive:
         root = ET.fromstring(archive.read(sheet.path))
         formats = [0]
-        format_codes = {0: "General", 49: "@"}
+        format_codes = {0: "General", 3: "#,##0", 49: "@"}
         shared_values = read_shared_strings(archive)
         if 'xl/styles.xml' in archive.namelist():
             styles = ET.fromstring(archive.read('xl/styles.xml'))

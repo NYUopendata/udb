@@ -1,8 +1,8 @@
 # School Migration Checklist
 
-Version: 1.31.0 · Last updated: 2026-10-06
+Version: 1.32.0 · Last updated: 2026-10-06
 
-依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為9項完成、9項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8與校9已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[校2本批證據](compulsory-course-credits/physical-projection/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校9本批待覆核提交，提交後下一項校10。其餘缺口依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為10項完成、8項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9與校10已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[校2本批證據](compulsory-course-credits/physical-projection/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校10本批待覆核提交，提交後下一項校11。其餘缺口依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
 `MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示仍有新版SOP關卡未完成。既有歷史CLI／SQL證據保留；正式schema、identity、reference及部署狀態依各表限制。本次只連隔離school驗收庫，未連正式資料庫。校3正式匯入維持舊程式。
 
@@ -28,7 +28,7 @@ Version: 1.31.0 · Last updated: 2026-10-06
 | `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `MIGRATION_DONE` | 共用JSON／固定12欄；217原列／小計ledger；1302筆獨立JSON／SQL雙輪／rollback PASS；[驗收](stat-university-area-of-land/physical-projection/README.md) | `ab8c68ec7752`（歷史 `c02c920d7a15`） |
 | `school_8` / 校8 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `MIGRATION_DONE` | 114 Grade=N，固定20欄、原件166列全格／JSON／SQL；[證據](stat-accommodation-status/school8-normalization/README.md) | `b2c1695ff136` |
 | `school_9` / 校9 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `MIGRATION_DONE` | 114 Grade=1，固定20欄必填manifest、原件163列全格／JSON／SQL；[證據](stat-accommodation-status/school9-normalization/README.md) | `938b721017f8` |
-| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_PENDING` | 與校11共四來源；A高教司67／技職司73，HEDB／TVEDB分流；identity＋UK重複拒絕；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | `0ba7341a3654` |
+| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_DONE` | 113/1兩A原件140列→280；固定14欄、unique重複拒絕；[證據](sird-assistances-for-student/school10-normalization/README.md) | 待本批commit |
 | `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_PENDING` | 非A高教374／技專7329排A後5453→336組；四來源合計1700；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | `0ba7341a3654` |
 | `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `MIGRATION_PENDING` | 113跨兩學期：高教144→720、技專146→730；複合PK；[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md) | `282c5f97e5bd` |
 | `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `MIGRATION_PENDING` | 高教623/技專727→623/689；CURRENT首筆與原日期/四role；[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md) | `8e948bfb3d72` |
@@ -39,7 +39,7 @@ Version: 1.31.0 · Last updated: 2026-10-06
 
 ## Python 前處理範圍
 
-18個表冊身分皆有Python路徑；其中11個共用JSON mapping、2個專用實質轉換、5個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。校17仍保留CLI原表相容入口，各自待辦見逐表重查。
+18個表冊身分皆有Python路徑；其中12個共用JSON mapping、1個專用實質轉換、5個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。校17仍保留CLI原表相容入口，各自待辦見逐表重查。
 
 ## 校17先前批次與歷史證據
 

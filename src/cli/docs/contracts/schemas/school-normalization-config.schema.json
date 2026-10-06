@@ -451,6 +451,39 @@
                   "type": "string",
                   "pattern": "^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$"
                 }
+              },
+              "constantColumns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "targetHeader",
+                    "value",
+                    "reason"
+                  ],
+                  "properties": {
+                    "targetHeader": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reason": {
+                      "const": "profile-metadata"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "absentColumns": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             },
             "additionalProperties": false,
