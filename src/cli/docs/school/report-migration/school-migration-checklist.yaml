@@ -230,7 +230,7 @@ slices:
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     remaining_gates: []
     latest_sop_evidence: moe-tuition-fee-standard/shared-unpivot/README.md
-    closeout_status: root_review_commit_pending
+    closeout_status: COMMITTED
     academic_years: [114]
     profiles:
       HEDB: {source_rows: 74, target_rows_per_import: 1184}
@@ -269,7 +269,7 @@ slices:
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     remaining_gates: []
     latest_sop_evidence: compulsory-course-credits/physical-projection/README.md
-    closeout_status: root_review_commit_pending
+    closeout_status: COMMITTED
     evidence_state: direct_original_JSON_SQL_two_rounds_each_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     academic_years: [113]
@@ -297,7 +297,8 @@ slices:
     completed_gate_limits: two_113_flat_sources_only_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_3
-    submission_commit: 28f9e9d148d72543e6593f9931c3c551cc1c28a5
+    historical_submission_commit: 28f9e9d148d72543e6593f9931c3c551cc1c28a5
+    submission_commit: d6b92af8d69419822c93d7f7dbee133dbf739f2b
     sheet: 校3
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
     legacy_form: FrmSirdGraduateCreditStructure.cs
@@ -315,7 +316,7 @@ slices:
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_OFFLINE_END_TO_END_ACCEPTANCE]
     remaining_gates: [FORMAL_SCHEMA_RPT_MST_KEY_COMPATIBILITY, FORMAL_COMPATIBILITY_REACCEPTANCE]
     latest_sop_evidence: graduate-credit-structure/physical-projection/README.md
-    closeout_status: root_review_commit_pending
+    closeout_status: COMMITTED
     evidence_state: original_Excel_JSON_SQL_two_rounds_rollback_retry_YEAR_overlay_PASS_formal_PENDING
     tracking_issue: https://github.com/NYUopendata/udb/issues/327
     production_import_policy: RETAIN_LEGACY_IMPORTER_UNCHANGED

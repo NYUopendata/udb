@@ -19,4 +19,6 @@ Python有限數值profile只處理numeric General／@：binary64 G15、有限、
 
 最終驗收2JSON、4SQL、兩來源真CHECK回滾／重試全PASS；保留264421既存列，新增264420至528841，SEQ290872→581743。原件8817列完整對帳，高教57130與技專31010個target rows逐欄核對，技專3個NoCenter排除原列與原因保留。全solution build/test 3054 PASS、1既有NotExecuted；Python573 PASS＋28subtests。fresh Roslyn28types／7bindings／479calls、零差異，僅限靜態邊界。
 
-Root獨立openpyxl原件覆核PASS：8817原列→88140target、16業務欄與順序、AREA群組／ordinal／兩段SEQ全部相符。技專排除原Excel520／521／1117列（名稱含中心），原列與原因完整留在review。第二agent review亦PASS，本批等待commit；[完成收據](completion-receipt.json)與[持久封存索引](evidence-archive.json)保存完整來源ledger、前後SQL快照、RED／GREEN與reproduce。正式writer欄位契約不變。
+Root獨立openpyxl原件覆核PASS：8817原列→88140target、16業務欄與順序、AREA群組／ordinal／兩段SEQ全部相符。技專排除原Excel520／521／1117列（名稱含中心），原列與原因完整留在review。第二agent review亦PASS，本批已提交 `d6b92af8d69419822c93d7f7dbee133dbf739f2b`；[完成收據](completion-receipt.json)與[持久封存索引](evidence-archive.json)保存完整來源ledger、前後SQL快照、RED／GREEN與reproduce。正式writer欄位契約不變。
+
+completion-receipt 的檔案 hash 對應本批實作提交前封存快照。
