@@ -1,5 +1,7 @@
 # School Report Migration Handoff
 
+校15依目前決議維持既有資料匯入，已知兩字 CP950 轉換列為已接受相容性限制，不再安排修字或結構調整；正式環境未驗證限制仍保留。詳見[校15說明](foreign-language-teacher-and-student/README.md)。
+
 目前校14 HTTP／報表已補齊，完整原列與14欄URL明細、commit後獨立報表失敗狀態；受控localhost與雙輪SQL／rollback驗收見[目前紀錄](sird-opendata-website-list/http-report-acceptance-2026-10-06.md)。外部147校及正式schema／reference仍未驗，校3維持legacy／CLI_PENDING。以下舊校14 deferred描述是歷史範圍。
 
 目前校3為 `CLI_PENDING`：正式表全量792,139筆的 `RPT_MST_KEY` 均存學年度，新CLI的 `YEAR` 欄位不相容。依目前決議，正式匯入維持舊程式；[Issue #327](https://github.com/NYUopendata/udb/issues/327) 已發佈，尚未執行CLI修正。其餘17項原離線完成狀態不變。`ordered_next: null` 表示未排定自動修復；詳見[目前清單](school-migration-checklist.md)。以下為歷史紀錄，當時「全部完成」及下一表指示不代表目前狀態。

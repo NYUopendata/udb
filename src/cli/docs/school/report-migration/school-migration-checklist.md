@@ -1,6 +1,6 @@
 # School Migration Checklist
 
-Version: 1.20.3 · Last updated: 2026-10-06
+Version: 1.20.4 · Last updated: 2026-10-06
 
 Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。目前17項在核准來源與隔離驗收範圍為 `CLI_DONE`；校3因已確認正式結構不相容，改為 `CLI_PENDING`。`ordered_next: null` 表示目前維持舊匯入、未排定自動修復，不表示沒有待辦。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
 
@@ -10,7 +10,7 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 
 - 校3正式表已確認用 `RPT_MST_KEY` 存學年度，新CLI仍要求 `YEAR`；正式匯入維持舊程式，相容性由 [Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤。校10／11已依使用者確認納入技職 A73 與技專明細7329，以明示113/1補學期、runtime按校及類別加總；正式identity／unique shape離線驗收，參照仍synthetic。
 - 校14已補HTTP檢查及完整原列／原因雙sheet報表，受控localhost與真CLI已驗；外部147校實測及正式schema／reference仍未驗。
-- 校15僅已核U+F9E4／U+F969兩字在SQL CP950有損投影，source/JSON原字保留；正式Framework runtime未驗，不稱Unicode全等價。
+- 校15依決議維持既有資料匯入；U+F9E4／U+F969兩字在SQL CP950的轉換列為已接受相容性限制，不再列為待修正項目。source/JSON原字保留，正式Framework runtime未驗，不稱Unicode全等價。
 - 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17原始course-network row81缺counts、formula/cache與多sheet projection验收deferred；四flat（含修正8）各自append，不合併成最新dataset。
 - 校1-1、校8/9、校10/11、校17保historical_sequence_gap及隔離remediation，不能倒填原先testfirst。本輪新增行為有獨立有效assertionRED。
 

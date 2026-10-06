@@ -4,4 +4,6 @@
 
 HEDB row139系名U+F9E4/U+F969保留於source/JSON/DataTable，CP950 SQL明示投影為U+7406/U+6578並提供診斷；不可宣稱Unicode全等價。Synthetic兩driver/shared/CAST先root驗證，正式.NET Framework runtime仍NOT_RUN。Nonidentity allocatedhex−1為技術差異，表無businesskey；正式schema/reference未驗。
 
+目前處理決議：維持既有資料匯入，不修改來源字元或資料庫結構。上述兩字 CP950 轉換列為已接受的相容性限制，不再列為待修正項目；正式環境未驗證的事實仍保留，不能視為已通過。
+
 [契約](../../../contracts/school-foreign-language-teacher-and-student.contract.yaml)、[A](gate-a-proposal-2026-10-06.md)、[RED](behavior-red.md)、[Expected](expected-graph.json)、[Observed](observed-graph.json)、[驗收](acceptance-2026-10-06.md)、[封存](evidence/manifest.json)。雙輪/2rollback retry及root獨立PASS，final1309/SEQ1309。

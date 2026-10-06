@@ -1,5 +1,5 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.20.3
+version: 1.20.4
 status: active
 last_updated: 2026-10-06
 current_inventory:
@@ -18,6 +18,10 @@ current_inventory:
   active_handoff: handoff.md
   active_worklog: worklog-2026-10-06-school14-http-report.md
 revision_log:
+  - version: 1.20.4
+    date: 2026-10-06
+    change_set: [school15_retain_existing_import_accept_known_CP950_projection]
+    status_delta: school15_known_character_projection_accepted_no_runtime_change_formal_limits_retained
   - version: 1.20.3
     date: 2026-10-06
     change_set: [school14_HTTP_checks_full_raw_row_two_sheet_report_independent_postcommit_report_status]
@@ -533,6 +537,8 @@ slices:
     technical_difference: nonidentity_global_RPT_SEQ_from_otherwise_unused_allocated_keys_no_businesskey_column
     irreversible_projection: HEDB_excel_row139_department_F9E4_to7406_F969_to6578_only_SQL_CP950_source_JSON_DataTable_raw_no_Unicode_equivalence_claim
     compatibility_gate: synthetic_System_Data_SqlClient_and_Microsoft_and_shared_bulk_and_SQL_CAST_PASS_formal_Framework_NOT_RUN
+    current_decision: retain_existing_import_no_source_character_or_schema_change
+    character_projection_disposition: ACCEPTED_LIMITATION_NOT_PENDING_REMEDIATION
     teacher_defaults: TVEDB_missing_two_headers_legacy_model0_not_source_values
     excluded: [earlier_deliveries]
     submission: local_commit_containing_this_record_no_push
