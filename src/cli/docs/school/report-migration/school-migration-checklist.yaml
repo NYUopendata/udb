@@ -507,6 +507,7 @@ slices:
     completed_gate_limits: selected_114_profile_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_7
+    submission_commit: ab8c68ec77523421d0d271873c001a5cd897600e
     historical_submission_commit: c02c920d7a15a5abef8f609dcf50ab66c01de329
     sheet: 校7
     title: '校7.校舍及校地面積-以「校」統計'
@@ -524,7 +525,7 @@ slices:
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     remaining_gates: []
     latest_sop_evidence: stat-university-area-of-land/physical-projection/README.md
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     evidence_state: original_XML_and_root_openpyxl_14columns_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-stat-university-area-of-land.contract.yaml
