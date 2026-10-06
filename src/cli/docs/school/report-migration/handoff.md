@@ -1,5 +1,13 @@
 # School Report Migration Handoff
 
+## 目前狀態
+
+依新版SOP重查18身分，完整migration為0完成／18待補齊；先前CLI與SQL驗收保留為歷史已驗範圍。下一個單位校1-1，各表須補共用Python／追溯與固定CLI輸入邊界後再驗收提交。校3正式舊匯入、校15已接受CP950限制、校17原碼1195及兩問題列隔離決議保持有效。詳見[逐表重查](sop-reaudit-2026-10-06.md)及[目前清單](school-migration-checklist.md)。本輪只讀查核與文件更正，未變更runtime、未連資料庫。
+
+## 歷史紀錄
+
+以下「目前」「完成」與下一表指示均為原批次當時紀錄，不代表新版SOP下的當前完成狀態。
+
 校17已補齊3原始檔與4平面表的JSON mapping→共用Python flatten→CLI離線驗收；兩問題列精確隔離留完整原列／原因，1195原碼保留。七來源獨立append，每輪596主列／2384明細；正式結構與參照未驗。詳見[本輪驗收](teacher-teaching-ratio/flatten-acceptance-2026-10-06.md)及[Python逐表盤點](python-layer-inventory-2026-10-06.md)。以下校17原始檔deferred描述屬歷史範圍。
 
 校15依目前決議維持既有資料匯入，已知兩字 CP950 轉換列為已接受相容性限制，不再安排修字或結構調整；正式環境未驗證限制仍保留。詳見[校15說明](foreign-language-teacher-and-student/README.md)。

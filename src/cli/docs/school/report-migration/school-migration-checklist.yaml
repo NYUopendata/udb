@@ -1,23 +1,31 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.20.5
+version: 1.21.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: null
-  pending_slices: [school_3]
-  dispatch_policy: retain_legacy_import_no_automatic_school3_remediation
+  ordered_next: school_1_1
+  pending_slices: [school_1_1, school_1_2, school_2, school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
+  dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
-  school17_current_sop_acceptance: PASS_four_flat_profiles
+  school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: sird-opendata-website-list/http-report-acceptance-2026-10-06.md
+  active_slice_review: sop-reaudit-2026-10-06.md
+  audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
+  audit_kind: static_source_and_preserved_evidence_no_new_SQL_replay
+  migration_complete_count: 0
+  migration_pending_count: 18
   active_handoff: handoff.md
-  active_worklog: worklog-2026-10-06-school14-http-report.md
+  active_worklog: worklog.md
 revision_log:
+  - version: 1.21.0
+    date: 2026-10-06
+    change_set: [all_18_latest_SOP_layered_reaudit]
+    status_delta: 18_migration_pending_historical_CLI_and_SQL_evidence_preserved
   - version: 1.20.4
     date: 2026-10-06
     change_set: [school15_retain_existing_import_accept_known_CP950_projection]
@@ -130,10 +138,16 @@ scope:
   folder: src/cli/docs/school/report-migration
   shared_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
 status_codes:
+  - MIGRATION_PENDING
+  - MIGRATION_DONE
   - DISCOVERED
   - CLI_PENDING
   - CLI_DONE
 gate_codes:
+  - SHARED_JSON_PYTHON_PREPROCESSING
+  - MAPPING_PROVENANCE
+  - CLI_NORMALIZED_INPUT_CONTRACT
+  - LATEST_SOP_END_TO_END_ACCEPTANCE
   - CONTRACT_ENTRY
   - LEGACY_EQUIVALENCE
   - HEADERS_LOCKED
@@ -155,14 +169,22 @@ slices:
     title: '校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計'
     legacy_form: FrmSirdSchoolFeesChargesStandards.cs
     target_tables: [SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING_PROVENANCE
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_MAPPING_PROVENANCE_AND_FLAT_BOUNDARY
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     implementation_state: contract_0_6_NBSP_space_CLI_CJK_original_SQL_legacy_conversion_verified
     historical_sequence_gap: retained_initial_compile_failure_not_behavior_RED
     remediation_red_green: PASS_root_reviewed_same_original_10_cases
     new_gate: SOP_1_19_1_review_PASS
     bootstrap_state: original_isolated_container_no_reset_final_9057_business_rows_sentinel1_SEQ9057
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: PASS_real_source_to_JSON_and_isolated_MSSQL_two_rounds_both_profiles_rollback_retry
     approved_decision: school11-source-preservation-decision-2026-10-05.md
     evidence_refs: [school11-acceptance-2026-10-05.md, school11-acceptance-2026-10-05.json, school11-review-2026-10-03.md, school11-normalization-evidence-2026-10-03.json]
@@ -174,9 +196,17 @@ slices:
     title: 學費、雜費收費基準-以學院統計
     legacy_form: FrmMoeTuitionFeeStandard.cs
     target_tables: [MOE_TUITION_FEE_STANDARD]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     academic_years: [114]
     profiles:
       HEDB: {source_rows: 74, target_rows_per_import: 1184}
@@ -202,9 +232,17 @@ slices:
     title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'
     legacy_form: FrmSirdCompulsoryCourseCredits.cs
     target_tables: [SIRD_COMPULSORY_COURSE_CREDITS]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: direct_original_JSON_SQL_two_rounds_each_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     academic_years: [113]
@@ -235,10 +273,18 @@ slices:
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
     legacy_form: FrmSirdGraduateCreditStructure.cs
     target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
-    status: [DISCOVERED, CLI_PENDING]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_PENDING
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     historical_offline_completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED]
-    remaining_gates: [SCHEMA_TYPE_LENGTH_CONTRACT, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: [SCHEMA_TYPE_LENGTH_CONTRACT, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: historical_YEAR_overlay_offline_PASS_current_formal_compatibility_PENDING
     tracking_issue: https://github.com/NYUopendata/udb/issues/327
     production_import_policy: RETAIN_LEGACY_IMPORTER_UNCHANGED
@@ -282,9 +328,17 @@ slices:
     title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
     legacy_form: FrmMoeLectureInfo.cs
     target_tables: [MOE_LECTURE_INFO]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: source_XML_oracle_offline_SQL_4profiles_root_independent_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-moe-lecture-info.contract.yaml
@@ -315,9 +369,17 @@ slices:
     title: '校5.圖書館統計-以「校」統計'
     legacy_form: FrmStatUniversityLibeary.cs
     target_tables: [STAT_UNIVERSITY_LIBEARY]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: original_XML_and_root_openpyxl_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-stat-university-libeary.contract.yaml
@@ -346,9 +408,17 @@ slices:
     title: '校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計'
     legacy_form: FrmStatUniversityLibearyAvgFee.cs
     target_tables: [STAT_UNIVERSITY_LIBEARY_AVG_FEE]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: original_XML_and_root_openpyxl_21columns_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-stat-university-libeary-avg-fee.contract.yaml
@@ -377,9 +447,17 @@ slices:
     title: '校7.校舍及校地面積-以「校」統計'
     legacy_form: FrmStatUniversityAreaOfLand.cs
     target_tables: [STAT_UNIVERSITY_AREA_OF_LAND]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: original_XML_and_root_openpyxl_14columns_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-stat-university-area-of-land.contract.yaml
@@ -410,9 +488,17 @@ slices:
     title: '校8.提供學生住宿人數及其比率-以「校」統計'
     legacy_form: FrmStatAccommodationStatus.cs
     target_tables: [STAT_ACCOMMODATION_STATUS]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING_PROVENANCE
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_REQUIRED_MANIFEST_AND_REMOVE_HEADER_HEURISTIC
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: new_SOP_offline_source_acceptance_with_historical_sequence_gap
     acceptance: stat-accommodation-status/acceptance-2026-10-06.md
     limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
@@ -426,16 +512,24 @@ slices:
     title: '校9.提供一年級學生住宿人數及其比率-以「校」統計'
     legacy_form: FrmStatAccommodationStatus.cs
     target_tables: [STAT_ACCOMMODATION_STATUS]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING_PROVENANCE
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_REQUIRED_MANIFEST_AND_REMOVE_HEADER_HEURISTIC
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: new_SOP_offline_source_acceptance_with_historical_sequence_gap
     acceptance: stat-accommodation-status/acceptance-2026-10-06.md
     limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_10
-    submission_commit: local_commit_containing_this_correction_record
+    submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
     historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
@@ -443,9 +537,17 @@ slices:
     title: '校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計'
     legacy_form: FrmSirdAssistancesForStudent.cs
     target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: DEDICATED_PYTHON_TRANSFORM
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_AND_REMOVE_OPTIONAL_OR_HEURISTIC_PATH
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
     acceptance: sird-assistances-for-student/correction-acceptance-2026-10-06.md
     limits: selected_113_1_four_profiles_1700_formal_shape_synthetic_reference_no_production_write
@@ -455,7 +557,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_11
-    submission_commit: local_commit_containing_this_correction_record
+    submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
     historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
@@ -463,9 +565,17 @@ slices:
     title: '校11.學校以「自籌經費」提供學生之助學金額-以「校」統計'
     legacy_form: FrmSirdAssistancesForStudent.cs
     target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: DEDICATED_PYTHON_TRANSFORM
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_AND_REMOVE_OPTIONAL_OR_HEURISTIC_PATH
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
     acceptance: sird-assistances-for-student/correction-acceptance-2026-10-06.md
     limits: selected_113_1_four_profiles_1700_formal_shape_synthetic_reference_no_production_write
@@ -480,9 +590,17 @@ slices:
     title: '校12.學雜費減免人數-以「校」統計'
     legacy_form: FrmTuitionAndMiscellaneousFeesExemption.cs
     target_tables: [MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: approved_two_flat_profiles_new_slice_test_first_offline_acceptance
     acceptance: tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md
     limits: selected_113_both_semesters_HEDB144_TVEDB146_nonidentity_overlay_synthetic_reference_no_formal_DB
@@ -495,9 +613,17 @@ slices:
     title: '校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計'
     legacy_form: FrmSirdDirectorAndSupervisorList.cs
     target_tables: [SIRD_DIRECTOR_AND_SUPERVISOR_LIST]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: approved_two_flat_profiles_new_slice_test_first_offline_acceptance
     acceptance: sird-director-and-supervisor-list/acceptance-2026-10-06.md
     limits: selected_114_third_HEDB623_TVEDB727_retained623_689_nonidentity_hexkey_minus1_technical_difference_synthetic_current_references_no_formal_DB
@@ -511,9 +637,17 @@ slices:
     title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
     legacy_form: FrmSirdOpenDataWebSiteList.cs
     target_tables: [SIRD_OPENDATA_WEBSITE_LIST]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: two_flat_profiles_SQL_regression_and_controlled_HTTP_fullrow_Excel_test_first_acceptance
     acceptance: sird-opendata-website-list/http-report-acceptance-2026-10-06.md
     limits: selected_114_third_HEDB74_TVEDB73_expanded222_219_nonidentity_hexkey_minus1_technical_difference_synthetic_references_no_formal_DB_no_full_UI_equivalence
@@ -528,9 +662,17 @@ slices:
     title: '校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計'
     legacy_form: FrmForeignLanguageTeacherAndStudent.cs
     target_tables: [SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: approved_two_profiles_new_slice_test_first_CP950_projection_explicit_offline_acceptance
     acceptance: foreign-language-teacher-and-student/acceptance-2026-10-06.md
     limits: HEDB268_TVEDB168_synthetic_refs_no_formal_schema_reference_Framework_runtime
@@ -549,9 +691,17 @@ slices:
     title: '校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計'
     legacy_form: FrmMemberOfTheBoardRelativeByBlood.cs
     target_tables: [sird_member_of_the_board_relatives_by_blood]
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PENDING
+    preprocessing_mode: BYTE_COPY_ONLY
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
+    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: approved_two_latest_flat_profiles_new_assertion_RED_identity_overlay_SQL_acceptance
     acceptance: member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md
     limits: synthetic_identity1_1_formal_schema_identity_reference_NOT_VERIFIED_nonidentity_target_NOT_SUPPORTED
@@ -561,7 +711,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_17
-    submission_commit: 本紀錄所屬commit
+    submission_commit: 7e836ed3a24485d8c3faed3d894d9ab87d6e13ec
     sheet: 校17
     title: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
     legacy_form: FrmStatTeacherTeachingRatio.cs
@@ -569,7 +719,15 @@ slices:
     target_tables:
       - SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
       - SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, MIGRATION_PENDING]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_APPROVED_PROFILES
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PENDING
+    cli_input_gap: PENDING_REMOVE_RAW_AND_OPTIONAL_MANIFEST_PATHS
+    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
+    latest_sop_end_to_end_status: PENDING
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates:
       - CONTRACT_ENTRY
       - LEGACY_EQUIVALENCE
@@ -585,7 +743,7 @@ slices:
       - SOURCE_FIXTURE_GOVERNANCE
       - EVIDENCE_TIER_RECORDED
       - ROW_AND_NUMERIC_ACCEPTANCE
-    remaining_gates: []
+    remaining_gates: [CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     evidence_state: seven_JSON_mapping_profiles_original_XML_flatten_JSON_SQL_root_independent_PASS
     acceptance: teacher-teaching-ratio/flatten-acceptance-2026-10-06.md
     python_layer_inventory: python-layer-inventory-2026-10-06.md

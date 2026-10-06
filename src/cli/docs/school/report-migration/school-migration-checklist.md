@@ -1,10 +1,12 @@
 # School Migration Checklist
 
-Version: 1.20.5 · Last updated: 2026-10-06
+Version: 1.21.0 · Last updated: 2026-10-06
 
-Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。目前17項在核准來源與隔離驗收範圍為 `CLI_DONE`；校3因已確認正式結構不相容，改為 `CLI_PENDING`。`ordered_next: null` 表示目前維持舊匯入、未排定自動修復，不表示沒有待辦。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md) 重新檢查18個表冊身分，**完整 migration 為0項完成、18項待補齊**。本次核對程式、mapping及既有證據，沒有重跑資料庫驗收。詳細缺口與程式位置見[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
-`CLI_DONE` 不表示正式DB／部署或所有候選原件完成。除校3及校10／11已完成正式結構唯讀查核外，其餘正式schema／identity／reference限制仍以各表紀錄為準；各離線overlay、來源排除與功能deferred維持有效。原migration驗收未連正式庫；後續校3及校10／11查核僅SELECT，正式資料零寫入，未push。校10／11本次修訂與校17的commit欄以對應紀錄所屬commit表示，避免自hash循環。
+`MIGRATION_PENDING` 表示共用Python前置、來源追溯或CLI固定格式邊界仍有缺口。既有17項 `CLI_DONE` 與校3 `CLI_PENDING` 保留為 `historical_cli_status`，不抹除先前來源範圍的成功驗收，也不等於已通過新版SOP。下一個單位為校1-1，按清單逐項補齊、驗收、commit；校3只補可獨立完成的前置／CLI邊界，正式匯入仍維持舊程式。
+
+正式schema、identity、reference及部署狀態仍依各表限制；本輪零資料庫連線、零資料寫入。
 
 ## 目前範圍及限制
 
@@ -16,30 +18,30 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 
 ## 表冊清單
 
-| 身分 | Legacy source | Target tables | 狀態 | 已驗範圍／證據 | Commit |
+| 身分 | Legacy source | Target tables | 新SOP完整狀態 | 既有已驗範圍／證據 | Commit |
 | --- | --- | --- | --- | --- | --- |
-| `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `CLI_DONE` | 指定來源2 profiles；NBSP/CP950相容轉換、歷史RED補救；[驗收](school11-acceptance-2026-10-05.md) | `5fda00bd00cf` |
-| `school_1_2` / 校1-2 | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `CLI_DONE` | 114高教74→1184、技專73→285；[驗收](moe-tuition-fee-standard/acceptance-2026-10-05.md) | `1127776564fb` |
-| `school_2` / 校2 | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `CLI_DONE` | 113高教11496、技專7061；[驗收](compulsory-course-credits/acceptance-2026-10-05.md) | `aad907788e4c` |
-| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `CLI_PENDING` | 114高教5713→57130、技專3104→31010；既有YEAR overlay離線驗收保留，正式相容性未完成；維持舊匯入；[Issue #327](https://github.com/NYUopendata/udb/issues/327)；[驗收](graduate-credit-structure/acceptance-2026-10-05.md) | `28f9e9d148d7` |
-| `school_4` / 校4 | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `CLI_DONE` | 113/2與114/1四來源；CURRENT查詢及identity overlay；[驗收](moe-lecture-info/acceptance-2026-10-05.md) | `03cb6c935456` |
-| `school_5` / 校5 | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `CLI_DONE` | 114原件147×23項→3381；[驗收](stat-university-libeary/acceptance-2026-10-05.md) | `c84689327015` |
-| `school_6` / 校6 | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `CLI_DONE` | 114原件147；動態3年度與decimal；[驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md) | `48c26c13b8af` |
-| `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `CLI_DONE` | 114原件217×6→1302；147校/22縣市；[驗收](stat-university-area-of-land/acceptance-2026-10-05.md) | `c02c920d7a15` |
-| `school_8` / 校8 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `CLI_DONE` | 114全校住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
-| `school_9` / 校9 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `CLI_DONE` | 114一年級住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
-| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 與校11共四來源；A高教司67／技職司73，HEDB／TVEDB分流；identity＋UK重複拒絕；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | 本次修訂所屬commit |
-| `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 非A高教374／技專7329排A後5453→336組；四來源合計1700；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | 本次修訂所屬commit |
-| `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `CLI_DONE` | 113跨兩學期：高教144→720、技專146→730；複合PK；[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md) | `282c5f97e5bd` |
-| `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `CLI_DONE` | 高教623/技專727→623/689；CURRENT首筆與原日期/四role；[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md) | `8e948bfb3d72` |
-| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `CLI_DONE` | 高教74/技專73→222/219；HTTP＋完整原列報表已驗；[驗收](sird-opendata-website-list/http-report-acceptance-2026-10-06.md) | `74a6563f7736` |
-| `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `CLI_DONE` | 高教268/技專168；兩字CP950不可逆SQL投影、Framework未驗；[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md) | `99d2132f183e` |
-| `school_16` / 校16 | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `CLI_DONE` | 高教43/混合60；synthetic identity/noSEQ、nonidentity不支援；[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md) | `077f39f3cd89` |
-| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `CLI_DONE` | 7profiles共596→596主列+2384明細；JSON mapping共用Python、兩列隔離、原碼1195；[驗收](teacher-teaching-ratio/flatten-acceptance-2026-10-06.md) | 本紀錄所屬commit |
+| `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `MIGRATION_PENDING` | 指定來源2 profiles；NBSP/CP950相容轉換、歷史RED補救；[驗收](school11-acceptance-2026-10-05.md) | `5fda00bd00cf` |
+| `school_1_2` / 校1-2 | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `MIGRATION_PENDING` | 114高教74→1184、技專73→285；[驗收](moe-tuition-fee-standard/acceptance-2026-10-05.md) | `1127776564fb` |
+| `school_2` / 校2 | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `MIGRATION_PENDING` | 113高教11496、技專7061；[驗收](compulsory-course-credits/acceptance-2026-10-05.md) | `aad907788e4c` |
+| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `MIGRATION_PENDING` | 114高教5713→57130、技專3104→31010；既有YEAR overlay離線驗收保留，正式相容性未完成；維持舊匯入；[Issue #327](https://github.com/NYUopendata/udb/issues/327)；[驗收](graduate-credit-structure/acceptance-2026-10-05.md) | `28f9e9d148d7` |
+| `school_4` / 校4 | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `MIGRATION_PENDING` | 113/2與114/1四來源；CURRENT查詢及identity overlay；[驗收](moe-lecture-info/acceptance-2026-10-05.md) | `03cb6c935456` |
+| `school_5` / 校5 | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `MIGRATION_PENDING` | 114原件147×23項→3381；[驗收](stat-university-libeary/acceptance-2026-10-05.md) | `c84689327015` |
+| `school_6` / 校6 | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `MIGRATION_PENDING` | 114原件147；動態3年度與decimal；[驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md) | `48c26c13b8af` |
+| `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `MIGRATION_PENDING` | 114原件217×6→1302；147校/22縣市；[驗收](stat-university-area-of-land/acceptance-2026-10-05.md) | `c02c920d7a15` |
+| `school_8` / 校8 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `MIGRATION_PENDING` | 114全校住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
+| `school_9` / 校9 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `MIGRATION_PENDING` | 114一年級住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
+| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_PENDING` | 與校11共四來源；A高教司67／技職司73，HEDB／TVEDB分流；identity＋UK重複拒絕；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | `0ba7341a3654` |
+| `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_PENDING` | 非A高教374／技專7329排A後5453→336組；四來源合計1700；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | `0ba7341a3654` |
+| `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `MIGRATION_PENDING` | 113跨兩學期：高教144→720、技專146→730；複合PK；[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md) | `282c5f97e5bd` |
+| `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `MIGRATION_PENDING` | 高教623/技專727→623/689；CURRENT首筆與原日期/四role；[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md) | `8e948bfb3d72` |
+| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `MIGRATION_PENDING` | 高教74/技專73→222/219；HTTP＋完整原列報表已驗；[驗收](sird-opendata-website-list/http-report-acceptance-2026-10-06.md) | `74a6563f7736` |
+| `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `MIGRATION_PENDING` | 高教268/技專168；兩字CP950不可逆SQL投影、Framework未驗；[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md) | `99d2132f183e` |
+| `school_16` / 校16 | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `MIGRATION_PENDING` | 高教43/混合60；synthetic identity/noSEQ、nonidentity不支援；[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md) | `077f39f3cd89` |
+| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `MIGRATION_PENDING` | 7profiles共596→596主列+2384明細；JSON mapping共用Python、兩列隔離、原碼1195；[驗收](teacher-teaching-ratio/flatten-acceptance-2026-10-06.md) | `7e836ed3a244` |
 
 ## Python 前處理範圍
 
-18個表冊身分皆有Python路徑；其中4個共用JSON mapping、2個專用實質轉換、12個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。
+18個表冊身分皆有Python路徑；其中4個共用JSON mapping、2個專用實質轉換、12個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。校1-1、8、9另缺mapping雜湊追溯；校17仍保留CLI原表相容入口，各自待辦見逐表重查。
 
 ## 校17先前批次與歷史證據
 

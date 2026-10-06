@@ -1,0 +1,1244 @@
+{
+  "schema": "school.cli-input-reaudit.v1",
+  "worktree": "/home/cys/core/projects/udb-school",
+  "audited_head": "1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1",
+  "sop": "src/cli/docs/shared-workbook-normalization/migration-sop.md",
+  "sop_sha256": "b5d7d03b047cd8dca35662a6e7c093d6eaa5f78676f8707d616f574589e73988",
+  "mode": "read-only static source review; no runtime tests or SQL replay; no database connection",
+  "summary": {
+    "identities": 18,
+    "complete_under_latest_sop": 0,
+    "pending": 18
+  },
+  "interpretation": [
+    "普通按欄名讀值不等於猜表頭；只有實際掃描/多格式分支列為兼容。",
+    "資料值業務規則與 Excel 格式轉換分開；不改既有使用者裁定。",
+    "本次缺口不代表舊 CLI/SQL 驗收失敗；歷史結果保留。",
+    "缺 sourceRowNumbers 不單獨判違規；連續來源列可用明示起訖追溯。"
+  ],
+  "reports": [
+    {
+      "report": "校1-1",
+      "name": "SchoolFees",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_MAPPING_PROVENANCE_AND_FLAT_BOUNDARY",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SchoolFeesCommand.cs",
+      "findings": [
+        {
+          "behavior": "manifest 必填，但只核 sourcePath/sourceSha256/outputSha256，未核 schema/config mapping hash/manifest outputPath 與 sheet 綁定。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SchoolFeesCommand.cs",
+              "line": 40,
+              "excerpt": "if (string.IsNullOrWhiteSpace(options.GetValueOrDefault(\"--manifest\"))) return Fail(\"MissingSourceManifest\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesWorksheetReader.cs",
+              "line": 20,
+              "excerpt": "if (string.IsNullOrWhiteSpace(request.SourceManifestPath)) throw new FormatException(\"Source manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesWorksheetReader.cs",
+              "line": 26,
+              "excerpt": "if (!Matches(sourcePath, provenance.GetProperty(\"sourceSha256\").GetString()) ||"
+            }
+          ]
+        },
+        {
+          "behavior": "直接取第一個實體列為表頭，不要求 RowIndex=1；Decode 未拒公式/merged cells，沒有完整固定 flat 邊界。未發現原始多層表轉置 fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesWorksheetReader.cs",
+              "line": 39,
+              "excerpt": "var headers = Decode(physicalRows[0], shared);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesWorksheetReader.cs",
+              "line": 62,
+              "excerpt": "foreach (var c in (cell.CellReference?.Value ?? \"A\").TakeWhile(char.IsLetter)) index = checked(index * 26 + char.ToUpperInvariant(c) - 'A' + 1);"
+            }
+          ]
+        },
+        {
+          "behavior": "學制代碼/學制名稱二選一仍在 CLI；普通欄名 lookup 不列為猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesPipelineStages.cs",
+              "line": 33,
+              "excerpt": "for (var i = 0; i < workbook.Headers.Count; i++)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesPipelineStages.cs",
+              "line": 68,
+              "excerpt": "if (missing.Length > 0 || !input.Workbook.Headers.Any(h => h is \"學制代碼\" or \"學制名稱\"))"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/school11-acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校1-2",
+      "name": "MoeTuitionFeeStandard",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeTuitionFeeStandardCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeTuitionFeeStandardCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionFeeStandardStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.moe-tuition-fee-standard.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionFeeStandardStages.cs",
+              "line": 45,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionFeeStandardStages.cs",
+              "line": 42,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionFeeStandardStages.cs",
+              "line": 92,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "表頭驗證要求學年度、學校代碼及至少一個已知分類；分類欄集合可變。這是既有分類契約，仍須在新 mapping/flat profile 中定義，不將名稱查找稱為猜表頭。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionFeeStandardStages.cs",
+              "line": 135,
+              "excerpt": "if (headers.Distinct(StringComparer.Ordinal).Count() != headers.Length || !headers.Contains(\"學年度\") || !headers.Contains(\"學校代碼\") || !headers.Any(MoeTuitionFeeStandardApplyBusinessRulesStage.Classifications.ContainsKey))"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/moe-tuition-fee-standard/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校2",
+      "name": "CompulsoryCourseCredits",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/CompulsoryCourseCreditsCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/CompulsoryCourseCreditsCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/CompulsoryCourseCreditsStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.compulsory-course-credits.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/CompulsoryCourseCreditsStages.cs",
+              "line": 45,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/CompulsoryCourseCreditsStages.cs",
+              "line": 42,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/CompulsoryCourseCreditsStages.cs",
+              "line": 108,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "接受學制名稱或學制代碼二選一，來源欄型別分支仍在 CLI；應由 mapping 固定輸出契約，再保留需要的業務參照。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/CompulsoryCourseCreditsStages.cs",
+              "line": 151,
+              "excerpt": "if (h.Distinct(StringComparer.Ordinal).Count() != h.Length || required.Any(x => !h.Contains(x)) || !h.Any(x => x is \"學制名稱\" or \"學制代碼\"))"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/compulsory-course-credits/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校3",
+      "name": "GraduateCreditStructure",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/GraduateCreditStructureCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/GraduateCreditStructureCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/GraduateCreditStructureStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.graduate-credit-structure.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/GraduateCreditStructureStages.cs",
+              "line": 45,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/GraduateCreditStructureStages.cs",
+              "line": 42,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/GraduateCreditStructureStages.cs",
+              "line": 105,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "接受學制名稱或學制代碼二選一；需固定 normalized 契約。正式 YEAR 不相容與 legacy 保留裁定仍是另外限制。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/GraduateCreditStructureStages.cs",
+              "line": 152,
+              "excerpt": "if (h.Distinct(StringComparer.Ordinal).Count() != h.Length || required.Any(x => !h.Contains(x)) || !h.Any(x => x is \"學制名稱\" or \"學制代碼\") || input.Rows.Count == 0)"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/graduate-credit-structure/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校4",
+      "name": "MoeLectureInfo",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeLectureInfoCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeLectureInfoCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeLectureInfoStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.moe-lecture-info.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeLectureInfoStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeLectureInfoStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeLectureInfoStages.cs",
+              "line": 120,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "依固定必需欄名驗證；學制班別、科目類別、必選修的值映射屬業務規則，未發現原始多層表兼容。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeLectureInfoStages.cs",
+              "line": 162,
+              "excerpt": "string[] required = [\"學年度\", \"學期\", \"學校統計處代碼\", \"學校名稱\", \"學制班別\", \"科目類別\", \"必選修\", \"每學期課程開課數\", \"上課人數達100至199人\", \"上課人數達200人以上\"];"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/moe-lecture-info/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校5",
+      "name": "StatUniversityLibeary",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityLibearyCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityLibearyCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.stat-university-libeary.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyStages.cs",
+              "line": 102,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "學年度、學校代碼加 ItemMappings 必需欄；寬資料轉 target 明細的業務模型處理不等同原始 Excel 格式 fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyStages.cs",
+              "line": 144,
+              "excerpt": "var required = new[]"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/stat-university-libeary/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校6",
+      "name": "StatUniversityLibearyAvgFee",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityLibearyAvgFeeCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityLibearyAvgFeeCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.stat-university-libeary-avg-fee.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 99,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "Rules 以資料年度減 2 至 4 動態組合來源表頭再映射到數值槽；這是真正年份嵌入表頭的格式依賴，應轉由 mapping 固定欄位。Validate 僅要求學年度/學校代碼，沒有完整指標欄契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 193,
+              "excerpt": "for (var offset = 2; offset <= 4; offset++)"
+            }
+          ]
+        },
+        {
+          "behavior": "動態表頭細節與驗證入口。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 141,
+              "excerpt": "string[] required = [\"學年度\", \"學校代碼\"];"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 195,
+              "excerpt": "var prefix = $\"{year - offset}學年度\";"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs",
+              "line": 204,
+              "excerpt": "if (header == \"近3學年度圖書經費之平均\")"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/stat-university-libeary-avg-fee/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校7",
+      "name": "StatUniversityAreaOfLand",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityAreaOfLandCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityAreaOfLandCommand.cs",
+              "line": 59,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityAreaOfLandStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.stat-university-area-of-land.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityAreaOfLandStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityAreaOfLandStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityAreaOfLandStages.cs",
+              "line": 105,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "必需學年度、學校代碼、縣市與各土地欄名；未見非 flat fallback。縣市名稱轉代碼是業務參照。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityAreaOfLandStages.cs",
+              "line": 147,
+              "excerpt": "var required = new[]"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/stat-university-area-of-land/acceptance-2026-10-05.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校8",
+      "name": "StatAccommodationStatus",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_REQUIRED_MANIFEST_AND_REMOVE_HEADER_HEURISTIC",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令沒有 manifest 參數；ReadSource 以無 manifest 的 ImportRequest 讀檔，CLI 沒有來源/mapping/output hash 接線。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs",
+              "line": 26,
+              "excerpt": "output.WriteLine(\"Usage: ipweb-import student-stat-accommodation-status import [--all-file <校8.xlsx>] [--freshman-file <校9.xlsx>] [--file <xlsx> --grade N|1 --sheet <name>] [--semester 1|2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+              "line": 19,
+              "excerpt": "=> input.Files.Select(file => new StatAccommodationStatusSourceWorkbook("
+            }
+          ]
+        },
+        {
+          "behavior": "共用 reader 掃描第一個至少兩格非空的列當表頭，未找到則退到第一非空列；屬實際 header heuristic。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 36,
+              "excerpt": "var headerIndex = FindHeaderIndex(rows);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 146,
+              "excerpt": "private static int FindHeaderIndex(IReadOnlyList<WorksheetRow> rows)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 150,
+              "excerpt": "if (CountNonBlankCells(rows[index].Cells) >= 2)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 156,
+              "excerpt": "return Array.FindIndex(rows.ToArray(), row => !IsBlank(row.Cells)) is var found && found >= 0 ? found : 0;"
+            }
+          ]
+        },
+        {
+          "behavior": "僅驗證 11 個必需欄及重複欄，未核 mapping 的固定輸出契約；儲存格讀取未拒公式。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+              "line": 33,
+              "excerpt": "private static readonly string[] RequiredHeaders = [\"學年度\", \"學校代碼\", \"縣市名稱\", \"申請學校宿舍人數\","
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+              "line": 45,
+              "excerpt": "var headers = new Dictionary<string,int>(StringComparer.Ordinal);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 143,
+              "excerpt": "return cell.CellValue?.InnerText ?? cell.InnerText ?? string.Empty;"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/stat-accommodation-status/acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校9",
+      "name": "StatAccommodationStatus",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_REQUIRED_MANIFEST_AND_REMOVE_HEADER_HEURISTIC",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令沒有 manifest 參數；ReadSource 以無 manifest 的 ImportRequest 讀檔，CLI 沒有來源/mapping/output hash 接線。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs",
+              "line": 26,
+              "excerpt": "output.WriteLine(\"Usage: ipweb-import student-stat-accommodation-status import [--all-file <校8.xlsx>] [--freshman-file <校9.xlsx>] [--file <xlsx> --grade N|1 --sheet <name>] [--semester 1|2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+              "line": 19,
+              "excerpt": "=> input.Files.Select(file => new StatAccommodationStatusSourceWorkbook("
+            }
+          ]
+        },
+        {
+          "behavior": "共用 reader 掃描第一個至少兩格非空的列當表頭，未找到則退到第一非空列；屬實際 header heuristic。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 36,
+              "excerpt": "var headerIndex = FindHeaderIndex(rows);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 146,
+              "excerpt": "private static int FindHeaderIndex(IReadOnlyList<WorksheetRow> rows)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 150,
+              "excerpt": "if (CountNonBlankCells(rows[index].Cells) >= 2)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 156,
+              "excerpt": "return Array.FindIndex(rows.ToArray(), row => !IsBlank(row.Cells)) is var found && found >= 0 ? found : 0;"
+            }
+          ]
+        },
+        {
+          "behavior": "僅驗證 11 個必需欄及重複欄，未核 mapping 的固定輸出契約；儲存格讀取未拒公式。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+              "line": 33,
+              "excerpt": "private static readonly string[] RequiredHeaders = [\"學年度\", \"學校代碼\", \"縣市名稱\", \"申請學校宿舍人數\","
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+              "line": 45,
+              "excerpt": "var headers = new Dictionary<string,int>(StringComparer.Ordinal);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 143,
+              "excerpt": "return cell.CellValue?.InnerText ?? cell.InnerText ?? string.Empty;"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/stat-accommodation-status/acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校10",
+      "name": "SirdAssistancesForStudent",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_AND_REMOVE_OPTIONAL_OR_HEURISTIC_PATH",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs",
+      "findings": [
+        {
+          "behavior": "MSSQL 要求 source profile，profile 路徑要求 v2 manifest 並核來源/產物 SHA；JSON 可同時省略 profile 與 manifest，形成邊界缺口；未核 JSON mapping/config hash。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 24,
+              "excerpt": "if (input.Target == ReportPersistenceTarget.Mssql && string.IsNullOrWhiteSpace(profile))"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 31,
+              "excerpt": "if (string.IsNullOrWhiteSpace(input.SourceManifestPath)) throw Failure(\"SourceManifestRequired\", \"Approved profile requires a v2 manifest.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 39,
+              "excerpt": "m.GetProperty(\"schema\").GetString() != \"ipweb.school.assistances.source-manifest.v2\" ||"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 49,
+              "excerpt": "else if (input.SourceManifestPath is not null) throw Failure(\"SourceProfileRequired\", \"Manifest requires its source profile.\");"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取仍經共用 FindHeaderIndex：至少兩格非空即當表頭並有非空列 fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 50,
+              "excerpt": "var workbook = reader.Read(new ImportRequest(input.FilePath, input.SheetName,"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 146,
+              "excerpt": "private static int FindHeaderIndex(IReadOnlyList<WorksheetRow> rows)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 150,
+              "excerpt": "if (CountNonBlankCells(rows[index].Cells) >= 2)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 156,
+              "excerpt": "return Array.FindIndex(rows.ToArray(), row => !IsBlank(row.Cells)) is var found && found >= 0 ? found : 0;"
+            }
+          ]
+        },
+        {
+          "behavior": "依十個必需 flat 欄名校驗。學系/學制明細加總是使用者核准業務規則，不將加總本身列成原格式兼容。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 81,
+              "excerpt": "private static readonly string[] RequiredHeaders ="
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs",
+              "line": 26,
+              "excerpt": "output.WriteLine(\"Usage: ipweb-import student-sird-assistances-for-student import --file <xlsx> [--sheet 工作表1] --data-source HEDB|TVEDB [--target json|mssql] [--output <artifact.json>] [--source-profile higher-a|higher-non-a|technical-a|technical-non-a --manifest <json>] [--format json] [--university-lookup legacy|dapper]\");"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/sird-assistances-for-student/correction-acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校11",
+      "name": "SirdAssistancesForStudent",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_AND_REMOVE_OPTIONAL_OR_HEURISTIC_PATH",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs",
+      "findings": [
+        {
+          "behavior": "MSSQL 要求 source profile，profile 路徑要求 v2 manifest 並核來源/產物 SHA；JSON 可同時省略 profile 與 manifest，形成邊界缺口；未核 JSON mapping/config hash。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 24,
+              "excerpt": "if (input.Target == ReportPersistenceTarget.Mssql && string.IsNullOrWhiteSpace(profile))"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 31,
+              "excerpt": "if (string.IsNullOrWhiteSpace(input.SourceManifestPath)) throw Failure(\"SourceManifestRequired\", \"Approved profile requires a v2 manifest.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 39,
+              "excerpt": "m.GetProperty(\"schema\").GetString() != \"ipweb.school.assistances.source-manifest.v2\" ||"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 49,
+              "excerpt": "else if (input.SourceManifestPath is not null) throw Failure(\"SourceProfileRequired\", \"Manifest requires its source profile.\");"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取仍經共用 FindHeaderIndex：至少兩格非空即當表頭並有非空列 fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 50,
+              "excerpt": "var workbook = reader.Read(new ImportRequest(input.FilePath, input.SheetName,"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 146,
+              "excerpt": "private static int FindHeaderIndex(IReadOnlyList<WorksheetRow> rows)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 150,
+              "excerpt": "if (CountNonBlankCells(rows[index].Cells) >= 2)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+              "line": 156,
+              "excerpt": "return Array.FindIndex(rows.ToArray(), row => !IsBlank(row.Cells)) is var found && found >= 0 ? found : 0;"
+            }
+          ]
+        },
+        {
+          "behavior": "依十個必需 flat 欄名校驗。學系/學制明細加總是使用者核准業務規則，不將加總本身列成原格式兼容。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+              "line": 81,
+              "excerpt": "private static readonly string[] RequiredHeaders ="
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs",
+              "line": 26,
+              "excerpt": "output.WriteLine(\"Usage: ipweb-import student-sird-assistances-for-student import --file <xlsx> [--sheet 工作表1] --data-source HEDB|TVEDB [--target json|mssql] [--output <artifact.json>] [--source-profile higher-a|higher-non-a|technical-a|technical-non-a --manifest <json>] [--format json] [--university-lookup legacy|dapper]\");"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/sird-assistances-for-student/correction-acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校12",
+      "name": "MoeTuitionAndMiscellaneousFeesExemption",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeTuitionAndMiscellaneousFeesExemptionCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeTuitionAndMiscellaneousFeesExemptionCommand.cs",
+              "line": 60,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.tuition-and-miscellaneous-fees-exemption.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs",
+              "line": 80,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "必需學年度、學期、學校代碼及減免欄名；未見非 flat fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs",
+              "line": 123,
+              "excerpt": "var required = new[]"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校13",
+      "name": "SirdDirectorAndSupervisorList",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdDirectorAndSupervisorListCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdDirectorAndSupervisorListCommand.cs",
+              "line": 60,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.sird-director-and-supervisor-list.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs",
+              "line": 80,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "固定十個必需欄名並驗證實體欄；日期值解析不是表頭猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs",
+              "line": 124,
+              "excerpt": "var required = new[] { \"學年度\", \"學校代碼\", \"學校名稱\", \"學校財團法人名稱\", \"類別\", \"性別\", \"姓名\", \"本屆屆數\", \"本屆任期起日\", \"本屆任期迄日\" };"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/sird-director-and-supervisor-list/acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校14",
+      "name": "SirdOpenDataWebsiteList",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdOpenDataWebsiteListCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdOpenDataWebsiteListCommand.cs",
+              "line": 60,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdOpenDataWebsiteListStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.sird-opendata-website-list.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdOpenDataWebsiteListStages.cs",
+              "line": 50,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdOpenDataWebsiteListStages.cs",
+              "line": 47,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdOpenDataWebsiteListStages.cs",
+              "line": 83,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "明示六個必需欄，另允許採購案件公告網址2；排除其他未知欄。optional URL 是明示契約，不當作未證實原格式 fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdOpenDataWebsiteListStages.cs",
+              "line": 127,
+              "excerpt": "var required = new[] { \"學年度\", \"學校代碼\", \"學校名稱\", \"課程資訊公開網址\", \"採購案件公告網址\", \"學校資訊公開網址\" };"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/sird-opendata-website-list/http-report-acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校15",
+      "name": "ForeignLanguageTeacherAndStudent",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/ForeignLanguageTeacherAndStudentCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/ForeignLanguageTeacherAndStudentCommand.cs",
+              "line": 60,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/ForeignLanguageTeacherAndStudentStages.cs",
+              "line": 30,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.foreign-language-teacher-and-student.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/ForeignLanguageTeacherAndStudentStages.cs",
+              "line": 49,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/ForeignLanguageTeacherAndStudentStages.cs",
+              "line": 46,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/ForeignLanguageTeacherAndStudentStages.cs",
+              "line": 84,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "明示多種學制欄名及技專可缺師資欄；依表頭分支處理 legacyDefaults。來源差異須搬到明示 mapping/flat 契約，已裁定維持的舊資料語意與 0 預設不可擅改。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/ForeignLanguageTeacherAndStudentStages.cs",
+              "line": 129,
+              "excerpt": "string[] optional = [\"學制代碼\", \"學制名稱\", \"學制班別名稱\", \"專任師資\", \"兼任師資\", \"支援專任師資\", \"學期\"];"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/foreign-language-teacher-and-student/acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校16",
+      "name": "MemberOfTheBoardRelativesByBlood",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MemberOfTheBoardRelativesByBloodCommand.cs",
+      "findings": [
+        {
+          "behavior": "命令要求 manifest；reader 僅接受專用 byte-copy manifest schema，核來源與產物 SHA、路徑並要求原件與產物逐 byte 相同；尚未接收共用 JSON mapping、config hash 與轉換後 flat 的來源契約。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MemberOfTheBoardRelativesByBloodCommand.cs",
+              "line": 60,
+              "excerpt": "return Fail(\"InvalidSourceManifest\", \"Normalization manifest is required.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MemberOfTheBoardRelativesByBloodStages.cs",
+              "line": 28,
+              "excerpt": "if (root.GetProperty(\"schema\").GetString() != \"ipweb.school.member-of-the-board-relatives-by-blood.source-manifest.v1\" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty(\"sourceSha256\").GetString()) || !HashMatches(output, root.GetProperty(\"outputSha256\").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))"
+            }
+          ]
+        },
+        {
+          "behavior": "讀取首個實體列且要求 RowIndex=1；拒絕 merged cells 與公式。未見掃描猜表頭或原始多層表 fallback。一般以欄名讀值不屬猜測。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MemberOfTheBoardRelativesByBloodStages.cs",
+              "line": 47,
+              "excerpt": "if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MemberOfTheBoardRelativesByBloodStages.cs",
+              "line": 44,
+              "excerpt": "if (sheet.Worksheet.Descendants<MergeCell>().Any())"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MemberOfTheBoardRelativesByBloodStages.cs",
+              "line": 76,
+              "excerpt": "if (cell.CellFormula is not null)"
+            }
+          ]
+        },
+        {
+          "behavior": "固定學年度/學校代碼/人數，允許三個明示 metadata 欄並拒未知欄；未見非 flat fallback。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/MemberOfTheBoardRelativesByBloodStages.cs",
+              "line": 120,
+              "excerpt": "string[] required = [\"學年度\", \"學校代碼\", \"人數\"]; string[] optional = [\"設立別\", \"學校類別\", \"學校名稱\"];"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    },
+    {
+      "report": "校17",
+      "name": "TeacherTeachingRatio",
+      "status": "MIGRATION_PENDING",
+      "cli_gap_class": "PENDING_REMOVE_RAW_AND_OPTIONAL_MANIFEST_PATHS",
+      "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherTeachingRatioCommand.cs",
+      "findings": [
+        {
+          "behavior": "generic projection 路徑核 config hash/schema/headers 並拒非 flat，已有可追溯前置驗收；但 manifest 仍 optional，且接受舊 byte-copy schema。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 49,
+              "excerpt": "if (projected) throw new SchoolImportException([new(\"InvalidSourceManifest\", \"Output headers mismatch: projection requires the declared flat worksheet.\", null, null)]);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 62,
+              "excerpt": "if (string.IsNullOrWhiteSpace(request.SourceManifestPath)) return request.FilePath;"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 68,
+              "excerpt": "if (!projected && root.GetProperty(\"schema\").GetString() != \"ipweb.school.teacher-teaching-ratio.source-manifest.v1\") throw new InvalidDataException(\"Manifest schema mismatch.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 96,
+              "excerpt": "private static void ValidateProjectionConfig(JsonElement root)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 112,
+              "excerpt": "if (!headers.SequenceEqual(TeacherTeachingRatioHeaderMapBuilder.LegacyHeaders) || !mapping.GetProperty(\"headers\").EnumerateArray().Select(x => x.GetString()).SequenceEqual(headers)) throw new InvalidDataException(\"Output headers mismatch.\");"
+            }
+          ]
+        },
+        {
+          "behavior": "未提供 generic manifest 時仍依序嘗試 flat、原始課程網路多列表頭與 fallback；原始路徑固定位置抽欄，违反最新僅接 normalized flat 要求。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 13,
+              "excerpt": "private static readonly int[] CourseNetworkColumnOffsets = [0, 1, 4, 6, 7, 8, 9, 10, 11];"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 44,
+              "excerpt": "if (TryReadFlatWorkbook(originalPath, sheetName, rows, out var flatWorkbook))"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 51,
+              "excerpt": "if (TryReadCourseNetworkWorkbook(originalPath, sheetName, rows, out var courseNetworkWorkbook))"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 56,
+              "excerpt": "return ReadFallbackWorkbook(originalPath, sheetName, rows);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 172,
+              "excerpt": "var startColumn = FindCourseNetworkHeaderStart(rows[rowIndex].Cells);"
+            }
+          ]
+        },
+        {
+          "behavior": "即使 generic 路徑，TryReadFlat 仍逐列掃描完整 headers；舊 fallback 選至少兩格非空列。HeaderMapBuilder 保留年度/學年度及學校代碼/統計處代碼等 aliases。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 143,
+              "excerpt": "for (var index = 0; index < rows.Count; index++)"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 146,
+              "excerpt": "if (headers.Length == 0 || !TeacherTeachingRatioHeaderMapBuilder.ContainsAllRequiredHeaders(headers))"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 223,
+              "excerpt": "var headerIndex = Array.FindIndex(rows.ToArray(), row => CountNonBlankCells(row.Cells) >= 2);"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioHeaderMapBuilder.cs",
+              "line": 11,
+              "excerpt": "[TeacherTeachingRatioField.Year] = [\"學年度\", \"年度\"],"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioHeaderMapBuilder.cs",
+              "line": 13,
+              "excerpt": "[TeacherTeachingRatioField.UniversityId] = [\"學校代碼\", \"學校統計處代碼\"],"
+            }
+          ]
+        },
+        {
+          "behavior": "generic 實際表頭與 manifest 一致、來源列號還原 guard 是既有強項；不能因此推論整個 CLI 已移除舊入口。",
+          "evidence": [
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 125,
+              "excerpt": "if (!root.GetProperty(\"headers\").EnumerateArray().Select(x => x.GetString()).SequenceEqual(workbook.Headers)) throw new InvalidDataException(\"Output headers mismatch.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs",
+              "line": 128,
+              "excerpt": "if (headerRows.Length == 0 || sourceRows.Length != workbook.Rows.Count || sourceRows.Any(n => n <= headerRows.Max()) || !sourceRows.SequenceEqual(sourceRows.Distinct().Order())) throw new InvalidDataException(\"Source row mapping mismatch.\");"
+            },
+            {
+              "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherTeachingRatioCommand.cs",
+              "line": 26,
+              "excerpt": "output.WriteLine(\"Usage: ipweb-import teacher-teaching-ratio import --file <xlsx> [--sheet 校17] [--manifest <source-manifest.json>] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]\");"
+            }
+          ]
+        }
+      ],
+      "historical_acceptance": "src/cli/docs/school/report-migration/teacher-teaching-ratio/flatten-acceptance-2026-10-06.md",
+      "historical_evidence_preserved": true,
+      "latest_sop_end_to_end_reacceptance_required": true
+    }
+  ],
+  "reviewed_file_sha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SchoolFeesCommand.cs": "585e25c16b407447c36de94e6282ae49eabd37f7b96c9c847bdbabf243a24ebf",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesWorksheetReader.cs": "cf3bdf5e2a490cdaad1249f6d436b78ce7f05ff00e47e60533ffe9807da15e14",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesPipelineStages.cs": "e68dd688d2a1ff511d5149f1af320842159d1f249437189cfc45c3b0190dfdb7",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeTuitionFeeStandardCommand.cs": "0e3a2d61fb000b1b47398459a7fb6b14bac5da529280da0696fa72da704e2923",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionFeeStandardStages.cs": "1fec606f8354d28c77c1d97e8009377f870cf65f0ee55cda5601bf4349b274b5",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/CompulsoryCourseCreditsCommand.cs": "137efa3ad2709eb2d154fdbb92f472ab41438c4db0c986e561a134858c77d12b",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/CompulsoryCourseCreditsStages.cs": "b6f00e2dbf3549624f8d38598d26fe890798fa67c6b7146d5e25e9ac184c7720",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/GraduateCreditStructureCommand.cs": "76ef7b20bfca3208588169a9caf036a78096c8a1d08ba249a7c71da5c68efee9",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/GraduateCreditStructureStages.cs": "491a976239ea45ccb5a6bcf433b6051b679c51ab94d5ddb5a507473e1658e0c6",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeLectureInfoCommand.cs": "48b217c8b60dc79f1f0202c6fa5288523d3cf81b7d3817cbb2d2df9d77293920",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeLectureInfoStages.cs": "9d077f6f578bacabdf0d38c1868d22758cece7f2e2f78da2b39f11cc0ca16549",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityLibearyCommand.cs": "05b6bc9cacd2d831acd17b268b42582495d6e3495364a9ec4e4821d6096a9da3",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyStages.cs": "0ef3d862d76a2f8030b0a091be78021e94597da08c01d3c00920966bcd6f2046",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityLibearyAvgFeeCommand.cs": "3b540c8e7f50de5e54973ced88652584e83eb2eb1791b5b7a762e4b1075149f6",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityLibearyAvgFeeStages.cs": "d1848cd568c5069357d514d8304ba58e0797f1f0fcab4d6cad44a1aad49f0196",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityAreaOfLandCommand.cs": "3b76063bc63f6359f8ab26084f036d8cdce97bbac17897c2ac75d4232f8f22c1",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/StatUniversityAreaOfLandStages.cs": "de33db88cd973d3df43c5e14e4197989ca046e59e4ae26deca24626798ba9af8",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs": "97419761baf9c580e661c6bb8c1f897360f47fa7af585f7e8956e4e972d74a4c",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs": "49fec9493b0acf75250bc5c1888bbab29f2918f788a51414de620fa675795c0a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs": "c67cd3485722d8658192043ec6e301fde396e4951243c0acacd86e737d000828",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs": "cbc51db07d26a849e44444f8fa759592f3aa3c5c37046d977519b3c88b9a7419",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs": "92ebc8e79dc3e0346bb96aa111662d1bf254fd9baae9ea5724beeb687094b1a1",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoeTuitionAndMiscellaneousFeesExemptionCommand.cs": "93f2f5d1a58290d19641d0086d944b8cd806eafa3b71a5f32dc79ba1817fd2b9",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs": "0100fa2df529b0fb394dbdab271f1cc026f6401aa3756ca1a2763ae601279444",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdDirectorAndSupervisorListCommand.cs": "15d5a6e7fdef0583bdd380e0a27ec984e2ef471a3fae07c613e62eb493d300ad",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs": "418dee8991629b118cee42c0097f4a2d69acbfaaf2e585d3d0299e7aa861206a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdOpenDataWebsiteListCommand.cs": "e52c3dac17ffd898b25ffa36f574727b093d9f370d93b80f3ba32354467f32c7",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/SirdOpenDataWebsiteListStages.cs": "0d7950e4f51ac95b2140318d4aef84e300f665039b378d5bbc0fe391ae350ba0",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/ForeignLanguageTeacherAndStudentCommand.cs": "9a57d9f644681d41343eaa78485105e1a286c7cfb215beab35e54c286dcf3b00",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/ForeignLanguageTeacherAndStudentStages.cs": "6d7d6f545060a1faad3c8d3a4117817267f5ac0924c599f272f99c850f05ae35",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MemberOfTheBoardRelativesByBloodCommand.cs": "07a1a7e6bf4151dc1e54b1867c73306b5cc6ffa4788a180c9908a123b3f7b887",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/MemberOfTheBoardRelativesByBloodStages.cs": "f3c254ee983d6abc4a44f573d9713fee1f754f0b58f7b07c29eed5906660ebd9",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs": "8fa1681cf0f0956ba61e4e8c1db480f5d5db3bb8331883ee399c3295675ca7b9",
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioHeaderMapBuilder.cs": "c8eaab17173ab16b7daf8ad429b5160ce00e95a92557352dc7c7df58407c691c",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherTeachingRatioCommand.cs": "91b78ae42993644e04d1e6bfe41fb880884f7ccf254e0b50133d39ab77c6564b"
+  }
+}
