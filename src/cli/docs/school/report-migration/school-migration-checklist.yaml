@@ -168,7 +168,7 @@ gate_codes:
   - ROW_AND_NUMERIC_ACCEPTANCE
 slices:
   - report_code: school_1_1
-    submission_commit: pending_current_batch
+    submission_commit: 28a9869690039b02566b3d456dff3712ef1eb8f1
     historical_submission_commit: 5fda00bd00cf6e5727087c09f71f8654f10147e1
     sheet: 校1-1
     title: '校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計'
@@ -190,7 +190,7 @@ slices:
     bootstrap_state: original_isolated_container_no_reset_final_9057_business_rows_sentinel1_SEQ9057
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     remaining_gates: []
-    closeout_commit: pending_root_review_and_commit
+    closeout_commit: 28a9869690039b02566b3d456dff3712ef1eb8f1
     latest_acceptance: school1-1-normalization/acceptance-summary.json
     latest_red_gate: 24_valid_behavior_RED_plus_schema_dependency_remediation_RED
     latest_offline_rows: {initial: 9058, final: 18115, added: 9057, final_SEQ: 18114}

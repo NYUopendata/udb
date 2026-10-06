@@ -1,6 +1,6 @@
 # 校1-1 固定正規化入口驗收
 
-限定 114 年高教與技專兩份核准原件，JSON mapping → 共用 Python → 固定格式 CLI → 隔離 SQL 已通過；正式結構與參照未驗，待 root 最後覆核提交。[機器摘要](acceptance-summary.json)。
+限定 114 年高教與技專兩份核准原件，JSON mapping → 共用 Python → 固定格式 CLI → 隔離 SQL 已通過；正式結構與參照未驗，root 覆核通過，實作提交 `28a9869690039b02566b3d456dff3712ef1eb8f1`。[機器摘要](acceptance-summary.json)。
 
 | 原件 | 原列 | 每次目標列 | 重複／隔離 |
 | --- | ---: | ---: | ---: |

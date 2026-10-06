@@ -1,7 +1,7 @@
 {
   "report": "school_1_1",
   "contract": "0.7.0",
-  "status": "PASS_APPROVED_OFFLINE_PROFILES_PENDING_ROOT_CLOSEOUT",
+  "status": "PASS_APPROVED_OFFLINE_PROFILES",
   "sourceExpected": "Independent original Excel + reference snapshot; neither normalized workbook nor normalization mapping used as expected",
   "profiles": [
     {
@@ -128,5 +128,7 @@
     "src/cli/tools/acceptance/verify_school_fees_mssql_acceptance.py": "1ec939d6009dca0b031273ec4fb3812c59b91788c966bb8b135a4f355cfdb306",
     "src/cli/tools/excel/workbook_normalization/_artifacts.py": "621d946b90dc8713b8c3bc7e130ed9f6685e29a800efa0fa317d616f52f61a3b",
     "src/cli/tools/excel/workbook_normalization/orchestrator.py": "f887f905953fcde2234eedef51ceb2711657002254cc1e899f92b6239354d858"
-  }
+  },
+  "implementationCommit": "28a9869690039b02566b3d456dff3712ef1eb8f1",
+  "rootReview": "PASS"
 }
