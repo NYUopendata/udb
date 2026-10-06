@@ -3674,6 +3674,251 @@
         "table": "SIRD_OPENDATA_WEBSITE_LIST",
         "dataSource": "CONTROLLED-SEVEN"
       }
+    },
+    {
+      "id": "school-foreign-language-teacher-and-student-tvedb-113",
+      "fileNamePattern": ".*113-技專開設全外語授課之院、系所、學位學程統計表\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "新制學系代碼",
+          "學系名稱",
+          "學制名稱",
+          "授課語言",
+          "本國學生男",
+          "本國學生女",
+          "境外學生男",
+          "境外學生女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "新制學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制名稱",
+        "授課語言",
+        "本國學生男",
+        "本國學生女",
+        "境外學生男",
+        "境外學生女",
+        "專任師資",
+        "兼任師資",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校15-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "新制學系代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學制名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "授課語言"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "本國學生男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本國學生女"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "境外學生男"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "境外學生女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "學制代碼",
+          "專任師資",
+          "兼任師資"
+        ]
+      },
+      "target": {
+        "titleZh": "校15開設全外語授課統計-tvedb",
+        "legacyForm": "FrmForeignLanguageTeacherAndStudent.cs",
+        "table": "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC",
+        "dataSource": "TVEDB"
+      }
+    },
+    {
+      "id": "school-foreign-language-teacher-and-student-hedb-113",
+      "fileNamePattern": ".*113-高教-開設全外語授課之院、系所、學位學程統計表\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "新制學系代碼",
+          "學系名稱",
+          "學制代碼",
+          "學制班別名稱",
+          "授課語言",
+          "本國學生男",
+          "本國學生女",
+          "境外學生男",
+          "境外學生女",
+          "專任師資",
+          "兼任師資"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "新制學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制名稱",
+        "授課語言",
+        "本國學生男",
+        "本國學生女",
+        "境外學生男",
+        "境外學生女",
+        "專任師資",
+        "兼任師資",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校15-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "新制學系代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學制代碼"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "授課語言"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本國學生男"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本國學生女"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "境外學生男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "境外學生女"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "專任師資"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "兼任師資"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "學制名稱"
+        ]
+      },
+      "target": {
+        "titleZh": "校15開設全外語授課統計-hedb",
+        "legacyForm": "FrmForeignLanguageTeacherAndStudent.cs",
+        "table": "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC",
+        "dataSource": "HEDB"
+      }
     }
   ]
 }

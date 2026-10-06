@@ -1,4 +1,4 @@
-"""Preserve physical XLSX cells for the approved flat school 15 profiles."""
+"""Historical evidence-only byte-copy utility; current CLI requires shared normalize_excel.py fixed17 manifests."""
 import argparse,hashlib,json,shutil
 from pathlib import Path
 from openpyxl import load_workbook

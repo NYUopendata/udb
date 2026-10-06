@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Independent original Excel openpyxl+OOXML; no converter/projector",
+  "profiles": [
+    {
+      "profile": "tvedb",
+      "sourceRows": 168,
+      "targetRows": 168,
+      "originalPhysicalCells": 1859,
+      "sums": {
+        "domesticStudentMaleCount": 842,
+        "domesticStudentFemaleCount": 976,
+        "foreignStudentMaleCount": 1486,
+        "foreignStudentFemaleCount": 1229,
+        "fullTimeTeacher": 0,
+        "partTimeTeacher": 0
+      }
+    },
+    {
+      "profile": "hedb",
+      "sourceRows": 268,
+      "targetRows": 268,
+      "originalPhysicalCells": 3766,
+      "sums": {
+        "domesticStudentMaleCount": 2452,
+        "domesticStudentFemaleCount": 2624,
+        "foreignStudentMaleCount": 3268,
+        "foreignStudentFemaleCount": 3271,
+        "fullTimeTeacher": 1110,
+        "partTimeTeacher": 807
+      }
+    }
+  ],
+  "json18RawUnicodeFields": true,
+  "sql19FieldsIncludingClock": true,
+  "explicitApprovedProjection": [
+    {
+      "label": "round1-hedb",
+      "originalExcelRow": 139,
+      "approvedCodepoints": [
+        "F9E4->7406",
+        "F969->6578"
+      ]
+    },
+    {
+      "label": "round2-hedb",
+      "originalExcelRow": 139,
+      "approvedCodepoints": [
+        "F9E4->7406",
+        "F969->6578"
+      ]
+    },
+    {
+      "label": "hedb-retry",
+      "originalExcelRow": 139,
+      "approvedCodepoints": [
+        "F9E4->7406",
+        "F969->6578"
+      ]
+    }
+  ],
+  "unicodeEquivalenceClaim": false,
+  "allOriginalCellDispositionsVerified": true,
+  "existingRowsUnchanged": true,
+  "allEvidenceHashesVerified": true,
+  "initialRows": 1309,
+  "finalRows": 2617,
+  "formalDatabase": "NOT_CONNECTED",
+  "formalSchema": "NOT_VERIFIED",
+  "references": "SYNTHETIC"
+}

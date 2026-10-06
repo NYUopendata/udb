@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4至校14已完成核准離線profiles，合計14完成／4待補齊。校14兩原件147列／894原格→441URL，共用JSON固定10文字欄、完整原6/7欄報告與逐原列去向。JSON12／SQL13、兩輪append＋兩真CHECK rollback/retry全PASS，1324→2647／SEQ2647，既存資料與refs/schema/PK不變。受控localhost及晚report race通過，HTTP前後DB完全不變；原147校明示skip/NotEvaluated不實網probe。3343.NET PASS＋1既有未執行、Python665＋28subtests、原件loss controls3、Roslyn40/7/700 errors=[]，hash gate先於SQL/HTTP。[校14證據](sird-opendata-website-list/physical-projection/README.md)。
+校1-1、校1-2、校2、校4至校15已完成核准離線profiles，合計15完成／3待補齊。校15兩原件436列／5625原格→固定17欄，原Unicode保留，技專缺兩教師欄只由CLI model預設0。原件獨立JSON18／SQL19雙輪與兩真CHECK rollback/retry通過，1309→2617／SEQ2617、既存列refs/schema/PK不變。SQL僅系名F9E4→7406、F969→6578為接受限制，不稱Unicode全等價。3371.NET PASS＋1既有未執行、Python665＋28subtests、原件loss controls3，Roslyn30/7/592 errors=[]及hash gate先於SQL。[校15證據](foreign-language-teacher-and-student/physical-projection/README.md)。
 
-校14已覆核並提交 `f8e62362dbbc3ba0f2872d189134f1b7d96a878a`；下一項校15。正式資料庫零連線，nonidentity與合成references限離線驗收；校3正式Issue327仍pending、維持舊匯入。
+校15待root覆核提交，提交後下一項校16。正式資料庫零連線，nonidentity及合成reference限離線驗收；正式Framework runtime未驗。校3正式Issue327仍pending、維持舊匯入。
 
 ## 歷史紀錄
 

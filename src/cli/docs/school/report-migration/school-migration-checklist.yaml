@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.36.0
+version: 1.37.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_15
-  pending_slices: [ school_3, school_15, school_16, school_17]
+  ordered_next: school_16
+  pending_slices: [ school_3, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: sird-opendata-website-list/physical-projection/README.md
+  active_slice_review: foreign-language-teacher-and-student/physical-projection/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_school14_done_school3_offline_PASS_formal_pending_other3_static_audit
-  migration_complete_count: 14
-  migration_pending_count: 4
+  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_school14_school15_done_school3_offline_PASS_formal_pending_other2_static_audit
+  migration_complete_count: 15
+  migration_pending_count: 3
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.37.0
+    date: 2026-10-06
+    change_set: [school15_shared_JSON_fixed17_original_Excel_SQL_explicit_CP950_projection]
+    status_delta: 15_migration_done_3_pending_school3_formal_issue327_pending
   - version: 1.36.0
     date: 2026-10-06
     change_set: [school14_shared_JSON_fixed10_original_report_passthrough_original_Excel_SQL_controlled_HTTP]
@@ -855,24 +859,24 @@ slices:
       final_rows_and_sequence: 2647
       formal_connection: NONE
   - report_code: school_15
-    submission_commit: 99d2132f183eda1efdd645415d6bba7ea9f09df8
+    preceding_submission_commit: 99d2132f183eda1efdd645415d6bba7ea9f09df8
     sheet: 校15
     title: '校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計'
     legacy_form: FrmForeignLanguageTeacherAndStudent.cs
     target_tables: [SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED17_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_TWO_113_THIRD_PROFILES
+    completed_gate_scope: approved_113_third_436_original_rows_5625_original_cells
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_APPROVED_CP950_PROJECTION
     reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
     evidence_state: approved_two_profiles_new_slice_test_first_CP950_projection_explicit_offline_acceptance
-    acceptance: foreign-language-teacher-and-student/acceptance-2026-10-06.md
+    acceptance: foreign-language-teacher-and-student/physical-projection/README.md
     limits: HEDB268_TVEDB168_synthetic_refs_no_formal_schema_reference_Framework_runtime
     technical_difference: nonidentity_global_RPT_SEQ_from_otherwise_unused_allocated_keys_no_businesskey_column
     irreversible_projection: HEDB_excel_row139_department_F9E4_to7406_F969_to6578_only_SQL_CP950_source_JSON_DataTable_raw_no_Unicode_equivalence_claim
@@ -883,6 +887,18 @@ slices:
     excluded: [earlier_deliveries]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
+    closeout_status: REVIEWED_PENDING_COMMIT
+    latest_sop_evidence:
+      receipt: foreign-language-teacher-and-student/physical-projection/completion-receipt.json
+      original_rows: 436
+      original_physical_cells_including_headers: 5625
+      target_rows_per_round: 436
+      fixed_columns: 17
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      existing_rows_preserved: 1309
+      final_rows_and_sequence: 2617
+      formal_connection: NONE
   - report_code: school_16
     submission_commit: 077f39f3cd8969f275196bc0cf7679453b67f4dc
     sheet: 校16

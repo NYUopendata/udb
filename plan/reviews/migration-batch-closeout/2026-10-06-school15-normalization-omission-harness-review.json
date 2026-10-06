@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "receiptSha256": "9b6a0e743dd5a4f8d3f32130f57a099ab3fa6f84b65049a1a83c40b7d6187294",
+  "classification": "Ignored original column fixture now uses actual existing shared coordinate/not-selected-column shape; previous invalid fixture GREEN failures preserved",
+  "actualCorrectedProfileAssertRed": 2,
+  "allEvidenceHashesVerified": true,
+  "runtimeRestored": true,
+  "next": "final_full_suite_graph_SHA_before_SQL"
+}
