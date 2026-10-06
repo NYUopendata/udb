@@ -19,3 +19,5 @@ python3 src/cli/tools/excel/normalize_excel.py --source '<原始Excel>' --config
 ```
 
 完整證據見completion-receipt.json、acceptance-receipt.json、expected/observed graph及evidence-archive.json。封存含RED source、測試／命令／SQL原log、兩manifest/report、JSON與DB完整快照、原格對帳及root獨立原件review；排除settings／憑證。reproduce/run_after_gate.py驗architecture及runtime/assembly SHA後才呼叫run_acceptance.py。
+
+實作已提交 `b4eeb8d126cb63fbc2858f1bd892fd96b7c7dd2d`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。

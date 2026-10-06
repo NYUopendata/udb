@@ -729,6 +729,7 @@ slices:
       preserved_school10_rows: 281
       formal_connection: NONE
   - report_code: school_12
+    submission_commit: b4eeb8d126cb63fbc2858f1bd892fd96b7c7dd2d
     preceding_submission_commit: 282c5f97e5bdb7cc73075c51f37cbc3dcf9b6bb3
     sheet: 校12
     title: '校12.學雜費減免人數-以「校」統計'
@@ -751,7 +752,7 @@ slices:
     excluded: [secondary_gender_money_sheet, merged_formula_presentation_workbooks]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: tuition-and-miscellaneous-fees-exemption/physical-projection/completion-receipt.json
       original_rows: 290
