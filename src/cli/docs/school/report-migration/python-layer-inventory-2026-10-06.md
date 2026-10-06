@@ -1,0 +1,37 @@
+# 校務表冊 Python 前處理盤點
+
+## 判讀方式
+
+「有 Python 工具」、「Python 確實轉換欄位」與「JSON 結構規格驅動共用 Python flatten」為不同完成程度。manifest 是來源與產物紀錄，本身不代表存在輸入結構 mapping。
+
+18 個表冊身分都有 Python 前處理路徑。目前4 個身分使用共用 JSON mapping，2 個使用專用轉換程式，12 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
+
+## 清單
+
+| 校務表冊 | Python 層實際行為 | JSON 結構驅動共用 flatten | 主要程式／設定（相對 src/cli） |
+| --- | --- | --- | --- |
+| 校1-1 | 共用流程依單列表頭 mapping 輸出；來源本來已平面 | 有 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
+| 校1-2 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_moe_tuition_fee_standard.py` |
+| 校2 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_compulsory_course_credits.py` |
+| 校3 | 原檔複製、來源／輸出 SHA manifest；仍依既有匯入程式運行 | 無 | `tools/excel/normalize_graduate_credit_structure.py` |
+| 校4 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_moe_lecture_info.py` |
+| 校5 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_stat_university_libeary.py` |
+| 校6 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_stat_university_libeary_avg_fee.py` |
+| 校7 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_stat_university_area_of_land.py` |
+| 校8 | 5層表頭攤平為17欄；與校9共用統計處住宿流程 | 有 | `config/student-normalization.headers.json` 的 `student-stat-accommodation-status-all` |
+| 校9 | 5層表頭攤平為17欄；來源sheet校9 | 有 | `config/student-normalization.headers.json` 的 `student-stat-accommodation-status-freshmen` |
+| 校10 | 4來源profile專用欄位別名、明定期別、核准缺額預設；明細保留，.NET Rules加總 | 無，mapping目前在專用Python中 | `tools/excel/normalize_sird_assistances_for_student.py` |
+| 校11 | 同校10專用來源轉換；不同資料來源與報表身分 | 無，mapping目前在專用Python中 | `tools/excel/normalize_sird_assistances_for_student.py` |
+| 校12 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_tuition_and_miscellaneous_fees_exemption.py` |
+| 校13 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_sird_director_and_supervisor_list.py` |
+| 校14 | 原檔複製、來源／輸出 SHA manifest；HTTP檢查及結果Excel屬.NET stages | 無 | `tools/excel/normalize_sird_opendata_website_list.py` |
+| 校15 | 原檔複製；manifest記錄兩個缺漏教師欄位的既有預設，由.NET處理 | 無 | `tools/excel/normalize_foreign_language_teacher_and_student.py` |
+| 校16 | 平面表頭／年度核對後複製原檔，建立manifest | 無 | `tools/excel/normalize_member_of_the_board_relatives_by_blood.py` |
+| 校17 | 本輪增加3原表與4平面表JSON mapping；多層表頭、欄位區塊投影、學校類別篩選、精確問題列隔離、cache及來源追溯 | 有 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py`；舊flat工具保留相容 |
+
+## 限制與後續
+
+- 校8／9的mapping歷史上放在student設定中，仍屬校務表冊；不能只搜尋school設定判定遺漏。
+- 12個複製流程足以接收已是平面的已驗來源，但尚未提供JSON結構規格驅動的原始複合表轉換，未驗來源格式不可推定支援。
+- 校10／11已有Python實質欄位轉換；將規則搬入共用JSON層仍是不同工作。
+- 本盤點描述Python層，不變更各表CLI、正式schema／參照或發布驗收狀態；校3正式結構問題仍另案揭露並維持舊匯入。

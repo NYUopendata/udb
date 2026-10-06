@@ -1,5 +1,7 @@
 # School Report Migration Worklog
 
+校17已補齊3原始檔與4平面表的JSON mapping→共用Python flatten→CLI離線驗收；兩問題列精確隔離留完整原列／原因，1195原碼保留。七來源獨立append，每輪596主列／2384明細；正式結構與參照未驗。詳見[本輪驗收](teacher-teaching-ratio/flatten-acceptance-2026-10-06.md)及[Python逐表盤點](python-layer-inventory-2026-10-06.md)。以下校17原始檔deferred描述屬歷史範圍。
+
 目前校14 HTTP／報表已補齊，完整原列與14欄URL明細、commit後獨立報表失敗狀態；受控localhost與雙輪SQL／rollback驗收見[目前紀錄](sird-opendata-website-list/http-report-acceptance-2026-10-06.md)。外部147校及正式schema／reference仍未驗，校3維持legacy／CLI_PENDING。以下舊校14 deferred描述是歷史範圍。
 
 目前校3為 `CLI_PENDING`：正式表全量792,139筆的 `RPT_MST_KEY` 均存學年度，新CLI的 `YEAR` 欄位不相容。依目前決議，正式匯入維持舊程式；[Issue #327](https://github.com/NYUopendata/udb/issues/327) 已發佈，尚未執行CLI修正。其餘17項原離線完成狀態不變。`ordered_next: null` 表示未排定自動修復；詳見[目前清單](school-migration-checklist.md)。以下為歷史紀錄，當時「全部完成」及下一表指示不代表目前狀態。

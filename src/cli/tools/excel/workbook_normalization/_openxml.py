@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from ._models import MergedCellRange, SheetInfo
+from ._models import MergedCellRange, NormalizationError, SheetInfo
 from ._text import ensure_columns, trim_empty_tail, trim_empty_tail_rows
 
 
@@ -216,4 +216,54 @@ def column_name(index: int) -> str:
     while index:
         index, remainder = divmod(index - 1, 26)
         result = chr(ord("A") + remainder) + result
+    return result
+
+
+def read_cell_facts(path: Path, sheet: SheetInfo) -> dict:
+    """Resolve shared formula references while preserving stored cache lexemes."""
+    with zipfile.ZipFile(path) as archive:
+        root = ET.fromstring(archive.read(sheet.path))
+    cells = root.findall(f".//{{{MAIN_NS}}}c")
+    anchors = {}
+    for cell in cells:
+        formula = cell.find(f"{{{MAIN_NS}}}f")
+        if formula is not None and formula.get("t") == "shared" and formula.text:
+            si = formula.get("si")
+            if si is None or si in anchors or not formula.get("ref"):
+                raise NormalizationError("SharedFormulaInvalid", "Invalid shared formula anchor.")
+            anchors[si] = (cell.attrib["r"], formula.text, formula.attrib["ref"])
+    result = {}
+    for cell in cells:
+        if "r" not in cell.attrib:
+            continue
+        coordinate = cell.attrib["r"]
+        node = cell.find(f"{{{MAIN_NS}}}f")
+        fact = dict(formula=node.text if node is not None else None,
+                    cachedValue=cell.findtext(f"{{{MAIN_NS}}}v"), type=cell.attrib.get("t"))
+        if node is not None and node.get("t") == "shared":
+            if node.get("si") not in anchors:
+                raise NormalizationError("SharedFormulaInvalid", "Missing same-sheet shared formula anchor.")
+            anchor, formula, extent = anchors[node.get("si")]
+            endpoints = extent.split(":")
+            if len(endpoints) == 1:
+                endpoints *= 2
+            if len(endpoints) != 2 or any(not re.fullmatch(r"[A-Z]+[1-9][0-9]*", ref) for ref in endpoints):
+                raise NormalizationError("SharedFormulaInvalid", "Invalid shared formula range.")
+            first, last = [cell_position(ref) for ref in endpoints]
+            row, col = cell_position(coordinate)
+            if not first[0] <= row <= last[0] or not first[1] <= col <= last[1]:
+                raise NormalizationError("SharedFormulaInvalid", "Cell outside shared formula range.")
+            origin_row, origin_col = cell_position(anchor)
+            def translate(match):
+                fixed_col, letters, fixed_row, digits = match.groups()
+                target_col = column_index(letters) + (0 if fixed_col else col - origin_col)
+                target_row = int(digits) + (0 if fixed_row else row - origin_row)
+                if target_col < 0 or target_row < 1:
+                    raise NormalizationError("SharedFormulaInvalid", "Invalid relative shared formula reference.")
+                return fixed_col + column_name(target_col + 1) + fixed_row + str(target_row)
+            fact["formula"] = re.sub(r"(\$?)([A-Z]+)(\$?)([1-9][0-9]*)", translate, formula)
+            fact["sharedFormulaAnchor"] = anchor
+        elif node is not None and fact["formula"] is None:
+            fact["formula"] = ""
+        result[coordinate] = fact
     return result

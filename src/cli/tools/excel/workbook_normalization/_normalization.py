@@ -15,7 +15,11 @@ def normalize_with_rule(
     matrix: list[list[str]],
     rule: NormalizationRule,
     merged_ranges: list[MergedCellRange] | None = None,
+    cell_facts: dict | None = None,
 ) -> NormalizedSheet:
+    if rule.projection is not None:
+        from ._projection import normalize_projection
+        return normalize_projection(matrix, rule, cell_facts or {})
     header_index = find_header_block(matrix, rule.source_headers)
     header_row_count = len(rule.source_headers)
     data_start_index = header_index + header_row_count

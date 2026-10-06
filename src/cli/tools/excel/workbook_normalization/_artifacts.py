@@ -21,6 +21,7 @@ def write_normalized_artifacts(
     rule: NormalizationRule,
     normalized: NormalizedSheet,
     source_hash_before: str,
+    provenance: dict | None = None,
 ) -> dict:
     data_checksum = checksum_rows(normalized.data_rows)
     source_data_checksum = checksum_rows(normalized.source_data_rows)
@@ -33,71 +34,102 @@ def write_normalized_artifacts(
     manifest_path = out_dir / f"{base_name}.manifest.json"
     report_path = out_dir / f"{base_name}.validation-report.json"
 
-    write_single_sheet_xlsx(output_xlsx, rule.sheet_name, [normalized.headers, *normalized.data_rows])
-    output_rows = read_sheet_matrix(output_xlsx, read_workbook(output_xlsx)[rule.sheet_name])
-    output_data_rows = [pad_row(trim_empty_tail(row), len(normalized.headers)) for row in output_rows[1 : 1 + len(normalized.data_rows)]]
-    output_data_checksum = checksum_rows(output_data_rows)
-    source_hash_after = sha256_file(source)
-    output_hash = sha256_file(output_xlsx)
+    if normalized.projection_metadata is not None:
+        for artifact in [output_xlsx, manifest_path, report_path]:
+            if artifact.exists() or artifact == source or any(part.is_symlink() for part in (artifact, *artifact.parents)):
+                raise NormalizationError("OutputAlreadyExists", "Projection artifacts require distinct new non-symlink paths.")
+    handles = {}
+    try:
+        if normalized.projection_metadata is not None:
+            for artifact in [output_xlsx, manifest_path, report_path]:
+                handles[artifact] = artifact.open("xb")
+        write_single_sheet_xlsx(handles.get(output_xlsx, output_xlsx), rule.sheet_name, [normalized.headers, *normalized.data_rows])
+        if output_xlsx in handles:
+            handles[output_xlsx].flush()
+        output_rows = read_sheet_matrix(output_xlsx, read_workbook(output_xlsx)[rule.sheet_name])
+        output_data_rows = [pad_row(trim_empty_tail(row), len(normalized.headers)) for row in output_rows[1 : 1 + len(normalized.data_rows)]]
+        output_data_checksum = checksum_rows(output_data_rows)
+        source_hash_after = sha256_file(source)
+        output_hash = sha256_file(output_xlsx)
 
-    checks = validation_checks(
-        source_hash_before=source_hash_before,
-        source_hash_after=source_hash_after,
-        normalized=normalized,
-        output_rows=output_rows,
-        output_data_rows=output_data_rows,
-        data_checksum=data_checksum,
-        source_data_checksum=source_data_checksum,
-        expected_data_checksum=expected_data_checksum,
-        output_data_checksum=output_data_checksum,
-    )
-    success = all(check["passed"] for check in checks)
+        checks = validation_checks(
+            source_hash_before=source_hash_before,
+            source_hash_after=source_hash_after,
+            normalized=normalized,
+            output_rows=output_rows,
+            output_data_rows=output_data_rows,
+            data_checksum=data_checksum,
+            source_data_checksum=source_data_checksum,
+            expected_data_checksum=expected_data_checksum,
+            output_data_checksum=output_data_checksum,
+        )
+        success = all(check["passed"] for check in checks)
 
-    manifest = {
-        "schema": profile.manifest_schema,
-        "configId": normalized.config_id,
-        "generatedUtc": dt.datetime.now(dt.UTC).isoformat(),
-        "sourcePath": str(source),
-        "sourceSha256": source_hash_after,
-        "sourceSheet": rule.sheet_name,
-        "sourceHeaderRows": normalized.source_header_rows,
-        "sourceDataStartRow": normalized.source_data_start_row,
-        "sourceDataEndRow": normalized.source_data_end_row,
-        "sourceDataChecksum": source_data_checksum,
-        "outputPath": str(output_xlsx),
-        "outputSha256": output_hash,
-        "outputFileNamePrefix": rule.file_name_prefix,
-        "outputReportName": rule.report_name,
-        "headers": normalized.headers,
-        "dataRowCount": len(normalized.data_rows),
-        "dataChecksum": data_checksum,
-        "expectedDataChecksum": expected_data_checksum,
-        "allowedDataRowTransforms": rule.allowed_data_row_transforms or [],
-        "appliedDataRowTransforms": normalized.applied_data_row_transforms,
-    }
+        manifest = {
+            "schema": profile.manifest_schema,
+            "configId": normalized.config_id,
+            "generatedUtc": dt.datetime.now(dt.UTC).isoformat(),
+            "sourcePath": str(source),
+            "sourceSha256": source_hash_after,
+            "sourceSheet": rule.sheet_name,
+            "sourceHeaderRows": normalized.source_header_rows,
+            "sourceDataStartRow": normalized.source_data_start_row,
+            "sourceDataEndRow": normalized.source_data_end_row,
+            "sourceDataChecksum": source_data_checksum,
+            "outputPath": str(output_xlsx),
+            "outputSha256": output_hash,
+            "outputFileNamePrefix": rule.file_name_prefix,
+            "outputReportName": rule.report_name,
+            "headers": normalized.headers,
+            "dataRowCount": len(normalized.data_rows),
+            "dataChecksum": data_checksum,
+            "expectedDataChecksum": expected_data_checksum,
+            "allowedDataRowTransforms": rule.allowed_data_row_transforms or [],
+            "appliedDataRowTransforms": normalized.applied_data_row_transforms,
+        }
 
-    report = {
-        "schema": profile.validation_schema,
-        "success": success,
-        "checks": checks,
-        "manifestPath": str(manifest_path),
-    }
+        if normalized.projection_metadata is not None:
+            manifest.update(normalized.projection_metadata)
+            manifest.update(provenance or {})
+            manifest["outputSheet"] = rule.sheet_name
 
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        report = {
+            "schema": profile.validation_schema,
+            "success": success,
+            "checks": checks,
+            "manifestPath": str(manifest_path),
+        }
 
-    if not success:
-        raise NormalizationError("ValidationFailed", f"Validation checks failed for sheet '{rule.sheet_name}'.")
+        if normalized.projection_metadata is not None:
+            report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
+                          excludedRows=normalized.projection_metadata["excludedRows"])
 
-    return {
-        "id": rule.id,
-        "sheetName": rule.sheet_name,
-        "outputPath": str(output_xlsx),
-        "manifestPath": str(manifest_path),
-        "validationReportPath": str(report_path),
-        "dataRowCount": len(normalized.data_rows),
-        "dataChecksum": data_checksum,
-    }
+        for artifact, payload in [(manifest_path, manifest), (report_path, report)]:
+            text = json.dumps(payload, ensure_ascii=False, indent=2)
+            if artifact in handles:
+                handles[artifact].write(text.encode("utf-8"))
+                handles[artifact].flush()
+            else:
+                artifact.write_text(text, encoding="utf-8")
+
+        if not success:
+            raise NormalizationError("ValidationFailed", f"Validation checks failed for sheet '{rule.sheet_name}'.")
+
+        return {
+            "id": rule.id,
+            "sheetName": rule.sheet_name,
+            "outputPath": str(output_xlsx),
+            "manifestPath": str(manifest_path),
+            "validationReportPath": str(report_path),
+            "dataRowCount": len(normalized.data_rows),
+            "dataChecksum": data_checksum,
+        }
+
+    except FileExistsError as exc:
+        raise NormalizationError("OutputAlreadyExists", "Projection artifact was created concurrently; existing bytes preserved.") from exc
+    finally:
+        for handle in handles.values():
+            handle.close()
 
 
 def validation_checks(

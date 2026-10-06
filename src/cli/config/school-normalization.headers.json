@@ -80,6 +80,833 @@
         "備註"
       ],
       "stopBefore": []
+    },
+    {
+      "id": "school17-technical-raw",
+      "fileNamePattern": "^\\(1階\\)校17\\-大專校院\\-專兼任教師授課比率表\\(技職子瑜\\)\\-回填1205修\\.xlsx$",
+      "sheetName": "校17",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-technical_raw"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "專任教師授課數",
+          "專任教師授課數",
+          "兼任教師授課數",
+          "兼任教師授課數",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "必修",
+          "選修",
+          "必修",
+          "選修",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "outputColumns": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ],
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ratioChecks": [
+          {
+            "column": 11,
+            "numeratorColumns": [
+              7,
+              8
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          },
+          {
+            "column": 12,
+            "numeratorColumns": [
+              9,
+              10
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          }
+        ],
+        "rowExclusions": [
+          {
+            "key": {
+              "1": "114",
+              "2": "上",
+              "5": "1148"
+            },
+            "expectedValues": {
+              "1": "114",
+              "2": "上",
+              "3": "私立",
+              "4": "技專校院",
+              "5": "1148",
+              "6": "大漢技術學院(停辦)",
+              "7": "",
+              "8": "",
+              "9": "",
+              "10": "",
+              "11": "#DIV/0!",
+              "12": "#DIV/0!"
+            },
+            "reason": "停辦學校四項授課數空白且兩比例#DIV/0!；依使用者裁定隔離，不補0。"
+          }
+        ],
+        "rowSelection": {
+          "column": 4,
+          "values": [
+            "技專校院"
+          ]
+        }
+      }
+    },
+    {
+      "id": "school17-higher-raw-113-2",
+      "fileNamePattern": "^\\(1階\\)【校17】113\\-2學年\\-大專校院\\-專兼任教師授課比率表【公告】\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_raw_113_2"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "專任教師授課數",
+          "專任教師授課數",
+          "兼任教師授課數",
+          "兼任教師授課數",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "必修",
+          "選修",
+          "必修",
+          "選修",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "outputColumns": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ratioChecks": [
+          {
+            "column": 11,
+            "numeratorColumns": [
+              7,
+              8
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          },
+          {
+            "column": 12,
+            "numeratorColumns": [
+              9,
+              10
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          }
+        ],
+        "rowExclusions": [],
+        "rowSelection": {
+          "column": 4,
+          "values": [
+            "一般大學",
+            "宗教研修學院"
+          ]
+        }
+      }
+    },
+    {
+      "id": "school17-higher-raw-114-1",
+      "fileNamePattern": "^\\(1階\\)【校17】114\\-1大專校院\\-專兼任教師授課比率表\\ 【公告】\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_raw_114_1"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "專任教師授課數",
+          "專任教師授課數",
+          "兼任教師授課數",
+          "兼任教師授課數",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "必修",
+          "選修",
+          "必修",
+          "選修",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "outputColumns": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "expectedPeriods": [
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ratioChecks": [
+          {
+            "column": 11,
+            "numeratorColumns": [
+              7,
+              8
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          },
+          {
+            "column": 12,
+            "numeratorColumns": [
+              9,
+              10
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          }
+        ],
+        "rowExclusions": [
+          {
+            "key": {
+              "1": "114",
+              "2": "上",
+              "5": "1R04"
+            },
+            "expectedValues": {
+              "1": "114",
+              "2": "上",
+              "3": "私立",
+              "4": "宗教研修學院",
+              "5": "1R04",
+              "6": "財團法人一貫道天皇基金會一貫道天皇學院",
+              "7": "0",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "#DIV/0!",
+              "12": "#DIV/0!"
+            },
+            "reason": "四項授課數皆0且兩比例#DIV/0!；依使用者裁定隔離，不補0。"
+          }
+        ],
+        "rowSelection": {
+          "column": 4,
+          "values": [
+            "一般大學",
+            "宗教研修學院"
+          ]
+        }
+      }
+    },
+    {
+      "id": "school17-technical-base",
+      "fileNamePattern": "^校17\\.專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-technical_base"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ],
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": []
+      }
+    },
+    {
+      "id": "school17-technical-correction",
+      "fileNamePattern": "^校17\\.專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)\\ \\-\\ 修正\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-technical_correction"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ],
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": []
+      }
+    },
+    {
+      "id": "school17-higher-113-2",
+      "fileNamePattern": "^校17\\.高教\\-專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)113\\-2\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_113_2"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": []
+      }
+    },
+    {
+      "id": "school17-higher-114-1",
+      "fileNamePattern": "^校17\\.高教\\-專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)114\\-1\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_114_1"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": []
+      }
     }
   ]
 }

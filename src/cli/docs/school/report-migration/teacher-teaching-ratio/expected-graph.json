@@ -5,7 +5,7 @@
   "source": "explicit unchanged current source type declarations and approved ApplyEffect amendment before guard fill",
   "pipelineType": "IPWeb.AccountingImport.Cli.School.TeacherTeachingRatioSeedPipeline",
   "contractHashes": {
-    "src/cli/docs/contracts/school-teacher-teaching-ratio.contract.yaml": "5e0dd63ff09509755a7adb389f9b0c618ad30cab614d144eb787112c566cd17c",
+    "src/cli/docs/contracts/school-teacher-teaching-ratio.contract.yaml": "4ff554d43a409d395a7769e8edcde762e89cd3a128ed101b52fcbe8075d3fdd6",
     "src/cli/docs/contracts/school-teacher-teaching-ratio-persistence.contract.yaml": "f71a22388a7ead593d20ac72dca89acdd43e688b2314de7280112086ef42ed85"
   },
   "types": [

@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: school_teacher_teaching_ratio_import
 metadata:
   created_date: "2026-05-20"
-  version: "1.5.0"
+  version: "1.6.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratioimport
@@ -281,3 +281,16 @@ reviewed_source_classification_correction:
   previous_A_fact: technical_base_and_correction_MOE_was_incorrect_oracle_not_runtime_behavior
   actual: both_technical_profiles_TVEDB_higher_profiles_HEDB
   runtime_change: none_preserve_existing_InferDataSource_and_original_path_manifest
+
+approved_flatten_2026_10_06:
+  authority: ../school/report-migration/teacher-teaching-ratio/flatten-contract-2026-10-06.md
+  mapping: ../../config/school-normalization.headers.json
+  shared_runtime: ../../tools/excel/normalize_excel.py
+  supersedes: approved_2026_10_06_amendment.deferred_original_course_network_raw_projection
+  profiles: [technical_raw, higher_raw_113_2, higher_raw_114_1, technical_base, technical_correction, higher_113_2, higher_114_1]
+  raw_school_code: preserve_1195_no_1085_conversion_presentation_owns_new_code
+  approved_quarantine: [technical_114_1_1148_missing_counts_DIV0, higher_114_1_1R04_zero_counts_DIV0]
+  provenance: original_full_rows_exact_exclusion_reason_formula_cache_config_SHA_original_row_numbers
+  formula_policy: original_XML_cache_no_recalculation_same_row_formula_and_target_2dp_consistency
+  acceptance: seven_independent_append_profiles_596_primary_2384_detail_per_round_two_runs_late_failure_retry_no_reset
+  source_scope_exception: earlier_113_full_year_workbook_is_different_version_not_reinterpreted_as_semester

@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using IPWeb.AccountingImport.Cli.Accounting;
@@ -13,7 +14,7 @@ public sealed class TeacherTeachingRatioWorksheetReader
 
     public TeacherTeachingRatioSourceWorkbook Read(TeacherTeachingRatioImportRequest request)
     {
-        var originalPath = ValidateManifest(request);
+        var originalPath = ValidateManifest(request, out var projected);
         if (!File.Exists(request.FilePath))
         {
             throw new SchoolImportException(
@@ -42,8 +43,10 @@ public sealed class TeacherTeachingRatioWorksheetReader
         var sheetName = sheet.Name?.Value ?? request.SheetName ?? "Sheet1";
         if (TryReadFlatWorkbook(originalPath, sheetName, rows, out var flatWorkbook))
         {
-            return flatWorkbook;
+            return RestoreProjectionRows(request, flatWorkbook);
         }
+
+        if (projected) throw new SchoolImportException([new("InvalidSourceManifest", "Output headers mismatch: projection requires the declared flat worksheet.", null, null)]);
 
         if (TryReadCourseNetworkWorkbook(originalPath, sheetName, rows, out var courseNetworkWorkbook))
         {
@@ -53,18 +56,22 @@ public sealed class TeacherTeachingRatioWorksheetReader
         return ReadFallbackWorkbook(originalPath, sheetName, rows);
     }
 
-    private static string ValidateManifest(TeacherTeachingRatioImportRequest request)
+    private static string ValidateManifest(TeacherTeachingRatioImportRequest request, out bool projected)
     {
+        projected = false;
         if (string.IsNullOrWhiteSpace(request.SourceManifestPath)) return request.FilePath;
         try
         {
             using var document = JsonDocument.Parse(File.ReadAllText(request.SourceManifestPath));
             var root = document.RootElement;
-            if (root.GetProperty("schema").GetString() != "ipweb.school.teacher-teaching-ratio.source-manifest.v1") throw new InvalidDataException("Manifest schema mismatch.");
+            projected = root.GetProperty("schema").GetString() == "ipweb.school.normalized-sheet.v1";
+            if (!projected && root.GetProperty("schema").GetString() != "ipweb.school.teacher-teaching-ratio.source-manifest.v1") throw new InvalidDataException("Manifest schema mismatch.");
             var original = root.GetProperty("sourcePath").GetString()!;
             var output = root.GetProperty("outputPath").GetString()!;
-            var paths = new[] { original, output, Path.GetFullPath(request.SourceManifestPath) };
-            if (paths.Any(p => !Path.IsPathFullyQualified(p)) || paths.Select(Path.GetFullPath).Distinct(StringComparer.Ordinal).Count() != 3 || Path.GetFullPath(output) != Path.GetFullPath(request.FilePath)) throw new InvalidDataException("Manifest paths must be distinct absolute paths matching input.");
+            var paths = projected
+                ? new[] { original, output, Path.GetFullPath(request.SourceManifestPath), root.GetProperty("configPath").GetString()! }
+                : new[] { original, output, Path.GetFullPath(request.SourceManifestPath) };
+            if (paths.Any(p => !Path.IsPathFullyQualified(p)) || paths.Select(Path.GetFullPath).Distinct(StringComparer.Ordinal).Count() != paths.Length || Path.GetFullPath(output) != Path.GetFullPath(request.FilePath)) throw new InvalidDataException("Manifest paths must be distinct absolute paths matching input.");
             foreach (var path in paths)
             {
                 if (new FileInfo(path).LinkTarget is not null) throw new InvalidDataException("Symlinks are not supported.");
@@ -75,8 +82,51 @@ public sealed class TeacherTeachingRatioWorksheetReader
             var outputBytes = File.ReadAllBytes(output);
             var sourceHash = Convert.ToHexString(SHA256.HashData(sourceBytes));
             var outputHash = Convert.ToHexString(SHA256.HashData(outputBytes));
-            if (!sourceHash.Equals(root.GetProperty("sourceSha256").GetString(), StringComparison.OrdinalIgnoreCase) || !outputHash.Equals(root.GetProperty("outputSha256").GetString(), StringComparison.OrdinalIgnoreCase) || !sourceBytes.AsSpan().SequenceEqual(outputBytes)) throw new InvalidDataException("Source and normalized bytes or SHA mismatch.");
+            if (!sourceHash.Equals(root.GetProperty("sourceSha256").GetString(), StringComparison.OrdinalIgnoreCase) || !outputHash.Equals(root.GetProperty("outputSha256").GetString(), StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Source and normalized SHA mismatch.");
+            if (projected) ValidateProjectionConfig(root);
+            else if (!sourceBytes.AsSpan().SequenceEqual(outputBytes)) throw new InvalidDataException("Source and normalized bytes mismatch.");
             return original;
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException)
+        {
+            throw new SchoolImportException([new("InvalidSourceManifest", ex.Message, null, null)]);
+        }
+    }
+
+    private static void ValidateProjectionConfig(JsonElement root)
+    {
+        if (root.GetProperty("projectionVersion").GetInt32() != 1) throw new InvalidDataException("Projection version mismatch.");
+        var configPath = root.GetProperty("configPath").GetString()!;
+        var bytes = File.ReadAllBytes(configPath);
+        if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(root.GetProperty("configSha256").GetString(), StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Config SHA mismatch.");
+        using var config = JsonDocument.Parse(bytes);
+        if (config.RootElement.GetProperty("schema").GetString() != "ipweb.school.normalization-config.v1") throw new InvalidDataException("Config schema mismatch.");
+        var id = root.GetProperty("configId").GetString()!;
+        var mappings = config.RootElement.GetProperty("mappings").EnumerateArray().Where(m => m.GetProperty("id").GetString() == id).ToArray();
+        if (!id.StartsWith("school17-", StringComparison.Ordinal) || mappings.Length != 1) throw new InvalidDataException("Config mapping not found.");
+        var mapping = mappings[0];
+        if (!JsonNode.DeepEquals(JsonNode.Parse(mapping.GetRawText()), JsonNode.Parse(root.GetProperty("configMapping").GetRawText()))) throw new InvalidDataException("Config mapping mismatch.");
+        if (mapping.GetProperty("target").GetProperty("table").GetString() != "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO") throw new InvalidDataException("Config target mismatch.");
+        if (!mapping.TryGetProperty("projection", out _) || mapping.GetProperty("sheetName").GetString() != root.GetProperty("sourceSheet").GetString()) throw new InvalidDataException("Config mapping mismatch.");
+        var headers = root.GetProperty("headers").EnumerateArray().Select(x => x.GetString()).ToArray();
+        if (!headers.SequenceEqual(TeacherTeachingRatioHeaderMapBuilder.LegacyHeaders) || !mapping.GetProperty("headers").EnumerateArray().Select(x => x.GetString()).SequenceEqual(headers)) throw new InvalidDataException("Output headers mismatch.");
+    }
+
+    private static TeacherTeachingRatioSourceWorkbook RestoreProjectionRows(TeacherTeachingRatioImportRequest request, TeacherTeachingRatioSourceWorkbook workbook)
+    {
+        if (string.IsNullOrWhiteSpace(request.SourceManifestPath)) return workbook;
+        try
+        {
+            using var manifest = JsonDocument.Parse(File.ReadAllText(request.SourceManifestPath));
+            var root = manifest.RootElement;
+            if (root.GetProperty("schema").GetString() != "ipweb.school.normalized-sheet.v1") return workbook;
+            if (root.GetProperty("outputSheet").GetString() != workbook.SheetName) throw new InvalidDataException("Output sheet mismatch.");
+            if (root.GetProperty("dataRowCount").GetInt32() != workbook.Rows.Count) throw new InvalidDataException("Output row count mismatch.");
+            if (!root.GetProperty("headers").EnumerateArray().Select(x => x.GetString()).SequenceEqual(workbook.Headers)) throw new InvalidDataException("Output headers mismatch.");
+            var sourceRows = root.GetProperty("sourceRowNumbers").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+            var headerRows = root.GetProperty("sourceHeaderRows").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+            if (headerRows.Length == 0 || sourceRows.Length != workbook.Rows.Count || sourceRows.Any(n => n <= headerRows.Max()) || !sourceRows.SequenceEqual(sourceRows.Distinct().Order())) throw new InvalidDataException("Source row mapping mismatch.");
+            return workbook with { Rows = workbook.Rows.Select((row, index) => row with { RowNumber = sourceRows[index] }).ToArray() };
         }
         catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException)
         {

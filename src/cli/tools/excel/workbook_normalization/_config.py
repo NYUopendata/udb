@@ -85,6 +85,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 year_type,
                 data_source,
                 year,
+                mapping.get("projection"),
             )
         )
 

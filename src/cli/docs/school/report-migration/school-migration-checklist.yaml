@@ -1,5 +1,5 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.20.4
+version: 1.20.5
 status: active
 last_updated: 2026-10-06
 current_inventory:
@@ -505,7 +505,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_14
-    submission_commit: current_commit_containing_this_record
+    submission_commit: 74a6563f77367c0b23ae0a3d6d72231569c1d325
     historical_data_import_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
     sheet: 校14
     title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
@@ -586,22 +586,32 @@ slices:
       - EVIDENCE_TIER_RECORDED
       - ROW_AND_NUMERIC_ACCEPTANCE
     remaining_gates: []
-    evidence_state: four_flat_original_XML_JSON_SQL_current_SOP_root_independent_PASS
-    acceptance: teacher-teaching-ratio/acceptance-2026-10-06.md
+    evidence_state: seven_JSON_mapping_profiles_original_XML_flatten_JSON_SQL_root_independent_PASS
+    acceptance: teacher-teaching-ratio/flatten-acceptance-2026-10-06.md
+    python_layer_inventory: python-layer-inventory-2026-10-06.md
     historical_sequence_gap: retained_prior_compile_failure_not_assertion_RED
     remediation_red_green: isolated_original13_assertion_RED_then_current13_GREEN_not_original_testfirst
-    new_guard_RED: 78_dotnet_xUnit_and_11_python_assertions_root_reviewed_before_fill
+    previous_flat_guard_RED: 78_dotnet_xUnit_and_11_python_assertions_root_reviewed_before_fill
+    flatten_behavior_RED: 17_dotnet_and_29_python_assertions_46_total_initial39_then_shared4_exclusive1_report1_actualheader1
+    flatten_GREEN_controls: four_existing_config_or_symlink_guards_not_counted_as_RED
     profiles:
+      technical_raw: {source_rows: 148, accepted_rows: 147, quarantined_rows: 1, data_source: TVEDB}
+      higher_raw_113_2: {source_class_rows: 74, accepted_rows: 74, original_school_code: 1195, data_source: HEDB}
+      higher_raw_114_1: {source_class_rows: 74, accepted_rows: 73, quarantined_rows: 1, original_school_code: 1195, data_source: HEDB}
       technical_base: {source_rows: 147, data_source: TVEDB}
       technical_correction: {source_rows: 8, data_source: TVEDB, policy: independent_append_not_merged_latest_dataset}
       higher_113_2: {source_rows: 74, data_source: HEDB}
       higher_114_1: {source_rows: 73, data_source: HEDB}
     limits: both_identity1_1_synthetic_formal_schema_identity_reference_NOT_VERIFIED_nonidentity_targets_NOT_SUPPORTED
-    deferred: [original_course_network_row81_missing_counts, formula_cache_authority, original_multi_sheet_projection]
+    deferred: [formal_schema_identity_reference]
+    shared_python: JSON_mapping_source_columns_class_selection_exact_quarantine_raw_XML_formula_cache_no_recalculation
+    source_code_policy: raw_1195_preserved_flat_1085_preserved_new_codes_owned_by_presentation
+    normalization_report: complete_original_excluded_rows_source_sheet_row_reason
+    source_scope: seven_profiles_independent_append_not_merged_or_deduplicated
     classification_correction: original_fullpath_regex_技_any_專_crosses_directory_filename_TVEDB_initial_oracle_MOE_error_retained
     rollback: both_tables_rows_SEQ_unchanged_both_identity_gaps_preserved_no_reseed
-    final_rows: [907, 3625]
-    final_identity: [1209, 4833]
+    final_rows: [1789, 7153]
+    final_identity: [2385, 9537]
     final_SEQ: 0
     submission: local_commit_containing_this_record_no_push
     historical_acceptance_evidence:

@@ -1,6 +1,6 @@
 # School Migration Checklist
 
-Version: 1.20.4 · Last updated: 2026-10-06
+Version: 1.20.5 · Last updated: 2026-10-06
 
 Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。目前17項在核准來源與隔離驗收範圍為 `CLI_DONE`；校3因已確認正式結構不相容，改為 `CLI_PENDING`。`ordered_next: null` 表示目前維持舊匯入、未排定自動修復，不表示沒有待辦。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
 
@@ -11,7 +11,7 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 - 校3正式表已確認用 `RPT_MST_KEY` 存學年度，新CLI仍要求 `YEAR`；正式匯入維持舊程式，相容性由 [Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤。校10／11已依使用者確認納入技職 A73 與技專明細7329，以明示113/1補學期、runtime按校及類別加總；正式identity／unique shape離線驗收，參照仍synthetic。
 - 校14已補HTTP檢查及完整原列／原因雙sheet報表，受控localhost與真CLI已驗；外部147校實測及正式schema／reference仍未驗。
 - 校15依決議維持既有資料匯入；U+F9E4／U+F969兩字在SQL CP950的轉換列為已接受相容性限制，不再列為待修正項目。source/JSON原字保留，正式Framework runtime未驗，不稱Unicode全等價。
-- 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17原始course-network row81缺counts、formula/cache與多sheet projection验收deferred；四flat（含修正8）各自append，不合併成最新dataset。
+- 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17已完成3原表與4平面表的JSON mapping→共用Python→CLI離線驗收；兩核准問題列隔離並保留完整原列／原因，原校碼1195保留。7profiles各自append，不合併成最新dataset。
 - 校1-1、校8/9、校10/11、校17保historical_sequence_gap及隔離remediation，不能倒填原先testfirst。本輪新增行為有獨立有效assertionRED。
 
 ## 表冊清單
@@ -32,15 +32,19 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 | `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 非A高教374／技專7329排A後5453→336組；四來源合計1700；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | 本次修訂所屬commit |
 | `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `CLI_DONE` | 113跨兩學期：高教144→720、技專146→730；複合PK；[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md) | `282c5f97e5bd` |
 | `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `CLI_DONE` | 高教623/技專727→623/689；CURRENT首筆與原日期/四role；[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md) | `8e948bfb3d72` |
-| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `CLI_DONE` | 高教74/技專73→222/219；HTTP＋完整原列報表已驗；[驗收](sird-opendata-website-list/http-report-acceptance-2026-10-06.md) | 本紀錄所屬commit |
+| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `CLI_DONE` | 高教74/技專73→222/219；HTTP＋完整原列報表已驗；[驗收](sird-opendata-website-list/http-report-acceptance-2026-10-06.md) | `74a6563f7736` |
 | `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `CLI_DONE` | 高教268/技專168；兩字CP950不可逆SQL投影、Framework未驗；[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md) | `99d2132f183e` |
 | `school_16` / 校16 | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `CLI_DONE` | 高教43/混合60；synthetic identity/noSEQ、nonidentity不支援；[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md) | `077f39f3cd89` |
-| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `CLI_DONE` | 四flat147/8/74/73；技職TVEDB、更正獨立append、雙identity/noSEQ；[驗收](teacher-teaching-ratio/acceptance-2026-10-06.md) | 本紀錄所屬commit |
+| `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `CLI_DONE` | 7profiles共596→596主列+2384明細；JSON mapping共用Python、兩列隔離、原碼1195；[驗收](teacher-teaching-ratio/flatten-acceptance-2026-10-06.md) | 本紀錄所屬commit |
 
-## 校17本輪與歷史證據
+## Python 前處理範圍
 
-本輪原XML→NPOI→target2dp精度、四份bytecopy、JSON11/9／SQL12/10全欄與12success／4second-tableCHECK回滾重試由root獨立覆核。final907/3625、identity1209/4833、SEQ0。兩技職來源因原fullpath `技.*專` 跨目錄／檔名命中而為TVEDB；首次MOE oracle mismatch保留，root核更正鎖鏈與同庫sentinelverified resume，runtime/Expected未改。
+18個表冊身分皆有Python路徑；其中4個共用JSON mapping、2個專用實質轉換、12個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。
 
-2026-05歷史TierB以156-row JSON anchor形成fixture，舊mounted path當時不可得、曾用`accounting-import-mssql`／`IPWEB_SCHOOL17_ACCEPTANCE_IT`；此為歷史記錄，不能替代本輪四flat直接原件與新14381驗收。詳細historical fields保留於YAML，原course-network source目前可讀但其row81/formula/cache仍deferred。
+## 校17先前批次與歷史證據
+
+先前平面表批次原XML→NPOI→target2dp精度、四份bytecopy、JSON11/9／SQL12/10全欄與12success／4second-tableCHECK回滾重試由root獨立覆核。final907/3625、identity1209/4833、SEQ0。兩技職來源因原fullpath `技.*專` 跨目錄／檔名命中而為TVEDB；首次MOE oracle mismatch保留，root核更正鎖鏈與同庫sentinelverified resume，runtime/Expected未改。
+
+2026-05歷史TierB以156-row JSON anchor形成fixture，舊mounted path當時不可得、曾用`accounting-import-mssql`／`IPWEB_SCHOOL17_ACCEPTANCE_IT`；此為歷史記錄，不能替代先前四flat直接原件與14381驗收。詳細historical fields保留於YAML，原course-network source在該批次的row81/formula/cache曾列deferred，已由本輪JSON mapping／共用Python驗收解決。
 
 [校17驗收](teacher-teaching-ratio/acceptance-2026-10-06.md)、[交接](handoff-2026-10-06-school17.md)、[工作紀錄](worklog-2026-10-06-school17.md)、[共用SOP](../../shared-workbook-normalization/migration-sop.md)。
