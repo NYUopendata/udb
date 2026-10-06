@@ -22,4 +22,4 @@ JSON 模式仍需唯讀學校參照；連線設定不放命令列。SQL 模式�
 
 [Expected](expected-graph.json)、[Observed](observed-graph.json)、[驗收 runner](reproduce/run_acceptance.py)、[root 獨立覆核](reproduce/root_original_review.py)、[封存索引](evidence-archive.json)。封存含有效 RED 原碼／命令／完整 logs、normalized manifest/report、原件 ledger、SQL snapshots、全套 TRX/XML 與 fresh Roslyn；排除所有 appsettings 與憑證。執行命令與當時工作目錄在各 process.json／run.sh，絕對路徑保留作當時證據；重現須使用自己的隔離設定且先驗容器及資料庫 guard。
 
-本批待 root 最終 stage/commit，提交後下一表校2。
+本批已通過 root 覆核並提交 `4ab221a4bd1394e6bc4fc258d9304fd562add61c`；下一表校2。completion-receipt 的檔案 hash 對應此實作提交前的封存快照。

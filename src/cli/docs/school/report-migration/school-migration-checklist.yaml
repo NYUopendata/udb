@@ -205,7 +205,7 @@ slices:
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_1_2
     historical_submission_commit: 1127776564fb6c01cf2f687f1511cdfc29944a08
-    submission_commit: pending_current_batch
+    submission_commit: 4ab221a4bd1394e6bc4fc258d9304fd562add61c
     sheet: 校1-2
     title: 學費、雜費收費基準-以學院統計
     legacy_form: FrmMoeTuitionFeeStandard.cs
