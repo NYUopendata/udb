@@ -1,14 +1,14 @@
 # School Migration Checklist
 
-Version: 1.20.1 · Last updated: 2026-10-06
+Version: 1.20.2 · Last updated: 2026-10-06
 
 Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。目前17項在核准來源與隔離驗收範圍為 `CLI_DONE`；校3因已確認正式結構不相容，改為 `CLI_PENDING`。`ordered_next: null` 表示目前維持舊匯入、未排定自動修復，不表示沒有待辦。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
 
-`CLI_DONE` 不表示正式DB／部署或所有候選原件完成。除校3已完成正式結構唯讀查核外，其餘正式schema／identity／reference限制仍以各表紀錄為準；各離線overlay、來源排除與功能deferred維持有效。原migration驗收未連正式庫；後續校3查核僅SELECT，正式資料零寫入，未push。校17的commit欄以本紀錄所屬commit表示，避免自hash循環。
+`CLI_DONE` 不表示正式DB／部署或所有候選原件完成。除校3及校10／11已完成正式結構唯讀查核外，其餘正式schema／identity／reference限制仍以各表紀錄為準；各離線overlay、來源排除與功能deferred維持有效。原migration驗收未連正式庫；後續校3及校10／11查核僅SELECT，正式資料零寫入，未push。校10／11本次修訂與校17的commit欄以對應紀錄所屬commit表示，避免自hash循環。
 
 ## 目前範圍及限制
 
-- 校3正式表已確認用 `RPT_MST_KEY` 存學年度，新CLI仍要求 `YEAR`；正式匯入維持舊程式，相容性由 [Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤。校10兩個技專來源因缺學期或非校grain排除，不補期或聚合。
+- 校3正式表已確認用 `RPT_MST_KEY` 存學年度，新CLI仍要求 `YEAR`；正式匯入維持舊程式，相容性由 [Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤。校10／11已依使用者確認納入技職 A73 與技專明細7329，以明示113/1補學期、runtime按校及類別加總；正式identity／unique shape離線驗收，參照仍synthetic。
 - 校14僅資料匯入，外部HTTP可達性與原件旁問題xlsx仍deferred，不稱UI全等價。
 - 校15僅已核U+F9E4／U+F969兩字在SQL CP950有損投影，source/JSON原字保留；正式Framework runtime未驗，不稱Unicode全等價。
 - 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17原始course-network row81缺counts、formula/cache與多sheet projection验收deferred；四flat（含修正8）各自append，不合併成最新dataset。
@@ -28,8 +28,8 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 | `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `CLI_DONE` | 114原件217×6→1302；147校/22縣市；[驗收](stat-university-area-of-land/acceptance-2026-10-05.md) | `c02c920d7a15` |
 | `school_8` / 校8 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `CLI_DONE` | 114全校住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
 | `school_9` / 校9 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `CLI_DONE` | 114一年級住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
-| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 與校11共三flat MOE67/HEDB374/TVEDB303；兩技專校10缺期/grain異排除；[驗收](sird-assistances-for-student/acceptance-2026-10-06.md) | `b64461e75b2d` |
-| `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 與校10共三flat；各獨立交易、B默认0 provenance明示；[驗收](sird-assistances-for-student/acceptance-2026-10-06.md) | `b64461e75b2d` |
+| `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 與校11共四來源；A高教司67／技職司73，HEDB／TVEDB分流；identity＋UK重複拒絕；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | 本次修訂所屬commit |
+| `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `CLI_DONE` | 非A高教374／技專7329排A後5453→336組；四來源合計1700；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | 本次修訂所屬commit |
 | `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `CLI_DONE` | 113跨兩學期：高教144→720、技專146→730；複合PK；[驗收](tuition-and-miscellaneous-fees-exemption/acceptance-2026-10-06.md) | `282c5f97e5bd` |
 | `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `CLI_DONE` | 高教623/技專727→623/689；CURRENT首筆與原日期/四role；[驗收](sird-director-and-supervisor-list/acceptance-2026-10-06.md) | `8e948bfb3d72` |
 | `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `CLI_DONE` | 高教74/技專73→222/219；HTTP/問題xlsx deferred；[驗收](sird-opendata-website-list/acceptance-2026-10-06.md) | `98bd8fe7697a` |
@@ -39,7 +39,7 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 
 ## 校17本輪與歷史證據
 
-本輪原XML→NPOI→target2dp精度、四份bytecopy、JSON11/9／SQL12/10全欄與12success／4second-tableCHECK回滾重試由root独立覆核。final907/3625、identity1209/4833、SEQ0。兩技職來源因原fullpath `技.*專` 跨目錄／檔名命中而為TVEDB；首次MOE oracle mismatch保留，root核更正鎖鏈與同庫sentinelverified resume，runtime/Expected未改。
+本輪原XML→NPOI→target2dp精度、四份bytecopy、JSON11/9／SQL12/10全欄與12success／4second-tableCHECK回滾重試由root獨立覆核。final907/3625、identity1209/4833、SEQ0。兩技職來源因原fullpath `技.*專` 跨目錄／檔名命中而為TVEDB；首次MOE oracle mismatch保留，root核更正鎖鏈與同庫sentinelverified resume，runtime/Expected未改。
 
 2026-05歷史TierB以156-row JSON anchor形成fixture，舊mounted path當時不可得、曾用`accounting-import-mssql`／`IPWEB_SCHOOL17_ACCEPTANCE_IT`；此為歷史記錄，不能替代本輪四flat直接原件與新14381驗收。詳細historical fields保留於YAML，原course-network source目前可讀但其row81/formula/cache仍deferred。
 

@@ -1,7 +1,8 @@
 # SIRD 學生助學措施匯入
 
-現行契約0.3核准校10 MOE67與校11 HEDB374／TVEDB303，三workbook分開交易。來源、missing B預設及兩份排除來源見[現行提案與核可](../../school/report-migration/sird-assistances-for-student/gate-a-review.md)。本輪新增16欄schema／nonidentity與NOW/MAX readiness guard；原數值、kind、順序及role維持。下面0.2敘述與驗收僅為歷史範圍，不代表本輪三來源驗收結論。
+現行契約 0.4 及核准差異見[修訂契約](../../school/report-migration/sird-assistances-for-student/correction-contract-2026-10-06.md)；來源 A／非 A 分流、系所學制明細聚合、HEDB／TVEDB sector、D alias、正式 identity／unique constraint 與重複拒絕是現行行為。[本次四來源驗收](../../school/report-migration/sird-assistances-for-student/correction-acceptance-2026-10-06.md)取代舊三來源 nonidentity append 結論。
 
+以下 0.2／0.3 敘述均為歷史資料，不作目前行為契約。
 Version: 0.2.0；2026-10-01；status: acceptance-complete。
 
 正式114提供來源的年度欄為113，不以目錄114推成114年度。source是技專第三次校務類的原始flat明細，303列；result.xlsx為衍生檔不作本批SSOT。

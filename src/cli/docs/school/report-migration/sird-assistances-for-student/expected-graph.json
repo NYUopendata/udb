@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "contractVersion": "0.3.0",
-  "contractSha256": "368b27908f106debb0f58d5a0055ddef1a1b384a0bc89a7fe85d7d316f2d2b35",
+  "contractVersion": "0.4.0",
+  "contractSha256": "aad98ffa762024f4b28f3641fd0a98d6fc1154ab7abb47475d05a777970ebf49",
   "status": "approved_locked",
-  "source": "contract-derived current approved pipeline roles and source declarations before amendment implementation",
+  "source": "contract-derived correction: existing 33 types and 7 bindings unchanged; behavior within approved stages",
   "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
   "bindings": [
     {

@@ -8,7 +8,7 @@ H=['學年度','學期','學校代碼','學校名稱','助學措施類別','補�
 B=['學校自籌經費(B)男','學校自籌經費(B)女'];C=['經費總和(C=A+B)男','經費總和(C=A+B)女']
 def source(tmp_path,headers=H,row=None):
  p=tmp_path/'source.xlsx';w=openpyxl.Workbook();s=w.active;s.title='工作表1';s.append(headers);s.append(row or ['113',1,'0001','學校','A',2,3,4,5]);w.save(p);return p
-@pytest.mark.parametrize('profile',['moe-school10','hedb-school11','tvedb-school11'])
+@pytest.mark.parametrize('profile',['hedb-school11','tvedb-school11'])
 def test_exact_profiles_preserve_cells_and_only_moe_derives_B(tmp_path,profile):
  moe=profile=='moe-school10';row=['113',1,'0001','學校','A',2,3,4,5]+([] if moe else [6,7,10,12]);p=source(tmp_path,H if moe else H+B+C,row);before=p.read_bytes();o=tmp_path/'out.xlsx';manifest=tmp_path/'manifest.json'
  result=m.normalize(p,o,manifest,profile)

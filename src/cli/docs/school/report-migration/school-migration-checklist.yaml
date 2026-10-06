@@ -1,5 +1,5 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.20.1
+version: 1.20.2
 status: active
 last_updated: 2026-10-06
 current_inventory:
@@ -13,11 +13,15 @@ current_inventory:
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   school17_current_sop_acceptance: PASS_four_flat_profiles
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
-  formal_schema_metadata: PARTIAL_school3_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: teacher-teaching-ratio/acceptance-2026-10-06.md
+  formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
+  active_slice_review: sird-assistances-for-student/correction-acceptance-2026-10-06.md
   active_handoff: handoff.md
-  active_worklog: worklog.md
+  active_worklog: worklog-2026-10-06-school1011-correction.md
 revision_log:
+  - version: 1.20.2
+    date: 2026-10-06
+    change_set: [school1011_four_source_sector_split_department_aggregation_formal_identity_unique_correction]
+    status_delta: school1011_1700_offline_acceptance_school3_pending_unchanged
   - version: 1.20.1
     date: 2026-10-06
     change_set: [school3_formal_schema_readonly_findings_issue327_legacy_import_retained]
@@ -423,7 +427,8 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_10
-    submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
+    submission_commit: local_commit_containing_this_correction_record
+    historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
     sheet: 校10
@@ -433,14 +438,17 @@ slices:
     status: [DISCOVERED, CLI_DONE]
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     remaining_gates: []
-    evidence_state: three_approved_flat_profiles_offline_with_historical_sequence_gap
-    acceptance: sird-assistances-for-student/acceptance-2026-10-06.md
-    limits: selected_113_1_MOE67_HEDB374_TVEDB303_nonidentity_overlay_synthetic_reference_no_formal_DB
-    excluded: [ministry_technical_school10_73_missing_period_and_money, technical_school10_7329_department_grain_missing_period]
+    evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
+    acceptance: sird-assistances-for-student/correction-acceptance-2026-10-06.md
+    limits: selected_113_1_four_profiles_1700_formal_shape_synthetic_reference_no_production_write
+    excluded: [other_periods_not_validated]
+    repeat_policy: reject_entire_transaction
+    source_profiles: [higher-a, higher-non-a, technical-a, technical-non-a]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_11
-    submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
+    submission_commit: local_commit_containing_this_correction_record
+    historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
     sheet: 校11
@@ -450,10 +458,12 @@ slices:
     status: [DISCOVERED, CLI_DONE]
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     remaining_gates: []
-    evidence_state: three_approved_flat_profiles_offline_with_historical_sequence_gap
-    acceptance: sird-assistances-for-student/acceptance-2026-10-06.md
-    limits: selected_113_1_MOE67_HEDB374_TVEDB303_nonidentity_overlay_synthetic_reference_no_formal_DB
-    excluded: [ministry_technical_school10_73_missing_period_and_money, technical_school10_7329_department_grain_missing_period]
+    evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
+    acceptance: sird-assistances-for-student/correction-acceptance-2026-10-06.md
+    limits: selected_113_1_four_profiles_1700_formal_shape_synthetic_reference_no_production_write
+    excluded: [other_periods_not_validated]
+    repeat_policy: reject_entire_transaction
+    source_profiles: [higher-a, higher-non-a, technical-a, technical-non-a]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_12

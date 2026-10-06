@@ -3,9 +3,9 @@ id: student.sird_assistances_for_student.import
 kind: cli_import_contract
 display_key: student_sird_assistances_for_student_import
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   created_date: "2026-10-01"
-  status: school1011_amendment_approved_implementation_pending
+  status: school1011_formal_correction_approved
   reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
   changelog_ref: CHANGELOG.md#studentsird_assistances_for_studentimport
 bindings:
@@ -117,3 +117,37 @@ school1011_amendment:
   historical_red: historical_sequence_gap_remediation_red_green_only
   acceptance: pending_new_loopback_three_profiles_two_runs_noreset_each_real_check_rollback_retry
   formal_reference: NOT_RUN
+
+formal_correction:
+  date: "2026-10-06"
+  authority: ../school/report-migration/sird-assistances-for-student/correction-contract-2026-10-06.md
+  supersedes: [source, pipeline.responsibility, pipeline.unsupported_changes, acceptance_db, quality, role_amendment.sequence, role_amendment.readiness, school1011_amendment]
+  source_profiles:
+    higher-a: {sector: HEDB, provider: ministry_higher, kind: A, source_rows: 67, output_rows: 134}
+    higher-non-a: {sector: HEDB, provider: database_higher, kind: non_A, source_rows: 374, output_rows: 748}
+    technical-a: {sector: TVEDB, provider: ministry_technical, kind: A, source_rows: 73, output_rows: 146}
+    technical-non-a: {sector: TVEDB, provider: database_technical, kind: non_A, source_rows: 7329, selected_rows: 5453, school_kind_groups: 336, output_rows: 672}
+  accepted_period: "113/1"
+  request: optional_source_profile_and_source_manifest_path_appended
+  normalization: exact_profile_headers_and_sheet_no_formula_no_symlink_new_files_only_preserve_detail_cells_explicit_batch_year_semester
+  provenance: manifest_v2_source_and_output_paths_sha256_profile_sector_period_aliases_derived_defaults
+  missing_semester: explicit_batch_period_required_and_source_year_matches_no_filename_guess
+  defaults: higher_A_school_money_zero_and_technical_A_both_money_zero_explicit_manifest
+  runtime_source_guard: validate_manifest_original_and_output_paths_hashes_sector_profile_period_before_reader
+  compatibility: MOE_rejected_with_migration_hint_bare_HEDB_TVEDB_JSON_only_SQL_requires_new_profile_manifest
+  selection: official_A_profile_rejects_non_A_database_non_A_profile_filters_A
+  kind_mapping_addition: {校內住宿優惠: D}
+  aggregation: ApplyBusinessRules_stable_first_seen_source_sector_period_resolved_school_canonical_kind_gender_sums
+  numeric: legacy_per_cell_signed_Int32_fallback_zero_then_checked_Int32_count_and_checked_decimal_money_sums
+  shape: male_major_then_female_stable_first_seen_group_order
+  schema: exact_16_columns_formal_types_nullable_single_PK_RPT_SEQ_identity_1_1
+  unique: enabled_unfiltered_nonignore_unique_constraint_DATA_SOURCE_RPT_MST_KEY_UNIVERSITY_KEY_MEASURES_KIND_GENDER_exact_key_order
+  repeat_policy: reject_entire_transaction_keep_existing_rows_and_sequence
+  key_allocation: unchanged_shared_SEQ_RPT_for_ASSISTANCES_KEY_only_identity_not_business_sequence
+  readiness: validate_all_existing_ASSISTANCES_KEY_12_upper_hex_positive_in_allocator_domain_and_max_key_less_or_equal_NOW_VALUE
+  identity: generated_by_server_no_KeepIdentity_last_value_capacity_checked_no_reseed_gaps_allowed
+  transactions: one_per_profile_materialize_before_bulk_fail_rollback_business_sequence_and_rows
+  acceptance: four_profiles_1700_rows_initial_success_duplicate_reject_each_late_CHECK_rollback_retry_partial_existing_new_atomic_rollback
+  formal_evidence: readonly_snapshot_1700_full_matches_no_runtime_connection_this_correction
+  historical_acceptance: previous_three_profile_append_nonidentity_overlay_superseded_not_relabelled
+  json: request_JSON_only_CreateNew_reject_source_original_manifest_alias_and_symlink_keep_artifact_shape

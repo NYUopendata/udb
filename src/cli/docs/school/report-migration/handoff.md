@@ -2,6 +2,8 @@
 
 目前校3為 `CLI_PENDING`：正式表全量792,139筆的 `RPT_MST_KEY` 均存學年度，新CLI的 `YEAR` 欄位不相容。依目前決議，正式匯入維持舊程式；[Issue #327](https://github.com/NYUopendata/udb/issues/327) 已發佈，尚未執行CLI修正。其餘17項原離線完成狀態不變。`ordered_next: null` 表示未排定自動修復；詳見[目前清單](school-migration-checklist.md)。以下為歷史紀錄，當時「全部完成」及下一表指示不代表目前狀態。
 
+目前校10／11修訂成果：[四來源驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md)、[工作紀錄](worklog-2026-10-06-school1011-correction.md)。113/1 的 A 類取高教司／技職司，非 A 取高教／技專資料庫；四 profile 合計 1,700 筆，系所／學制明細已按校與類別加總。正式 identity／唯一約束結構已唯讀確認並用於離線驗收，參照資料仍為 synthetic；重複匯入整批拒絕，回滾／重試／空集合 no-op 與主 agent 獨立逐欄覆核通過。未部署或寫入正式庫；校3維持上述 pending。以下校10／11三來源及其他歷程均為歷史紀錄。
+
 目前校16成果：[交接](handoff-2026-10-06-school16.md)、[工作紀錄](worklog-2026-10-06-school16.md)。43/60兩原件全欄及雙輪/真rollback/root PASS，final310rows／identity413／SEQ0。Synthetic identity1_1與nonidentity不支援／正式schema-ref未驗明示；rollbackgap保留不reseed。下一張校17只讀audit現source/SOP gaps、保existing importer。以下歷史紀錄。
 
 目前校15成果：[交接](handoff-2026-10-06-school15.md)、[工作紀錄](worklog-2026-10-06-school15.md)。兩原件268/168，雙輪/2rollback与root PASS，final1309/SEQ1309。HEDB row139兩字CP950投影與Framework未驗明示，不稱Unicode全等價；nonidentity技術差異/formal schema-ref未驗保留。下一張校16只讀Gate A。以下歷史紀錄。

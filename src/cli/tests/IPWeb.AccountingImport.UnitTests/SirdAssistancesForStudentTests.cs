@@ -37,7 +37,7 @@ public sealed class SirdAssistancesForStudentTests
     [InlineData("研究生獎助學金", "F")]
     [InlineData("緊急紓困助學金", "C")]
     [InlineData("住宿優惠", "D")]
-    [InlineData("校內住宿優惠", "校內住宿優惠")]
+    [InlineData("校內住宿優惠", "D")]
     [InlineData("  工讀助學金  ", "E")]
     [InlineData("  ", "")]
     public void Kind_mapping_matches_legacy(string source, string expected)

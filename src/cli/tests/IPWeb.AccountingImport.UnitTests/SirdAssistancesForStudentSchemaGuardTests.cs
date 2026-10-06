@@ -11,7 +11,7 @@ namespace IPWeb.AccountingImport.UnitTests;
 
 public sealed class SirdAssistancesForStudentSchemaGuardTests
 {
-    internal static SirdAssistancesForStudentWritePlan Plan(int count = 1) => new("SIRD_ASSISTANCES_FOR_STUDENT", false, Enumerable.Range(0, count).Select(i => new SirdAssistancesForStudentWriteRow(i, "AS0000000001", 1, "MASTER", "MOE", "UNI", "A", "Male", 1, 2m, 3m, "Y", "N", "Robot", 1)).ToArray());
+    internal static SirdAssistancesForStudentWritePlan Plan(int count = 1) => new("SIRD_ASSISTANCES_FOR_STUDENT", false, Enumerable.Range(0, count).Select(i => new SirdAssistancesForStudentWriteRow(i, "AS0000000001", 1, "MASTER", "HEDB", "UNI", "A", "Male", 1, 2m, 3m, "Y", "N", "Robot", 1)).ToArray());
     [Theory]
     [InlineData("columns")]
     [InlineData("type")]
@@ -36,7 +36,7 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
     [InlineData(-2147483648L, -1, "SequenceExhausted")]
     [InlineData(-1L, -1, "SequenceExhausted")]
     [InlineData(2147483648L, -1, "SequenceExhausted")]
-    [InlineData(10L, 10, "SequenceNotReady")]
+    [InlineData(10L, 11, "SequenceNotReady")]
     [InlineData(9L, 10, "SequenceNotReady")]
     public void Sequence_state_rejects_before_allocation(long? now, int max, string code)
     {
@@ -66,7 +66,7 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
     {
         var f = new Fixture(now: now);
         f.Commit();
-        Assert.Contains(f.Commands, c => c.Contains("MAX(RPT_SEQ)", StringComparison.Ordinal));
+        Assert.Contains(f.Commands, c => c.Contains("SELECT ASSISTANCES_KEY", StringComparison.Ordinal));
         Assert.Contains(f.Commands, c => c.Contains("UPDLOCK", StringComparison.Ordinal));
         Assert.Equal(rpt, Assert.Single(f.Tables).Rows[0]["RPT_SEQ"]);
         f.Context.Received(1).Commit();
@@ -89,7 +89,7 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
     public void Target_and_preview_reject_before_connection(bool dry, ReportPersistenceTarget target)
     {
         var f = new Fixture();
-        var e = Assert.Throws<AccountingImportException>(() => new SqlSirdAssistancesForStudentPersistence(f.Factory, f.Sequence).Commit(Plan() with { DryRun = dry }, new("in.xlsx", null, "MOE", target)));
+        var e = Assert.Throws<AccountingImportException>(() => new SqlSirdAssistancesForStudentPersistence(f.Factory, f.Sequence).Commit(Plan() with { DryRun = dry }, new("in.xlsx", null, "HEDB", target)));
         Assert.Contains(e.Issues, x => x.Code == "PersistenceTargetMismatch");
         f.Factory.DidNotReceive().Create();
     }
@@ -114,6 +114,7 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
                 ("Scale", typeof(byte)),
                 ("Nullable", typeof(bool)),
                 ("Identity", typeof(bool)),
+                ("CodePage", typeof(int)),
                 ("PrimaryKeyOrdinal", typeof(int))
             }
 
@@ -124,7 +125,7 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
             {
                 var integer = c.DataType == typeof(int);
                 var dec = c.DataType == typeof(decimal);
-                metadata.Rows.Add(c.ColumnName, integer ? "int" : dec ? "decimal" : "varchar", (short)(integer ? 4 : dec ? 9 : c.MaxLength), (byte)(integer ? 10 : dec ? 18 : 0), (byte)(dec ? 2 : 0), c.AllowDBNull, false, c.Ordinal == 0 ? 1 : 0);
+                metadata.Rows.Add(c.ColumnName, integer ? "int" : dec ? "decimal" : "varchar", (short)(integer ? 4 : dec ? 9 : c.MaxLength), (byte)(integer ? 10 : dec ? 18 : 0), (byte)(dec ? 2 : 0), c.AllowDBNull, c.Ordinal == 0, integer || dec ? 0 : 950, c.Ordinal == 0 ? 1 : 0);
             }
 
             if (mismatch == "columns")
@@ -140,9 +141,12 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
             if (mismatch == "scale")
                 metadata.Rows[10]["Scale"] = (byte)4;
             if (mismatch == "identity")
-                metadata.Rows[0]["Identity"] = true;
+                metadata.Rows[0]["Identity"] = false;
             if (mismatch == "PK")
                 metadata.Rows[0]["PrimaryKeyOrdinal"] = 0;
+            var uk = new DataTable(); foreach(var c in new[]{("Name",typeof(string)),("Ordinal",typeof(int)),("Disabled",typeof(bool)),("Filtered",typeof(bool)),("IgnoreDuplicate",typeof(bool)),("IsConstraint",typeof(bool))})uk.Columns.Add(c.Item1,c.Item2);
+            var names=new[]{"DATA_SOURCE","RPT_MST_KEY","UNIVERSITY_KEY","MEASURES_KIND","GENDER"};for(int i=0;i<names.Length;i++)uk.Rows.Add(names[i],i+1,false,false,false,true);
+            var existingKeys=new DataTable();existingKeys.Columns.Add("ASSISTANCES_KEY",typeof(string));if(max>0)existingKeys.Rows.Add(max.ToString("X12"));
             var conn = Substitute.For<IDbConnection>();
             conn.State.Returns(ConnectionState.Open);
             Context.Connection.Returns(conn);
@@ -155,12 +159,12 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
                 cmd.ExecuteReader(Arg.Any<CommandBehavior>()).Returns(_ =>
                 {
                     Commands.Add(cmd.CommandText);
-                    return metadata.CreateDataReader();
+                    return (cmd.CommandText.Contains("is_unique_constraint") ? uk : cmd.CommandText.Contains("SELECT ASSISTANCES_KEY") ? existingKeys : metadata).CreateDataReader();
                 });
                 cmd.ExecuteScalar().Returns(_ =>
                 {
                     Commands.Add(cmd.CommandText);
-                    return cmd.CommandText.Contains("MAX(RPT_SEQ)") ? (object)max : now is null ? null : now.Value;
+                    return cmd.CommandText.Contains("seed_value") || cmd.CommandText.Contains("increment_value") ? 1L : cmd.CommandText.Contains("last_value") ? 0L : now is null ? null : now.Value;
                 });
                 return cmd;
             });
@@ -168,6 +172,6 @@ public sealed class SirdAssistancesForStudentSchemaGuardTests
             Context.When(c => c.BulkInsert(Arg.Any<DataTable>())).Do(c => Tables.Add(c.Arg<DataTable>().Copy()));
         }
 
-        public SirdAssistancesForStudentPersistenceResult Commit(int count = 1) => new SqlSirdAssistancesForStudentPersistence(Factory, Sequence).Commit(Plan(count), new("in.xlsx", null, "MOE", ReportPersistenceTarget.Mssql));
+        public SirdAssistancesForStudentPersistenceResult Commit(int count = 1) => new SqlSirdAssistancesForStudentPersistence(Factory, Sequence).Commit(Plan(count), new("in.xlsx", null, "HEDB", ReportPersistenceTarget.Mssql));
     }
 }

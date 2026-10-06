@@ -68,7 +68,7 @@ public sealed class SirdAssistancesForStudentRoleTests
         var source = Source("113", "上"); source = source with { Rows = [source.Rows[0], Source("113", "1").Rows[0] with { RowNumber = 18 }] };
         var input = new SirdAssistancesForStudentValidateStage().Execute(source);
         var ruled = new SirdAssistancesForStudentApplyBusinessRulesStage(new University(), new Report()).Execute(input);
-        Assert.Equal(2, ruled.Count); Assert.All(ruled, r => { Assert.Equal(-3, r.Male.Count); Assert.Equal(0, r.Male.MoeDollar); Assert.Equal(400, r.Female.SchoolDollar); Assert.Equal("校內住宿優惠", r.MeasuresKind); });
+        Assert.Equal(2, ruled.Count); Assert.All(ruled, r => { Assert.Equal(-3, r.Male.Count); Assert.Equal(0, r.Male.MoeDollar); Assert.Equal(400, r.Female.SchoolDollar); Assert.Equal("D", r.MeasuresKind); });
         var shaped = new SirdAssistancesForStudentShapeTargetStage().Execute(ruled);
         Assert.Equal([("Male", 17), ("Male", 18), ("Female", 17), ("Female", 18)], shaped.Select(r => (r.Gender, r.SourceRowNumber)));
     }
@@ -102,7 +102,7 @@ public sealed class SirdAssistancesForStudentRoleTests
     public void Late_DataTable_length_failure_materializes_before_first_Bulk()
     {
         var context = new Context(); var plan = Plan(); plan = plan with { Rows = [plan.Rows[0], plan.Rows[0] with { RptSeq = 1, MeasuresKind = new string('X', 101) }] };
-        Assert.Throws<ArgumentException>(() => new SqlSirdAssistancesForStudentPersistence(new Factory(context), new Sequence(1)).Commit(plan, new("in.xlsx", null, "TVEDB", ReportPersistenceTarget.Mssql)));
+        Assert.Throws<AccountingImportException>(() => new SqlSirdAssistancesForStudentPersistence(new Factory(context), new Sequence(1)).Commit(plan, new("in.xlsx", null, "TVEDB", ReportPersistenceTarget.Mssql)));
         Assert.Empty(context.Tables); Assert.False(context.Committed);
     }
     private static SourceWorkbook Source(string year, string semester)

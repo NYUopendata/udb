@@ -1,5 +1,9 @@
 # 校10／11學生助學
 
-現行student-sird-assistances-for-student共用CLI與契約0.3。核准113/1 MOE67／HEDB374／TVEDB303三來源，分別交易；校10missing B0明示legacy預設，兩份缺period／grain不同來源排除。
+現行共用 CLI `student-sird-assistances-for-student import` 使用契約 0.4。A 類分別採高教司／技職司，非 A 採高教／技專資料庫；DATA_SOURCE 依體系為 HEDB／TVEDB。明細依學校與 canonical 助學類別加總，再展開性別。
 
-[A核可](gate-a-review.md)、[行為證據](behavior-red.md)、[Expected](expected-graph.json)、[Observed](observed-graph.json)、[驗收](acceptance-2026-10-06.md)、[封存](evidence/manifest.json)。3JSON／雙輪／各CHECK回滾重試与root独立PASS，final4465／SEQ4465。正式metadata/reference未驗；historical_sequence_gap僅本輪補救，不冒稱原test-first。
+113/1 四來源 67／374／73／7,329 列，其中技專明細排除 A 後 5,453 列加總為 336 組；合計 1,700 筆。隔離驗收採已查正式 identity／唯一約束結構，保 synthetic references 限界；重複匯入整批拒絕。舊 MOE source 與技專 303 平面檔不再代表完整驗收。
+
+[現行驗收](correction-acceptance-2026-10-06.md)、[契約修訂](correction-contract-2026-10-06.md)、[正式 schema 投影](formal-schema-projection-2026-10-06.json)、[Expected](expected-graph.json)、[Observed](observed-graph.json)。
+
+[舊三來源驗收](acceptance-2026-10-06.md)與[舊封存](evidence/manifest.json)保留歷史用途；其中 MOE／nonidentity／append 與排除來源已由現行修訂取代，不能視為目前使用方式。

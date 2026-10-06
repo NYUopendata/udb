@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Security.Cryptography;
 using System.Globalization;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
@@ -16,11 +18,55 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
 {
     public SourceWorkbook Execute(SirdAssistancesForStudentImportRequest input)
     {
-        if (input.DataSource is not ("HEDB" or "TVEDB" or "MOE"))
-            throw new AccountingImportException([new("InvalidDataSource", "Data source must be HEDB, TVEDB or MOE.", null, "DataSource")]);
-        return reader.Read(new ImportRequest(input.FilePath, input.SheetName,
+        if (input.DataSource is not ("HEDB" or "TVEDB"))
+            throw new AccountingImportException([new("InvalidDataSource", "Use higher-a/HEDB or technical-a/TVEDB; MOE is no longer a persisted sector.", null, "DataSource")]);
+        var profile = input.SourceProfile;
+        if (input.Target == ReportPersistenceTarget.Mssql && string.IsNullOrWhiteSpace(profile))
+            throw Failure("SourceProfileRequired", "MSSQL requires an approved source profile and manifest.");
+        string? manifestYear = null, manifestSemester = null;
+        if (profile is not null)
+        {
+            var sector = profile switch { "higher-a" or "higher-non-a" => "HEDB", "technical-a" or "technical-non-a" => "TVEDB", _ => null };
+            if (sector != input.DataSource) throw Failure("SourceProfileMismatch", "Profile and sector must agree.");
+            if (string.IsNullOrWhiteSpace(input.SourceManifestPath)) throw Failure("SourceManifestRequired", "Approved profile requires a v2 manifest.");
+            try
+            {
+                var file = Path.GetFullPath(input.FilePath); var manifest = Path.GetFullPath(input.SourceManifestPath);
+                RejectSymlink(file); RejectSymlink(manifest);
+                using var doc = JsonDocument.Parse(File.ReadAllText(manifest)); var m = doc.RootElement;
+                var original = Path.GetFullPath(m.GetProperty("sourcePath").GetString()!); RejectSymlink(original);
+                if (new[] { file, manifest, original }.Distinct(StringComparer.Ordinal).Count() != 3 ||
+                    m.GetProperty("schema").GetString() != "ipweb.school.assistances.source-manifest.v2" ||
+                    m.GetProperty("profile").GetString() != profile || m.GetProperty("dataSource").GetString() != sector ||
+                    Path.GetFullPath(m.GetProperty("outputPath").GetString()!) != file ||
+                    Hash(file) != m.GetProperty("outputSha256").GetString() || Hash(original) != m.GetProperty("sourceSha256").GetString())
+                    throw new InvalidDataException("Source provenance does not match.");
+                var period = m.GetProperty("period"); manifestYear = period.GetProperty("year").GetString(); manifestSemester = period.GetProperty("semester").GetString();
+                if (!int.TryParse(manifestYear, out var year) || year <= 0 || manifestSemester is not ("1" or "2")) throw new InvalidDataException("Manifest period is invalid.");
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { throw Failure("SourceManifestMismatch", ex.Message); }
+        }
+        else if (input.SourceManifestPath is not null) throw Failure("SourceProfileRequired", "Manifest requires its source profile.");
+        var workbook = reader.Read(new ImportRequest(input.FilePath, input.SheetName,
             input.Target == ReportPersistenceTarget.Json, "json", null, input.Target, input.OutputPath));
+        if (profile is not null)
+        {
+            var yearIndex = workbook.Headers.ToList().IndexOf("學年度"); var semesterIndex = workbook.Headers.ToList().IndexOf("學期");
+            if (yearIndex < 0 || semesterIndex < 0 || workbook.Rows.Any(r => r.Cells.Count <= Math.Max(yearIndex, semesterIndex) ||
+                r.Cells[yearIndex].Trim() != manifestYear || (r.Cells[semesterIndex].Trim() switch { "上" => "1", "下" => "2", var raw => raw }) != manifestSemester))
+                throw Failure("SourceManifestMismatch", "Workbook period differs from the explicit manifest period.");
+        }
+        return workbook with { SourceManifestPath = input.SourceManifestPath };
     }
+    private static string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+    private static void RejectSymlink(string path)
+    {
+        for (var current = path; current is not null; current = Path.GetDirectoryName(current))
+            if ((File.Exists(current) || Directory.Exists(current)) && (File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+                throw new InvalidDataException("Symlink source paths are not supported.");
+    }
+    private static AccountingImportException Failure(string code, string message) => new([new(code, message, null, null)]);
+
     ErrorCollection<SourceWorkbook> IStage<SirdAssistancesForStudentImportRequest, ErrorCollection<SourceWorkbook>>.Execute(SirdAssistancesForStudentImportRequest input)
         => SirdAssistancesForStudentSeedStageExecution.Execute("ReadSource", Execute, input, RequiredContext(),
             static input => 1, static output => output.Rows.Count, output => RequiredContext().SetSourceRowCount(output.Rows.Count));
@@ -77,6 +123,20 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
             string Cell(string name) => row.Cells[input.Headers[name]].Trim();
             var year = Cell("學年度");
             var semester = Cell("學期") switch { "上" => "1", "下" => "2", var raw => raw };
+            var kind = Cell("助學措施類別") switch
+            {
+                "大專校院弱勢學生助學金" => "A",
+                "工讀助學金" => "E",
+                "生活助學金" => "B",
+                "研究生獎助學金" => "F",
+                "緊急紓困助學金" => "C",
+                "住宿優惠" or "校內住宿優惠" => "D",
+                var raw => raw,
+            };
+            var profile = context?.Request.SourceProfile;
+            if (profile is "higher-a" or "technical-a" && kind != "A")
+                throw new AccountingImportException([new("SourceKindMismatch", "Official profiles contain only A.", row.RowNumber, "助學措施類別")]);
+            if (profile is "higher-non-a" or "technical-non-a" && kind == "A") continue;
             string? key;
             try { key = report.GetKey(year, semester)?.Key; }
             catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -86,19 +146,22 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
             var universityKey = university.Resolve(UniversityCode.FromText(Cell("學校代碼")).Value, row.RowNumber);
             if (string.IsNullOrWhiteSpace(universityKey))
                 throw new AccountingImportException([new("UniversityKeyNotFound", "Cannot resolve university key.", row.RowNumber, "UniversityId")]);
-            var kind = Cell("助學措施類別") switch
-            {
-                "大專校院弱勢學生助學金" => "A",
-                "工讀助學金" => "E",
-                "生活助學金" => "B",
-                "研究生獎助學金" => "F",
-                "緊急紓困助學金" => "C",
-                "住宿優惠" => "D",
-                var raw => raw,
-            };
             rows.Add(new(row.RowNumber, key.Trim(), context?.Request.DataSource ?? "TVEDB", universityKey.Trim(), kind,
                 new(ParseLegacyInt(Cell("補助人數(次)男")), ParseLegacyInt(Cell("教育部補助經費(A)男")), ParseLegacyInt(Cell("學校自籌經費(B)男"))),
                 new(ParseLegacyInt(Cell("補助人數(次)女")), ParseLegacyInt(Cell("教育部補助經費(A)女")), ParseLegacyInt(Cell("學校自籌經費(B)女")))));
+        }
+        if (context?.Request.SourceProfile is not null)
+        {
+            try
+            {
+                return rows.GroupBy(r => (r.DataSource, r.ReportMasterKey, r.UniversityKey, r.MeasuresKind))
+                    .Select(g => g.First() with
+                    {
+                        Male = new(checked(g.Sum(r => r.Male.Count)), g.Sum(r => r.Male.MoeDollar), g.Sum(r => r.Male.SchoolDollar)),
+                        Female = new(checked(g.Sum(r => r.Female.Count)), g.Sum(r => r.Female.MoeDollar), g.Sum(r => r.Female.SchoolDollar))
+                    }).ToArray();
+            }
+            catch (OverflowException) { throw new AccountingImportException([new("AggregateOverflow", "Aggregated count or money exceeds its supported domain.", null, null)]); }
         }
         return rows;
     }
