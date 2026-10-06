@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('src/cli/src/IPWeb.AccountingImport.Cli/School/SirdDirectorAndSupervisorListStages.cs');s=p.read_text();b=Path('src/cli/src/IPWeb.AccountingImport.Cli/School/MoeTuitionAndMiscellaneousFeesExemptionStages.cs').read_text();block=b[b.index('    public MoeTuitionAndMiscellaneousFeesExemptionSource Execute'):b.index('\n[Stage("Validate")]')].replace('MoeTuitionAndMiscellaneousFeesExemption','SirdDirectorAndSupervisorList').replace('校12須共用Python固定12','校13須共用Python固定13')
+a=block.index('    private static readonly string[] Fields');z=block.index('\n',a);block=block[:a]+'''    private static readonly string[] Fields = ["學年度","學校代碼","學校名稱","學校財團法人名稱","類別","性別","姓名","本屆屆數","本屆任期起日","本屆任期迄日"];'''+block[z:]
+block=block.replace('school-tuition-fees-exemption-hedb-113','school-sird-director-and-supervisor-list-hedb-114').replace('school-tuition-fees-exemption-tvedb-113','school-sird-director-and-supervisor-list-tvedb-114')
+a=block.index('        string[] expectedSourceHeaders=');z=block.index('        var declaredHeaders=',a);block=block[:a]+'''        string[] expectedSourceHeaders=Fields;
+        var expectedSheet=id=="school-sird-director-and-supervisor-list-hedb-114"?"工作表1":"工作表2";
+'''+block[z:]
+block=block.replace('policy.GetProperty("numericFormats").EnumerateObject().Count() != 1 || policy.GetProperty("numericFormats").GetProperty("0").GetString() != "finite-int32-integer"','policy.GetProperty("numericFormats").EnumerateObject().Any()').replace('General Int32 numeric policy required.','Explicit empty numeric allowlist required.').replace(', ("會計處", "ACCOUNTING")','')
+a=s.index('    public SirdDirectorAndSupervisorListSource Execute');z=s.index('\n[Stage("Validate")]',a);s=s[:a]+block+s[z:];s=s.replace('                if (cell.IsBlank && cell.Column > row.Cells.Count) break;\n','');p.write_text(s)
+p=Path('src/cli/tools/excel/workbook_normalization/_physical_projection.py');s=p.read_text();s=s.replace("formats not in ({'0':'invariant-general'","formats not in ({},{'0':'invariant-general'");p.write_text(s)

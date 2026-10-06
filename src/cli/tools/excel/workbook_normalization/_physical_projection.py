@@ -14,7 +14,7 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
  multi=p.get('mergedPolicy')=='declared-header-only'
  formats=p.get('numericFormats')
  lexical=isinstance(formats,dict) and bool(formats) and all(str(k).isdigit() and isinstance(v,dict) and set(v)=={'policy','formatCode'} and v['policy']=='finite-raw-lexeme' and isinstance(v['formatCode'],str) and v['formatCode'] for k,v in formats.items())
- if p.get('formulaPolicy')!='reject' or p.get('mergedPolicy') not in ('reject','declared-header-only') or (not lexical and formats not in ({'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'})) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
+ if p.get('formulaPolicy')!='reject' or p.get('mergedPolicy') not in ('reject','declared-header-only') or (not lexical and formats not in ({},{'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'})) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
  header=find_header_block(matrix,rule.source_headers)
  header_end=header+len(rule.source_headers)
  if multi:

@@ -3218,6 +3218,210 @@
         "table": "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
         "dataSource": "TVEDB"
       }
+    },
+    {
+      "id": "school-sird-director-and-supervisor-list-hedb-114",
+      "fileNamePattern": ".*114-高教校13\\.私立學校董事、監察人名單及其任期資訊\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學校財團法人名稱",
+          "類別",
+          "性別",
+          "姓名",
+          "本屆屆數",
+          "本屆任期起日",
+          "本屆任期迄日"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學校財團法人名稱",
+        "類別",
+        "性別",
+        "姓名",
+        "本屆屆數",
+        "本屆任期起日",
+        "本屆任期迄日",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校13-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校財團法人名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "性別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "姓名"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "本屆屆數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本屆任期起日"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本屆任期迄日"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校13董事監察人-hedb",
+        "legacyForm": "FrmSirdDirectorAndSupervisorList.cs",
+        "table": "SIRD_DIRECTOR_AND_SUPERVISOR_LIST",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-sird-director-and-supervisor-list-tvedb-114",
+      "fileNamePattern": ".*114-技專校13\\.私立學校董事、監察人名單及其任期資訊\\.xlsx$",
+      "sheetName": "工作表2",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學校財團法人名稱",
+          "類別",
+          "性別",
+          "姓名",
+          "本屆屆數",
+          "本屆任期起日",
+          "本屆任期迄日"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學校財團法人名稱",
+        "類別",
+        "性別",
+        "姓名",
+        "本屆屆數",
+        "本屆任期起日",
+        "本屆任期迄日",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校13-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校財團法人名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "性別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "姓名"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "本屆屆數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本屆任期起日"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本屆任期迄日"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校13董事監察人-tvedb",
+        "legacyForm": "FrmSirdDirectorAndSupervisorList.cs",
+        "table": "SIRD_DIRECTOR_AND_SUPERVISOR_LIST",
+        "dataSource": "TVEDB"
+      }
     }
   ]
 }

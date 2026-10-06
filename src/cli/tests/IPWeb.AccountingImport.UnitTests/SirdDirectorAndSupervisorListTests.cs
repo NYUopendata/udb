@@ -109,14 +109,14 @@ public sealed class SirdDirectorAndSupervisorListTests : IDisposable
     [InlineData("會計處-教育部.xlsx", "")]
     [InlineData("教育部.xlsx", "")]
     public void Read_classifies_original_path_not_normalized_filename(string original, string expected)
-    { var q = Workbook(original); var source = new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q); Assert.Equal(expected, source.DataSource); Assert.Single(source.Rows); Assert.Equal("114", source.Rows[0].Cells[0].Value); }
+    { var q = Workbook(original); var source = new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q); Assert.Equal(expected, source.DataSource); Assert.Equal(2,source.Rows.Count); Assert.Equal("114", source.Rows[0].Cells[0].Value); }
     [Theory]
     [InlineData("hash")]
     [InlineData("path")]
     [InlineData("symlink")]
     [InlineData("missing")]
     public void Manifest_hash_path_and_symlink_fail_before_source_read(string mode)
-    { var q = Workbook("高教.xlsx"); if (mode == "hash") File.AppendAllText(q.FilePath, "bad"); if (mode == "path") q = q with { FilePath = q.SourceManifestPath! }; if (mode == "symlink") { var link = Path.Combine(dir, "linked.xlsx"); File.CreateSymbolicLink(link, q.FilePath); q = q with { FilePath = link }; } if (mode == "missing") q = q with { SourceManifestPath = null }; Assert.Throws<AccountingImportException>(() => new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q)); }
+    { var q = Workbook("高教.xlsx"); if (mode == "hash") File.AppendAllText(q.FilePath, "bad"); if (mode == "path") q = q with { FilePath = q.SourceManifestPath! }; if (mode == "symlink") { Directory.CreateDirectory(dir); var link = Path.Combine(dir, "linked.xlsx"); File.CreateSymbolicLink(link, q.FilePath); q = q with { FilePath = link }; } if (mode == "missing") q = q with { SourceManifestPath = null }; Assert.Throws<AccountingImportException>(() => new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q)); }
     [Theory]
     [InlineData("formula")]
     [InlineData("merged")]
@@ -125,19 +125,13 @@ public sealed class SirdDirectorAndSupervisorListTests : IDisposable
     { var q = Workbook("高教.xlsx", mode); Assert.Throws<AccountingImportException>(() => new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q)); }
     [Fact]
     public void Physical_missing_cell_and_explicit_blank_remain_distinguishable()
-    { var q = Workbook("高教.xlsx", "missingblank"); var row = Assert.Single(new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q).Rows); Assert.DoesNotContain(row.Cells, c => c.Column == 6); Assert.True(Assert.Single(row.Cells.Where(c => c.Column == 7)).IsBlank); }
+    { var q = Workbook("高教.xlsx", "missingblank"); var row = new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q).Rows[0]; Assert.DoesNotContain(row.Cells, c => c.Column == 6); Assert.Equal("",Assert.Single(row.Cells.Where(c => c.Column == 7)).Value); }
     [Fact]
-    public void Numeric_General_exponent_uses_integer_display_value()
-    { var q = Workbook("高教.xlsx", "exponent"); var row = Assert.Single(new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q).Rows); Assert.Equal("100", row.Cells.Single(c => c.Column == 3).Value); }
+    public void Normalized_text_does_not_apply_numeric_display()
+    { var q = Workbook("高教.xlsx", "formatted-text"); var row = new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q).Rows[0]; Assert.Equal("100", row.Cells.Single(c => c.Column == 3).Value); }
     [Fact]
     public void Empty_physical_row_terminates_source()
-    { var q = Workbook("高教.xlsx", "stop"); Assert.Single(new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q).Rows); }
-    internal ImportRequest Workbook(string originalName, string mode = "")
-    {
-        Directory.CreateDirectory(dir); var original = Path.Combine(dir, originalName); var copy = Path.Combine(dir, "技專-normalized.xlsx"); var manifest = Path.Combine(dir, "manifest.json");
-        using (var doc = SpreadsheetDocument.Create(original, SpreadsheetDocumentType.Workbook))
-        { var b = doc.AddWorkbookPart(); b.Workbook = new Workbook(); var part = b.AddNewPart<WorksheetPart>(); var data = new SheetData(); part.Worksheet = new Worksheet(data); var hs = new Row { RowIndex = 1 }; for (var i = 0; i < Headers.Length; i++) hs.Append(new Cell { CellReference = $"{(char)('A' + i)}1", DataType = CellValues.InlineString, InlineString = new InlineString(new Text(Headers[i])) }); data.Append(hs); var row = new Row { RowIndex = 2 }; var values = new[] { "114", "0001", "大學", "法人", "董事", "男", "姓名", "3", "2022/01/01", "2026/01/01" }; for (var i = 0; i < values.Length; i++) { if (mode == "missingblank" && i == 6) continue; var cell = new Cell { CellReference = $"{(char)('A' + i)}2", DataType = CellValues.InlineString, InlineString = new InlineString(new Text(values[i])) }; if (mode == "missingblank" && i == 7) cell = new Cell { CellReference = "H2" }; if (mode == "formula" && i == 3) cell.CellFormula = new CellFormula("1+1"); if (mode is "exponent" or "numericformat" && i == 3) { cell = new Cell { CellReference = "D2", CellValue = new CellValue(mode == "exponent" ? "1E+2" : "12") }; if (mode == "numericformat") { var styles = b.AddNewPart<WorkbookStylesPart>(); styles.Stylesheet = new Stylesheet(new CellFormats(new CellFormat { NumberFormatId = 4 })); } } row.Append(cell); } data.Append(row); if (mode == "merged") part.Worksheet.Append(new MergeCells(new MergeCell { Reference = "A3:B3" })); if (mode == "stop") { data.Append(new Row { RowIndex = 3 }); var last = (Row)row.CloneNode(true); last.RowIndex = 4; foreach (var c in last.Elements<Cell>()) c.CellReference = c.CellReference!.Value!.Replace("2", "4"); data.Append(last); } b.Workbook.Append(new Sheets(new Sheet { Name = "工作表2", Id = b.GetIdOfPart(part), SheetId = 1 })); b.Workbook.Save(); }
-        File.Copy(original, copy); string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))); File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.sird-director-and-supervisor-list.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = copy, outputSha256 = Hash(copy) })); return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
-    }
+    { var q = Workbook("高教.xlsx", "stop"); Assert.Equal(2,new SirdDirectorAndSupervisorListReadSourceStage(new(q)).Execute(q).Rows.Count); }
+    internal ImportRequest Workbook(string originalName,string mode="value") => IPWeb.AccountingImport.Tests.School13NormalizedFixture.Create(originalName,mode);
     public void Dispose() { if (Directory.Exists(dir)) Directory.Delete(dir, true); }
 }

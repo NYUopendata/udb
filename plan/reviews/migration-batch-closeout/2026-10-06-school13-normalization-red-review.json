@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "receipt": "src/cli/.local/school13-normalization/red/receipt.json",
+  "receiptSha256": "6375b434a7a7a0ce251612d432c577f146824bfa5984cbf274da56365193727a",
+  "sourceSnapshots": 30,
+  "allSourceAndEvidenceHashesVerified": true,
+  "actualCSharpAssertFailures": 27,
+  "actualPythonAssertFailures": 10,
+  "unexpectedPasses": 0,
+  "runtimeUnfilled": true,
+  "fillAuthorized": true,
+  "scope": "fixed13 shared text-only projection; preserve legacy business behavior"
+}

@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4至校12已完成核准離線profiles，合計12完成／6待補齊。校12兩原件290列／2922原格→1450target，共用JSON固定12，numeric General、blank-tail／停止列由Python，CLI只按固定語意presence做五類／混期業務。JSON12／SQL13逐序、兩輪append＋兩真CHECK rollback/retry全PASS，4351→8701、SEQ8701，原composite keys與refs/schema/PK不變，逐列clock沿既有語意。3285.NET PASS＋1既有未執行、Python655＋28subtests、Roslyn30/7/512 errors=[]，原24 RED測試不變而GREEN，hash gate先於SQL。[校12證據](tuition-and-miscellaneous-fees-exemption/physical-projection/README.md)。
+校1-1、校1-2、校2、校4至校13已完成核准離線profiles，合計13完成／5待補齊。校13兩原件1350列／13520原格→1312target，共用JSON固定13文字欄；38職務排除及原日期語意仍CLI。JSON17／SQL18逐序、兩輪append＋兩真CHECK rollback/retry、合成allfiltered JSON/SQL no-op全PASS，3937→7873、SEQ7873，原資料與refs/schema/PK不變。3312.NET PASS＋1既有未執行、Python665＋28subtests、原件loss controls3、Roslyn32/7/542 errors=[]，hash gate先於SQL。[校13證據](sird-director-and-supervisor-list/physical-projection/README.md)。
 
-本批已覆核並提交 `b4eeb8d126cb63fbc2858f1bd892fd96b7c7dd2d`；下一項校13。正式資料庫零連線，校12nonidentity為離線overlay、references模擬、正式未驗；校3正式Issue327仍pending、維持舊匯入。原校碼1195／1085按各期原件保留。
+校13待root覆核提交，提交後下一項校14。正式資料庫零連線，nonidentity為離線overlay、references模擬、正式未驗；校3正式Issue327仍pending、維持舊匯入。
 
 ## 歷史紀錄
 

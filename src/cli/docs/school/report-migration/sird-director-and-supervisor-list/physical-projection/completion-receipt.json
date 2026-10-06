@@ -1,0 +1,63 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_13",
+  "status": "PASS_APPROVED_114_THIRD_TWO_TEXT_PROFILES_FIXED13_OFFLINE",
+  "buildExit": 0,
+  "dotnetPassed": 3312,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 665,
+  "pythonSubtestsPassed": 28,
+  "separateOriginalLossControlsPassed": 3,
+  "validBehaviorRed": 37,
+  "csharpRed": 27,
+  "pythonRed": 10,
+  "harnessCorrection": "one_fixed_null_query_fixture_old_reader_assertion_RED_and_final_GREEN_preserved",
+  "graph": {
+    "types": 32,
+    "bindings": 7,
+    "calls": 542,
+    "errors": []
+  },
+  "originalRows": 1350,
+  "originalPhysicalCellsIncludingHeaders": 13520,
+  "profiles": [
+    {
+      "profile": "hedb",
+      "sourceRows": 623,
+      "targetRowsPerRun": 623
+    },
+    {
+      "profile": "tvedb",
+      "sourceRows": 727,
+      "targetRowsPerRun": 689,
+      "filteredRows": 38
+    }
+  ],
+  "initialRows": 3937,
+  "finalRows": 7873,
+  "addedRows": 3936,
+  "initialSequence": 3937,
+  "finalSequence": 7873,
+  "repeatPolicy": "APPEND_ALL_RETAINED_ROWS_TWO_ROUNDS_PLUS_RETRY",
+  "rollbackCases": 2,
+  "successSqlBatches": 6,
+  "allFilteredJsonAndSqlNoOp": true,
+  "rptSeq": "GLOBAL_HEXKEY_MINUS_ONE_NONIDENTITY_OFFLINE",
+  "existingRowsUnchanged": true,
+  "referencesSchemaPkUnchanged": true,
+  "acceptanceReceiptSha256": "a00bdf597f70851747522359539c9d11e9bd13455d95d10cdfc36bf46f3d9c17",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school13-normalization-red-review.json": "2af668392edadfcb9b7ca5af65934281c2b50475380705c2f428ad1203a0b283",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school13-normalization-harness-review.json": "dc1f1e093359716768f61f09e306870cbcaac90b82a44e9e463407e47fbb0164",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school13-normalization-original-excel-review.json": "4b8ff4354dfdb23012079ddf6c28bf7978f533dbb74f7080a41ce7699903ea06",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school13-normalization-second-agent-review-prompt.md": "9e5a78dae2a7322a2fbc7a9ad50efcd4f3144ef4e02cc8a370bbc903984e9fdf",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school13-normalization-second-agent-review.md": "312de2d4f2367bf086603c05f6f86854e38f927f5eeade61fb949a7345d43e11"
+  },
+  "formalSchema": "NOT_VERIFIED_NONIDENTITY_OFFLINE_OVERLAY",
+  "formalReference": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "executionDeviation": "No SQL before final architecture/SHA gate. Harness fixture explicit-null correction preserves first RED/GREENFAIL, stale incremental build unexpectedPASS and effective old-reader assertionRED with source/assembly copies. Full build/.NET passed, first Python invocation referenced nonexistent copied venv name; corrected environment resumed full Python/freshgraph without rerunning successful .NET.",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}
