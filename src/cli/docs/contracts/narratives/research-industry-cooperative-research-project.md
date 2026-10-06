@@ -6,6 +6,8 @@
 
 測試計畫：先重現JSON committed筆數及多列placeholder錯誤；schema錯誤逐項驗證在配號與bulk前停止。隔離SQL驗證非identity與decimal漂移均拒絕且SYS_SEQ／target不變；合法schema由DB產生非1起點identity、業務key獨立配置；晚期bulk失敗須整批回滾，重試允許identity缺號。正式端點僅查metadata，所有寫入案例只用loopback的case-owned測試庫。
 
+Commit入口補充（PR #326）：MSSQL adapter 僅接受 plan.DryRun=false、request.DryRun=false 且 request.Target=Mssql；任一不符，須在建立 context／交易之前回報 PersistenceTargetMismatch。測試計畫涵蓋兩個 DryRun 旗標與 Json／Mssql target 的全部組合：七種不合法組合不得建立 context、配號、bulk 或 commit，合法組合沿用成功寫入測試。此為可回退的入口防護修補，文件補充待 PR 審核。
+
 1.2修訂：root核准既有--manifest為必要來源binding；ReadSource先驗manifest、原始sourcePath/sourceSha256及目前outputSha256，再lookup。來源分類僅用manifest原始完整path，因此父目錄來源token亦保留；不從normalizedprefix捏造分類。原檔不可讀必須fail，目前未授權portable artifact fallback。
 
 1.1修訂：ReadSource在讀取與必要header防護後，經shared QueryService materialize readonly lookup snapshot；Rules純粹消費snapshot。Root在填充前核准query提早與lookup錯誤可能先於numeric錯誤的架構差異，不宣稱legacy異常順序等價；下方v1.0的Rules lookup敘述由本條取代。

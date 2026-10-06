@@ -8,6 +8,8 @@ public sealed class SqlIndustryResearchPersistence(IAccountingDbContextFactory c
 {
     public IndustryResearchPersistenceResult Commit(IndustryResearchWritePlan plan, ImportRequest request)
     {
+        if(plan.DryRun || request.DryRun || request.Target!=ReportPersistenceTarget.Mssql)
+            throw new AccountingImportException([new("PersistenceTargetMismatch","MSSQL requires explicit non-preview target.",null,null)]);
         using var context=contextFactory.Create();
         ValidateSchema(context);
         var keys=sequence.GetsysKey(context,"SEQ_RPT",plan.Rows.Count);

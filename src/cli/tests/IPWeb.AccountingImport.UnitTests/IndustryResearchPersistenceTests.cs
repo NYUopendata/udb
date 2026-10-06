@@ -119,6 +119,31 @@ public sealed class IndustryResearchPersistenceTests
         context.Received(1).Dispose();
     }
 
+    /// <summary>Preview or mismatched targets must not open a database transaction, even with a SQL adapter injected.</summary>
+    [Theory]
+    [InlineData(false,false,ReportPersistenceTarget.Json)]
+    [InlineData(false,true,ReportPersistenceTarget.Json)]
+    [InlineData(true,false,ReportPersistenceTarget.Json)]
+    [InlineData(true,true,ReportPersistenceTarget.Json)]
+    [InlineData(false,true,ReportPersistenceTarget.Mssql)]
+    [InlineData(true,false,ReportPersistenceTarget.Mssql)]
+    [InlineData(true,true,ReportPersistenceTarget.Mssql)]
+    public void Preview_or_target_mismatch_is_rejected_before_context_creation(bool planPreview,bool requestPreview,ReportPersistenceTarget target)
+    {
+        var context=Substitute.For<IAccountingDbContext>();
+        ConfigureSchema(context);
+        var factory=Substitute.For<IAccountingDbContextFactory>();factory.Create().Returns(context);
+        var sequence=Substitute.For<ISysSequenceService>();
+        sequence.GetsysKey(context,"SEQ_RPT",1).Returns(["000000001234"]);
+        var error=Assert.Throws<AccountingImportException>(()=>new SqlIndustryResearchPersistence(factory,sequence)
+            .Commit(Plan() with {DryRun=planPreview},Request() with {DryRun=requestPreview,Target=target}));
+        Assert.Equal("PersistenceTargetMismatch",Assert.Single(error.Issues).Code);
+        factory.DidNotReceive().Create();
+        sequence.DidNotReceiveWithAnyArgs().GetsysKey(default!,default!,default);
+        context.DidNotReceiveWithAnyArgs().BulkInsert(default!);
+        context.DidNotReceive().Commit();
+    }
+
     private static void ConfigureSchema(IAccountingDbContext context,string? drift=null)
     {
         var metadata=new DataTable();
