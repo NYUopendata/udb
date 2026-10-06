@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/stat-university-libeary-avg-fee/physical-projection/evidence/school6-final-acceptance.tar.gz",
+      "sha256": "cabfc9fd3273379a98f1d5c190f0704f22ae6d8eb6fdbffef1f208b04b080d18",
+      "bytes": 1100816,
+      "files": 227
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/stat-university-libeary-avg-fee/physical-projection/evidence/school6-red-tests-reproduce.tar.gz",
+      "sha256": "6a5a5608477e71f083d7a1bdcdde1a48cd2902027905793df889e47bd897fb97",
+      "bytes": 1643621,
+      "files": 81
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school6-physical-projection",
+  "status": "PASS"
+}

@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4與校5已完成核准離線profiles，合計5完成／13待補齊。校5共用JSON→Python physicalProjection→固定28欄CLI，147原列／3381項獨立對帳，JSON、SQL雙輪、真回滾重試PASS。既存10144→20287列，新增10143，SEQ同數。全套.NET3100 PASS＋1既有NotExecuted，Python595 PASS＋28subtests；另6個架構scope／fail-fast回歸PASS。Roslyn30types／7bindings／461calls／零差異。詳見[校5證據](stat-university-libeary/physical-projection/README.md)。
+校1-1、校1-2、校2、校4、校5與校6已完成核准離線profiles，合計6完成／12待補齊。校6共用JSON年度欄映射→Python→固定15欄CLI，147原列／15格逐列對帳，JSON、SQL雙輪、真回滾重試PASS。既存442→883列，新增441，SEQ同數。.NET3124 PASS＋1既有NotExecuted，Python607 PASS＋28subtests；Roslyn29types／7bindings／457calls／零差異，fail-fast架構與SHA gate先通過才SQL。詳見[校6證據](stat-university-libeary-avg-fee/physical-projection/README.md)。
 
-架構工具初次誤含校6而FAIL，外層shell未fail-fast仍啟動隔離SQL；原FAIL與順序偏差完整保留。修正source scope後PASS，runtime／assembly SHA未變，補驗fail-fast拒絕啟動，未重跑SQL。Root原件獨立覆核PASS，本批已提交 `03a7c8f8fe87ed63ba98548c7956909c247742cd`，下一項校6。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；既有校15與校17裁定不變。
+Root獨立原件覆核及second-agent review PASS，本批待root提交後才校7。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；校15及校17既有裁定不變。校5歷史架構工具／順序偏差證據保留於該表封存，本批未再發生。
 
 ## 歷史紀錄
 

@@ -2072,6 +2072,115 @@
           "0": "finite-int32-integer"
         }
       }
+    },
+    {
+      "id": "school-stat-university-libeary-avg-fee-stat-114",
+      "fileNamePattern": "^近三年學校購買圖書資料費及其每生平均經費\\.xlsx$",
+      "sheetName": "工作表4",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "110學年度購買圖書經費",
+          "110學年度學生數",
+          "110學年度每生平均圖書經費",
+          "111學年度購買圖書經費",
+          "111學年度學生數",
+          "111學年度每生平均圖書經費",
+          "112學年度購買圖書經費",
+          "112學年度學生數",
+          "112學年度每生平均圖書經費",
+          "近3學年度圖書經費之平均"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "CURRENT_BOOK_FEE",
+        "CURRENT_STUDENT_COUNT",
+        "CURRENT_STUDENT_AVG_FEE",
+        "NEARLY_1_BOOK_FEE",
+        "NEARLY_1_STUDENT_COUNT",
+        "NEARLY_1_STUDENT_AVG_FEE",
+        "NEARLY_2_BOOK_FEE",
+        "NEARLY_2_STUDENT_COUNT",
+        "NEARLY_2_STUDENT_AVG_FEE",
+        "NEARLY_3_BOOK_FEE",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校6-STAT114"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "NEARLY_2_BOOK_FEE"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "NEARLY_2_STUDENT_COUNT"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "NEARLY_2_STUDENT_AVG_FEE"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "NEARLY_1_BOOK_FEE"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "NEARLY_1_STUDENT_COUNT"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "NEARLY_1_STUDENT_AVG_FEE"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "CURRENT_BOOK_FEE"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "CURRENT_STUDENT_COUNT"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "CURRENT_STUDENT_AVG_FEE"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "NEARLY_3_BOOK_FEE"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
     }
   ]
 }

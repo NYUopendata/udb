@@ -1,4 +1,4 @@
-"""Preserve physical XLSX cells for the approved flat school 6 profiles."""
+"""Legacy evidence-only copy tool; current CLI requires normalize_excel.py shared JSON output.Preserve physical XLSX cells for the approved flat school 6 profiles."""
 import argparse,hashlib,json,shutil
 from pathlib import Path
 

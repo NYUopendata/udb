@@ -18,9 +18,10 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     private readonly string dir = Path.Combine(Path.GetTempPath(), "school6-" + Guid.NewGuid().ToString("N"));
     private const string Audit = "2026/10/05 12:00:00";
     private static readonly string[] Headers = ["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "110學年度購買圖書經費", "110學年度學生數", "110學年度每生平均圖書經費", "111學年度購買圖書經費", "111學年度學生數", "111學年度每生平均圖書經費", "112學年度購買圖書經費", "112學年度學生數", "112學年度每生平均圖書經費", "近3學年度圖書經費之平均"];
+    private static readonly string[] Fields = ["學年度", "學校代碼", "CURRENT_BOOK_FEE", "CURRENT_STUDENT_COUNT", "CURRENT_STUDENT_AVG_FEE", "NEARLY_1_BOOK_FEE", "NEARLY_1_STUDENT_COUNT", "NEARLY_1_STUDENT_AVG_FEE", "NEARLY_2_BOOK_FEE", "NEARLY_2_STUDENT_COUNT", "NEARLY_2_STUDENT_AVG_FEE", "NEARLY_3_BOOK_FEE"];
     private static readonly string[] NumericNames = ["CurrentBookFee", "CurrentStudentCount", "CurrentStudentAvgFee", "Nearly1BookFee", "Nearly1StudentCount", "Nearly1StudentAvgFee", "Nearly2BookFee", "Nearly2StudentCount", "Nearly2StudentAvgFee", "Nearly3BookFee"];
     private static AccountingSeedPipelineContext Context() => new(new("stub", null, true, "json", null, ReportPersistenceTarget.Json, "new.json"));
-    private static StatUniversityLibearyAvgFeeSource Source(string year = "114", string path = "高教.xlsx") => new(path, Headers.Select((v, i) => (v, i)).ToDictionary(x => x.i, x => x.v), [new(2, new[] { year, "公立", "大學", "1", "校" }.Concat(Enumerable.Repeat("12", 10)).Select((v, i) => new StatUniversityLibearyAvgFeeCell(i, v)).ToArray(), "UK", Audit)]);
+    private static StatUniversityLibearyAvgFeeSource Source(string year = "114", string path = "高教.xlsx") => new(path, Fields.Select((v, i) => (v, i)).ToDictionary(x => x.i, x => x.v), [new(2, new[] { year, "1" }.Concat(Enumerable.Repeat("12", 10)).Select((v, i) => new StatUniversityLibearyAvgFeeCell(i, v)).ToArray(), "UK", Audit)]);
     private static StatUniversityLibearyAvgFeeSource Change(int column, string value)
     {
         var s = Source();
@@ -38,60 +39,48 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     private static StatUniversityLibearyAvgFeeRuled Rules(StatUniversityLibearyAvgFeeSource s) => new StatUniversityLibearyAvgFeeApplyBusinessRulesStage(Context()).Execute(new(s));
     private static decimal Value(StatUniversityLibearyAvgFeeBusinessRow r, string name) => Convert.ToDecimal(r.GetType().GetProperty(name)!.GetValue(r));
     [Theory]
-    [InlineData(5, "Nearly2BookFee")]
-    [InlineData(6, "Nearly2StudentCount")]
-    [InlineData(7, "Nearly2StudentAvgFee")]
-    [InlineData(8, "Nearly1BookFee")]
-    [InlineData(9, "Nearly1StudentCount")]
-    [InlineData(10, "Nearly1StudentAvgFee")]
-    [InlineData(11, "CurrentBookFee")]
-    [InlineData(12, "CurrentStudentCount")]
-    [InlineData(13, "CurrentStudentAvgFee")]
-    [InlineData(14, "Nearly3BookFee")]
-    public void Dynamic_mapping_all_ten(int column, string field) => Assert.Equal(57m, Value(Assert.Single(Rules(Change(column, "57")).Rows), field));
+    [InlineData(8, "Nearly2BookFee")]
+    [InlineData(9, "Nearly2StudentCount")]
+    [InlineData(10, "Nearly2StudentAvgFee")]
+    [InlineData(5, "Nearly1BookFee")]
+    [InlineData(6, "Nearly1StudentCount")]
+    [InlineData(7, "Nearly1StudentAvgFee")]
+    [InlineData(2, "CurrentBookFee")]
+    [InlineData(3, "CurrentStudentCount")]
+    [InlineData(4, "CurrentStudentAvgFee")]
+    [InlineData(11, "Nearly3BookFee")]
+    public void Fixed_semantic_mapping_all_ten(int column, string field) => Assert.Equal(57m, Value(Assert.Single(Rules(Change(column, "57")).Rows), field));
     [Theory]
-    [InlineData(5, "Nearly2BookFee", "12.5", "13")]
-    [InlineData(5, "Nearly2BookFee", "-12.5", "-13")]
-    [InlineData(5, "Nearly2BookFee", "(1,234.5)", "-1235")]
-    [InlineData(5, "Nearly2BookFee", "999999999999999999", "999999999999999999")]
-    [InlineData(7, "Nearly2StudentAvgFee", "12.5", "13")]
-    [InlineData(7, "Nearly2StudentAvgFee", "-12.5", "-13")]
-    [InlineData(7, "Nearly2StudentAvgFee", "(1,234.5)", "-1235")]
-    [InlineData(7, "Nearly2StudentAvgFee", "999999999999999999", "999999999999999999")]
-    [InlineData(8, "Nearly1BookFee", "12.5", "13")]
-    [InlineData(8, "Nearly1BookFee", "-12.5", "-13")]
-    [InlineData(8, "Nearly1BookFee", "(1,234.5)", "-1235")]
-    [InlineData(8, "Nearly1BookFee", "999999999999999999", "999999999999999999")]
-    [InlineData(10, "Nearly1StudentAvgFee", "12.5", "13")]
-    [InlineData(10, "Nearly1StudentAvgFee", "-12.5", "-13")]
-    [InlineData(10, "Nearly1StudentAvgFee", "(1,234.5)", "-1235")]
-    [InlineData(10, "Nearly1StudentAvgFee", "999999999999999999", "999999999999999999")]
-    [InlineData(11, "CurrentBookFee", "12.5", "13")]
-    [InlineData(11, "CurrentBookFee", "-12.5", "-13")]
-    [InlineData(11, "CurrentBookFee", "(1,234.5)", "-1235")]
-    [InlineData(11, "CurrentBookFee", "999999999999999999", "999999999999999999")]
-    [InlineData(13, "CurrentStudentAvgFee", "12.5", "13")]
-    [InlineData(13, "CurrentStudentAvgFee", "-12.5", "-13")]
-    [InlineData(13, "CurrentStudentAvgFee", "(1,234.5)", "-1235")]
-    [InlineData(13, "CurrentStudentAvgFee", "999999999999999999", "999999999999999999")]
-    [InlineData(14, "Nearly3BookFee", "12.5", "13")]
-    [InlineData(14, "Nearly3BookFee", "-12.5", "-13")]
-    [InlineData(14, "Nearly3BookFee", "(1,234.5)", "-1235")]
-    [InlineData(14, "Nearly3BookFee", "999999999999999999", "999999999999999999")]
+    [InlineData(8, "Nearly2BookFee", "12.5", "13")]
+    [InlineData(8, "Nearly2BookFee", "-12.5", "-13")]
+    [InlineData(8, "Nearly2BookFee", "(1,234.5)", "-1235")]
+    [InlineData(8, "Nearly2BookFee", "999999999999999999", "999999999999999999")]
+    [InlineData(10, "Nearly2StudentAvgFee", "12.5", "13")]
+    [InlineData(10, "Nearly2StudentAvgFee", "-12.5", "-13")]
+    [InlineData(10, "Nearly2StudentAvgFee", "(1,234.5)", "-1235")]
+    [InlineData(10, "Nearly2StudentAvgFee", "999999999999999999", "999999999999999999")]
+    [InlineData(5, "Nearly1BookFee", "12.5", "13")]
+    [InlineData(5, "Nearly1BookFee", "-12.5", "-13")]
+    [InlineData(5, "Nearly1BookFee", "(1,234.5)", "-1235")]
+    [InlineData(5, "Nearly1BookFee", "999999999999999999", "999999999999999999")]
+    [InlineData(7, "Nearly1StudentAvgFee", "12.5", "13")]
+    [InlineData(7, "Nearly1StudentAvgFee", "-12.5", "-13")]
+    [InlineData(7, "Nearly1StudentAvgFee", "(1,234.5)", "-1235")]
+    [InlineData(7, "Nearly1StudentAvgFee", "999999999999999999", "999999999999999999")]
+    [InlineData(2, "CurrentBookFee", "12.5", "13")]
+    [InlineData(2, "CurrentBookFee", "-12.5", "-13")]
+    [InlineData(2, "CurrentBookFee", "(1,234.5)", "-1235")]
+    [InlineData(2, "CurrentBookFee", "999999999999999999", "999999999999999999")]
+    [InlineData(4, "CurrentStudentAvgFee", "12.5", "13")]
+    [InlineData(4, "CurrentStudentAvgFee", "-12.5", "-13")]
+    [InlineData(4, "CurrentStudentAvgFee", "(1,234.5)", "-1235")]
+    [InlineData(4, "CurrentStudentAvgFee", "999999999999999999", "999999999999999999")]
+    [InlineData(11, "Nearly3BookFee", "12.5", "13")]
+    [InlineData(11, "Nearly3BookFee", "-12.5", "-13")]
+    [InlineData(11, "Nearly3BookFee", "(1,234.5)", "-1235")]
+    [InlineData(11, "Nearly3BookFee", "999999999999999999", "999999999999999999")]
     public void Decimal_styles_round_and_numeric18_bound(int column, string field, string raw, string expected) => Assert.Equal(decimal.Parse(expected), Value(Assert.Single(Rules(Change(column, raw)).Rows), field));
     [Theory]
-    [InlineData(5, "999999999999999999.5")]
-    [InlineData(5, "-999999999999999999.5")]
-    [InlineData(5, "1e2")]
-    [InlineData(5, "12-")]
-    [InlineData(5, "")]
-    [InlineData(5, "$12")]
-    [InlineData(7, "999999999999999999.5")]
-    [InlineData(7, "-999999999999999999.5")]
-    [InlineData(7, "1e2")]
-    [InlineData(7, "12-")]
-    [InlineData(7, "")]
-    [InlineData(7, "$12")]
     [InlineData(8, "999999999999999999.5")]
     [InlineData(8, "-999999999999999999.5")]
     [InlineData(8, "1e2")]
@@ -104,61 +93,73 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     [InlineData(10, "12-")]
     [InlineData(10, "")]
     [InlineData(10, "$12")]
+    [InlineData(5, "999999999999999999.5")]
+    [InlineData(5, "-999999999999999999.5")]
+    [InlineData(5, "1e2")]
+    [InlineData(5, "12-")]
+    [InlineData(5, "")]
+    [InlineData(5, "$12")]
+    [InlineData(7, "999999999999999999.5")]
+    [InlineData(7, "-999999999999999999.5")]
+    [InlineData(7, "1e2")]
+    [InlineData(7, "12-")]
+    [InlineData(7, "")]
+    [InlineData(7, "$12")]
+    [InlineData(2, "999999999999999999.5")]
+    [InlineData(2, "-999999999999999999.5")]
+    [InlineData(2, "1e2")]
+    [InlineData(2, "12-")]
+    [InlineData(2, "")]
+    [InlineData(2, "$12")]
+    [InlineData(4, "999999999999999999.5")]
+    [InlineData(4, "-999999999999999999.5")]
+    [InlineData(4, "1e2")]
+    [InlineData(4, "12-")]
+    [InlineData(4, "")]
+    [InlineData(4, "$12")]
     [InlineData(11, "999999999999999999.5")]
     [InlineData(11, "-999999999999999999.5")]
     [InlineData(11, "1e2")]
     [InlineData(11, "12-")]
     [InlineData(11, "")]
     [InlineData(11, "$12")]
-    [InlineData(13, "999999999999999999.5")]
-    [InlineData(13, "-999999999999999999.5")]
-    [InlineData(13, "1e2")]
-    [InlineData(13, "12-")]
-    [InlineData(13, "")]
-    [InlineData(13, "$12")]
-    [InlineData(14, "999999999999999999.5")]
-    [InlineData(14, "-999999999999999999.5")]
-    [InlineData(14, "1e2")]
-    [InlineData(14, "12-")]
-    [InlineData(14, "")]
-    [InlineData(14, "$12")]
     public void Decimal_invalid_or_numeric18_overflow_rejects(int col, string value) => Assert.Throws<AccountingImportException>(() => Rules(Change(col, value)));
     [Theory]
-    [InlineData(6, "Nearly2StudentCount", "1.0", 1)]
-    [InlineData(6, "Nearly2StudentCount", "(1,234)", -1234)]
-    [InlineData(6, "Nearly2StudentCount", "2147483647", 2147483647)]
-    [InlineData(9, "Nearly1StudentCount", "1.0", 1)]
-    [InlineData(9, "Nearly1StudentCount", "(1,234)", -1234)]
-    [InlineData(9, "Nearly1StudentCount", "2147483647", 2147483647)]
-    [InlineData(12, "CurrentStudentCount", "1.0", 1)]
-    [InlineData(12, "CurrentStudentCount", "(1,234)", -1234)]
-    [InlineData(12, "CurrentStudentCount", "2147483647", 2147483647)]
+    [InlineData(9, "Nearly2StudentCount", "1.0", 1)]
+    [InlineData(9, "Nearly2StudentCount", "(1,234)", -1234)]
+    [InlineData(9, "Nearly2StudentCount", "2147483647", 2147483647)]
+    [InlineData(6, "Nearly1StudentCount", "1.0", 1)]
+    [InlineData(6, "Nearly1StudentCount", "(1,234)", -1234)]
+    [InlineData(6, "Nearly1StudentCount", "2147483647", 2147483647)]
+    [InlineData(3, "CurrentStudentCount", "1.0", 1)]
+    [InlineData(3, "CurrentStudentCount", "(1,234)", -1234)]
+    [InlineData(3, "CurrentStudentCount", "2147483647", 2147483647)]
     public void Integer_fixed_styles_fraction_zero(int col, string field, string raw, int expected) => Assert.Equal(expected, Value(Assert.Single(Rules(Change(col, raw)).Rows), field));
     [Theory]
-    [InlineData(6, "1.5")]
-    [InlineData(6, "2147483648")]
-    [InlineData(6, "1e2")]
-    [InlineData(6, "")]
     [InlineData(9, "1.5")]
     [InlineData(9, "2147483648")]
     [InlineData(9, "1e2")]
     [InlineData(9, "")]
-    [InlineData(12, "1.5")]
-    [InlineData(12, "2147483648")]
-    [InlineData(12, "1e2")]
-    [InlineData(12, "")]
+    [InlineData(6, "1.5")]
+    [InlineData(6, "2147483648")]
+    [InlineData(6, "1e2")]
+    [InlineData(6, "")]
+    [InlineData(3, "1.5")]
+    [InlineData(3, "2147483648")]
+    [InlineData(3, "1e2")]
+    [InlineData(3, "")]
     public void Integer_fraction_overflow_blank_rejects(int col, string raw) => Assert.Throws<AccountingImportException>(() => Rules(Change(col, raw)));
     [Theory]
-    [InlineData(5, "Nearly2BookFee")]
-    [InlineData(6, "Nearly2StudentCount")]
-    [InlineData(7, "Nearly2StudentAvgFee")]
-    [InlineData(8, "Nearly1BookFee")]
-    [InlineData(9, "Nearly1StudentCount")]
-    [InlineData(10, "Nearly1StudentAvgFee")]
-    [InlineData(11, "CurrentBookFee")]
-    [InlineData(12, "CurrentStudentCount")]
-    [InlineData(13, "CurrentStudentAvgFee")]
-    [InlineData(14, "Nearly3BookFee")]
+    [InlineData(8, "Nearly2BookFee")]
+    [InlineData(9, "Nearly2StudentCount")]
+    [InlineData(10, "Nearly2StudentAvgFee")]
+    [InlineData(5, "Nearly1BookFee")]
+    [InlineData(6, "Nearly1StudentCount")]
+    [InlineData(7, "Nearly1StudentAvgFee")]
+    [InlineData(2, "CurrentBookFee")]
+    [InlineData(3, "CurrentStudentCount")]
+    [InlineData(4, "CurrentStudentAvgFee")]
+    [InlineData(11, "Nearly3BookFee")]
     public void Absent_numeric_defaults_zero(int col, string field)
     {
         var s = Source();
@@ -175,28 +176,28 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     }
 
     [Fact]
-    public void Unknown_dynamic_header_defaults_zero()
+    public void Unknown_fixed_header_rejected()
     {
         var s = Source();
         var h = s.Headers.ToDictionary();
-        h[11] = "113學年度購買圖書經費";
-        Assert.Equal(0, Assert.Single(Rules(s with { Headers = h }).Rows).CurrentBookFee);
+        h[2] = "unknown";
+        Assert.Throws<AccountingImportException>(() => new StatUniversityLibearyAvgFeeValidateStage(Context()).Execute(s with { Headers = h }));
     }
 
     [Fact]
     public void Source_averages_not_recomputed()
     {
-        var s = Change(14, "987");
+        var s = Change(11, "987");
         var r = Assert.Single(Rules(s).Rows);
         Assert.Equal(987, r.Nearly3BookFee);
         Assert.Equal(12, r.CurrentStudentAvgFee);
     }
 
     [Theory]
-    [InlineData(1)]
+    [InlineData(2)]
     [InlineData(5)]
     [InlineData(4)]
-    public void Metadata_or_numeric_before_YEAR_rejects(int col)
+    public void Semantic_numeric_before_YEAR_rejects(int col)
     {
         var s = Source();
         s = s with
@@ -228,16 +229,16 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     }
 
     [Fact]
-    public void Zero_YEAR_is_valid_distinct_from_missing() => Assert.Equal(0, Assert.Single(Rules(Source(year: "0")).Rows).Year);
+    public void Zero_YEAR_outside_profile_rejected() => Assert.Throws<AccountingImportException>(() => Rules(Source(year: "0")));
     [Fact]
     public void Duplicate_rows_and_each_YEAR_retained()
     {
         var s = Source();
         s = s with
         {
-            Rows = [s.Rows[0], Source(year: "113").Rows[0], s.Rows[0]]
+            Rows = [s.Rows[0], Source().Rows[0], s.Rows[0]]
         };
-        Assert.Equal(new[] { 114, 113, 114 }, Rules(s).Rows.Select(r => r.Year));
+        Assert.Equal(new[] { 114, 114, 114 }, Rules(s).Rows.Select(r => r.Year));
     }
 
     [Theory]
@@ -267,14 +268,14 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     }
 
     [Fact]
-    public void Blank_physical_tail_terminates()
+    public void Python_omitted_tail_preserves_missing_defaults()
     {
         var s = Source();
         s = s with
         {
             Rows = [s.Rows[0] with
             {
-                Cells = [new(0, "114"), new(3, "1"), new(9, "", true), new(11, "57")]
+                Cells = [new(0, "114"), new(1, "1")]
             }
 
             ]
@@ -313,78 +314,41 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
         Assert.All(t.Columns.Cast<DataColumn>(), c => Assert.Equal(c.DataType == typeof(decimal), c.AllowDBNull));
     }
 
-    private ImportRequest Workbook(string mode = "valid", string numeric = "12", string school = "1")
+    private static string Column(int zero)
+    {var value="";for(var n=zero+1;n>0;n/=26){n--;value=(char)('A'+n%26)+value;}return value;}
+    private ImportRequest Workbook(string mode = "valid", string numeric = "12", string school = "1", string? display = null)
     {
         Directory.CreateDirectory(dir);
-        var original = Path.Combine(dir, "統計處.xlsx");
-        using (var doc = SpreadsheetDocument.Create(original, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        string[] fields = Fields;
+        string[] flatHeaders = ["原始列號","原始列序",..fields,"存在欄位順序"];
+        string[] raw = ["114","公立","大學",school,"校",numeric,..Enumerable.Repeat("12",9)];
+        var selected = Enumerable.Range(0,Headers.Length).Where(i=>i==0 || i==3 || i>=5).ToArray();
+        var values = raw.ToArray(); values[5]=display??numeric;
+        string Target(int i)=>i==0?Fields[0]:i==3?Fields[1]:Fields[new[]{8,9,10,5,6,7,2,3,4,11}[i-5]];
+        string[] flat = ["2","0",..fields.Select(h=>values[selected.Single(i=>Target(i)==h)]),JsonSerializer.Serialize(selected.Select(Target))];
+        void Write(string path,string[] headers,string[] values,bool normalized)
         {
-            var b = doc.AddWorkbookPart();
-            b.Workbook = new Workbook();
-            var w = b.AddNewPart<WorksheetPart>();
-            var data = new SheetData();
-            w.Worksheet = new Worksheet(data);
-            string Col(int i)
-            {
-                var value = "";
-                for (i++; i > 0; i = (i - 1) / 26)
-                    value = (char)('A' + (i - 1) % 26) + value;
-                return value;
-            }
-
-            Cell C(int c, int r, string v) => new()
-            {
-                CellReference = $"{Col(c)}{r}",
-                DataType = CellValues.InlineString,
-                InlineString = new InlineString(new Text(v))
-            };
-            data.Append(new Row(Headers.Select((v, i) => C(i, 1, v))) { RowIndex = 1 });
-            var cells = new[]
-            {
-                "114",
-                "公立",
-                "大學",
-                school,
-                "校"
-            }.Concat(Enumerable.Repeat("12", 10)).Select((v, i) => C(i, 2, v)).ToArray();
-            cells[5] = new Cell
-            {
-                CellReference = "F2",
-                CellValue = new CellValue(numeric)
-            };
-            if (mode == "formula")
-                cells[5].CellFormula = new CellFormula("1+1");
-            if (mode == "format")
-            {
-                var st = b.AddNewPart<WorkbookStylesPart>();
-                st.Stylesheet = new Stylesheet(new CellFormats(new CellFormat { NumberFormatId = 14 }));
-                cells[5].StyleIndex = 0;
-            }
-
-            data.Append(new Row(cells) { RowIndex = 2 });
-            data.Append(new Row(new Cell { CellReference = "A3" }) { RowIndex = 3 });
-            data.Append(new Row(C(0, 4, "999")) { RowIndex = 4 });
-            if (mode == "merge")
-                w.Worksheet.Append(new MergeCells(new MergeCell { Reference = "A1:B1" }));
-            var second = b.AddNewPart<WorksheetPart>();
-            second.Worksheet = new Worksheet(new SheetData(new Row(C(0, 1, "WRONG")) { RowIndex = 1 }));
-            b.Workbook.Append(new Sheets(new Sheet { Id = b.GetIdOfPart(w), SheetId = 1, Name = "first" }, new Sheet { Id = b.GetIdOfPart(second), SheetId = 2, Name = "ignored" }));
+            using var doc=SpreadsheetDocument.Create(path,DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook);
+            var book=doc.AddWorkbookPart();book.Workbook=new Workbook();var sheet=book.AddNewPart<WorksheetPart>();var data=new SheetData();sheet.Worksheet=new Worksheet(data);
+            Cell C(int c,int r,string v)=>new(){CellReference=$"{Column(c)}{r}",DataType=CellValues.InlineString,InlineString=new InlineString(new Text(v))};
+            data.Append(new Row(headers.Select((v,i)=>C(i,1,v))){RowIndex=1});
+            var cells=values.Select((v,i)=>C(i,2,v)).ToArray();
+            if(normalized && mode is "numeric-output" or "format")cells[4]=new Cell{CellReference="E2",CellValue=new CellValue(numeric)};
+            if(normalized && mode=="formula")cells[4].CellFormula=new CellFormula("1+1");
+            data.Append(new Row(cells){RowIndex=2});
+            if(normalized && mode=="merge")sheet.Worksheet.Append(new MergeCells(new MergeCell{Reference="A1:B1"}));
+            book.Workbook.Append(new Sheets(new Sheet{Id=book.GetIdOfPart(sheet),SheetId=1,Name="data"}));
         }
-
-        var copy = Path.Combine(dir, "copy.xlsx");
-        File.Copy(original, copy);
-        string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
-        var manifest = Path.Combine(dir, "manifest.json");
-        File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.stat-university-libeary-avg-fee.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = mode == "path" ? original : copy, outputSha256 = Hash(copy) }));
-        if (mode == "hash")
-            File.AppendAllText(copy, "bad");
-        if (mode == "symlink")
-        {
-            File.Delete(copy);
-            File.CreateSymbolicLink(copy, original);
-        }
-
-        return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
+        var original=Path.Combine(dir,"統計處.xlsx");var copy=Path.Combine(dir,"normalized.xlsx");Write(original,Headers,raw,false);Write(copy,flatHeaders,flat,true);
+        string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+        var policy=new{columns=selected.Select(i=>new{sourceColumn=i+1,targetHeader=Target(i)}),sourceRowHeader="原始列號",sourceRowOrdinalHeader="原始列序",rowInventoryPolicy="physical-rows",presenceHeader="存在欄位順序",formulaPolicy="reject",mergedPolicy="reject",blankRowPolicy="stop-and-report-remainder",blankTailPolicy="stop-when-blank-column-index-exceeds-physical-cell-count",numericFormats=new Dictionary<string,string>{{"0","finite-int32-integer"}}};
+        var mapping=new{id="school-stat-university-libeary-avg-fee-stat-114",sheetName="data",sourceHeaders=new[]{Headers},headers=flatHeaders,physicalProjection=policy};
+        var config=Path.Combine(dir,"config.json");File.WriteAllText(config,JsonSerializer.Serialize(new{schema="ipweb.school.normalization-config.v1",mappings=new[]{mapping}}));
+        var ledger=new{sourceRow=2,sourceRowOrdinal=0,sourceValues=raw,sourceCells=Headers.Select((h,i)=>new{coordinate=$"{Column(i)}2",column=i+1,rawValue=raw[i],value=values[i],physicalBlank=false,numberFormatId=0,type="inlineStr"}).ToArray(),outputs=selected.Select(i=>new{outputRow=2,targetHeader=Target(i),sourceCoordinate=$"{Column(i)}2",value=values[i]}).ToArray(),omittedCells=new[]{new{coordinate="B2",reason="not-selected-column"},new{coordinate="C2",reason="not-selected-column"},new{coordinate="E2",reason="not-selected-column"}}};
+        var manifest=Path.Combine(dir,"manifest.json");File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.normalized-sheet.v1",normalizationMode="physicalProjection",sourcePath=original,sourceSha256=Hash(original),sourceSheet="data",configPath=config,configSha256=Hash(config),configId=mapping.id,configMapping=mapping,outputPath=mode=="path"?original:copy,outputSha256=Hash(copy),outputSheet="data",headers=flatHeaders,dataRowCount=1,sourceRowCount=1,sourceLastRowNumber=2,sourcePhysicalRowNumbers=new[]{1,2},sourceRowLedger=new[]{ledger},excludedRows=Array.Empty<object>()}));
+        if(mode=="hash")File.AppendAllText(copy,"bad");
+        if(mode=="symlink"){File.Delete(copy);File.CreateSymbolicLink(copy,original);}
+        return new(copy,null,true,"json",manifest,ReportPersistenceTarget.Json,Path.Combine(dir,"out.json"));
     }
 
     private StatUniversityLibearyAvgFeeReadSourceStage Reader(ImportRequest q, IStatUniversityLibearyQueryService? u = null, Func<DateTime>? clock = null) => new(u ?? Substitute.For<IStatUniversityLibearyQueryService>(), clock ?? (() => new(2026, 10, 5, 12, 0, 0)), new(q));
@@ -403,7 +367,7 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     }
 
     [Fact]
-    public void First_sheet_and_physical_blank_terminate()
+    public void Bound_fixed_sheet_with_preprocessed_rows()
     {
         var q = Workbook();
         var s = Reader(q).Execute(q);
@@ -449,19 +413,19 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     [InlineData("12.000", "12")]
     [InlineData("2147483647", "2147483647")]
     [InlineData("-2147483648", "-2147483648")]
-    public void Numeric_General_Int32_display(string raw, string expected)
+    public void Read_Python_Int32_display_text(string raw, string expected)
     {
-        var q = Workbook(numeric: raw);
-        Assert.Equal(expected, Assert.Single(Reader(q).Execute(q).Rows).Cells.Single(c => c.Column == 5).Value);
+        var q = Workbook(numeric: raw, display: expected);
+        Assert.Equal(expected, Assert.Single(Reader(q).Execute(q).Rows).Cells.Single(c => c.Column == 8).Value);
     }
 
     [Theory]
     [InlineData("12.1")]
     [InlineData("2147483648")]
     [InlineData("-2147483649")]
-    public void Numeric_unreviewed_precision_rejected(string raw)
+    public void Numeric_cells_in_fixed_text_rejected(string raw)
     {
-        var q = Workbook(numeric: raw);
+        var q = Workbook(mode: "numeric-output", numeric: raw);
         Assert.Throws<AccountingImportException>(() => Reader(q).Execute(q));
     }
 

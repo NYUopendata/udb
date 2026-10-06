@@ -1,7 +1,11 @@
 # 校6圖書館平均經費
 
-契約：[0.1.0](../../../contracts/school-stat-university-libeary-avg-fee.contract.yaml)。指定114原件147列，逐列YEAR動態－2／－3／－4映射，source supplied averages不重算。7decimal費用AwayFromZero0、3int學生數；缺numeric預設0，present blank拒絕。
+契約：[0.2.0](../../../contracts/school-stat-university-libeary-avg-fee.contract.yaml)。核准114原件147列，使用共用JSON mapping→Python physicalProjection→固定15欄CLI；[本批驗收](physical-projection/README.md)。
 
-入口：`stat-university-libeary-avg-fee import --file <byte-copy.xlsx> --manifest <manifest.json> --target json --output <new.json>`。normalizer為`src/cli/tools/excel/normalize_stat_university_libeary_avg_fee.py <source> <output> <manifest>`。JSON唯讀reference且零DB寫入；MSSQL explicit Test target atomic append。
+前處理：`python src/cli/tools/excel/normalize_excel.py --source <原件.xlsx> --config src/cli/config/school-normalization.headers.json --out <輸出目錄>`。
 
-[A](gate-a-review.md)、[RED](behavior-red.md)、[Expected](expected-graph.json)、[Observed](observed-graph.json)、[D](gate-d-plan.md)、[驗收](acceptance-2026-10-05.md)、[封存](evidence/manifest.json)。identity離線overlay與synthetic references不能當正式schema/reference驗證。
+匯入：`stat-university-libeary-avg-fee import --file <normalized.xlsx> --manifest <manifest.json> --target json --output <new.json>`。manifest/config/source/output皆須綁定，無raw或byte-copy fallback。
+
+JSON明列112→CURRENT、111→NEARLY_1、110→NEARLY_2，CLI不解析動態年度欄名。來源年度114為核准profile不變條件。費用AwayFromZero0及numeric18,0、學生數Int32、缺numeric預設0、明空拒絕與source supplied averages不重算皆保留。
+
+舊[A](gate-a-review.md)、[RED](behavior-red.md)、[驗收](acceptance-2026-10-05.md)與copy工具僅歷史證據。identity離線overlay及synthetic reference不代表正式驗證；正式零連線。

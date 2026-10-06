@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Independent original Excel openpyxl reread and preread values; explicit 112/111/110 mapping; no normalization/oracle imported",
+  "sourceSha256": "0b5dda57e20dbb29efed93f02ab89a28a44c55eecd81345983c47b8c902a3d2f",
+  "sourceRows": 147,
+  "targetRows": 147,
+  "all18BusinessFieldsAndOrderEqual": true,
+  "sourceNumericSums": {
+    "CURRENT_BOOK_FEE": 3532721897,
+    "CURRENT_STUDENT_COUNT": 1089622,
+    "CURRENT_STUDENT_AVG_FEE": 518653,
+    "NEARLY_1_BOOK_FEE": 3453369472,
+    "NEARLY_1_STUDENT_COUNT": 1130502,
+    "NEARLY_1_STUDENT_AVG_FEE": 508363,
+    "NEARLY_2_BOOK_FEE": 3377667812,
+    "NEARLY_2_STUDENT_COUNT": 1171500,
+    "NEARLY_2_STUDENT_AVG_FEE": 585353,
+    "NEARLY_3_BOOK_FEE": 3454586390
+  },
+  "twoSQLRoundsAndRetry": true,
+  "trueFailureRollback": true,
+  "initialRows": 442,
+  "finalRows": 883,
+  "existingRowsUnchanged": true,
+  "allArtifactHashesVerified": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_VERIFIED"
+}
