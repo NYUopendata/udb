@@ -97,8 +97,9 @@ delivery:
 shared_normalization_amendment:
   authority: user_Python_JSON_fixed_CLI_root_approved_2026_10_06
   fixed_columns: [原始列號, 原始列序, 學年度, 學校代碼, 人數, 存在欄位順序]
-  profiles: two_same_basename_explicit_config_selection_not_heuristic_auto_detection
-  configs: {year113: school-normalization.headers.json, year114mixed: school-board-relatives-114-normalization.headers.json}
+  profiles: two_same_basename_explicit_mapping_id_selection_not_heuristic_auto_detection
+  config: school-normalization.headers.json
+  mapping_ids: {year113: school-member-of-the-board-relatives-by-blood-hedb-113, year114mixed: school-member-of-the-board-relatives-by-blood-mixed-114}
   numeric113: {0: finite-int32-integer}
   numeric114: {0: finite-int32-integer, 3: integer-grouped}
   numeric_scope: finite_signed_Int32_only_reject_fraction_overflow_nonfinite_unapproved_format_no_claim_all_legacy_double_G15_formats

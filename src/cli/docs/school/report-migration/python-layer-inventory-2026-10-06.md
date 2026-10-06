@@ -23,12 +23,12 @@
 | 校8 | 共用JSON宣告5行表頭／merge、有限原XML lexeme，固定20欄與全原格ledger | 有，166原列獨立對帳通過 | `config/school-normalization.headers.json` 的 `school-stat-accommodation-status-all-114` |
 | 校9 | 共用JSON固定20欄、必填manifest，移除住宿最後raw入口 | 有，163原列獨立對帳通過 | `config/school-normalization.headers.json` 的 `school-stat-accommodation-status-freshmen-114` |
 | 校10 | 共用JSON固定14欄、constant/absent與原格ledger，A profile必填manifest | 有，兩A原件140列／280target獨立驗收 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校11 | 共用JSON固定14欄；全7329技專細節保原值，由CLI篩A及學校grain加總 | 有，兩non-A原件7703列／1420target獨立驗收 | `config/school-assistances-non-a-normalization.headers.json`；`tools/excel/normalize_excel.py` |
+| 校11 | 共用JSON固定14欄；全7329技專細節保原值，由CLI篩A及學校grain加總 | 有，兩non-A原件7703列／1420target獨立驗收 | `config/school-normalization.headers.json`（技專指定 non-A mapping ID）；`tools/excel/normalize_excel.py` |
 | 校12 | 共用JSON固定12欄、Int32 General格式整理、全原列格ledger／presence；五類kind與混期留CLI | 有，兩原件290列／1450target獨立驗收 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校13 | 共用JSON固定13文字欄、禁止numeric資料格、全原列格ledger；日期及角色篩選留CLI | 有，兩原件1350列／1312target及38排除独立對帳 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校14 | 共用JSON固定10文字欄、PURCHASE2缺欄與空格區分、完整原6/7欄報告projection；HTTP與業務留CLI | 有，147原列／441URL與受控HTTP/報告已驗 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校15 | 共用JSON固定17欄、全原列原格與缺欄追溯；原字不改，技專教師0與reference保CLI | 有，436原列／5625原格已驗，SQL兩字投影明示 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校16 | 共用JSON固定6欄、兩同名來源明示config、原格not-selected保全；格式3數值千分位、字串不改 | 有，103原列／630原格已驗 | `config/school-normalization.headers.json`；`config/school-board-relatives-114-normalization.headers.json`；`tools/excel/normalize_excel.py` |
+| 校16 | 共用JSON固定6欄、兩同名來源明示mapping ID、原格not-selected保全；格式3數值千分位、字串不改 | 有，103原列／630原格已驗 | `config/school-normalization.headers.json`（113／114指定各自mapping ID）；`tools/excel/normalize_excel.py` |
 | 校17 | 共用JSON固定9欄必要manifest，746原資料列及13754全原格ledger，兩問題列及類別排除明示 | 有，7profiles原件到JSON與雙SQL表已驗；596保留／150排除 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 
 ## 限制與後續

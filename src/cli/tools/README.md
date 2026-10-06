@@ -2,7 +2,7 @@
 
 ## 責任與目錄
 
-- `excel/`：原始 Excel 讀取與正規化。`normalize_excel.py` 共用引擎與校1-2專屬 byte-copy adapter `normalize_moe_tuition_fee_standard.py`、校2 `normalize_compulsory_course_credits.py`、校3 `normalize_graduate_credit_structure.py`、校4 `normalize_moe_lecture_info.py`；不依賴驗收工具。
+- `excel/`：原始 Excel 讀取與正規化，唯一執行入口為 `normalize_excel.py`，使用 `workbook_normalization/` 共用引擎；不依賴驗收工具。
 - `acceptance/`：`verify_*_mssql_acceptance.py`、`bootstrap_acceptance_db.py`、`snapshot_student_references.py` 與 `acceptance_db/`。負責獨立比對、驗收資料庫 SQL 建置及正式對照資料的唯讀快照；不依賴正規化實作。
 - `render_report_migration.py`：表冊遷移進度投影，不屬於 Excel 前處理或驗收。
 
@@ -12,15 +12,33 @@
 
 `excel/workbook_normalization/` 是共用的工作簿正規化引擎，不隸屬單一業務領域。公開入口只有 `main`；共用讀取及轉換邏輯只有一份。
 
-`normalize_excel.py` 依 `--config` JSON 的 `schema` 選擇契約，目前支援 `ipweb.accounting.normalization-config.v1` 與 `ipweb.student.normalization-config.v1`，保留兩者既有產物 schema。未知、缺少或格式錯誤的 schema 必須拒絕，不推測領域、不輸出產物。表冊格式由 JSON mappings 描述；特殊轉換由共用引擎實作並由設定明確啟用。
+`normalize_excel.py` 依 `--config` JSON 的 `schema` 選擇契約，目前支援 `ipweb.accounting.normalization-config.v1`、`ipweb.student.normalization-config.v1` 與 `ipweb.school.normalization-config.v1`，保留各領域產物 schema。未知、缺少或格式錯誤的 schema 必須拒絕，不推測領域、不輸出產物。表冊格式由 JSON mappings 描述；特殊轉換由共用引擎實作並由設定明確啟用。
 
-## 校1-2 實體儲存格保真
+## 校務設定選擇
 
-平面來源直接使用 `python3 src/cli/tools/excel/normalize_moe_tuition_fee_standard.py source.xlsx output.xlsx manifest.json`。此 adapter 不經矩陣補空，保留技專來源缺席與實體空白儲存格的差異；output/manifest 必須是新路徑，原件唯讀。匯入時由專屬 CLI 核對 byte-copy 與雙 SHA。
+18項校務表冊的已核准來源均使用共用入口，平面來源亦須經 JSON mapping。來源原格、缺格與明確空格的追溯依各表契約與 manifest 保留。
 
-校2使用 `python3 src/cli/tools/excel/normalize_compulsory_course_credits.py source.xlsx output.xlsx manifest.json`，維持相同實體儲存格保真方式；來源契約與欄位規則見 `../docs/contracts/school-compulsory-course-credits.contract.yaml`。
+校務統一使用 `src/cli/config/school-normalization.headers.json`，含全部39個來源 mapping。
 
-校3使用 `python3 src/cli/tools/excel/normalize_graduate_credit_structure.py source.xlsx output.xlsx manifest.json`，契約為 `../docs/contracts/school-graduate-credit-structure.contract.yaml`；隔離YEAR overlay不等同正式schema。
+`--mapping-id` 為可選參數，適用所有領域：
+
+- 未指定時依檔名匹配；不同工作表可一起處理，例如校8／校9。
+- 同一工作表命中多個 mapping，或同一非空 `exclusiveGroup` 命中多個 mapping，視為歧義；在產出任何檔案前拒絕並列出候選 ID。不得以工作表存在與否或資料值猜選規格。
+- 指定時只執行該 ID，仍須通過檔名、工作表與原有格式驗證。未知 ID、檔名不符與重複 ID 明確拒絕。
+- `exclusiveGroup` 是可選的宣告式互斥群組；不同工作表若屬於不同來源版本，應以相同群組表達，並非可同時執行的多表 mapping。
+
+| 同名來源 | `--mapping-id` |
+| --- | --- |
+| 校10技專 A | `school-sird-assistances-technical-a-113-1` |
+| 校11技專 non-A | `school-sird-assistances-technical-non-a-113-1` |
+| 校16的113高教 | `school-member-of-the-board-relatives-by-blood-hedb-113` |
+| 校16的114 mixed | `school-member-of-the-board-relatives-by-blood-mixed-114` |
+
+校11高教來源可自動匹配，也可指定 `school-sird-assistances-higher-non-a-113-1`。未驗年度或來源格式不推定支援。合併設定後須重新產生 manifest，舊收據與 config 雜湊仍代表原驗收版本。
+
+校3的隔離 YEAR overlay 不等同正式 RPT_MST_KEY 相容性驗收；目前狀態與各表限制見[校務清單](../docs/school/report-migration/school-migration-checklist.md)。
+
+舊校務專用 `normalize_*.py`、其專用測試及 `school_sird_assistances_correction_acceptance.py` 已退出現行工具集。歷史證據保留原路徑與雜湊；重現舊流程須使用相應證據的 Git 版本，刪除前完整工具集可追溯至 `6dc52e45825746dda091c4c28c6c060f409deaed`。舊 manifest 不能只替換腳本名稱後交給現行 CLI。校10／11現行驗收入口見[校10](../docs/school/report-migration/sird-assistances-for-student/school10-normalization/README.md)與[校11](../docs/school/report-migration/sird-assistances-for-student/school11-normalization/README.md)。
 
 ## 執行入口
 

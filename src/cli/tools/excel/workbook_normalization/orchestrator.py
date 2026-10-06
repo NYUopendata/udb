@@ -58,6 +58,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--source", required=True, help="Source .xlsx path.")
     parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
+    parser.add_argument("--mapping-id", help="Optional exact mapping ID; required only when matching mappings are ambiguous.")
     args = parser.parse_args(argv)
 
     source = Path(args.source).expanduser().resolve()
@@ -78,9 +79,14 @@ def main(argv: list[str]) -> int:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 2
 
-    out_dir.mkdir(parents=True, exist_ok=True)
     source_hash_before = sha256_file(source)
-    matching_rules = find_matching_rules(config, source.name)
+    try:
+        matching_rules = find_matching_rules(config, source.name, args.mapping_id)
+    except NormalizationError as exc:
+        batch = create_batch_result(source, source_hash_before, [],
+                                    [failure_item(args.mapping_id, None, exc.code, exc.message)], profile)
+        print(json.dumps(batch, ensure_ascii=False))
+        return 2
     if not matching_rules:
         batch = create_batch_result(
             source,
@@ -99,6 +105,7 @@ def main(argv: list[str]) -> int:
         print(json.dumps(batch, ensure_ascii=False))
         return 2
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     succeeded: list[dict] = []
     failed: list[dict] = []
     for rule in matching_rules:

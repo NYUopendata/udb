@@ -9,13 +9,13 @@
 
 原件SHA與固定欄名見上層source-facts；expected直接獨立讀原Excel，無normalized-output反推。`source-reconciliation.json`逐原列保完整原值、排除原因或target group及男女輸出ordinal；系所／學制／經費總和在physical ledger保全且明示not-selected-column。Python不做業務alias、filter或加總，學期1以JSON constant及逐列derived原因記錄。
 
-正式前處理命令使用共用工具並明示non-A設定：
+現行前處理使用統一校務設定；下例為技專 non-A，高教可省略 mapping ID 或指定 `school-sird-assistances-higher-non-a-113-1`：
 
 ```sh
-python3 src/cli/tools/excel/normalize_excel.py --source '<原始Excel>' --config src/cli/config/school-assistances-non-a-normalization.headers.json --out '<新產物目錄>'
+python3 src/cli/tools/excel/normalize_excel.py --source '<原始Excel>' --config src/cli/config/school-normalization.headers.json --mapping-id school-sird-assistances-technical-non-a-113-1 --out '<新產物目錄>'
 ```
 
-兩技職來源檔名相同而工作表不同，因此校10保原school config，校11獨立JSON config；不猜表、不忽略SheetNotFound。初次合併config所致batch exit3及原產物完整保留於normalization-preliminary，config-relocation.json綁調整雜湊。新增config最初誤放reportName至mapping頂層被schema測試拒絕，修為既有output.reportName後通過；失敗log保留。舊專用normalize_sird_assistances_for_student.py僅供歷史證據，新CLI不接受其v2manifest。
+歷史驗收時，兩技職來源檔名相同而工作表不同，因此校10保原school config，校11獨立JSON config；不猜表、不忽略SheetNotFound。初次合併config所致batch exit3及原產物完整保留於normalization-preliminary，config-relocation.json綁調整雜湊。新增config最初誤放reportName至mapping頂層被schema測試拒絕，修為既有output.reportName後通過；失敗log保留。舊專用normalize_sird_assistances_for_student.py僅供歷史證據，新CLI不接受其v2manifest。
 
 28個新C#實際assertion RED、2既有profile guard控制PASS，root gate後fill；原School11測試未修改，30案全GREEN。Python無新增runtime能力，13既有constant案例為控制。全solution build/test：3261 PASS＋1既有NotExecuted；Python652 PASS＋28subtests，含3原件loss控制與獨立config schema。fresh Roslyn33 types／7bindings／763 calls／errors=[]；runtime與assembly SHA fail-fast在SQL之前執行。
 

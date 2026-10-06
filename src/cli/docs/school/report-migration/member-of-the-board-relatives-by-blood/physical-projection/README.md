@@ -1,6 +1,6 @@
 # 校16固定格式與原件驗收
 
-核准113高教43列與114mixed60列，原始表均「工作表1」、同basename六欄。113明示使用 `school-normalization.headers.json`，114使用 `school-board-relatives-114-normalization.headers.json`；不猜路徑年度或學校類別。
+核准113高教43列與114mixed60列，原始表均「工作表1」、同basename六欄。現行統一使用 `school-normalization.headers.json`，113指定 `--mapping-id school-member-of-the-board-relatives-by-blood-hedb-113`，114指定 `--mapping-id school-member-of-the-board-relatives-by-blood-mixed-114`；不猜路徑年度或學校類別。
 
 共用Python＋JSON產固定6欄：原始列號、原始列序、學年度、學校代碼、人數、存在欄位順序。設立別、學校類別、學校名稱全原文與實體格留not-selected ledger。103原列／630原格（含header）獨立核對，year／lookup／Count.TryParse／filter原順序仍由CLI處理，MOE固定；缺人數與TryParse失敗維持0，不補來源0。
 
@@ -15,7 +15,7 @@
 [交付receipt](completion-receipt.json) · [封存索引](evidence-archive.json) · [原件驗收runner](reproduce/run_acceptance.py) · [root獨立review](reproduce/root_original_review.py)
 
 ```sh
-python3 src/cli/tools/excel/normalize_excel.py --source "$SOURCE_XLSX" --config "$EXPLICIT_PROFILE_CONFIG" --out "$NORMALIZED_OUTPUT"
+python3 src/cli/tools/excel/normalize_excel.py --source "$SOURCE_XLSX" --config src/cli/config/school-normalization.headers.json --mapping-id "$MAPPING_ID" --out "$NORMALIZED_OUTPUT"
 dotnet IPWeb.AccountingImport.Cli.dll member-of-the-board-relatives-by-blood import --file "$NORMALIZED_XLSX" --manifest "$NORMALIZED_MANIFEST" --target json --output "$OUTPUT_JSON" --format json
 ```
 

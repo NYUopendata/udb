@@ -1,6 +1,6 @@
 # SIRD 學生助學措施匯入
 
-現行契約0.6：校10兩A與校11兩non-A均使用共用 `normalize_excel.py`＋JSON mapping→固定14文字欄→CLI。所有target須SourceProfile及shared manifest/config/source/output雜湊、完整原格ledger；v2與原表heuristic／fallback全部停止接受。校10用 `school-normalization.headers.json`，校11用 `school-assistances-non-a-normalization.headers.json` 明示來源，避免技職司A與技專資料庫non-A原檔同名而工作表不同的規格衝突。
+現行契約0.6：校10兩A與校11兩non-A均使用共用 `normalize_excel.py`＋JSON mapping→固定14文字欄→CLI。所有target須SourceProfile及shared manifest/config/source/output雜湊、完整原格ledger；v2與原表heuristic／fallback全部停止接受。校10／校11統一使用 `school-normalization.headers.json`；同名技專來源以可選 `--mapping-id` 明示 A 或 non-A mapping，未指定且同時命中互斥規格時拒絕。高教來源仍可自動匹配。
 
 校11高教工作表1的374列→748筆；技專工作表2的7329原列中1876筆A由CLI排除，其餘5453筆按校、年度學期、來源及措施類別聚合336組→672筆。Python只映射表頭，不做alias／filter／aggregate。系所、學制及來源經費總和雖未映入DB，仍保留全部原值及not-selected-column原因；驗收對帳逐原列記排除理由或group與男女輸出序號。SourceRowCount使用全部原列，不以保留列或聚合組數取代。
 

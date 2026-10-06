@@ -49,6 +49,7 @@ class NormalizationRule:
     projection: dict | None = None
     unpivot: dict | None = None
     physical_projection: dict | None = None
+    exclusive_group: str | None = None
 
 
 @dataclass(frozen=True)

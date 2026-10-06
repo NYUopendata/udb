@@ -526,6 +526,12 @@
                 }
               }
             ]
+          },
+          "exclusiveGroup": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Mappings in the same group are mutually exclusive source variants; multiple filename matches require --mapping-id."
           }
         },
         "additionalProperties": false,
