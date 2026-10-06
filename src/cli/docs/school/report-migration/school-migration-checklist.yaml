@@ -680,6 +680,7 @@ slices:
       old_database_unchanged: 1701_rows_SEQ1701_identity4911
       formal_connection: NONE
   - report_code: school_11
+    submission_commit: a32c46fe35c1699d58560752e47ee3cee25cb32b
     preceding_submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
     historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
@@ -707,7 +708,7 @@ slices:
     source_profiles: [higher-non-a, technical-non-a]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: sird-assistances-for-student/school11-normalization/completion-receipt.json
       original_rows: 7703

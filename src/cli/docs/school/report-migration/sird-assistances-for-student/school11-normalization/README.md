@@ -24,3 +24,5 @@ python3 src/cli/tools/excel/normalize_excel.py --source '<原始Excel>' --config
 另一歷史correction庫維持1701列／SEQ1701／identity4911，一次readonly完整state比較相等；不重設、不作無關reference查詢。正式DB零連線；schema僅與既有唯讀正式快照比對，reference仍是模擬。其他年度未驗。
 
 證據包括acceptance-receipt.json、completion-receipt.json、expected/observed graph與evidence-archive.json。封存保RED source快照、完整log/TRX/XML、兩原件manifest/report、JSON/SQL全state、原列對帳、DB seed核准與root獨立原件review；不含settings／憑證。reproduce/run_after_gate.py先核architecture及runtime/assembly SHA，再啟動驗收。正式部署不在本批範圍。
+
+實作已提交 `a32c46fe35c1699d58560752e47ee3cee25cb32b`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。

@@ -4,7 +4,7 @@
 
 校1-1、校1-2、校2、校4至校11已完成核准離線profiles，合計11完成／7待補齊。校11兩non-A共7703原列→1420target，技專1876 A排除與5453細節→336組逐原列保原值/原因/group/男女輸出序號。四profile均shared Python固定14，v2與raw reader移除；校11以獨立JSON config明示同名異來源。原件JSON／CHECK rollback→retry→duplicate拒絕，mixed rollback與A-only no-op全PASS。沿用隔離庫281→1701、SEQ1701、identity4263，既有A列不變；僅核准新增6模擬校refs，舊correction庫完整1701/1701/4911不變。3261.NET PASS＋1既有未執行、Python652＋28subtests、Roslyn33/7/763 errors=[]，架構與SHA gate先於SQL。[校11證據](sird-assistances-for-student/school11-normalization/README.md)。
 
-本批待root覆核提交，提交後下一項校12。正式資料庫零連線，shape用既有唯讀快照、reference模擬；校3正式Issue327仍pending、維持舊匯入。
+本批已覆核並提交 `a32c46fe35c1699d58560752e47ee3cee25cb32b`；下一項校12。正式資料庫零連線，shape用既有唯讀快照、reference模擬；校3正式Issue327仍pending、維持舊匯入。
 
 ## 歷史紀錄
 
