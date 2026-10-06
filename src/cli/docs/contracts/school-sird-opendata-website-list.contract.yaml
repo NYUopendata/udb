@@ -1,7 +1,7 @@
 schema: ipweb.contract.v1
 id: school.sird_opendata_website_list.import
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   status: approved_gate_a_for_expected_lock
   date: 2026-10-06
 source:
@@ -26,7 +26,7 @@ pipeline:
     ShapeTarget: Pure_strict_year_conversion_after_all_lookups_preserve_expanded_order
     PrepareWrite: Pure_twelve_plan_fields_local_preview_sequence_defaults_diagnostics
     Commit: Effect_JSON_or_guarded_SQL_allocate_materialize_per_output_row_clock_one_bulk_commit
-    ProjectResult: Pure_counts_stage_traces_and_nonblocking_diagnostics
+    ProjectResult: Effect_export_problem_workbook_and_project_independent_import_report_status
 behavior:
   required_headers: [學年度, 學校代碼, 學校名稱, 課程資訊公開網址, 採購案件公告網址, 學校資訊公開網址]
   optional_header: 採購案件公告網址2
@@ -47,12 +47,34 @@ behavior:
   repeat: append_every_expanded_row_no_dedup_update_or_source_merge
   diagnostics: separate_outcome_Diagnostics_not_error_Issues
   network_sidecar:
-    scope: DEFERRED_not_UI_equivalence
-    reason: approved_data_import_scope_preserves_originals_readonly
-    external_HTTP: NOT_RUN_no_requests
-    original_adjacent_problem_xlsx: NOT_WRITTEN_never_overwrite_existing
-    visible_outcome: exactly_one_URL_ACCESSIBILITY_NOT_EVALUATED_nonblocking_diagnostic_per_valid_workbook
-    checklist: explicit_deferred_scope_not_full_UI_equivalence
+    scope: HTTP_checks_and_new_report_enabled_by_default
+    options: dedicated_SirdOpenDataWebsiteListReportOptions_not_shared_ImportRequest
+    report_output: explicit_report_output_or_normalized_stem_dot_url_report_dot_xlsx
+    skip_url_checks: explicit_offline_NotEvaluated_per_URL_never_claim_accessibility
+    checker: injected_ISirdOpenDataWebsiteListUrlChecker_in_ApplyBusinessRules
+    http: GET_response_headers_only_follow_redirects_max10_hops_3second_whole_request_timeout_max10_concurrent
+    order: preserve_source_row_and_physical_URL_column_order_after_parallel_checks
+    request_url: Trim_raw_cell_without_repair_only_absolute_HTTP_HTTPS
+    results: [Success, HttpError, Timeout, DnsError, TlsError, ConnectionError, InvalidUrl, Blank, OptionalBlank, NotEvaluated]
+    classification: HTTP_2xx_success_non2xx_HttpError_typed_NameResolutionError_DnsError_typed_SecureConnectionError_TlsError_other_ConnectionError_no_guess
+    blank: required_Blank_is_problem_optional_PURCHASE2_OptionalBlank_is_not_problem_no_network
+    problems: all_except_Success_OptionalBlank_NotEvaluated
+    persistence: all_original_expanded_rows_still_commit_network_problems_are_diagnostics_not_validation_issues
+    report_context: preserve_original_source_headers_cells_untrimmed_and_all_URL_check_details_through_pure_stages
+    details: [sourceRowNumber, year, schoolId, schoolName, field, category, rawUrl, requestUrl, result, httpStatus, reason, finalUrl, checkedAtUtc, durationMilliseconds]
+    workbook:
+      exporter: injected_ISirdOpenDataWebsiteListReportExporter_called_only_after_commit_in_ProjectResult
+      sheets: [問題資料, 網址檢查明細]
+      problem_rows: one_per_source_row_with_problem_preserve_all_original_headers_and_values_plus_來源列號_問題數_問題摘要
+      detail_rows: every_URL_including_success_optional_blank_and_explicit_skipped
+      source_values: literal_text_cells_including_equals_plus_minus_at_prefix_no_formulas_no_hyperlink_relationships
+      no_problems: problem_sheet_headers_only_detail_sheet_all_checks
+      path_safety: fully_qualified_new_xlsx_no_existing_file_symlink_ancestor_or_collision_with_original_normalized_manifest_JSON_artifact
+      preflight: predictable_path_conflicts_reject_in_ReadSource_before_HTTP_and_commit_recheck_CreateNew_at_export
+      failure: ReportResult_Success_false_error_reason_path_import_Success_true_Persistence_preserved_nonblocking_ReportExportFailed_diagnostic_do_not_retry_import
+      success: ReportResult_Success_true_full_artifact_path_problem_row_count_URL_count
+    cli_exit: import_failure_2_usage_64_import_success_0_even_report_failure_report_status_explicit
+
 persistence:
   table: SIRD_OPENDATA_WEBSITE_LIST
   ddl_ref: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_OPENDATA_WEBSITE_LIST.md
@@ -81,14 +103,20 @@ approved_differences:
   - Nonidentity offline target uses global hexkey-minus-one RPT_SEQ; not claimed equivalent to legacy batch autoincrement or verified formal identity.
   - Sequence and bulk are in one transaction rather than separate legacy sequence persistence.
   - Structured errors and separate nonblocking diagnostics replace swallowed exceptions and console-only messages.
-  - External URL accessibility and adjacent problem xlsx are deferred and explicitly visible; no full UI equivalence claim.
+  - URL checks use structured causes and full-row two-sheet report after commit; original adjacent files remain untouched. Report failure does not reverse or mislabel committed import.
 acceptance:
   references: synthetic_unfiltered147school_union_only_no_report_master_dependency
-  required: [original_NPOI_allcells_to_bytecopy_JSON12_SQL13_every_field, source_school_year_category_counts, two_rounds_each_profile_noreset, late_real_CHECK_each_profile_rollback_retry, per_output_row_clock, global_business_key_and_RPT_SEQ, schema_PK_refs_sentinel_pins_before_after, deferred_network_diagnostic_and_original_no_writes]
+  required: [original_NPOI_allcells_to_bytecopy_JSON12_SQL13_every_field, source_school_year_category_counts, two_rounds_each_profile_noreset, late_real_CHECK_each_profile_rollback_retry, per_output_row_clock, global_business_key_and_RPT_SEQ, schema_PK_refs_sentinel_pins_before_after, controlled_localhost_HTTP_report_allcells_and_original_no_writes]
   formal_schema: NOT_VERIFIED
   formal_references: NOT_RUN
-  excluded: [earlier_deliveries, existing_problem_xlsx, HTTP_accessibility_and_problem_xlsx_generation, production_connection, deployment, push]
+  excluded: [earlier_deliveries, existing_problem_xlsx, production_connection, deployment, push]
 delivery:
   command: sird-opendata-website-list_import_file_manifest_target_output
   normalizer: src/cli/tools/excel/normalize_sird_opendata_website_list.py
   evidence: ../school/report-migration/sird-opendata-website-list/
+
+http_report_acceptance:
+  source_scope: existing_HEDB74_TVEDB73_441_URL_rows_preserve_SQL_mapping
+  required: [controlled_localhost_2xx_404_403_redirect_timeout_connection_failure, injected_typed_DNS_TLS_general_failures, concurrency_limit_and_order, raw_cells_fullrow_and_all_URL_report_readback, no_problem_headers, report_failure_after_commit, preflight_collision_and_symlink, create_new_race, literal_formula_like_text, explicit_skip_no_network, source_SHA_preservation, existing_SQL_append_and_rollback_regression]
+  external147school_HTTP: NOT_RUN_non_deterministic_live_availability_excluded
+  formal_schema_and_references: NOT_VERIFIED_unchanged

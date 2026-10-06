@@ -1,5 +1,5 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.20.2
+version: 1.20.3
 status: active
 last_updated: 2026-10-06
 current_inventory:
@@ -14,10 +14,14 @@ current_inventory:
   school17_current_sop_acceptance: PASS_four_flat_profiles
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: sird-assistances-for-student/correction-acceptance-2026-10-06.md
+  active_slice_review: sird-opendata-website-list/http-report-acceptance-2026-10-06.md
   active_handoff: handoff.md
-  active_worklog: worklog-2026-10-06-school1011-correction.md
+  active_worklog: worklog-2026-10-06-school14-http-report.md
 revision_log:
+  - version: 1.20.3
+    date: 2026-10-06
+    change_set: [school14_HTTP_checks_full_raw_row_two_sheet_report_independent_postcommit_report_status]
+    status_delta: school14_HTTP_report_complete_controlled_localhost_acceptance_formal_limits_unchanged_school3_pending
   - version: 1.20.2
     date: 2026-10-06
     change_set: [school1011_four_source_sector_split_department_aggregation_formal_identity_unique_correction]
@@ -497,7 +501,8 @@ slices:
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_14
-    submission_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
+    submission_commit: current_commit_containing_this_record
+    historical_data_import_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
     sheet: 校14
     title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
     legacy_form: FrmSirdOpenDataWebSiteList.cs
@@ -505,11 +510,11 @@ slices:
     status: [DISCOVERED, CLI_DONE]
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     remaining_gates: []
-    evidence_state: approved_two_flat_profiles_data_import_only_new_slice_test_first_offline_acceptance
-    acceptance: sird-opendata-website-list/acceptance-2026-10-06.md
+    evidence_state: two_flat_profiles_SQL_regression_and_controlled_HTTP_fullrow_Excel_test_first_acceptance
+    acceptance: sird-opendata-website-list/http-report-acceptance-2026-10-06.md
     limits: selected_114_third_HEDB74_TVEDB73_expanded222_219_nonidentity_hexkey_minus1_technical_difference_synthetic_references_no_formal_DB_no_full_UI_equivalence
-    deferred: [external_HTTP_accessibility, adjacent_problem_xlsx_generation]
-    outcome_notice: URL_ACCESSIBILITY_NOT_EVALUATED
+    deferred: [live_147_school_website_probe, formal_schema_identity_reference_verification]
+    outcome_notice: independent_import_and_report_status_explicit_skip_is_NotEvaluated
     excluded: [earlier_deliveries, existing_problem_xlsx]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json

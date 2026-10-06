@@ -118,7 +118,7 @@ def replay(a):
  env=dict(os.environ,IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT='Test',IPWEB_ACCOUNTING_IMPORT_OPENDATA_CONNECTION_STRING=sql.connection,IPWEB_ACCOUNTING_IMPORT_ULIST_CONNECTION_STRING=sql.connection)
  save(a.output/'appsettings.local.json',dict(EnvironmentName='Test',Persistence=dict(AllowedTargets=['json','mssql'])));(a.output/'appsettings.local.json').chmod(0o600)
  def invoke(i,label,provider='mssql',success=True):
-  m=ms[i];artifact=a.output/(label+'.artifact.json');cmd=['dotnet',str(a.cli.resolve()),'sird-opendata-website-list','import','--file',m['outputPath'],'--manifest',m['manifestPath'],'--target',provider,'--format','json']
+  m=ms[i];artifact=a.output/(label+'.artifact.json');cmd=['dotnet',str(a.cli.resolve()),'sird-opendata-website-list','import','--file',m['outputPath'],'--manifest',m['manifestPath'],'--target',provider,'--format','json','--skip-url-checks','--report-output',str((a.output/(label+'.report.xlsx')).resolve())]
   if provider=='json':cmd+=['--output',str(artifact.resolve())]
   pins={}
   for name in ['OPENDATA','ULIST']:
@@ -131,7 +131,7 @@ def replay(a):
   for name,text in [('stdout',r.stdout),('stderr',r.stderr)]:(a.output/(label+'.'+name+'.log')).write_text(text.replace(sql.password,'[REDACTED]'))
   outcome=json.loads(r.stdout);assert r.returncode==(0 if success else 2)and outcome['success']==success,(label,outcome)
   if success:
-   assert outcome['sourceRowCount']==ms[i]['sourceRows']and outcome['preparedRowCount']==len(expected[i]);assert outcome['diagnostics']==diagnostics(ms[i]);assert [r['stage']for r in outcome['stageTraces']]==['ReadSource','Validate','ApplyBusinessRules','ShapeTarget','PrepareWrite','Commit','ProjectResult']
+   assert outcome['report']['success'] and outcome['report']['urlCount']==len(expected[i]) and outcome['report']['problemRowCount']==0;assert outcome['sourceRowCount']==ms[i]['sourceRows']and outcome['preparedRowCount']==len(expected[i]);assert outcome['diagnostics']==diagnostics(ms[i]);assert [r['stage']for r in outcome['stageTraces']]==['ReadSource','Validate','ApplyBusinessRules','ShapeTarget','PrepareWrite','Commit','ProjectResult']
   return outcome,artifact,begin,end
  for i,m in enumerate(ms):
   before=sql.state();_,artifact,_,_=invoke(i,m['profile']+'-json','json');a1=json.loads(artifact.read_text());assert a1['writePlan']['rows']==expected[i]and a1['persistence']['hasDatabaseSideEffects']is False;assert sql.state()==before;save(a.output/(m['profile']+'-json-comparison.json'),dict(all12PlanFields=True,databaseUnchanged=True,rows=len(expected[i])))
@@ -158,7 +158,7 @@ def replay(a):
   after=sql.execute(q,True);save(a.output/(k+'-reference-after.json'),after);assert after==refs[k]
  for k,q,want in [('schema',schema_query,schema),('pk',pk_query,pk)]:
   after=sql.execute(q,True);save(a.output/(k+'-after.json'),after);assert after==want
- manifests(a);final=sql.state();assert sentinel['rows'][0]in final['rows'];save(a.output/'final-state.json',final);receipt=dict(success=True,endpoint=a.endpoint,database=a.database,containerId=sql.container,finalRows=len(final['rows']),finalSequence=final['sequence'],replays=records,rollbacks=rollbacks,URLAccessibility='NOT_RUN_DEFERRED',problemXlsx='NOT_WRITTEN',clock='PER_EXPANDED_OUTPUT_ROW',sourceHashesUnchanged=True,formalSchema='NOT_VERIFIED',formalReferences='NOT_RUN',referenceMode='SIMULATED_SOURCE_DERIVED',nonidentity='OFFLINE_OVERLAY');save(a.output/'receipt.json',receipt);return dict(success=True,finalRows=len(final['rows']),receiptSha256=sha(a.output/'receipt.json'))
+ manifests(a);final=sql.state();assert sentinel['rows'][0]in final['rows'];save(a.output/'final-state.json',final);receipt=dict(success=True,endpoint=a.endpoint,database=a.database,containerId=sql.container,finalRows=len(final['rows']),finalSequence=final['sequence'],replays=records,rollbacks=rollbacks,URLAccessibility='EXPLICIT_SKIP_OFFLINE',problemXlsx='FULL_DETAIL_REPORT_WRITTEN',clock='PER_EXPANDED_OUTPUT_ROW',sourceHashesUnchanged=True,formalSchema='NOT_VERIFIED',formalReferences='NOT_RUN',referenceMode='SIMULATED_SOURCE_DERIVED',nonidentity='OFFLINE_OVERLAY');save(a.output/'receipt.json',receipt);return dict(success=True,finalRows=len(final['rows']),receiptSha256=sha(a.output/'receipt.json'))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('action',choices=['render','replay']);p.add_argument('--resume-from',type=Path)
  for name in ['output','bundle','normalized','settings','cli']:p.add_argument('--'+name,type=Path,required=name in ['output','normalized'])

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "contractVersion": "0.1.0",
-  "contractSha256": "25f7339003b0450d360c8098055553d61f300da977f53bb3c256980852b11421",
+  "contractVersion": "0.2.0",
+  "contractSha256": "7db0a7b650048859e44f6f155962dc4a45838f5faaeffbb10505a043b8edb70a",
   "status": "approved_locked",
-  "source": "approved Gate A explicit role and type declaration before compiling stub",
+  "source": "Approved HTTP/report contract proposal before stub and tests",
   "pipelineType": "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListImporter",
   "bindings": [
     {
@@ -79,7 +79,16 @@
     "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdOpenDataWebsiteListDataTable",
     "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonSirdOpenDataWebsiteListPersistence",
     "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlSirdOpenDataWebsiteListPersistence",
-    "IPWeb.AccountingImport.Cli.CommandLine.SirdOpenDataWebsiteListCommand"
+    "IPWeb.AccountingImport.Cli.CommandLine.SirdOpenDataWebsiteListCommand",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListReportOptions",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListUrlRequest",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListUrlCheck",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListReportContext",
+    "IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListReportResult",
+    "IPWeb.AccountingImport.Contracts.School.ISirdOpenDataWebsiteListUrlChecker",
+    "IPWeb.AccountingImport.Contracts.School.ISirdOpenDataWebsiteListReportExporter",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListHttpUrlChecker",
+    "IPWeb.AccountingImport.Cli.School.SirdOpenDataWebsiteListExcelReportExporter"
   ],
   "boundaries": {
     "ReadSource": "Effect",
@@ -88,7 +97,7 @@
     "ShapeTarget": "Pure",
     "PrepareWrite": "Pure",
     "Commit": "Effect",
-    "ProjectResult": "Pure"
+    "ProjectResult": "Effect"
   },
   "requiredCalls": [
     [
@@ -102,6 +111,14 @@
     [
       "SirdOpenDataWebsiteListCommitStage",
       "ISirdOpenDataWebsiteListPersistence.Commit"
+    ],
+    [
+      "SirdOpenDataWebsiteListApplyBusinessRulesStage",
+      "ISirdOpenDataWebsiteListUrlChecker.Check"
+    ],
+    [
+      "SirdOpenDataWebsiteListProjectResultStage",
+      "ISirdOpenDataWebsiteListReportExporter.Export"
     ]
   ],
   "limitations": [

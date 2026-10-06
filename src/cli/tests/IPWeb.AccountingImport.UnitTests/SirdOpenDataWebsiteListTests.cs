@@ -21,7 +21,7 @@ public sealed class SirdOpenDataWebsiteListTests : IDisposable
     internal static AccountingSeedPipelineContext Context() => new(new("in.xlsx", null, true, "json", null, ReportPersistenceTarget.Json, "new.json"));
     internal static SirdOpenDataWebsiteListSource Source(string year = "114", string id = "0001", string course = " https://例子.invalid/a b?q=甲&x=1 ", string purchase = "p", string ir = "i", bool optional = false) { var h = Headers.ToList(); var values = new List<string> { year, id, "大學", course, purchase, ir }; if (optional) { h.Insert(4, "採購案件公告網址2"); values.Insert(4, ""); } return new("高教.xlsx", "HEDB", h.Select((v, i) => (v, i)).ToDictionary(x => x.i, x => x.v), [new(2, values.Select((v, i) => new SirdOpenDataWebsiteListCell(i, v)).ToArray())]); }
     internal static ISirdOpenDataWebsiteListQueryService Query() { var q = Substitute.For<ISirdOpenDataWebsiteListQueryService>(); q.GetUniversityKey(Arg.Any<string>()).Returns("U"); return q; }
-    private static SirdOpenDataWebsiteListRuled Rules(SirdOpenDataWebsiteListSource s, ISirdOpenDataWebsiteListQueryService? q = null) => new SirdOpenDataWebsiteListApplyBusinessRulesStage(q ?? Query(), Context()).Execute(new(s));
+    private static SirdOpenDataWebsiteListRuled Rules(SirdOpenDataWebsiteListSource s, ISirdOpenDataWebsiteListQueryService? q = null) => new SirdOpenDataWebsiteListApplyBusinessRulesStage(q ?? Query(), Context(), options: new(SkipUrlChecks: true)).Execute(new(s));
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

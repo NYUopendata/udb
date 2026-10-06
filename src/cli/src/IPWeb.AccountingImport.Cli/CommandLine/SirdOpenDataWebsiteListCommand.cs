@@ -16,7 +16,7 @@ public static class SirdOpenDataWebsiteListCommand
     {
         if (args.Contains("--help"))
         {
-            output.WriteLine($"Usage: ipweb-import {Name} import --file <normalized.xlsx> --manifest <manifest.json> [--target json|mssql] [--output <artifact.json>] [--format json] [--dry-run]");
+            output.WriteLine($"Usage: ipweb-import {Name} import --file <normalized.xlsx> --manifest <manifest.json> [--target json|mssql] [--output <artifact.json>] [--format json] [--dry-run] [--report-output <new.xlsx>] [--skip-url-checks]");
             return 0;
         }
 
@@ -29,13 +29,13 @@ public static class SirdOpenDataWebsiteListCommand
         var values = new Dictionary<string, string>(StringComparer.Ordinal);
         for (var i = 2; i < args.Length; i++)
         {
-            if (args[i] == "--dry-run")
+            if (args[i] is "--dry-run" or "--skip-url-checks")
             {
                 values[args[i]] = "true";
                 continue;
             }
 
-            if (args[i] is not ("--file" or "--manifest" or "--target" or "--output" or "--format") || i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
+            if (args[i] is not ("--file" or "--manifest" or "--target" or "--output" or "--format" or "--report-output") || i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
             {
                 error.WriteLine("Unknown option or missing option value.");
                 return 64;
@@ -66,7 +66,7 @@ public static class SirdOpenDataWebsiteListCommand
         var query = new DapperSirdOpenDataWebsiteListQueryService(new SqlConnectionFactory(connection));
         ISirdOpenDataWebsiteListPersistence persistence = target == ReportPersistenceTarget.Json ? new JsonSirdOpenDataWebsiteListPersistence() : new SqlSirdOpenDataWebsiteListPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService());
         var request = new ImportRequest(file, values.GetValueOrDefault("--sheet"), target == ReportPersistenceTarget.Json, "json", values.GetValueOrDefault("--manifest"), target, values.GetValueOrDefault("--output"));
-        var outcome = new SirdOpenDataWebsiteListImporter(query, persistence).Import(request);
+        var outcome = new SirdOpenDataWebsiteListImporter(query, persistence, options: new(values.GetValueOrDefault("--report-output"), values.ContainsKey("--skip-url-checks"))).Import(request);
         output.WriteLine(JsonSerializer.Serialize(outcome, new JsonSerializerOptions(JsonSerializerDefaults.Web)));
         return outcome.Success ? 0 : 2;
         int Fail(string code, string message)

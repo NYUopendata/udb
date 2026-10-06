@@ -1,5 +1,7 @@
 # School Report Migration Worklog
 
+目前校14 HTTP／報表已補齊，完整原列與14欄URL明細、commit後獨立報表失敗狀態；受控localhost與雙輪SQL／rollback驗收見[目前紀錄](sird-opendata-website-list/http-report-acceptance-2026-10-06.md)。外部147校及正式schema／reference仍未驗，校3維持legacy／CLI_PENDING。以下舊校14 deferred描述是歷史範圍。
+
 目前校3為 `CLI_PENDING`：正式表全量792,139筆的 `RPT_MST_KEY` 均存學年度，新CLI的 `YEAR` 欄位不相容。依目前決議，正式匯入維持舊程式；[Issue #327](https://github.com/NYUopendata/udb/issues/327) 已發佈，尚未執行CLI修正。其餘17項原離線完成狀態不變。`ordered_next: null` 表示未排定自動修復；詳見[目前清單](school-migration-checklist.md)。以下為歷史紀錄，當時「全部完成」及下一表指示不代表目前狀態。
 
 目前校16成果：[交接](handoff-2026-10-06-school16.md)、[工作紀錄](worklog-2026-10-06-school16.md)。43/60兩原件全欄及雙輪/真rollback/root PASS，final310rows／identity413／SEQ0。Synthetic identity1_1與nonidentity不支援／正式schema-ref未驗明示；rollbackgap保留不reseed。下一張校17只讀audit現source/SOP gaps、保existing importer。以下歷史紀錄。

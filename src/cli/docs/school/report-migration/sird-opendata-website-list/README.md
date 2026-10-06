@@ -1,7 +1,11 @@
 # 校14課程、採購及校務資訊公開網址
 
-`sird-opendata-website-list`完成114第三次HEDB74→222及TVEDB73→219資料匯入。保basename分類、unfiltered Public lookup、物理URL順序與逐row clock；原件bytecopy。
+`sird-opendata-website-list` 保留114第三次高教74→222、技專73→219資料匯入，新增預設網址連線檢查與完整雙工作表報告。
 
-HTTP可達性／原件旁問題xlsx仍deferred，每成功outcome明示URL_ACCESSIBILITY_NOT_EVALUATED，不宣稱完整UI等價。Nonidentity hexkey−1為離線技術差異；正式schema/reference未驗。
+ApplyBusinessRules 執行 HTTP 檢查，網路問題不排除資料、不阻擋匯入。ProjectResult 在 Commit 成功後匯出「問題資料」與「網址檢查明細」，保留原始完整列及具體原因。報表失敗時仍明示匯入已完成，請勿重跑匯入。
 
-[契約](../../../contracts/school-sird-opendata-website-list.contract.yaml)、[A](gate-a-proposal-2026-10-06.md)、[RED](behavior-red.md)、[Expected](expected-graph.json)、[Observed](observed-graph.json)、[驗收](acceptance-2026-10-06.md)、[封存](evidence/manifest.json)。2JSON／雙輪SQL／各真CHECK rollback重試與root獨立PASS，final1324／SEQ1324。
+`--report-output <新檔完整路徑.xlsx>` 指定報告，省略時為正規化檔同目錄 `<stem>.url-report.xlsx`。不得覆蓋原件或既有報告；重複匯入須另給新報告路徑。`--skip-url-checks` 明示離線模式，仍匯出全部 `NotEvaluated` 明細。JSON preview 不寫資料庫，但預設會連線網址並寫新報表。
+
+[目前契約](../../../contracts/school-sird-opendata-website-list.contract.yaml)、[HTTP／報表契約](http-report-contract-2026-10-06.md)、[目前驗收](http-report-acceptance-2026-10-06.md)、[Expected](expected-graph.json)、[Observed](observed-graph.json)。[原資料匯入驗收](acceptance-2026-10-06.md)保留為歷史。
+
+外部147校網站本次未實際探測；HTTP與Excel以受控localhost驗收。正式schema／identity／reference仍未核對，nonidentity hexkey−1與147合成學校參照屬離線設定，不代表正式部署完成。

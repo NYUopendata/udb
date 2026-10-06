@@ -14,7 +14,7 @@ using IPWeb.AccountingImport.Contracts.Governance;
 namespace IPWeb.AccountingImport.Cli.School;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelineContext context) : IReadSourceStage<ImportRequest, SirdOpenDataWebsiteListSource>
+public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelineContext context, SirdOpenDataWebsiteListReportOptions? options = null) : IReadSourceStage<ImportRequest, SirdOpenDataWebsiteListSource>
 {
     public SirdOpenDataWebsiteListSource Execute(ImportRequest input)
     {
@@ -32,6 +32,9 @@ public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelin
         {
             throw Fail("InvalidSourceManifest", "原件、byte-copy 與 manifest 路徑及 SHA 必須一致。");
         }
+
+        try { SirdOpenDataWebsiteListExcelReportExporter.ValidatePath(input, original, options ?? new()); }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { throw Fail("InvalidReportOutput", ex.Message); }
 
         if (input.SheetName is not null)
             throw Fail("UnsupportedWorksheetSelection", "校14僅接受第一工作表。");
@@ -142,13 +145,14 @@ public sealed class SirdOpenDataWebsiteListValidateStage(AccountingSeedPipelineC
 }
 
 [Stage("ApplyBusinessRules", StageBoundary.Effect)]
-public sealed class SirdOpenDataWebsiteListApplyBusinessRulesStage(ISirdOpenDataWebsiteListQueryService query, AccountingSeedPipelineContext context) : IApplyBusinessRulesStage<SirdOpenDataWebsiteListValidated, SirdOpenDataWebsiteListRuled>
+public sealed class SirdOpenDataWebsiteListApplyBusinessRulesStage(ISirdOpenDataWebsiteListQueryService query, AccountingSeedPipelineContext context, ISirdOpenDataWebsiteListUrlChecker? checker = null, SirdOpenDataWebsiteListReportOptions? options = null) : IApplyBusinessRulesStage<SirdOpenDataWebsiteListValidated, SirdOpenDataWebsiteListRuled>
 {
     public SirdOpenDataWebsiteListRuled Execute(SirdOpenDataWebsiteListValidated input)
     {
         var source = input.Source;
         var rows = new List<SirdOpenDataWebsiteListBusinessRow>();
-        var diagnostics = new List<SirdOpenDataWebsiteListDiagnostic> { new("URL_ACCESSIBILITY_NOT_EVALUATED", 0, "URL") };
+        var diagnostics = new List<SirdOpenDataWebsiteListDiagnostic>();
+        var requests = new List<SirdOpenDataWebsiteListUrlRequest>();
         // Complete the entire workbook's reference lookups before ShapeTarget coerces any year.
         foreach (var row in source.Rows)
         {
@@ -166,6 +170,7 @@ public sealed class SirdOpenDataWebsiteListApplyBusinessRulesStage(ISirdOpenData
                     _ => null
                 };
                 if (category is null) continue;
+                requests.Add(new(row.RowNumber, values["學年度"], values["學校代碼"], values["學校名稱"], source.Headers[cell.Column], category, cell.Value));
                 var address = cell.Value.Trim();
                 if (address.Length == 0 && category != "PURCHASE2")
                 {
@@ -175,7 +180,11 @@ public sealed class SirdOpenDataWebsiteListApplyBusinessRulesStage(ISirdOpenData
                 rows.Add(new(values["學年度"], source.DataSource, university, category, address));
             }
         }
-        return new(source.OriginalPath, rows, diagnostics);
+        var selectedOptions = options ?? new();
+        var checks = (checker ?? new SirdOpenDataWebsiteListHttpUrlChecker()).Check(requests, selectedOptions);
+        if (selectedOptions.SkipUrlChecks) diagnostics.Add(new("URL_ACCESSIBILITY_NOT_EVALUATED", 0, "URL"));
+        diagnostics.AddRange(checks.Where(c => c.IsProblem).Select(c => new SirdOpenDataWebsiteListDiagnostic("Url" + c.Result, c.Request.SourceRowNumber, c.Request.Category)));
+        return new(source.OriginalPath, rows, diagnostics, new(source, checks));
     }
 
     ErrorCollection<SirdOpenDataWebsiteListRuled> IStage<SirdOpenDataWebsiteListValidated, ErrorCollection<SirdOpenDataWebsiteListRuled>>.Execute(SirdOpenDataWebsiteListValidated input) => AccountingSeedStageExecution.Execute("ApplyBusinessRules", Execute, input, context, x => x.Source.Rows.Count, x => x.Rows.Count);
@@ -193,7 +202,7 @@ public sealed class SirdOpenDataWebsiteListShapeTargetStage(AccountingSeedPipeli
                 throw SirdOpenDataWebsiteListReadSourceStage.Fail("InvalidYear", "學年度必須符合 legacy signed Int32 欄位。", field: "學年度");
             rows.Add(new(year, row.DataSource, row.UniversityKey, row.Category, row.WebAddress));
         }
-        return new(input.OriginalPath, rows, input.Diagnostics);
+        return new(input.OriginalPath, rows, input.Diagnostics, input.ReportContext);
     }
 
     ErrorCollection<SirdOpenDataWebsiteListShaped> IStage<SirdOpenDataWebsiteListRuled, ErrorCollection<SirdOpenDataWebsiteListShaped>>.Execute(SirdOpenDataWebsiteListRuled input) => AccountingSeedStageExecution.Execute("ShapeTarget", Execute, input, context, x => x.Rows.Count, x => x.Rows.Count);
@@ -202,19 +211,35 @@ public sealed class SirdOpenDataWebsiteListShapeTargetStage(AccountingSeedPipeli
 [Stage("PrepareWrite")]
 public sealed class SirdOpenDataWebsiteListPrepareWriteStage(AccountingSeedPipelineContext context) : IPrepareWriteStage<SirdOpenDataWebsiteListShaped, SirdOpenDataWebsiteListWritePlan>
 {
-    public SirdOpenDataWebsiteListWritePlan Execute(SirdOpenDataWebsiteListShaped input) => new(context.Request.Target == ReportPersistenceTarget.Json, input.OriginalPath, input.Rows.Select((r, i) => new SirdOpenDataWebsiteListPlanRow(i, "", 1, r.Year, r.DataSource, r.UniversityKey, r.Category, r.WebAddress, "Y", "N", "Robot", 1)).ToArray(), input.Diagnostics);
+    public SirdOpenDataWebsiteListWritePlan Execute(SirdOpenDataWebsiteListShaped input) => new(context.Request.Target == ReportPersistenceTarget.Json, input.OriginalPath, input.Rows.Select((r, i) => new SirdOpenDataWebsiteListPlanRow(i, "", 1, r.Year, r.DataSource, r.UniversityKey, r.Category, r.WebAddress, "Y", "N", "Robot", 1)).ToArray(), input.Diagnostics, input.ReportContext);
     ErrorCollection<SirdOpenDataWebsiteListWritePlan> IStage<SirdOpenDataWebsiteListShaped, ErrorCollection<SirdOpenDataWebsiteListWritePlan>>.Execute(SirdOpenDataWebsiteListShaped input) => AccountingSeedStageExecution.Execute("PrepareWrite", Execute, input, context, x => x.Rows.Count, x => x.Rows.Count);
 }
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class SirdOpenDataWebsiteListCommitStage(ISirdOpenDataWebsiteListPersistence persistence, AccountingSeedPipelineContext context) : ICommitStage<SirdOpenDataWebsiteListWritePlan, SirdOpenDataWebsiteListCommitResult>
 {
-    public SirdOpenDataWebsiteListCommitResult Execute(SirdOpenDataWebsiteListWritePlan input) => new(persistence.Commit(input, context.Request), input.Diagnostics);
+    public SirdOpenDataWebsiteListCommitResult Execute(SirdOpenDataWebsiteListWritePlan input) => new(persistence.Commit(input, context.Request), input.Diagnostics, input.ReportContext);
     ErrorCollection<SirdOpenDataWebsiteListCommitResult> IStage<SirdOpenDataWebsiteListWritePlan, ErrorCollection<SirdOpenDataWebsiteListCommitResult>>.Execute(SirdOpenDataWebsiteListWritePlan input) => AccountingSeedStageExecution.Execute("Commit", Execute, input, context, x => x.Rows.Count, x => x.Persistence.PreparedRowCount);
 }
 
-[Stage("ProjectResult")]
-public sealed class SirdOpenDataWebsiteListProjectResultStage(AccountingSeedPipelineContext context) : IProjectResultStage<SirdOpenDataWebsiteListCommitResult, SirdOpenDataWebsiteListOutcome>
+[Stage("ProjectResult", StageBoundary.Effect)]
+public sealed class SirdOpenDataWebsiteListProjectResultStage(AccountingSeedPipelineContext context, ISirdOpenDataWebsiteListReportExporter? exporter = null, SirdOpenDataWebsiteListReportOptions? options = null) : IProjectResultStage<SirdOpenDataWebsiteListCommitResult, SirdOpenDataWebsiteListOutcome>
 {
-    public SirdOpenDataWebsiteListOutcome Execute(SirdOpenDataWebsiteListCommitResult input) { context.RecordSuccess("ProjectResult", input.Persistence.PreparedRowCount, input.Persistence.PreparedRowCount); return new(true, context.SourceRowCount, input.Persistence.PreparedRowCount, [], context.SnapshotStageTraces(), input.Persistence, input.Diagnostics); }
+    public SirdOpenDataWebsiteListOutcome Execute(SirdOpenDataWebsiteListCommitResult input)
+    {
+        var diagnostics = input.Diagnostics.ToList();
+        SirdOpenDataWebsiteListReportResult? report = null;
+        if (input.ReportContext is not null)
+        {
+            var selectedOptions = options ?? new();
+            try { report = (exporter ?? new SirdOpenDataWebsiteListExcelReportExporter()).Export(input.ReportContext, context.Request, selectedOptions); }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                report = new(false, SirdOpenDataWebsiteListExcelReportExporter.ResolvePath(context.Request, selectedOptions), input.ReportContext.Checks.Where(c => c.IsProblem).Select(c => c.Request.SourceRowNumber).Distinct().Count(), input.ReportContext.Checks.Count, "匯入已完成，報表匯出失敗，請勿重跑匯入：" + ex.Message);
+            }
+            if (!report.Success) diagnostics.Add(new("ReportExportFailed", 0, "Report"));
+        }
+        context.RecordSuccess("ProjectResult", input.Persistence.PreparedRowCount, input.Persistence.PreparedRowCount);
+        return new(true, context.SourceRowCount, input.Persistence.PreparedRowCount, [], context.SnapshotStageTraces(), input.Persistence, diagnostics, report);
+    }
 }
