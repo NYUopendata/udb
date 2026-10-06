@@ -150,75 +150,38 @@ public sealed class MoeLectureInfoTests : IDisposable
         Assert.All(t.Columns.Cast<DataColumn>(), c => Assert.False(c.AllowDBNull));
     }
 
-    private ImportRequest Workbook(string mode = "valid", string numeric = "12", string school = "1")
+    private ImportRequest Workbook(string mode = "valid", string numeric = "12", string school = "1", string? display = null)
     {
         Directory.CreateDirectory(dir);
-        var original = Path.Combine(dir, "高教.xlsx");
-        using (var doc = SpreadsheetDocument.Create(original, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        string[] fields = Headers.Where(h=>h is not ("設立別" or "學校類別")).ToArray();
+        string[] flatHeaders = ["原始列號","原始列序",..fields,"存在欄位順序"];
+        string[] raw = ["114","1","公立","一般大學",school,"校","五專(日間部)","共同科目","必修",numeric,"2","1"];
+        var selected = Enumerable.Range(0,Headers.Length).Where(i=>i is not (2 or 3)).ToArray();
+        var values = raw.ToArray(); values[9]=display??numeric;
+        string[] flat = ["2","0",..selected.Select(i=>values[i]),JsonSerializer.Serialize(fields)];
+        void Write(string path,string[] headers,string[] values,bool normalized)
         {
-            var b = doc.AddWorkbookPart();
-            b.Workbook = new Workbook();
-            var w = b.AddNewPart<WorksheetPart>();
-            var data = new SheetData();
-            w.Worksheet = new Worksheet(data);
-            Cell C(int c, int r, string v) => new()
-            {
-                CellReference = $"{(char)('A' + c)}{r}",
-                DataType = CellValues.InlineString,
-                InlineString = new InlineString(new Text(v))
-            };
-            data.Append(new Row(Headers.Select((v, i) => C(i, 1, v))) { RowIndex = 1 });
-            var cells = new[]
-            {
-                "114",
-                "1",
-                "公立",
-                "一般大學",
-                school,
-                "校",
-                "五專(日間部)",
-                "共同科目",
-                "必修",
-                "12",
-                "2",
-                "1"
-            }.Select((v, i) => C(i, 2, v)).ToArray();
-            cells[9] = new Cell
-            {
-                CellReference = "J2",
-                CellValue = new CellValue(numeric)
-            };
-            if (mode == "formula")
-                cells[9].CellFormula = new CellFormula("1+1");
-            if (mode == "format")
-            {
-                var styles = b.AddNewPart<WorkbookStylesPart>();
-                styles.Stylesheet = new Stylesheet(new CellFormats(new CellFormat { NumberFormatId = 14 }));
-                cells[9].StyleIndex = 0;
-            }
-
-            data.Append(new Row(cells) { RowIndex = 2 });
-            data.Append(new Row(new Cell { CellReference = "A3" }) { RowIndex = 3 });
-            data.Append(new Row(C(0, 4, "999")) { RowIndex = 4 });
-            if (mode == "merge")
-                w.Worksheet.Append(new MergeCells(new MergeCell { Reference = "A1:B1" }));
-            b.Workbook.Append(new Sheets(new Sheet { Id = b.GetIdOfPart(w), SheetId = 1, Name = "data" }));
+            using var doc=SpreadsheetDocument.Create(path,DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook);
+            var book=doc.AddWorkbookPart();book.Workbook=new Workbook();var sheet=book.AddNewPart<WorksheetPart>();var data=new SheetData();sheet.Worksheet=new Worksheet(data);
+            Cell C(int c,int r,string v)=>new(){CellReference=$"{(char)('A'+c)}{r}",DataType=CellValues.InlineString,InlineString=new InlineString(new Text(v))};
+            data.Append(new Row(headers.Select((v,i)=>C(i,1,v))){RowIndex=1});
+            var cells=values.Select((v,i)=>C(i,2,v)).ToArray();
+            if(normalized && mode is "numeric-output" or "format")cells[9]=new Cell{CellReference="J2",CellValue=new CellValue(numeric)};
+            if(normalized && mode=="formula")cells[9].CellFormula=new CellFormula("1+1");
+            data.Append(new Row(cells){RowIndex=2});
+            if(normalized && mode=="merge")sheet.Worksheet.Append(new MergeCells(new MergeCell{Reference="A1:B1"}));
+            book.Workbook.Append(new Sheets(new Sheet{Id=book.GetIdOfPart(sheet),SheetId=1,Name="data"}));
         }
-
-        var copy = Path.Combine(dir, "copy.xlsx");
-        File.Copy(original, copy);
-        string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
-        var manifest = Path.Combine(dir, "manifest.json");
-        File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.moe-lecture-info.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = mode == "path" ? original : copy, outputSha256 = Hash(copy) }));
-        if (mode == "hash")
-            File.AppendAllText(copy, "bad");
-        if (mode == "symlink")
-        {
-            File.Delete(copy);
-            File.CreateSymbolicLink(copy, original);
-        }
-
-        return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
+        var original=Path.Combine(dir,"高教.xlsx");var copy=Path.Combine(dir,"normalized.xlsx");Write(original,Headers,raw,false);Write(copy,flatHeaders,flat,true);
+        string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+        var policy=new{columns=selected.Select(i=>new{sourceColumn=i+1,targetHeader=Headers[i]}),sourceRowHeader="原始列號",sourceRowOrdinalHeader="原始列序",rowInventoryPolicy="physical-rows",presenceHeader="存在欄位順序",formulaPolicy="reject",mergedPolicy="reject",blankRowPolicy="stop-and-report-remainder",blankTailPolicy="stop-when-blank-column-index-exceeds-physical-cell-count",numericFormats=new Dictionary<string,string>{{"0","finite-int32-integer"}}};
+        var mapping=new{id="school-moe-lecture-info-hedb-11401",sheetName="data",sourceHeaders=new[]{Headers},headers=flatHeaders,physicalProjection=policy};
+        var config=Path.Combine(dir,"config.json");File.WriteAllText(config,JsonSerializer.Serialize(new{schema="ipweb.school.normalization-config.v1",mappings=new[]{mapping}}));
+        var ledger=new{sourceRow=2,sourceRowOrdinal=0,sourceValues=raw,sourceCells=Headers.Select((h,i)=>new{coordinate=$"{(char)('A'+i)}2",column=i+1,rawValue=raw[i],value=values[i],physicalBlank=false,numberFormatId=0,type="inlineStr"}).ToArray(),outputs=selected.Select(i=>new{outputRow=2,targetHeader=Headers[i],sourceCoordinate=$"{(char)('A'+i)}2",value=values[i]}).ToArray(),omittedCells=new[]{new{coordinate="C2",reason="not-selected-column"},new{coordinate="D2",reason="not-selected-column"}}};
+        var manifest=Path.Combine(dir,"manifest.json");File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.normalized-sheet.v1",normalizationMode="physicalProjection",sourcePath=original,sourceSha256=Hash(original),sourceSheet="data",configPath=config,configSha256=Hash(config),configId=mapping.id,configMapping=mapping,outputPath=mode=="path"?original:copy,outputSha256=Hash(copy),outputSheet="data",headers=flatHeaders,dataRowCount=1,sourceRowCount=1,sourceLastRowNumber=2,sourcePhysicalRowNumbers=new[]{1,2},sourceRowLedger=new[]{ledger},excludedRows=Array.Empty<object>()}));
+        if(mode=="hash")File.AppendAllText(copy,"bad");
+        if(mode=="symlink"){File.Delete(copy);File.CreateSymbolicLink(copy,original);}
+        return new(copy,null,true,"json",manifest,ReportPersistenceTarget.Json,Path.Combine(dir,"out.json"));
     }
 
     private MoeLectureInfoReadSourceStage Reader(ImportRequest q, IUniversityQueryService? u = null, IMoeLectureInfoCurrentSchoolQueryService? c = null, ISirdAssistancesForStudentReportMasterQueryService? p = null) => new(u ?? Substitute.For<IUniversityQueryService>(), c ?? Substitute.For<IMoeLectureInfoCurrentSchoolQueryService>(), p ?? Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(), () => new(2026, 10, 5, 12, 0, 0), new(q));
@@ -256,19 +219,19 @@ public sealed class MoeLectureInfoTests : IDisposable
     [InlineData("12.000", "12")]
     [InlineData("2147483647", "2147483647")]
     [InlineData("-2147483648", "-2147483648")]
-    public void Numeric_General_Int32_display(string raw, string expected)
+    public void Read_preserves_Python_Int32_display_text(string raw, string expected)
     {
-        var q = Workbook(numeric: raw);
-        Assert.Equal(expected, Assert.Single(Reader(q).Execute(q).Rows).Cells.Single(c => c.Column == 9).Value);
+        var q = Workbook(numeric: raw, display: expected);
+        Assert.Equal(expected, Assert.Single(Reader(q).Execute(q).Rows).Cells.Single(c => c.Column == 7).Value);
     }
 
     [Theory]
     [InlineData("12.1")]
     [InlineData("2147483648")]
     [InlineData("-2147483649")]
-    public void Numeric_unreviewed_precision_rejected(string raw)
+    public void Read_rejects_numeric_cells_in_fixed_text_input(string raw)
     {
-        var q = Workbook(numeric: raw);
+        var q = Workbook(mode: "numeric-output", numeric: raw);
         Assert.Throws<AccountingImportException>(() => Reader(q).Execute(q));
     }
 

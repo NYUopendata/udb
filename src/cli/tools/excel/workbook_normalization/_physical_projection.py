@@ -10,7 +10,7 @@ def fail(code,message):raise NormalizationError('PhysicalProjection'+code,messag
 def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=None):
  from ._normalization import find_header_block
  p=rule.physical_projection
- if not isinstance(p,dict) or p.get('formulaPolicy')!='reject' or p.get('mergedPolicy')!='reject' or p.get('numericFormats') not in ({'0':'invariant-general','49':'text'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'}) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
+ if not isinstance(p,dict) or p.get('formulaPolicy')!='reject' or p.get('mergedPolicy')!='reject' or p.get('numericFormats') not in ({'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'}) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
  if merged:fail('MergedCellsNotAllowed','Merged source cells are not supported.')
  columns=p.get('columns');row_header=p.get('sourceRowHeader');presence_header=p.get('presenceHeader')
  ordinal_header=p.get('sourceRowOrdinalHeader');physical_inventory=p.get('rowInventoryPolicy')=='physical-rows'
@@ -39,6 +39,9 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
      if not math.isfinite(binary):fail('UnsupportedNumericPrecision',coordinate)
      number=Decimal(format(binary,'.15g'))
      if abs(number)>=Decimal('100000000') or number*100!=(number*100).to_integral_value():fail('UnsupportedNumericPrecision',coordinate)
+    elif p['numericFormats'][str(f.get('numberFormatId'))]=='finite-int32-integer':
+     number=Decimal(raw)
+     if not number.is_finite() or number!=number.to_integral_value() or not -2147483648<=number<=2147483647:fail('UnsupportedNumericPrecision',coordinate)
     else:
      number=Decimal(raw)
      if not number.is_finite():raise InvalidOperation()
@@ -46,7 +49,7 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
     if '.' in value:value=value.rstrip('0').rstrip('.')
     if number==0:value='0'
    except (InvalidOperation,ValueError,OverflowError):
-    fail('UnsupportedNumericPrecision' if p['numericFormats'][str(f.get('numberFormatId'))].startswith('binary64') else 'UnsupportedNumericFormat',coordinate)
+    fail('UnsupportedNumericPrecision' if p['numericFormats'][str(f.get('numberFormatId'))].startswith('binary64') or p['numericFormats'][str(f.get('numberFormatId'))]=='finite-int32-integer' else 'UnsupportedNumericFormat',coordinate)
   by_row.setdefault(r,[]).append(dict(coordinate=coordinate,column=c,rawValue=raw,value=value,physicalBlank=bool(f.get('physicalBlank')),numberFormatId=f.get('numberFormatId'),type=f.get('type')))
  if not by_row:fail('NoDataRows','No physical source rows.')
  first,last=header+2,(physical_row_numbers[-1] if physical_inventory else max(by_row));data=[];ledger=[];excluded=[];source=[];numbers=[];stopped=False

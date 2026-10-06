@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.25.0
+version: 1.26.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_4
-  pending_slices: [ school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
+  ordered_next: school_5
+  pending_slices: [ school_3, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: graduate-credit-structure/physical-projection/README.md
+  active_slice_review: moe-lecture-info/physical-projection/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_done_school3_offline_PASS_formal_pending_other14_static_audit
-  migration_complete_count: 3
-  migration_pending_count: 15
+  audit_kind: school1_1_school1_2_school2_school4_done_school3_offline_PASS_formal_pending_other13_static_audit
+  migration_complete_count: 4
+  migration_pending_count: 14
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.26.0
+    date: 2026-10-06
+    change_set: [school4_shared_physical_projection_Int32_fixed_CLI_original_ledger_four_profile_acceptance]
+    status_delta: 4_migration_done_14_pending_school3_formal_issue327_pending
   - version: 1.25.0
     date: 2026-10-06
     change_set: [school3_shared_physical_projection_inventory_G15_fixed_CLI_original_ledger_offline_acceptance]
@@ -362,18 +366,20 @@ slices:
     title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
     legacy_form: FrmMoeLectureInfo.cs
     target_tables: [MOE_LECTURE_INFO]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_INT32
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_four_approved_11302_11401_profiles
+    latest_sop_end_to_end_status: PASS
     reassessment: sop-reaudit-2026-10-06.md
-    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
-    evidence_state: source_XML_oracle_offline_SQL_4profiles_root_independent_PASS
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: moe-lecture-info/physical-projection/README.md
+    closeout_status: root_review_commit_pending
+    evidence_state: original_Excel_JSON_SQL_four_profiles_two_rounds_each_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-moe-lecture-info.contract.yaml
     branch: refactor/school
@@ -387,10 +393,12 @@ slices:
       endpoint: 127.0.0.1:14370
       database: IPWEB_SCHOOL4_20261005
       source_facts: moe-lecture-info/source-facts.json
-      acceptance: moe-lecture-info/acceptance-2026-10-05.md
-      archive_manifest: moe-lecture-info/evidence/manifest.json
-      final_rows_including_sentinel: 4912
-      final_sequence: 4912
+      acceptance: moe-lecture-info/physical-projection/README.md
+      archive_manifest: moe-lecture-info/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 9823
+      final_code_initial_rows: 4912
+      final_code_added_rows: 4911
+      final_sequence: 9823
       reference_mode: SIMULATED_SOURCE_DERIVED
       formal_schema: NOT_VERIFIED
       formal_identity: NOT_VERIFIED

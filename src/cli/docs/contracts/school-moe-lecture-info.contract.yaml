@@ -1,20 +1,20 @@
 schema: ipweb.contract.v1
 id: school.moe_lecture_info.import
-metadata: {version: 0.1.1, status: approved_by_root_for_this_offline_scope}
+metadata: {version: 0.2.0, status: approved_by_root_for_this_offline_scope}
 source:
   facts_ref: ../school/report-migration/moe-lecture-info/source-facts.json
   profiles: [HEDB_11302, HEDB_11401, TVEDB_11302, TVEDB_11401]
-  worksheet: first_only
-  normalization: byte_identical_copy_manifest_original_and_output_SHA256_paths_no_symlinks
-  structure: unique_trimmed_row1_headers_no_merge_no_formula_preserve_physical_cells
-  numeric_support: General_format_finite_Int32_integer_cells_render_invariant_integer_no_rounding_other_numeric_reject
+  worksheet: mapping_sourceSheet_outputSheet_bound_HEDB_work1_TVEDB11302_work2_TVEDB11401_work3
+  normalization: shared_JSON_physicalProjection_fixed13_text_columns_full_source_inventory_provenance_no_symlinks
+  structure: Python_verified_exact_source_headers_no_merge_no_formula_CLI_fixed_headers_no_original_geometry
+  numeric_support: Python_JSON_finite_int32_integer_numeric_General_only_invariant_display_no_rounding_other_numeric_reject
   text_numeric: Int32_NumberStyles_Integer_zh_TW_reject_decimal_and_thousands
   scope: selected_four_flat_single_period_sources_only_other_multiheader_multisheet_not_accepted
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: manifest_verified_physical_cells_readonly_key_current_and_report_lookup_materialized_clock_capture
-    Validate: required_headers_and_nonempty_batch_and_supported_source_shape
+    ReadSource: fixed_normalized_text_values_presence_complete_cell_partition_then_readonly_key_current_period_lookup_clock_capture
+    Validate: fixed10_semantic_headers_and_nonempty_batch_presence_encodes_missing
     ApplyBusinessRules: trim_parse_map_then_accepted_key_dedup_then_current_filter_then_first_retained_period
     ShapeTarget: one_target_per_retained_source_row_preserve_order_pure
     PrepareWrite: pure_target_defaults_placeholder_keys_no_IO
@@ -22,8 +22,8 @@ pipeline:
     ProjectResult: counts_issues_traces
 behavior:
   authority: ImportExcel/OpenData/School/FrmMoeLectureInfo.cs
-  row_end: first_physical_all_blank_row_terminates
-  cell_end: explicit_blank_zero_based_column_exceeds_physical_cell_count_terminates
+  row_end: Python_first_physical_all_blank_row_stops_output_all_remaining_actual_rows_and_cells_reported
+  cell_end: Python_declared_blank_tail_policy_retained_no_CLI_original_geometry
   school_id: Trim_only_no_PadLeft_query_receives_same_original_trimmed_ID
   key_lookup: shared_university_v3_active_nonold_four_character_comparison_missing_empty_duplicate_ambiguous_reject
   current_lookup: slice_local_readonly_SYS_B_UNIVERSITY_ACTIVE_Y_exact_ID_join_OPENDATA_B_SBRD_UNIVERSITY_MTL_State_upper_trim_CURRENT_and_IS_OLD_not_Y
@@ -58,7 +58,7 @@ persistence:
   guard: exact_17_columns_types_lengths_nullability_identity_PK_and_supported_collation_before_sequence
   rollback: SEQ_RPT_and_inserted_rows_revert_existing_sentinel_unchanged_identity_gaps_allowed
 acceptance:
-  environment: new_isolated_loopback_school4_container_database_only_no_formal_connections
+  environment: existing_isolated_loopback_school4_container_database_append_no_reset_no_formal_connections
   references: explicit_synthetic_source_derived_keys_current_states_and_report_master_periods
   required: [four_profiles_original_JSON_SQL_every_column_and_three_count_sums,two_rounds_no_reset,each_profile_true_SQL_constraint_failure_rollback_retry,schema_PK_identity_reference_and_sentinel_preservation,source_hashes_unchanged]
 approved_by_root_for_this_offline_scope:
@@ -72,5 +72,21 @@ approved_by_root_for_this_offline_scope:
 exclusions: [formal_schema_or_reference_acceptance,source_edits,other_school_reports,deployment,push]
 delivery:
   command: moe-lecture-info_import
-  normalization_tool: src/cli/tools/excel/normalize_moe_lecture_info.py
-  manifest_schema: ipweb.school.moe-lecture-info.source-manifest.v1
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  ids: [school-moe-lecture-info-hedb-11302, school-moe-lecture-info-hedb-11401, school-moe-lecture-info-tvedb-11302, school-moe-lecture-info-tvedb-11401]
+  headers: [原始列號, 原始列序, 學年度, 學期, 學校統計處代碼, 學校名稱, 學制班別, 科目類別, 必選修, 每學期課程開課數, 上課人數達100至199人, 上課人數達200人以上, 存在欄位順序]
+  presence: JSON_array_unique_known_semantic_headers_ordered_like_original_selected_physical_cells
+  provenance: required_manifest_source_output_config_hashes_configMapping_equals_actual_config_entry_sheet_id_headers_data_count_bound
+  cell_partition: each_original_cell_exactly_once_output_or_explicit_omission_with_original_raw_type_format_coordinate
+  inventory: actual_physical_rows_including_empty_rows_no_dimension_or_matrix_gap_padding_source_count_includes_excluded
+  source_ordinal: zero_based_original_physical_row_enumeration_metadata_only_no_new_business_mapping
+  normalized_cells: contiguous_fixed_width_text_rows_no_numeric_or_formula_or_duplicate_cell_references
+  reference_guard: entire_normalized_contract_validated_before_any_reference_lookup
+  raw_numeric_report: numeric_original_rawValue_separate_from_invariant_display_value
+  excluded_report: full_original_row_cells_values_and_reason_for_blank_stop_and_remaining_rows
+  business_dispositions_acceptance: every_original_row_retained_or_accepted_duplicate_or_not_current_with_complete_raw_values_and_reason
+  expected_authority: independent_original_Excel_not_normalized_or_JSON_mapping_execution

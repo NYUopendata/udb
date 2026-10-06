@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/moe-lecture-info/physical-projection/evidence/school4-final-acceptance.tar.gz",
+      "sha256": "545044c68f07b4f2c287805c20f294234b35aa97264718d89bc20863a7d88fb7",
+      "bytes": 9493657,
+      "files": 729
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/moe-lecture-info/physical-projection/evidence/school4-red-tests-reproduce.tar.gz",
+      "sha256": "c8d6ec1631f68d616f8cd590780a0a728712f39800f59683b6620cbdc9ebeab6",
+      "bytes": 2376437,
+      "files": 102
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school4-physical-projection",
+  "status": "PASS"
+}

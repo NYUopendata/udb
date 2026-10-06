@@ -386,6 +386,18 @@
                       "0": "binary64-g15-finite-abs-lt-1e8-scale-lte-2",
                       "49": "binary64-g15-finite-abs-lt-1e8-scale-lte-2"
                     }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "0"
+                    ],
+                    "properties": {
+                      "0": {
+                        "const": "finite-int32-integer"
+                      }
+                    }
                   }
                 ]
               },
