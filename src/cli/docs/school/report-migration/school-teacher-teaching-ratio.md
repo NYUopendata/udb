@@ -130,7 +130,7 @@ SOP packet：
 - ERD DDL：`Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_course_teaching_allocation.md`
 - Data model：`src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/TeacherTeachingRatioDataModel.cs`
 - DataTable builder：`src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/TeacherTeachingRatioDataTables.cs`
-- Automated guard：`src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherTeachingRatioPersistenceTests.cs`
+- Automated guard：`src/cli/tests/IPWeb.AccountingImport.UnitTests/School/School17_TeachingRatio/TeacherTeachingRatioPersistenceTests.cs`
 
 主表 `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`：
 
