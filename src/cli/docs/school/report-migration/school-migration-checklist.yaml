@@ -635,6 +635,7 @@ slices:
       formal_schema: NOT_VERIFIED_OFFLINE_OVERLAY
       formal_reference: NOT_RUN
   - report_code: school_10
+    submission_commit: 94815ef544a5d51d880d946a3fb10b5da616e80e
     preceding_submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
     historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
@@ -654,7 +655,7 @@ slices:
     reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     remaining_gates: []
-    evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
+    evidence_state: two_A_profiles_original_excel_formal_shape_isolated_unique_reject_PASS
     acceptance: sird-assistances-for-student/school10-normalization/README.md
     limits: selected_113_1_two_A_profiles_280_formal_snapshot_shape_synthetic_reference_no_formal_connection
     excluded: [other_periods_not_validated]
@@ -662,7 +663,7 @@ slices:
     source_profiles: [higher-a, technical-a]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: sird-assistances-for-student/school10-normalization/completion-receipt.json
       original_rows: 140

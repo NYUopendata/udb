@@ -14,3 +14,5 @@ dotnet IPWeb.AccountingImport.Cli.dll student-sird-assistances-for-student impor
 ```
 
 技職對應technical-a／TVEDB。舊專用normalize_sird_assistances_for_student.py產出的A v2只留歷史證據，新CLI不接受；non-A待下一張。封存保留全部RED/source快照、tests、Roslyn、SQL render/apply核可、原件ledger與完整JSON/SQL/舊庫states，排除appsettings/credentials/cache。提交hash由root另行回填。
+
+實作已提交 `94815ef544a5d51d880d946a3fb10b5da616e80e`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
