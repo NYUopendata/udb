@@ -1,29 +1,29 @@
 schema: ipweb.contract.v1
 id: school.member_of_the_board_relatives_by_blood.import
 metadata:
-  version: 0.1.0
-  status: approved_gate_a_for_expected_lock
+  version: 0.2.0
+  status: shared_normalization_approved_for_red
   date: 2026-10-06
 source:
   facts_ref: ../school/report-migration/member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json
   approval_ref: ../school/report-migration/member-of-the-board-relatives-by-blood/gate-a-proposal-2026-10-06.md
   profiles:
-    moe-113-hedb-flat: {first_sheet: 工作表1, year: 113, rows: 43, schools: 43, columns: 6, count_sum: 34}
-    moe-114-mixed-flat: {first_sheet: 工作表1, year: 114, rows: 60, schools: 60, columns: 6, count_sum: 151}
+    moe-113-hedb-flat: {source_sheet: 工作表1, year: 113, rows: 43, schools: 43, columns: 6, count_sum: 34}
+    moe-114-mixed-flat: {source_sheet: 工作表1, year: 114, rows: 60, schools: 60, columns: 6, count_sum: 151}
   union_schools: 83
   grain: physical_school_year_row_no_aggregation_or_cross_workbook_deduplication
   period: original_row_year_no_semester_no_inference_from_path
-  normalization: new_byte_copy_original_path_SHA_normalized_SHA_manifest_no_cell_change
+  normalization: shared_JSON_physicalProjection_fixed6_complete_original_raw_ledger
   paths: fully_qualified_distinct_original_output_manifest_no_symlinks_new_outputs
-  first_sheet_only: true
-  selected_cell_profile: text_and_numeric_NPOI_zhTW_formatted_strings_no_formula_merged_630cell_parity
-  termination: first_all_physical_cells_blank_row_or_legacy_blank_column_exceeds_physical_count_cell_stop
+  worksheet: explicit_mapping_bound_工作表1_no_first_sheet_fallback
+  selected_cell_profile: approved_original_text_and_numeric_finite_Int32_General_113_and_General_grouped3_114_no_formulas_merges
+  termination: Python_declared_blank_stop_and_tail_full_excluded_inventory
   classification: fixed_MOE_batch_command_ignores_Initial_filename_HEDB_TVEDB_STAT
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: Effect_manifest_first_sheet_physical_cells
-    Validate: Pure_approved_header_structure
+    ReadSource: Effect_fixed6_required_manifest_source_config_output_and_cell_ledger_binding
+    Validate: Pure_fixed_semantic_header_presence_structure
     ApplyBusinessRules: Effect_per_row_year_parse_then_university_lookup_then_count_TryParse_then_filter
     ShapeTarget: Pure_retained_rows_varchar_CP950_reversibility
     PrepareWrite: Pure_nine_plan_fields_local_zero_based_RptSeq_defaults_diagnostics
@@ -85,11 +85,28 @@ approved_differences:
   - Explicit whole-workbook transaction and CHECK constraints preserve rows on failure but SQL identity gaps are not rolled back.
 acceptance:
   references: synthetic83school_ACTIVE_Y_IsOld_false_with_join_schema_not_formal_reference_data_no_master_required
-  required: [original_NPOI630cells_bytecopy_JSON9_SQL10, original_year113_114_Count_sums34_151, identity_default_bulk_not_KeepIdentity_probe, two_rounds_noreset, each_profile_late_CHECK_rollback_retry_identity_gaps_recorded, no_SEQ_consumption_all_snapshots, zero_plan_no_identity_change, one_batch_slash_clock, schema_PK_refs_pins_sentinel_before_after]
+  required: [independent_original_Excel630cells_JSON9_SQL10, original_year113_114_Count_sums34_151, identity_default_bulk_not_KeepIdentity_probe, two_rounds_noreset, each_profile_late_CHECK_rollback_retry_identity_gaps_recorded, no_SEQ_consumption_all_snapshots, zero_plan_no_identity_change, one_batch_slash_clock, schema_PK_refs_pins_sentinel_before_after]
   formal_schema: NOT_VERIFIED
   formal_references: NOT_RUN
   excluded: [earlier_flat_deliveries, multi_sheet_original_forms_and_title_formula_profiles, production_connection, deployment, push]
 delivery:
   command: member-of-the-board-relatives-by-blood_import_file_manifest_target_output
-  normalizer: src/cli/tools/excel/normalize_member_of_the_board_relatives_by_blood.py
+  normalizer: src/cli/tools/excel/normalize_excel.py
   evidence: ../school/report-migration/member-of-the-board-relatives-by-blood/
+
+shared_normalization_amendment:
+  authority: user_Python_JSON_fixed_CLI_root_approved_2026_10_06
+  fixed_columns: [原始列號, 原始列序, 學年度, 學校代碼, 人數, 存在欄位順序]
+  profiles: two_same_basename_explicit_config_selection_not_heuristic_auto_detection
+  configs: {year113: school-normalization.headers.json, year114mixed: school-board-relatives-114-normalization.headers.json}
+  numeric113: {0: finite-int32-integer}
+  numeric114: {0: finite-int32-integer, 3: integer-grouped}
+  numeric_scope: finite_signed_Int32_only_reject_fraction_overflow_nonfinite_unapproved_format_no_claim_all_legacy_double_G15_formats
+  grouped_display: numeric_format3_thousands_comma_including_negative_text_cells_never_reformatted
+  missing_count: CLI_original_TryParse_null_zero_not_python_source_zero
+  ignored: 設立別_學校類別_學校名稱_complete_original_raw_cells_not_selected
+  ledger: full_original_header_data_cells_raw_value_display_unique_disposition_excluded_rows_retained
+  cli: fixed6_required_manifest_no_original_geometry_numeric_display_blank_tail_or_bytecopy_fallback
+  business: MOE_constant_original_row_year_lookup_count_filter_order_unchanged
+  oracle: original_Excel_direct_independent_expected_JSON9_SQL10_no_normalized_mapping_expected
+  identity: SQL_generated_not_JSON_local_RptSeq_failure_gaps_preserved_no_reseed_no_sequence

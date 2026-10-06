@@ -428,6 +428,12 @@
                   },
                   {
                     "const": {}
+                  },
+                  {
+                    "const": {
+                      "0": "finite-int32-integer",
+                      "3": "integer-grouped"
+                    }
                   }
                 ]
               },

@@ -1,4 +1,4 @@
-"""Byte-copy the two approved flat school16 sources without inferring source values."""
+"""Historical evidence-only byte-copy utility; current CLI requires shared normalize_excel.py fixed6 manifests."""
 import argparse
 import hashlib
 import json

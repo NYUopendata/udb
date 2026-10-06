@@ -14,7 +14,7 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
  multi=p.get('mergedPolicy')=='declared-header-only'
  formats=p.get('numericFormats')
  lexical=isinstance(formats,dict) and bool(formats) and all(str(k).isdigit() and isinstance(v,dict) and set(v)=={'policy','formatCode'} and v['policy']=='finite-raw-lexeme' and isinstance(v['formatCode'],str) and v['formatCode'] for k,v in formats.items())
- if p.get('formulaPolicy')!='reject' or p.get('mergedPolicy') not in ('reject','declared-header-only') or (not lexical and formats not in ({},{'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'})) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
+ if p.get('formulaPolicy')!='reject' or p.get('mergedPolicy') not in ('reject','declared-header-only') or (not lexical and formats not in ({},{'0':'invariant-general','49':'text'},{'0':'finite-int32-integer'},{'0':'finite-int32-integer','3':'integer-grouped'},{'0':'binary64-g15-finite-abs-lt-1e8-scale-lte-2','49':'binary64-g15-finite-abs-lt-1e8-scale-lte-2'})) or p.get('blankRowPolicy')!='stop-and-report-remainder' or p.get('blankTailPolicy')!='stop-when-blank-column-index-exceeds-physical-cell-count':fail('InvalidConfig','Explicit physical projection policies required.')
  header=find_header_block(matrix,rule.source_headers)
  header_end=header+len(rule.source_headers)
  if multi:
@@ -71,7 +71,7 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
      if not math.isfinite(binary):fail('UnsupportedNumericPrecision',coordinate)
      number=Decimal(format(binary,'.15g'))
      if abs(number)>=Decimal('100000000') or number*100!=(number*100).to_integral_value():fail('UnsupportedNumericPrecision',coordinate)
-    elif p['numericFormats'][str(f.get('numberFormatId'))]=='finite-int32-integer':
+    elif p['numericFormats'][str(f.get('numberFormatId'))] in ('finite-int32-integer','integer-grouped'):
      number=Decimal(raw)
      if not number.is_finite() or number!=number.to_integral_value() or not -2147483648<=number<=2147483647:fail('UnsupportedNumericPrecision',coordinate)
     else:
@@ -81,8 +81,9 @@ def normalize_physical_projection(matrix,rule,facts,merged,physical_row_numbers=
      value=format(number,'f')
      if '.' in value:value=value.rstrip('0').rstrip('.')
      if number==0:value='0'
+     if p['numericFormats'][str(f.get('numberFormatId'))]=='integer-grouped':value=format(number,',.0f')
    except (InvalidOperation,ValueError,OverflowError):
-    fail('UnsupportedNumericPrecision' if lexical or p['numericFormats'][str(f.get('numberFormatId'))].startswith('binary64') or p['numericFormats'][str(f.get('numberFormatId'))]=='finite-int32-integer' else 'UnsupportedNumericFormat',coordinate)
+    fail('UnsupportedNumericPrecision' if lexical or p['numericFormats'][str(f.get('numberFormatId'))].startswith('binary64') or p['numericFormats'][str(f.get('numberFormatId'))] in ('finite-int32-integer','integer-grouped') else 'UnsupportedNumericFormat',coordinate)
   stored=dict(coordinate=coordinate,column=c,rawValue=raw,value=value,physicalBlank=bool(f.get('physicalBlank')),numberFormatId=f.get('numberFormatId'),type=f.get('type'))
   if multi:stored['numberFormatCode']=f.get('numberFormatCode')
   by_row.setdefault(r,[]).append(stored)

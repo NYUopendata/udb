@@ -1,12 +1,12 @@
 # 校務表冊 Python 前處理盤點
 
-最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14與校15已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
+最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14、校15與校16已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
 
 ## 判讀方式
 
 「有 Python 工具」、「Python 確實轉換欄位」與「JSON 結構規格驅動共用 Python flatten」為不同完成程度。manifest 是來源與產物紀錄，本身不代表存在輸入結構 mapping。
 
-18 個表冊身分都有 Python 前處理路徑。目前17 個身分使用共用 JSON mapping，0 個使用專用轉換程式，1 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
+18 個表冊身分都有 Python 前處理路徑。目前18 個身分使用共用 JSON mapping，0 個使用專用轉換程式，0 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
 
 ## 清單
 
@@ -28,7 +28,7 @@
 | 校13 | 共用JSON固定13文字欄、禁止numeric資料格、全原列格ledger；日期及角色篩選留CLI | 有，兩原件1350列／1312target及38排除独立對帳 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校14 | 共用JSON固定10文字欄、PURCHASE2缺欄與空格區分、完整原6/7欄報告projection；HTTP與業務留CLI | 有，147原列／441URL與受控HTTP/報告已驗 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校15 | 共用JSON固定17欄、全原列原格與缺欄追溯；原字不改，技專教師0與reference保CLI | 有，436原列／5625原格已驗，SQL兩字投影明示 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校16 | 平面表頭／年度核對後複製原檔，建立manifest | 無 | `tools/excel/normalize_member_of_the_board_relatives_by_blood.py` |
+| 校16 | 共用JSON固定6欄、兩同名來源明示config、原格not-selected保全；格式3數值千分位、字串不改 | 有，103原列／630原格已驗 | `config/school-normalization.headers.json`；`config/school-board-relatives-114-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校17 | 本輪增加3原表與4平面表JSON mapping；多層表頭、欄位區塊投影、學校類別篩選、精確問題列隔離、cache及來源追溯 | 有 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py`；舊flat工具保留相容 |
 
 ## 限制與後續

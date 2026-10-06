@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.37.0
+version: 1.38.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_16
-  pending_slices: [ school_3, school_16, school_17]
+  ordered_next: school_17
+  pending_slices: [ school_3, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: foreign-language-teacher-and-student/physical-projection/README.md
+  active_slice_review: member-of-the-board-relatives-by-blood/physical-projection/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_school14_school15_done_school3_offline_PASS_formal_pending_other2_static_audit
-  migration_complete_count: 15
-  migration_pending_count: 3
+  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_school14_school15_school16_done_school3_offline_PASS_formal_pending_other1_static_audit
+  migration_complete_count: 16
+  migration_pending_count: 2
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.38.0
+    date: 2026-10-06
+    change_set: [school16_shared_JSON_fixed6_original_Excel_SQL_identity_gaps_preserved]
+    status_delta: 16_migration_done_2_pending_school3_formal_issue327_pending
   - version: 1.37.0
     date: 2026-10-06
     change_set: [school15_shared_JSON_fixed17_original_Excel_SQL_explicit_CP950_projection]
@@ -901,30 +905,47 @@ slices:
       final_rows_and_sequence: 2617
       formal_connection: NONE
   - report_code: school_16
-    submission_commit: 077f39f3cd8969f275196bc0cf7679453b67f4dc
+    preceding_submission_commit: 077f39f3cd8969f275196bc0cf7679453b67f4dc
     sheet: 校16
     title: '校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計'
     legacy_form: FrmMemberOfTheBoardRelativeByBlood.cs
     target_tables: [sird_member_of_the_board_relatives_by_blood]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED6_REQUIRED_MANIFEST
+    cli_input_gap: NONE_TWO_APPROVED_EXPLICIT_CONFIG_PROFILES
+    completed_gate_scope: approved_113_43_and_114mixed_60_original_rows_630cells
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_IDENTITY_NO_SEQUENCE
     reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
     evidence_state: approved_two_latest_flat_profiles_new_assertion_RED_identity_overlay_SQL_acceptance
-    acceptance: member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md
+    acceptance: member-of-the-board-relatives-by-blood/physical-projection/README.md
     limits: synthetic_identity1_1_formal_schema_identity_reference_NOT_VERIFIED_nonidentity_target_NOT_SUPPORTED
     technical_difference: JSON_local_RptSeq_versus_SQL_generated_identity_no_SEQ_consumption
     rollback: rows_SEQ_unchanged_identity_gaps_preserved_no_reseed
     excluded: [older_flat_deliveries, multi_sheet_original_forms_title_formula_profiles]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
+    closeout_status: REVIEWED_PENDING_COMMIT
+    latest_sop_evidence:
+      receipt: member-of-the-board-relatives-by-blood/physical-projection/completion-receipt.json
+      original_rows: 103
+      original_physical_cells_including_headers: 630
+      target_rows_per_round: 103
+      fixed_columns: 6
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS_IDENTITY_GAPS_PRESERVED
+      all_filtered_noop: PASS
+      existing_rows_preserved: 310
+      final_rows: 619
+      sequence: 0
+      live_identity_before: 1353
+      final_identity: 1765
+      historical_identity_413_to_live_1353_cause: UNKNOWN_PRESERVED_GUARD_FAILURE_ROOT_APPROVED
+      formal_connection: NONE
   - report_code: school_17
     submission_commit: 7e836ed3a24485d8c3faed3d894d9ab87d6e13ec
     sheet: 校17
