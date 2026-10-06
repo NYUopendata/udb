@@ -248,7 +248,7 @@ slices:
     submission: local_commit_containing_this_record_no_push
   - report_code: school_2
     historical_submission_commit: aad907788e4c903539028af384d90d95a1b21a01
-    submission_commit: pending_current_batch
+    submission_commit: ac0a9cdf137ac886920ac47ef246c91dd24781ee
     sheet: 校2
     title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'
     legacy_form: FrmSirdCompulsoryCourseCredits.cs

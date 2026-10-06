@@ -21,4 +21,6 @@ JSON模式仍需唯讀學校、學制與報表主檔參照。憑證不放命令�
 
 最終驗收：111,343→167,014列，新增55,671，SEQ同數；18557原列每筆18 target欄核對通過。Root以轉換前獨立openpyxl原件預讀再次比對15業務欄及順序，2 JSON、4 SQL、2 retry全PASS；兩次回滾與既存列不變。全solution build/test 3033 PASS、1既有NotExecuted；Python560 PASS＋28 subtests。Fresh Roslyn 27 types、7 bindings、445 calls、零差異，僅限宣告靜態邊界。
 
-Root review已通過，本批待精確stage／commit；提交後下一張校3，正式匯入仍依原裁定維持舊程式及Issue #327追蹤。
+Root review已通過，本批已提交 `ac0a9cdf137ac886920ac47ef246c91dd24781ee`；下一張校3，正式匯入仍依原裁定維持舊程式及Issue #327追蹤。
+
+completion-receipt 的檔案 hash 對應本批實作提交前封存快照。
