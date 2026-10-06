@@ -16,111 +16,164 @@ namespace IPWeb.AccountingImport.Cli.School;
 [Stage("ReadSource", StageBoundary.Effect)]
 public sealed class MoeTuitionFeeStandardReadSourceStage(IUniversityQueryService universities, Func<DateTime> clock, AccountingSeedPipelineContext context) : IReadSourceStage<ImportRequest, MoeTuitionFeeStandardSource>
 {
+    private static readonly string[] FlatHeaders = ["原始列號", "學年度", "學校代碼", "來源分類欄名", "費用"];
+
     public MoeTuitionFeeStandardSource Execute(ImportRequest input)
     {
-        string original;
-        try
-        {
-            using var manifest = JsonDocument.Parse(File.ReadAllText(input.SourceManifestPath ?? ""));
-            var root = manifest.RootElement;
-            original = root.GetProperty("sourcePath").GetString() ?? "";
-            var output = root.GetProperty("outputPath").GetString() ?? "";
-            if (root.GetProperty("schema").GetString() != "ipweb.school.moe-tuition-fee-standard.source-manifest.v1" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty("sourceSha256").GetString()) || !HashMatches(output, root.GetProperty("outputSha256").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))
-                throw new InvalidDataException();
-        }
-        catch (Exception ex)when (ex is not OutOfMemoryException)
-        {
-            throw Fail("InvalidSourceManifest", "原件、byte-copy 與 manifest 路徑及 SHA 必須一致。");
-        }
-
-        using var doc = SpreadsheetDocument.Open(input.FilePath, false);
-        var book = doc.WorkbookPart ?? throw Fail("InvalidWorkbook", "Workbook part missing.");
-        var selected = book.Workbook.Sheets?.Elements<Sheet>().FirstOrDefault(s => input.SheetName is null || s.Name?.Value == input.SheetName);
-        if (selected?.Id?.Value is null)
-            throw Fail("SheetNotFound", "Worksheet not found.");
-        var sheet = (WorksheetPart)book.GetPartById(selected.Id.Value);
-        if (sheet.Worksheet.Descendants<MergeCell>().Any())
-            throw Fail("UnsupportedSourceShape", "平面來源不得含合併儲存格。");
-        var physical = sheet.Worksheet.Descendants<Row>().ToArray();
-        if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)
-            throw Fail("InvalidHeaders", "表頭必須位於第 1 列。");
-        var shared = book.SharedStringTablePart?.SharedStringTable?.Elements<SharedStringItem>().Select(x => x.InnerText).ToArray() ?? [];
-        var headers = Cells(book, physical[0], shared).ToDictionary(c => c.Column, c => c.Value.Trim());
-        var codeColumns = headers.Where(x => x.Value == "學校代碼").Select(x => x.Key).ToArray();
-        var rows = new List<MoeTuitionFeeStandardSourceRow>();
+        (string Original, Dictionary<int, string> Headers, List<MoeTuitionFeeStandardSourceRow> Rows) normalized;
+        try { normalized = ReadNormalized(input); }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        { throw Fail("InvalidNormalizedInput", "正規化輸入、mapping、manifest 與原列對帳不一致。"); }
+        // Every format/provenance/ledger check completes before any reference query.
         var cache = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var row in physical.Skip(1))
+        var rows = new List<MoeTuitionFeeStandardSourceRow>();
+        foreach (var row in normalized.Rows)
         {
-            var cells = Cells(book, row, shared);
-            if (cells.All(c => c.IsBlank))
-                break;
-            var code = codeColumns.Length == 1 ? cells.FirstOrDefault(c => c.Column == codeColumns[0])?.Value.Trim().Replace('\u00a0', ' ') ?? "" : "";
+            var code = row.Cells.Single(c => c.Column == 1).Value.Trim().Replace('\u00a0', ' ');
             if (!cache.TryGetValue(code, out var key))
             {
-                try
-                {
-                    key = universities.GetUniversityKey(code)?.UNIVERSITY_KEY ?? "";
-                }
-                catch (Exception ex)when (ex is not OutOfMemoryException)
-                {
-                    throw Fail("UniversityLookupUnavailable", "學校參照不可用或有歧義。");
-                }
-
-                cache[code] = key;
+                try { cache[code] = key = universities.GetUniversityKey(code)?.UNIVERSITY_KEY ?? ""; }
+                catch (Exception ex) when (ex is not OutOfMemoryException)
+                { throw Fail("UniversityLookupUnavailable", "學校參照不可用或有歧義。"); }
             }
-
-            rows.Add(new(checked((int)(row.RowIndex?.Value ?? 0)), cells, key));
+            rows.Add(row with { UniversityKey = key });
         }
-
-        return new(original, headers, rows, clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture));
+        return new(normalized.Original, normalized.Headers, rows, clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture));
     }
 
+    private static (string Original, Dictionary<int, string> Headers, List<MoeTuitionFeeStandardSourceRow> Rows) ReadNormalized(ImportRequest input)
+    {
+        using var manifest = JsonDocument.Parse(File.ReadAllText(input.SourceManifestPath ?? ""));
+        var root = manifest.RootElement;
+        var original = root.GetProperty("sourcePath").GetString()!;
+        var output = root.GetProperty("outputPath").GetString()!;
+        var configPath = root.GetProperty("configPath").GetString()!;
+        if (root.GetProperty("schema").GetString() != "ipweb.school.normalized-sheet.v1" || root.GetProperty("normalizationMode").GetString() != "unpivot" ||
+            new[] { original, output, configPath, input.SourceManifestPath! }.Any(p => !Path.IsPathFullyQualified(p) || HasSymlink(p)) || original == output ||
+            Path.GetFullPath(input.FilePath) != output || !HashMatches(original, root.GetProperty("sourceSha256").GetString()) ||
+            !HashMatches(output, root.GetProperty("outputSha256").GetString()) || !HashMatches(configPath, root.GetProperty("configSha256").GetString()))
+            throw new InvalidDataException("Unverified source/config/output binding.");
+        using var config = JsonDocument.Parse(File.ReadAllText(configPath));
+        var id = root.GetProperty("configId").GetString();
+        if (config.RootElement.GetProperty("schema").GetString() != "ipweb.school.normalization-config.v1" ||
+            id is not ("school-moe-tuition-fee-standard-hedb" or "school-moe-tuition-fee-standard-moe-technical"))
+            throw new InvalidDataException("Unknown normalized profile.");
+        var mappings = config.RootElement.GetProperty("mappings").EnumerateArray().Where(m => m.GetProperty("id").GetString() == id).ToArray();
+        if (mappings.Length != 1 || !JsonElement.DeepEquals(mappings[0], root.GetProperty("configMapping")))
+            throw new InvalidDataException("Mapping differs.");
+        var mapping = mappings[0];
+        var sheetName = root.GetProperty("outputSheet").GetString();
+        if (sheetName != root.GetProperty("sourceSheet").GetString() || sheetName != mapping.GetProperty("sheetName").GetString() ||
+            (input.SheetName is not null && input.SheetName != sheetName) ||
+            !Strings(root.GetProperty("headers")).SequenceEqual(FlatHeaders) || !Strings(mapping.GetProperty("headers")).SequenceEqual(FlatHeaders))
+            throw new InvalidDataException("Fixed worksheet/header binding differs.");
+        var policy = mapping.GetProperty("unpivot");
+        var ids = policy.GetProperty("idColumns").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+        var valueColumns = policy.GetProperty("valueColumns").EnumerateArray().Select(x => x.GetInt32()).ToHashSet();
+        var rawHeaders = Strings(mapping.GetProperty("sourceHeaders")[0]);
+        if (ids.Length != 2 || ids.Distinct().Count() != 2 || valueColumns.Count == 0 || ids.Any(valueColumns.Contains) ||
+            ids.Concat(valueColumns).Any(c => c < 1 || c > rawHeaders.Length) ||
+            policy.GetProperty("formulaPolicy").GetString() != "reject" || policy.GetProperty("mergedPolicy").GetString() != "reject" ||
+            policy.GetProperty("blankTailPolicy").GetString() != "stop-when-blank-column-index-exceeds-physical-cell-count")
+            throw new InvalidDataException("Unpivot policy differs.");
+        using var doc = SpreadsheetDocument.Open(input.FilePath, false);
+        var book = doc.WorkbookPart ?? throw new InvalidDataException("Missing workbook.");
+        var selected = book.Workbook.Sheets!.Elements<Sheet>().Single(s => s.Name?.Value == sheetName);
+        var sheet = (WorksheetPart)book.GetPartById(selected.Id!.Value!);
+        if (sheet.Worksheet.Descendants<MergeCell>().Any() || sheet.Worksheet.Descendants<CellFormula>().Any())
+            throw new InvalidDataException("Only plain normalized text cells are allowed.");
+        var physical = sheet.Worksheet.Descendants<Row>().ToArray();
+        if (physical.Length != root.GetProperty("dataRowCount").GetInt32() + 1)
+            throw new InvalidDataException("Normalized row count differs.");
+        var shared = book.SharedStringTablePart?.SharedStringTable?.Elements<SharedStringItem>().Select(x => x.InnerText).ToArray() ?? [];
+        var flat = new List<string[]>();
+        for (var rowIndex = 0; rowIndex < physical.Length; rowIndex++)
+        {
+            var row = physical[rowIndex];
+            var cells = row.Elements<Cell>().ToArray();
+            if (row.RowIndex?.Value != rowIndex + 1 || cells.Length != 5)
+                throw new InvalidDataException("Rows must be contiguous with five cells.");
+            var values = new string[5];
+            for (var column = 0; column < 5; column++)
+            {
+                var cell = cells[column];
+                if (cell.CellReference?.Value != $"{(char)('A' + column)}{rowIndex + 1}")
+                    throw new InvalidDataException("Cell coordinates differ.");
+                values[column] = cell.DataType?.Value == CellValues.InlineString ? cell.InlineString?.InnerText ?? ""
+                    : cell.DataType?.Value == CellValues.SharedString ? shared[int.Parse(cell.CellValue!.InnerText, CultureInfo.InvariantCulture)]
+                    : cell.DataType?.Value == CellValues.String ? cell.CellValue?.InnerText ?? ""
+                    : throw new InvalidDataException("Normalized cells must be text; numeric display is Python-owned.");
+            }
+            flat.Add(values);
+        }
+        if (!flat[0].SequenceEqual(FlatHeaders)) throw new InvalidDataException("Unexpected fixed headers.");
+        // These indices identify fixed business names, never source Excel coordinates.
+        var headers = new Dictionary<int, string> { [0] = "學年度", [1] = "學校代碼" };
+        foreach (var header in MoeTuitionFeeStandardApplyBusinessRulesStage.Classifications.Keys)
+            headers.Add(headers.Count, header);
+        var semanticColumns = headers.ToDictionary(x => x.Value, x => x.Key, StringComparer.Ordinal);
+        var inventory = root.GetProperty("sourceRowLedger").EnumerateArray().ToArray();
+        if (inventory.Length == 0 || inventory.Length != root.GetProperty("sourceRowCount").GetInt32())
+            throw new InvalidDataException("Original row inventory differs.");
+        var rows = new List<MoeTuitionFeeStandardSourceRow>();
+        var nextOutput = 2;
+        var previousSource = 1;
+        foreach (var originalRow in inventory)
+        {
+            var number = originalRow.GetProperty("sourceRow").GetInt32();
+            var idValues = Strings(originalRow.GetProperty("idValues"));
+            var originalCells = originalRow.GetProperty("sourceCells").EnumerateArray().ToDictionary(c => c.GetProperty("column").GetInt32());
+            if (number != previousSource + 1 || idValues.Length != 2 ||
+                !ids.Select(c => originalCells.TryGetValue(c, out var cell) ? cell.GetProperty("value").GetString() : "").SequenceEqual(idValues))
+                throw new InvalidDataException("Original row/identity binding differs.");
+            previousSource = number;
+            var businessCells = new List<MoeTuitionFeeStandardCell> { new(0, idValues[0]), new(1, idValues[1]) };
+            var usedColumns = new HashSet<int>();
+            var originalCoordinates = originalCells.Values.ToDictionary(c => c.GetProperty("coordinate").GetString()!, c => c.GetProperty("column").GetInt32(), StringComparer.Ordinal);
+            var coveredCoordinates = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var emitted in originalRow.GetProperty("outputs").EnumerateArray())
+            {
+                var outputRow = emitted.GetProperty("outputRow").GetInt32();
+                var sourceColumn = emitted.GetProperty("sourceColumn").GetInt32();
+                var header = emitted.GetProperty("sourceHeader").GetString()!;
+                var fee = emitted.GetProperty("value").GetString()!;
+                if (outputRow != nextOutput || outputRow > flat.Count || !valueColumns.Contains(sourceColumn) || !usedColumns.Add(sourceColumn) ||
+                    !originalCells.TryGetValue(sourceColumn, out var originalCell) || originalCell.GetProperty("value").GetString() != fee ||
+                    rawHeaders[sourceColumn - 1].Trim() != header || !semanticColumns.ContainsKey(header) ||
+                    !flat[outputRow - 1].SequenceEqual(new[] { number.ToString(CultureInfo.InvariantCulture), idValues[0], idValues[1], header, fee }))
+                    throw new InvalidDataException("Flat row must have exactly one matching original cell.");
+                if (!coveredCoordinates.Add(originalCell.GetProperty("coordinate").GetString()!))
+                    throw new InvalidDataException("Original cell is emitted more than once.");
+                nextOutput++;
+                businessCells.Add(new(semanticColumns[header], fee));
+            }
+            foreach (var omitted in originalRow.GetProperty("omittedCells").EnumerateArray())
+            {
+                var coordinate = omitted.GetProperty("coordinate").GetString()!;
+                if (!originalCoordinates.TryGetValue(coordinate, out var column) || !coveredCoordinates.Add(coordinate))
+                    throw new InvalidDataException("Original cell partition overlaps or references a missing cell.");
+                var reason = omitted.GetProperty("reason").GetString();
+                if (reason == "identity-column" ? !ids.Contains(column)
+                    : reason == "not-selected-value-column" ? ids.Contains(column) || valueColumns.Contains(column)
+                    : reason != "after-physical-blank-tail-break")
+                    throw new InvalidDataException("Undeclared cell omission reason.");
+            }
+            if (coveredCoordinates.Count != originalCoordinates.Count)
+                throw new InvalidDataException("Every original physical cell needs exactly one disposition.");
+            rows.Add(new(number, businessCells, ""));
+        }
+        if (nextOutput != flat.Count + 1) throw new InvalidDataException("Unaccounted normalized rows.");
+        return (original, headers, rows);
+    }
+
+    private static string[] Strings(JsonElement array) => array.EnumerateArray().Select(x => x.GetString() ?? throw new InvalidDataException("Text required.")).ToArray();
     private static bool HasSymlink(string path)
     {
         for (string? current = Path.GetFullPath(path); current is not null; current = Path.GetDirectoryName(current))
-            if (new FileInfo(current).LinkTarget is not null)
-                return true;
+            if (new FileInfo(current).LinkTarget is not null) return true;
         return false;
     }
-
-    private static bool HashMatches(string path, string? expected) => string.Equals(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))), expected, StringComparison.OrdinalIgnoreCase);
-    private static IReadOnlyList<MoeTuitionFeeStandardCell> Cells(WorkbookPart book, Row row, string[] shared)
-    {
-        var result = new List<MoeTuitionFeeStandardCell>();
-        foreach (var cell in row.Elements<Cell>())
-        {
-            if (cell.CellFormula is not null)
-                throw Fail("UnsupportedSourceShape", "公式需要獨立核准來源 profile。");
-            var col = 0;
-            foreach (var ch in (cell.CellReference?.Value ?? "").TakeWhile(char.IsLetter))
-                col = checked(col * 26 + char.ToUpperInvariant(ch) - 'A' + 1);
-            if (col == 0 || result.Any(c => c.Column == col - 1))
-                throw Fail("InvalidCellReference", "欄座標缺漏或重複。");
-            var raw = cell.CellValue?.InnerText ?? "";
-            var blank = cell.CellValue is null && cell.InlineString is null && cell.DataType is null;
-            if (cell.DataType?.Value == CellValues.SharedString)
-                raw = shared[int.Parse(raw, CultureInfo.InvariantCulture)];
-            else if (cell.DataType?.Value == CellValues.InlineString)
-                raw = cell.InlineString?.InnerText ?? "";
-            else if (cell.DataType is null || cell.DataType.Value == CellValues.Number)
-            {
-                var format = book.WorkbookStylesPart?.Stylesheet?.CellFormats?.Elements<CellFormat>().ElementAtOrDefault((int)(cell.StyleIndex?.Value ?? 0))?.NumberFormatId?.Value ?? 0;
-                if (!blank && format is not (0 or 3 or 49))
-                    throw Fail("UnsupportedNumericFormat", "不支援未核准數值格式。");
-                if (raw.Length > 0 && decimal.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var number))
-                {
-                    if (format == 3 && number != decimal.Truncate(number))
-                        throw Fail("UnsupportedNumericFormat", "格式 #,##0 的非整數值尚未核准，拒絕捨入。");
-                    raw = number.ToString(format == 3 ? "N0" : "G29", CultureInfo.InvariantCulture);
-                }
-            }
-            else if (cell.DataType.Value != CellValues.String)
-                throw Fail("UnsupportedSourceShape", "不支援此儲存格型別。");
-            result.Add(new(col - 1, raw, blank));
-        }
-
-        return result;
-    }
+    private static bool HashMatches(string path, string? expected) => expected is { Length: 64 } && string.Equals(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))), expected, StringComparison.OrdinalIgnoreCase);
 
     internal static AccountingImportException Fail(string code, string message, int? row = null, string? field = null) => new([new(code, message, row, field)]);
     ErrorCollection<MoeTuitionFeeStandardSource> IStage<ImportRequest, ErrorCollection<MoeTuitionFeeStandardSource>>.Execute(ImportRequest input) => AccountingSeedStageExecution.Execute("ReadSource", Execute, input, context, _ => 1, x => x.Rows.Count, x => context.SetSourceRowCount(x.Rows.Count));
@@ -188,8 +241,6 @@ public sealed class MoeTuitionFeeStandardApplyBusinessRulesStage(AccountingSeedP
             var fees = new List<KeyValuePair<string, string>>();
             foreach (var cell in row.Cells)
             {
-                if (cell.IsBlank && cell.Column > row.Cells.Count)
-                    break;
                 if (!source.Headers.TryGetValue(cell.Column, out var header))
                     throw MoeTuitionFeeStandardReadSourceStage.Fail("MissingCellHeader", "實體欄缺少表頭。", row.RowNumber);
                 var value = cell.Value.Replace('\u00a0', ' ').Trim();

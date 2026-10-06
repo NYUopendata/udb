@@ -117,7 +117,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     }
 
     [Fact]
-    public void Legacy_late_blank_break_stops_cells()
+    public void Semantic_indices_do_not_apply_original_Excel_blank_tail_rule()
     {
         var s = Source()with
         {
@@ -146,7 +146,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
             },
             Rows = [new(2, [new(0, "114"), new(1, "0001"), new(2, "1"), new(7, "", true), new(8, "2")], "")]
         };
-        Assert.Single(Assert.Single(Rules(s).Rows).Fees);
+        Assert.Equal(3, Assert.Single(Rules(s).Rows).Fees.Count);
     }
 
     [Theory]
@@ -209,87 +209,61 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     {
         Directory.CreateDirectory(dir);
         var original = Path.Combine(dir, "高教.xlsx");
-        using (var doc = SpreadsheetDocument.Create(original, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        var copy = Path.Combine(dir, "normalized.xlsx");
+        var fee = mode == "blank-format" ? "" : mode == "format3-thousands" ? "1,234" : mode == "format3" ? "114" : "12";
+        string[] rawHeaders = ["學年度", "學校代碼", Header];
+        string[] flatHeaders = ["原始列號", "學年度", "學校代碼", "來源分類欄名", "費用"];
+        void WriteBook(string path, string[] headers, string[] values)
         {
-            var book = doc.AddWorkbookPart();
-            book.Workbook = new Workbook();
-            var ws = book.AddNewPart<WorksheetPart>();
-            var data = new SheetData();
-            ws.Worksheet = new Worksheet(data);
-            Cell C(string pos, string value) => new()
+            using var document = SpreadsheetDocument.Create(path, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook);
+            var book = document.AddWorkbookPart(); book.Workbook = new Workbook();
+            var worksheet = book.AddNewPart<WorksheetPart>(); var data = new SheetData(); worksheet.Worksheet = new Worksheet(data);
+            for (var row = 1; row <= 2; row++)
             {
-                CellReference = pos,
-                DataType = CellValues.InlineString,
-                InlineString = new InlineString(new Text(value))
-            };
-            data.Append(new Row(new[] { C("A1", "學年度"), C("B1", "學校代碼"), C("C1", Header) }) { RowIndex = 1 });
-            var cell = C("C2", "12");
-            if (mode is "numeric-format" or "blank-format")
-            {
-                var styles = book.AddNewPart<WorkbookStylesPart>();
-                styles.Stylesheet = new Stylesheet(new CellFormats(new CellFormat() { NumberFormatId = 14 }));
-                cell = new Cell()
-                {
-                    CellReference = "C2",
-                    StyleIndex = 0,
-                    CellValue = mode == "blank-format" ? null : new CellValue("12")
-                };
+                var cells = row == 1 ? headers : values;
+                data.Append(new Row(cells.Select((value, column) => new Cell { CellReference = $"{(char)('A' + column)}{row}", DataType = CellValues.InlineString, InlineString = new InlineString(new Text(value)) })) { RowIndex = (uint)row });
             }
-
-            if (mode.StartsWith("format3", StringComparison.Ordinal))
+            if (path == copy)
             {
-                var styles = book.AddNewPart<WorkbookStylesPart>();
-                styles.Stylesheet = new Stylesheet(new CellFormats(new CellFormat() { NumberFormatId = 3 }));
-                cell = new Cell()
-                {
-                    CellReference = "C2",
-                    StyleIndex = 0,
-                    CellValue = new CellValue(mode == "format3-thousands" ? "1234" : mode == "format3-fraction" ? "1.5" : "114")
-                };
+                var cell = data.Elements<Row>().Last().Elements<Cell>().Last();
+                if (mode == "formula") cell.CellFormula = new CellFormula("1+1");
+                if (mode is "numeric-format" or "format3-fraction")
+                { cell.InlineString = null; cell.DataType = CellValues.Number; cell.CellValue = new CellValue("1.5"); }
+                if (mode == "merge") worksheet.Worksheet.Append(new MergeCells(new MergeCell { Reference = "A1:B1" }));
             }
-
-            if (mode == "formula")
-                cell.CellFormula = new CellFormula("1+1");
-            data.Append(new Row(new[] { C("A2", "114"), C("B2", "0001"), cell }) { RowIndex = 2 });
-            if (mode == "merge")
-                ws.Worksheet.Append(new MergeCells(new MergeCell() { Reference = "A1:B1" }));
-            data.Append(new Row(new[] { new Cell() { CellReference = "A3" } }) { RowIndex = 3 });
-            data.Append(new Row(new[] { C("A4", "114"), C("B4", "0001"), C("C4", "99") }) { RowIndex = 4 });
-            book.Workbook.Append(new Sheets(new Sheet() { Id = book.GetIdOfPart(ws), SheetId = 1, Name = "data" }));
+            book.Workbook.Append(new Sheets(new Sheet { Id = book.GetIdOfPart(worksheet), SheetId = 1, Name = "data" }));
         }
-
-        var copy = Path.Combine(dir, "copy.xlsx");
-        File.Copy(original, copy);
+        WriteBook(original, rawHeaders, ["114", "0001", fee]);
+        WriteBook(copy, flatHeaders, ["2", "114", "0001", Header, fee]);
         string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
-        var manifest = Path.Combine(dir, "manifest.json");
+        var config = Path.Combine(dir, "mapping.json");
+        var mapping = new { id = "school-moe-tuition-fee-standard-hedb", fileNamePattern = ".*", sheetName = "data", sourceHeaders = new[] { rawHeaders }, headers = flatHeaders,
+            unpivot = new { idColumns = new[] { 1, 2 }, valueColumns = new[] { 3 }, formulaPolicy = "reject", mergedPolicy = "reject", blankTailPolicy = "stop-when-blank-column-index-exceeds-physical-cell-count", numericFormats = new Dictionary<string, string> { ["0"] = "invariant-general", ["3"] = "integer-grouped", ["49"] = "text" } } };
+        File.WriteAllText(config, JsonSerializer.Serialize(new { schema = "ipweb.school.normalization-config.v1", mappings = new[] { mapping } }));
         if (mode == "parent-symlink")
         {
-            var link = Path.Combine(dir, "link");
-            Directory.CreateSymbolicLink(link, dir);
-            original = Path.Combine(link, "高教.xlsx");
+            var link = Path.Combine(dir, "link"); Directory.CreateSymbolicLink(link, dir); original = Path.Combine(link, "高教.xlsx");
         }
-
-        File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.moe-tuition-fee-standard.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = copy, outputSha256 = Hash(copy) }));
-        if (mode == "hash")
-            File.AppendAllText(copy, "bad");
+        var manifest = Path.Combine(dir, "manifest.json");
+        File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.normalized-sheet.v1", normalizationMode = "unpivot", sourcePath = original, sourceSha256 = Hash(original), sourceSheet = "data",
+            configPath = config, configSha256 = Hash(config), configId = mapping.id, configMapping = mapping,
+            outputPath = copy, outputSha256 = Hash(copy), outputSheet = "data", headers = flatHeaders, dataRowCount = 1, sourceRowCount = 1,
+            sourceRowLedger = new[] { new { sourceRow = 2, idValues = new[] { "114", "0001" }, sourceValues = new[] { "114", "0001", fee },
+                sourceCells = new[] { new { coordinate = "A2", column = 1, value = "114" }, new { coordinate = "B2", column = 2, value = "0001" }, new { coordinate = "C2", column = 3, value = fee } },
+                outputs = new[] { new { outputRow = 2, sourceColumn = 3, sourceHeader = Header, value = fee } },
+                omittedCells = new[] { new { coordinate = "A2", reason = "identity-column" }, new { coordinate = "B2", reason = "identity-column" } } } } }));
+        if (mode == "hash") File.AppendAllText(copy, "bad");
         if (mode is "schema" or "outputPath" or "sourceSha256" or "outputSha256")
         {
-            var data = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(manifest))!;
-            data[mode] = "invalid";
-            File.WriteAllText(manifest, JsonSerializer.Serialize(data));
+            var metadata = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(manifest))!;
+            metadata[mode] = "invalid"; File.WriteAllText(manifest, metadata.ToJsonString());
         }
-
-        if (mode == "symlink")
-        {
-            File.Delete(copy);
-            File.CreateSymbolicLink(copy, original);
-        }
-
+        if (mode == "symlink") { File.Delete(copy); File.CreateSymbolicLink(copy, original); }
         return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
     }
 
     [Fact]
-    public void Read_materializes_reference_and_clock_stops_at_blank()
+    public void Read_materializes_reference_and_clock_from_verified_inventory()
     {
         var req = Workbook();
         var q = Substitute.For<IUniversityQueryService>();
@@ -441,17 +415,17 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     }
 
     [Fact]
-    public void Styled_physical_blank_preserves_blank_semantics()
+    public void Normalized_explicit_blank_fee_preserves_empty_text()
     {
         var req = Workbook("blank-format");
         var actual = new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req);
-        Assert.True(Assert.Single(actual.Rows).Cells.Single(c => c.Column == 2).IsBlank);
+        Assert.Equal("", Assert.Single(actual.Rows).Cells.Single(c => c.Column == 2).Value);
     }
 
     [Theory]
     [InlineData("format3", "114")]
     [InlineData("format3-thousands", "1,234")]
-    public void Reviewed_integer_format3_uses_legacy_display(string mode, string expected)
+    public void Python_materialized_integer_display_is_not_reinterpreted(string mode, string expected)
     {
         var req = Workbook(mode);
         var source = new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req);
@@ -459,7 +433,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     }
 
     [Fact]
-    public void Unreviewed_fractional_format3_rejected()
+    public void Raw_numeric_cells_are_rejected_by_normalized_entry()
     {
         var req = Workbook("format3-fraction");
         Assert.Throws<AccountingImportException>(() => new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req));

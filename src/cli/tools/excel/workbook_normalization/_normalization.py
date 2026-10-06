@@ -17,6 +17,9 @@ def normalize_with_rule(
     merged_ranges: list[MergedCellRange] | None = None,
     cell_facts: dict | None = None,
 ) -> NormalizedSheet:
+    if rule.unpivot is not None:
+        from ._unpivot import normalize_unpivot
+        return normalize_unpivot(matrix, rule, cell_facts or {}, merged_ranges or [])
     if rule.projection is not None:
         from ._projection import normalize_projection
         return normalize_projection(matrix, rule, cell_facts or {})

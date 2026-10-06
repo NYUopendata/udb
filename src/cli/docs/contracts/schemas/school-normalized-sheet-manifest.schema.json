@@ -153,7 +153,99 @@
     "outputSheet": {
       "type": "string",
       "minLength": 1
+    },
+    "normalizationMode": {
+      "const": "unpivot"
+    },
+    "sourceRowCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceRowLedger": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceRow",
+          "idValues",
+          "sourceValues",
+          "sourceCells",
+          "outputs",
+          "omittedCells"
+        ],
+        "properties": {
+          "sourceRow": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "idValues": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceCells": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "outputRow",
+                "sourceColumn",
+                "sourceHeader",
+                "value"
+              ]
+            }
+          },
+          "omittedCells": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "excludedRows": {
+      "type": "array"
+    },
+    "sourceRowNumbers": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 2
+      }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "normalizationMode"
+        ]
+      },
+      "then": {
+        "required": [
+          "sourceRowCount",
+          "sourceRowLedger"
+        ]
+      }
+    }
+  ]
 }

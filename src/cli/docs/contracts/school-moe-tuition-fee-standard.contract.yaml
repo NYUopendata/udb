@@ -1,21 +1,21 @@
 schema: ipweb.contract.v1
 id: school.moe_tuition_fee_standard.import
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   status: approved_for_implementation
 source:
   facts_ref: ../school/report-migration/moe-tuition-fee-standard/source-facts.json
   profiles: [114_HEDB_flat, 114_MOE_technical_flat]
   year: source_Int32_no_positive_only_restriction
-  worksheet: first_or_explicit_name
-  header: physical_row_1_exact_trimmed_legacy_names
-  normalization: byte_copy_with_original_path_and_both_sha256_manifest_no_cell_materialization
-  unsupported: multirow_headers_merged_cells_formulas_unreviewed_numeric_formats
+  worksheet: manifest_bound_outputSheet_optional_request_must_match
+  header: fixed_five_column_normalized_header_at_row_1
+  normalization: shared_JSON_unpivot_present_physical_cells_with_complete_source_row_ledger
+  unsupported: source_formulas_merged_cells_unreviewed_numeric_formats_or_noninteger_format3
   readonly: original_and_normalized_never_overwrite
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: verify_manifest_hashes_and_identical_copy_read_physical_cells_materialize_shared_lookup_results_and_single_injected_clock
+    ReadSource: verify_shared_manifest_mapping_and_long_flat_ledger_rebuild_fixed_semantic_DTO_and_materialize_lookup_clock
     Validate: require_year_school_code_unique_headers_and_at_least_one_known_classification
     ApplyBusinessRules: trim_like_legacy_Int32_year_materialized_lookup_source_order_classification_mapping
     ShapeTarget: expand_only_present_classification_cells_preserve_order_and_duplicates_no_lookup_parse_or_IO
@@ -26,8 +26,8 @@ behavior:
   classification_map_ref: ../school/report-migration/moe-tuition-fee-standard/source-facts.json#/classification_map
   classification_count: 19
   physical_cells: absent_cell_emits_no_classification_explicit_blank_emits_empty_string
-  legacy_blank_break: stop_row_cell_iteration_when_blank_cell_zero_based_column_exceeds_physical_cell_count
-  termination: stop_at_first_physical_row_with_all_blank_cells
+  legacy_blank_break: declarative_Python_policy_stops_at_blank_cell_when_zero_based_column_exceeds_physical_cell_count_and_records_omitted_cells
+  termination: reject_unreviewed_blank_data_rows_no_silent_unpivot_loss
   fee: trimmed_display_text_not_numeric_no_range_aggregation_no_NULL_literal_conversion
   unicode: NBSP_to_ASCII_space_only_other_decodable_characters_preserved_no_normalization
   data_source: full_original_path_case_sensitive_independent_matches_in_order_高教_HEDB_技專_TVEDB_統計處_STAT_教育部_MOE_last_match_wins_empty_if_none
@@ -60,14 +60,35 @@ acceptance:
 exclusions: [school11, other_school_reports, source_edits, formal_schema_changes, production_release, push]
 delivery:
   command: moe-tuition-fee-standard_import_--file_--manifest_--sheet_optional_--target_json_or_mssql_--output_for_json
-  normalization_tool: src/cli/tools/excel/normalize_moe_tuition_fee_standard.py
-  normalization_arguments: source_output_manifest
-  manifest_schema: ipweb.school.moe-tuition-fee-standard.source-manifest.v1
-  manifest_fields: [schema, sourcePath, sourceSha256, outputPath, outputSha256]
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  normalization_arguments: --source_--config_--out
+  manifest_schema: ipweb.school.normalized-sheet.v1
+  manifest_fields: [schema, sourcePath, sourceSha256, configPath, configSha256, configId, configMapping, sourceSheet, outputPath, outputSha256, outputSheet, headers, dataRowCount, sourceRowCount, sourceRowLedger]
   path_policy: fully_qualified_paths_original_never_modified_output_and_manifest_new_files_only_symlink_rejected
-  normalization_steps: reject_existing_destinations_then_byte_copy_original_and_write_both_hashes_no_reformatting
-  import_guard: schema_paths_both_hashes_and_byte_identical_original_normalized_required
+  normalization_steps: declared_structural_unpivot_without_business_classification_codes
+  import_guard: fixed_format_full_mapping_and_hash_bindings_complete_one_to_one_long_row_to_source_cell_ledger
 approved_difference_candidates:
   - Duplicate headers and missing required header or all classification headers fail before commit instead of legacy incidental matching.
   - Formulas, merged cells and unreviewed numeric display formats fail closed instead of relying on ambient Excel display formatting.
   - Invalid source or reference failures return structured errors instead of legacy swallowed exceptions.
+
+normalized_input:
+  headers: [原始列號, 學年度, 學校代碼, 來源分類欄名, 費用]
+  profiles: [school-moe-tuition-fee-standard-hedb, school-moe-tuition-fee-standard-moe-technical]
+  source_count: verified_source_row_inventory_count_including_zero_classification_rows_not_flat_row_count
+  ledger: every_original_row_and_physical_cell_preserved_with_idValues_and_outputRow_sourceColumn_sourceHeader_value_binding
+  row_binding: each_flat_row_has_exactly_one_ledger_output_with_matching_original_row_year_school_header_fee
+  business_adapter: fixed_semantic_header_indices_only_not_original_excel_geometry
+  failure: InvalidNormalizedInput_before_reference_lookup_or_write
+  generic_unpivot:
+    output_order: original_row_then_original_physical_column_order
+    physical_cells: absent_omitted_explicit_blank_emits_empty_string
+    numeric_formats: {0: invariant-general, 3: integer-grouped, 49: text}
+    format3_fraction: reject_no_rounding
+    formula_policy: reject
+    merged_policy: reject
+    blank_tail_policy: stop-when-blank-column-index-exceeds-physical-cell-count
+    source_fields: idColumns_and_valueColumns_from_JSON_no_report_name_branch
+    projection_mode: mutually_exclusive_with_existing_projection
+  expected_authority: independent_original_OOXML_reader_and_reference_snapshot_never_normalized_or_shared_mapping
+  mutation_controls: [drop_classification_cell, add_absent_cell, swap_values_preserving_sums, lose_zero_classification_source_row]

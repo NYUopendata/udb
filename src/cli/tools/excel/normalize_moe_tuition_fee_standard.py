@@ -1,4 +1,7 @@
-"""Preserve physical XLSX cells for the approved flat school 1-2 profiles."""
+"""Legacy evidence-only byte-copy tool; the current CLI rejects this manifest.
+
+Use normalize_excel.py with school-normalization.headers.json for current imports.
+"""
 import argparse,hashlib,json,shutil
 from pathlib import Path
 

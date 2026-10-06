@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.22.0
+version: 1.23.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_1_2
-  pending_slices: [school_1_2, school_2, school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
+  ordered_next: school_2
+  pending_slices: [ school_2, school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: school1-1-normalization/README.md
+  active_slice_review: moe-tuition-fee-standard/shared-unpivot/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_latest_SOP_original_excel_JSON_SQL_acceptance_other17_static_audit
-  migration_complete_count: 1
-  migration_pending_count: 17
+  audit_kind: school1_1_and_school1_2_latest_SOP_original_excel_JSON_SQL_acceptance_other16_static_audit
+  migration_complete_count: 2
+  migration_pending_count: 16
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.23.0
+    date: 2026-10-06
+    change_set: [school1_2_shared_physical_unpivot_fixed_CLI_original_cell_ledger_acceptance]
+    status_delta: 2_migration_done_16_pending_approved_offline_profiles_only
   - version: 1.22.0
     date: 2026-10-06
     change_set: [school1_1_generic_provenance_fixed_CLI_original_oracle_full_acceptance]
@@ -200,22 +204,25 @@ slices:
     completed_gate_limits: offline_isolated_schema_synthetic_references_only_formal_DB_connection_prohibited_historical_sequence_gap_retained
     inventory_reference: inventory-2026-10-03.json
   - report_code: school_1_2
-    submission_commit: 1127776564fb6c01cf2f687f1511cdfc29944a08
+    historical_submission_commit: 1127776564fb6c01cf2f687f1511cdfc29944a08
+    submission_commit: pending_current_batch
     sheet: 校1-2
     title: 學費、雜費收費基準-以學院統計
     legacy_form: FrmMoeTuitionFeeStandard.cs
     target_tables: [MOE_TUITION_FEE_STANDARD]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_CELL_UNPIVOT
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_two_approved_114_profiles
+    latest_sop_end_to_end_status: PASS
     reassessment: sop-reaudit-2026-10-06.md
-    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: moe-tuition-fee-standard/shared-unpivot/README.md
+    closeout_status: root_review_commit_pending
     academic_years: [114]
     profiles:
       HEDB: {source_rows: 74, target_rows_per_import: 1184}
@@ -228,8 +235,8 @@ slices:
       endpoint: 127.0.0.1:14365
       database: IPWEB_SCHOOL12_20261005
       source_facts: moe-tuition-fee-standard/source-facts.json
-      acceptance: moe-tuition-fee-standard/acceptance-2026-10-05.md
-      archive_manifest: moe-tuition-fee-standard/evidence/manifest.json
+      acceptance: moe-tuition-fee-standard/shared-unpivot/README.md
+      archive_manifest: moe-tuition-fee-standard/shared-unpivot/evidence-archive.json
       reference_mode: SIMULATED_SOURCE_DERIVED
       formal_schema: NOT_VERIFIED
       formal_identity: NOT_VERIFIED

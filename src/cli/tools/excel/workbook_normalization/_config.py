@@ -70,6 +70,8 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         if unknown_transforms:
             raise ValueError(f"mapping[{index}] dataRowPolicy.allowedTransforms contains unsupported transforms: {unknown_transforms}")
 
+        if mapping.get("projection") is not None and mapping.get("unpivot") is not None:
+            raise ValueError("projection and unpivot are mutually exclusive")
         re.compile(file_name_pattern)
         rules.append(
             NormalizationRule(
@@ -86,6 +88,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 data_source,
                 year,
                 mapping.get("projection"),
+                mapping.get("unpivot"),
             )
         )
 

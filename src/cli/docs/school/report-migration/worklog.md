@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1已完成兩個核准114原件的共用Python追溯、固定CLI入口及原件→JSON／隔離SQL驗收；完整migration為1完成／17待補齊。3019原列全數對帳；本輪隔離庫9058→18115列、SEQ9057→18114，兩輪、兩次真回滾／重試及root獨立原件核對通過。solution build、2999個.NET測試（另1既有skip）、538個Python測試＋28subtests通過。詳見[本次證據](school1-1-normalization/README.md)。
+校1-1與校1-2完整migration已完成核准離線profiles，合計2完成／16待補齊。校1-2共用JSON→Python純結構unpivot→固定5欄CLI，147原列／1469費用格逐欄核對原件；隔離庫保留既存4408列，雙輪及兩來源真回滾／重試後8815列，新增4407。root獨立原件覆核PASS；3013個.NET測試（另1既有skip）、547個Python測試＋28subtests及fresh Roslyn比較通過。詳見[校1-2證據](moe-tuition-fee-standard/shared-unpivot/README.md)。
 
-root覆核通過，實作提交 `28a986969003`；下一個單位為校1-2。正式資料庫未連線，正式schema/reference限制保留。校3正式舊匯入、校15已接受CP950限制、校17原碼1195及兩問題列隔離決議保持有效。
+本批待root最終覆核與commit，之後下一項校2。正式資料庫未連線；正式schema/reference限制保留。校3正式舊匯入、校15已接受CP950限制、校17原碼1195及兩問題列隔離決議不變。
 
 ## 歷史紀錄
 

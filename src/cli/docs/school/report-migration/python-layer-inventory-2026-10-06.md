@@ -6,14 +6,14 @@
 
 「有 Python 工具」、「Python 確實轉換欄位」與「JSON 結構規格驅動共用 Python flatten」為不同完成程度。manifest 是來源與產物紀錄，本身不代表存在輸入結構 mapping。
 
-18 個表冊身分都有 Python 前處理路徑。目前4 個身分使用共用 JSON mapping，2 個使用專用轉換程式，12 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
+18 個表冊身分都有 Python 前處理路徑。目前5 個身分使用共用 JSON mapping，2 個使用專用轉換程式，11 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
 
 ## 清單
 
 | 校務表冊 | Python 層實際行為 | JSON 結構驅動共用 flatten | 主要程式／設定（相對 src/cli） |
 | --- | --- | --- | --- |
 | 校1-1 | 共用JSON mapping、config雜湊及完整對應追溯；固定CLI入口、3019原列獨立對帳通過 | 有，兩核准114原件已驗 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校1-2 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_moe_tuition_fee_standard.py` |
+| 校1-2 | 共用JSON純結構unpivot、保缺格／明確空格差異及完整原列原格去向；CLI固定5欄 | 有，147原列／1469費用格獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校2 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_compulsory_course_credits.py` |
 | 校3 | 原檔複製、來源／輸出 SHA manifest；仍依既有匯入程式運行 | 無 | `tools/excel/normalize_graduate_credit_structure.py` |
 | 校4 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_moe_lecture_info.py` |
@@ -34,6 +34,6 @@
 ## 限制與後續
 
 - 校8／9的mapping歷史上放在student設定中，仍屬校務表冊；不能只搜尋school設定判定遺漏。
-- 12個複製流程足以接收已是平面的已驗來源，但尚未提供JSON結構規格驅動的原始複合表轉換，未驗來源格式不可推定支援。
+- 11個複製流程足以接收已是平面的已驗來源，但尚未提供JSON結構規格驅動的原始複合表轉換，未驗來源格式不可推定支援。
 - 校10／11已有Python實質欄位轉換；將規則搬入共用JSON層仍是不同工作。
 - 本盤點描述Python層；最新migration狀態以全表重查為準，既有正式schema／參照或發布限制保留；校3正式結構問題仍另案揭露並維持舊匯入。

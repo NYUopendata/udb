@@ -47,6 +47,7 @@ class NormalizationRule:
     data_source: str = "N/A"
     year: int | None = None
     projection: dict | None = None
+    unpivot: dict | None = None
 
 
 @dataclass(frozen=True)

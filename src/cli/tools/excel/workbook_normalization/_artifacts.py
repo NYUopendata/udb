@@ -104,6 +104,8 @@ def write_normalized_artifacts(
         if normalized.projection_metadata is not None:
             report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
                           excludedRows=normalized.projection_metadata["excludedRows"])
+            if "sourceRowLedger" in normalized.projection_metadata:
+                report["sourceRowLedger"] = normalized.projection_metadata["sourceRowLedger"]
 
         for artifact, payload in [(manifest_path, manifest), (report_path, report)]:
             text = json.dumps(payload, ensure_ascii=False, indent=2)

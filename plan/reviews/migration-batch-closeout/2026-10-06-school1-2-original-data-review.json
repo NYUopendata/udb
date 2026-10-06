@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Original Excel via independent openpyxl reader; no normalized data or normalizer/oracle implementation used to derive expected",
+  "profiles": [
+    {
+      "sourceSha256": "54d6a627bd685c6e7ff3ba3ccc80bd5f0056df80a768a7f8ae4fb94176d21b94",
+      "originalRows": 73,
+      "physicalFeeCells": 285,
+      "allFiveBusinessFieldsAndOrderEqual": true,
+      "ledgerEveryOriginalRowAndPhysicalCellAccounted": true
+    },
+    {
+      "sourceSha256": "b4e1dc024ccacec130715b54e452544ffa7f0429d5b31693c00009bcd3896104",
+      "originalRows": 74,
+      "physicalFeeCells": 1184,
+      "allFiveBusinessFieldsAndOrderEqual": true,
+      "ledgerEveryOriginalRowAndPhysicalCellAccounted": true
+    }
+  ],
+  "initialRows": 4408,
+  "finalRows": 8815,
+  "existingRowsUnchanged": true,
+  "twoFailuresRollback": true,
+  "twoRetriesVerified": true,
+  "allReceiptArtifactHashesVerified": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_VERIFIED"
+}
