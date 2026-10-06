@@ -107,6 +107,18 @@ public sealed class IndustryResearchTests
         => new IndustryResearchApplyBusinessRulesStage()
             .Execute(new IndustryResearchValidateStage().Execute(source));
 
+    /// <summary>Every uncommitted row keeps a zero identity placeholder regardless of row index.</summary>
+    [Fact]
+    public void Prepare_does_not_predict_database_identity()
+    {
+        var request=new ImportRequest("source.xlsx",null,true,"json",null);
+        var context=new AccountingSeedPipelineContext(request);
+        var shaped=new IndustryResearchShapeTargetStage().Execute(Apply(Source()));
+        var plan=new IndustryResearchPrepareWriteStage(context,()=>new DateTime(2026,10,6)).Execute(shaped);
+        Assert.Equal(12,plan.Rows.Count);
+        Assert.All(plan.Rows,row=>Assert.Equal(0,row.RPT_SEQ));
+    }
+
     private static IndustryResearchSource Source(string amount = "1", string file = "高教.xlsx", string year = "113")
         => new(file, Headers, [new WorksheetRow(2, new[] { year, "0001", "校名", " 學校 " }.Concat(Enumerable.Repeat(amount, 12)).ToArray())], new Dictionary<string, string?> { ["0001"] = null });
 }

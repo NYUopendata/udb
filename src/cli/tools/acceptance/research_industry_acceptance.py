@@ -149,7 +149,7 @@ def compare_rows(actual, expected, start_sequence, json_mode=False):
         if observed['RESEARCH_PROJECT_KEY'] != key:
             raise ValueError('Business sequence differs')
         identity = observed['RPT_SEQ']
-        if not isinstance(identity, int) or (json_mode and identity != index):
+        if not isinstance(identity, int) or (json_mode and identity != 0):
             raise ValueError('Invalid identity or JSON placeholder')
         identities.append(identity)
         stamp = observed['TRX_DATE']

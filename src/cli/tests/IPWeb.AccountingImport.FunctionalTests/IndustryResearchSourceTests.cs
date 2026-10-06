@@ -79,6 +79,9 @@ public sealed class IndustryResearchSourceTests
             Assert.Equal("HEDB",rows[0].GetProperty("DATA_SOURCE").GetString());
             Assert.Equal("2026/01/02 03:04:05",rows[0].GetProperty("TRX_DATE").GetString());
             Assert.False(outcome.Persistence!.HasDatabaseSideEffects);
+            Assert.Equal(12,outcome.Persistence.PreparedRowCount);
+            Assert.Equal(0,outcome.Persistence.CommittedRowCount);
+            Assert.All(rows.EnumerateArray(), row=>Assert.Equal(0,row.GetProperty("RPT_SEQ").GetInt32()));
         }
         finally{File.Delete(path);File.Delete(path+".manifest.json");File.Delete(artifact);}
     }

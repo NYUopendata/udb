@@ -13,7 +13,7 @@ public sealed class JsonIndustryResearchPersistence : IIndustryResearchPersisten
             throw new AccountingImportException([new("MissingOutputPath","JSON output path is required.",null,null)]);
         var path=Path.GetFullPath(request.OutputPath);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        var result=new IndustryResearchPersistenceResult("json",IndustryResearchDataTable.TableName,plan.Rows.Count,plan.Rows.Count,path,false);
+        var result=new IndustryResearchPersistenceResult("json",IndustryResearchDataTable.TableName,plan.Rows.Count,0,path,false);
         using var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);
         JsonSerializer.Serialize(stream,new {schema="ipweb.research.industry-cooperative-research-project.persistence-artifact.v1",persistence=result,writePlan=plan},new JsonSerializerOptions {WriteIndented=true});
         return result;

@@ -1,8 +1,8 @@
 schema: ipweb.contract.v1
 id: research.industry_cooperative_research_project
 metadata:
-  version: 1.2.0
-  status: committed_offline_accepted_formal_not_run
+  version: 1.3.0
+  status: formal_schema_readonly_verified_review_fix_tested_pending_pr_review
   narrative: narratives/research-industry-cooperative-research-project.md
   runtime_implementation_authorized: true
 scope:
@@ -58,8 +58,8 @@ rules:
   signed_amounts: preserve_legacy_acceptance
   money_capacity: decimal_12_0
   university:
-    authority: User approved unified UniversityQueryService; shared-university-lookup.contract.yaml v2.1.
-    intentional_legacy_difference: Current active non-old school selection replaces unfiltered Public.GetUniversity; no historical bypass.
+    authority: User approved unified UniversityQueryService; shared-university-lookup.contract.yaml v3.0.
+    intentional_legacy_difference: Active non-old source-master selection replaces unfiltered Public.GetUniversity; presentation CURRENT state does not constrain import eligibility.
     missing: persist_hyphen_as_legacy
     ambiguous: fail_shared_lookup
     fixture_requirement: all_source_codes_accounted_for_in_reference_snapshot_before_acceptance
@@ -89,18 +89,21 @@ persistence:
   mode: append
   business_key: SYS_SEQ_SEQ_RPT_twelve_uppercase_hex
   transaction: sequence_allocation_and_all_bulk_rows_atomic
-  rpt_seq: database_identity_if_confirmed_or_explicit_offline_overlay
+  rpt_seq: database_owned_identity_with_constant_zero_uncommitted_placeholder
+  schema_guard: validate_all_fifteen_ordered_columns_types_lengths_precision_scale_nullability_identity_computed_and_varchar_codepage_before_sequence_allocation
+  schema_mismatch: TargetSchemaMismatch_before_sequence_or_bulk_no_database_changes
   identity_from_business_key: forbidden
-  offline_identity_assumption: ERD omits identity; legacy INSERT omits RPT_SEQ; formal metadata NOT_VERIFIED.
+  offline_identity_assumption: Historical IDENTITY(101,3) fixture remains an isolated test; formal SELECT on 2026-10-06 confirmed IDENTITY(1,1), decimal(12,0) and CP950.
   schema_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.md
   nullable_fields: [REPRESENTATIVE_UNIT]
   dry_run_mssql: reject_before_source_read
   json_output: explicit_artifact_required
+  json_committed_rows: zero_prepared_count_preserved_no_database_side_effects
 acceptance:
   required: [source_checksum_unchanged, normalized_values_exact, full_json_values, sql_all_fifteen_columns, twelve_bucket_sums, two_no_reset_imports, existing_rows_unchanged, sequence_exact, actual_bulk_failure_rollback]
   identity_gap_after_failure: allowed
   evidence_target: tier_A_direct_workbook_to_database
-  formal_reference_acceptance: NOT_RUN
+  formal_reference_acceptance: latest_113_sources_isolated_replay_passed_2026_10_05_not_production_writes
   gates: [contract_review, qa_review, red, implementation, roslyn_review, green, schema_and_bootstrap, source_acceptance, independent_review, scoped_commit, worklog_handoff]
 
 review:
@@ -124,12 +127,13 @@ lexical:
   filename_precedence: [高教, 技專, 統計處]
   normalized_filename: preserve_original_source_token_classification_no_invented_origin
 acceptance_db:
+  # Historical simulated fixture configuration; latest formal snapshot replay is recorded under acceptance above.
   bootstrap_contract_ref: shared.acceptance_db.bootstrap
   university_key_prefix: UT-
   reference_mode: simulated_explicit_keys
   formal_reference_acceptance: NOT_RUN
-  actual_dependencies: [SYS_B_UNIVERSITY, OPENDATA_B_SBRD_UNIVERSITY_MTL, SYS_SEQ, SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT]
-  baseline_only: [SYS_B_PERIOD, SSYS_COMBOBOX_LIST, SYS_SYSTEM_DET, SYS_RPT_MST]
+  actual_dependencies: [SYS_B_UNIVERSITY, SYS_SEQ, SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT]
+  baseline_only: [SYS_B_PERIOD, SSYS_COMBOBOX_LIST, SYS_SYSTEM_DET, SYS_RPT_MST, OPENDATA_B_SBRD_UNIVERSITY_MTL]
   actual_callsite_dependencies:
     - object_name: SYS_B_UNIVERSITY
       object_role: university_lookup
@@ -138,8 +142,8 @@ acceptance_db:
       callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
       seed_source: explicit_simulated_source_school_keys
     - object_name: OPENDATA_B_SBRD_UNIVERSITY_MTL
-      object_role: current_university_lookup
-      required_by_callsite: true
+      object_role: historical_fixture_only
+      required_by_callsite: false
       ddl_source: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md
       callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
       seed_source: simulated_current_non_old_projection

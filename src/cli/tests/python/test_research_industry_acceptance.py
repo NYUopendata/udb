@@ -132,12 +132,20 @@ def test_compare_all_fifteen_columns_and_sequence():
 
 def test_compare_json_placeholder_and_timestamp():
     actual, expected = full_row()
-    for i,row in enumerate(actual):
-        row.update(RPT_SEQ=i,RESEARCH_PROJECT_KEY='000000000000')
+    for row in actual:
+        row.update(RPT_SEQ=0,RESEARCH_PROJECT_KEY='000000000000')
     subject.compare_rows(actual,expected,0,True)
     actual[0]['TRX_DATE'] = '2026/01/01'
     with pytest.raises(ValueError):
         subject.compare_rows(actual,expected,0,True)
+
+
+def test_json_rejects_client_predicted_identity():
+    actual, expected = full_row()
+    for i, row in enumerate(actual):
+        row.update(RPT_SEQ=i, RESEARCH_PROJECT_KEY='000000000000')
+    with pytest.raises(ValueError, match='placeholder'):
+        subject.compare_rows(actual, expected, 0, True)
 
 
 def test_existing_all_rows_must_remain_identical():

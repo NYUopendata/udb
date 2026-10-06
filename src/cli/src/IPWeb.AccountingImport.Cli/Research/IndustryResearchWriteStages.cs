@@ -19,7 +19,7 @@ public sealed class IndustryResearchPrepareWriteStage(AccountingSeedPipelineCont
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var encoding=Encoding.GetEncoding(950,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
         var date=clock().ToString("yyyy/MM/dd HH:mm:ss",CultureInfo.InvariantCulture);
-        var rows=input.Rows.Select((r,i)=>
+        var rows=input.Rows.Select(r=>
         {
             try
             {
@@ -28,7 +28,7 @@ public sealed class IndustryResearchPrepareWriteStage(AccountingSeedPipelineCont
             }
             catch(EncoderFallbackException)
             { throw new AccountingImportException([new("UnrepresentableText","Text cannot be represented in the declared database code page.",null,null)]); }
-            return new IndustryResearchDataModel(i,"000000000000",1,r.DataSource,r.Year,r.UniversityKey,r.FundCategory,r.ProjectCategory,r.Amount,
+            return new IndustryResearchDataModel(0,"000000000000",1,r.DataSource,r.Year,r.UniversityKey,r.FundCategory,r.ProjectCategory,r.Amount,
                 "Y","N",date,"Robot",1,r.RepresentativeUnit);
         }).ToArray();
         return new(context.Request.Target==ReportPersistenceTarget.Json,date,Array.AsReadOnly(rows));
