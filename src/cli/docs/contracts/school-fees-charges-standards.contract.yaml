@@ -1,7 +1,7 @@
 contract_id: school.fees_charges_standards.import
-version: 0.6.0
+version: 0.7.0
 status: approved_for_implementation
-updated: 2026-10-05
+updated: 2026-10-06
 bindings:
   narrative: narratives/school-fees-charges-standards.md
   review: ../school/report-migration/school-fees-charges-standards-proposal.md
@@ -11,13 +11,13 @@ source_profiles: [hedb_school11_flat, tvedb_school11_flat]
 source:
   required_option: --manifest
   identity: original_full_sourcePath_from_verified_manifest
-  before_any_lookup: [source_readable, sourceSha256_matches_raw, outputSha256_matches_input]
+  before_any_lookup: [source_readable, sourceSha256_matches_raw, outputSha256_matches_input, normalized_input_boundary_verified]
   readonly: true
   normalized_by: shared_workbook_preprocessor
-  blank_row_policy: stop_only_physical_blank_cells_not_explicit_text_or_formula
+  blank_row_policy: normalized_rows_must_match_manifest_count_no_silent_blank_termination
   headers: [學年度, 學校代碼, 學系代碼, 學系名稱, 學費收費基準, 雜費收費基準, 備註]
   system_headers_any: [學制代碼, 學制名稱]
-  system_lookup_order: source_header_iteration_last_assignment_wins
+  system_lookup_order: fixed_profile_system_column_code_or_name_reference_lookup
 pipeline:
   runtime: Infrastructure.Seed.DataPipeline
   ReadSource: {boundary: Effect, owns: [readonly_excel_dto, readonly_reference_snapshots, injectable_single_audit_clock, fresh_json_output_preflight]}
@@ -36,7 +36,7 @@ lookup:
   school_system_code_predicate: SCHOOL_SYSTEM_equals_parameter
   school_system_name_predicate: SYSTEM_NAME_equals_parameter
   school_system_cardinality: first_row_or_empty_string
-  error_precedence_delta: ReadSource_snapshots_all_rows_before_Validate_or_Rules_so_lookup_failure_can_precede_missing_header_or_invalid_year
+  error_precedence_delta: normalized_input_contract_before_lookup_then_ReadSource_snapshots_before_Rules_so_lookup_failure_can_precede_invalid_year
 business:
   distinct_grain: [raw_year, university_key, isced_id, department_name, system_key]
   duplicate_policy: first_wins
@@ -150,3 +150,17 @@ acceptance_db:
       - {system_det_key: S11T02, school_system: FIX-T02, system_name: 二技(日)}
       - {system_det_key: S11T03, school_system: FIX-T03, system_name: 五專(日)}
       - {system_det_key: S11T04, school_system: FIX-T04, system_name: 四技(日)}
+
+normalized_input_boundary:
+  manifest_schema: ipweb.school.normalized-sheet.v1
+  mandatory_bindings: [sourcePath, sourceSha256, configPath, configSha256, configId, configMapping, sourceSheet, outputPath, outputSha256, outputSheet, headers, dataRowCount]
+  config_binding: readable_absolute_config_path_hash_and_exact_selected_mapping_object
+  output_binding: exact_absolute_input_path_requested_sheet_and_row_count
+  profiles:
+    school-fees-charges-standards-hedb: [學年度, 學校代碼, 學校名稱, 學系代碼, 學系名稱, 學制代碼, 學制班別, 學費收費基準, 雜費收費基準, 備註]
+    school-fees-charges-standards-tvedb: [學年度, 學校代碼, 學校名稱, 學系代碼, 學系名稱, 學制名稱, 學費收費基準, 雜費收費基準, 備註]
+  layout: exact_profile_headers_at_physical_row_1_contiguous_rows_exact_column_width_unique_cell_references_no_formula_no_merged_cells
+  failure: reject_before_reference_lookup_or_write
+  expected_authority: independent_original_excel_reader_not_mapping_or_normalized_output
+  row_accounting: every_original_data_row_preserved_or_recorded_as_resolved_grain_duplicate_with_first_row_reference
+  mutation_controls: [drop_one_row, duplicate_one_row, swap_values_between_rows_preserving_totals]

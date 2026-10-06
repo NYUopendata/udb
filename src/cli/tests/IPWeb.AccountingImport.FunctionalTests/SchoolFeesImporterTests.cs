@@ -11,8 +11,8 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 
 public sealed class SchoolFeesImporterTests
 {
-    private static string[] Headers => ["學年度", "學校代碼", "學系代碼", "學系名稱", "學制代碼", "學費收費基準", "雜費收費基準", "備註"];
-    private static string[] Row => ["114", "1R03", "0211", "設計系", "RB1", "20075~26340", "NULL", ""];
+    private static string[] Headers => ["學年度", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "學制代碼", "學制班別", "學費收費基準", "雜費收費基準", "備註"];
+    private static string[] Row => ["114", "1R03", "測試校", "0211", "設計系", "RB1", "日間", "20075~26340", "NULL", ""];
 
     [Fact]
     public void Successful_import_runs_seven_stages_and_preserves_fee_text()
@@ -26,7 +26,7 @@ public sealed class SchoolFeesImporterTests
     }
 
     [Fact]
-    public void Reader_stops_at_first_blank_row()
+    public void Reader_rejects_physical_blank_instead_of_truncating()
     {
         var path = TestWorkbookFactory.CreateWorkbook("高教-校1-1.xlsx", "工作表1", [Headers, Row, ["", ""], Row]);
         using (var doc = DocumentFormat.OpenXml.Packaging.SpreadsheetDocument.Open(path, true))
@@ -36,7 +36,7 @@ public sealed class SchoolFeesImporterTests
             { cell.RemoveAllChildren(); cell.DataType = null; }
             sheet.Save();
         }
-        Assert.Single(new SchoolFeesWorksheetReader().Read(Request(path)).Rows);
+        Assert.Throws<FormatException>(() => new SchoolFeesWorksheetReader().Read(Request(path)));
     }
 
     [Theory]
@@ -44,12 +44,12 @@ public sealed class SchoolFeesImporterTests
     [InlineData(" ")]
     public void Reader_does_not_stop_on_explicit_blank_text(string text)
     {
-        var path = TestWorkbookFactory.CreateWorkbook("高教.xlsx", "工作表1", [Headers, Row, [text, text], Row]);
+        var path = TestWorkbookFactory.CreateWorkbook("高教.xlsx", "工作表1", [Headers, Row, Enumerable.Repeat(text, Headers.Length).ToArray(), Row]);
         Assert.Equal(3, new SchoolFeesWorksheetReader().Read(Request(path)).Rows.Count);
     }
 
     [Fact]
-    public void Reader_does_not_stop_on_formula_without_cached_value()
+    public void Reader_rejects_formula_without_cached_value()
     {
         var path = TestWorkbookFactory.CreateWorkbook("高教.xlsx", "工作表1", [Headers, Row, [""], Row]);
         using (var doc = DocumentFormat.OpenXml.Packaging.SpreadsheetDocument.Open(path, true))
@@ -59,25 +59,25 @@ public sealed class SchoolFeesImporterTests
             cell.RemoveAllChildren(); cell.DataType = null;
             cell.CellFormula = new DocumentFormat.OpenXml.Spreadsheet.CellFormula("\"\""); sheet.Save();
         }
-        Assert.Equal(3, new SchoolFeesWorksheetReader().Read(Request(path)).Rows.Count);
+        Assert.Throws<FormatException>(() => new SchoolFeesWorksheetReader().Read(Request(path)));
     }
 
     [Fact]
-    public void Last_system_header_wins_even_if_lookup_is_missing()
+    public void Extra_system_header_is_rejected_by_fixed_profile()
     {
         var path = TestWorkbookFactory.CreateWorkbook("高教-校1-1.xlsx", "工作表1", [[.. Headers, "學制名稱"], [.. Row, "missing"]]);
         var sink = new Sink();
-        Assert.True(Create(sink).Import(Request(path)).Success);
-        Assert.Equal("", Assert.Single(sink.Plan!.Rows).SystemId);
+        Assert.False(Create(sink).Import(Request(path)).Success);
+        Assert.Null(sink.Plan);
     }
 
     [Fact]
-    public void Reversed_system_header_order_uses_code_last()
+    public void Reversed_system_header_is_rejected_by_fixed_profile()
     {
         var path = TestWorkbookFactory.CreateWorkbook("高教-校1-1.xlsx", "工作表1", [["學制名稱", .. Headers], ["missing", .. Row]]);
         var sink = new Sink();
-        Assert.True(Create(sink).Import(Request(path)).Success);
-        Assert.Equal("SYS-RB1", Assert.Single(sink.Plan!.Rows).SystemId);
+        Assert.False(Create(sink).Import(Request(path)).Success);
+        Assert.Null(sink.Plan);
     }
 
     [Fact]
@@ -87,7 +87,7 @@ public sealed class SchoolFeesImporterTests
         var sink = new Sink();
         var outcome = Create(sink).Import(Request(path));
         Assert.False(outcome.Success);
-        Assert.Contains(outcome.Issues, i => i.Code == "MissingHeader");
+        Assert.Contains(outcome.Issues, i => i.Code == "UnexpectedImportError");
         Assert.Null(sink.Plan);
     }
 
@@ -234,8 +234,17 @@ public sealed class SchoolFeesImporterTests
     {
         original ??= path;
         var manifest = path + ".manifest.json";
+        var config = path + ".config.json";
+        var mapping = new { id = "school-fees-charges-standards-hedb", fileNamePattern = ".*", sheetName = "工作表1", sourceHeaders = new[] { Headers }, headers = Headers, stopBefore = Array.Empty<string>() };
+        File.WriteAllText(config, JsonSerializer.Serialize(new { schema = "ipweb.school.normalization-config.v1", mappings = new[] { mapping } }));
+        int rowCount;
+        using (var doc = DocumentFormat.OpenXml.Packaging.SpreadsheetDocument.Open(path, false))
+            rowCount = doc.WorkbookPart!.WorksheetParts.Single().Worksheet.Descendants<DocumentFormat.OpenXml.Spreadsheet.Row>().Count() - 1;
         File.WriteAllText(manifest, JsonSerializer.Serialize(new {
+            schema = "ipweb.school.normalized-sheet.v1",
             sourcePath = original, sourceSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(original))),
+            configPath = config, configSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(config))), configId = mapping.id, configMapping = mapping,
+            sourceSheet = "工作表1", outputPath = path, outputSheet = "工作表1", headers = Headers, dataRowCount = rowCount,
             outputSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))) }));
         return new(path, "工作表1", true, "json", manifest);
     }

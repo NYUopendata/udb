@@ -90,7 +90,8 @@ def write_normalized_artifacts(
 
         if normalized.projection_metadata is not None:
             manifest.update(normalized.projection_metadata)
-            manifest.update(provenance or {})
+        if provenance is not None:
+            manifest.update(provenance)
             manifest["outputSheet"] = rule.sheet_name
 
         report = {

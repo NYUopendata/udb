@@ -1,0 +1,18 @@
+{
+  "archive": "src/cli/docs/school/report-migration/school1-1-normalization/evidence/school1-1-normalization-evidence.tar.gz",
+  "sha256": "78ae82ffa83704b3684c58febcdc84d5eb9adab5a50439e460e39013cd602d46",
+  "bytes": 8891933,
+  "contains": [
+    "src/cli/.local/school11/latest-sop-red-v2",
+    "src/cli/.local/school11/schema-red-v3",
+    "src/cli/.local/school11/latest-sop-green",
+    "src/cli/.local/school11/latest-sop-acceptance-20261006",
+    "src/cli/.local/school11/final-verification-20261006"
+  ],
+  "scope": "source snapshots, exact commands, full logs, per-test results, raw-source ledgers, every JSON/SQL snapshot, fresh Roslyn facts, root reviews",
+  "exclusions": [
+    "original Excel remains external readonly",
+    "credentials/settings excluded",
+    "old v1 evidence not represented as complete; v2 supersedes it"
+  ]
+}

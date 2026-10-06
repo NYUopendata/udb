@@ -2,7 +2,9 @@
 
 ## 目前狀態
 
-依新版SOP重查18身分，完整migration為0完成／18待補齊；先前CLI與SQL驗收保留為歷史已驗範圍。下一個單位校1-1，各表須補共用Python／追溯與固定CLI輸入邊界後再驗收提交。校3正式舊匯入、校15已接受CP950限制、校17原碼1195及兩問題列隔離決議保持有效。詳見[逐表重查](sop-reaudit-2026-10-06.md)及[目前清單](school-migration-checklist.md)。本輪只讀查核與文件更正，未變更runtime、未連資料庫。
+校1-1已完成兩個核准114原件的共用Python追溯、固定CLI入口及原件→JSON／隔離SQL驗收；完整migration為1完成／17待補齊。3019原列全數對帳；本輪隔離庫9058→18115列、SEQ9057→18114，兩輪、兩次真回滾／重試及root獨立原件核對通過。solution build、2999個.NET測試（另1既有skip）、538個Python測試＋28subtests通過。詳見[本次證據](school1-1-normalization/README.md)。
+
+目前待root最後覆核及本表commit；提交後下一個單位為校1-2，不先開下一表。正式資料庫未連線，正式schema/reference限制保留。校3正式舊匯入、校15已接受CP950限制、校17原碼1195及兩問題列隔離決議保持有效。
 
 ## 歷史紀錄
 

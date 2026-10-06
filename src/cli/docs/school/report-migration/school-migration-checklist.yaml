@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.21.0
+version: 1.22.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_1_1
-  pending_slices: [school_1_1, school_1_2, school_2, school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
+  ordered_next: school_1_2
+  pending_slices: [school_1_2, school_2, school_3, school_4, school_5, school_6, school_7, school_8, school_9, school_10, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: sop-reaudit-2026-10-06.md
+  active_slice_review: school1-1-normalization/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: static_source_and_preserved_evidence_no_new_SQL_replay
-  migration_complete_count: 0
-  migration_pending_count: 18
+  audit_kind: school1_1_latest_SOP_original_excel_JSON_SQL_acceptance_other17_static_audit
+  migration_complete_count: 1
+  migration_pending_count: 17
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.22.0
+    date: 2026-10-06
+    change_set: [school1_1_generic_provenance_fixed_CLI_original_oracle_full_acceptance]
+    status_delta: 1_migration_done_17_pending_approved_offline_profiles_only
   - version: 1.21.0
     date: 2026-10-06
     change_set: [all_18_latest_SOP_layered_reaudit]
@@ -164,27 +168,32 @@ gate_codes:
   - ROW_AND_NUMERIC_ACCEPTANCE
 slices:
   - report_code: school_1_1
-    submission_commit: 5fda00bd00cf6e5727087c09f71f8654f10147e1
+    submission_commit: pending_current_batch
+    historical_submission_commit: 5fda00bd00cf6e5727087c09f71f8654f10147e1
     sheet: 校1-1
     title: '校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計'
     legacy_form: FrmSirdSchoolFeesChargesStandards.cs
     target_tables: [SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING_PROVENANCE
+    preprocessing_status: PASS_APPROVED_PROFILES
     preprocessing_mode: SHARED_JSON_MAPPING
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_MAPPING_PROVENANCE_AND_FLAT_BOUNDARY
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    cli_input_contract_status: PASS
+    cli_input_gap: none_for_approved_profiles
+    completed_gate_scope: approved_114_HEDB_TVEDB_original_profiles_offline_only
+    latest_sop_end_to_end_status: PASS
     reassessment: sop-reaudit-2026-10-06.md
-    implementation_state: contract_0_6_NBSP_space_CLI_CJK_original_SQL_legacy_conversion_verified
+    implementation_state: contract_0_7_shared_mapping_provenance_fixed_CLI_original_oracle_verified
     historical_sequence_gap: retained_initial_compile_failure_not_behavior_RED
     remediation_red_green: PASS_root_reviewed_same_original_10_cases
     new_gate: SOP_1_19_1_review_PASS
     bootstrap_state: original_isolated_container_no_reset_final_9057_business_rows_sentinel1_SEQ9057
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    closeout_commit: pending_root_review_and_commit
+    latest_acceptance: school1-1-normalization/acceptance-summary.json
+    latest_red_gate: 24_valid_behavior_RED_plus_schema_dependency_remediation_RED
+    latest_offline_rows: {initial: 9058, final: 18115, added: 9057, final_SEQ: 18114}
     evidence_state: PASS_real_source_to_JSON_and_isolated_MSSQL_two_rounds_both_profiles_rollback_retry
     approved_decision: school11-source-preservation-decision-2026-10-05.md
     evidence_refs: [school11-acceptance-2026-10-05.md, school11-acceptance-2026-10-05.json, school11-review-2026-10-03.md, school11-normalization-evidence-2026-10-03.json]

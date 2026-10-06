@@ -1,0 +1,132 @@
+{
+  "report": "school_1_1",
+  "contract": "0.7.0",
+  "status": "PASS_APPROVED_OFFLINE_PROFILES_PENDING_ROOT_CLOSEOUT",
+  "sourceExpected": "Independent original Excel + reference snapshot; neither normalized workbook nor normalization mapping used as expected",
+  "profiles": [
+    {
+      "id": "hedb",
+      "source": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+      "sourceSha256": "c834a798b2f801b9633a8883fee22e12d463c6241ba96c88693464ad5f148c39",
+      "sourceRows": 1846,
+      "targetRowsPerImport": 1846,
+      "included": 1846,
+      "duplicates": 0,
+      "excluded": 0,
+      "allOriginalRowsAccounted": true
+    },
+    {
+      "id": "tvedb",
+      "source": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+      "sourceSha256": "7bcbfbc203a529b858ca96489f59b7ee30a3cf558af4515b96524fb081147722",
+      "sourceRows": 1173,
+      "targetRowsPerImport": 1173,
+      "included": 1173,
+      "duplicates": 0,
+      "excluded": 0,
+      "allOriginalRowsAccounted": true
+    }
+  ],
+  "initialRows": 9058,
+  "finalRows": 18115,
+  "rowsAdded": 9057,
+  "initialSequence": 9057,
+  "finalSequence": 18114,
+  "processes": [
+    {
+      "kind": "json",
+      "profile": "hedb",
+      "exit": 0
+    },
+    {
+      "kind": "json",
+      "profile": "tvedb",
+      "exit": 0
+    },
+    {
+      "kind": "sql",
+      "profile": "hedb",
+      "exit": 0
+    },
+    {
+      "kind": "sql",
+      "profile": "tvedb",
+      "exit": 0
+    },
+    {
+      "kind": "sql",
+      "profile": "hedb",
+      "exit": 0
+    },
+    {
+      "kind": "sql",
+      "profile": "tvedb",
+      "exit": 0
+    },
+    {
+      "kind": "failure",
+      "profile": "hedb",
+      "exit": 2
+    },
+    {
+      "kind": "retry",
+      "profile": "hedb",
+      "exit": 0
+    },
+    {
+      "kind": "failure",
+      "profile": "tvedb",
+      "exit": 2
+    },
+    {
+      "kind": "retry",
+      "profile": "tvedb",
+      "exit": 0
+    }
+  ],
+  "verification": {
+    "errors": [],
+    "status": "PASS"
+  },
+  "tests": {
+    "solutionBuildExit": 0,
+    "dotnetPassed": 2999,
+    "dotnetSkipped": 1,
+    "pythonPassed": 538,
+    "pythonSubtestsPassed": 28
+  },
+  "evidencePaths": {
+    "acceptance": "src/cli/.local/school11/latest-sop-acceptance-20261006",
+    "finalVerification": "src/cli/.local/school11/final-verification-20261006",
+    "behaviorRed": "src/cli/.local/school11/latest-sop-red-v2",
+    "schemaRemediationRed": "src/cli/.local/school11/schema-red-v3"
+  },
+  "limits": [
+    "Only approved 114 HEDB and TVEDB original files; no other years claimed",
+    "Isolated identity overlay and synthetic references; formal metadata/reference not verified",
+    "Existing NBSP target mapping and two CP950 compatibility projections retained",
+    "Original v2 schema test was dependency failure, v3 is explicitly remediation RED",
+    "No formal DB connection or write; no deployment or push"
+  ],
+  "hashes": {
+    "src/cli/.local/school11/latest-sop-acceptance-20261006/run-manifest.json": "affcfe807cfcb4799b89bf10c4f09ac3a02488eb287afca33f12684a30b090c0",
+    "src/cli/.local/school11/latest-sop-acceptance-20261006/initial-live.json": "258f27de2a3a9988ec7a295bd6dd5f674034651b85a68c10a7cfff244c1c0bfc",
+    "src/cli/.local/school11/latest-sop-acceptance-20261006/final-live.json": "64e8097ecdf5ff37459dad64e3c83ffa33d4fcfa133a4e49af7ffe5eaf4142ed",
+    "src/cli/.local/school11/latest-sop-acceptance-20261006/original-oracle-hedb.json": "a14ee8c7be72a3820aaa782ede683881fd1bc19c5809a5cd8af5e733bbeb2ed8",
+    "src/cli/.local/school11/latest-sop-acceptance-20261006/original-oracle-tvedb.json": "e7b69d3de78eaba998d7dc9a3678e9e4faf71cfae07a97ca21fd5f2c941bf58a",
+    "src/cli/docs/school/report-migration/school1-1-normalization/architecture-review.json": "b38421f9d35c2c80e9e93597a6ad77abef467a9fbfecf4eb488377191e49d9ef",
+    "src/cli/docs/school/report-migration/school1-1-normalization/reproduce/run_acceptance.py": "e52957bc6899b1b3ffcbadd184488610b26bbac9ba7944bcc37304c2737d34d9",
+    "src/cli/docs/school/report-migration/school1-1-normalization/reproduce/root_original_review.py": "84cd22518033ba54a7a779cc0a3da6f2e41c9552f722799c2926a5e90f5d5980",
+    "src/cli/docs/school/report-migration/school1-1-normalization/reproduce/verify_architecture.py": "d3373eb5766d94cbeab5acc4df97bc8c66474934bf925d91004a3130e82cd1eb"
+  },
+  "verifiedSourceHashes": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesWorksheetReader.cs": "f1d19d63f7fcc5a43a83f9f5d3a065b62242d88940dc9f97a6dac2f712cdd2b3",
+    "src/cli/tests/IPWeb.AccountingImport.FunctionalTests/SchoolFeesImporterTests.cs": "819db5c195673446602a0b3474132c998ccc74bd8e235edb0e9fc70659adeeff",
+    "src/cli/tests/IPWeb.AccountingImport.FunctionalTests/SchoolFeesNormalizedBoundaryTests.cs": "5884d300fa8ec06e1e990195e72eb82dd9efb335cc9c616d5cd4e8c4887e836e",
+    "src/cli/tests/python/test_school11_generic_provenance.py": "af600e589fc842beda7c9ad059a33a14776a99197c09266e2ef464b658aa03bb",
+    "src/cli/tests/python/test_school_fees_acceptance.py": "af510b6f4ee1ad8fafa7600287b898ad068b33e8b222f9bf6506bf5dc3f6f892",
+    "src/cli/tools/acceptance/verify_school_fees_mssql_acceptance.py": "1ec939d6009dca0b031273ec4fb3812c59b91788c966bb8b135a4f355cfdb306",
+    "src/cli/tools/excel/workbook_normalization/_artifacts.py": "621d946b90dc8713b8c3bc7e130ed9f6685e29a800efa0fa317d616f52f61a3b",
+    "src/cli/tools/excel/workbook_normalization/orchestrator.py": "f887f905953fcde2234eedef51ceb2711657002254cc1e899f92b6239354d858"
+  }
+}

@@ -1,6 +1,6 @@
 # 校1-1 學雜費收費基準 CLI 契約
 
-版本 0.6.0，2026-10-05；指定真實來源於隔離庫驗收完成，正式schema／reference未驗。結果見[驗收紀錄](../../school/report-migration/school11-acceptance-2026-10-05.md)。
+版本 0.7.0，2026-10-06；固定正規化入口與 mapping 追溯補齊中。0.6 指定真實來源於隔離庫驗收完成，正式schema／reference未驗。結果見[驗收紀錄](../../school/report-migration/school11-acceptance-2026-10-05.md)。
 
 0.6 核准修訂：校1-1 九個業務文字欄位中的 U+00A0（NBSP）在 ShapeTarget 轉為 U+0020（一般空白），適用 JSON 及 SQL 共用計畫。轉換位於既有 reader Trim 與 Rules 去重之後、容量檢查之前；不改原始檔、正規化檔、來源 hash 或去重 grain。相容字 U+F9E4／U+F969 在 CLI、JSON 及送入 SQL 的字串保留原碼位，承接既有 SQL CP950 分別存成 U+7406／U+6578 的行為。容量檢查僅依這兩個已查證的儲存投影計算 byte 數，不改寫計畫值；其他不可編碼字元仍拒絕，不啟用任意 bestfit。驗收器分別檢查 JSON 原碼位與 SQL 既有存值，不宣稱資料庫逐碼位保真。
 
@@ -10,7 +10,7 @@
 
 學校使用主線既有 IUniversityQueryService.GetUniversityKey 的 CURRENT／ACTIVE／non-old 與 DISTINCT/ambiguity fail 契約，並保留無對應時空 key。這是既有共用基線，不宣稱與舊 Public 未篩選 SQL 完全等價，也不用評鑑專用 normalized-ID API。學校碼按文字 trim/padleft(4)，保留1R03。
 
-學制以 SRC header 順序逐次賦值：學制代碼查 SCHOOL_SYSTEM，學制名稱查 SYSTEM_NAME；兩者同時存在時後者位置最後的查詢結果勝出，包括空結果。新 readonly Dapper adapter 可使用現有 IDbConnectionFactory；first-row 與 empty 保留，無排序自行補入。
+學制依固定來源 profile 欄位查詢：高教的學制代碼查 SCHOOL_SYSTEM，技專的學制名稱查 SYSTEM_NAME；CLI 不再接受任意兩欄併存或重新排序。新 readonly Dapper adapter 可使用現有 IDbConnectionFactory；first-row 與 empty 保留，無排序自行補入。
 
 費用為字串，包含範圍、空白及 NULL literal，不轉 decimal。remark 空字串保持空。YEAR 在去重 grain 先保留原字串，寫入前按 legacy Int32 語意解析後使用 invariant 字串存 VARCHAR(12)。非法值失敗、不跳過。批內依 raw year、學校 key、ISCED、系名、學制 key 首列保留；重複執行為追加，不做來源未定義的 upsert。
 
@@ -24,9 +24,9 @@ Command → Importer → Seed Definition → ReadSource → Validate → Rules �
                                UniversityQueryService / SystemQueryService         JSON / MSSQL
 ```
 
-ReadSource 擁有來源 IO、純解碼和只讀參照 snapshot；Validate 只驗來源結構。Rules 在 materialized snapshot 上做業務解釋與 first-wins，不能連 DB。Shape 擁有單列 target representation／容量；Prepare 僅包 write plan 與 ordinal placeholder，不分配 DB identity。Commit 委派 provider，SQL adapter 在單一 context transaction 配 business key 及 bulk。七階段各自直接實作 Seed 介面；不新增替代 executor 或公共 bypass。
+ReadSource 擁有來源 IO、固定正規化契約驗證、純解碼和只讀參照 snapshot；Validate 保留已物化資料的欄位前置檢查。Rules 在 materialized snapshot 上做業務解釋與 first-wins，不能連 DB。Shape 擁有單列 target representation／容量；Prepare 僅包 write plan 與 ordinal placeholder，不分配 DB identity。Commit 委派 provider，SQL adapter 在單一 context transaction 配 business key 及 bulk。七階段各自直接實作 Seed 介面；不新增替代 executor 或公共 bypass。
 
-錯誤優先序差異：ReadSource先完成所有列的readonly lookup snapshot，故lookup失敗可能早於Validate的缺表頭或Rules的非法年度；這是效果邊界拆分的明示差異，不宣稱與legacy逐列交錯lookup／parse的第一錯誤一致。
+錯誤優先序差異：ReadSource 先拒絕固定格式或追溯不符，再完成所有列的 readonly lookup snapshot，故 lookup 失敗可能早於 Rules 的非法年度；這是效果邊界拆分的明示差異，不宣稱與legacy逐列交錯lookup／parse的第一錯誤一致。
 
 `RPT_SEQ` 與業務 key 獨立；本機若需 identity overlay，列為離線假設。正式 identity、seed/increment 尚未查證。所有資料庫操作僅在專属 school test DB；正式資料庫禁止存取。
 
@@ -40,7 +40,7 @@ ReadSource 擁有來源 IO、純解碼和只讀參照 snapshot；Validate 只驗
 
 SQL JSON傳輸：固定readonly查詢以`SELECT COALESCE((<fixed SELECT ... FOR JSON PATH>),N'[]') AS json_payload`產生單一scalar，前置session-only `SET NOCOUNT ON`。sqlcmd使用`-y 0`且不帶互斥的`-h`；空集合的明確`[]`由SQL framing產生，parser仍拒絕任意空stdout／headers／rowcount。只移除transport CRLF/LF，不strip各行、不移除Unicode文字分隔符；空schema／endpoint仍由其內容驗證拒絕，不能因array格式合法放行。
 
-0.4.0 legacy clarification（追加red前）：只在全列儲存格是 physical Blank 時終止。明確的空字串、空白文字、formula 即使顯示空白都仍是資料列，不能吞掉後續列；它們的無效年度仍由Rules失敗。驗收候選原始檔已觀察無任何blank row；shared preprocessor的既有stop policy不藉此放寬為任意新raw profile可等價。
+以下僅保留歷史 0.4.0 原表 reader 行為，不適用 0.7 正規化入口：只在全列儲存格是 physical Blank 時終止。明確的空字串、空白文字、formula 即使顯示空白都仍是資料列，不能吞掉後續列；它們的無效年度仍由Rules失敗。驗收候選原始檔已觀察無任何blank row；shared preprocessor的既有stop policy不藉此放寬為任意新raw profile可等價。
 
 Shared normalizer materialize文字值，不保留原始physical blank儲存格型態。此次兩個指定來源必須由獨立oracle核定資料區沒有blank列才可驗收；不能把reader的physical blank regression擴張為任何raw workbook經normalizer都完全等價。
 
@@ -51,3 +51,11 @@ JSON output只能新檔。ReadSource先拒絕已存在的file／directory／syml
 Functional baseline 205 通過（/tmp/udb-school-baseline/events/root/2026-10-03/events.json）。Root reviewer 已核准候選 scope／QA 及 missing lookup、header-order、YEAR、remark 等限定；這不表示 implementation／Roslyn／SQL 已通過。
 
 QA／guardrails 與 source hashes 綁定 school/report-migration 提案及觀察 JSON。後續各自保存 red、Roslyn graph/對照、green、bootstrap、兩輪真來源／全欄與數值總和、bulk 失敗回滾再試證據；費用文字欄不以數值加總替代。
+
+## 0.7 固定正規化入口
+
+兩個 profile 的固定表頭列於 YAML normalized_input_boundary；不得增欄、換序或猜測表頭。資料列必須連續、欄寬一致且無重複儲存格參照，表頭位於第 1 列；公式與合併儲存格拒絕。空白列不得使資料提前終止，讀取列數須與 manifest 一致。
+
+校務共用 Python 的所有 JSON mapping（包含無 projection 的平面來源）均須產出 configPath、configSha256、configMapping 及 outputSheet。CLI 在參照查詢之前核對 schema、來源／mapping／產物雜湊、完整選定 mapping、profile id、工作表、固定表頭及資料列數。高教原有學制班別、學校名稱等欄仍留於平面格式與原件對帳，不擅自丟棄。
+
+獨立驗收器直接用原始 Excel 欄列及參照快照推導 expected，逐欄比對 Python 產物及最終 JSON／隔離 SQL。每個原始資料列記錄保留或重複首列保留的 disposition、原值及目標順序；不得只核總和。丟列、增列及跨列交換數值但總和相同的 mutation 必須能被偵測。

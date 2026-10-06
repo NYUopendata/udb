@@ -115,7 +115,7 @@ def main(argv: list[str]) -> int:
                         raise NormalizationError("SymlinkNotAllowed", "Projection paths must not use symlinks.")
             normalized = normalize_with_rule(matrix, rule, merged_ranges, read_cell_facts(source, sheets[rule.sheet_name]) if rule.projection is not None else None)
             provenance = None
-            if rule.projection is not None:
+            if rule.projection is not None or profile == SCHOOL_PROFILE:
                 payload = json.loads(config_path.read_text(encoding="utf-8"))
                 provenance = dict(configPath=str(config_path), configSha256=sha256_file(config_path), configMapping=next(m for m in payload["mappings"] if m["id"] == rule.id))
             succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized, source_hash_before, provenance))

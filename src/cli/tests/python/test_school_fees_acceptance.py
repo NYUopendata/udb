@@ -841,3 +841,41 @@ def test_transport_frames_empty_arrays_in_sql_not_parser_default():
 def test_sql_json_empty_stdout_is_rejected():
     with pytest.raises(ValueError):
         oracle.parse_sql_json("")
+
+
+def test_original_row_ledger_accounts_for_first_wins_duplicates():
+    second = ROW.copy()
+    second[5] = "different discarded value"
+    result = oracle.project_rows_with_ledger(HEADERS, [ROW, second], "/高教/source.xlsx", UNIVERSITIES, SYSTEMS)
+    assert result["sourceRowLedger"] == [
+        {"sourceRow": 2, "disposition": "included", "targetOrdinal": 1, "rawValues": ROW},
+        {"sourceRow": 3, "disposition": "duplicate-first-wins", "targetOrdinal": 1, "firstSourceRow": 2, "rawValues": second},
+    ]
+    assert result["rows"] == [EXPECTED]
+
+
+@pytest.mark.parametrize("mutation", ["drop", "duplicate", "swap-preserving-sum"])
+def test_original_oracle_detects_loss_even_with_rehashed_normalized(tmp_path, mutation):
+    source, normalized, manifest = source_files(tmp_path)
+    for path in (source, normalized):
+        book = openpyxl.load_workbook(path)
+        book.active["F2"] = "10"
+        other = ROW.copy()
+        other[2], other[5] = "002", "20"
+        book.active.append(other)
+        book.save(path)
+        book.close()
+    book = openpyxl.load_workbook(normalized)
+    if mutation == "drop":
+        book.active.delete_rows(3)
+    elif mutation == "duplicate":
+        book.active.append([cell.value for cell in book.active[2]])
+    else:
+        book.active["F2"], book.active["F3"] = "20", "10"
+    book.save(normalized)
+    book.close()
+    payload = json.loads(manifest.read_text())
+    payload.update(sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(), outputSha256=hashlib.sha256(normalized.read_bytes()).hexdigest())
+    manifest.write_text(json.dumps(payload))
+    with pytest.raises(ValueError, match="parity"):
+        oracle.read_source(source, normalized, manifest)

@@ -1,12 +1,10 @@
 # School Migration Checklist
 
-Version: 1.21.0 · Last updated: 2026-10-06
+Version: 1.22.0 · Last updated: 2026-10-06
 
-依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md) 重新檢查18個表冊身分，**完整 migration 為0項完成、18項待補齊**。本次核對程式、mapping及既有證據，沒有重跑資料庫驗收。詳細缺口與程式位置見[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為1項完成、17項待補齊**。校1-1兩個核准114原件已完成共用Python追溯、固定CLI入口及原始Excel對JSON／隔離SQL逐欄驗收；[本次證據](school1-1-normalization/README.md)。目前批次待root最後覆核及commit，之後才開始校1-2。其他17項缺口仍依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
-`MIGRATION_PENDING` 表示共用Python前置、來源追溯或CLI固定格式邊界仍有缺口。既有17項 `CLI_DONE` 與校3 `CLI_PENDING` 保留為 `historical_cli_status`，不抹除先前來源範圍的成功驗收，也不等於已通過新版SOP。下一個單位為校1-1，按清單逐項補齊、驗收、commit；校3只補可獨立完成的前置／CLI邊界，正式匯入仍維持舊程式。
-
-正式schema、identity、reference及部署狀態仍依各表限制；本輪零資料庫連線、零資料寫入。
+`MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示仍有新版SOP關卡未完成。既有歷史CLI／SQL證據保留；正式schema、identity、reference及部署狀態依各表限制。本次只連隔離school驗收庫，未連正式資料庫。校3正式匯入維持舊程式。
 
 ## 目前範圍及限制
 
@@ -20,7 +18,7 @@ Version: 1.21.0 · Last updated: 2026-10-06
 
 | 身分 | Legacy source | Target tables | 新SOP完整狀態 | 既有已驗範圍／證據 | Commit |
 | --- | --- | --- | --- | --- | --- |
-| `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `MIGRATION_PENDING` | 指定來源2 profiles；NBSP/CP950相容轉換、歷史RED補救；[驗收](school11-acceptance-2026-10-05.md) | `5fda00bd00cf` |
+| `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `MIGRATION_DONE` | 114原件1846+1173；共用Python追溯、固定CLI、獨立原件全欄及2輪/rollback；[驗收](school1-1-normalization/README.md) | 本批待commit；前次`5fda00bd00cf` |
 | `school_1_2` / 校1-2 | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `MIGRATION_PENDING` | 114高教74→1184、技專73→285；[驗收](moe-tuition-fee-standard/acceptance-2026-10-05.md) | `1127776564fb` |
 | `school_2` / 校2 | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `MIGRATION_PENDING` | 113高教11496、技專7061；[驗收](compulsory-course-credits/acceptance-2026-10-05.md) | `aad907788e4c` |
 | `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `MIGRATION_PENDING` | 114高教5713→57130、技專3104→31010；既有YEAR overlay離線驗收保留，正式相容性未完成；維持舊匯入；[Issue #327](https://github.com/NYUopendata/udb/issues/327)；[驗收](graduate-credit-structure/acceptance-2026-10-05.md) | `28f9e9d148d7` |

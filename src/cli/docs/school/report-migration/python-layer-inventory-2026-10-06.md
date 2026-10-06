@@ -1,6 +1,6 @@
 # 校務表冊 Python 前處理盤點
 
-依新版SOP的完整狀態及逐表CLI缺口，見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
+最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1已完成兩個114原件的前置追溯與固定CLI驗收，[證據](school1-1-normalization/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
 
 ## 判讀方式
 
@@ -12,7 +12,7 @@
 
 | 校務表冊 | Python 層實際行為 | JSON 結構驅動共用 flatten | 主要程式／設定（相對 src/cli） |
 | --- | --- | --- | --- |
-| 校1-1 | 共用流程依單列表頭 mapping 輸出；來源本來已平面 | 有 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
+| 校1-1 | 共用JSON mapping、config雜湊及完整對應追溯；固定CLI入口、3019原列獨立對帳通過 | 有，兩核准114原件已驗 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校1-2 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_moe_tuition_fee_standard.py` |
 | 校2 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_compulsory_course_credits.py` |
 | 校3 | 原檔複製、來源／輸出 SHA manifest；仍依既有匯入程式運行 | 無 | `tools/excel/normalize_graduate_credit_structure.py` |

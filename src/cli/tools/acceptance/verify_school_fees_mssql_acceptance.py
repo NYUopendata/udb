@@ -30,7 +30,7 @@ def text(value):
     return "" if value is None else str(value).strip()
 
 
-def project_rows(headers, rows, source_path, universities, systems):
+def project_rows(headers, rows, source_path, universities, systems, *, source_row_ledger=None, source_start_row=2):
     """Return nine business columns from raw cells and reference snapshots."""
     required = {"學年度", "學校代碼", "學系代碼", "學系名稱", "學費收費基準", "雜費收費基準"}
     if not required <= set(headers) or not {"學制代碼", "學制名稱"} & set(headers):
@@ -44,8 +44,8 @@ def project_rows(headers, rows, source_path, universities, systems):
     for token, code in (("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT")):
         if token in str(source_path):
             source = code
-    result, seen = [], set()
-    for raw in rows:
+    result, seen = [], {}
+    for source_row, raw in enumerate(rows, source_start_row):
         cells = [text(value) for value in raw]
         values = dict(zip(headers, cells))
         system = ""
@@ -59,14 +59,27 @@ def project_rows(headers, rows, source_path, universities, systems):
         university = university_index.get(values["學校代碼"].rjust(4, "0"), "")
         grain = (values["學年度"], university, values["學系代碼"], values["學系名稱"], system)
         if grain in seen:
+            if source_row_ledger is not None:
+                ordinal, first_source_row = seen[grain]
+                source_row_ledger.append(dict(sourceRow=source_row, disposition="duplicate-first-wins", targetOrdinal=ordinal, firstSourceRow=first_source_row, rawValues=list(raw)))
             continue
-        seen.add(grain)
+        seen[grain] = (len(result) + 1, source_row)
+        if source_row_ledger is not None:
+            source_row_ledger.append(dict(sourceRow=source_row, disposition="included", targetOrdinal=len(result) + 1, rawValues=list(raw)))
         year = values["學年度"]
         if not re.fullmatch(r"[+-]?[0-9]+", year) or not -(2**31) <= int(year) < 2**31:
             raise ValueError("Invalid Int32 year")
         result.append(dict(zip(BUSINESS, (str(int(year)), source, university, values["學系代碼"],
             values["學系名稱"], system, values["學費收費基準"], values["雜費收費基準"], values.get("備註", "")))))
     return [{field: value.replace("\u00a0", " ") for field, value in row.items()} for row in result]
+
+
+def project_rows_with_ledger(headers, rows, source_path, universities, systems, source_start_row=2):
+    """Account for every raw Excel row, including duplicate values not written."""
+    ledger = []
+    projected = project_rows(headers, rows, source_path, universities, systems,
+                             source_row_ledger=ledger, source_start_row=source_start_row)
+    return {"rows": projected, "sourceRowLedger": ledger}
 
 
 def read_source(source, normalized, manifest):
