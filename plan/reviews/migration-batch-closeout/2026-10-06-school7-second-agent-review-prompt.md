@@ -1,0 +1,3 @@
+# 校7獨立審查範圍
+
+實作者school_normalization、審查者root。直接原始Excel217列推導六類面積，核对固定12欄、縣市清洗與lookup、缺項拒絕、subtotal完整原值及不選取原因；不可用轉置後輸出或相同轉換函式產生expected。對JSON、SQL雙輪與回滾重試逐欄驗證，確認SHA與架構gate。

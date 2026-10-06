@@ -1,22 +1,22 @@
 schema: ipweb.contract.v1
 id: school.stat_university_area_of_land.import
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   status: approved_by_root_offline_scope
 source:
   facts_ref: ../school/report-migration/stat-university-area-of-land/source-facts.json
   profiles:
   - STAT_114
-  worksheet: first_only
-  normalization: byte_identical_copy_manifest_original_and_output_SHA256_absolute_paths_no_symlinks
-  structure: row1_unique_trimmed_headers_no_merge_no_formula_preserve_physical_cells
+  worksheet: manifest_actual_mapping_bound_named_sheet
+  normalization: shared_JSON_physicalProjection_fixed_12_text_columns_config_provenance_full_original_cell_partition
+  structure: fixed_headers_row_ordinal_year_school_county_six_items_presence_with_physical_inventory
   numeric_support: General_finite_Int32_integer_cells_render_invariant_integer_other_numeric_reject
   scope: 114_original_flat_complete_6_item_profile_year_school_county_required_only
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: manifest_verified_physical_cells_reused_school_and_county_lookup_materialized_per_item_clock
-    Validate: required_headers_nonempty_complete_6_items_each_row
+    ReadSource: validate_fixed_input_and_manifest_config_ledger_before_reused_school_county_lookup_and_per_item_clock
+    Validate: fixed_9_semantic_headers_nonempty_complete_year_school_county_6_items_each_row
     ApplyBusinessRules: trim_PadLeft4_year_and_counts_Int32_parse_map_preserve_physical_order_no_filters
     ShapeTarget: flatten_each_school_items_in_order_pure
     PrepareWrite: pure_14_columns_defaults_placeholder_keys
@@ -26,8 +26,8 @@ behavior:
   authority:
   - ImportExcel/OpenData/School/FrmStatUniversityAreaOfLand.cs
   - ImportExcel/Public.cs
-  row_end: first_physical_all_blank_row_terminates
-  cell_end: explicit_blank_zero_based_column_exceeds_physical_cell_count_terminates
+  row_end: Python_stops_first_physical_all_blank_and_reports_all_remainder
+  cell_end: Python_declared_blank_tail_policy_reports_omitted_cells
   school_id: Trim_PadLeft4_0_no_truncation
   key_lookup: slice_parameterized_RIGHT_00_plus_CAST_ID_AS_VARCHAR_4_first_without_order_trim_missing_empty_no_ACTIVE_IS_OLD_current_filter_no_ambiguity_rejection
   year: each_source_row_Int32_parse_no_first_row_override
@@ -45,7 +45,7 @@ behavior:
   unicode: Trim_only_no_NFKC_no_internal_space_normalization
   area: Int32_zh_TW_AllowParentheses_AllowThousands_AllowDecimalPoint_AllowLeadingSign_then_decimal10_2_range_guard_abs_lte_99999999
   county: Regex_remove_all_Unicode_Nd_and_ASCII_hyphen_then_Trim_CITY_name_TOP1_unsorted_no_active_return_untrimmed_null_empty_reuse_GetCountyId_only
-  ignored: 小計_and_other_unrecognized_headers
+  ignored: JSON_not_selected_小計_設立別_學校類別_學校名稱_preserve_raw_cells_and_reason
 persistence:
   table: STAT_UNIVERSITY_AREA_OF_LAND
   columns:
@@ -127,5 +127,16 @@ exclusions:
 - push
 delivery:
   command: stat-university-area-of-land_import
-  normalization_tool: src/cli/tools/excel/normalize_stat_university_area_of_land.py
-  manifest_schema: ipweb.school.stat-university-area-of-land.source-manifest.v1
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  mapping: school-stat-university-area-of-land-stat-114
+  manifest_schema: ipweb.school.normalized-sheet.v1
+
+normalization_boundary:
+  fixed_headers: [原始列號, 原始列序, 學年度, 學校代碼, 縣市別, 校舍總樓地板面積, 校地面積總計, 校舍基地, 露天運動場地, 其他校地, 無法使用校地, 存在欄位順序]
+  presence: JSON_array_unique_known_semantic_headers_in_original_selected_cell_order
+  provenance: source_config_output_SHA_actual_mapping_id_sheet_headers_and_count_bound
+  ledger: every_original_row_and_cell_exactly_once_output_or_reasoned_omission_including_subtotal_and_excluded_remainder
+  row_count: complete_original_physical_inventory
+  guard: before_school_county_lookup_and_clock_no_raw_fallback
+  business: county_cleanup_classification_Int32_range_and_clock_remain_CLI
+  oracle: independent_original_Excel_all_rows_cells_to_final_JSON_SQL_not_normalized_or_mapping_expected

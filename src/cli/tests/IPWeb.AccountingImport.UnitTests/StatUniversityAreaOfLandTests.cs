@@ -18,9 +18,10 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     private readonly string dir = Path.Combine(Path.GetTempPath(), "school7-" + Guid.NewGuid().ToString("N"));
     private const string Audit = "2026/10/05 12:00:00";
     private static readonly string[] Headers = ["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "縣市別", "校舍總樓地板面積", "校地面積總計", "小計", "校舍基地", "露天運動場地", "其他校地", "無法使用校地"];
+    private static readonly string[] Fields = ["學年度", "學校代碼", "縣市別", "校舍總樓地板面積", "校地面積總計", "校舍基地", "露天運動場地", "其他校地", "無法使用校地"];
     private static readonly string[] Mideas = ["A", "E", "F", "G", "H", "I"];
     private static AccountingSeedPipelineContext Context() => new(new("stub", null, true, "json", null, ReportPersistenceTarget.Json, "new.json"));
-    private static StatUniversityAreaOfLandSource Source(string count = "12", string path = "高教.xlsx") => new(path, Headers.Select((v, i) => (v, i)).ToDictionary(x => x.i, x => x.v), [new(2, new[] { "114", "公立", "大學", "1", "校", "臺北市", count, count, "ignored", count, count, count, count }.Select((v, i) => new StatUniversityAreaOfLandCell(i, v)).ToArray(), "UK", "C01", Enumerable.Range(6, 7).ToDictionary(i => i, i => Audit))]);
+    private static StatUniversityAreaOfLandSource Source(string count = "12", string path = "高教.xlsx") => new(path, Fields.Select((v, i) => (v, i)).ToDictionary(x => x.i, x => x.v), [new(2, new[] { "114", "1", "臺北市", count, count, count, count, count, count }.Select((v, i) => new StatUniversityAreaOfLandCell(i, v)).ToArray(), "UK", "C01", Enumerable.Range(3, 6).ToDictionary(i => i, i => Audit))]);
     private static StatUniversityAreaOfLandRuled Rules(StatUniversityAreaOfLandSource s) => new StatUniversityAreaOfLandApplyBusinessRulesStage(Context()).Execute(new(s));
     [Theory]
     [InlineData(0, "A")]
@@ -90,9 +91,9 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     public void Invalid_count_rejects(string value) => Assert.Throws<AccountingImportException>(() => Rules(Source(count: value)));
     [Theory]
     [InlineData(0)]
-    [InlineData(3)]
-    [InlineData(5)]
-    [InlineData(12)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(8)]
     public void Missing_required_cell_fails_before_sequence(int column)
     {
         var s = Source();
@@ -116,7 +117,7 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
         {
             Rows = [s.Rows[0], s.Rows[0] with
             {
-                Cells = s.Rows[0].Cells.Take(12).ToArray()
+                Cells = s.Rows[0].Cells.Take(8).ToArray()
             }
 
             ]
@@ -140,19 +141,19 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     {
         var s = Source();
         var h = s.Headers.ToDictionary();
-        h.Remove(6);
+        h.Remove(3);
         Assert.Throws<AccountingImportException>(() => new StatUniversityAreaOfLandValidateStage(Context()).Execute(s with { Headers = h }));
     }
 
     [Fact]
-    public void Blank_physical_tail_terminates_then_completeness_rejects()
+    public void Python_omitted_tail_still_requires_complete_profile()
     {
         var s = Source();
         s = s with
         {
             Rows = [s.Rows[0] with
             {
-                Cells = [new(0, "114"), new(3, "1"), new(9, "", true), new(5, "12")]
+                Cells = [new(0, "114"), new(1, "1"), new(2, "臺北市"), new(3, "12")]
             }
 
             ]
@@ -192,86 +193,40 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
         Assert.All(t.Columns.Cast<DataColumn>(), c => Assert.Equal(c.ColumnName is "AREA", c.AllowDBNull));
     }
 
-    private ImportRequest Workbook(string mode = "valid", string numeric = "12", string school = "1", string county = "臺北市")
+    private static string Column(int zero)
+    {var value="";for(var n=zero+1;n>0;n/=26){n--;value=(char)('A'+n%26)+value;}return value;}
+    private ImportRequest Workbook(string mode = "valid", string numeric = "12", string school = "1", string? display = null, string county = "臺北市")
     {
         Directory.CreateDirectory(dir);
-        var original = Path.Combine(dir, "統計處.xlsx");
-        using (var doc = SpreadsheetDocument.Create(original, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        string[] fields = Fields;
+        string[] flatHeaders = ["原始列號","原始列序",..fields,"存在欄位順序"];
+        string[] raw = ["114","公立","大學",school,"校",county,numeric,"12","ignored","12","12","12","12"];
+        var selected = Enumerable.Range(0,Headers.Length).Where(i=>i==0 || i==3 || i>=5 && i!=8).ToArray();
+        var values = raw.ToArray(); values[6]=display??numeric;
+        string[] flat = ["2","0",..selected.Select(i=>values[i]),JsonSerializer.Serialize(fields)];
+        void Write(string path,string[] headers,string[] values,bool normalized)
         {
-            var b = doc.AddWorkbookPart();
-            b.Workbook = new Workbook();
-            var w = b.AddNewPart<WorksheetPart>();
-            var data = new SheetData();
-            w.Worksheet = new Worksheet(data);
-            string Col(int i)
-            {
-                var value = "";
-                for (i++; i > 0; i = (i - 1) / 26)
-                    value = (char)('A' + (i - 1) % 26) + value;
-                return value;
-            }
-
-            Cell C(int c, int r, string v) => new()
-            {
-                CellReference = $"{Col(c)}{r}",
-                DataType = CellValues.InlineString,
-                InlineString = new InlineString(new Text(v))
-            };
-            data.Append(new Row(Headers.Select((v, i) => C(i, 1, v))) { RowIndex = 1 });
-            var cells = new[]
-            {
-                "114",
-                "公立",
-                "大學",
-                school,
-                "校",
-                county,
-                "12",
-                "12",
-                "ignored",
-                "12",
-                "12",
-                "12",
-                "12"
-            }.Select((v, i) => C(i, 2, v)).ToArray();
-            cells[6] = new Cell
-            {
-                CellReference = "G2",
-                CellValue = new CellValue(numeric)
-            };
-            if (mode == "formula")
-                cells[6].CellFormula = new CellFormula("1+1");
-            if (mode == "format")
-            {
-                var st = b.AddNewPart<WorkbookStylesPart>();
-                st.Stylesheet = new Stylesheet(new CellFormats(new CellFormat { NumberFormatId = 14 }));
-                cells[6].StyleIndex = 0;
-            }
-
-            data.Append(new Row(cells) { RowIndex = 2 });
-            data.Append(new Row(new Cell { CellReference = "A3" }) { RowIndex = 3 });
-            data.Append(new Row(C(0, 4, "999")) { RowIndex = 4 });
-            if (mode == "merge")
-                w.Worksheet.Append(new MergeCells(new MergeCell { Reference = "A1:B1" }));
-            var second = b.AddNewPart<WorksheetPart>();
-            second.Worksheet = new Worksheet(new SheetData(new Row(C(0, 1, "WRONG")) { RowIndex = 1 }));
-            b.Workbook.Append(new Sheets(new Sheet { Id = b.GetIdOfPart(w), SheetId = 1, Name = "first" }, new Sheet { Id = b.GetIdOfPart(second), SheetId = 2, Name = "ignored" }));
+            using var doc=SpreadsheetDocument.Create(path,DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook);
+            var book=doc.AddWorkbookPart();book.Workbook=new Workbook();var sheet=book.AddNewPart<WorksheetPart>();var data=new SheetData();sheet.Worksheet=new Worksheet(data);
+            Cell C(int c,int r,string v)=>new(){CellReference=$"{Column(c)}{r}",DataType=CellValues.InlineString,InlineString=new InlineString(new Text(v))};
+            data.Append(new Row(headers.Select((v,i)=>C(i,1,v))){RowIndex=1});
+            var cells=values.Select((v,i)=>C(i,2,v)).ToArray();
+            if(normalized && mode is "numeric-output" or "format")cells[5]=new Cell{CellReference="F2",CellValue=new CellValue(numeric)};
+            if(normalized && mode=="formula")cells[5].CellFormula=new CellFormula("1+1");
+            data.Append(new Row(cells){RowIndex=2});
+            if(normalized && mode=="merge")sheet.Worksheet.Append(new MergeCells(new MergeCell{Reference="A1:B1"}));
+            book.Workbook.Append(new Sheets(new Sheet{Id=book.GetIdOfPart(sheet),SheetId=1,Name="data"}));
         }
-
-        var copy = Path.Combine(dir, "copy.xlsx");
-        File.Copy(original, copy);
-        string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
-        var manifest = Path.Combine(dir, "manifest.json");
-        File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.stat-university-area-of-land.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = mode == "path" ? original : copy, outputSha256 = Hash(copy) }));
-        if (mode == "hash")
-            File.AppendAllText(copy, "bad");
-        if (mode == "symlink")
-        {
-            File.Delete(copy);
-            File.CreateSymbolicLink(copy, original);
-        }
-
-        return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
+        var original=Path.Combine(dir,"統計處.xlsx");var copy=Path.Combine(dir,"normalized.xlsx");Write(original,Headers,raw,false);Write(copy,flatHeaders,flat,true);
+        string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+        var policy=new{columns=selected.Select(i=>new{sourceColumn=i+1,targetHeader=Headers[i]}),sourceRowHeader="原始列號",sourceRowOrdinalHeader="原始列序",rowInventoryPolicy="physical-rows",presenceHeader="存在欄位順序",formulaPolicy="reject",mergedPolicy="reject",blankRowPolicy="stop-and-report-remainder",blankTailPolicy="stop-when-blank-column-index-exceeds-physical-cell-count",numericFormats=new Dictionary<string,string>{{"0","finite-int32-integer"}}};
+        var mapping=new{id="school-stat-university-area-of-land-stat-114",sheetName="data",sourceHeaders=new[]{Headers},headers=flatHeaders,physicalProjection=policy};
+        var config=Path.Combine(dir,"config.json");File.WriteAllText(config,JsonSerializer.Serialize(new{schema="ipweb.school.normalization-config.v1",mappings=new[]{mapping}}));
+        var ledger=new{sourceRow=2,sourceRowOrdinal=0,sourceValues=raw,sourceCells=Headers.Select((h,i)=>new{coordinate=$"{Column(i)}2",column=i+1,rawValue=raw[i],value=values[i],physicalBlank=false,numberFormatId=0,type="inlineStr"}).ToArray(),outputs=selected.Select(i=>new{outputRow=2,targetHeader=Headers[i],sourceCoordinate=$"{Column(i)}2",value=values[i]}).ToArray(),omittedCells=new[]{new{coordinate="B2",reason="not-selected-column"},new{coordinate="C2",reason="not-selected-column"},new{coordinate="E2",reason="not-selected-column"},new{coordinate="I2",reason="not-selected-column"}}};
+        var manifest=Path.Combine(dir,"manifest.json");File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.normalized-sheet.v1",normalizationMode="physicalProjection",sourcePath=original,sourceSha256=Hash(original),sourceSheet="data",configPath=config,configSha256=Hash(config),configId=mapping.id,configMapping=mapping,outputPath=mode=="path"?original:copy,outputSha256=Hash(copy),outputSheet="data",headers=flatHeaders,dataRowCount=1,sourceRowCount=1,sourceLastRowNumber=2,sourcePhysicalRowNumbers=new[]{1,2},sourceRowLedger=new[]{ledger},excludedRows=Array.Empty<object>()}));
+        if(mode=="hash")File.AppendAllText(copy,"bad");
+        if(mode=="symlink"){File.Delete(copy);File.CreateSymbolicLink(copy,original);}
+        return new(copy,null,true,"json",manifest,ReportPersistenceTarget.Json,Path.Combine(dir,"out.json"));
     }
 
     private StatUniversityAreaOfLandReadSourceStage Reader(ImportRequest q, IStatUniversityLibearyQueryService? u = null, Func<DateTime>? clock = null, IStatAccommodationStatusReferenceQueryService? counties = null) => new(u ?? Substitute.For<IStatUniversityLibearyQueryService>(), counties ?? Substitute.For<IStatAccommodationStatusReferenceQueryService>(), clock ?? (() => new(2026, 10, 5, 12, 0, 0)), new(q));
@@ -290,7 +245,7 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     }
 
     [Fact]
-    public void First_sheet_and_physical_blank_terminate()
+    public void Bound_normalized_fixed_sheet()
     {
         var q = Workbook();
         var s = Reader(q).Execute(q);
@@ -306,7 +261,7 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
         int ticks = 0;
         var r = Assert.Single(Reader(q, clock: () => new DateTime(2026, 10, 5, 12, 0, 0).AddSeconds(ticks++)).Execute(q).Rows);
         Assert.Equal(6, ticks);
-        Assert.Equal("2026/10/05 12:00:05", r.AuditDates[12]);
+        Assert.Equal("2026/10/05 12:00:05", r.AuditDates[8]);
     }
 
     [Fact]
@@ -336,19 +291,19 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     [InlineData("12.000", "12")]
     [InlineData("2147483647", "2147483647")]
     [InlineData("-2147483648", "-2147483648")]
-    public void Numeric_General_Int32_display(string raw, string expected)
+    public void Read_Python_Int32_display_text(string raw, string expected)
     {
-        var q = Workbook(numeric: raw);
-        Assert.Equal(expected, Assert.Single(Reader(q).Execute(q).Rows).Cells.Single(c => c.Column == 6).Value);
+        var q = Workbook(numeric: raw, display: expected);
+        Assert.Equal(expected, Assert.Single(Reader(q).Execute(q).Rows).Cells.Single(c => c.Column == 3).Value);
     }
 
     [Theory]
     [InlineData("12.1")]
     [InlineData("2147483648")]
     [InlineData("-2147483649")]
-    public void Numeric_unreviewed_precision_rejected(string raw)
+    public void Read_rejects_numeric_cells_in_fixed_text(string raw)
     {
-        var q = Workbook(numeric: raw);
+        var q = Workbook(mode:"numeric-output",numeric:raw);
         Assert.Throws<AccountingImportException>(() => Reader(q).Execute(q));
     }
 
@@ -562,14 +517,14 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     }
 
     [Fact]
-    public void Subtotal_not_required_and_not_parsed()
+    public void Subtotal_not_part_of_fixed_business_DTO()
     {
         var s = Source();
         s = s with
         {
             Rows = [s.Rows[0] with
             {
-                Cells = s.Rows[0].Cells.Where(c => c.Column != 8).ToArray()
+                Cells = s.Rows[0].Cells.ToArray()
             }
 
             ]

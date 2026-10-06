@@ -2,9 +2,9 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4、校5與校6已完成核准離線profiles，合計6完成／12待補齊。校6共用JSON年度欄映射→Python→固定15欄CLI，147原列／15格逐列對帳，JSON、SQL雙輪、真回滾重試PASS。既存442→883列，新增441，SEQ同數。.NET3124 PASS＋1既有NotExecuted，Python607 PASS＋28subtests；Roslyn29types／7bindings／457calls／零差異，fail-fast架構與SHA gate先通過才SQL。詳見[校6證據](stat-university-libeary-avg-fee/physical-projection/README.md)。
+校1-1、校1-2、校2、校4、校5、校6與校7已完成核准離線profiles，合計7完成／11待補齊。校7共用JSON→Python→固定12欄CLI，217原列／13格完整對帳，1302筆JSON／SQL雙輪／真rollback及retry通過；小計保原值與not-selected原因。既存3907→7813，新增3906，SEQ同數。.NET3147 PASS＋1既有NotExecuted，Python613 PASS＋28subtests；Roslyn30types／7bindings／469calls／零差異，先經架構與SHA fail-fast gate才SQL。[校7證據](stat-university-area-of-land/physical-projection/README.md)。
 
-Root獨立原件覆核及second-agent review PASS，本批已提交 `d63f955294ca2cfa21e07a91edb2c05569f4ddc2`，下一項校7。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；校15及校17既有裁定不變。校5歷史架構工具／順序偏差證據保留於該表封存，本批未再發生。
+本批待root覆核提交後才校8。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；校15及校17既有裁定不變。校5歷史順序偏差證據仍在該表封存，本批未再發生。
 
 ## 歷史紀錄
 

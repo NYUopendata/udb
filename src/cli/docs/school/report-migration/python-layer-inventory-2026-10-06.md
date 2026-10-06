@@ -1,12 +1,12 @@
 # 校務表冊 Python 前處理盤點
 
-最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5與校6已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
+最新完成狀態見[目前清單](school-migration-checklist.md)；校1-1、校1-2、校2、校4、校5、校6與校7已完成核准原件的前置追溯與固定CLI驗收，[校2證據](compulsory-course-credits/physical-projection/README.md)。校3前置與固定CLI、原件離線驗收亦完成，但正式相容性仍pending，見[校3證據](graduate-credit-structure/physical-projection/README.md)。其餘初始缺口見[全表重查](sop-reaudit-2026-10-06.md)。下表「有mapping」只表示已有結構設定，不等於前置追溯與CLI邊界全部合規。
 
 ## 判讀方式
 
 「有 Python 工具」、「Python 確實轉換欄位」與「JSON 結構規格驅動共用 Python flatten」為不同完成程度。manifest 是來源與產物紀錄，本身不代表存在輸入結構 mapping。
 
-18 個表冊身分都有 Python 前處理路徑。目前10 個身分使用共用 JSON mapping，2 個使用專用轉換程式，6 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
+18 個表冊身分都有 Python 前處理路徑。目前11 個身分使用共用 JSON mapping，2 個使用專用轉換程式，5 個僅複製既有平面來源及建立來源雜湊紀錄；不可據此宣稱全校務類已完成共用 JSON flatten。
 
 ## 清單
 
@@ -19,7 +19,7 @@
 | 校4 | 共用JSON physicalProjection、固定13欄、Int32 General與完整原列原格ledger | 有，四核准原件1676列已驗 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校5 | 共用JSON physicalProjection、固定28欄與全原格ledger，跨Z座標驗證 | 有，147原列／3381項獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校6 | 共用JSON明列110／111／112語意映射、固定15欄與完整原格ledger | 有，147原列獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
-| 校7 | 原檔複製、來源／輸出 SHA manifest | 無 | `tools/excel/normalize_stat_university_area_of_land.py` |
+| 校7 | 共用JSON固定12欄、縣市與6面積原格順序、小計保全ledger | 有，217原列／1302筆獨立對帳通過 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |
 | 校8 | 5層表頭攤平為17欄；與校9共用統計處住宿流程 | 有 | `config/student-normalization.headers.json` 的 `student-stat-accommodation-status-all` |
 | 校9 | 5層表頭攤平為17欄；來源sheet校9 | 有 | `config/student-normalization.headers.json` 的 `student-stat-accommodation-status-freshmen` |
 | 校10 | 4來源profile專用欄位別名、明定期別、核准缺額預設；明細保留，.NET Rules加總 | 無，mapping目前在專用Python中 | `tools/excel/normalize_sird_assistances_for_student.py` |

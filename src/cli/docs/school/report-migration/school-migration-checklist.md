@@ -1,8 +1,8 @@
 # School Migration Checklist
 
-Version: 1.28.0 · Last updated: 2026-10-06
+Version: 1.29.0 · Last updated: 2026-10-06
 
-依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為6項完成、12項待補齊**。校1-1、校1-2、校2、校4、校5與校6已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[校2本批證據](compulsory-course-credits/physical-projection/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校6本批待覆核提交，提交後下一項校7。其餘缺口依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為7項完成、11項待補齊**。校1-1、校1-2、校2、校4、校5、校6與校7已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[校2本批證據](compulsory-course-credits/physical-projection/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校7本批待覆核提交，提交後下一項校8。其餘缺口依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
 `MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示仍有新版SOP關卡未完成。既有歷史CLI／SQL證據保留；正式schema、identity、reference及部署狀態依各表限制。本次只連隔離school驗收庫，未連正式資料庫。校3正式匯入維持舊程式。
 
@@ -25,7 +25,7 @@ Version: 1.28.0 · Last updated: 2026-10-06
 | `school_4` / 校4 | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `MIGRATION_DONE` | 共用physicalProjection／固定13欄；1676原列獨立JSON／SQL雙輪／4rollback通過；[驗收](moe-lecture-info/physical-projection/README.md) | `db810fe947a4`（歷史 `03cb6c935456`） |
 | `school_5` / 校5 | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `MIGRATION_DONE` | 共用JSON／固定28欄，147原列×23項→3381；JSON／SQL雙輪／回滾重試PASS；[驗收](stat-university-libeary/physical-projection/README.md) | `03a7c8f8fe87`（歷史 `c84689327015`） |
 | `school_6` / 校6 | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `MIGRATION_DONE` | 共用JSON年度映射／固定15欄，147原列独立JSON／SQL雙輪／rollback PASS；[驗收](stat-university-libeary-avg-fee/physical-projection/README.md) | `d63f955294ca`（歷史 `48c26c13b8af`） |
-| `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `MIGRATION_PENDING` | 114原件217×6→1302；147校/22縣市；[驗收](stat-university-area-of-land/acceptance-2026-10-05.md) | `c02c920d7a15` |
+| `school_7` / 校7 | `FrmStatUniversityAreaOfLand.cs` | `STAT_UNIVERSITY_AREA_OF_LAND` | `MIGRATION_DONE` | 共用JSON／固定12欄；217原列／小計ledger；1302筆獨立JSON／SQL雙輪／rollback PASS；[驗收](stat-university-area-of-land/physical-projection/README.md) | 待本批commit（歷史 `c02c920d7a15`） |
 | `school_8` / 校8 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `MIGRATION_PENDING` | 114全校住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
 | `school_9` / 校9 | `FrmStatAccommodationStatus.cs` | `STAT_ACCOMMODATION_STATUS` | `MIGRATION_PENDING` | 114一年級住宿profile；共用STAT importer與歷史RED補救；[驗收](stat-accommodation-status/acceptance-2026-10-06.md) | `624c8803fbe0` |
 | `school_10` / 校10 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_PENDING` | 與校11共四來源；A高教司67／技職司73，HEDB／TVEDB分流；identity＋UK重複拒絕；[驗收](sird-assistances-for-student/correction-acceptance-2026-10-06.md) | `0ba7341a3654` |
