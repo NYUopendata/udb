@@ -411,6 +411,7 @@ slices:
     completed_gate_limits: four_11302_11401_flat_profiles_CP950_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_5
+    submission_commit: 03a7c8f8fe87ed63ba98548c7956909c247742cd
     historical_submission_commit: c846893270156a9a8484a887d622660207d249ff
     sheet: 校5
     title: '校5.圖書館統計-以「校」統計'
@@ -428,7 +429,7 @@ slices:
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     remaining_gates: []
     latest_sop_evidence: stat-university-libeary/physical-projection/README.md
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     evidence_state: original_XML_and_root_openpyxl_JSON_SQL_two_rounds_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-stat-university-libeary.contract.yaml

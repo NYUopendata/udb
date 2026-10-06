@@ -19,6 +19,8 @@ CLI先核來源／config／產物雜湊、實際mapping與固定欄、完整ledg
 
 校1-1、校1-2、校2、校4與校5已完成核准離線profiles，合計5完成／13待補齊。校5共用JSON→Python physicalProjection→固定28欄CLI，147原列／3381項獨立對帳，JSON、SQL雙輪、真回滾重試PASS。既存10144→20287列，新增10143，SEQ同數。全套.NET3100 PASS＋1既有NotExecuted，Python595 PASS＋28subtests；另6個架構scope／fail-fast回歸PASS。Roslyn30types／7bindings／461calls／零差異。詳見[本批receipt](completion-receipt.json)。
 
-架構工具初次誤含校6而FAIL，外層shell未fail-fast仍啟動隔離SQL；原FAIL與順序偏差完整保留。修正source scope後PASS，runtime／assembly SHA未變，補驗fail-fast拒絕啟動，未重跑SQL。Root原件獨立覆核PASS，本批待root提交，之後下一項校6。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；既有校15與校17裁定不變。
+架構工具初次誤含校6而FAIL，外層shell未fail-fast仍啟動隔離SQL；原FAIL與順序偏差完整保留。修正source scope後PASS，runtime／assembly SHA未變，補驗fail-fast拒絕啟動，未重跑SQL。Root原件獨立覆核PASS，本批已提交 `03a7c8f8fe87ed63ba98548c7956909c247742cd`，下一項校6。正式資料庫未連線，正式schema／identity／reference未驗。校3正式Issue327仍pending、維持舊匯入；既有校15與校17裁定不變。
 
 封存包含原始RED、全suite、原件ledger、完整SQL snapshots、root原件覆核與架構補救紀錄，見[evidence archive](evidence-archive.json)。[後續重現gate](reproduce/run_after_gate.py)先驗observed與runtime／assembly SHA，任一失敗即不啟動驗收；本次SQL早於此補救，不宣稱當時已受此gate保護。
+
+completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
