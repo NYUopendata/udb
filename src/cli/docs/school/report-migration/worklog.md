@@ -4,7 +4,7 @@
 
 校1-1、校1-2、校2、校4至校16已完成核准離線profiles，合計16完成／2待補齊。校16两原件103列／630原格→固定6欄，兩config明示來源，三not-selected欄原值完整保留。原件獨立JSON9／SQL10雙輪及兩真CHECK rollback/retry通過，310→619、SEQ0；identity1353→1765，回滾缺號不重設，allfiltered不消耗identity。歷史identity413與初次live1353不符，完整310列／SEQ相同；保留首FAIL，原因UNKNOWN，root核准且二次完整讀取相同後續驗。3397.NET PASS＋1既有未執行、Python682＋28subtests、原件loss controls3，Roslyn31/7/557 errors=[]及hash gate先於SQL。[校16證據](member-of-the-board-relatives-by-blood/physical-projection/README.md)。
 
-校16待root覆核提交，提交後下一項校17。正式資料庫零連線，identity1,1及合成reference限離線驗收；校3正式Issue327仍pending、維持舊匯入。
+校16已覆核並提交 `930730831dc62e4b63b9008d03036fdbe7d4ebef`；下一項校17。正式資料庫零連線，identity1,1及合成reference限離線驗收；校3正式Issue327仍pending、維持舊匯入。
 
 ## 歷史紀錄
 

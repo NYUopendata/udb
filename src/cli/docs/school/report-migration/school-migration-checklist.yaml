@@ -905,6 +905,7 @@ slices:
       final_rows_and_sequence: 2617
       formal_connection: NONE
   - report_code: school_16
+    submission_commit: 930730831dc62e4b63b9008d03036fdbe7d4ebef
     preceding_submission_commit: 077f39f3cd8969f275196bc0cf7679453b67f4dc
     sheet: 校16
     title: '校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計'
@@ -929,7 +930,7 @@ slices:
     excluded: [older_flat_deliveries, multi_sheet_original_forms_title_formula_profiles]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: member-of-the-board-relatives-by-blood/physical-projection/completion-receipt.json
       original_rows: 103

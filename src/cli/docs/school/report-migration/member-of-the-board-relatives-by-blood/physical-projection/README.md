@@ -20,3 +20,5 @@ dotnet IPWeb.AccountingImport.Cli.dll member-of-the-board-relatives-by-blood imp
 ```
 
 來源path／SHA见source-facts與manifest封存。舊byte-copy工具及證據僅歷史用途，新CLI不接受其manifest。
+
+實作已提交 `930730831dc62e4b63b9008d03036fdbe7d4ebef`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
