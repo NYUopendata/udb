@@ -361,7 +361,8 @@ slices:
     completed_gate_limits: two_114_flat_sources_YEAR_nvarchar12_overlay_numeric_General_limited_profile_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_4
-    submission_commit: 03cb6c935456b1ab2623a472557d618f9ec81f80
+    historical_submission_commit: 03cb6c935456b1ab2623a472557d618f9ec81f80
+    submission_commit: db810fe947a4a565840f81710729da6080231340
     sheet: 校4
     title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
     legacy_form: FrmMoeLectureInfo.cs
@@ -378,7 +379,7 @@ slices:
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
     remaining_gates: []
     latest_sop_evidence: moe-lecture-info/physical-projection/README.md
-    closeout_status: root_review_commit_pending
+    closeout_status: COMMITTED
     evidence_state: original_Excel_JSON_SQL_four_profiles_two_rounds_each_rollback_retry_PASS
     inventory_reference: inventory-2026-10-03.json
     contract: ../../contracts/school-moe-lecture-info.contract.yaml

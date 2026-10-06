@@ -19,4 +19,6 @@ JSON仍需唯讀學校key、current資格、名稱及報期參照。共用Python
 
 正式schema／identity／collation／reference未驗；既有隔離CP950／identity fixture保留資料後append，不能視為正式匯入或部署完成。最終驗收4JSON、8SQL、四來源真CHECK回滾／重試全PASS。1676原列→1637 target（317／317／513／490）；保留4912既存列，新增4911至9823，SEQ4912→9823。全solution build/test 3077 PASS、1既有NotExecuted；Python589 PASS＋28subtests。fresh Roslyn29types／7bindings／483calls、零差異，僅限靜態邊界。
 
-Root獨立openpyxl原件覆核PASS：1676原列與14業務欄、順序在4JSON／8SQL／4retry全部相等，4真回滾、既存列及SEQ均核實。第二agent review亦PASS，本批待commit。[完成收據](completion-receipt.json)與[持久封存索引](evidence-archive.json)保存完整ledger、before/after SQL快照、RED／GREEN及reproduce。
+Root獨立openpyxl原件覆核PASS：1676原列與14業務欄、順序在4JSON／8SQL／4retry全部相等，4真回滾、既存列及SEQ均核實。第二agent review亦PASS，本批已提交 `db810fe947a4a565840f81710729da6080231340`。[完成收據](completion-receipt.json)與[持久封存索引](evidence-archive.json)保存完整ledger、before/after SQL快照、RED／GREEN及reproduce。
+
+completion-receipt 的檔案 hash 對應本批實作提交前封存快照。
