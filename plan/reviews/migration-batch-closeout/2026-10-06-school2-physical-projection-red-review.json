@@ -1,0 +1,13 @@
+{
+  "status": "APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "scope": "school2 physicalProjection fixed 13 text columns",
+  "redReceiptSha256": "38fd2def147cd50a32e4ec5b662d229ece1029d9ceb7a89597a19ee5b3a98fd8",
+  "dotnetAssertionFailures": 18,
+  "pythonAssertionFailures": 10,
+  "sourceSnapshots": 17,
+  "allSourceAndEvidenceHashesVerified": true,
+  "compileDiscoveryFailures": 0,
+  "limits": "schema conformance assertion reaches schema only after mode implemented; must verify in GREEN",
+  "expectedAuthority": "independent original Excel openpyxl preread; not normalized data"
+}

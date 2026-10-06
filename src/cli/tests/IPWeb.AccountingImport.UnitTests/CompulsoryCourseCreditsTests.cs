@@ -54,14 +54,14 @@ public sealed class CompulsoryCourseCreditsTests : IDisposable
     [Theory]
     [InlineData(false, "CODE")]
     [InlineData(true, "NAME")]
-    public void System_physical_cell_last_wins(bool reverse, string expected)
+    public void System_semantic_presence_order_last_wins(bool reverse, string expected)
     { var s = Source(); if (reverse) s = s with { Rows = [s.Rows[0] with { Cells = s.Rows[0].Cells.Reverse().ToArray() }] }; Assert.Equal(expected, Rules(s).SystemId); }
     [Fact]
     public void Missing_department_name_defaults_dash()
     { var s = Source(); s = s with { Rows = [s.Rows[0] with { Cells = s.Rows[0].Cells.Where(c => c.Column != 5).ToArray() }] }; Assert.Equal("-", Rules(s).DepartmentName); }
     [Fact]
-    public void Old_department_mapping_and_late_blank_break()
-    { var s = Source(); var h = s.Headers.ToDictionary(); h[10] = "學系代碼(舊制統計處)"; h[20] = "學院名稱"; h[21] = "學系名稱"; s = s with { Headers = h, Rows = [s.Rows[0] with { Cells = [.. s.Rows[0].Cells, new(10, "OLD"), new(20, "", true), new(21, "ignored")] }] }; var r = Rules(s); Assert.Equal("OLD", r.DepartmentId); Assert.Equal("系", r.DepartmentName); }
+    public void Fixed_semantic_cells_do_not_apply_original_geometry_blank_tail()
+    { var s = Source(); var h = s.Headers.ToDictionary(); h[10] = "學系代碼(舊制統計處)"; h[20] = "學院名稱"; h[21] = "學系名稱"; s = s with { Headers = h, Rows = [s.Rows[0] with { Cells = [.. s.Rows[0].Cells, new(10, "OLD"), new(20, "", true), new(21, "ignored")] }] }; var r = Rules(s); Assert.Equal("OLD", r.DepartmentId); Assert.Equal("ignored", r.DepartmentName); Assert.Equal("", r.CollageName); }
     [Theory]
     [InlineData("duplicate")]
     [InlineData("missing")]
@@ -91,12 +91,33 @@ public sealed class CompulsoryCourseCreditsTests : IDisposable
                 cells[7] = new Cell() { CellReference = "H2", StyleIndex = 0, CellValue = new CellValue("1") };
             }
             data.Append(new Row(cells) { RowIndex = 2 });
-            data.Append(new Row(new Cell() { CellReference = "A3" }) { RowIndex = 3 }); data.Append(new Row(C(0, 4, "ignored")) { RowIndex = 4 }); if (mode == "merge") ws.Worksheet.Append(new MergeCells(new MergeCell() { Reference = "A1:B1" })); book.Workbook.Append(new Sheets(new Sheet() { Id = book.GetIdOfPart(ws), SheetId = 1, Name = "data" }));
+            if (mode == "merge") ws.Worksheet.Append(new MergeCells(new MergeCell() { Reference = "A1:B1" })); book.Workbook.Append(new Sheets(new Sheet() { Id = book.GetIdOfPart(ws), SheetId = 1, Name = "data" }));
         }
-        var copy = Path.Combine(dir, "copy.xlsx"); File.Copy(original, copy); string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
-        var manifest = Path.Combine(dir, "manifest.json"); File.WriteAllText(manifest, JsonSerializer.Serialize(new { schema = "ipweb.school.compulsory-course-credits.source-manifest.v1", sourcePath = original, sourceSha256 = Hash(original), outputPath = copy, outputSha256 = Hash(copy) })); if (mode == "hash") File.AppendAllText(copy, "bad");
-        if (mode == "symlink") { File.Delete(copy); File.CreateSymbolicLink(copy, original); }
-        if (mode == "manifest-path") { var data = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(manifest))!; data["outputPath"] = original; File.WriteAllText(manifest, JsonSerializer.Serialize(data)); }
+        var copy = Path.Combine(dir, "copy.xlsx");
+        string[] fields = ["學年度", "學期", "學校代碼", "學院名稱", "學系代碼(舊制統計處)", "學系代碼", "學系名稱", "學制名稱", "學制代碼", "專業必修學分數", "專業選修學分數"];
+        string[] fixedHeaders = ["原始列號", .. fields, "存在欄位順序"];
+        string[] raw = ["113", semester, "1", "院", "I", "系", "學士班", "12.5", "18.25", "RB1"];
+        var flat = fields.Select(f => Array.IndexOf(Headers,f) is var i && i>=0 ? raw[i] : "").ToArray();
+        using (var doc = SpreadsheetDocument.Create(copy, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        {
+            var book=doc.AddWorkbookPart();book.Workbook=new Workbook();var sheet=book.AddNewPart<WorksheetPart>();var data=new SheetData();sheet.Worksheet=new Worksheet(data);
+            Cell C(int col,int row,string value)=>new(){CellReference=$"{(char)('A'+col)}{row}",DataType=CellValues.InlineString,InlineString=new InlineString(new Text(value))};
+            data.Append(new Row(fixedHeaders.Select((h,i)=>C(i,1,h))){RowIndex=1});
+            string[] values=["2",..flat,JsonSerializer.Serialize(Headers)];var cells=values.Select((v,i)=>C(i,2,v)).ToArray();
+            if(mode=="formula")cells[10].CellFormula=new CellFormula("1+1");
+            if(mode=="format")cells[10]=new Cell(){CellReference="K2",CellValue=new CellValue("1")};
+            data.Append(new Row(cells){RowIndex=2});
+            if(mode=="merge")sheet.Worksheet.Append(new MergeCells(new MergeCell(){Reference="A1:B1"}));
+            book.Workbook.Append(new Sheets(new Sheet(){Id=book.GetIdOfPart(sheet),SheetId=1,Name="data"}));
+        }
+        string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+        var policy=new{columns=Headers.Select((h,i)=>new{sourceColumn=i+1,targetHeader=h}),sourceRowHeader="原始列號",presenceHeader="存在欄位順序",formulaPolicy="reject",mergedPolicy="reject",blankRowPolicy="stop-and-report-remainder",blankTailPolicy="stop-when-blank-column-index-exceeds-physical-cell-count",numericFormats=new Dictionary<string,string>{{"0","invariant-general"},{"49","text"}}};
+        var mapping=new{id="school-compulsory-course-credits-hedb",fileNamePattern=".*",sheetName="data",sourceHeaders=new[]{Headers},headers=fixedHeaders,physicalProjection=policy};
+        var config=Path.Combine(dir,"config.json");File.WriteAllText(config,JsonSerializer.Serialize(new{schema="ipweb.school.normalization-config.v1",mappings=new[]{mapping}}));
+        var ledger=new[]{new{sourceRow=2,sourceValues=raw,sourceCells=raw.Select((v,i)=>new{coordinate=((char)('A'+i))+"2",column=i+1,value=v,rawValue=v,physicalBlank=false,numberFormatId=0,type="inlineStr"}),outputs=Headers.Select((h,i)=>new{outputRow=2,targetHeader=h,sourceCoordinate=((char)('A'+i))+"2",value=raw[i]}),omittedCells=Array.Empty<object>()}};
+        var manifest=Path.Combine(dir,"manifest.json");File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.normalized-sheet.v1",normalizationMode="physicalProjection",sourcePath=original,sourceSha256=Hash(original),sourceSheet="data",outputPath=mode=="manifest-path"?original:copy,outputSha256=Hash(copy),outputSheet="data",configPath=config,configSha256=Hash(config),configId=mapping.id,configMapping=mapping,headers=fixedHeaders,dataRowCount=1,sourceRowCount=1,sourceRowLedger=ledger,excludedRows=Array.Empty<object>()}));
+        if(mode=="hash")File.AppendAllText(copy,"bad");
+        if(mode=="symlink"){File.Delete(copy);File.CreateSymbolicLink(copy,original);}
         return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
     }
     [Theory]
@@ -104,7 +125,7 @@ public sealed class CompulsoryCourseCreditsTests : IDisposable
     [InlineData("下", "2")]
     [InlineData("3", "3")]
     public void Read_resolves_padded_university_system_and_semester_period(string raw, string expected)
-    { var req = Workbook(semester: raw); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns(new UniversityKeyDto("UK", "N")); var s = Substitute.For<ISchoolFeesSystemQueryService>(); s.ByCode("RB1").Returns(new SchoolFeesSystemDto(" CODE ")); s.ByName("學士班").Returns(new SchoolFeesSystemDto(" NAME ")); var m = Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(); m.GetKey("113", expected).Returns(new SirdAssistancesForStudentReportMasterKeyDto(" M ")); var r = Assert.Single(new CompulsoryCourseCreditsReadSourceStage(u, s, m, () => new(2026, 10, 5, 12, 34, 56), new(req)).Execute(req).Rows); Assert.Equal("UK", r.UniversityKey); Assert.Equal("CODE", r.SystemKeys[9]); Assert.Equal("NAME", r.SystemKeys[6]); Assert.Equal(" M ", r.ReportMasterKey); Assert.Equal("2026/10/05 12:34:56", r.AuditDate); }
+    { var req = Workbook(semester: raw); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns(new UniversityKeyDto("UK", "N")); var s = Substitute.For<ISchoolFeesSystemQueryService>(); s.ByCode("RB1").Returns(new SchoolFeesSystemDto(" CODE ")); s.ByName("學士班").Returns(new SchoolFeesSystemDto(" NAME ")); var m = Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(); m.GetKey("113", expected).Returns(new SirdAssistancesForStudentReportMasterKeyDto(" M ")); var r = Assert.Single(new CompulsoryCourseCreditsReadSourceStage(u, s, m, () => new(2026, 10, 5, 12, 34, 56), new(req)).Execute(req).Rows); Assert.Equal("UK", r.UniversityKey); Assert.Equal("CODE", r.SystemKeys[8]); Assert.Equal("NAME", r.SystemKeys[7]); Assert.Equal(" M ", r.ReportMasterKey); Assert.Equal("2026/10/05 12:34:56", r.AuditDate); }
     [Theory]
     [InlineData("hash")]
     [InlineData("formula")]

@@ -1,0 +1,8 @@
+{
+  "status": "APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "1bf438e47b7abbeba11a2c38cb0b8912c9cdfa62fca8e57de168716047325944",
+  "scope": "Semantic presence and outputs must preserve original physical sourceCell order",
+  "sourceAndEvidenceHashesVerified": true,
+  "finalAcceptanceMustUsePostFixDll": true
+}

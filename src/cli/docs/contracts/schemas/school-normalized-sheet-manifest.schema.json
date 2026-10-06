@@ -115,7 +115,7 @@
     },
     "dataRowCount": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 0
     },
     "dataChecksum": {
       "type": "string",
@@ -155,71 +155,17 @@
       "minLength": 1
     },
     "normalizationMode": {
-      "const": "unpivot"
+      "enum": [
+        "unpivot",
+        "physicalProjection"
+      ]
     },
     "sourceRowCount": {
       "type": "integer",
       "minimum": 1
     },
     "sourceRowLedger": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "sourceRow",
-          "idValues",
-          "sourceValues",
-          "sourceCells",
-          "outputs",
-          "omittedCells"
-        ],
-        "properties": {
-          "sourceRow": {
-            "type": "integer",
-            "minimum": 2
-          },
-          "idValues": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {
-              "type": "string"
-            }
-          },
-          "sourceValues": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "sourceCells": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "outputs": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "outputRow",
-                "sourceColumn",
-                "sourceHeader",
-                "value"
-              ]
-            }
-          },
-          "omittedCells": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          }
-        },
-        "additionalProperties": false
-      }
+      "type": "array"
     },
     "excludedRows": {
       "type": "array"
@@ -245,6 +191,170 @@
           "sourceRowCount",
           "sourceRowLedger"
         ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "normalizationMode"
+        ],
+        "properties": {
+          "normalizationMode": {
+            "const": "unpivot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceRowLedger": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "sourceRow",
+                "idValues",
+                "sourceValues",
+                "sourceCells",
+                "outputs",
+                "omittedCells"
+              ],
+              "properties": {
+                "sourceRow": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "idValues": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "outputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "sourceColumn",
+                      "sourceHeader",
+                      "value"
+                    ]
+                  }
+                },
+                "omittedCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "normalizationMode"
+        ],
+        "properties": {
+          "normalizationMode": {
+            "const": "physicalProjection"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceRowLedger": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "sourceRow",
+                "sourceValues",
+                "sourceCells",
+                "outputs",
+                "omittedCells"
+              ],
+              "properties": {
+                "sourceRow": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "sourceValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "outputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "targetHeader",
+                      "sourceCoordinate",
+                      "value"
+                    ]
+                  }
+                },
+                "omittedCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "required": [
+            "normalizationMode"
+          ],
+          "properties": {
+            "normalizationMode": {
+              "const": "physicalProjection"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "dataRowCount": {
+            "minimum": 1
+          }
+        }
       }
     }
   ]

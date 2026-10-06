@@ -48,6 +48,7 @@ class NormalizationRule:
     year: int | None = None
     projection: dict | None = None
     unpivot: dict | None = None
+    physical_projection: dict | None = None
 
 
 @dataclass(frozen=True)

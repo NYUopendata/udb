@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "expectedAuthority": "Original Excel independent openpyxl reread compared with preimplementation locked source values; no normalization/oracle implementation imported",
+  "profiles": [
+    {
+      "originalSha256": "ac2872f51acc55eaf21842f121b4b2b6ff76b9f57989fdc753e2c17105cf6b65",
+      "sourceRows": 11496,
+      "all15BusinessFieldsAndOrderEqual": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "188487.6",
+        "ELECTIVE_CREDITS": "243450.1"
+      }
+    },
+    {
+      "originalSha256": "0460977d6e6c0c1f7741715c57438124a535363d3759a5a300fba00c5f09cb1a",
+      "sourceRows": 7061,
+      "all15BusinessFieldsAndOrderEqual": true,
+      "creditSums": {
+        "COMPULSORY_CREDITS": "196857.00",
+        "ELECTIVE_CREDITS": "156909.49"
+      }
+    }
+  ],
+  "initialRows": 111343,
+  "finalRows": 167014,
+  "twoJSONFourSQLTwoRetries": true,
+  "twoRealFailuresRollback": true,
+  "existingRowsUnchanged": true,
+  "allReceiptArtifactHashesVerified": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_VERIFIED"
+}

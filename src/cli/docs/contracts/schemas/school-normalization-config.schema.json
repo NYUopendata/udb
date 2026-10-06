@@ -317,6 +317,70 @@
               }
             },
             "additionalProperties": false
+          },
+          "physicalProjection": {
+            "type": "object",
+            "required": [
+              "columns",
+              "sourceRowHeader",
+              "presenceHeader",
+              "formulaPolicy",
+              "mergedPolicy",
+              "blankRowPolicy",
+              "blankTailPolicy",
+              "numericFormats"
+            ],
+            "properties": {
+              "columns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "sourceColumn",
+                    "targetHeader"
+                  ],
+                  "properties": {
+                    "sourceColumn": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "targetHeader": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "sourceRowHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "presenceHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "formulaPolicy": {
+                "const": "reject"
+              },
+              "mergedPolicy": {
+                "const": "reject"
+              },
+              "blankRowPolicy": {
+                "const": "stop-and-report-remainder"
+              },
+              "blankTailPolicy": {
+                "const": "stop-when-blank-column-index-exceeds-physical-cell-count"
+              },
+              "numericFormats": {
+                "const": {
+                  "0": "invariant-general",
+                  "49": "text"
+                }
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false,
@@ -326,6 +390,22 @@
               "required": [
                 "projection",
                 "unpivot"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "projection",
+                "physicalProjection"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "unpivot",
+                "physicalProjection"
               ]
             }
           }

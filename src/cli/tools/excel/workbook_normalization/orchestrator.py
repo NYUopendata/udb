@@ -109,13 +109,13 @@ def main(argv: list[str]) -> int:
         try:
             matrix = read_sheet_matrix(source, sheets[rule.sheet_name])
             merged_ranges = read_merged_cell_ranges(source, sheets[rule.sheet_name])
-            if rule.projection is not None or rule.unpivot is not None:
+            if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None:
                 for raw_path in [Path(args.source).expanduser().absolute(), Path(args.config).expanduser().absolute(), Path(args.out).expanduser().absolute()]:
                     if any(part.is_symlink() for part in (raw_path, *raw_path.parents)):
                         raise NormalizationError("SymlinkNotAllowed", "Projection paths must not use symlinks.")
-            normalized = normalize_with_rule(matrix, rule, merged_ranges, read_cell_facts(source, sheets[rule.sheet_name]) if rule.projection is not None or rule.unpivot is not None else None)
+            normalized = normalize_with_rule(matrix, rule, merged_ranges, read_cell_facts(source, sheets[rule.sheet_name]) if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None else None)
             provenance = None
-            if rule.projection is not None or rule.unpivot is not None or profile == SCHOOL_PROFILE:
+            if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None or profile == SCHOOL_PROFILE:
                 payload = json.loads(config_path.read_text(encoding="utf-8"))
                 provenance = dict(configPath=str(config_path), configSha256=sha256_file(config_path), configMapping=next(m for m in payload["mappings"] if m["id"] == rule.id))
             succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized, source_hash_before, provenance))

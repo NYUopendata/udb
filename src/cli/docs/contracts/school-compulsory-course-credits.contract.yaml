@@ -1,32 +1,32 @@
 schema: ipweb.contract.v1
 id: school.compulsory_course_credits.import
-metadata: {version: 0.1.0, status: approved_by_root_for_this_offline_scope}
+metadata: {version: 0.2.0, status: approved_by_root_for_this_offline_scope}
 source:
   facts_ref: ../school/report-migration/compulsory-course-credits/source-facts.json
   profiles: [113_HEDB_flat_11410_third, 113_TVEDB_flat_11410_third]
-  worksheet: first_or_explicit_name
-  normalization: byte_identical_copy_manifest_original_and_output_SHA256_paths_no_symlinks
-  shape: row_1_unique_trimmed_headers_no_merged_formula_or_unreviewed_numeric_formats
+  worksheet: manifest_outputSheet_bound_to_mapping_sheetName_explicit_override_must_match
+  normalization: shared_JSON_physicalProjection_manifest_source_config_output_hashes_no_symlinks
+  shape: fixed_13_text_columns_contiguous_rows_no_formula_or_merge
   presence: preserve_physical_cells_and_explicit_blank_absent_distinction
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: verify_manifest_read_physical_cells_materialize_university_system_and_report_master_lookups_and_per_row_local_clock
-    Validate: require_year_semester_school_college_department_credits_headers_and_name_or_code_system
-    ApplyBusinessRules: legacy_physical_order_trim_semester_decimal_source_mapping_and_missing_defaults
+    ReadSource: verify_fixed_format_provenance_and_complete_ledger_before_materialize_university_system_and_report_master_lookups_and_per_row_local_clock
+    Validate: fixed_13_headers_presence_carries_name_code_semantics
+    ApplyBusinessRules: fixed_semantic_presence_order_trim_semester_decimal_source_mapping_and_missing_defaults
     ShapeTarget: project_18_column_target_values_no_lookup_parse_or_IO
     PrepareWrite: pure_18_field_plan_rows_defaults_and_sequence_placeholders
     Commit: persistence_port_JSON_or_atomic_SQL_sequence_and_bulk
     ProjectResult: summary_issues_and_traces
 behavior:
   authority: FrmSirdCompulsoryCourseCredits_Processor_only_delegates
-  row_end: first_physical_all_blank_row_terminates
-  cell_end: explicit_blank_cell_zero_based_column_exceeds_physical_cell_count_terminates
+  row_end: Python_declared_first_physical_all_blank_row_stops_output_remaining_rows_retained_as_excluded_with_full_source_cells
+  cell_end: Python_declared_blank_tail_policy_remaining_cells_retained_as_omitted
   year: trimmed_string_no_integer_or_positive_validation
   semester: 上_to_1_下_to_2_other_trimmed_string_unchanged
   school: trim_and_PadLeft_4_zero_then_shared_university_lookup_v3
   university_missing: empty_key_and_force_ISCED_ID_dash
-  system: physical_name_or_code_cell_order_last_wins_SYS_SYSTEM_DET_no_active_filter_first_match_trim_key_missing_empty
+  system: semantic_presence_order_name_or_code_last_wins_SYS_SYSTEM_DET_no_active_filter_first_match_trim_key_missing_empty
   master: SYS_RPT_MST_year_semester_ACTIVE_Y_first_match_no_trim_key_missing_empty
   fields:
     學院名稱: COLLAGE_NAME
@@ -68,5 +68,18 @@ approved_by_root_for_this_offline_scope:
 exclusions: [other_school_reports, source_edits, formal_schema_or_reference_acceptance, deployment, push]
 delivery:
   command: compulsory-course-credits_import
-  normalization_tool: src/cli/tools/excel/normalize_compulsory_course_credits.py
-  manifest_schema: ipweb.school.compulsory-course-credits.source-manifest.v1
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  profiles: [school-compulsory-course-credits-hedb, school-compulsory-course-credits-tvedb]
+  headers: [原始列號, 學年度, 學期, 學校代碼, 學院名稱, 學系代碼(舊制統計處), 學系代碼, 學系名稱, 學制名稱, 學制代碼, 專業必修學分數, 專業選修學分數, 存在欄位順序]
+  presence: JSON_array_of_unique_fixed_semantic_headers_in_source_physical_order_unknown_duplicate_or_nonempty_absent_values_rejected
+  missing: empty_materialized_text_plus_absent_presence_no_business_defaults_in_Python
+  ledger: every_original_row_all_physical_cells_raw_value_type_format_display_outputs_or_explicit_omissions_complete_disjoint_partition
+  zero_projection_row: retained_as_fixed_row_with_empty_presence_no_implicit_drop
+  provenance: validate_config_file_hash_actual_mapping_id_sheet_headers_output_hash_row_count_and_ledger_before_any_reference_query
+  CLI: no_original_coordinate_format_or_blank_tail_parsing_only_fixed_semantic_DTO
+  expected: independently_read_original_Excel_not_normalizer_or_normalized_output_compare_every_JSON_SQL_business_field_and_every_source_row

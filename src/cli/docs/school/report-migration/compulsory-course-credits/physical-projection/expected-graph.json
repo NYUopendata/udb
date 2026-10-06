@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "cf1d3bc73ed3801bcfc3ce8065dce8b5061536a3ae1c71bc05a84ad910bdb548",
+  "status": "approved_locked",
+  "source": "Approved fixed projection contract; seven roles and DTO boundaries unchanged from locked baseline before fill",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsImporter",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsValidateStage",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsCommitStage",
+    "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsSource",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsValidated",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsRuled",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsShaped",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsOutcome",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.CompulsoryCourseCreditsDataModel",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.ICompulsoryCourseCreditsPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.CompulsoryCourseCreditsCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonCompulsoryCourseCreditsPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlCompulsoryCourseCreditsPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.CompulsoryCourseCreditsDataTable",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsCell",
+    "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsPlanRow"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsSource",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsSource",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.CompulsoryCourseCreditsOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.ICompulsoryCourseCreditsPersistence",
+      "kind": "port-call"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.ISchoolFeesSystemQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.CompulsoryCourseCreditsReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.ISirdAssistancesForStudentReportMasterQueryService",
+      "kind": "reference-read"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

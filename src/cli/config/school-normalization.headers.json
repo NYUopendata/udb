@@ -1051,6 +1051,185 @@
           "49": "text"
         }
       }
+    },
+    {
+      "id": "school-compulsory-course-credits-hedb",
+      "fileNamePattern": ".*高教.*校2\\..*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "學院名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制代碼",
+          "學制班別",
+          "專業必修學分數",
+          "專業選修學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "專業必修學分數",
+        "專業選修學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校2-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系代碼"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "學制代碼"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "專業必修學分數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "專業選修學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "invariant-general",
+          "49": "text"
+        }
+      }
+    },
+    {
+      "id": "school-compulsory-course-credits-tvedb",
+      "fileNamePattern": ".*技專.*校2\\..*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "學院名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制名稱",
+          "專業必修學分數",
+          "專業選修學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "專業必修學分數",
+        "專業選修學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校2-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系代碼"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "學制名稱"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "專業必修學分數"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "專業選修學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "invariant-general",
+          "49": "text"
+        }
+      }
     }
   ]
 }
