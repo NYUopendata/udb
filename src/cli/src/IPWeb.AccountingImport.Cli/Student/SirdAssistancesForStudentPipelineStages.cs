@@ -25,47 +25,10 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
         var profile = input.SourceProfile;
         if (string.IsNullOrWhiteSpace(profile))
             throw Failure("SourceProfileRequired", "All targets require an explicit approved source profile and manifest.");
-        if (profile is "higher-a" or "technical-a")
-        {
-            if (input.DataSource != (profile=="higher-a"?"HEDB":"TVEDB")) throw Failure("SourceProfileMismatch", "Profile and sector must agree.");
-            try { var normalized=ReadNormalized(input,out var count); context?.SetSourceRowCount(count); return normalized; }
-            catch(Exception ex) when(ex is not OutOfMemoryException) { throw Failure("InvalidNormalizedInput", "校10須共用Python固定14文字欄與來源/config/derived/absent完整追溯。"); }
-        }
-        string? manifestYear = null, manifestSemester = null;
-        if (profile is not null)
-        {
-            var sector = profile switch { "higher-a" or "higher-non-a" => "HEDB", "technical-a" or "technical-non-a" => "TVEDB", _ => null };
-            if (sector != input.DataSource) throw Failure("SourceProfileMismatch", "Profile and sector must agree.");
-            if (string.IsNullOrWhiteSpace(input.SourceManifestPath)) throw Failure("SourceManifestRequired", "Approved profile requires a v2 manifest.");
-            try
-            {
-                var file = Path.GetFullPath(input.FilePath); var manifest = Path.GetFullPath(input.SourceManifestPath);
-                RejectSymlink(file); RejectSymlink(manifest);
-                using var doc = JsonDocument.Parse(File.ReadAllText(manifest)); var m = doc.RootElement;
-                var original = Path.GetFullPath(m.GetProperty("sourcePath").GetString()!); RejectSymlink(original);
-                if (new[] { file, manifest, original }.Distinct(StringComparer.Ordinal).Count() != 3 ||
-                    m.GetProperty("schema").GetString() != "ipweb.school.assistances.source-manifest.v2" ||
-                    m.GetProperty("profile").GetString() != profile || m.GetProperty("dataSource").GetString() != sector ||
-                    Path.GetFullPath(m.GetProperty("outputPath").GetString()!) != file ||
-                    Hash(file) != m.GetProperty("outputSha256").GetString() || Hash(original) != m.GetProperty("sourceSha256").GetString())
-                    throw new InvalidDataException("Source provenance does not match.");
-                var period = m.GetProperty("period"); manifestYear = period.GetProperty("year").GetString(); manifestSemester = period.GetProperty("semester").GetString();
-                if (!int.TryParse(manifestYear, out var year) || year <= 0 || manifestSemester is not ("1" or "2")) throw new InvalidDataException("Manifest period is invalid.");
-            }
-            catch (Exception ex) when (ex is not OutOfMemoryException) { throw Failure("SourceManifestMismatch", ex.Message); }
-        }
-        else if (input.SourceManifestPath is not null) throw Failure("SourceProfileRequired", "Manifest requires its source profile.");
-        var workbook = reader.Read(new ImportRequest(input.FilePath, input.SheetName,
-            input.Target == ReportPersistenceTarget.Json, "json", null, input.Target, input.OutputPath));
-        if (profile is not null)
-        {
-            var yearIndex = workbook.Headers.ToList().IndexOf("學年度"); var semesterIndex = workbook.Headers.ToList().IndexOf("學期");
-            if (yearIndex < 0 || semesterIndex < 0 || workbook.Rows.Any(r => r.Cells.Count <= Math.Max(yearIndex, semesterIndex) ||
-                r.Cells[yearIndex].Trim() != manifestYear || (r.Cells[semesterIndex].Trim() switch { "上" => "1", "下" => "2", var raw => raw }) != manifestSemester))
-                throw Failure("SourceManifestMismatch", "Workbook period differs from the explicit manifest period.");
-        }
-        context?.SetSourceRowCount(workbook.Rows.Count);
-        return workbook with { SourceManifestPath = input.SourceManifestPath };
+        var sector=profile switch { "higher-a" or "higher-non-a"=>"HEDB", "technical-a" or "technical-non-a"=>"TVEDB", _=>null };
+        if (sector != input.DataSource) throw Failure("SourceProfileMismatch", "Profile and sector must agree.");
+        try { var normalized=ReadNormalized(input,out var count); context?.SetSourceRowCount(count); return normalized; }
+        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Failure("InvalidNormalizedInput", "校10/11須共用Python固定14文字欄與來源/config/derived/absent完整追溯。"); }
     }
     private static string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
     private static void RejectSymlink(string path)
@@ -99,7 +62,7 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
         using var config = JsonDocument.Parse(File.ReadAllText(configPath));
         var id = root.GetProperty("configId").GetString();
         if (config.RootElement.GetProperty("schema").GetString() != "ipweb.school.normalization-config.v1" ||
-            id != (input.SourceProfile == "higher-a" ? "school-sird-assistances-higher-a-113-1" : "school-sird-assistances-technical-a-113-1"))
+            id != "school-sird-assistances-"+input.SourceProfile+"-113-1")
             throw new InvalidDataException("Unknown normalized profile.");
         var mappings = config.RootElement.GetProperty("mappings").EnumerateArray().Where(m => m.GetProperty("id").GetString() == id).ToArray();
         if (mappings.Length != 1 || !JsonElement.DeepEquals(mappings[0], root.GetProperty("configMapping")))
@@ -110,10 +73,15 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
             (input.SheetName is not null && input.SheetName != sheetName) ||
             !Strings(root.GetProperty("headers")).SequenceEqual(FlatHeaders) || !Strings(mapping.GetProperty("headers")).SequenceEqual(FlatHeaders))
             throw new InvalidDataException("Fixed worksheet/header binding differs.");
-        var expectedSourceHeaders=input.SourceProfile=="higher-a"?Fields.Take(9).ToArray():new[]{"學年度","設立別","學校類別","學校代碼","學校名稱","助學措施類別","補助人數(次)男","補助人數(次)女"};
+        var expectedSourceHeaders=input.SourceProfile switch {
+            "higher-a"=>Fields.Take(9).ToArray(),
+            "technical-a"=>new[]{"學年度","設立別","學校類別","學校代碼","學校名稱","助學措施類別","補助人數(次)男","補助人數(次)女"},
+            "higher-non-a"=>Fields.Concat(new[]{"經費總和(C=A+B)男","經費總和(C=A+B)女"}).ToArray(),
+            "technical-non-a"=>new[]{"學年度","學校代碼","學校名稱","系所","學制","助學措施類別","補助人數(次)-男","補助人數(次)-女","教育部補助經費-男","教育部補助經費-女","學校自籌經費-男","學校自籌經費-女","經費總和-男","經費總和-女"},
+            _=>throw new InvalidDataException("Unknown approved source profile.")};
         var sourceWidth=expectedSourceHeaders.Length;
         var declaredHeaders=mapping.GetProperty("sourceHeaders").EnumerateArray().ToArray();
-        if(sheetName!="工作表1" || declaredHeaders.Length!=1 || !Strings(declaredHeaders[0]).SequenceEqual(expectedSourceHeaders)) throw new InvalidDataException("Approved source profile headers required.");
+        if(sheetName!=(input.SourceProfile=="technical-non-a"?"工作表2":"工作表1") || declaredHeaders.Length!=1 || !Strings(declaredHeaders[0]).SequenceEqual(expectedSourceHeaders)) throw new InvalidDataException("Approved source profile headers required.");
         var policy = mapping.GetProperty("physicalProjection");
         if (policy.GetProperty("numericFormats").EnumerateObject().Any(x=>x.Value.GetProperty("policy").GetString()!="finite-raw-lexeme")) throw new InvalidDataException("Finite raw lexeme profile required.");
         int[] headerRows = [1];
@@ -145,8 +113,8 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
         var constants=policy.GetProperty("constantColumns").EnumerateArray().ToArray();
         var constantHeaders=constants.Select(c=>c.GetProperty("targetHeader").GetString()!).ToArray();
         var absent=Strings(policy.GetProperty("absentColumns"));
-        var expectedAbsent=input.SourceProfile=="higher-a"?Fields.Skip(9).ToArray():Fields.Skip(7).ToArray();
-        if(!absent.SequenceEqual(expectedAbsent) || constants.Length!=(input.SourceProfile=="higher-a"?0:1) ||
+        var expectedAbsent=input.SourceProfile switch {"higher-a"=>Fields.Skip(9).ToArray(),"technical-a"=>Fields.Skip(7).ToArray(),_=>Array.Empty<string>()};
+        if(!absent.SequenceEqual(expectedAbsent) || constants.Length!=(input.SourceProfile is "higher-a" or "higher-non-a"?0:1) ||
             constants.Any(c=>c.EnumerateObject().Count()!=3 || c.GetProperty("targetHeader").GetString()!="學期" || c.GetProperty("value").GetString()!="1" || c.GetProperty("reason").GetString()!="profile-metadata") ||
             mapped.Values.Concat(constantHeaders).Concat(absent).Distinct().Count()!=Fields.Length || mapped.Count+constants.Length+absent.Length!=Fields.Length)
             throw new InvalidDataException("Approved constant/absent semantic partition differs.");
@@ -332,8 +300,8 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
     public IReadOnlyList<SirdAssistancesForStudentRuledRow> Execute(SirdAssistancesForStudentValidatedSource input)
     {
         ValidatePeriods(input);
-        if(context?.Request.SourceProfile is "higher-a" or "technical-a" && input.Source.Rows.Any(r=>r.Cells[input.Headers["學年度"]].Trim()!="113" || (r.Cells[input.Headers["學期"]].Trim() switch {"上"=>"1",var raw=>raw})!="1"))
-            throw new AccountingImportException([new("InvalidPeriod", "The approved A profile is 113/1.", null, "Year")]);
+        if(context?.Request.SourceProfile is not null && input.Source.Rows.Any(r=>r.Cells[input.Headers["學年度"]].Trim()!="113" || (r.Cells[input.Headers["學期"]].Trim() switch {"上"=>"1",var raw=>raw})!="1"))
+            throw new AccountingImportException([new("InvalidPeriod", "The approved four source profiles are 113/1.", null, "Year")]);
         var rows = new List<SirdAssistancesForStudentRuledRow>();
         foreach (var row in input.Source.Rows)
         {

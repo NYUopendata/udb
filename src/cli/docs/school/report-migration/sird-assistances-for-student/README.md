@@ -1,6 +1,6 @@
 # 校10／11學生助學
 
-現校10兩A profile已補共用JSON固定14欄與獨立原件/unique SQL驗收，見[本輪證據](school10-normalization/README.md)。校11兩non-A仍v2、pending，以下為舊四來源批次歷史證據。
+現校10兩A及校11兩non-A均共用JSON固定14欄、必填manifest，v2/raw入口已移除。各自原件與unique SQL驗收見[校10](school10-normalization/README.md)與[校11](school11-normalization/README.md)；以下為舊四來源批次歷史證據。
 
 現行共用 CLI `student-sird-assistances-for-student import` 使用契約 0.4。A 類分別採高教司／技職司，非 A 採高教／技專資料庫；DATA_SOURCE 依體系為 HEDB／TVEDB。明細依學校與 canonical 助學類別加總，再展開性別。
 

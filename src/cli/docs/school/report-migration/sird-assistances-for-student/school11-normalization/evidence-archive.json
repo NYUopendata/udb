@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/sird-assistances-for-student/school11-normalization/evidence/school11-final-acceptance.tar.gz",
+      "sha256": "93c3ed8fa80a133c1580c7c38ea58b31748801e95435cd8176daa158b61343db",
+      "bytes": 12630704,
+      "files": 525
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/sird-assistances-for-student/school11-normalization/evidence/school11-red-tests-reproduce.tar.gz",
+      "sha256": "7e8fd410b8859d0d1a67511bb18e622857f8c42f8071444a66273d3ae3d70ae5",
+      "bytes": 1804224,
+      "files": 93
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school11-normalization",
+  "status": "PASS"
+}

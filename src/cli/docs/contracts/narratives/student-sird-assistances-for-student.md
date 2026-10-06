@@ -1,6 +1,8 @@
 # SIRD 學生助學措施匯入
 
-現行契約0.5：校10限高教司67列higher-a與技職司73列technical-a，均共用 `normalize_excel.py`＋school JSON mapping→固定14文字欄→CLI。所有target須明示SourceProfile；兩A profile須shared manifest/config/source/output雜湊與完整ledger，原表heuristic及v2 A入口停止接受。兩non-A仍保v2歷史入口，校11下一批獨立補齊，不因本批完成。
+現行契約0.6：校10兩A與校11兩non-A均使用共用 `normalize_excel.py`＋JSON mapping→固定14文字欄→CLI。所有target須SourceProfile及shared manifest/config/source/output雜湊、完整原格ledger；v2與原表heuristic／fallback全部停止接受。校10用 `school-normalization.headers.json`，校11用 `school-assistances-non-a-normalization.headers.json` 明示來源，避免技職司A與技專資料庫non-A原檔同名而工作表不同的規格衝突。
+
+校11高教工作表1的374列→748筆；技專工作表2的7329原列中1876筆A由CLI排除，其餘5453筆按校、年度學期、來源及措施類別聚合336組→672筆。Python只映射表頭，不做alias／filter／aggregate。系所、學制及來源經費總和雖未映入DB，仍保留全部原值及not-selected-column原因；驗收對帳逐原列記排除理由或group與男女輸出序號。SourceRowCount使用全部原列，不以保留列或聚合組數取代。
 
 原件113/1不由目錄推年。技職缺學期以JSON `constantColumns`明示1，逐列derived原因profile-metadata，與physical presence分開；缺經費欄在JSON `absentColumns`與每列missingColumns記source-column-absent，Python留空，CLI沿既有Int32解析失敗0。數值保有限原XML lexeme、格式0/49及技職3明列；全部原格與不匯入的設立別／學校類別保原值及去向。
 
@@ -8,7 +10,7 @@
 
 新隔離DB保舊庫完整不變。舊庫歷史identity4259與live4911不同，原guard FAIL與快照保留；完整1701列及SEQ與歷史相同，identity差異原因未確認、不reset。root核准live4911作基線後，前後全state相同。正式DB未連線；正式shape採既有唯讀快照，reference仍模擬。
 
-校10新證據見[固定格式驗收](../../school/report-migration/sird-assistances-for-student/school10-normalization/README.md)。0.4修訂中業務與schema規則仍有效，其A v2與裸JSON入口由本版取代；[歷史四來源驗收](../../school/report-migration/sird-assistances-for-student/correction-acceptance-2026-10-06.md)不能冒稱本輪校11完成。
+校10／校11各自驗收見[校10](../../school/report-migration/sird-assistances-for-student/school10-normalization/README.md)與[校11](../../school/report-migration/sird-assistances-for-student/school11-normalization/README.md)。0.4修訂中業務與schema規則仍有效，其v2與裸JSON入口已由本版取代；歷史驗收不可代替本輪原件與SQL證據。
 
 以下 0.2／0.3 敘述均為歷史資料，不作目前行為契約。
 Version: 0.2.0；2026-10-01；status: acceptance-complete。

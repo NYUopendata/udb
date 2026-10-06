@@ -3,9 +3,9 @@ id: student.sird_assistances_for_student.import
 kind: cli_import_contract
 display_key: student_sird_assistances_for_student_import
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   created_date: "2026-10-01"
-  status: school10_shared_normalization_approved_school11_v2_pending
+  status: four_profiles_shared_normalization_approved
   reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
   changelog_ref: CHANGELOG.md#studentsird_assistances_for_studentimport
 bindings:
@@ -171,3 +171,22 @@ school10_normalization_amendment:
   architecture: same_existing_types_seven_bindings_and_boundaries_private_fixed_A_reader_only
   acceptance: direct_original_Excel_expected_not_old_normalized_project_JSON_full_before_after_CHECK_rollback_retry_success_second_duplicate_reject_mixed_atomic_rollback
   database: new_named_isolated_database_same_14382_container_old_database_preserved_no_reset_no_formal_connection
+
+school11_normalization_amendment:
+  supersedes: [formal_correction.request, formal_correction.provenance, formal_correction.runtime_source_guard, formal_correction.compatibility, school10_normalization_amendment.transition]
+  authority: user_shared_python_fixed_cli_and_root_approved_2026_10_06
+  profiles: [higher-non-a, technical-non-a]
+  period: {year: '113', semester: '1'}
+  fixed_format: shared_physical_projection_14_text_columns_all_four_profiles
+  source_profiles:
+    higher: {sheet: 工作表1, rows: 374, columns: 13, target_rows: 748}
+    technical: {sheet: 工作表2, rows: 7329, columns: 14, excluded_A: 1876, eligible_details: 5453, aggregated_groups: 336, target_rows: 672}
+  python: exact_JSON_source_columns_to_semantic_headers_only_no_kind_alias_filter_aggregation
+  technical_semester: {constant: '1', reason: profile-metadata, physical_presence: false}
+  preserved_not_selected: [系所, 學制, 經費總和男, 經費總和女]
+  cli: all_four_profiles_require_shared_manifest_no_v2_no_generic_reader_fallback
+  source_count: all_original_rows_including_A_excluded_and_aggregated_details
+  reconciliation: each_original_row_full_values_and_retained_or_A_excluded_reason_and_group_and_male_female_target_ordinal
+  oracle: independent_original_Excel_not_normalized_or_shared_mapping_execution
+  repeat_policy: first_success_then_duplicate_whole_transaction_rejection
+  isolation: preserve_existing_281_rows_SEQ281_identity707_and_both_A_profiles_no_reset

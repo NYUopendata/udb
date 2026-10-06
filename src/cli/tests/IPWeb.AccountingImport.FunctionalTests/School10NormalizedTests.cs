@@ -74,12 +74,12 @@ public sealed class School10NormalizedTests
         Assert.False(result.Success);Assert.Contains(result.Issues,x=>x.Code=="InvalidNormalizedInput");Assert.Empty(u.ReceivedCalls());Assert.Empty(report.ReceivedCalls());Assert.Null(sink.Plan);
     }
     [Fact]
-    public void Non_A_v2_historical_profile_control_remains_valid()
+    public void Non_A_v2_historical_profile_is_now_rejected_by_school11_contract()
     {
         string[] values=["113","1","0001","校","B","2","3","4","5","6","7"];
         var source=TestWorkbookFactory.CreateWorkbook("source.xlsx","工作表1",[Fields,values]);var output=TestWorkbookFactory.CreateWorkbook("normalized.xlsx","工作表1",[Fields,values]);var manifest=output+".manifest.json";
         File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.assistances.source-manifest.v2",profile="higher-non-a",dataSource="HEDB",sourcePath=source,sourceSha256=Hash(source).ToLowerInvariant(),outputPath=output,outputSha256=Hash(output).ToLowerInvariant(),period=new{year="113",semester="1"}}));
-        var rows=new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(new(output,"工作表1","HEDB",SourceProfile:"higher-non-a",SourceManifestPath:manifest));Assert.Single(rows.Rows);Assert.Equal("B",rows.Rows[0].Cells[4]);
+        var error=Assert.Throws<AccountingImportException>(()=>new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(new(output,"工作表1","HEDB",SourceProfile:"higher-non-a",SourceManifestPath:manifest)));Assert.Contains(error.Issues,x=>x.Code=="InvalidNormalizedInput");
     }
     private static SirdAssistancesForStudentImportRequest Fixture()
     {

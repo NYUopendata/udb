@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Original Excel reread and prefill snapshot; independent grouping and sex ordering; no normalizer/projector import",
+  "profiles": [
+    {
+      "profile": "higher-non-a",
+      "sourceRows": 374,
+      "excludedARows": 0,
+      "selectedDetailRows": 374,
+      "aggregatedGroups": 374,
+      "targetRows": 748,
+      "count": 266736,
+      "moeDollar": 813217123,
+      "schoolDollar": 3407452065,
+      "allSourceReconciliationRowsAndTargetOrdinalsVerified": true,
+      "allOriginalHeaderAndDataCellsEqual": true,
+      "derivedAndMissingReasonsVerified": true,
+      "all13BusinessFieldsAndOrderEqual": true,
+      "jsonDatabaseUnchanged": true,
+      "lateCheckAndDuplicateRollback": true
+    },
+    {
+      "profile": "technical-non-a",
+      "sourceRows": 7329,
+      "excludedARows": 1876,
+      "selectedDetailRows": 5453,
+      "aggregatedGroups": 336,
+      "targetRows": 672,
+      "count": 64316,
+      "moeDollar": 289970349,
+      "schoolDollar": 980185240,
+      "allSourceReconciliationRowsAndTargetOrdinalsVerified": true,
+      "allOriginalHeaderAndDataCellsEqual": true,
+      "derivedAndMissingReasonsVerified": true,
+      "all13BusinessFieldsAndOrderEqual": true,
+      "jsonDatabaseUnchanged": true,
+      "lateCheckAndDuplicateRollback": true
+    }
+  ],
+  "formalDatabase": "NOT_CONNECTED",
+  "finalRows": 1701,
+  "finalSequence": 1701,
+  "identityGapsPreserved": true
+}

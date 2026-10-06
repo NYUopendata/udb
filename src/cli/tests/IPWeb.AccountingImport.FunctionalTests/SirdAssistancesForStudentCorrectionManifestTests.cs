@@ -8,10 +8,10 @@ public sealed class SirdAssistancesForStudentCorrectionManifestTests
 {
  [Theory]
  [InlineData("source_hash")][InlineData("output_hash")][InlineData("output_path")][InlineData("source_missing")][InlineData("profile")][InlineData("sector")][InlineData("period")][InlineData("source_symlink")][InlineData("output_symlink")][InlineData("manifest_symlink")][InlineData("source_output_same")][InlineData("source_manifest_same")][InlineData("schema")]
- public void Provenance_violation_rejected_with_real_readable_workbook(string change)
- {using var f=new Fixture();f.Alter(change);var ex=Record.Exception(()=>new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(f.Request));Assert.IsType<AccountingImportException>(ex);Assert.Contains(((AccountingImportException)ex!).Issues,x=>x.Code=="SourceManifestMismatch");}
- [Fact] public void Valid_manifest_control_reads_original_rows()
- {using var f=new Fixture();var w=new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(f.Request);Assert.Single(w.Rows);Assert.Equal("113",w.Rows[0].Cells[0]);}
+ public void Historical_v2_variants_are_rejected_by_fixed_protocol(string change)
+ {using var f=new Fixture();f.Alter(change);var ex=Record.Exception(()=>new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(f.Request));Assert.IsType<AccountingImportException>(ex);Assert.Contains(((AccountingImportException)ex!).Issues,x=>x.Code=="InvalidNormalizedInput");}
+ [Fact] public void Historically_valid_v2_manifest_is_rejected()
+ {using var f=new Fixture();var ex=Assert.Throws<AccountingImportException>(()=>new SirdAssistancesForStudentReadSourceStage(new OpenXmlWorksheetReader()).Execute(f.Request));Assert.Contains(ex.Issues,x=>x.Code=="InvalidNormalizedInput");}
  sealed class Fixture:IDisposable
  {
  readonly string dir=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());string source,output,manifest;readonly Dictionary<string,object> data;

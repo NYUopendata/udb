@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.32.0
+version: 1.33.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_11
-  pending_slices: [ school_3, school_11, school_12, school_13, school_14, school_15, school_16, school_17]
+  ordered_next: school_12
+  pending_slices: [ school_3, school_12, school_13, school_14, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: sird-assistances-for-student/school10-normalization/README.md
+  active_slice_review: sird-assistances-for-student/school11-normalization/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_done_school3_offline_PASS_formal_pending_other7_static_audit
-  migration_complete_count: 10
-  migration_pending_count: 8
+  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_done_school3_offline_PASS_formal_pending_other6_static_audit
+  migration_complete_count: 11
+  migration_pending_count: 7
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.33.0
+    date: 2026-10-06
+    change_set: [school11_shared_JSON_fixed14_full_detail_ledger_remove_v2_original_aggregation_unique_reject]
+    status_delta: 11_migration_done_7_pending_school3_formal_issue327_pending
   - version: 1.32.0
     date: 2026-10-06
     change_set: [school10_shared_JSON_fixed14_constants_absent_ledger_original_A_profiles_unique_reject]
@@ -676,7 +680,7 @@ slices:
       old_database_unchanged: 1701_rows_SEQ1701_identity4911
       formal_connection: NONE
   - report_code: school_11
-    submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
+    preceding_submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
     historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
     existing_target_command: student-sird-assistances-for-student import
     migration_action: review_source_profile_against_existing_importer_do_not_duplicate
@@ -684,25 +688,41 @@ slices:
     title: '校11.學校以「自籌經費」提供學生之助學金額-以「校」統計'
     legacy_form: FrmSirdAssistancesForStudent.cs
     target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: DEDICATED_PYTHON_TRANSFORM
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_AND_REMOVE_OPTIONAL_OR_HEURISTIC_PATH
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED14_REQUIRED_PROFILE_MANIFEST
+    cli_input_gap: NONE_APPROVED_FOUR_PROFILES_NO_V2_OR_RAW_READER
+    completed_gate_scope: approved_113_1_two_non_A_profiles_7703_source_rows_1420_targets
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_UNIQUE_REJECT
     reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
     evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
-    acceptance: sird-assistances-for-student/correction-acceptance-2026-10-06.md
-    limits: selected_113_1_four_profiles_1700_formal_shape_synthetic_reference_no_production_write
+    acceptance: sird-assistances-for-student/school11-normalization/README.md
+    limits: selected_113_1_two_non_A_profiles_1420_formal_snapshot_shape_synthetic_reference_no_formal_connection
     excluded: [other_periods_not_validated]
     repeat_policy: reject_entire_transaction
-    source_profiles: [higher-a, higher-non-a, technical-a, technical-non-a]
+    source_profiles: [higher-non-a, technical-non-a]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
+    closeout_status: REVIEWED_PENDING_COMMIT
+    latest_sop_evidence:
+      receipt: sird-assistances-for-student/school11-normalization/completion-receipt.json
+      original_rows: 7703
+      technical_A_excluded: 1876
+      technical_non_A_details: 5453
+      technical_groups: 336
+      target_rows: 1420
+      fixed_columns: 14
+      json_full_state_before_after: PASS
+      CHECK_rollback_retry_then_duplicate_reject: PASS
+      mixed_existing_new_atomic_rollback: PASS
+      excluded_only_noop: PASS
+      all_original_cells_and_group_disposition: PASS
+      preserved_school10_rows: 281
+      formal_connection: NONE
   - report_code: school_12
     submission_commit: 282c5f97e5bdb7cc73075c51f37cbc3dcf9b6bb3
     sheet: 校12
