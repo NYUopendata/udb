@@ -555,6 +555,7 @@ slices:
     completed_gate_limits: selected_114_complete_6item_profile_identity_overlay_no_formal_DB_or_deployment
     submission: local_commit_containing_this_record_no_push
   - report_code: school_8
+    submission_commit: b2c1695ff136f4328bd187f49bdec021258d8753
     historical_submission_commit: 624c8803fbe0184f25ed195c1c66fc4df52a3678
     existing_target_command: student-stat-accommodation-status import
     migration_action: preserve_approved_STAT_override_review_source_profile_not_SIRD_reimplementation
@@ -578,7 +579,7 @@ slices:
     limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: stat-accommodation-status/school8-normalization/completion-receipt.json
       original_rows: 166

@@ -17,3 +17,5 @@ dotnet IPWeb.AccountingImport.Cli.dll student-stat-accommodation-status import -
 ```
 
 完整命令、RED快照、TRX/XML、Roslyn事實、原件ledger與SQL完整快照在 evidence archives；設定檔與credentials排除。重播前須先驗archive SHA並恢復相符的來源/設定/產物路徑；既有DB不可reset。`reproduce/run_after_gate.py` 必須先驗架構及runtime/assembly hashes，才可執行 `run_acceptance.py`。完成範圍僅此核准114 profile，校9另行驗收。提交hash由root於實作commit後回填。
+
+實作已提交 `b2c1695ff136f4328bd187f49bdec021258d8753`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
