@@ -1,21 +1,27 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.20.0
+version: 1.20.1
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
   ordered_next: null
+  pending_slices: [school_3]
+  dispatch_policy: retain_legacy_import_no_automatic_school3_remediation
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
   current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
   school17_current_sop_acceptance: PASS_four_flat_profiles
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
-  formal_schema_metadata: NOT_VERIFIED
+  formal_schema_metadata: PARTIAL_school3_readonly_verified_other_slice_limits_unchanged
   active_slice_review: teacher-teaching-ratio/acceptance-2026-10-06.md
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.20.1
+    date: 2026-10-06
+    change_set: [school3_formal_schema_readonly_findings_issue327_legacy_import_retained]
+    status_delta: school3_CLI_PENDING_17_other_slices_unchanged_no_runtime_change
   - version: 1.20.0
     date: 2026-10-06
     change_set: [school17_four_flat_dual_identity_current_SOP_acceptance, complete_18_identity_MD_YAML_parity_and_commit_links]
@@ -217,10 +223,24 @@ slices:
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
     legacy_form: FrmSirdGraduateCreditStructure.cs
     target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
-    status: [DISCOVERED, CLI_DONE]
-    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: []
-    evidence_state: direct_original_JSON_SQL_two_rounds_each_rollback_retry_root_independent_PASS
+    status: [DISCOVERED, CLI_PENDING]
+    historical_offline_completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED]
+    remaining_gates: [SCHEMA_TYPE_LENGTH_CONTRACT, ROW_AND_NUMERIC_ACCEPTANCE]
+    evidence_state: historical_YEAR_overlay_offline_PASS_current_formal_compatibility_PENDING
+    tracking_issue: https://github.com/NYUopendata/udb/issues/327
+    production_import_policy: RETAIN_LEGACY_IMPORTER_UNCHANGED
+    runtime_change: NONE
+    formal_observation:
+      checked_at: '2026-10-06T08:54:30+08:00'
+      schema: RPT_MST_KEY_nvarchar12_NOT_NULL_no_YEAR
+      identity: RPT_SEQ_IDENTITY_1_1_primary_key
+      rows: 792139
+      stored_years: [106, 107, 108, 109, 110, 111, 112, 113, 114]
+      master_key_match_rows: 0
+      writes: 0
+      limitation: current_retained_rows_not_deleted_history
+    blocker: CLI_YEAR_column_name_guard_and_mapping_incompatible_with_formal_RPT_MST_KEY
     inventory_reference: inventory-2026-10-03.json
     academic_years: [114]
     source_release: 11410_third

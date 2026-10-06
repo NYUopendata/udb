@@ -1,14 +1,14 @@
 # School Migration Checklist
 
-Version: 1.20.0 · Last updated: 2026-10-06
+Version: 1.20.1 · Last updated: 2026-10-06
 
-Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。各表在**核准來源與隔離驗收範圍**均為 `CLI_DONE`，`ordered_next: null`。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
+Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表冊身分與逐批commit。目前17項在核准來源與隔離驗收範圍為 `CLI_DONE`；校3因已確認正式結構不相容，改為 `CLI_PENDING`。`ordered_next: null` 表示目前維持舊匯入、未排定自動修復，不表示沒有待辦。雙輪、回滾重試及獨立review的證據以各列驗收連結為準；共用importer的校8/9及校10/11仍逐身分列出。
 
-`CLI_DONE` 不表示正式DB／部署或所有候選原件完成。正式schema／identity／reference未驗，各離線overlay、来源排除与功能deferred維持有效。資料庫不reset、production零連線／零寫入，未push。校17的commit欄以本紀錄所屬commit表示，避免自hash循環。
+`CLI_DONE` 不表示正式DB／部署或所有候選原件完成。除校3已完成正式結構唯讀查核外，其餘正式schema／identity／reference限制仍以各表紀錄為準；各離線overlay、來源排除與功能deferred維持有效。原migration驗收未連正式庫；後續校3查核僅SELECT，正式資料零寫入，未push。校17的commit欄以本紀錄所屬commit表示，避免自hash循環。
 
 ## 目前範圍及限制
 
-- 校3 YEAR／RPT_MST_KEY正式schema衝突仍未解；校10兩個技專來源因缺學期或非校grain排除，不補期或聚合。
+- 校3正式表已確認用 `RPT_MST_KEY` 存學年度，新CLI仍要求 `YEAR`；正式匯入維持舊程式，相容性由 [Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤。校10兩個技專來源因缺學期或非校grain排除，不補期或聚合。
 - 校14僅資料匯入，外部HTTP可達性與原件旁問題xlsx仍deferred，不稱UI全等價。
 - 校15僅已核U+F9E4／U+F969兩字在SQL CP950有損投影，source/JSON原字保留；正式Framework runtime未驗，不稱Unicode全等價。
 - 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17原始course-network row81缺counts、formula/cache與多sheet projection验收deferred；四flat（含修正8）各自append，不合併成最新dataset。
@@ -21,7 +21,7 @@ Machine-readable [清單](school-migration-checklist.yaml) 記錄完整18個表�
 | `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `CLI_DONE` | 指定來源2 profiles；NBSP/CP950相容轉換、歷史RED補救；[驗收](school11-acceptance-2026-10-05.md) | `5fda00bd00cf` |
 | `school_1_2` / 校1-2 | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `CLI_DONE` | 114高教74→1184、技專73→285；[驗收](moe-tuition-fee-standard/acceptance-2026-10-05.md) | `1127776564fb` |
 | `school_2` / 校2 | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `CLI_DONE` | 113高教11496、技專7061；[驗收](compulsory-course-credits/acceptance-2026-10-05.md) | `aad907788e4c` |
-| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `CLI_DONE` | 114高教5713→57130、技專3104→31010；YEAR overlay/schema衝突未解；[驗收](graduate-credit-structure/acceptance-2026-10-05.md) | `28f9e9d148d7` |
+| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `CLI_PENDING` | 114高教5713→57130、技專3104→31010；既有YEAR overlay離線驗收保留，正式相容性未完成；維持舊匯入；[Issue #327](https://github.com/NYUopendata/udb/issues/327)；[驗收](graduate-credit-structure/acceptance-2026-10-05.md) | `28f9e9d148d7` |
 | `school_4` / 校4 | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `CLI_DONE` | 113/2與114/1四來源；CURRENT查詢及identity overlay；[驗收](moe-lecture-info/acceptance-2026-10-05.md) | `03cb6c935456` |
 | `school_5` / 校5 | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `CLI_DONE` | 114原件147×23項→3381；[驗收](stat-university-libeary/acceptance-2026-10-05.md) | `c84689327015` |
 | `school_6` / 校6 | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `CLI_DONE` | 114原件147；動態3年度與decimal；[驗收](stat-university-libeary-avg-fee/acceptance-2026-10-05.md) | `48c26c13b8af` |

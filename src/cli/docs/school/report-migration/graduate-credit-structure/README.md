@@ -1,10 +1,14 @@
 # 校3 畢業學分結構
 
+目前狀態：`CLI_PENDING`。正式匯入維持舊程式，CLI相容性問題已發佈 [Issue #327](https://github.com/NYUopendata/udb/issues/327)；目前未修改任何匯入程式或正式資料。
+
 適用來源：[114高教／技專平面原件](source-facts.json)，11410第三次。原件唯讀，使用 `python3 src/cli/tools/excel/normalize_graduate_credit_structure.py source.xlsx copy.xlsx manifest.json` 建立byte-copy與雙SHA。
 
 CLI：`graduate-credit-structure import --file copy.xlsx --manifest manifest.json --target json --output new.json`。JSON仍需受控唯讀學校及學制參照；不配置SEQ或寫DB。
 
-`--target mssql` 僅用於核准環境。校3歷史ERD第4欄為RPT_MST_KEY，而legacy writer明確寫YEAR，本次限定YEAR nvarchar(12)離線overlay。沒有推定年度轉報期規則；正式schema衝突仍未解決。writer精確核對20欄及identity後才配置序號。
+2026-10-06正式庫唯讀查核確認：第4欄為 `RPT_MST_KEY nvarchar(12)`，沒有 `YEAR`；`RPT_SEQ` 為 `IDENTITY(1,1)`。全表792,139筆（106～114學年度）均將學年度存於 `RPT_MST_KEY`，無主檔鍵值匹配。舊程式以欄位順序寫入，與此既有存法一致。
+
+新CLI仍要求 `YEAR` 欄名，會在序號配置前拒絕正式表。既有 `--target mssql` 驗收僅涵蓋 `YEAR` 離線測試結構，不能替代正式相容性驗收。後續契約、欄位映射及重驗由Issue追蹤，未授權自動改成報表主檔鍵值。
 
 [契約](../../../contracts/school-graduate-credit-structure.contract.yaml)定義分類、實際NoCenter條件、AREA群組及兩段序號。每次匯入保留現有資料；同來源列的各分類共用AREA_ID，排除列仍消耗原AREA配額，兩段SEQ與bulk同交易回滾。
 
