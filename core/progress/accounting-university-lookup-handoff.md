@@ -20,7 +20,9 @@
 
 2026-10-06 文件校正（候選，待 PR review）：2026-10-02 已依 runtime2.0 移除十個會計 command 的 lookup selector；舊 token 在 IO 前拒絕，Mode=Legacy 只保留 artifact 相容。學校查詢依使用者已核准的 [shared.university_lookup 3.0.0](../../src/cli/docs/contracts/shared-university-lookup.contract.yaml)，保留既有四字元匹配、ACTIVE=Y、IS_OLD 為 NULL 或非 Y，以及 DISTINCT key/name 與唯一候選拒絕。CURRENT／state 屬呈現端事項；Closed、Reorganized 或無 state 的合格來源仍回傳來源 master key，不映射至後繼學校。各表缺校策略、exact-ID 方法與共用 resolver API 保持不變，下列歷史 exact-ID 提案不作為現行規則。
 
-最新驗證見 [2026-10-05 source lookup sync](../../plan/reviews/migration-batch-closeout/2026-10-05-source-lookup-sync.md)：隔離 SQL lookup 已驗證；未宣稱目前正式資料庫或全部來源活頁簿重播通過。本次僅校正文書，Python oracle 的 collation 差異另由 [PR #325 review](https://github.com/NYUopendata/udb/pull/325#discussion_r4181889646) 追蹤。
+來源查詢隔離 SQL 驗證見 [2026-10-05 source lookup sync](../../plan/reviews/migration-batch-closeout/2026-10-05-source-lookup-sync.md)；未宣稱目前正式資料庫或全部來源活頁簿重播通過。
+
+2026-10-06 oracle 修正（候選，待 PR review）：依使用者核准，snapshot oracle 的代碼、key、名稱候選比較去除頭尾空白、不區分大小寫；輸出 key 保留首個等價候選的大小寫並 trim，真實異鍵／異名仍拒絕。ACTIVE／IS_OLD 資格與 runtime SQL 不變，原始 snapshot 原值保留。規則與測試計畫見 [共用來源學校查詢 narrative](../../src/cli/docs/contracts/narratives/shared-source-university-lookup.md)。新增案例在修正前重現 9 failures／8 errors（含 subtests），修正後同一組 13 tests 通過；對應 [PR #325 review](https://github.com/NYUopendata/udb/pull/325#discussion_r4181889646)。此正規化不代表完整 SQL Server collation 模擬，尤其不宣稱 SQL 原始比較忽略前導空白。
 
 ## 歷史分析 — 2026-07-14
 
