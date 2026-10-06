@@ -12,4 +12,6 @@ CLI先核manifest、actual config mapping及SHA、固定文字列與presence原�
 
 [獨立OOXML runner](reproduce/run_acceptance.py)不import normalizer或mapping執行邏輯組expected，直接逐原列與15原格核ledger，147筆21欄核JSON／SQL。保留隔離庫既存442列／SEQ442，JSON零寫入，雙輪各147列至736；CHECK真失敗全rollback仍736，retry至883，新增441列／SEQ441，既存資料、參照、schema與原件SHA不變。identity失敗配置空號允許。Root另用原件openpyxl及轉換前preread独立覆核。
 
-正式DB零連線。正式schema／identity／collation／reference未驗，離線overlay與模擬參照限制保留；只核准114來源，其他年度及綜合表未擴充。詳見[完成receipt](completion-receipt.json)與[完整封存](evidence-archive.json)。本批待root覆核commit後才校7。
+正式DB零連線。正式schema／identity／collation／reference未驗，離線overlay與模擬參照限制保留；只核准114來源，其他年度及綜合表未擴充。詳見[完成receipt](completion-receipt.json)與[完整封存](evidence-archive.json)。本批已提交 `d63f955294ca2cfa21e07a91edb2c05569f4ddc2`，下一項校7。
+
+completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。
