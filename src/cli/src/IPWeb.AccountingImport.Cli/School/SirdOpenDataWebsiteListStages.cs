@@ -18,52 +18,203 @@ public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelin
 {
     public SirdOpenDataWebsiteListSource Execute(ImportRequest input)
     {
-        string original;
-        try
+        SirdOpenDataWebsiteListSource result;
+        try { result=ReadNormalized(input); }
+        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校14須共用Python固定10文字欄及完整原件/config追溯。"); }
+        try { SirdOpenDataWebsiteListExcelReportExporter.ValidatePath(input,result.OriginalPath,options??new()); }
+        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidReportOutput",ex.Message); }
+        return result;
+    }
+    private static readonly string[] Fields=["學年度","學校代碼","學校名稱","課程資訊公開網址","採購案件公告網址","學校資訊公開網址","採購案件公告網址2"];
+    private static readonly string[] FlatHeaders = ["原始列號", "原始列序", .. Fields, "存在欄位順序"];
+    private static string[] Strings(JsonElement a) => a.EnumerateArray().Select(x => x.GetString() ?? throw new InvalidDataException("Text required.")).ToArray();
+    private SirdOpenDataWebsiteListSource ReadNormalized(ImportRequest input)
+    {
+        using var manifest = JsonDocument.Parse(File.ReadAllText(input.SourceManifestPath ?? ""));
+        var root = manifest.RootElement;
+        var original = root.GetProperty("sourcePath").GetString()!;
+        var output = root.GetProperty("outputPath").GetString()!;
+        var configPath = root.GetProperty("configPath").GetString()!;
+        if (root.GetProperty("schema").GetString() != "ipweb.school.normalized-sheet.v1" || root.GetProperty("normalizationMode").GetString() != "physicalProjection" ||
+            new[] { original, output, configPath, input.SourceManifestPath! }.Any(p => !Path.IsPathFullyQualified(p) || HasSymlink(p)) || original == output ||
+            Path.GetFullPath(input.FilePath) != output || !HashMatches(original, root.GetProperty("sourceSha256").GetString()) ||
+            !HashMatches(output, root.GetProperty("outputSha256").GetString()) || !HashMatches(configPath, root.GetProperty("configSha256").GetString()))
+            throw new InvalidDataException("Unverified source/config/output binding.");
+        using var config = JsonDocument.Parse(File.ReadAllText(configPath));
+        var id = root.GetProperty("configId").GetString();
+        if (config.RootElement.GetProperty("schema").GetString() != "ipweb.school.normalization-config.v1" ||
+            id is not ("school-sird-opendata-website-list-hedb-114" or "school-sird-opendata-website-list-tvedb-114" or "school-sird-opendata-website-list-controlled-seven-114"))
+            throw new InvalidDataException("Unknown normalized profile.");
+        var mappings = config.RootElement.GetProperty("mappings").EnumerateArray().Where(m => m.GetProperty("id").GetString() == id).ToArray();
+        if (mappings.Length != 1 || !JsonElement.DeepEquals(mappings[0], root.GetProperty("configMapping")))
+            throw new InvalidDataException("Mapping differs.");
+        var mapping = mappings[0];
+        var sheetName = root.GetProperty("outputSheet").GetString();
+        if (sheetName != root.GetProperty("sourceSheet").GetString() || sheetName != mapping.GetProperty("sheetName").GetString() ||
+            (input.SheetName is not null && input.SheetName != sheetName) ||
+            !Strings(root.GetProperty("headers")).SequenceEqual(FlatHeaders) || !Strings(mapping.GetProperty("headers")).SequenceEqual(FlatHeaders))
+            throw new InvalidDataException("Fixed worksheet/header binding differs.");
+        var seven=id=="school-sird-opendata-website-list-controlled-seven-114";
+        string[] expectedSourceHeaders=seven?Fields.Take(4).Concat([Fields[6]]).Concat(Fields.Skip(4).Take(2)).ToArray():Fields.Take(6).ToArray();
+        var expectedSheet="工作表1";
+        var declaredHeaders=mapping.GetProperty("sourceHeaders").EnumerateArray().ToArray();
+        if(sheetName!=expectedSheet || declaredHeaders.Length!=1 || !Strings(declaredHeaders[0]).SequenceEqual(expectedSourceHeaders)) throw new InvalidDataException("Approved original source headers required.");
+        var headerLedger=root.GetProperty("sourceHeaderLedger").EnumerateArray().ToArray();
+        if(headerLedger.Length!=1 || headerLedger[0].GetProperty("sourceRow").GetInt32()!=1 || !Strings(headerLedger[0].GetProperty("sourceValues")).SequenceEqual(expectedSourceHeaders) ||
+            !root.GetProperty("sourceHeaderRows").EnumerateArray().Select(x=>x.GetInt32()).SequenceEqual(new[]{1}) || root.GetProperty("sourceDataStartRow").GetInt32()!=2 || Strings(root.GetProperty("sourceHeaderMergedRanges")).Length!=0) throw new InvalidDataException("Original header inventory differs.");
+        var seenHeaders=new HashSet<string>(StringComparer.Ordinal);
+        foreach(var cell in headerLedger[0].GetProperty("sourceCells").EnumerateArray())
         {
-            using var manifest = JsonDocument.Parse(File.ReadAllText(input.SourceManifestPath ?? ""));
-            var root = manifest.RootElement;
-            original = root.GetProperty("sourcePath").GetString() ?? "";
-            var output = root.GetProperty("outputPath").GetString() ?? "";
-            if (root.GetProperty("schema").GetString() != "ipweb.school.sird-opendata-website-list.source-manifest.v1" || !Path.IsPathFullyQualified(original) || !Path.IsPathFullyQualified(output) || Path.GetFullPath(input.FilePath) != output || original == output || HasSymlink(original) || HasSymlink(output) || HasSymlink(input.SourceManifestPath!) || !HashMatches(original, root.GetProperty("sourceSha256").GetString()) || !HashMatches(output, root.GetProperty("outputSha256").GetString()) || !File.ReadAllBytes(original).SequenceEqual(File.ReadAllBytes(output)))
-                throw new InvalidDataException();
+            var col=cell.GetProperty("column").GetInt32();var coordinate=cell.GetProperty("coordinate").GetString()!;
+            if(col<1 || col>expectedSourceHeaders.Length || coordinate!=$"{ExcelColumnName(col-1)}1" || !seenHeaders.Add(coordinate) || cell.GetProperty("rawValue").GetString()!=expectedSourceHeaders[col-1]) throw new InvalidDataException("Original header cell differs.");
         }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            throw Fail("InvalidSourceManifest", "原件、byte-copy 與 manifest 路徑及 SHA 必須一致。");
-        }
-
-        try { SirdOpenDataWebsiteListExcelReportExporter.ValidatePath(input, original, options ?? new()); }
-        catch (Exception ex) when (ex is not OutOfMemoryException) { throw Fail("InvalidReportOutput", ex.Message); }
-
-        if (input.SheetName is not null)
-            throw Fail("UnsupportedWorksheetSelection", "校14僅接受第一工作表。");
+        if(seenHeaders.Count!=expectedSourceHeaders.Length) throw new InvalidDataException("Incomplete original header ledger.");
+        var policy = mapping.GetProperty("physicalProjection");
+        if (policy.GetProperty("numericFormats").EnumerateObject().Any())
+            throw new InvalidDataException("Explicit empty numeric allowlist required.");
+        if (policy.GetProperty("rowInventoryPolicy").GetString() != "physical-rows" || policy.GetProperty("sourceRowOrdinalHeader").GetString() != FlatHeaders[1])
+            throw new InvalidDataException("Original physical row inventory and ordinal policy required.");
+        var absent=seven?Array.Empty<string>():new[]{Fields[6]};
+        if(policy.GetProperty("constantColumns").GetArrayLength()!=0 || !Strings(policy.GetProperty("absentColumns")).SequenceEqual(absent)) throw new InvalidDataException("Optional source-column absence must be explicit.");
+        var mapped = policy.GetProperty("columns").EnumerateArray().ToDictionary(x => x.GetProperty("sourceColumn").GetInt32(), x => x.GetProperty("targetHeader").GetString()!);
+        if (mapped.Count!=expectedSourceHeaders.Length || mapped.Any(x=>x.Key!=Array.IndexOf(expectedSourceHeaders,x.Value)+1)) throw new InvalidDataException("Approved semantic mapping differs.");
+        if (mapped.Values.Distinct().Count() != mapped.Count || mapped.Values.Any(h => !Fields.Contains(h)) ||
+            policy.GetProperty("sourceRowHeader").GetString() != FlatHeaders[0] || policy.GetProperty("presenceHeader").GetString() != FlatHeaders[^1] ||
+            policy.GetProperty("formulaPolicy").GetString() != "reject" || policy.GetProperty("mergedPolicy").GetString() != "declared-header-only" ||
+            policy.GetProperty("blankRowPolicy").GetString() != "stop-and-report-remainder" ||
+            policy.GetProperty("blankTailPolicy").GetString() != "stop-when-blank-column-index-exceeds-physical-cell-count")
+            throw new InvalidDataException("Projection policy differs.");
         using var doc = SpreadsheetDocument.Open(input.FilePath, false);
-        var book = doc.WorkbookPart ?? throw Fail("InvalidWorkbook", "Workbook part missing.");
-        var selected = book.Workbook.Sheets?.Elements<Sheet>().FirstOrDefault(s => true);
-        if (selected?.Id?.Value is null)
-            throw Fail("SheetNotFound", "Worksheet not found.");
-        var sheet = (WorksheetPart)book.GetPartById(selected.Id.Value);
-        if (sheet.Worksheet.Descendants<MergeCell>().Any())
-            throw Fail("UnsupportedSourceShape", "平面來源不得含合併儲存格。");
+        var book = doc.WorkbookPart ?? throw new InvalidDataException("Missing workbook.");
+        var selected = book.Workbook.Sheets!.Elements<Sheet>().Single(s => s.Name?.Value == sheetName);
+        var sheet = (WorksheetPart)book.GetPartById(selected.Id!.Value!);
+        if (sheet.Worksheet.Descendants<MergeCell>().Any() || sheet.Worksheet.Descendants<CellFormula>().Any())
+            throw new InvalidDataException("Only plain normalized text cells are allowed.");
         var physical = sheet.Worksheet.Descendants<Row>().ToArray();
-        if (physical.Length == 0 || physical[0].RowIndex?.Value != 1)
-            throw Fail("InvalidHeaders", "表頭必須位於第 1 列。");
+        if (physical.Length != root.GetProperty("dataRowCount").GetInt32() + 1)
+            throw new InvalidDataException("Normalized row count differs.");
         var shared = book.SharedStringTablePart?.SharedStringTable?.Elements<SharedStringItem>().Select(x => x.InnerText).ToArray() ?? [];
-        var headers = Cells(book, physical[0], shared).ToDictionary(c => c.Column, c => c.Value.Trim());
-        var rows = new List<SirdOpenDataWebsiteListSourceRow>();
-        foreach (var row in physical.Skip(1))
+        var flat = new List<string[]>();
+        for (var rowIndex = 0; rowIndex < physical.Length; rowIndex++)
         {
-            var cells = Cells(book, row, shared);
-            if (cells.All(c => c.IsBlank))
-                break;
-            rows.Add(new(checked((int)row.RowIndex!.Value), cells));
+            var row = physical[rowIndex];
+            var cells = row.Elements<Cell>().ToArray();
+            if (row.RowIndex?.Value != rowIndex + 1 || cells.Length != FlatHeaders.Length)
+                throw new InvalidDataException("Rows must be contiguous with fixed text cells.");
+            var values = new string[FlatHeaders.Length];
+            for (var column = 0; column < FlatHeaders.Length; column++)
+            {
+                var cell = cells[column];
+                if (cell.CellReference?.Value != $"{ExcelColumnName(column)}{rowIndex + 1}")
+                    throw new InvalidDataException("Cell coordinates differ.");
+                values[column] = cell.DataType?.Value == CellValues.InlineString ? cell.InlineString?.InnerText ?? ""
+                    : cell.DataType?.Value == CellValues.SharedString ? shared[int.Parse(cell.CellValue!.InnerText, CultureInfo.InvariantCulture)]
+                    : cell.DataType?.Value == CellValues.String ? cell.CellValue?.InnerText ?? ""
+                    : throw new InvalidDataException("Normalized cells must be text; numeric display is Python-owned.");
+            }
+            flat.Add(values);
         }
+        if (!flat[0].SequenceEqual(FlatHeaders)) throw new InvalidDataException("Unexpected fixed headers.");
+        var headers = Fields.Select((h,i) => (h,i)).Where(x=>!absent.Contains(x.h)).ToDictionary(x => x.i, x => x.h);
+        var indices = headers.ToDictionary(x => x.Value, x => x.Key, StringComparer.Ordinal);
+        var inventory = root.GetProperty("sourceRowLedger").EnumerateArray().ToArray();
+        var excluded = root.GetProperty("excludedRows").EnumerateArray().ToDictionary(x => x.GetProperty("sourceRow").GetInt32());
+        if (inventory.Length == 0 || inventory.Length != root.GetProperty("sourceRowCount").GetInt32()) throw new InvalidDataException("Inventory count differs.");
+        var physicalRows = root.GetProperty("sourcePhysicalRowNumbers").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+        var lastRow = root.GetProperty("sourceLastRowNumber").GetInt32();
+        if (physicalRows.Length != inventory.Length + 1 || physicalRows[0] != 1 || lastRow != physicalRows[^1] ||
+            !physicalRows.SequenceEqual(physicalRows.Distinct().Order())) throw new InvalidDataException("Original worksheet extent differs.");
+        var rows = new List<SirdOpenDataWebsiteListSourceRow>();
+        var reportRows=new List<SirdOpenDataWebsiteListOriginalReportRow>();
+        var sourceOrdinal = -1;
+        var nextOutput = 2;
+        var previous = 1;
+        foreach (var entry in inventory)
+        {
+            var number = entry.GetProperty("sourceRow").GetInt32();
+            sourceOrdinal++;
+            if (number <= previous || number != physicalRows[sourceOrdinal+1] || entry.GetProperty("sourceRowOrdinal").GetInt32() != sourceOrdinal)
+                throw new InvalidDataException("Original physical row/ordinal binding differs.");
+            previous = number;
+            var cells = entry.GetProperty("sourceCells").EnumerateArray().ToDictionary(c => c.GetProperty("coordinate").GetString()!, StringComparer.Ordinal);
+            var rawValues=Strings(entry.GetProperty("sourceValues"));
+            if(rawValues.Length>expectedSourceHeaders.Length || entry.GetProperty("derivedColumns").GetArrayLength()!=0) throw new InvalidDataException("Original report values or derived columns differ.");
+            var missing=entry.GetProperty("missingColumns").EnumerateArray().ToArray();
+            if(!missing.Select(x=>x.GetProperty("targetHeader").GetString()).SequenceEqual(absent) || missing.Any(x=>x.GetProperty("reason").GetString()!="source-column-absent")) throw new InvalidDataException("Original missing-column reasons differ.");
+            var rawReport=Enumerable.Range(0,expectedSourceHeaders.Length).Select(i=>i<rawValues.Length?rawValues[i]:"").ToArray();
+            var originalColumns=new HashSet<int>();
+            foreach(var cell in cells.Values)
+            {
+                var col=cell.GetProperty("column").GetInt32();
+                if(col<1 || col>rawReport.Length || !originalColumns.Add(col) || cell.GetProperty("coordinate").GetString()!=$"{ExcelColumnName(col-1)}{number}" || cell.GetProperty("rawValue").GetString()!=rawReport[col-1] || cell.GetProperty("value").GetString()!=rawReport[col-1]) throw new InvalidDataException("Original report cell/value binding differs.");
+            }
+            if(Enumerable.Range(1,rawReport.Length).Any(c=>!originalColumns.Contains(c)&&rawReport[c-1]!="")) throw new InvalidDataException("Report value has no original cell.");
+            var covered = new HashSet<string>(StringComparer.Ordinal);
+            var outputs = entry.GetProperty("outputs").EnumerateArray().ToArray();
+            var business = new List<SirdOpenDataWebsiteListCell>();
+            string[] presence = [];
+            var isExcluded = excluded.TryGetValue(number, out var exclusion);
+            if (isExcluded)
+            {
+                if (outputs.Length != 0 || exclusion.GetProperty("sourceRowOrdinal").GetInt32() != sourceOrdinal || exclusion.GetProperty("reason").GetString() != "after-first-physical-blank-row" ||
+                    !JsonElement.DeepEquals(exclusion.GetProperty("sourceCells"), entry.GetProperty("sourceCells")) ||
+                    !JsonElement.DeepEquals(exclusion.GetProperty("sourceValues"), entry.GetProperty("sourceValues"))) throw new InvalidDataException("Excluded original row differs.");
+            }
+            else
+            {
+                if (nextOutput > flat.Count || flat[nextOutput-1][0] != number.ToString(CultureInfo.InvariantCulture) || flat[nextOutput-1][1] != sourceOrdinal.ToString(CultureInfo.InvariantCulture)) throw new InvalidDataException("Original row binding differs.");
+                presence = JsonSerializer.Deserialize<string[]>(flat[nextOutput-1][^1]) ?? throw new InvalidDataException("Presence required.");
+                if (presence.Distinct().Count() != presence.Length || presence.Any(h => !indices.ContainsKey(h)) ||
+                    !outputs.Select(o => o.GetProperty("targetHeader").GetString()).SequenceEqual(presence) ||
+                    Fields.Where(h => !presence.Contains(h)).Any(h => flat[nextOutput-1][Array.IndexOf(Fields,h)+2] != "")) throw new InvalidDataException("Presence differs.");
+            }
+            foreach (var outputCell in outputs)
+            {
+                var coordinate = outputCell.GetProperty("sourceCoordinate").GetString()!;
+                var h = outputCell.GetProperty("targetHeader").GetString()!;
+                var value = outputCell.GetProperty("value").GetString()!;
+                if (!covered.Add(coordinate) || !cells.TryGetValue(coordinate,out var originalCell) ||
+                    !mapped.TryGetValue(originalCell.GetProperty("column").GetInt32(), out var mappedHeader) || h != mappedHeader ||
+                    originalCell.GetProperty("value").GetString() != value || outputCell.GetProperty("outputRow").GetInt32() != nextOutput ||
+                    flat[nextOutput-1][indices[h]+2] != value) throw new InvalidDataException("Output must bind one original cell.");
+                business.Add(new(indices[h],value));
+            }
+            foreach (var omission in entry.GetProperty("omittedCells").EnumerateArray())
+            {
+                var coordinate = omission.GetProperty("coordinate").GetString()!;
+                if (!covered.Add(coordinate) || !cells.TryGetValue(coordinate,out var cell)) throw new InvalidDataException("Overlapping original cell dispositions.");
+                var reason = omission.GetProperty("reason").GetString();
+                if (reason == "not-selected-column" ? mapped.ContainsKey(cell.GetProperty("column").GetInt32())
+                    : reason == "after-first-physical-blank-row" ? !isExcluded
+                    : reason != "after-physical-blank-tail-break") throw new InvalidDataException("Unknown omission reason.");
+            }
+            if (covered.Count != cells.Count) throw new InvalidDataException("Unaccounted original cells.");
+            var omittedCoordinates = entry.GetProperty("omittedCells").EnumerateArray().Select(x => x.GetProperty("coordinate").GetString()!).ToHashSet(StringComparer.Ordinal);
+            if (!entry.GetProperty("sourceCells").EnumerateArray().Select(x => x.GetProperty("coordinate").GetString()).Where(c => !omittedCoordinates.Contains(c!))
+                .SequenceEqual(outputs.Select(x => x.GetProperty("sourceCoordinate").GetString())))
+                throw new InvalidDataException("Semantic presence order must preserve original physical cell order.");
+
+            if (!isExcluded)
+            {
+                nextOutput++;
+                rows.Add(new(number,business));
+                reportRows.Add(new(number,rawReport));
+            }
+        }
+        if (nextOutput != flat.Count+1 || excluded.Keys.Any(n => n < 2 || !physicalRows.Contains(n))) throw new InvalidDataException("Unaccounted flat/excluded rows.");
+        context.SetSourceRowCount(inventory.Length);
         var source = "";
         foreach (var (token, value) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT") })
             if (Path.GetFileName(original).Contains(token, StringComparison.Ordinal)) source = value;
+        return new(original,source,headers,rows,expectedSourceHeaders,reportRows);
+    }
 
-        return new(original, source, headers, rows);
+    private static string ExcelColumnName(int zeroBased)
+    {
+        var name = "";
+        for (var index = zeroBased + 1; index > 0; index /= 26)
+        { index--; name = (char)('A' + index % 26) + name; }
+        return name;
     }
 
     private static bool HasSymlink(string path)
@@ -75,48 +226,9 @@ public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelin
     }
 
     private static bool HashMatches(string path, string? expected) => string.Equals(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))), expected, StringComparison.OrdinalIgnoreCase);
-    private static IReadOnlyList<SirdOpenDataWebsiteListCell> Cells(WorkbookPart book, Row row, string[] shared)
-    {
-        var result = new List<SirdOpenDataWebsiteListCell>();
-        foreach (var cell in row.Elements<Cell>())
-        {
-            if (cell.CellFormula is not null)
-                throw Fail("UnsupportedSourceShape", "公式需要獨立核准來源 profile。");
-            var col = 0;
-            foreach (var ch in (cell.CellReference?.Value ?? "").TakeWhile(char.IsLetter))
-                col = checked(col * 26 + char.ToUpperInvariant(ch) - 'A' + 1);
-            if (col == 0 || result.Any(c => c.Column == col - 1))
-                throw Fail("InvalidCellReference", "欄座標缺漏或重複。");
-            var raw = cell.CellValue?.InnerText ?? "";
-            var blank = cell.CellValue is null && cell.InlineString is null && cell.DataType is null;
-            if (cell.DataType?.Value == CellValues.SharedString)
-                raw = shared[int.Parse(raw, CultureInfo.InvariantCulture)];
-            else if (cell.DataType?.Value == CellValues.InlineString)
-                raw = cell.InlineString?.InnerText ?? "";
-            else if (cell.DataType is null || cell.DataType.Value == CellValues.Number)
-            {
-                var format = book.WorkbookStylesPart?.Stylesheet?.CellFormats?.Elements<CellFormat>().ElementAtOrDefault((int)(cell.StyleIndex?.Value ?? 0))?.NumberFormatId?.Value ?? 0;
-                if (!blank && format != 0)
-                    throw Fail("UnsupportedNumericFormat", "不支援未核准數值格式。");
-                if (raw.Length > 0)
-                {
-                    if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var stored) || !double.IsFinite(stored))
-                        throw Fail("UnsupportedNumericPrecision", "General數值必須是有限數值。");
-                    raw = stored.ToString("G15", CultureInfo.InvariantCulture);
-                }
-            }
-            else if (cell.DataType.Value != CellValues.String)
-                throw Fail("UnsupportedSourceShape", "不支援此儲存格型別。");
-            result.Add(new(col - 1, raw, blank));
-        }
-
-        return result;
-    }
-
     internal static AccountingImportException Fail(string code, string message, int? row = null, string? field = null) => new([new(code, message, row, field)]);
 
-
-    ErrorCollection<SirdOpenDataWebsiteListSource> IStage<ImportRequest, ErrorCollection<SirdOpenDataWebsiteListSource>>.Execute(ImportRequest input) => AccountingSeedStageExecution.Execute("ReadSource", Execute, input, context, _ => 1, x => x.Rows.Count, x => context.SetSourceRowCount(x.Rows.Count));
+    ErrorCollection<SirdOpenDataWebsiteListSource> IStage<ImportRequest, ErrorCollection<SirdOpenDataWebsiteListSource>>.Execute(ImportRequest input) => AccountingSeedStageExecution.Execute("ReadSource", Execute, input, context, _ => 1, x => x.Rows.Count, _ => { });
 }
 
 [Stage("Validate")]
@@ -132,7 +244,6 @@ public sealed class SirdOpenDataWebsiteListValidateStage(AccountingSeedPipelineC
             var present = new HashSet<string>(StringComparer.Ordinal);
             foreach (var cell in row.Cells)
             {
-                if (cell.IsBlank && cell.Column > row.Cells.Count) break;
                 if (!input.Headers.TryGetValue(cell.Column, out var header)) throw SirdOpenDataWebsiteListReadSourceStage.Fail("MissingCellHeader", "實體欄缺少表頭。", row.RowNumber);
                 present.Add(header);
             }
@@ -156,7 +267,7 @@ public sealed class SirdOpenDataWebsiteListApplyBusinessRulesStage(ISirdOpenData
         // Complete the entire workbook's reference lookups before ShapeTarget coerces any year.
         foreach (var row in source.Rows)
         {
-            var cells = row.Cells.OrderBy(c => c.Column).ToArray();
+            var cells = row.Cells.ToArray();
             var values = cells.ToDictionary(c => source.Headers[c.Column], c => c.Value.Trim(), StringComparer.Ordinal);
             var university = query.GetUniversityKey(values["學校代碼"].PadLeft(4, '0'));
             foreach (var cell in cells)

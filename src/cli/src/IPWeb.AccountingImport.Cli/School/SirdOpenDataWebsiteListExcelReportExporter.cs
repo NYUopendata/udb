@@ -30,11 +30,12 @@ public sealed class SirdOpenDataWebsiteListExcelReportExporter : ISirdOpenDataWe
         {
             var book = document.AddWorkbookPart();
             book.Workbook = new Workbook(new Sheets());
-            var headers = report.Source.Headers.OrderBy(h => h.Key).ToArray();
-            var rows = new List<IReadOnlyList<string>> { headers.Select(h => h.Value).Concat(["來源列號", "問題數", "問題摘要"]).ToArray() };
-            foreach (var row in report.Source.Rows)
+            var headers = report.Source.OriginalReportHeaders ?? report.Source.Headers.OrderBy(h=>h.Key).Select(h=>h.Value).ToArray();
+            var originalRows=report.Source.OriginalReportRows ?? report.Source.Rows.Select(row=>new SirdOpenDataWebsiteListOriginalReportRow(row.RowNumber,report.Source.Headers.OrderBy(h=>h.Key).Select(h=>row.Cells.Single(c=>c.Column==h.Key).Value).ToArray())).ToArray();
+            var rows = new List<IReadOnlyList<string>> { headers.Concat(["來源列號", "問題數", "問題摘要"]).ToArray() };
+            foreach (var row in originalRows)
                 if (problems.TryGetValue(row.RowNumber, out var issues))
-                    rows.Add(headers.Select(h => row.Cells.Single(c => c.Column == h.Key).Value).Concat([row.RowNumber.ToString(CultureInfo.InvariantCulture), issues.Length.ToString(CultureInfo.InvariantCulture), string.Join("；", issues.Select(i => i.Request.Field + "：" + i.Reason))]).ToArray());
+                    rows.Add(row.Values.Concat([row.RowNumber.ToString(CultureInfo.InvariantCulture), issues.Length.ToString(CultureInfo.InvariantCulture), string.Join("；", issues.Select(i => i.Request.Field + "：" + i.Reason))]).ToArray());
             AddSheet(book, "問題資料", rows, 1);
             rows = [["來源列號", "學年度", "學校代碼", "學校名稱", "網址欄位", "網址類別", "原始網址", "請求網址", "檢查結果", "HTTP狀態碼", "原因說明", "最終網址", "檢查時間UTC", "耗時毫秒"]];
             rows.AddRange(report.Checks.Select(c => (IReadOnlyList<string>)new[] { c.Request.SourceRowNumber.ToString(CultureInfo.InvariantCulture), c.Request.Year, c.Request.SchoolId, c.Request.SchoolName, c.Request.Field, c.Request.Category, c.Request.RawUrl, c.RequestUrl, c.Result, c.HttpStatus?.ToString(CultureInfo.InvariantCulture) ?? "", c.Reason, c.FinalUrl ?? "", c.CheckedAtUtc.ToString("O", CultureInfo.InvariantCulture), c.DurationMilliseconds.ToString(CultureInfo.InvariantCulture) }));

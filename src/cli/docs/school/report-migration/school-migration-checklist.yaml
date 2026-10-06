@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.35.0
+version: 1.36.0
 status: active
 last_updated: 2026-10-06
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
-  ordered_next: school_14
-  pending_slices: [ school_3, school_14, school_15, school_16, school_17]
+  ordered_next: school_15
+  pending_slices: [ school_3, school_15, school_16, school_17]
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,14 +14,18 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_prior_scope_not_full_latest_SOP
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: sird-director-and-supervisor-list/physical-projection/README.md
+  active_slice_review: sird-opendata-website-list/physical-projection/README.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_done_school3_offline_PASS_formal_pending_other4_static_audit
-  migration_complete_count: 13
-  migration_pending_count: 5
+  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_school14_done_school3_offline_PASS_formal_pending_other3_static_audit
+  migration_complete_count: 14
+  migration_pending_count: 4
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.36.0
+    date: 2026-10-06
+    change_set: [school14_shared_JSON_fixed10_original_report_passthrough_original_Excel_SQL_controlled_HTTP]
+    status_delta: 14_migration_done_4_pending_school3_formal_issue327_pending
   - version: 1.35.0
     date: 2026-10-06
     change_set: [school13_shared_JSON_text_only_fixed13_original_Excel_full_role_disposition_noreset_SQL]
@@ -809,31 +813,46 @@ slices:
       final_rows_and_sequence: 7873
       formal_connection: NONE
   - report_code: school_14
-    submission_commit: 74a6563f77367c0b23ae0a3d6d72231569c1d325
+    preceding_submission_commit: 74a6563f77367c0b23ae0a3d6d72231569c1d325
     historical_data_import_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
     sheet: 校14
     title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
     legacy_form: FrmSirdOpenDataWebSiteList.cs
     target_tables: [SIRD_OPENDATA_WEBSITE_LIST]
-    status: [DISCOVERED, MIGRATION_PENDING]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
     historical_cli_status: CLI_DONE
-    preprocessing_status: PENDING
-    preprocessing_mode: BYTE_COPY_ONLY
-    cli_input_contract_status: PENDING
-    cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT
-    completed_gate_scope: historical_approved_profiles_not_full_latest_SOP
-    latest_sop_end_to_end_status: PENDING
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED10_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_TWO_SIX_COLUMN_AND_CONTROLLED_SEVEN_COLUMN_PROFILES
+    completed_gate_scope: approved_114_third_147_original_rows_441_URLs_and_controlled_HTTP_report
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_HTTP_REPORT
     reassessment: sop-reaudit-2026-10-06.md
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
-    remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
     evidence_state: two_flat_profiles_SQL_regression_and_controlled_HTTP_fullrow_Excel_test_first_acceptance
-    acceptance: sird-opendata-website-list/http-report-acceptance-2026-10-06.md
+    acceptance: sird-opendata-website-list/physical-projection/README.md
     limits: selected_114_third_HEDB74_TVEDB73_expanded222_219_nonidentity_hexkey_minus1_technical_difference_synthetic_references_no_formal_DB_no_full_UI_equivalence
     deferred: [live_147_school_website_probe, formal_schema_identity_reference_verification]
     outcome_notice: independent_import_and_report_status_explicit_skip_is_NotEvaluated
     excluded: [earlier_deliveries, existing_problem_xlsx]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
+    closeout_status: REVIEWED_PENDING_COMMIT
+    latest_sop_evidence:
+      receipt: sird-opendata-website-list/physical-projection/completion-receipt.json
+      original_rows: 147
+      original_physical_cells_including_headers: 894
+      target_rows_per_round: 441
+      fixed_columns: 10
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      original_full_row_report: PASS
+      controlled_HTTP_and_late_report_race: PASS
+      external_147_school_HTTP: NOT_RUN_EXPLICIT_SKIP
+      existing_rows_preserved: 1324
+      final_rows_and_sequence: 2647
+      formal_connection: NONE
   - report_code: school_15
     submission_commit: 99d2132f183eda1efdd645415d6bba7ea9f09df8
     sheet: 校15

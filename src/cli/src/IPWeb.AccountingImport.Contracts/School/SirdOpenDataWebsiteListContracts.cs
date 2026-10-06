@@ -3,7 +3,8 @@ namespace IPWeb.AccountingImport.Contracts.School;
 
 public sealed record SirdOpenDataWebsiteListCell(int Column, string Value, bool IsBlank = false);
 public sealed record SirdOpenDataWebsiteListSourceRow(int RowNumber, IReadOnlyList<SirdOpenDataWebsiteListCell> Cells);
-public sealed record SirdOpenDataWebsiteListSource(string OriginalPath, string DataSource, IReadOnlyDictionary<int, string> Headers, IReadOnlyList<SirdOpenDataWebsiteListSourceRow> Rows);
+public sealed record SirdOpenDataWebsiteListSource(string OriginalPath, string DataSource, IReadOnlyDictionary<int, string> Headers, IReadOnlyList<SirdOpenDataWebsiteListSourceRow> Rows, IReadOnlyList<string>? OriginalReportHeaders = null, IReadOnlyList<SirdOpenDataWebsiteListOriginalReportRow>? OriginalReportRows = null);
+public sealed record SirdOpenDataWebsiteListOriginalReportRow(int RowNumber, IReadOnlyList<string> Values);
 public sealed record SirdOpenDataWebsiteListValidated(SirdOpenDataWebsiteListSource Source);
 public sealed record SirdOpenDataWebsiteListDiagnostic(string Code, int SourceRowNumber, string Field);
 public sealed record SirdOpenDataWebsiteListBusinessRow(string Year, string DataSource, string UniversityKey, string Category, string WebAddress);

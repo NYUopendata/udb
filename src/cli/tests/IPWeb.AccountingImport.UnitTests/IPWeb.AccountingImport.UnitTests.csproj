@@ -32,4 +32,7 @@
   <ItemGroup>
     <Compile Include="../Shared/School13NormalizedFixture.cs" Link="School13NormalizedFixture.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/School14NormalizedFixture.cs" Link="School14NormalizedFixture.cs" />
+  </ItemGroup>
 </Project>

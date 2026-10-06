@@ -1,4 +1,6 @@
-"""Preserve physical XLSX cells for the approved flat school 14 profiles."""
+"""Historical evidence-only byte-copy utility; current CLI rejects this manifest.
+Use normalize_excel.py with the shared JSON physicalProjection profiles.
+"""
 import argparse,hashlib,json,shutil
 from pathlib import Path
 

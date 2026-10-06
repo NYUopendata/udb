@@ -1,6 +1,6 @@
 # 校14 網址檢查與結果報表契約
 
-權威：`school-sird-opendata-website-list.contract.yaml` 0.2.0。取代 0.1.0 的 HTTP/report deferred 範圍；既有 SQL 語意及正式 schema 未核對限制不變。
+權威：`school-sird-opendata-website-list.contract.yaml` 0.3.0（HTTP／報表語意沿用原核准0.2.0；輸入改為共用Python固定10欄與原報告projection）。取代 0.1.0 的 HTTP/report deferred 範圍；既有 SQL 語意及正式 schema 未核對限制不變。
 
 正常 CLI 匯入預設對全部網址檢查並產生雙工作表。`--report-output` 指定新檔；省略時採正規化檔同目錄 `<stem>.url-report.xlsx`。`--skip-url-checks` 是明示離線模式，仍產生全網址 `NotEvaluated` 明細，不聲稱網址可達。JSON preview 不寫資料庫，但預設仍有 HTTP 與新報表檔副作用。
 

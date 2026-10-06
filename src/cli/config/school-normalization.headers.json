@@ -3422,6 +3422,258 @@
         "table": "SIRD_DIRECTOR_AND_SUPERVISOR_LIST",
         "dataSource": "TVEDB"
       }
+    },
+    {
+      "id": "school-sird-opendata-website-list-hedb-114",
+      "fileNamePattern": ".*114-高教校14\\.學校課程、採購及校務資訊公開網址\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "採購案件公告網址2"
+        ]
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-hedb",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-sird-opendata-website-list-tvedb-114",
+      "fileNamePattern": ".*114-技專校14\\.學校課程、採購及校務資訊公開網址\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "採購案件公告網址2"
+        ]
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-tvedb",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "TVEDB"
+      }
+    },
+    {
+      "id": "school-sird-opendata-website-list-controlled-seven-114",
+      "fileNamePattern": ".*校14-seven-column-controlled\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址2",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-controlled-seven"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址2"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": []
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-controlled-seven",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "CONTROLLED-SEVEN"
+      }
     }
   ]
 }

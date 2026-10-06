@@ -1,8 +1,8 @@
 # School Migration Checklist
 
-Version: 1.35.0 · Last updated: 2026-10-06
+Version: 1.36.0 · Last updated: 2026-10-06
 
-依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為13項完成、5項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12與校13已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[校2本批證據](compulsory-course-credits/physical-projection/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校13本批待覆核提交，提交後下一項校14。其餘缺口依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為14項完成、4項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13與校14已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[校2本批證據](compulsory-course-credits/physical-projection/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校14本批待覆核提交，提交後下一項校15。其餘缺口依[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
 `MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示仍有新版SOP關卡未完成。既有歷史CLI／SQL證據保留；正式schema、identity、reference及部署狀態依各表限制。本次只連隔離school驗收庫，未連正式資料庫。校3正式匯入維持舊程式。
 
@@ -32,14 +32,14 @@ Version: 1.35.0 · Last updated: 2026-10-06
 | `school_11` / 校11 | `FrmSirdAssistancesForStudent.cs` | `SIRD_ASSISTANCES_FOR_STUDENT` | `MIGRATION_DONE` | 113/1兩non-A原件7703列→1420；固定14欄、逐原列聚合/排除對帳；[證據](sird-assistances-for-student/school11-normalization/README.md) | a32c46fe35c1 |
 | `school_12` / 校12 | `FrmTuitionAndMiscellaneousFeesExemption.cs` | `MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION` | `MIGRATION_DONE` | 113雙期兩原件290列→1450；固定12欄、原件JSON/SQL2輪/rollback/retry；[證據](tuition-and-miscellaneous-fees-exemption/physical-projection/README.md) | b4eeb8d126cb |
 | `school_13` / 校13 | `FrmSirdDirectorAndSupervisorList.cs` | `SIRD_DIRECTOR_AND_SUPERVISOR_LIST` | `MIGRATION_DONE` | 兩原件1350列→1312；固定13文字欄、38角色排除全對帳、原件JSON/SQL2輪/rollback/retry；[證據](sird-director-and-supervisor-list/physical-projection/README.md) | 4120740bff70 |
-| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `MIGRATION_PENDING` | 高教74/技專73→222/219；HTTP＋完整原列報表已驗；[驗收](sird-opendata-website-list/http-report-acceptance-2026-10-06.md) | `74a6563f7736` |
+| `school_14` / 校14 | `FrmSirdOpenDataWebSiteList.cs` | `SIRD_OPENDATA_WEBSITE_LIST` | `MIGRATION_DONE` | 兩原件147列→441；固定10欄、原6/7欄完整報告、原件JSON/SQL2輪/rollback/retry及受控HTTP；[證據](sird-opendata-website-list/physical-projection/README.md) | 待本批commit |
 | `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `MIGRATION_PENDING` | 高教268/技專168；兩字CP950不可逆SQL投影、Framework未驗；[驗收](foreign-language-teacher-and-student/acceptance-2026-10-06.md) | `99d2132f183e` |
 | `school_16` / 校16 | `FrmMemberOfTheBoardRelativeByBlood.cs` | `sird_member_of_the_board_relatives_by_blood` | `MIGRATION_PENDING` | 高教43/混合60；synthetic identity/noSEQ、nonidentity不支援；[驗收](member-of-the-board-relatives-by-blood/acceptance-2026-10-06.md) | `077f39f3cd89` |
 | `school_17` / 校17 | `FrmStatTeacherTeachingRatio.cs` | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`, `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | `MIGRATION_PENDING` | 7profiles共596→596主列+2384明細；JSON mapping共用Python、兩列隔離、原碼1195；[驗收](teacher-teaching-ratio/flatten-acceptance-2026-10-06.md) | `7e836ed3a244` |
 
 ## Python 前處理範圍
 
-18個表冊身分皆有Python路徑；其中15個共用JSON mapping、0個專用實質轉換、4個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。校17仍保留CLI原表相容入口，各自待辦見逐表重查。
+18個表冊身分皆有Python路徑；其中16個共用JSON mapping、0個專用實質轉換、4個只複製既有平面檔並建立manifest。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，不可視為全校務已完成JSON flatten。校17仍保留CLI原表相容入口，各自待辦見逐表重查。
 
 ## 校17先前批次與歷史證據
 

@@ -1,8 +1,8 @@
 schema: ipweb.contract.v1
 id: school.sird_opendata_website_list.import
 metadata:
-  version: 0.2.0
-  status: approved_gate_a_for_expected_lock
+  version: 0.3.0
+  status: shared_normalization_approved_for_red
   date: 2026-10-06
 source:
   facts_ref: ../school/report-migration/sird-opendata-website-list/source-facts-2026-10-06.json
@@ -11,17 +11,17 @@ source:
     HEDB: {first_sheet: 工作表1, year: '114', source_rows: 74, target_rows: 222, schools: 74}
     TVEDB: {first_sheet: 工作表1, year: '114', source_rows: 73, target_rows: 219, schools: 73}
   grain: source_school_year_times_physical_URL_column_order_no_semester_or_report_master
-  normalization: new_byte_copy_manifest_original_and_output_SHA_and_exact_bytes
+  normalization: shared_JSON_physicalProjection_fixed10_full_original_config_output_hashes_and_cell_ledger
   paths: fully_qualified_distinct_original_output_manifest_no_symlinks_new_outputs
-  first_sheet_only: true
-  selected_cell_profile: text_and_numeric_General_no_formula_merged_or_styled_numeric
-  termination: first_all_physical_cells_blank_row_or_legacy_blank_column_exceeds_physical_count_cell_stop
+  worksheet: explicit_mapping_bound_approved_sheet_no_first_sheet_fallback
+  selected_cell_profile: text_only_no_nonblank_numeric_formula_or_merges
+  termination: Python_declared_blank_row_and_tail_policy_full_excluded_original_inventory
   classification: original_basename_case_sensitive_independent_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins_empty_default_ignore_parent_path
 pipeline:
   executor: existing_TrackedPipelineExecutor
   stages:
-    ReadSource: Effect_manifest_and_first_sheet_physical_cells_original_basename_classification
-    Validate: Pure_nonempty_unique_six_or_seven_headers_and_complete_physical_cells
+    ReadSource: Effect_fixed10_manifest_and_original_report_passthrough_binding_original_basename_classification
+    Validate: Pure_nonempty_fixed_semantic_fields_complete_profile_presence
     ApplyBusinessRules: Effect_complete_all_source_row_unfiltered_university_lookups_and_URL_expansion_with_nonblocking_diagnostics
     ShapeTarget: Pure_strict_year_conversion_after_all_lookups_preserve_expanded_order
     PrepareWrite: Pure_twelve_plan_fields_local_preview_sequence_defaults_diagnostics
@@ -106,13 +106,13 @@ approved_differences:
   - URL checks use structured causes and full-row two-sheet report after commit; original adjacent files remain untouched. Report failure does not reverse or mislabel committed import.
 acceptance:
   references: synthetic_unfiltered147school_union_only_no_report_master_dependency
-  required: [original_NPOI_allcells_to_bytecopy_JSON12_SQL13_every_field, source_school_year_category_counts, two_rounds_each_profile_noreset, late_real_CHECK_each_profile_rollback_retry, per_output_row_clock, global_business_key_and_RPT_SEQ, schema_PK_refs_sentinel_pins_before_after, controlled_localhost_HTTP_report_allcells_and_original_no_writes]
+  required: [independent_original_Excel_allcells_to_JSON12_SQL13_every_field, source_school_year_category_counts, two_rounds_each_profile_noreset, late_real_CHECK_each_profile_rollback_retry, per_output_row_clock, global_business_key_and_RPT_SEQ, schema_PK_refs_sentinel_pins_before_after, controlled_localhost_HTTP_report_allcells_and_original_no_writes]
   formal_schema: NOT_VERIFIED
   formal_references: NOT_RUN
   excluded: [earlier_deliveries, existing_problem_xlsx, production_connection, deployment, push]
 delivery:
   command: sird-opendata-website-list_import_file_manifest_target_output
-  normalizer: src/cli/tools/excel/normalize_sird_opendata_website_list.py
+  normalizer: src/cli/tools/excel/normalize_excel.py
   evidence: ../school/report-migration/sird-opendata-website-list/
 
 http_report_acceptance:
@@ -120,3 +120,19 @@ http_report_acceptance:
   required: [controlled_localhost_2xx_404_403_redirect_timeout_connection_failure, injected_typed_DNS_TLS_general_failures, concurrency_limit_and_order, raw_cells_fullrow_and_all_URL_report_readback, no_problem_headers, report_failure_after_commit, preflight_collision_and_symlink, create_new_race, literal_formula_like_text, explicit_skip_no_network, source_SHA_preservation, existing_SQL_append_and_rollback_regression]
   external147school_HTTP: NOT_RUN_non_deterministic_live_availability_excluded
   formal_schema_and_references: NOT_VERIFIED_unchanged
+
+shared_normalization_amendment:
+  authority: user_Python_JSON_fixed_CLI_and_root_approved_2026_10_06
+  fixed_columns: [原始列號, 原始列序, 學年度, 學校代碼, 學校名稱, 課程資訊公開網址, 採購案件公告網址, 學校資訊公開網址, 採購案件公告網址2, 存在欄位順序]
+  profiles: two_114_original_six_column_and_one_controlled_seven_column_explicit_mappings
+  numericFormats: {}
+  optional_absent: six_column_profiles_declare_PURCHASE2_absent_not_optional_blank_no_fourth_output
+  presence: unique_fixed_semantic_headers_in_original_physical_cell_order_preserved_by_Rules
+  source_count: all_original_inventory_including_structurally_excluded_rows
+  report_passthrough: optional_original_header_and_row_values_bound_to_manifest_original_rows_no_fixed_technical_columns
+  report_text: complete_untrimmed_original_six_or_seven_columns_literal_text
+  ledger: all_original_header_and_data_cells_unique_disposition_plus_explicit_absent_column_reason
+  cli: no_original_geometry_numeric_display_blank_tail_or_bytecopy_fallback
+  business: original_basename_only_classification_reference_before_year_URL_expansion_HTTP_and_report_failure_semantics_unchanged
+  acceptance: original_147_school_URLs_skip_NotEvaluated_no_external_probe_controlled_localhost_HTTP_and_full_report_readback
+  oracle: independent_original_Excel_not_normalized_or_mapping_execution
