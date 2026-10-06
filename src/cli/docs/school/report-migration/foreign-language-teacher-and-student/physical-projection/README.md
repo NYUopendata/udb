@@ -22,3 +22,5 @@ dotnet IPWeb.AccountingImport.Cli.dll foreign-language-teacher-and-student impor
 ```
 
 來源完整path／SHA在歷史source-facts與本次封存manifest；expected直接讀原Excel，不從normalized或共用mapping計算。
+
+實作已提交 `65b1b842f27ef6ac1c1575a776d91c17b48d9115`。completion receipt 與封存雜湊代表實作提交前的驗收快照；本次僅回填實際 commit，未改動驗收程式與結果。

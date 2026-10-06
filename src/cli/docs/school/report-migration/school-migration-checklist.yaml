@@ -859,6 +859,7 @@ slices:
       final_rows_and_sequence: 2647
       formal_connection: NONE
   - report_code: school_15
+    submission_commit: 65b1b842f27ef6ac1c1575a776d91c17b48d9115
     preceding_submission_commit: 99d2132f183eda1efdd645415d6bba7ea9f09df8
     sheet: 校15
     title: '校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計'
@@ -887,7 +888,7 @@ slices:
     excluded: [earlier_deliveries]
     submission: local_commit_containing_this_record_no_push
     inventory_reference: inventory-2026-10-03.json
-    closeout_status: REVIEWED_PENDING_COMMIT
+    closeout_status: COMMITTED
     latest_sop_evidence:
       receipt: foreign-language-teacher-and-student/physical-projection/completion-receipt.json
       original_rows: 436
