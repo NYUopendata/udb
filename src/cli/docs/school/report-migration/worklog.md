@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-校1-1、校1-2、校2、校4至校17已完成核准離線profiles，合計17完成／1pending。全部18項共用Python＋JSON、固定CLI及原始Excel離線驗收已補齊；校3正式Issue327仍pending、正式維持舊匯入。
+校1-1至校17共18項核准離線profiles均已完成。校3依2026-10-07決議將 CLI SQL 目標欄改為 `RPT_MST_KEY` 並保留來源 YEAR 字串，隔離 SQL 雙輪、原件逐欄對帳與 rollback/retry 通過；正式仍維持舊匯入。詳見[校3驗收收據](graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md)。
 
 校17七原件746列／13754原格→固定9欄，596保留、150明示排除；原校碼1195、公式cache原文字及完整原列保留。JSON11／9與SQL12／10原件全欄核對、兩輪追加及7次明細表lateCHECK雙表回滾／重試通過；歷史1789／7153→3577／14305，SEQ0、identity3312／10245→5696／19781，缺號不重設。首baseline float／Decimal比較harness誤判及identity歷史漂移均保留，後者原因UNKNOWN，兩次完整live狀態相同後核准續驗。
 
@@ -16,7 +16,7 @@
 
 目前校14 HTTP／報表已補齊，完整原列與14欄URL明細、commit後獨立報表失敗狀態；受控localhost與雙輪SQL／rollback驗收見[目前紀錄](sird-opendata-website-list/http-report-acceptance-2026-10-06.md)。外部147校及正式schema／reference仍未驗，校3維持legacy／CLI_PENDING。以下舊校14 deferred描述是歷史範圍。
 
-目前校3為 `CLI_PENDING`：正式表全量792,139筆的 `RPT_MST_KEY` 均存學年度，新CLI的 `YEAR` 欄位不相容。依目前決議，正式匯入維持舊程式；[Issue #327](https://github.com/NYUopendata/udb/issues/327) 已發佈，尚未執行CLI修正。其餘17項原離線完成狀態不變。`ordered_next: null` 表示未排定自動修復；詳見[目前清單](school-migration-checklist.md)。以下為歷史紀錄，當時「全部完成」及下一表指示不代表目前狀態。
+目前校3核准114來源的離線 CLI migration 已驗收完成；來源 YEAR 字串寫入 `RPT_MST_KEY`，不查主檔。正式匯入維持舊程式；[Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤正式參照、切換與部署；詳見[驗收收據](graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md)及[目前清單](school-migration-checklist.md)。以下為歷史紀錄。
 
 目前校16成果：[交接](handoff-2026-10-06-school16.md)、[工作紀錄](worklog-2026-10-06-school16.md)。43/60兩原件全欄及雙輪/真rollback/root PASS，final310rows／identity413／SEQ0。Synthetic identity1_1與nonidentity不支援／正式schema-ref未驗明示；rollbackgap保留不reseed。下一張校17只讀audit現source/SOP gaps、保existing importer。以下歷史紀錄。
 

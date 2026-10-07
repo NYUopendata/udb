@@ -1,14 +1,14 @@
 # 校3 畢業學分結構
 
-目前狀態：`CLI_PENDING`。正式匯入維持舊程式，CLI相容性問題已發佈 [Issue #327](https://github.com/NYUopendata/udb/issues/327)；正式舊程式與資料未改；CLI前置與固定輸入已依新版SOP補齊，詳細離線驗收範圍見[physicalProjection](physical-projection/README.md)。
+目前狀態：`MIGRATION_DONE`（核准114來源、離線 CLI/SQL 範圍）。依2026-10-07使用者決議，CLI persistence 將來源 `YEAR` 原字串直接寫入正式欄位 `RPT_MST_KEY`，不查 `SYS_RPT_MST`；新隔離 SQL 雙輪、逐欄對帳及 rollback/retry 已通過，見[驗收紀錄](acceptance-2026-10-07-rptmstkey.md)。正式匯入仍維持舊程式，正式參照驗收、切換與部署不在本批範圍；Issue #327 持續追蹤該邊界。此前 `YEAR` overlay 的離線驗收保留為歷史證據，詳見[physicalProjection](physical-projection/README.md)。
 
 適用來源：[114高教／技專平面原件](source-facts.json)，11410第三次。原件唯讀，使用 `python3 src/cli/tools/excel/normalize_excel.py --source source.xlsx --config src/cli/config/school-normalization.headers.json --out new-directory` 建立固定平面資料及完整來源ledger。舊byte-copy工具只供歷史證據重現，其manifest不再受現行CLI接受。
 
 CLI：`graduate-credit-structure import --file normalized.xlsx --manifest manifest.json --target json --output new.json`。JSON仍需受控唯讀學校及學制參照；不配置SEQ或寫DB。
 
-2026-10-06正式庫唯讀查核確認：第4欄為 `RPT_MST_KEY nvarchar(12)`，沒有 `YEAR`；`RPT_SEQ` 為 `IDENTITY(1,1)`。全表792,139筆（106～114學年度）均將學年度存於 `RPT_MST_KEY`，無主檔鍵值匹配。舊程式以欄位順序寫入，與此既有存法一致。
+2026-10-06正式庫唯讀查核確認：第4欄為 `RPT_MST_KEY nvarchar(12)`，沒有 `YEAR`；`RPT_SEQ` 為 `IDENTITY(1,1)`。全表792,139筆（106～114學年度）均將學年度字串存於 `RPT_MST_KEY`，沒有對應 `SYS_RPT_MST` 主檔鍵值。依2026-10-07使用者決議，CLI SQL target 欄名改為 `RPT_MST_KEY`，值仍沿用來源 `YEAR` 字串，不新增主檔查詢或鍵值轉換。
 
-新CLI仍要求 `YEAR` 欄名，會在序號配置前拒絕正式表。既有 `--target mssql` 驗收僅涵蓋 `YEAR` 離線測試結構，不能替代正式相容性驗收。後續契約、欄位映射及重驗由Issue追蹤，未授權自動改成報表主檔鍵值。
+新隔離 SQL 驗收已涵蓋 `RPT_MST_KEY` 正式欄名與已查核的 identity shape。驗收結果只代表核准來源的離線 CLI/SQL 範圍；未連線或寫入正式資料庫，正式參照仍使用 synthetic fixture，正式匯入仍維持舊程式。
 
 [契約](../../../contracts/school-graduate-credit-structure.contract.yaml)定義分類、實際NoCenter條件、AREA群組及兩段序號。每次匯入保留現有資料；同來源列的各分類共用AREA_ID，排除列仍消耗原AREA配額，兩段SEQ與bulk同交易回滾。
 

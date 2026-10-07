@@ -7,7 +7,8 @@ from xml.etree import ElementTree as ET
 from openpyxl import Workbook
 
 TABLE = 'SIRD_GRADUATE_CREDIT_STRUCTURE'
-COLUMNS = ['RPT_SEQ','CREDIT_STRUCTURE_KEY','CREDIT_STRUCTURE_SERIAL_KEY','YEAR','DATA_SOURCE','UNIVERSITY_KEY','COLLAGE_NAME','ISCED_ID','DEPARTMENT_ID','DEPARTMENT_NAME','SYSTEM_ID','CLASS','SUBJECT_TYPE','CREDITS','HAVE_DATA','ACTIVE','TRX_DATE','TRX_USER_KEY','TRX_USER_SERIAL_KEY','AREA_ID']
+COLUMNS = ['RPT_SEQ','CREDIT_STRUCTURE_KEY','CREDIT_STRUCTURE_SERIAL_KEY','RPT_MST_KEY','DATA_SOURCE','UNIVERSITY_KEY','COLLAGE_NAME','ISCED_ID','DEPARTMENT_ID','DEPARTMENT_NAME','SYSTEM_ID','CLASS','SUBJECT_TYPE','CREDITS','HAVE_DATA','ACTIVE','TRX_DATE','TRX_USER_KEY','TRX_USER_SERIAL_KEY','AREA_ID']
+JSON_COLUMNS = ['RPT_SEQ','CREDIT_STRUCTURE_KEY','CREDIT_STRUCTURE_SERIAL_KEY','YEAR','DATA_SOURCE','UNIVERSITY_KEY','COLLAGE_NAME','ISCED_ID','DEPARTMENT_ID','DEPARTMENT_NAME','SYSTEM_ID','CLASS','SUBJECT_TYPE','CREDITS','HAVE_DATA','ACTIVE','TRX_DATE','TRX_USER_KEY','TRX_USER_SERIAL_KEY','AREA_ID']
 PLAN_NAMES = ['RptSeq','CreditStructureKey','CreditStructureSerialKey','Year','DataSource','UniversityKey','CollageName','IscedId','DepartmentId','DepartmentName','SystemId','Class','SubjectType','Credits','HaveData','Active','TrxDate','TrxUserKey','TrxUserSerialKey','AreaId']
 ROOT = Path(__file__).resolve().parents[4]
 DEFAULT_FACTS = ROOT/'src/cli/docs/school/report-migration/graduate-credit-structure/source-facts.json'
@@ -71,10 +72,9 @@ def render(args):
     proc=subprocess.run(cmd,capture_output=True,text=True,cwd=ROOT)
     if proc.returncode:raise ValueError('Shared bootstrap renderer failed: '+proc.stderr)
     (args.output/'renderer.stdout.log').write_text(proc.stdout)
-    schema=args.output/'02-slice-target-schema.sql';text,n=re.subn(r'(\[RPT_SEQ\]\s+INT)(\s+NOT NULL)',r'\1 IDENTITY(101,3)\2',schema.read_text(),flags=re.I)
+    schema=args.output/'02-slice-target-schema.sql';text,n=re.subn(r'(\[RPT_SEQ\]\s+INT)(\s+NOT NULL)',r'\1 IDENTITY(1,1)\2',schema.read_text(),flags=re.I)
     if n!=1:raise ValueError('Identity overlay count differs')
-    if text.count("[RPT_MST_KEY]")!=1:raise ValueError("Unexpected YEAR overlay target")
-    text=text.replace("[RPT_MST_KEY]", "[YEAR]")
+    if text.count("[RPT_MST_KEY]")!=1:raise ValueError("Formal RPT_MST_KEY target column missing")
     schema.write_text(text)
     seed=args.output/'03-reference-seed.sql'
     # Deliberate simulated reference distinctions exercise shared v3 eligibility.
@@ -87,7 +87,7 @@ def render(args):
     seed.write_text(seed.read_text()+"\n"+'\n'.join(system_sql)+'\n')
     manifest_path=args.output/'bootstrap-summary.json';manifest=json.loads(manifest_path.read_text())
     for path in (schema,seed):manifest['artifacts'][path.name]=dict(path=path.name,sha256=sha(path),size=path.stat().st_size)
-    manifest['offlineOverlay']=dict(identity=[101,3],formalIdentity='NOT_VERIFIED',yearOverlay='legacy_YEAR_nvarchar12_instead_of_ERD_RPT_MST_KEY',references='SIMULATED_SOURCE_DERIVED',reorganized=schools[0],missingState=schools[1],missingMaster=schools[2])
+    manifest['offlineOverlay']=dict(identity=[1,1],formalIdentity='READ_ONLY_VERIFIED_2026_10_06',yearTarget='source_YEAR_value_direct_to_RPT_MST_KEY_no_master_lookup',references='SIMULATED_SOURCE_DERIVED',reorganized=schools[0],missingState=schools[1],missingMaster=schools[2])
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     save(args.output/'scope.json',dict(endpoint=args.endpoint,database=args.database,factsPath=str(args.facts.resolve()),factsSha256=sha(args.facts),profiles=facts['sources'],referenceCases=manifest['offlineOverlay']))
     return dict(success=True,schools=len(schools),sqlApplied=False,manifestSha256=sha(manifest_path))
@@ -129,10 +129,11 @@ def oracle(profile,rows,keys,systems):
 
 def compare(actual,expected,start,area_budget,json_mode=False):
     if not json_mode:expected=[dict(r,CREDITS=r['CREDITS'].quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)) for r in expected]
+    if not json_mode:expected=[dict((('RPT_MST_KEY' if k=='YEAR' else k),v) for k,v in r.items()) for r in expected]
     if len(actual)!=len(expected):raise ValueError('Count differs')
     times=[]
     for i,(got,want) in enumerate(zip(actual,expected)):
-        if set(got)!=set(COLUMNS)|({'area_ordinal'} if json_mode else set()):raise ValueError('Column set differs')
+        if set(got)!=set(JSON_COLUMNS if json_mode else COLUMNS)|({'area_ordinal'} if json_mode else set()):raise ValueError('Column set differs')
         for k,v in want.items():
             if k=='area_ordinal':continue
             observed=Decimal(str(got[k])) if k=='CREDITS' else got[k]
@@ -140,7 +141,7 @@ def compare(actual,expected,start,area_budget,json_mode=False):
         if got['CREDIT_STRUCTURE_KEY']!=('' if json_mode else f'{start+area_budget+i+1:012X}'):raise ValueError('Business key differs')
         if got['AREA_ID']!=('' if json_mode else f"{start+want['area_ordinal']+1:012X}"):raise ValueError('AREA key/group/filtered-gap differs')
         if json_mode and (got['RPT_SEQ']!=i or got['area_ordinal']!=want['area_ordinal']):raise ValueError('JSON placeholder/AREA ordinal differs')
-        if not json_mode and (got['RPT_SEQ']<101 or (got['RPT_SEQ']-101)%3):raise ValueError('Fixture identity differs')
+        if not json_mode and got['RPT_SEQ']<=0:raise ValueError('Fixture identity differs')
         datetime.strptime(got['TRX_DATE'],'%Y/%m/%d %H:%M:%S');times.append(got['TRX_DATE'])
     def sums(rows):
         pairs=sorted({(r['CLASS'],r['SUBJECT_TYPE']) for r in rows})
@@ -158,7 +159,7 @@ def replay(args):
         reviewed=json.loads(resume.read_text())
         if (reviewed['containerId'],reviewed['endpoint'],reviewed['database'])!=(sql.container,args.endpoint,args.database):raise ValueError('Resume container scope differs')
         if reviewed['state']['sequence']!=1 or len(reviewed['state']['rows'])!=1 or reviewed['state']['rows'][0]['UNIVERSITY_KEY']!='SENTINEL':raise ValueError('Resume receipt must describe only original sentinel')
-        if sql.state()!=reviewed['state'] or sql.identity()!=reviewed['identity'] or reviewed['identity']!=101:raise ValueError('Resume exact sentinel state differs')
+        if sql.state()!=reviewed['state'] or sql.identity()!=reviewed['identity'] or reviewed['identity']!=1:raise ValueError('Resume exact sentinel state differs')
         if sha(args.bundle/'scope.json')!=reviewed['scopeSha256'] or sha(args.bundle/'bootstrap-summary.json')!=reviewed['bootstrapManifestSha256']:raise ValueError('Resume bootstrap drift')
         save(args.output/'resume-receipt.json',reviewed)
     elif sql.rows() or sql.seq()!=0:raise ValueError('Initial fixture not empty')
@@ -176,7 +177,7 @@ def replay(args):
     for r in system_refs:
         systems.setdefault('code:'+r['SCHOOL_SYSTEM'],r['SYSTEM_DET_KEY'].strip());systems.setdefault('name:'+r['SYSTEM_NAME'],r['SYSTEM_DET_KEY'].strip())
     metadata=sql.execute(f"SELECT IDENT_SEED('dbo.{TABLE}') seed,IDENT_INCR('dbo.{TABLE}') increment,(SELECT COUNT(*) FROM sys.indexes WHERE object_id=OBJECT_ID('dbo.{TABLE}') AND is_primary_key=1) pk FOR JSON PATH",True)
-    if metadata!=[dict(seed=101,increment=3,pk=1)]:raise ValueError('Identity/PK differs')
+    if metadata!=[dict(seed=1,increment=1,pk=1)]:raise ValueError('Identity/PK differs')
     save(args.output/'identity-pk.json',metadata)
     if resume:
         current={'schema.json':schema,'identity-pk.json':metadata,'reference-snapshot.json':refs,'university-projection-reference-snapshot.json':projection_refs,'system-reference-snapshot.json':system_refs,'master-reference-snapshot.json':master_refs}
@@ -189,7 +190,7 @@ def replay(args):
         save(args.output/'resume-guard.json',dict(receiptSha256=sha(resume),exactStateSchemaReferencesHashesMatched=True,sentinelReinserted=False))
     # Preserve a pre-existing row across JSON, replay and rollback scenarios.
     if not resume:
-        sql.execute(f"INSERT dbo.{TABLE} (CREDIT_STRUCTURE_KEY,CREDIT_STRUCTURE_SERIAL_KEY,YEAR,DATA_SOURCE,UNIVERSITY_KEY,COLLAGE_NAME,ISCED_ID,DEPARTMENT_ID,DEPARTMENT_NAME,SYSTEM_ID,CLASS,SUBJECT_TYPE,CREDITS,HAVE_DATA,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,AREA_ID) VALUES('000000000001',1,'100','FIXTURE','SENTINEL','Fixture',NULL,'-','Fixture','Fixture','Total','N',0,'Y','N','2000/01/01 00:00:00','Fixture',1,'000000000001'); UPDATE dbo.SYS_SEQ SET NOW_VALUE=1 WHERE ID='SEQ_RPT';")
+        sql.execute(f"INSERT dbo.{TABLE} (CREDIT_STRUCTURE_KEY,CREDIT_STRUCTURE_SERIAL_KEY,RPT_MST_KEY,DATA_SOURCE,UNIVERSITY_KEY,COLLAGE_NAME,ISCED_ID,DEPARTMENT_ID,DEPARTMENT_NAME,SYSTEM_ID,CLASS,SUBJECT_TYPE,CREDITS,HAVE_DATA,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,AREA_ID) VALUES('000000000001',1,'100','FIXTURE','SENTINEL','Fixture',NULL,'-','Fixture','Fixture','Total','N',0,'Y','N','2000/01/01 00:00:00','Fixture',1,'000000000001'); UPDATE dbo.SYS_SEQ SET NOW_VALUE=1 WHERE ID='SEQ_RPT';")
     env=dict(os.environ,IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT='Test',IPWEB_ACCOUNTING_IMPORT_OPENDATA_CONNECTION_STRING=sql.connection)
     # CWD configuration only selects permitted targets; the connection comes from the highest-priority env override.
     save(args.output/'appsettings.local.json',dict(EnvironmentName='Test',Persistence=dict(AllowedTargets=['json','mssql'])))
@@ -225,7 +226,7 @@ def replay(args):
         if sql.state()!=original:raise ValueError('Sequence fixture restoration differs')
     for i,e in enumerate(entries):
         before=sql.state();_,artifact,begin,end=invoke(e,f'profile{i}-json','json')
-        plan=json.loads(artifact.read_text(),parse_float=Decimal)['writePlan'];raw=plan['Rows'];rows=[dict(zip(COLUMNS,[r[k] for k in PLAN_NAMES]),area_ordinal=r['AreaOrdinal']) for r in raw]
+        plan=json.loads(artifact.read_text(),parse_float=Decimal)['writePlan'];raw=plan['Rows'];rows=[dict(zip(JSON_COLUMNS,[r[k] for k in PLAN_NAMES]),area_ordinal=r['AreaOrdinal']) for r in raw]
         if plan['AreaAllocationCount']!=e[0]['area_allocation']:raise ValueError('JSON AREA allocation budget differs')
         checked=compare(rows,e[3],0,e[0]['area_allocation'],True)
         if sql.state()!=before or not begin<=datetime.strptime(checked['auditMin'],'%Y/%m/%d %H:%M:%S')<=datetime.strptime(checked['auditMax'],'%Y/%m/%d %H:%M:%S')<=end:raise ValueError('JSON side effect/clock differs')
@@ -235,7 +236,7 @@ def replay(args):
         before=sql.state();identity_before=sql.identity();_,_,begin,end=invoke(e,label);after=sql.state();old={r['RPT_SEQ']:r for r in before['rows']};new={r['RPT_SEQ']:r for r in after['rows']}
         if any(new.get(k)!=r for k,r in old.items()):raise ValueError('Existing row changed')
         added=[r for r in after['rows'] if r['RPT_SEQ'] not in old];checked=compare(added,e[3],before['sequence'],e[0]['area_allocation'])
-        if [r['RPT_SEQ'] for r in added]!=[identity_before+3*(i+1) for i in range(len(added))]:raise ValueError('Exact identity allocation differs')
+        if [r['RPT_SEQ'] for r in added]!=[identity_before+i+1 for i in range(len(added))]:raise ValueError('Exact identity allocation differs')
         if after['sequence']!=before['sequence']+e[0]['area_allocation']+len(added) or not begin<=datetime.strptime(checked['auditMin'],'%Y/%m/%d %H:%M:%S')<=datetime.strptime(checked['auditMax'],'%Y/%m/%d %H:%M:%S')<=end:raise ValueError('Sequence/clock differs')
         save(args.output/(label+'.rows.json'),added);records.append(dict(label=label,sequenceBefore=before['sequence'],sequenceAfter=after['sequence'],existingRowsUnchanged=True,**checked))
     for n in [1,2]:

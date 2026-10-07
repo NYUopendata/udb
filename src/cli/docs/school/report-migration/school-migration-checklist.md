@@ -1,14 +1,14 @@
 # School Migration Checklist
 
-Version: 1.39.0 · Last updated: 2026-10-06
+Version: 1.40.0 · Last updated: 2026-10-07
 
-依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**完整 migration 為17項完成、1項待補齊**。校1-1、校1-2、校2、校4、校5、校6、校7、校8、校9、校10、校11、校12、校13、校14、校15、校16與校17已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL逐欄驗收；[最新校17證據](teacher-teaching-ratio/normalization/README.md)。校3亦已補齊共用Python、固定CLI與原件8817列離線驗收，但正式相容性Issue #327未解，仍列pending；[校3本批證據](graduate-credit-structure/physical-projection/README.md)。校17已提交 `6a293d6f7d2e`；18項核准來源前置與離線驗收均已補齊，僅校3正式相容性另案pending。初始缺口歷史見[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
+依 [新版 SOP](../../shared-workbook-normalization/migration-sop.md)，**18項核准來源的離線 migration 均已完成，0項待補齊**。校1-1至校17均已完成核准原件的共用Python、固定CLI及原始Excel對JSON／隔離SQL驗收；[最新校17證據](teacher-teaching-ratio/normalization/README.md)、[校3 RPT_MST_KEY 驗收](graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md)。校17已提交 `6a293d6f7d2e`。校3正式匯入仍保留舊程式；Issue #327 追蹤正式參照驗收、切換與部署，這些不是本批離線 migration 的待補關卡。初始缺口歷史見[逐表重查](sop-reaudit-2026-10-06.md)，機器狀態以[YAML](school-migration-checklist.yaml)為準。
 
-`MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示仍有來源驗收或正式相容性阻礙；目前僅校3正式Issue327未解。既有歷史CLI／SQL證據保留；正式schema、identity、reference及部署狀態依各表限制。本次只連隔離school驗收庫，未連正式資料庫。校3正式匯入維持舊程式。
+`MIGRATION_DONE` 只涵蓋各表已驗來源與離線環境；`MIGRATION_PENDING` 表示核准範圍內仍有來源或離線驗收關卡。本清單18項均無此類待補項。正式參照與部署狀態仍依各表限制；校3正式匯入維持舊程式。本批只連隔離 school 驗收庫，未連正式資料庫。
 
 ## 目前範圍及限制
 
-- 校3正式表已確認用 `RPT_MST_KEY` 存學年度，新CLI仍要求 `YEAR`；正式匯入維持舊程式，相容性由 [Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤。校10／11已依使用者確認納入技職 A73 與技專明細7329，以明示113/1補學期、runtime按校及類別加總；正式identity／unique shape離線驗收，參照仍synthetic。
+- 校3正式表已確認用 `RPT_MST_KEY` 存來源學年度字串；CLI SQL target 已改用該欄名，來源 YEAR 字串直寫、不查主檔，新欄位映射的隔離 SQL 雙輪、逐欄對帳及 rollback/retry 已通過；正式匯入維持舊程式，[Issue #327](https://github.com/NYUopendata/udb/issues/327) 追蹤正式參照、切換與部署。校10／11已依使用者確認納入技職 A73 與技專明細7329，以明示113/1補學期、runtime按校及類別加總；正式identity／unique shape離線驗收，參照仍synthetic。
 - 校14已補HTTP檢查及完整原列／原因雙sheet報表，受控localhost與真CLI已驗；外部147校實測及正式schema／reference仍未驗。
 - 校15依決議維持既有資料匯入；U+F9E4／U+F969兩字在SQL CP950的轉換列為已接受相容性限制，不再列為待修正項目。source/JSON原字保留，正式Framework runtime未驗，不稱Unicode全等價。
 - 校16／17要求synthetic identity(1,1)，nonidentity target不支援，rollback identity gaps保留；SEQ0。校17已完成3原表與4平面表的JSON mapping→共用Python→CLI離線驗收；兩核准問題列隔離並保留完整原列／原因，原校碼1195保留。7profiles各自append，不合併成最新dataset。
@@ -21,7 +21,7 @@ Version: 1.39.0 · Last updated: 2026-10-06
 | `school_1_1` / 校1-1 | `FrmSirdSchoolFeesChargesStandards.cs` | `SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS` | `MIGRATION_DONE` | 114原件1846+1173；共用Python追溯、固定CLI、獨立原件全欄及2輪/rollback；[驗收](school1-1-normalization/README.md) | `28a986969003` |
 | `school_1_2` / 校1-2 | `FrmMoeTuitionFeeStandard.cs` | `MOE_TUITION_FEE_STANDARD` | `MIGRATION_DONE` | 共用Python純結構unpivot；147原列／1469原格獨立JSON、SQL雙輪／rollback；[驗收](moe-tuition-fee-standard/shared-unpivot/README.md) | `4ab221a4bd13`（歷史 `1127776564fb`） |
 | `school_2` / 校2 | `FrmSirdCompulsoryCourseCredits.cs` | `SIRD_COMPULSORY_COURSE_CREDITS` | `MIGRATION_DONE` | 共用Python固定13欄／presence；18557原列JSON／SQL雙輪、回滾及原件逐欄覆核；[驗收](compulsory-course-credits/physical-projection/README.md) | `ac0a9cdf137a`（歷史 `aad907788e4c`） |
-| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `MIGRATION_PENDING` | 共用physicalProjection／固定21欄，8817原列獨立JSON／SQL雙輪／rollback PASS；YEAR overlay限定，正式相容性未完成；維持舊匯入；[Issue #327](https://github.com/NYUopendata/udb/issues/327)；[驗收](graduate-credit-structure/physical-projection/README.md) | `d6b92af8d694`（歷史 `28f9e9d148d7`） |
+| `school_3` / 校3 | `FrmSirdGraduateCreditStructure.cs` | `SIRD_GRADUATE_CREDIT_STRUCTURE` | `MIGRATION_DONE` | 114兩來源、RPT_MST_KEY正式欄名、隔離SQL雙輪／rollback/retry及原件逐欄對帳通過；正式匯入仍維持舊程式，Issue #327追蹤參照／切換／部署；[最新驗收](graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md) | 本批提交見 PR commits |
 | `school_4` / 校4 | `FrmMoeLectureInfo.cs` | `MOE_LECTURE_INFO` | `MIGRATION_DONE` | 共用physicalProjection／固定13欄；1676原列獨立JSON／SQL雙輪／4rollback通過；[驗收](moe-lecture-info/physical-projection/README.md) | `db810fe947a4`（歷史 `03cb6c935456`） |
 | `school_5` / 校5 | `FrmStatUniversityLibeary.cs` | `STAT_UNIVERSITY_LIBEARY` | `MIGRATION_DONE` | 共用JSON／固定28欄，147原列×23項→3381；JSON／SQL雙輪／回滾重試PASS；[驗收](stat-university-libeary/physical-projection/README.md) | `03a7c8f8fe87`（歷史 `c84689327015`） |
 | `school_6` / 校6 | `FrmStatUniversityLibearyAvgFee.cs` | `STAT_UNIVERSITY_LIBEARY_AVG_FEE` | `MIGRATION_DONE` | 共用JSON年度映射／固定15欄，147原列独立JSON／SQL雙輪／rollback PASS；[驗收](stat-university-libeary-avg-fee/physical-projection/README.md) | `d63f955294ca`（歷史 `48c26c13b8af`） |
@@ -39,7 +39,7 @@ Version: 1.39.0 · Last updated: 2026-10-06
 
 ## Python 前處理範圍
 
-18個表冊身分皆有Python路徑；其中18個共用JSON mapping、0個專用實質轉換、0個只複製既有平面檔。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，18項核准來源均已完成共用前置與固定CLI離線验收；校17原表相容入口已移除。這不代表未驗年度或正式环境已完成，校3正式相容性仍pending。
+18個表冊身分皆有Python路徑；其中18個共用JSON mapping、0個專用實質轉換、0個只複製既有平面檔。詳見[逐表盤點](python-layer-inventory-2026-10-06.md)，18項核准來源均已完成共用前置與固定CLI離線驗收；校17原表相容入口已移除。這不代表未驗年度或正式匯入切換、正式參照及部署已完成。
 
 ## 校17先前批次與歷史證據
 

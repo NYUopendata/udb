@@ -10,7 +10,7 @@ public static class GraduateCreditStructureDataTable
         Add("RPT_SEQ", typeof(int));
         Add("CREDIT_STRUCTURE_KEY", typeof(string), 12, false);
         Add("CREDIT_STRUCTURE_SERIAL_KEY", typeof(int));
-        Add("YEAR", typeof(string), 12, false);
+        Add("RPT_MST_KEY", typeof(string), 12, false);
         Add("DATA_SOURCE", typeof(string), 12, false);
         Add("UNIVERSITY_KEY", typeof(string), 12, false);
         Add("COLLAGE_NAME", typeof(string), 50, true);

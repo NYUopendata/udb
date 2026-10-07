@@ -1,6 +1,6 @@
 schema: ipweb.contract.v1
 id: school.graduate_credit_structure.import
-metadata: {version: 0.3.0, status: approved_by_root_for_this_offline_scope}
+metadata: {version: 0.4.0, status: approved_offline_acceptance_formal_import_retained}
 source:
   facts_ref: ../school/report-migration/graduate-credit-structure/source-facts.json
   profiles: [114_HEDB_flat_11410_third, 114_TVEDB_flat_11410_third]
@@ -48,9 +48,10 @@ behavior:
   repeat: append_no_update_no_dedup
 persistence:
   table: SIRD_GRADUATE_CREDIT_STRUCTURE
-  schema_authority_conflict: legacy_Data_column_4_YEAR_vs_historical_HEIP_ERD_RPT_MST_KEY_no_other_repo_writer_or_EF_mapping_found
-  fixture_overlay: column_4_YEAR_NVARCHAR_12_NOT_NULL_instead_of_RPT_MST_KEY_and_DB_owned_identity_formal_unknown
-  columns: [RPT_SEQ, CREDIT_STRUCTURE_KEY, CREDIT_STRUCTURE_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, COLLAGE_NAME, ISCED_ID, DEPARTMENT_ID, DEPARTMENT_NAME, SYSTEM_ID, CLASS, SUBJECT_TYPE, CREDITS, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, AREA_ID]
+  schema_authority: formal_RPT_MST_KEY_NVARCHAR_12_NOT_NULL_and_RPT_SEQ_IDENTITY_1_1_confirmed_by_read_only_audit_2026_10_06
+  source_year_mapping: trimmed_source_YEAR_value_direct_to_RPT_MST_KEY_no_SYS_RPT_MST_lookup
+  acceptance_shape: RPT_MST_KEY_NVARCHAR_12_and_IDENTITY_1_1_with_synthetic_references_no_formal_connection
+  columns: [RPT_SEQ, CREDIT_STRUCTURE_KEY, CREDIT_STRUCTURE_SERIAL_KEY, RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, COLLAGE_NAME, ISCED_ID, DEPARTMENT_ID, DEPARTMENT_NAME, SYSTEM_ID, CLASS, SUBJECT_TYPE, CREDITS, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, AREA_ID]
   nullable: [COLLAGE_NAME, ISCED_ID]
   sequence: SEQ_RPT_first_allocate_worksheet_LastRowNum_for_AREA_then_allocate_actual_emitted_credit_rows_for_KEYS_atomic_transaction
   area_ordinal: ordinal_of_enumerated_nonheader_row_before_filter_including_filtered_rows_not_physical_row_number
@@ -66,15 +67,17 @@ acceptance:
   mode: new_isolated_loopback_container_no_formal_connection_no_existing_reset
   references: synthetic_source_derived_university_and_system_only
   required: [both_sources_original_JSON_SQL_every_column_and_class_subject_sums,two_rounds_no_reset,each_source_true_bulk_failure_rollback_retry,source_normalized_hashes_unchanged,schema_PK_identity_collation_refs_before_after]
+approved_mapping_change_by_user_2026_10_07:
+  - Map the trimmed source YEAR string unchanged to formal RPT_MST_KEY; do not resolve a SYS_RPT_MST key.
 approved_by_root_for_this_offline_scope:
-  - Use explicit offline YEAR overlay based on legacy writer rather than invent year to RPT_MST_KEY mapping; formal schema unresolved and excluded.
+  - Use the ERD formal column name and confirmed identity shape in isolated acceptance; references remain synthetic and no formal database is used.
   - Move both AREA and target-key allocations into same transaction with bulk; legacy AREA allocation happened before parsing and was non-atomic.
   - Allocate actual emitted target rows rather than accepted_count multiplied by first_row_subject_count; selected sources all10 preserve same allocation.
   - Explicit zh-TW decimal culture and per-credit ReadSource clock eliminate host ambiguity without selected-source value change.
   - Shared university v3 unchanged; strict source/header/manifest errors structured and fail closed; missing Total/name or zero surviving subjects reject before allocation.
   - Numeric cells use the verified limited General/text-format display profile before decimal parsing; text credits retain unrestricted decimal parsing and SQL numeric conversion.
   - Fixture DB-owned identity replaces legacy local counter; runtime fails before sequence on mismatched schema.
-exclusions: [other_school_reports, source_edits, formal_schema_or_reference_acceptance, deployment, push]
+exclusions: [other_school_reports, source_edits, formal_database_writes, formal_reference_acceptance, deployment]
 delivery:
   command: graduate-credit-structure_import
   normalization_tool: src/cli/tools/excel/normalize_excel.py
@@ -94,4 +97,4 @@ normalized_contract:
   business_exclusions: NoCenter_stays_CLI_original_Excel_oracle_records_full_rows_reasons_and_AREA_gaps
   validation: fixed_format_and_source_config_mapping_output_hashes_inventory_count_presence_order_before_reference_queries
   expected: independent_original_Excel_not_normalized_not_mapping_runtime_every_JSON_SQL_field_and_row_disposition
-  formal_status: MIGRATION_PENDING_Issue327_YEAR_overlay_only_formal_legacy_import_retained
+  formal_status: OFFLINE_ACCEPTANCE_PASS_RPT_MST_KEY_TWO_ROUNDS_ROLLBACK_RETRY_FORMAL_REFERENCE_SYNTHETIC_LEGACY_IMPORT_RETAINED

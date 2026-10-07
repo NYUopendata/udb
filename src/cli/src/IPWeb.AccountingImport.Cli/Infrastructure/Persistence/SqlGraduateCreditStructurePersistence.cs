@@ -20,7 +20,7 @@ public sealed class SqlGraduateCreditStructurePersistence(IAccountingDbContextFa
    WHERE c.object_id=OBJECT_ID(@TableName) ORDER BY c.column_id
    """, new { TableName = schema.TableName }, context.Transaction).ToArray();
         if (columns.Length != schema.Columns.Count)
-            throw Failure("TargetSchemaMismatch", "校3目標必須符合20欄YEAR隔離overlay、NVARCHAR/numeric(10,2)及DB-owned identity。");
+            throw Failure("TargetSchemaMismatch", "校3目標必須符合20欄RPT_MST_KEY正式欄位契約、NVARCHAR/numeric(10,2)及DB-owned identity。");
         for (int i = 0; i < columns.Length; i++)
         {
             var expected = schema.Columns[i];
@@ -28,7 +28,7 @@ public sealed class SqlGraduateCreditStructurePersistence(IAccountingDbContextFa
             var integer = expected.DataType == typeof(int);
             var numeric = expected.DataType == typeof(decimal);
             if (actual.Name != expected.ColumnName || actual.Type != (integer ? "int" : numeric ? "numeric" : "nvarchar") || actual.Nullable != expected.AllowDBNull || actual.Identity != (i == 0) || actual.Length != (integer ? 4 : numeric ? 9 : expected.MaxLength * 2) || actual.Precision != (integer || numeric ? 10 : 0) || actual.Scale != (numeric ? 2 : 0))
-                throw Failure("TargetSchemaMismatch", "校3目標必須符合20欄YEAR隔離overlay、NVARCHAR/numeric(10,2)及DB-owned identity。");
+                throw Failure("TargetSchemaMismatch", "校3目標必須符合20欄RPT_MST_KEY正式欄位契約、NVARCHAR/numeric(10,2)及DB-owned identity。");
         }
 
         if (plan.AreaAllocationCount < 0 || plan.Rows.Any(r => r.AreaOrdinal < 0 || r.AreaOrdinal >= plan.AreaAllocationCount))

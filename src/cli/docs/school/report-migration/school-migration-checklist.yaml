@@ -1,12 +1,12 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.39.0
+version: 1.40.0
 status: active
-last_updated: 2026-10-06
+last_updated: 2026-10-07
 current_inventory:
   facts: inventory-2026-10-03.json
   narrative: inventory-2026-10-03.md
   ordered_next: null
-  pending_slices: [school_3]
+  pending_slices: []
   dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
   historical_inherited_sop: 1.19.0
   historical_reviewed_sop: 1.20.0
@@ -14,18 +14,22 @@ current_inventory:
   school17_accepted_profile_evidence: PASS_seven_profiles_latest_SOP_original_Excel_13754_cells_746_rows
   historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
   formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
-  active_slice_review: teacher-teaching-ratio/normalization/README.md
+  active_slice_review: graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md
   audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
-  audit_kind: school1_1_school1_2_school2_school4_school5_school6_school7_school8_school9_school10_school11_school12_school13_school14_school15_school16_school17_done_school3_offline_PASS_formal_pending_only_static_audit
-  migration_complete_count: 17
-  migration_pending_count: 1
+  audit_kind: all_18_approved_offline_migrations_complete_school3_RPT_MST_KEY_SQL_reacceptance_PASS_formal_import_retained
+  migration_complete_count: 18
+  migration_pending_count: 0
   active_handoff: handoff.md
   active_worklog: worklog.md
 revision_log:
+  - version: 1.40.0
+    date: 2026-10-07
+    change_set: [school3_source_YEAR_direct_to_RPT_MST_KEY_isolated_SQL_two_rounds_raw_oracle_rollback_retry]
+    status_delta: 18_approved_offline_migrations_done_0_pending_formal_import_retained_issue327_tracks_production_boundary
   - version: 1.39.0
     date: 2026-10-06
     change_set: [school17_required_manifest_fixed9_complete_worksheet_ledger_original_Excel_two_table_SQL]
-    status_delta: 17_migration_done_1_pending_school3_formal_issue327_pending_all18_preprocessing_offline_PASS
+    status_delta: historical_17_migration_done_1_pending_before_school3_RPT_MST_KEY_offline_reacceptance
   - version: 1.38.0
     date: 2026-10-06
     change_set: [school16_shared_JSON_fixed6_original_Excel_SQL_identity_gaps_preserved]
@@ -359,24 +363,24 @@ slices:
     title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
     legacy_form: FrmSirdGraduateCreditStructure.cs
     target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
-    status: [DISCOVERED, MIGRATION_PENDING]
-    historical_cli_status: CLI_PENDING
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_PENDING_BEFORE_RPT_MST_KEY_ACCEPTANCE
     preprocessing_status: PASS
     preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_INVENTORY_G15
     cli_input_contract_status: PASS
     cli_input_gap: NONE_FOR_APPROVED_PROFILES
-    completed_gate_scope: latest_SOP_two_approved_114_profiles_YEAR_offline_overlay_only
+    completed_gate_scope: latest_SOP_two_approved_114_profiles_source_YEAR_direct_to_formal_RPT_MST_KEY_offline_SQL_accepted
     latest_sop_end_to_end_status: PASS_OFFLINE_ONLY_FORMAL_PENDING
     reassessment: sop-reaudit-2026-10-06.md
     historical_offline_completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
     completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_OFFLINE_END_TO_END_ACCEPTANCE]
-    remaining_gates: [FORMAL_SCHEMA_RPT_MST_KEY_COMPATIBILITY, FORMAL_COMPATIBILITY_REACCEPTANCE]
-    latest_sop_evidence: graduate-credit-structure/physical-projection/README.md
-    closeout_status: COMMITTED
-    evidence_state: original_Excel_JSON_SQL_two_rounds_rollback_retry_YEAR_overlay_PASS_formal_PENDING
+    remaining_gates: []
+    latest_sop_evidence: graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md
+    closeout_status: REVIEWED_ACCEPTED_OFFLINE_SCOPE
+    evidence_state: current_RPT_MST_KEY_offline_acceptance_pass_formal_import_retained
     tracking_issue: https://github.com/NYUopendata/udb/issues/327
     production_import_policy: RETAIN_LEGACY_IMPORTER_UNCHANGED
-    runtime_change: SHARED_PYTHON_FIXED_CLI_INPUT_ONLY_FORMAL_WRITER_UNCHANGED
+    runtime_change: SQL_target_RPT_MST_KEY_maps_source_YEAR_string_directly_no_master_lookup_isolated_acceptance_pass
     formal_observation:
       checked_at: '2026-10-06T08:54:30+08:00'
       schema: RPT_MST_KEY_nvarchar12_NOT_NULL_no_YEAR
@@ -386,7 +390,8 @@ slices:
       master_key_match_rows: 0
       writes: 0
       limitation: current_retained_rows_not_deleted_history
-    blocker: CLI_YEAR_column_name_guard_and_mapping_incompatible_with_formal_RPT_MST_KEY
+    implementation_change: user_directed_source_YEAR_string_maps_directly_to_RPT_MST_KEY_without_master_lookup_2026_10_07
+    production_boundary: formal_reference_acceptance_importer_switch_and_deployment_remain_out_of_scope
     inventory_reference: inventory-2026-10-03.json
     academic_years: [114]
     source_release: 11410_third
@@ -395,7 +400,7 @@ slices:
     profiles:
       HEDB: {source_rows: 5713, accepted_rows: 5713, target_rows_per_import: 57130, area_allocation: 5713}
       TVEDB: {source_rows: 3104, accepted_rows: 3101, target_rows_per_import: 31010, area_allocation: 3104}
-    acceptance_evidence:
+    historical_YEAR_overlay_acceptance_evidence:
       container: udb-acceptance-school3-20261005
       endpoint: 127.0.0.1:14369
       database: IPWEB_SCHOOL3_20261005
@@ -410,8 +415,25 @@ slices:
       formal_schema: NOT_VERIFIED_YEAR_vs_RPT_MST_KEY_conflict_unresolved
       formal_identity: NOT_VERIFIED
       formal_reference: NOT_RUN
-    completed_gate_limits: two_114_flat_sources_YEAR_nvarchar12_overlay_numeric_General_limited_profile_no_formal_DB_or_deployment
-    submission: local_commit_containing_this_record_no_push
+    acceptance_evidence:
+      container: udb-acceptance-school3-rptmstkey-20261007
+      endpoint: 127.0.0.1:14385
+      database: IPWEB_SCHOOL3_RPTMSTKEY_20261007
+      source_facts: graduate-credit-structure/source-facts.json
+      acceptance: graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md
+      local_receipt: .local/udb-acceptance-school3-rptmstkey-20261007/acceptance-replay-v2/receipt.json
+      receipt_sha256: 31df73d4a3adbf1713ad52f1a2d93b38a6d21acf4ad033b539db3a8d0abad682
+      final_rows_including_sentinel: 264421
+      final_code_added_rows: 264420
+      final_sequence: 290872
+      source_rows: {HEDB: 5713, TVEDB: 3104}
+      rows_per_round: {HEDB: 57130, TVEDB: 31010}
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: ISOLATED_SCHEMA_MATCHES_PRIOR_READ_ONLY_AUDIT_NO_FORMAL_REPLAY
+      formal_reference: NOT_RUN
+      rollback_retry: PASS_BOTH_PROFILES_IDENTITY_GAPS_RETAINED
+    completed_gate_limits: two_114_sources_RPT_MST_KEY_offline_SQL_only_synthetic_references_no_formal_import_or_deployment
+    submission: scoped_commit_on_refactor_school_pr_delivery
   - report_code: school_4
     historical_submission_commit: 03cb6c935456b1ab2623a472557d618f9ec81f80
     submission_commit: db810fe947a4a565840f81710729da6080231340

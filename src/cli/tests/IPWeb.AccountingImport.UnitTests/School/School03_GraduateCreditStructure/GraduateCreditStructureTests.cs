@@ -103,8 +103,8 @@ public sealed class GraduateCreditStructureTests : IDisposable
     public void Prepare_carries_area_budget_and_defaults()
     { var r = new GraduateCreditStructureTargetRow("114", "HEDB", "K", null, null, "-", "系", "S", "Total", "N", 128, Audit, 3); var p = new GraduateCreditStructurePrepareWriteStage(Context()).Execute(new("source", 7, [r])); var row = Assert.Single(p.Rows); Assert.Equal((7, 3, "", "", 1, "Y", "N", "Robot", Audit), (p.AreaAllocationCount, row.AreaOrdinal, row.AreaId, row.CreditStructureKey, row.CreditStructureSerialKey, row.HaveData, row.Active, row.TrxUserKey, row.TrxDate)); }
     [Fact]
-    public void Table_uses_explicit_YEAR_overlay_and_20_columns()
-    { using var t = GraduateCreditStructureDataTable.Create([]); Assert.Equal(20, t.Columns.Count); Assert.Equal("YEAR", t.Columns[3].ColumnName); Assert.Equal("AREA_ID", t.Columns[19].ColumnName); Assert.True(t.Columns[6].AllowDBNull); Assert.False(t.Columns[8].AllowDBNull); Assert.Equal(typeof(decimal), t.Columns[13].DataType); }
+    public void Table_targets_formal_RPT_MST_KEY_column_and_20_columns()
+    { using var t = GraduateCreditStructureDataTable.Create([]); Assert.Equal(20, t.Columns.Count); Assert.Equal("RPT_MST_KEY", t.Columns[3].ColumnName); Assert.Equal("AREA_ID", t.Columns[19].ColumnName); Assert.True(t.Columns[6].AllowDBNull); Assert.False(t.Columns[8].AllowDBNull); Assert.Equal(typeof(decimal), t.Columns[13].DataType); }
     private ImportRequest Workbook(string mode = "valid", string? numeric = null, string? display = null)
     {
         Directory.CreateDirectory(dir); var original = Path.Combine(dir, "高教.xlsx");
@@ -205,14 +205,14 @@ public sealed class GraduateCreditStructureTests : IDisposable
     {
         var metadata = new System.Data.DataTable();
         metadata.Columns.Add("Name", typeof(string)); metadata.Columns.Add("Type", typeof(string)); metadata.Columns.Add("Length", typeof(short)); metadata.Columns.Add("Precision", typeof(byte)); metadata.Columns.Add("Scale", typeof(byte)); metadata.Columns.Add("Nullable", typeof(bool)); metadata.Columns.Add("Identity", typeof(bool)); metadata.Columns.Add("CodePage", typeof(int));
-        string[] names = ["RPT_SEQ", "CREDIT_STRUCTURE_KEY", "CREDIT_STRUCTURE_SERIAL_KEY", "YEAR", "DATA_SOURCE", "UNIVERSITY_KEY", "COLLAGE_NAME", "ISCED_ID", "DEPARTMENT_ID", "DEPARTMENT_NAME", "SYSTEM_ID", "CLASS", "SUBJECT_TYPE", "CREDITS", "HAVE_DATA", "ACTIVE", "TRX_DATE", "TRX_USER_KEY", "TRX_USER_SERIAL_KEY", "AREA_ID"];
+        string[] names = ["RPT_SEQ", "CREDIT_STRUCTURE_KEY", "CREDIT_STRUCTURE_SERIAL_KEY", "RPT_MST_KEY", "DATA_SOURCE", "UNIVERSITY_KEY", "COLLAGE_NAME", "ISCED_ID", "DEPARTMENT_ID", "DEPARTMENT_NAME", "SYSTEM_ID", "CLASS", "SUBJECT_TYPE", "CREDITS", "HAVE_DATA", "ACTIVE", "TRX_DATE", "TRX_USER_KEY", "TRX_USER_SERIAL_KEY", "AREA_ID"];
         int[] sizes = [4,24,4,24,24,24,100,24,24,200,24,40,40,9,2,2,38,24,4,24];
         for (var i = 0; i < names.Length; i++)
         {
             var integer = i is 0 or 2 or 18; var numeric = i == 13;
             metadata.Rows.Add(names[i], integer ? "int" : numeric ? "numeric" : "nvarchar", (short)sizes[i], (byte)(integer || numeric ? 10 : 0), (byte)(numeric ? 2 : 0), i is 6 or 7, i == 0, 0);
         }
-        if (mismatch == "year") metadata.Rows[3]["Name"] = "RPT_MST_KEY";
+        if (mismatch == "rptmstkey") metadata.Rows[3]["Name"] = "YEAR";
         if (mismatch == "identity") metadata.Rows[0]["Identity"] = false;
         if (mismatch == "scale") metadata.Rows[13]["Scale"] = (byte)3;
         if (mismatch == "nullable") metadata.Rows[8]["Nullable"] = true;
@@ -222,11 +222,11 @@ public sealed class GraduateCreditStructureTests : IDisposable
         return (factory, context, Substitute.For<ISysSequenceService>());
     }
     [Theory]
-    [InlineData("year")]
+    [InlineData("rptmstkey")]
     [InlineData("identity")]
     [InlineData("scale")]
     [InlineData("nullable")]
-    public void Sql_schema_overlay_guard_precedes_sequence(string mismatch)
+    public void Sql_schema_contract_guard_precedes_sequence(string mismatch)
     {
         var f = SqlFixture(mismatch);
         var ex = Assert.Throws<AccountingImportException>(() => new SqlGraduateCreditStructurePersistence(f.Factory, f.Sequence).Commit(new(false, "source", 7, [PlanRow()]), Context().Request with { DryRun = false, Target = ReportPersistenceTarget.Mssql }));

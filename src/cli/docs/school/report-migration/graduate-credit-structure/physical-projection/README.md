@@ -1,6 +1,6 @@
 # 校3 共用 physicalProjection 與固定 CLI
 
-契約0.3.0。核定11410第三次高教5713原列、技專3104原列；正式匯入維持舊程式，Issue #327未解，因此仍為`MIGRATION_PENDING`。本批YEAR離線overlay與模擬參照驗收不代表正式RPT_MST_KEY相容。
+本頁記錄較早的契約0.3.0驗收：核定11410第三次高教5713原列、技專3104原列，當時 SQL 使用 `YEAR` overlay。該批 evidence 保留為歷史資料；依2026-10-07使用者決議，現行 CLI 已把來源 YEAR 字串直接映射至正式 `RPT_MST_KEY`，新映射隔離 SQL 驗收已通過，詳見[最新驗收紀錄](../acceptance-2026-10-07-rptmstkey.md)。正式匯入仍維持舊程式。
 
 ```sh
 python3 src/cli/tools/excel/normalize_excel.py --source '<原始.xlsx>' --config src/cli/config/school-normalization.headers.json --out '<新目錄>'
