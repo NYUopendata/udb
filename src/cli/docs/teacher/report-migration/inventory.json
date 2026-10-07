@@ -3,8 +3,8 @@
   "base_commit": "00bbda94f3c83bd6f77f4770cbfe08fec296f20f",
   "source_root_alias": "local-imports",
   "source_root_verified": "/home/cys/external/plan-work/匯入資料",
-  "sop_local": "1.19.0",
-  "sop_required": "1.20.0",
+  "sop_local": "2.0.0",
+  "sop_required": "2.0.0",
   "reports": [
     {
       "order": 1,

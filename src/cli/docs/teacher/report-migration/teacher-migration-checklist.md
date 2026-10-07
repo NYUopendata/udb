@@ -47,10 +47,10 @@
 
 已進一步找到 `OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW` 與 `StatUniversityRegularTeacherService` 消費端：110 年後以整合表 `REGULAR='Full'` 依校、年度、學期、ACTIVE 聚合，詳見 [first-slice-review.md](first-slice-review.md)。使用者已核准三項職級轉換納入本次新列 Rules；不更新歷史資料或 ACTIVE。教1-2 已對照 PART1 全68numeric欄及原view D5–D23，見 [隔離驗收摘要](teacher-integration/isolated-acceptance.json)。其他共源表冊仍需逐張契約與衍生報表驗證，不新增重複 raw importer。
 
-## SOP 版本限制
+## SOP 對齊與狀態限制
 
-本分支含 SOP 1.19.0；本批已完整對照會計工作目錄的 1.20.0。差異為 identity 規則：若 DB 欄位為 IDENTITY 且 bulk 未 KeepIdentity，由 DB 產生，不得從 SYS_SEQ 業務 key 反算；兩輪／回滾分別驗 business sequence 與 identity，identity 缺號不判資料回滾失敗。ERD 未列 identity 時標 metadata 未核實，不臆定實庫非 identity。
+本分支的[共用 migration SOP](../../shared-workbook-normalization/migration-sop.md)已與 school 工作目錄對齊。完整 migration 須逐來源完成 JSON mapping、共用 Python 前處理、CLI 匯入及從原始 Excel 獨立核對的端到端驗收；Behavior RED 證據亦依共用 SOP 判定。上列教1-2／1-3／1-4的既有隔離驗收紀錄保留，尚未逐項重審新增關卡，不據此宣稱已符合新版 SOP 的完整 migration 完成條件。正式 reference 狀態仍依各表證據判定。
 
 ## 門檻
 
-每張依序：reverse／failure baseline → contract + narrative + root cause matrix → QA review → red → fill → Roslyn conformance → green → schema + dependency inventory + bootstrap → source／JSON／隔離 MSSQL 雙輪與 rollback → 獨立 review → scoped commit → worklog／handoff。任何 business decision 未定不可自行選值；本次盤點不等同任何 CLI_DONE。
+每張依[共用 migration SOP](../../shared-workbook-normalization/migration-sop.md)的契約、骨架與有效 RED、JSON mapping／共用 Python 前處理、實作與架構驗證、原件獨立對帳及資料驗收、交付關卡逐項判定。任何 business decision 未定不可自行選值；本次盤點不等同任何 CLI_DONE。
