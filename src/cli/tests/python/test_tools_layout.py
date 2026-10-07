@@ -12,6 +12,8 @@ def test_tool_responsibilities_are_separated():
     assert len(list((TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py"))) == 18
     assert (TOOLS / "acceptance/bootstrap_acceptance_db.py").is_file()
     assert (TOOLS / "acceptance/snapshot_student_references.py").is_file()
+    assert (TOOLS / "acceptance/snapshot_teacher_references.py").is_file()
+    assert (TOOLS / "acceptance/verify_teacher_prepared_degree.py").is_file()
     assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py"}
     assert {p.name for p in TOOLS.glob("*.py")} == {"render_report_migration.py"}
 
@@ -46,7 +48,7 @@ def test_shared_engine_has_domain_neutral_name():
 def test_entrypoints_run_from_unrelated_working_directory(tmp_path):
     entries = [*sorted((TOOLS / "acceptance").glob("*.py")),
                *sorted((TOOLS / "excel").glob("*.py"))]
-    assert len(entries) == 21
+    assert len(entries) == 23
     env = dict(os.environ)
     # Third-party dependency locations may remain; no tool directories are injected.
     for path in entries:

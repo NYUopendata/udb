@@ -2,6 +2,26 @@
 from collections import Counter
 
 
+def appointment_degree_totals(rows):
+    """Project legacy education codes; summary aliases are deliberately absent."""
+    degrees = {"博士": "D", "碩士": "M", "學士": "B", "副學士": "B1", "其他": "O"}
+    grouped = {}
+    for row in rows:
+        if len(row) != 17:
+            raise ValueError("Expected exact 17-column raw detail")
+        grouped.setdefault(degrees.get(row[12], ""), []).append(row)
+    return {(*identity, degree): values
+            for degree, group in grouped.items()
+            for identity, values in appointment_totals(group).items()}
+
+
+def stat_degree_comparison_label(label, *, source_sha256, sheet_name):
+    """Verification-only projection for the approved STAT 1-5 source profile."""
+    if source_sha256 != "9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507" or sheet_name != "1-5":
+        raise ValueError("STAT 1-5 source profile is required")
+    return "副學士" if label == "專科" else label
+
+
 def appointment_age_totals(rows):
     """Project teacher 1-4 by legacy integer age; reuse the 1-3 rank buckets."""
     ages = {"未滿25歲": 2500, "25歲至未滿30歲": 2530, "30歲至未滿35歲": 3035,

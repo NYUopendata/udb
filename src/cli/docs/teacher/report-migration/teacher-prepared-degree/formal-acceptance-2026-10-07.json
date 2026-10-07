@@ -1,0 +1,50 @@
+{
+  "schema": "ipweb.teacher.prepared-degree.formal-acceptance.v1",
+  "success": true,
+  "sourceHashes": {
+    "raw": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+    "stat": "9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507",
+    "technical": "d4742f2a57929174b2b16d2dd30b7b5cf79f3e7430016a7454eb31087bbc886c"
+  },
+  "sourceRows": 58098,
+  "acceptanceDatabase": "IPWEB_TEACHER_REAL_LEVEL_20261007",
+  "formalDatabase": "HEIP_114_PRODUCTION",
+  "productionAccess": "SELECT_only",
+  "productionWrites": 0,
+  "rawDegreeAuthority": "副學士_to_B1",
+  "statComparisonOnly": "專科_to_副學士_for_exact_1-5_profile",
+  "stat": {
+    "rows": 471,
+    "numericCells": 32028,
+    "mappedRows": 35,
+    "mappedCells": 2380,
+    "mappedNonzeroBuckets": 49,
+    "mappedTeachers": 54,
+    "uncoveredRawBuckets": 0
+  },
+  "technical": {
+    "rows": 426,
+    "numericCells": 5964
+  },
+  "view": {
+    "rows": 777,
+    "columns": 27,
+    "numericCells": 10878,
+    "metadataCells": 10101,
+    "rawNumericMismatches": 0,
+    "formalViewMismatchesExcludingActive": 0,
+    "activeDifference": "acceptance_N_formal_Y",
+    "totalTeachers": 41649
+  },
+  "targetRows": 58098,
+  "businessSequence": 58098,
+  "limits": [
+    "formal_production_import_not_run",
+    "derived_report_view_acceptance_only"
+  ],
+  "acceptanceContainer": "udb-acceptance-teacher-degree-approved-20261007",
+  "acceptancePort": 14352,
+  "bootstrapManifestSha256": "41d4c444cc5816c52393f5e1940612a21c10450c0edb246d0baa66349543ebf9",
+  "sourceImportReceipt": "src/cli/.local/udb-acceptance-teacher-degree-approved-20261007/degree-source-import-stdout.json",
+  "verificationReceipt": "src/cli/.local/teacher-degree-approved-20261007/receipt.json"
+}

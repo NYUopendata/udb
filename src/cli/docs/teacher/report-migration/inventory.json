@@ -144,9 +144,11 @@
       "title_zh": "教1-5.專任教師數-以「校(編制內外、學位別)」統計",
       "identity_status": "provisional",
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "status": "114_SCOPE_ACCEPTED_FORMAL_REFERENCE_SNAPSHOT",
+      "implementation_status": "REUSE_COMMITTED_RAW_IMPORTER_APPROVED_PROFILE_COMPARISON",
+      "contract_ref": "../../contracts/teacher-prepared-degree.contract.yaml",
+      "qa_ref": "teacher-prepared-degree/reverse-and-QA.md",
+      "acceptance_status": "RAW_STAT_TECH_VIEW27_PASS_FORMAL_REFERENCE_SNAPSHOT",
       "profiles": [
         "profile-850e206a813c78cb",
         "profile-f1b606cedc6c02b2"

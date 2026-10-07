@@ -6,7 +6,7 @@
 ## 範圍及狀態
 
 - 教1-1至教1-5在110學年度後共用統計處整合教師明細 `STAT_TEACHER_INTEGATION_STATISTICS`；教1-1／1-2的 view 另保留110學年度前的舊表來源。共用 raw importer 已在正式 schema／參照快照的獨立驗收庫重播114原件58,098筆，完成新版前處理與原件對帳；此結果不替代各衍生報表驗收。[共源匯入驗收](teacher-integration/formal-sop-acceptance-2026-10-07.json)。
-- 教1-2既有隔離驗收（`3c7c305ffa`）保留；教1-3全25欄（`43f889baf4`）及教1-4全27欄（`14933cc53b`）衍生驗收完成，三張皆root PASS_WITH_DISCLOSED_LIMITS。正式 schema 唯一索引使114原件重匯被拒且整筆 rollback；有效兩筆更正可重試。教1-5的STAT「專科」對照仍待核准，整張未完成。[建庫證據](teacher-prepared-degree/level-bootstrap-verification-2026-10-07.json)。
+- 教1-2既有隔離驗收（`3c7c305ffa`）保留；教1-3全25欄（`43f889baf4`）及教1-4全27欄（`14933cc53b`）衍生驗收完成，三張皆root PASS_WITH_DISCLOSED_LIMITS。正式 schema 唯一索引使114原件重匯被拒且整筆 rollback；有效兩筆更正可重試。教1-5依使用者「以整合數據為基準」裁定，僅STAT `1-5` 摘要驗收把「專科」對到整合明細「副學士」；完整來源與正式參照快照 view 驗收已通過。[教1-5驗收](teacher-prepared-degree/formal-acceptance-2026-10-07.json)。
 - 51 個 profile 示例皆已讀取：47 個直接 XLSX，4 個 XLS 經隔離 LibreOffice 暫存轉檔後讀取；記錄原檔 SHA-256、sheet、尺寸、首六列指紋。轉檔僅為盤點 preview，不作 source-to-DB 證據。
 - 標記 X／不用匯／待補及跨年度候選全部保留，不把目錄最後一次當核准版本。
 - 原始明細「專兼任教師整合數據」「專兼任教師明細表」作依賴線索；一覽表教師資料不在本輪 scope。
@@ -20,7 +20,7 @@
 | 2 | 教1-2.專任教師數-以「校」統計 | 1 | 共用raw importer正式參照快照重播PASS；view 147校29欄僅ACTIVE與正式已發布資料不同；表冊驗收另依契約收尾 |
 | 3 | 教1-3.專任教師數-以「校(編制內外)」統計 | 2 | derived正式契約1.0／13案＋全Python240 PASS／SQL25欄PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
 | 4 | 教1-4.專任教師數-以「校(編制內外、年齡組別)」統計 | 2 | 真RED21→GREEN／全Python261／SQL27欄及7relations PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
-| 5 | 教1-5.專任教師數-以「校(編制內外、學位別)」統計 | 2 | 真RED17→GREEN／全Python278；raw＋技職SQL27欄PASS；正式LEVEL/B1＝副學士、114學年度35校54人；[完整LEVEL參照與view已建庫](teacher-prepared-degree/level-bootstrap-verification-2026-10-07.json)，共源raw已重播；STAT專科對照待核准，整張未完成 |
+| 5 | 教1-5.專任教師數-以「校(編制內外、學位別)」統計 | 2 | 114來源範圍驗收PASS：STAT 471×68、技職426×14、整合明細58,098列、正式參照view 777×27；ACTIVE保留未發布N；[契約](../../contracts/teacher-prepared-degree.contract.yaml)與[驗收](teacher-prepared-degree/formal-acceptance-2026-10-07.json) |
 | 6 | 教4-1.專任教師每週授課時數-以「系(所)」統計 | 2 | 待契約／來源版本核定 |
 | 7 | 教5.日間學制生師比-以「校」統計 | 1 | 待契約／來源版本核定 |
 | 8 | 教6.近3學年度專任教師數增減比率-以「校」統計 | 1 | 待契約／來源版本核定 |
@@ -43,7 +43,7 @@
 
 ## 教1-1至教1-5的CLI實作關係
 
-目前只有一個整合明細匯入指令 `teacher-stat-teacher-integration import`，寫入 `STAT_TEACHER_INTEGATION_STATISTICS`；沒有五個各自寫入的CLI指令。教1-2沿此匯入與既有校級view驗收；教1-3／1-4另有各自的報表契約、純oracle及隔離view驗收；教1-5已有部分純oracle與隔離SQL證據，整張未完成；教1-1已完成114原件對既有系所級view的隔離逐欄核對，但尚無獨立報表契約或完整migration驗收。共用raw匯入不能替代各報表的逐表驗收。
+目前只有一個整合明細匯入指令 `teacher-stat-teacher-integration import`，寫入 `STAT_TEACHER_INTEGATION_STATISTICS`；沒有五個各自寫入的CLI指令。教1-2沿此匯入與既有校級view驗收；教1-3／1-4另有各自的報表契約、純oracle及隔離view驗收；教1-5的114統計處與技職來源及正式參照view已驗收；教1-1已完成114原件對既有系所級view的隔離逐欄核對，但尚無獨立報表契約或完整migration驗收。共用raw匯入不能替代各報表的逐表驗收。
 
 ## 第一張：教1-2 的來源邊界
 
@@ -55,7 +55,7 @@
 
 ## SOP 對齊與狀態限制
 
-本分支的[共用 migration SOP](../../shared-workbook-normalization/migration-sop.md)已與 school 工作目錄對齊。共用整合教師來源已完成JSON mapping、共用Python前處理、CLI匯入及原始Excel獨立對帳；正式參照快照的重匯語意與舊模擬庫不同，依正式唯一索引拒絕重複並回滾。教1-1至教1-5各自的衍生報表驗收及教1-5未決語意仍單獨判定，不以共源匯入完成代替。
+本分支的[共用 migration SOP](../../shared-workbook-normalization/migration-sop.md)已與 school 工作目錄對齊。共用整合教師來源已完成JSON mapping、共用Python前處理、CLI匯入及原始Excel獨立對帳；正式參照快照的重匯語意與舊模擬庫不同，依正式唯一索引拒絕重複並回滾。教1-5已依整合明細權威及限定的STAT比較投影驗收；其他表冊仍各自判定，不以共源匯入完成代替。
 
 ## 門檻
 
