@@ -9,7 +9,7 @@
   "redStubSha256": "6140228332884eff63e5baae4b0b83a8bbabdb25ee2bffee6b00246407ed7e6d",
   "greenSourceSha256": "ea8ae3bb0bed177bf005cd245c44e31e8ff1cd6fd73ad7161f6229eb0745f740",
   "red": {
-    "isolatedSource": "/tmp/teacher-degree-approval-red-20261007",
+    "isolatedSource": "src/cli/.local/teacher-degree-approval-red-snapshot",
     "compileExit": 0,
     "discoveryExit": 0,
     "discovered": 3,
