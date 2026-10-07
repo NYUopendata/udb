@@ -1,0 +1,44 @@
+{
+  "schema": "ipweb.teacher.department.isolated-view-verification.v1",
+  "report": "教1-1",
+  "status": "ISOLATED_114_VIEW_PARITY_PASS_WITH_LIMITS",
+  "source": {
+    "path": "11410/資訊公開/教育部/統計處/教職類/專兼任教師整合數據.xlsx",
+    "sha256": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+    "sheet": "工作表1",
+    "dataRows": 58098,
+    "fullTeacherRows": 31339,
+    "fullTeacherCount": 41649
+  },
+  "view": {
+    "path": "Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW.md",
+    "sha256": "93cc14aa44d3bf12039222fc6bf2dd0150419b5a4830e5a9ed67aeee5d9b30e7",
+    "execution": "original CREATE VIEW SQL under temporary name inside isolated transaction; rolled back",
+    "database": "IPWEB_TEACHER_ACCEPTANCE_20261003",
+    "container": "udb-acceptance-teacher-20261003",
+    "year": 114,
+    "semester": 1,
+    "active": "N",
+    "sourceGroups": 4113,
+    "viewRows": 4113,
+    "columnsComparedPerRow": 31,
+    "numericColumnsComparedPerRow": 19,
+    "numericCellsCompared": 78147,
+    "missingGroups": 0,
+    "duplicateGroups": 0,
+    "metadataMismatches": 0,
+    "numericMismatches": 0,
+    "sourceMultiplier": 2,
+    "expectedMethod": "independent original workbook grouping by year, school, department, canonical rank and gender; 19 view numeric fields derived without the CLI report oracle",
+    "targetRowsBefore": 116199,
+    "targetRowsAfter": 116199,
+    "temporaryViewAfterRollback": false
+  },
+  "limits": [
+    "No independent 1-1 report worksheet found in 112, 113 or 114 Statistics workbooks inspected",
+    "Existing raw CLI double-import evidence reused; no new import or rollback/retry run for 1-1",
+    "Formal schema and reference not connected",
+    "Older-than-110 branch has no real-source parity acceptance in this run",
+    "New shared SOP preprocessing and Behavior RED gates have not been re-reviewed for this report"
+  ]
+}

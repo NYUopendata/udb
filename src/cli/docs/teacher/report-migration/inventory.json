@@ -8,19 +8,36 @@
   "reports": [
     {
       "order": 1,
+      "id": "report-9c85a31fc471a230",
+      "category": "教職類",
+      "title_zh": "教1-1.專任教師數-以「系(所)」統計",
+      "identity_status": "VIEW_CONFIRMED_NOT_IN_SOURCE_REGISTRY",
+      "note": "110學年度後沿用統計處整合教師明細；114統計處PART1未見獨立1-1工作表，不新增來源profile",
+      "status": "DERIVED_ISOLATED_114_VIEW_PARITY_PASS_CONTRACT_PENDING",
+      "implementation_status": "REUSE_COMMITTED_RAW_IMPORTER_NO_INDEPENDENT_REPORT_CLI",
+      "shared_importer_contract_ref": "../../contracts/teacher-stat-teacher-integration.contract.yaml",
+      "view_ref": "../../../../../Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW.md",
+      "acceptance_status": "ISOLATED_114_VIEW_PARITY_PASS_WITH_LIMITS_FORMAL_NOT_RUN",
+      "acceptance_ref": "teacher-department/isolated-view-verification-2026-10-07.json",
+      "profiles": [],
+      "observed_worksheet_count": 0,
+      "observed_candidates": []
+    },
+    {
+      "order": 2,
       "id": "report-6445402ac43cc8f3",
       "category": "教職類",
       "title_zh": "教1-2.專任教師數-以「校」統計",
       "identity_status": "provisional",
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "CLI_DONE_ISOLATED_FORMAL_REFERENCE_NOT_RUN",
+      "status": "CLI_DONE_FORMAL_REFERENCE_SNAPSHOT_VIEW_PARITY_PASS",
       "implementation_commit": "3c7c305ffa730646a185eb5dc86ad1a4f671f89c",
       "implementation_status": "COMMITTED_ROOT_REVIEW_PASS_WITH_DISCLOSED_LIMITS",
       "contract_ref": "../../contracts/teacher-stat-teacher-integration.contract.yaml",
-      "contract_version": "1.0.5",
+      "contract_version": "1.0.6",
       "review_ref": "teacher-integration/architecture-review.md",
-      "acceptance_status": "ISOLATED_SOURCE_DOUBLE_APPEND_ROLLBACK_RETRY_PASS_FORMAL_NOT_RUN",
-      "acceptance_ref": "teacher-integration/isolated-acceptance.json",
+      "acceptance_status": "SOURCE_RAW_FORMAL_SNAPSHOT_PASS_VIEW_DIFF_ACTIVE_ONLY",
+      "acceptance_ref": "teacher-integration/formal-sop-acceptance-2026-10-07.json",
       "profiles": [
         "profile-c208c4255b052706"
       ],
@@ -44,7 +61,7 @@
       ]
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "report-074e0dd832562cc8",
       "category": "教職類",
       "title_zh": "教1-3.專任教師數-以「校(編制內外)」統計",
@@ -91,7 +108,7 @@
       ]
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "report-bc94229fc40796c1",
       "category": "教職類",
       "title_zh": "教1-4.專任教師數-以「校(編制內外、年齡組別)」統計",
@@ -138,7 +155,7 @@
       ]
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "report-f0bc2f373e34511a",
       "category": "教職類",
       "title_zh": "教1-5.專任教師數-以「校(編制內外、學位別)」統計",
@@ -183,7 +200,7 @@
       ]
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "report-e4691a05a3fbcf65",
       "category": "教職類",
       "title_zh": "教4-1.專任教師每週授課時數-以「系(所)」統計",
@@ -321,7 +338,7 @@
       ]
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "report-167a34434f825d5b",
       "category": "教職類",
       "title_zh": "教5.日間學制生師比-以「校」統計",
@@ -368,7 +385,7 @@
       ]
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "report-7622019a894c7bb2",
       "category": "教職類",
       "title_zh": "教6.近3學年度專任教師數增減比率-以「校」統計",
@@ -415,7 +432,7 @@
       ]
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "report-70de4746ecc7caf8",
       "category": "教職類",
       "title_zh": "教7.專任教師升等通過人數及其通過比率-以「校」統計",
@@ -648,7 +665,7 @@
       ]
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "report-148fe14671330e87",
       "category": "教職類",
       "title_zh": "教8.專、兼任輔導人員數-以「校」統計",
@@ -912,7 +929,7 @@
       ]
     },
     {
-      "order": 10,
+      "order": 11,
       "id": "report-43b3a384ea6c86ab",
       "category": "教職類",
       "title_zh": "教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計",
@@ -980,7 +997,7 @@
       ]
     },
     {
-      "order": 11,
+      "order": 12,
       "id": "report-8ddfc46c30cb9e13",
       "category": "教職類",
       "title_zh": "教10. 編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計",
@@ -1079,7 +1096,7 @@
       ]
     },
     {
-      "order": 12,
+      "order": 13,
       "id": "report-7246b613b7c308c9",
       "category": "教職類",
       "title_zh": "教11.編制外專任教師數及其比率-以「校」統計 (112學年度起)",
@@ -1183,7 +1200,7 @@
       ]
     },
     {
-      "order": 13,
+      "order": 14,
       "id": "report-89f18c1fea152cb3",
       "category": "教職類",
       "title_zh": "教12. 學校學術主管不符合聘任資格統計表-以「校」統計",
@@ -1277,7 +1294,7 @@
       ]
     },
     {
-      "order": 14,
+      "order": 15,
       "id": "report-b718046ba0431f7f",
       "category": "教職類",
       "title_zh": "教13.私立學校兼任教師鐘點費-以「校」統計",
@@ -1588,7 +1605,7 @@
       ]
     },
     {
-      "order": 15,
+      "order": 16,
       "id": "report-2e2e2fa4b86979df",
       "category": "教職類",
       "title_zh": "教14.公立學校、政府機關(構)退休再任私立學校人數-以「校」統計",
@@ -1645,7 +1662,7 @@
       ]
     },
     {
-      "order": 16,
+      "order": 17,
       "id": "report-772b54acdffc1c4c",
       "category": "教職類",
       "title_zh": "教15.兼任教師聘任情形-以「校」統計",
@@ -1697,7 +1714,7 @@
       ]
     },
     {
-      "order": 17,
+      "order": 18,
       "id": "report-7c21d1103058789e",
       "category": "教職類",
       "title_zh": "教16.兼任教師不予再聘理由-以「校」統計",
@@ -1749,7 +1766,7 @@
       ]
     },
     {
-      "order": 18,
+      "order": 19,
       "id": "report-d775bdfdf1ee710e",
       "category": "教職類",
       "title_zh": "教17.私立學校調整學術研究加給情形-以「校」統計",
@@ -1817,7 +1834,7 @@
       ]
     },
     {
-      "order": 19,
+      "order": 20,
       "id": "report-a5e3e871e3bc4c8f",
       "category": "教職類",
       "title_zh": "教18.私立學校積欠教師薪資情形-以「校」統計",
@@ -1869,7 +1886,7 @@
       ]
     },
     {
-      "order": 20,
+      "order": 21,
       "id": "report-883edcc488b87085",
       "category": "教職類",
       "title_zh": "教19.專任教師基本授課時數-以「校」統計",
@@ -2009,7 +2026,7 @@
       ]
     },
     {
-      "order": 21,
+      "order": 22,
       "id": "report-62fde6f584667678",
       "category": "教職類",
       "title_zh": "教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計",
@@ -2174,7 +2191,7 @@
       ]
     },
     {
-      "order": 22,
+      "order": 23,
       "id": "report-fd230af5fbdbfa89",
       "category": "教職類",
       "title_zh": "教20-2.專任教師實際授課時數大於規定職級之基本授課時數情形-以「校」統計",
@@ -2196,7 +2213,7 @@
       ]
     },
     {
-      "order": 23,
+      "order": 24,
       "id": "report-c210d41f7e1793a9",
       "category": "教職類",
       "title_zh": "教21-1.專任教師減授授課時數情形-以「系(所)」統計",
@@ -4018,7 +4035,7 @@
     }
   ],
   "counts": {
-    "report_identities": 23,
+    "report_identities": 24,
     "source_profiles": 51,
     "readable_examples": 51
   },
