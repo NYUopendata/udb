@@ -2,6 +2,8 @@
 
 進度權威：[inventory.json](inventory.json)；可讀順序：[teacher-migration-checklist.md](teacher-migration-checklist.md)。
 
-目前教1-2、教1-3、教1-4完成隔離驗收與最終review，本地commit分別 `3c7c305ffa`／`43f889baf4`／`14933cc53b`，未push。下一張固定教1-5，另走derived contract／QA。[最新交接](teacher-prepared-age/handoff.md)；[教1-2驗證進度](teacher-integration/verification-progress.json)；[教1-3驗收](teacher-prepared-total/isolated-acceptance.json)；[教1-4驗收](teacher-prepared-age/isolated-acceptance.json)。
+教1-5已依使用者「以整合數據為基準」裁定，完成114來源範圍的正式參照快照驗收並提交 `4b06983a5`。[教1-5交接](teacher-prepared-degree/handoff.md)、[驗收紀錄](teacher-prepared-degree/formal-acceptance-2026-10-07.json)。
 
-其餘20張仍待逐張SOP；正式reference未連線，共源表冊不另造重複raw importer。
+教1-2、教1-3、教1-4的既有隔離驗收與提交分別為 `3c7c305ffa`／`43f889baf4`／`14933cc53b`；[教1-2驗證進度](teacher-integration/verification-progress.json)、[教1-3驗收](teacher-prepared-total/isolated-acceptance.json)、[教1-4驗收](teacher-prepared-age/isolated-acceptance.json)。
+
+其餘表冊仍待逐張SOP；正式資料庫僅唯讀擷取及比對，未執行正式匯入或發布。共源表冊不另造重複raw importer。
