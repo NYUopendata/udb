@@ -81,6 +81,7 @@ def main(argv: list[str]) -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     source_hash_before = sha256_file(source)
+    config_hash = sha256_file(config_path)
     matching_rules = find_matching_rules(config, source.name)
     if not matching_rules:
         batch = create_batch_result(
@@ -111,7 +112,8 @@ def main(argv: list[str]) -> int:
             matrix = read_sheet_matrix(source, sheets[rule.sheet_name])
             merged_ranges = read_merged_cell_ranges(source, sheets[rule.sheet_name])
             normalized = normalize_with_rule(matrix, rule, merged_ranges)
-            succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized, source_hash_before))
+            succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized,
+                                                       source_hash_before, config_hash))
         except NormalizationError as exc:
             failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
         except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:

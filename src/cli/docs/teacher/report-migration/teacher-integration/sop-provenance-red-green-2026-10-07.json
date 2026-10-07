@@ -1,0 +1,43 @@
+{
+  "schema": "ipweb.teacher.sop-provenance-red-green.v1",
+  "date": "2026-10-07",
+  "rule": "reject_noncanonical_normalized_manifest_before_reference_lookup",
+  "contractVersion": "1.0.6",
+  "historicalSequenceGap": true,
+  "classification": "remediation_red_green",
+  "reason": "The contract revision and source hashes were finalized after the first behavior RED; an isolated HEAD source copy and unchanged final tests supplied reproducible remediation evidence. This does not retroactively establish original test-first order.",
+  "testFile": "src/cli/tests/IPWeb.AccountingImport.UnitTests/StatTeacherIntegrationProvenanceTests.cs",
+  "testFileSha256BothRuns": "24a36367007d76eef504787c86ecad582fd304e4d2e3d79ddf64c35d358b034a",
+  "stageFile": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs",
+  "redStageSha256": "c11c7bd6bdf8fbed4bec3966f5f14ed2c817123700f5133d20fe3675666865c1",
+  "greenStageSha256": "3df665f2296c81b184d3f806d17438c7c4b4cbb020dbe15d84e2f69895e17e28",
+  "cases": ["schema", "configId", "outputPath", "headers", "columnMapping", "sourceRowMapping"],
+  "red": {
+    "source": "detached_HEAD_82b43970d_plus_final_test_file",
+    "buildExit": 0,
+    "discoveryExit": 0,
+    "discoveredCases": 6,
+    "testProcessExit": 1,
+    "executed": 6,
+    "assertionFailures": 6,
+    "skipped": 0,
+    "failure": "expected_provenance_exception_was_not_thrown_before_fake_reference_lookup",
+    "buildLog": "src/cli/.local/teacher-sop-remediation-red-build.log",
+    "discoveryLog": "src/cli/.local/teacher-sop-remediation-red-discovery.log",
+    "testLog": "src/cli/.local/teacher-sop-remediation-red-test.log",
+    "trx": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-sop-remediation-red.trx"
+  },
+  "green": {
+    "testProcessExit": 0,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "testLog": "src/cli/.local/teacher-sop-remediation-green-test.log",
+    "trx": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-sop-remediation-green.trx"
+  },
+  "commands": {
+    "build": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --verbosity quiet",
+    "discovery": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~Noncanonical_normalization_manifest_is_rejected_before_lookup --list-tests",
+    "test": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~Noncanonical_normalization_manifest_is_rejected_before_lookup --logger trx --verbosity normal"
+  }
+}

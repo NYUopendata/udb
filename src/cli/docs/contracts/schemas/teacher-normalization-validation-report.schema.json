@@ -16,25 +16,140 @@
     ]
   },
   "type": "object",
-  "required": ["schema", "success", "checks", "manifestPath"],
+  "required": [
+    "schema",
+    "success",
+    "checks",
+    "manifestPath"
+  ],
   "properties": {
-    "schema": { "const": "ipweb.teacher.normalization-validation.v1" },
-    "success": { "type": "boolean" },
-    "manifestPath": { "type": "string", "minLength": 1 },
+    "schema": {
+      "const": "ipweb.teacher.normalization-validation.v1"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "manifestPath": {
+      "type": "string",
+      "minLength": 1
+    },
     "checks": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "passed", "expected", "actual"],
+        "required": [
+          "name",
+          "passed",
+          "expected",
+          "actual"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "passed": { "type": "boolean" },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
           "expected": {},
           "actual": {}
         },
         "additionalProperties": false
       }
+    },
+    "sourcePath": {
+      "type": "string"
+    },
+    "sourceSheet": {
+      "type": "string"
+    },
+    "configSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceRowMapping": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "contiguous",
+            "explicit"
+          ]
+        },
+        "outputStartRow": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceStartRow": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "outputRow",
+              "sourceRows"
+            ],
+            "properties": {
+              "outputRow": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sourceRows": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "columnMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "outputColumn",
+          "outputHeader",
+          "sourceColumn",
+          "sourceHeader"
+        ],
+        "properties": {
+          "outputColumn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputHeader": {
+            "type": "string"
+          },
+          "sourceColumn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceHeader": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "isolatedRows": {
+      "type": "array"
     }
   },
   "additionalProperties": false

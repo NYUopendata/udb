@@ -21,6 +21,8 @@ class NormalizedSheet:
     source_data_start_row: int
     source_data_end_row: int
     applied_data_row_transforms: list[str]
+    source_row_numbers: list[list[int]] | None = None
+    column_mapping: list[int] | None = None
 
 
 @dataclass(frozen=True)
@@ -45,6 +47,7 @@ class NormalizationRule:
     year_type: str = "N/A"
     data_source: str = "N/A"
     year: int | None = None
+    column_mapping: list[int] | None = None
 
 
 @dataclass(frozen=True)

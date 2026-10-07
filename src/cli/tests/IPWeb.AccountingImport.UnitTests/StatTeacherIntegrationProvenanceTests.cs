@@ -1,5 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Cli.Teacher;
@@ -9,6 +12,76 @@ namespace IPWeb.AccountingImport.UnitTests;
 
 public sealed class StatTeacherIntegrationProvenanceTests
 {
+    private static readonly string[] Headers = ["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "科系代號", "系所名稱", "專兼任", "國籍代碼", "國籍", "編制內外", "年齡組", "學歷別", "教師類別", "聘書職級", "性別", "人數"];
+
+    [Theory]
+    [InlineData("schema")]
+    [InlineData("configId")]
+    [InlineData("outputPath")]
+    [InlineData("headers")]
+    [InlineData("columnMapping")]
+    [InlineData("sourceRowMapping")]
+    public void Noncanonical_normalization_manifest_is_rejected_before_lookup(string broken)
+    {
+        var dir = Directory.CreateTempSubdirectory("teacher-normalization-boundary-").FullName;
+        try
+        {
+            var source = Path.Combine(dir, "source.xlsx");
+            var normalized = Path.Combine(dir, "normalized.xlsx");
+            var manifest = Path.Combine(dir, "manifest.json");
+            File.WriteAllText(source, "source");
+            WriteWorkbook(normalized);
+            string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+            File.WriteAllText(manifest, JsonSerializer.Serialize(new
+            {
+                schema = broken == "schema" ? "unknown" : "ipweb.teacher.normalized-sheet.v1",
+                configId = broken == "configId" ? "other" : "stat-teacher-integration-114",
+                sourcePath = source,
+                sourceSha256 = Hash(source),
+                sourceSheet = "工作表1",
+                sourceHeaderRows = new[] { 1 },
+                sourceDataStartRow = 2,
+                sourceDataEndRow = 2,
+                sourceDataChecksum = new string('a', 64),
+                dataChecksum = new string('a', 64),
+                expectedDataChecksum = new string('a', 64),
+                configSha256 = new string('b', 64),
+                outputPath = broken == "outputPath" ? source : normalized,
+                outputSha256 = Hash(normalized),
+                headers = broken == "headers" ? new[] { "錯誤表頭" } : Headers,
+                columnMapping = broken == "columnMapping" ? new[] { 2 } : Enumerable.Range(1, 17).ToArray(),
+                allowedDataRowTransforms = Array.Empty<string>(),
+                appliedDataRowTransforms = Array.Empty<string>(),
+                sourceRowMapping = broken == "sourceRowMapping"
+                    ? new { kind = "unknown", outputStartRow = 2, sourceStartRow = 2, count = 1 }
+                    : new { kind = "contiguous", outputStartRow = 2, sourceStartRow = 2, count = 1 },
+                dataRowCount = 1,
+            }));
+            var lookup = new Lookup();
+            var error = Assert.Throws<AccountingImportException>(() =>
+                new StatTeacherIntegrationReadSourceStage(new(), lookup, lookup)
+                    .Execute(new(normalized, "工作表1", true, "json", manifest, OutputPath: Path.Combine(dir, "out.json"))));
+            Assert.Equal("SourceProvenanceMismatch", Assert.Single(error.Issues).Code);
+            Assert.Equal(0, lookup.Calls);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    private static void WriteWorkbook(string path)
+    {
+        using var doc = SpreadsheetDocument.Create(path, SpreadsheetDocumentType.Workbook);
+        var book = doc.AddWorkbookPart(); book.Workbook = new Workbook();
+        var sheet = book.AddNewPart<WorksheetPart>();
+        var data = new SheetData(); sheet.Worksheet = new Worksheet(data);
+        data.Append(new Row(Headers.Select((value, index) => Text(index + 1, 1, value))) { RowIndex = 1 });
+        data.Append(new Row(Headers.Select((_, index) => Text(index + 1, 2, index == 3 ? "0001" : "x"))) { RowIndex = 2 });
+        book.Workbook.Append(new Sheets(new Sheet { Id = book.GetIdOfPart(sheet), SheetId = 1, Name = "工作表1" }));
+        book.Workbook.Save(); sheet.Worksheet.Save();
+    }
+    private static Cell Text(int column, int row, string value)
+        => new(new InlineString(new Text(value)))
+        { CellReference = $"{(char)('A' + column - 1)}{row}", DataType = CellValues.InlineString };
+
     [Fact]
     public void Existing_output_is_rejected_before_lookup_and_its_bytes_are_unchanged()
     {
@@ -43,7 +116,7 @@ public sealed class StatTeacherIntegrationProvenanceTests
             if (broken == "source") File.Delete(source);
             if (broken == "manifest") File.Delete(manifest);
             var lookup = new Lookup();
-            var error = Assert.Throws<AccountingImportException>(() => new StatTeacherIntegrationReadSourceStage(new(), lookup, lookup).Execute(new(normalized, null, true, "json", manifest)));
+            var error = Assert.Throws<AccountingImportException>(() => new StatTeacherIntegrationReadSourceStage(new(), lookup, lookup).Execute(new(normalized, null, true, "json", manifest, OutputPath: Path.Combine(dir, "out.json"))));
             Assert.Equal(code, Assert.Single(error.Issues).Code); Assert.Equal(0, lookup.Calls);
         }
         finally { Directory.Delete(dir, true); }

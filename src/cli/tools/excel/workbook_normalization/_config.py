@@ -27,6 +27,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         sheet_name = str(mapping.get("sheetName") or "")
         source_headers = mapping.get("sourceHeaders")
         headers = mapping.get("headers")
+        column_mapping = mapping.get("columnMapping")
         stop_before = mapping.get("stopBefore", ["統計說明", "備註", "資料來源"])
 
         if not config_id:
@@ -41,6 +42,13 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
             raise ValueError(f"mapping[{index}] sourceHeaders must be non-empty string arrays")
         if not isinstance(headers, list) or not headers or not all(isinstance(header, str) and header.strip() for header in headers):
             raise ValueError(f"mapping[{index}] requires non-empty string headers")
+        if column_mapping is not None and (
+            not isinstance(column_mapping, list)
+            or len(column_mapping) != len(headers)
+            or any(type(value) is not int or value < 1 for value in column_mapping)
+            or len(set(column_mapping)) != len(column_mapping)
+        ):
+            raise ValueError(f"mapping[{index}] columnMapping must contain one distinct 1-based source column per output header")
         if not isinstance(stop_before, list) or not all(isinstance(value, str) and value.strip() for value in stop_before):
             raise ValueError(f"mapping[{index}] stopBefore must be string array")
 
@@ -85,6 +93,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 year_type,
                 data_source,
                 year,
+                column_mapping,
             )
         )
 

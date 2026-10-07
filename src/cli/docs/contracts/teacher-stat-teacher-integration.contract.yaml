@@ -2,7 +2,7 @@ schema: ipweb.contract.v1
 id: teacher.stat_teacher_integration.import
 kind: cli_import_contract
 metadata:
-  version: 1.0.5
+  version: 1.0.6
   status: approved-for-implementation
   created_date: '2026-10-03'
   changelog_ref: CHANGELOG.md#teacherstat_teacher_integrationimport
@@ -19,7 +19,11 @@ source:
   columns: 17
   headers: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 科系代號, 系所名稱, 專兼任, 國籍代碼, 國籍, 編制內外, 年齡組, 學歷別, 教師類別, 聘書職級, 性別, 人數]
   normalized_headers: same_exact_17
-  normalization: preserve_raw_values_single_flat_header
+  normalization: explicit_identity_17_column_mapping_preserve_raw_values_single_flat_header
+  normalization_config_ref: ../teacher/report-migration/teacher-integration/normalization.json
+  normalized_output: shared_Python_flat_workbook_only
+  normalization_report: source_sheet_header_rows_data_row_range_column_mapping_and_source_row_mapping
+  normalization_integrity: source_config_output_report_SHA256_and_data_checksum
   stop: first_physical_row_all_CellType_Blank
   empty_string_whitespace_formula: not_physical_blank_do_not_skip
   worksheet_reader: report_owned_OpenXML_flat_first_row_no_metadata_stop
@@ -27,7 +31,7 @@ source:
   data_source: ordered_original_full_path_tokens_last_match_HEDB_TVEDB_STAT_STUDB_else_empty
   source_manifest_option: --manifest
   source_manifest_required: true
-  provenance: validate_sourcePath_sourceSha256_outputSha256_before_lookup
+  provenance: validate_manifest_schema_configId_sourceSheet_outputPath_headers_identity_columnMapping_contiguous_sourceRowMapping_sourcePath_sourceSha256_configSha256_reportSha256_outputSha256_dataChecksum_before_lookup
   source_path: fully_qualified_absolute_required_no_relative_authority
   source_unavailable: fail_no_portable_fallback
   original_path_use: manifest_sourcePath_after_hash_verification
@@ -128,15 +132,17 @@ persistence:
   json_output_policy: new_path_only_preflight_reject_existing_file_or_directory_atomic_CreateNew_no_overwrite
   json_row_projection: all_22_SQL_columns_provider_technical_key_and_clock_enrichment_only
   transaction: all_prepared_rows_and_SEQ_RPT_atomic
+  repeat_import: reject_duplicate_unique_key_and_rollback_entire_transaction
+  formal_unique_key: [RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, DEPARTMENT_ID, DEPARTMENT_NAME, NATION_ID, OFFICIAL_POST, AGE, REGULAR, EDUCATION, TEACHER_KIND, CONTRACT_RANK, GENDER]
   bulk: explicit_column_mapping_no_KeepIdentity
   identity:
-    formal_metadata: NOT_VERIFIED
+    formal_metadata: VERIFIED_READONLY_2026_10_07
     offline_overlay: explicit_IDENTITY_assumption_separate_from_ERD
     business_sequence_independent: true
     gaps_after_rollback_allowed: true
 acceptance:
-  formal_reference: NOT_RUN
-  required: [source_checksum, normalized_lexical_parity, all_22_fields, numeric_sums, two_run_no_reset, existing_rows_unchanged, real_failed_bulk_rollback, view_rank_and_school_totals]
+  formal_reference: HEIP_114_PRODUCTION_and_IP_114_PRODUCTION_readonly_snapshot_2026_10_07
+  required: [source_checksum, normalized_lexical_parity, all_22_fields, numeric_sums, repeat_import_duplicate_rejection_and_full_rollback, existing_rows_unchanged, real_failed_bulk_rollback, valid_retry, view_rank_and_school_totals]
   verification_view: OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
   production_database_writes: forbidden
   release_gate: per_sheet_review_and_commit_before_next

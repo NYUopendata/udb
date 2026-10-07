@@ -21,6 +21,7 @@ def write_normalized_artifacts(
     rule: NormalizationRule,
     normalized: NormalizedSheet,
     source_hash_before: str,
+    config_sha256: str,
 ) -> dict:
     data_checksum = checksum_rows(normalized.data_rows)
     source_data_checksum = checksum_rows(normalized.source_data_rows)
@@ -53,6 +54,28 @@ def write_normalized_artifacts(
     )
     success = all(check["passed"] for check in checks)
 
+    source_row_mapping = row_mapping(normalized)
+    column_mapping = [
+        {"outputColumn": output_index + len(normalized.headers) - len(rule.headers), "outputHeader": header,
+         "sourceColumn": source_index,
+         "sourceHeader": rule.source_headers[-1][source_index - 1]
+             if source_index <= len(rule.source_headers[-1]) else ""}
+        for output_index, (header, source_index) in enumerate(
+            zip(normalized.headers[-len(rule.headers):], normalized.column_mapping or []), start=1)
+    ]
+    teacher_profile = profile.config_schema == "ipweb.teacher.normalization-config.v1"
+    report = {
+        "schema": profile.validation_schema,
+        "success": success,
+        "checks": checks,
+        "manifestPath": str(manifest_path),
+    }
+    if teacher_profile:
+        report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
+                      configSha256=config_sha256, sourceRowMapping=source_row_mapping,
+                      columnMappings=column_mapping, isolatedRows=[])
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
     manifest = {
         "schema": profile.manifest_schema,
         "configId": normalized.config_id,
@@ -75,21 +98,17 @@ def write_normalized_artifacts(
         "allowedDataRowTransforms": rule.allowed_data_row_transforms or [],
         "appliedDataRowTransforms": normalized.applied_data_row_transforms,
     }
-
-    report = {
-        "schema": profile.validation_schema,
-        "success": success,
-        "checks": checks,
-        "manifestPath": str(manifest_path),
-    }
-
+    if teacher_profile:
+        manifest.update(configSha256=config_sha256,
+                        validationReportSha256=sha256_file(report_path),
+                        columnMapping=normalized.column_mapping,
+                        sourceRowMapping=source_row_mapping)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if not success:
         raise NormalizationError("ValidationFailed", f"Validation checks failed for sheet '{rule.sheet_name}'.")
 
-    return {
+    item = {
         "id": rule.id,
         "sheetName": rule.sheet_name,
         "outputPath": str(output_xlsx),
@@ -98,6 +117,21 @@ def write_normalized_artifacts(
         "dataRowCount": len(normalized.data_rows),
         "dataChecksum": data_checksum,
     }
+    if teacher_profile:
+        item.update(outputSha256=output_hash, manifestSha256=sha256_file(manifest_path),
+                    validationReportSha256=sha256_file(report_path))
+    return item
+
+
+def row_mapping(normalized: NormalizedSheet) -> dict:
+    source_rows = normalized.source_row_numbers or []
+    if all(rows == [normalized.source_data_start_row + index]
+           for index, rows in enumerate(source_rows)):
+        return {"kind": "contiguous", "outputStartRow": 2,
+                "sourceStartRow": normalized.source_data_start_row, "count": len(source_rows)}
+    return {"kind": "explicit", "rows": [
+        {"outputRow": index + 2, "sourceRows": rows}
+        for index, rows in enumerate(source_rows)]}
 
 
 def validation_checks(

@@ -20,6 +20,7 @@ def normalize_with_rule(
     header_row_count = len(rule.source_headers)
     data_start_index = header_index + header_row_count
     data_rows: list[list[str]] = []
+    source_row_numbers: list[list[int]] = []
     source_start = data_start_index + 1
     source_end = source_start - 1
     allows_paired_result_merge = DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS in set(
@@ -43,6 +44,7 @@ def normalize_with_rule(
                 f"Sheet '{rule.sheet_name}' row {row_index + 1} column count mismatch: expected {len(rule.headers)}, actual {len(row)}.",
             )
         data_rows.append(pad_row(row, len(rule.headers)))
+        source_row_numbers.append([row_index + 1])
         source_end = row_index + 1
 
     if not data_rows:
@@ -57,11 +59,16 @@ def normalize_with_rule(
     source_header_rows = list(range(header_index + 1, header_index + header_row_count + 1))
     headers = list(rule.headers)
     source_rows = [list(row) for row in data_rows]
-    expected_rows = [list(row) for row in source_rows]
-    rows = [list(row) for row in source_rows]
+    column_mapping = rule.column_mapping or list(range(1, len(headers) + 1))
+    if max(column_mapping) > len(source_rows[0]):
+        raise NormalizationError("ColumnMappingOutOfRange", f"Sheet '{rule.sheet_name}' columnMapping exceeds source width.")
+    rows = [[row[index - 1] for index in column_mapping] for row in source_rows]
+    expected_rows = [list(row) for row in rows]
     if DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS in allowed_transforms:
         rows = merge_paired_result_explanation_rows(rows, len(headers), rule.sheet_name)
         expected_rows = rows
+        source_row_numbers = [source_row_numbers[index] + source_row_numbers[index + 1]
+                              for index in range(0, len(source_row_numbers), 2)]
         applied_transforms.append(DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS)
     if skipped_blank_spacer_rows:
         applied_transforms.append(DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS)
@@ -71,7 +78,8 @@ def normalize_with_rule(
         headers = ["年度"] + headers
         expected_rows = [[str(rule.year)] + row for row in expected_rows]
         rows = [[str(rule.year)] + row for row in rows]
-    return NormalizedSheet(rule.id, headers, rows, source_rows, expected_rows, source_header_rows, source_start, source_end, applied_transforms)
+    return NormalizedSheet(rule.id, headers, rows, source_rows, expected_rows, source_header_rows,
+                           source_start, source_end, applied_transforms, source_row_numbers, column_mapping)
 
 
 def find_header_block(matrix: list[list[str]], source_headers: list[list[str]]) -> int:
