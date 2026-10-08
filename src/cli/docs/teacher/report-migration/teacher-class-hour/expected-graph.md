@@ -1,6 +1,6 @@
 # 教4-1 逐人匯入 Expected Graph
 
-狀態：核定行為的設計預期。範圍是 114 技專／高教第三次逐人明細；資料驗收與報表平均另案。來源版本、欄位和交易規則以[本表契約](contract-candidate.md)為準。
+狀態：核定行為的設計預期；此圖在既有實作之後才建立本輪鎖定紀錄，不補稱原先實作前已鎖定。範圍是 114 技專／高教第三次逐人明細；隔離資料驗收屬本輪，報表平均另案。來源版本、欄位和交易規則以[本表契約](contract-candidate.md)為準。
 
 ```text
 核定原件 (.xlsx/.xls)
@@ -24,4 +24,4 @@
 | PrepareWrite → Commit | 查詢參照鍵與批次存在性；預覽不寫庫，寫入在一個交易內拒絕重複批次或完整回滾。TEACHER_KEY 由同交易 SEQ_RPT 配號；BulkCopy 只映射非 identity 的 44 欄，RPT_SEQ 由正式表 IDENTITY(1,1) 產生。 |
 | Commit → ProjectResult | 結果只報告已提交的寫入筆數；失敗不得回傳成功。 |
 
-正式 schema 的 identity、欄型別及索引狀態已有[唯讀 metadata 查證](formal-schema-readonly-check.json)；參照資料與實際寫入未驗，此圖只定義程式邊界。
+正式 schema 的 identity、欄型別及索引狀態已有[唯讀 metadata 查證](formal-schema-readonly-check.json)；本輪須另查正式參照快照並在隔離庫驗收實際寫入；此圖只定義程式邊界。

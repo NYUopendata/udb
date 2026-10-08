@@ -1,6 +1,6 @@
 # 教4-1 逐人明細匯入：已核定契約與來源證據
 
-狀態：`IMPORT_IMPLEMENTED_ACCEPTANCE_DEFERRED`。本輪僅教4-1兩來源的**逐人明細匯入**；報表 view 衍生平均及資料驗收另案。使用者已核定下列來源、欄位、`ACTIVE=N` 與交易政策；正式 schema 唯讀 metadata 已確認 `RPT_SEQ` 為 identity。JSON mapping 為[本表規格](normalization.json)；依[共用遷移 SOP](../../../shared-workbook-normalization/migration-sop.md)執行 Python 前處理、Behavior RED／Expected 與 CLI 實作。來源／目標欄位詳見[欄位盤點](source-target-matrix.md)，案例見[測試案例](test-candidates.md)；[Expected Graph](expected-graph.md)、[Observed Graph](observed-graph.json)、[實作驗證](implementation-verification.md)、[前處理功能紀錄](preprocessing-functional-check.json)、[CLI 隔離功能跑測](cli-functional-smoke.json)及[正式 schema 唯讀查證](formal-schema-readonly-check.json)分別記設計與執行事實。
+狀態：`ISOLATED_ACCEPTANCE_PASS_CLOSEOUT_PENDING`。114 兩來源逐人明細已在正式 schema／參照快照的隔離庫完成 81,682 列驗收；共用 SOP 限定範圍 closeout 待最後複核，歷史 `historical_sequence_gap` 保留。本輪涵蓋教4-1兩來源的**逐人明細匯入與共用 SOP 資料驗收**；報表 view 衍生平均另案。使用者已核定下列來源、欄位、`ACTIVE=N` 與交易政策；正式 schema 唯讀 metadata 已確認 `RPT_SEQ` 為 identity。JSON mapping 為[本表規格](normalization.json)；依[共用遷移 SOP](../../../shared-workbook-normalization/migration-sop.md)執行 Python 前處理、Behavior RED／Expected 與 CLI 實作。來源／目標欄位詳見[欄位盤點](source-target-matrix.md)，案例見[測試案例](test-candidates.md)；[Expected Graph](expected-graph.md)、[Observed Graph](observed-graph.json)、[實作驗證](implementation-verification.md)、[前處理功能紀錄](preprocessing-functional-check.json)、[CLI 隔離功能跑測](cli-functional-smoke.json)及[正式 schema 唯讀查證](formal-schema-readonly-check.json)分別記設計與執行事實。
 
 ## 114 學年度來源版本
 
@@ -23,9 +23,9 @@
 
 技專第三次原件的 30,429 個「資料庫教師識別碼」均非空且互不重複；高教第三次沒有此欄，51,253 筆中有 11 組逐欄完全相同的兩列，均有不同原列號可追溯。高教沒有足以從原件證明唯一教師身分的自然鍵；重複匯入不能預設「年度＋學期＋來源＋教師」。`EXTERNAL_TECH_TEACHER` 的內連結只存在於後續 view，本輪逐人匯入不以該連結篩掉原件列。[教師正式參照快照](../teacher-integration/formal-reference-bootstrap-2026-10-07.json)及隔離庫均無該表資料，連結失配量留待報表工作查證。
 
-既存 ERD 列 `SIRD_TEACHER_STATISTICS` 45 欄、39 欄非空，`ACTIVE NVARCHAR(1) NOT NULL`，但未記 identity 與索引。依使用者要求，以可用本地連線**只讀**正式 `HEIP_114_PRODUCTION` 的 `sys.columns`、`sys.identity_columns`、`sys.indexes`、`sys.key_constraints`，確認 45 欄型別／長度／nullability 與 ERD 相符，`RPT_SEQ int NOT NULL IDENTITY(1,1)`，且該表目前無索引、PK 或 unique constraint；完整欄位 metadata 見[查證紀錄](formal-schema-readonly-check.json)。未查表資料或寫正式庫；隔離庫仍無此目標表。舊 `FrmSirdTeacherStatistics.Execute` 對每列寫 `ACTIVE = Public.YN.N.ToString()`，與核定的 `ACTIVE=N` 相符，不代表發布。舊 bulk 以 `TransactionScopeOption.Suppress` 執行；新 CLI 必須另以單一交易實現核定的批次拒絕與回滾。
+既存 ERD 列 `SIRD_TEACHER_STATISTICS` 45 欄、39 欄非空，`ACTIVE NVARCHAR(1) NOT NULL`，但未記 identity 與索引。依使用者要求，以可用本地連線**只讀**正式 `HEIP_114_PRODUCTION` 的 `sys.columns`、`sys.identity_columns`、`sys.indexes`、`sys.key_constraints`，確認 45 欄型別／長度／nullability 與 ERD 相符，`RPT_SEQ int NOT NULL IDENTITY(1,1)`，且該表目前無索引、PK 或 unique constraint；完整欄位 metadata 見[查證紀錄](formal-schema-readonly-check.json)。未查正式表資料或寫正式庫。初次正式 schema 唯讀查證時，隔離庫尚無此目標表；本輪後續已依 metadata 建立隔離表，並完成 81,682 列原件驗收，詳見[驗收紀錄](acceptance-evidence.md)。舊 `FrmSirdTeacherStatistics.Execute` 對每列寫 `ACTIVE = Public.YN.N.ToString()`，與核定的 `ACTIVE=N` 相符，不代表發布。舊 bulk 以 `TransactionScopeOption.Suppress` 執行；新 CLI 必須另以單一交易實現核定的批次拒絕與回滾。
 
-**RPT_SEQ 與 BulkCopy**：舊 DataTable 的 `RPT_SEQ` 設 `AutoIncrement=true`，每批在記憶體由預設 0 起；正式表其實是 `IDENTITY(1,1)`。新 CLI 的 BulkCopy 僅映射其餘 44 欄、不啟用 `KeepIdentity`，交由資料庫產生 `RPT_SEQ`；`TEACHER_KEY` 仍在同一交易由 `SEQ_RPT` 配號。新 CLI 不把 `SEQ_RPT` 鍵轉成 `RPT_SEQ`。[Microsoft.Data.SqlClient 文件](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlclient.sqlbulkcopyoptions?view=sqlclient-dotnet-core-7.0)明示未指定 `KeepIdentity` 時由目的表配置 identity。此處僅做 schema metadata 查證與隔離程式／SQL 行為驗證，不做正式資料匯入或資料驗收。
+**RPT_SEQ 與 BulkCopy**：舊 DataTable 的 `RPT_SEQ` 設 `AutoIncrement=true`，每批在記憶體由預設 0 起；正式表其實是 `IDENTITY(1,1)`。新 CLI 的 BulkCopy 僅映射其餘 44 欄、不啟用 `KeepIdentity`，交由資料庫產生 `RPT_SEQ`；`TEACHER_KEY` 仍在同一交易由 `SEQ_RPT` 配號。新 CLI 不把 `SEQ_RPT` 鍵轉成 `RPT_SEQ`。[Microsoft.Data.SqlClient 文件](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlclient.sqlbulkcopyoptions?view=sqlclient-dotnet-core-7.0)明示未指定 `KeepIdentity` 時由目的表配置 identity。正式 schema 僅以唯讀 metadata 查證；本輪另在隔離庫驗收資料寫入，不寫正式庫。
 
 ## 已核定逐人匯入政策
 
@@ -34,4 +34,4 @@
 
 高教 XLS 由共用 Python 執行可追溯轉檔，manifest 記原檔、轉檔工具與版本、中間檔路徑與雜湊、輸出雜湊及原列號；轉檔只處理結構，不補業務值。CLI 只讀正規化產物並驗證 manifest，以核定 config ID 和固定表頭區分兩來源。
 
-本輪只做必要 build／unit／功能行為驗證；逐人資料驗收、報表 view 衍生平均及正式資料驗收另案。`inventory.json` 的 profile 原為 `CANDIDATE_NOT_APPROVED`，本批來源已核定，不據此宣稱完整 migration 完成。
+本輪依共用 SOP 對兩來源逐人資料做原件獨立 oracle、平面產物、CLI JSON 與隔離庫逐列逐欄驗收；報表 view 衍生平均、正式資料寫入及正式資料驗收另案。`inventory.json` 的 profile 原為 `CANDIDATE_NOT_APPROVED`，本批來源已核定，不據此宣稱完整 migration 完成。

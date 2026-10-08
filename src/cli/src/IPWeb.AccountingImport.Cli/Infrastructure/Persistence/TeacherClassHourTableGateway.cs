@@ -9,8 +9,9 @@ public sealed class TeacherClassHourTableGateway : ITeacherClassHourTableGateway
 {
     public const string BatchExistsSql = """
         SELECT TOP (1) 1
-        FROM dbo.SIRD_TEACHER_STATISTICS WITH (TABLOCKX, HOLDLOCK)
-        WHERE RPT_MST_KEY = @ReportMasterKey AND DATA_SOURCE = @DataSource
+        FROM dbo.SIRD_TEACHER_STATISTICS AS detail WITH (TABLOCKX, HOLDLOCK)
+        JOIN dbo.SYS_RPT_MST AS master ON master.RPT_MST_KEY = detail.RPT_MST_KEY
+        WHERE master.[YEAR] = @Year AND master.SEMESTER = @Semester AND detail.DATA_SOURCE = @DataSource
         """;
 
     private static readonly string[] ColumnNames = [
@@ -24,8 +25,8 @@ public sealed class TeacherClassHourTableGateway : ITeacherClassHourTableGateway
         "HAVE_DATA", "ACTIVE", "TRX_DATE", "TRX_USER_KEY", "TRX_USER_SERIAL_KEY"];
     private static readonly HashSet<string> NullableColumns = ["HOST_HIRES_ID", "HOST_HIRES", "GATHERS_HIRES_ID", "GATHERS_HIRES", "HIGHEST_BACKGROUND", "HIGHEST_DEPARTMENT"];
 
-    public bool BatchExists(IAccountingDbContext context, string reportMasterKey, string dataSource)
-        => context.Connection.ExecuteScalar<int?>(BatchExistsSql, new { ReportMasterKey = reportMasterKey, DataSource = dataSource }, context.Transaction) is not null;
+    public bool BatchExists(IAccountingDbContext context, string year, string semester, string dataSource)
+        => context.Connection.ExecuteScalar<int?>(BatchExistsSql, new { Year = year, Semester = semester, DataSource = dataSource }, context.Transaction) is not null;
 
     public void Insert(IAccountingDbContext context, IReadOnlyList<TeacherClassHourTargetRow> rows, string[] keys, string trxDate)
     {

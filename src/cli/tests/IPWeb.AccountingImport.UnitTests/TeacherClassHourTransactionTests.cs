@@ -8,10 +8,21 @@ namespace IPWeb.AccountingImport.UnitTests;
 public sealed class TeacherClassHourTransactionTests
 {
     [Fact]
+    public void Duplicate_guard_matches_prior_report_master_period_even_if_its_key_is_inactive()
+    {
+        var sql = TeacherClassHourTableGateway.BatchExistsSql;
+        Assert.Contains("JOIN dbo.SYS_RPT_MST", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("[YEAR] = @Year", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("SEMESTER = @Semester", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("ACTIVE", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("TABLOCKX, HOLDLOCK", sql, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void Existing_year_semester_source_batch_is_rejected_before_sequence_or_insert()
     {
         var fixture = new Fixture();
-        fixture.Table.BatchExists(fixture.Context, "RPT-114-1", "TVEDB").Returns(true);
+        fixture.Table.BatchExists(fixture.Context, "114", "1", "TVEDB").Returns(true);
         Assert.Throws<InvalidDataException>(() => fixture.Writer.Commit(fixture.Plan));
         fixture.Sequence.DidNotReceiveWithAnyArgs().GetsysKey(default!, default!, default);
         fixture.Table.DidNotReceiveWithAnyArgs().Insert(default!, default!, default!, default!);
@@ -39,7 +50,7 @@ public sealed class TeacherClassHourTransactionTests
         Assert.Equal(1, fixture.Writer.Commit(fixture.Plan));
         Received.InOrder(() =>
         {
-            fixture.Table.BatchExists(fixture.Context, "RPT-114-1", "TVEDB");
+            fixture.Table.BatchExists(fixture.Context, "114", "1", "TVEDB");
             fixture.Sequence.GetsysKey(fixture.Context, "SEQ_RPT", 1);
             fixture.Table.Insert(fixture.Context, Arg.Any<IReadOnlyList<TeacherClassHourTargetRow>>(), Arg.Any<string[]>(), Arg.Any<string>());
             fixture.Context.Commit();

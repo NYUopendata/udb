@@ -5,7 +5,7 @@ namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
 public interface ITeacherClassHourTableGateway
 {
-    bool BatchExists(IAccountingDbContext context, string reportMasterKey, string dataSource);
+    bool BatchExists(IAccountingDbContext context, string year, string semester, string dataSource);
     void Insert(IAccountingDbContext context, IReadOnlyList<TeacherClassHourTargetRow> rows, string[] keys, string trxDate);
 }
 
@@ -27,7 +27,7 @@ public sealed class SqlTeacherClassHourPersistence(
                 || r.Year != plan.Year || r.Semester != plan.Semester || r.Columns?.Count != 45))
             throw new InvalidDataException("Class hour write plan contains incomplete or mixed target rows.");
         using var context = factory.Create();
-        if (table.BatchExists(context, reportKey, plan.DataSource))
+        if (table.BatchExists(context, plan.Year, plan.Semester, plan.DataSource))
             throw new InvalidDataException("This class hour year, semester and source batch already exists.");
         var keys = sequence.GetsysKey(context, "SEQ_RPT", plan.Rows.Count);
         if (keys.Length != plan.Rows.Count) throw new InvalidOperationException("SEQ_RPT returned an unexpected key count.");

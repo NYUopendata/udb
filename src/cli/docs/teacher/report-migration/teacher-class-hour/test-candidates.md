@@ -1,6 +1,6 @@
 # 教4-1 逐人明細匯入測試案例
 
-範圍：114 學年度技專／高教第三次原件，`SIRD_TEACHER_STATISTICS` 逐人匯入；`ACTIVE=N`。本輪只執行必要 build、unit 與功能行為驗證。原件對帳、隔離資料庫數值驗收、正式資料驗收及報表 view 平均均不在本輪。
+範圍：114 學年度技專／高教第三次原件，`SIRD_TEACHER_STATISTICS` 逐人匯入；`ACTIVE=N`。本輪續做原件獨立 oracle、平面／manifest／CLI JSON 逐列逐欄對帳、隔離庫首匯及重匯／回滾重試；正式資料寫入與報表 view 平均不在本輪。
 
 | ID | 案例與預期 | 依據 | 分類 |
 | --- | --- | --- | --- |
@@ -17,6 +17,6 @@
 | CH-11 | JSON 預覽不寫 DB；失敗 rollback，不吞例外；七階段狀態有可檢驗的資料流 | SOP 七階段及交易要求；已核定批次政策；legacy bulk 抑制交易僅作反例證據 | unit／功能行為驗證 |
 | CH-12 | 正式表 `RPT_SEQ IDENTITY(1,1)` 由 DB 配號；BulkCopy DataTable／mapping 僅含其餘 44 欄，未啟用 `KeepIdentity`；`TEACHER_KEY` 仍取同交易 `SEQ_RPT` | [正式 schema 唯讀 metadata](formal-schema-readonly-check.json)；[SqlBulkCopyOptions 官方說明](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlclient.sqlbulkcopyoptions?view=sqlclient-dotnet-core-7.0)；已核定序號行為 | unit／SQL 行為驗證 |
 
-下列案例屬**後續資料驗收**，本輪不執行：從兩原件獨立取得逐列逐欄預期值並與平面產物、CLI JSON、隔離庫結果對帳；保留既存資料的兩次匯入、資料庫失敗回滾／重試；正式 schema／參照快照與正式庫結果核對。報表 view 五職級平均屬另一工作範圍。
+下列案例屬**本輪資料驗收**：從兩原件獨立取得逐列逐欄預期值並與平面產物、CLI JSON、隔離庫結果對帳；保留既存資料的兩次匯入、資料庫失敗回滾／重試；正式 schema／參照快照與隔離庫結果核對；不查正式表資料。報表 view 五職級平均屬另一工作範圍。
 
 Behavior RED 證據須依 SOP 留編譯成功、測試 discovery、完整 stdout／stderr、實際測試 process exit、逐 test TRX 與 source SHA；審核通過後才填充實作。案例表是預期清單，非執行結果。

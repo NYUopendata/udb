@@ -1,0 +1,11 @@
+--- TeacherClassHourPipeline.cs@16b3baf1d
++++ TeacherClassHourPipeline.cs@remediation-stub
+@@ -224,7 +224,7 @@
+             result.Add(new TeacherClassHourTargetRow(row.OriginalRowNumber, row.Year, semester,
+                 kind == TeacherClassHourSourceKind.Tvedb ? "TVEDB" : "HEDB", row.UniversityId.PadLeft(4, '0'), row.Name, hours,
+                 kind == TeacherClassHourSourceKind.Tvedb ? row.ExternalTeacherId ?? "N" : "N",
+-                kind == TeacherClassHourSourceKind.Hedb ? row.AppointmentStatus ?? "-" : "-", "N", Source: row));
++                kind == TeacherClassHourSourceKind.Hedb ? row.AppointmentStatus ?? "-" : "-", "Y", Source: row));
+         }
+         return result;
+     }

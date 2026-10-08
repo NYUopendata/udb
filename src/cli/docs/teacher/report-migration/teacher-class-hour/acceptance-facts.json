@@ -1,0 +1,461 @@
+{
+  "schema": "ipweb.teacher.class-hour.acceptance-facts.v1",
+  "capturedUtc": "2026-10-08T00:56:04.347158+00:00",
+  "scope": "114 TVEDB 教4-1 and HEDB 教1 original teacher rows",
+  "historicalSopStatus": "historical_sequence_gap remains; prospective gate approved by /root",
+  "prospectiveLockSha256": "1894006e6d1e3af477f0478c217a377e70d42a2d4f37a10324773492e84c1b8f",
+  "freshObservedSha256": "3f4fd96e99867d85c4d0610845a0d270512f240629bfda3f6e27d65d99f0ae5b",
+  "sourceToFlat": {
+    "tvedb": {
+      "sourceKind": "tvedb",
+      "sourceSha256": "c5d49c4dc9ffeba7b7b81780bff2454b4f3635338ef532433a20480697300b53",
+      "flatSha256": "86870966885758ec132412f19cab33d68b7a114e3a0583651e68083af79f0abb",
+      "manifestSha256": "b520b77ec22cca76333181966980fdfb4dae729d1aa975803ecfcef5dc24cd33",
+      "originalFirstRow": 2,
+      "originalLastRow": 30430,
+      "columns": 20,
+      "rows": 30429,
+      "comparedCells": 608580,
+      "mismatchCount": 0,
+      "rawRowDigest": "0dd215ac3749aa2ad171cffa9f905d8b2004a19744f843282e2677dfcce0f4c7",
+      "flatRowDigest": "0dd215ac3749aa2ad171cffa9f905d8b2004a19744f843282e2677dfcce0f4c7",
+      "classHourSum": "235120.23",
+      "zeroHourRows": 369,
+      "duplicateValueRows": 0,
+      "conversionSha256": null,
+      "parser": "openpyxl 3.1.5 direct XLSX"
+    },
+    "hedb": {
+      "sourceKind": "hedb",
+      "sourceSha256": "2e29dc732ae903d5cce1d2cca4d2a803c6a71a95ba6ddc607734e31ed9453dad",
+      "flatSha256": "1d50b5855d8652fa47a36bd93f8598c917536adb250f6d9a0bc28c8ccdd025e1",
+      "manifestSha256": "b688109ec5f711d410bdfac943142ca6e7c0c8da77b815e4240b8e1690df9482",
+      "originalFirstRow": 4,
+      "originalLastRow": 51256,
+      "columns": 21,
+      "rows": 51253,
+      "comparedCells": 1076313,
+      "mismatchCount": 0,
+      "rawRowDigest": "464acec3019ed0b29843a115603ed582798bb4a0e616c9ab8b93578f5bbfaa22",
+      "flatRowDigest": "464acec3019ed0b29843a115603ed582798bb4a0e616c9ab8b93578f5bbfaa22",
+      "classHourSum": "295893.88",
+      "zeroHourRows": 2419,
+      "duplicateValueRows": 11,
+      "conversionSha256": "9264338300bb469fbe91d7cb78a0ba3192d52d15d93dcc104cbadd14706c7bf1",
+      "parser": "xlrd 2.0.2 direct BIFF XLS"
+    }
+  },
+  "sourceToJson": {
+    "tvedb": {
+      "sourceKind": "tvedb",
+      "sourceSha256": "c5d49c4dc9ffeba7b7b81780bff2454b4f3635338ef532433a20480697300b53",
+      "previewSha256": "91e72ed7307ee3620c4e25235e798c1d3ef4bbb954f613a6b533425ea9d040d1",
+      "rows": 30429,
+      "targetColumns": 45,
+      "comparedCells": 1521450,
+      "mismatchCount": 0,
+      "expectedTargetDigest": "255b05fe23cec181f47d702ea63780184ebaccb3b0fb16e77630983b8a2f2d31",
+      "jsonTargetDigest": "255b05fe23cec181f47d702ea63780184ebaccb3b0fb16e77630983b8a2f2d31",
+      "referenceSchools": 168,
+      "activeReportMasterMatches": 1,
+      "excludedDynamicCells": [
+        "RPT_SEQ",
+        "TEACHER_KEY",
+        "TRX_DATE"
+      ],
+      "oracleMethod": "Direct raw workbook parser plus independently coded contract projection; no normalization mapping/code imported."
+    },
+    "hedb": {
+      "sourceKind": "hedb",
+      "sourceSha256": "2e29dc732ae903d5cce1d2cca4d2a803c6a71a95ba6ddc607734e31ed9453dad",
+      "previewSha256": "93275b0d6495fe3f7987b136e720751be7d5234ced1f0c6c1abbc99065508d4b",
+      "rows": 51253,
+      "targetColumns": 45,
+      "comparedCells": 2562650,
+      "mismatchCount": 0,
+      "expectedTargetDigest": "6ab60ac474a5954fc48826b96f0088bc8666e5e71b3bed5306e7ada7f8b901a2",
+      "jsonTargetDigest": "6ab60ac474a5954fc48826b96f0088bc8666e5e71b3bed5306e7ada7f8b901a2",
+      "referenceSchools": 168,
+      "activeReportMasterMatches": 1,
+      "excludedDynamicCells": [
+        "RPT_SEQ",
+        "TEACHER_KEY",
+        "TRX_DATE"
+      ],
+      "oracleMethod": "Direct raw workbook parser plus independently coded contract projection; no normalization mapping/code imported."
+    }
+  },
+  "isolatedBootstrap": {
+    "schema": "ipweb.teacher.class-hour.isolated-bootstrap.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "endpoint": "127.0.0.1:14349",
+    "referenceSource": "IPWEB_TEACHER_REAL_20261007",
+    "formalReferenceSnapshot": "formal-reference-bootstrap-2026-10-07.json",
+    "formalTargetSchemaSha256": "0f35894bf3b89936c5b677bc21a356d797f8480d10477e68d1feb00a33d00fa6",
+    "targetColumns": 45,
+    "targetIdentity": "RPT_SEQ IDENTITY(1,1)",
+    "targetIndexes": 0,
+    "targetRowsBeforeImport": 0,
+    "references": [
+      {
+        "table": "SYS_B_UNIVERSITY",
+        "sourceRows": 206,
+        "isolatedRows": 206,
+        "rowsSha256": "006ab306a5748165516166fca35b095f430844a2e92b67264f6673aae15dfe02"
+      },
+      {
+        "table": "SYS_RPT_MST",
+        "sourceRows": 46,
+        "isolatedRows": 46,
+        "rowsSha256": "9f9c6374c0db7372fc8d3dea2333c7a7b66f9d9897b4c5a1f0a874b37d88e1c1"
+      },
+      {
+        "table": "SYS_SEQ",
+        "sourceRows": 1,
+        "isolatedRows": 1,
+        "rowsSha256": "7c0cfa43095d66216b7121a62b07dcd995edfd88c7396c0148808b3c2bf84fb3"
+      }
+    ],
+    "overlayLimit": "Reference values copied from verified 2026-10-07 formal snapshot; SELECT INTO does not preserve its reference indexes or constraints. Target columns/identity/nullability/types match current formal metadata; target has no formal indexes or constraints.",
+    "productionAccess": "none by this script",
+    "productionWrites": 0
+  },
+  "cliReceipts": {
+    "tvedb": {
+      "json": {
+        "success": true,
+        "sourceRowCount": 30429,
+        "writtenRowCount": 0,
+        "target": "json"
+      },
+      "sql-first": {
+        "success": true,
+        "sourceRowCount": 30429,
+        "writtenRowCount": 30429,
+        "target": "mssql"
+      }
+    },
+    "hedb": {
+      "json": {
+        "success": true,
+        "sourceRowCount": 51253,
+        "writtenRowCount": 0,
+        "target": "json"
+      },
+      "sql-first": {
+        "success": true,
+        "sourceRowCount": 51253,
+        "writtenRowCount": 51253,
+        "target": "mssql"
+      }
+    }
+  },
+  "jsonNoDatabaseWrite": {
+    "targetRowsBeforeAndAfter": 0,
+    "sequenceBeforeAndAfter": 0
+  },
+  "isolatedSql": {
+    "schema": "ipweb.teacher.class-hour.isolated-sql-parity.v1",
+    "catalog": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "counts": {
+      "TVEDB": 30429,
+      "HEDB": 51253
+    },
+    "total": 81682,
+    "staticComparedCells": 3430644,
+    "mismatchCount": 0,
+    "identityFirst": 1,
+    "identityLast": 81682,
+    "identityGapCount": 0,
+    "teacherKeySequenceValue": 81682,
+    "teacherKeysMatchIdentityOrdinal": true,
+    "trxDateFormatsValid": true,
+    "trxDateDistinctPerSource": {
+      "TVEDB": 1,
+      "HEDB": 1
+    },
+    "expectedStaticDigest": "5873e9e3efea06158fa7cd849b5f116faeffd2634636ea37a93946702cdf5558",
+    "actualStaticDigest": "5873e9e3efea06158fa7cd849b5f116faeffd2634636ea37a93946702cdf5558",
+    "databaseScope": "isolated local copy; no production writes"
+  },
+  "duplicateReplay": {
+    "schema": "ipweb.teacher.class-hour.duplicate-replay.v1",
+    "before": {
+      "rows": 81682,
+      "columnCount": 45,
+      "allRowsSha256": "21436c77de94b929035fd86cb5bdf73549c80c59f4f23d1a3c87f5d8f9b58fe6",
+      "sequence": 81682
+    },
+    "attempts": [
+      {
+        "source": "tvedb",
+        "exit": 2,
+        "errorCode": "TeacherClassHourImportFailed",
+        "reason": "existing batch",
+        "previousRowsAndSequenceUnchanged": true
+      },
+      {
+        "source": "hedb",
+        "exit": 2,
+        "errorCode": "TeacherClassHourImportFailed",
+        "reason": "existing batch",
+        "previousRowsAndSequenceUnchanged": true
+      }
+    ],
+    "after": {
+      "rows": 81682,
+      "columnCount": 45,
+      "allRowsSha256": "21436c77de94b929035fd86cb5bdf73549c80c59f4f23d1a3c87f5d8f9b58fe6",
+      "sequence": 81682
+    },
+    "resetBetweenAttempts": false
+  },
+  "rollbackBootstrap": {
+    "schema": "ipweb.teacher.class-hour.isolated-bootstrap.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_ROLLBACK_20261008",
+    "endpoint": "127.0.0.1:14349",
+    "referenceSource": "IPWEB_TEACHER_REAL_20261007",
+    "formalReferenceSnapshot": "formal-reference-bootstrap-2026-10-07.json",
+    "formalTargetSchemaSha256": "0f35894bf3b89936c5b677bc21a356d797f8480d10477e68d1feb00a33d00fa6",
+    "targetColumns": 45,
+    "targetIdentity": "RPT_SEQ IDENTITY(1,1)",
+    "targetIndexes": 0,
+    "targetRowsBeforeImport": 0,
+    "references": [
+      {
+        "table": "SYS_B_UNIVERSITY",
+        "sourceRows": 206,
+        "isolatedRows": 206,
+        "rowsSha256": "006ab306a5748165516166fca35b095f430844a2e92b67264f6673aae15dfe02"
+      },
+      {
+        "table": "SYS_RPT_MST",
+        "sourceRows": 46,
+        "isolatedRows": 46,
+        "rowsSha256": "9f9c6374c0db7372fc8d3dea2333c7a7b66f9d9897b4c5a1f0a874b37d88e1c1"
+      },
+      {
+        "table": "SYS_SEQ",
+        "sourceRows": 1,
+        "isolatedRows": 1,
+        "rowsSha256": "7c0cfa43095d66216b7121a62b07dcd995edfd88c7396c0148808b3c2bf84fb3"
+      }
+    ],
+    "overlayLimit": "Reference values copied from verified 2026-10-07 formal snapshot; SELECT INTO does not preserve its reference indexes or constraints. Target columns/identity/nullability/types match current formal metadata; target has no formal indexes or constraints.",
+    "productionAccess": "none by this script",
+    "productionWrites": 0
+  },
+  "rollbackRetry": {
+    "schema": "ipweb.teacher.class-hour.rollback-retry.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_ROLLBACK_20261008",
+    "injection": "real SQL CHECK(CLASS_HOUR<=20), first source value >20 at original row 51; SqlBulkCopy checks constraints",
+    "baseline": {
+      "rows": 1,
+      "rowSha256": "57c3118ebf4e9fdeb9aea2a6c9407414499d4c875bc6d57909f9c3ed53eb70c6",
+      "sequence": 0
+    },
+    "failureExit": 2,
+    "failureCode": "TeacherClassHourImportFailed",
+    "failureReason": "injected SQL CHECK constraint",
+    "afterFailure": {
+      "rows": 1,
+      "rowSha256": "57c3118ebf4e9fdeb9aea2a6c9407414499d4c875bc6d57909f9c3ed53eb70c6",
+      "sequence": 0
+    },
+    "retryExit": 0,
+    "retryWrittenRows": 30429,
+    "afterRetry": {
+      "rows": 30430,
+      "rowSha256": "c1babf9e3b9f1c140d0ed5a2a7f8989a03fee4e3502126a02d20147f6d975125",
+      "sequence": 30429
+    },
+    "sentinelUnchanged": true,
+    "retryStaticMismatchCount": 0,
+    "retryStaticComparedCells": 1278018,
+    "retryTeacherKeysSequential": true,
+    "retryIdentityLast": 30480,
+    "retryIdentityInternalGaps": 0,
+    "identityGapPolicy": "Database identity values consumed by failed transaction need not be restored.",
+    "resetBetweenFailureAndRetry": false,
+    "productionWrites": 0
+  },
+  "oracleScriptsSha256": {
+    "bootstrap_isolated.py": "23f0812f4dcda8f78113f71a3453cff3ca752e3ea0fde9d2f3ebad6fe789f9a6",
+    "replay_transactions.py": "36df0fb3f5819ba0fb9c84c3705e1100fb057655b8593ffd2ccad6e7733f38c0",
+    "verify_json.py": "c94bc4337eb9f383e12e11bd41d08667292320d99a2df540f1e545c9fa9a3043",
+    "verify_key_switch.py": "183cf606c41c7a0ade903aadcd632ab6a88a49f2f30b3366946539b8e48368e2",
+    "verify_raw_flat.py": "42290da26d30c1f68cfcffd6c659d3a1e92c037b079b77077147779574def060",
+    "verify_rollback_retry.py": "3c1344965628e07d0526065afca41fa5b9bfe6ce69225c1bf9807ad4b7e2d0ba",
+    "verify_sql.py": "2a691ea274904798f6fc857716079f6b5652f9b028774c84546aa93fbc9f2dd6"
+  },
+  "runtimeArtifacts": {
+    "cliJsonPreview": "src/cli/.local/teacher-class-hour-acceptance-20261008/{tvedb,hedb}-preview.json",
+    "sourceOriginals": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/{技專,高教}/第三次",
+    "largePreviewCommitStatus": "local_only_not_committed_due_to_source_row_data"
+  },
+  "formalScope": {
+    "targetSchema": "metadata-only read from HEIP_114_PRODUCTION on 2026-10-08",
+    "referenceSnapshot": "verified 2026-10-07 HEIP_114_PRODUCTION snapshot, copied into isolated DB",
+    "productionWrites": 0,
+    "productionDataAcceptance": "NOT_RUN"
+  },
+  "exclusions": [
+    "report view-derived averages",
+    "other report/year/version",
+    "production data writes"
+  ],
+  "isolatedPostReplaySchemaCheck": {
+    "schema": "ipweb.teacher.class-hour.isolated-bootstrap.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "endpoint": "127.0.0.1:14349",
+    "referenceSource": "IPWEB_TEACHER_REAL_20261007",
+    "formalReferenceSnapshot": "formal-reference-bootstrap-2026-10-07.json",
+    "formalTargetSchemaSha256": "0f35894bf3b89936c5b677bc21a356d797f8480d10477e68d1feb00a33d00fa6",
+    "targetColumns": 45,
+    "targetIdentity": "RPT_SEQ IDENTITY(1,1)",
+    "targetIndexes": 0,
+    "targetRowsAtCheck": 81682,
+    "references": [
+      {
+        "table": "SYS_B_UNIVERSITY",
+        "sourceRows": 206,
+        "isolatedRows": 206,
+        "sourceRowsSha256": "006ab306a5748165516166fca35b095f430844a2e92b67264f6673aae15dfe02",
+        "isolatedRowsSha256": "006ab306a5748165516166fca35b095f430844a2e92b67264f6673aae15dfe02"
+      },
+      {
+        "table": "SYS_RPT_MST",
+        "sourceRows": 46,
+        "isolatedRows": 46,
+        "sourceRowsSha256": "9f9c6374c0db7372fc8d3dea2333c7a7b66f9d9897b4c5a1f0a874b37d88e1c1",
+        "isolatedRowsSha256": "9f9c6374c0db7372fc8d3dea2333c7a7b66f9d9897b4c5a1f0a874b37d88e1c1"
+      },
+      {
+        "table": "SYS_SEQ",
+        "sourceRows": 1,
+        "isolatedRows": 1,
+        "sourceRowsSha256": "7c0cfa43095d66216b7121a62b07dcd995edfd88c7396c0148808b3c2bf84fb3",
+        "isolatedRowsSha256": "9ab305832f88cd1eaa917877302af377542428bc5bf1dbb24a576be89c07da5e"
+      }
+    ],
+    "overlayLimit": "Reference values copied from verified 2026-10-07 formal snapshot; SELECT INTO does not preserve its reference indexes or constraints. Target columns/identity/nullability/types match current formal metadata; target has no formal indexes or constraints.",
+    "productionAccess": "none by this script",
+    "productionWrites": 0
+  },
+  "rollbackPostRetrySchemaCheck": {
+    "schema": "ipweb.teacher.class-hour.isolated-bootstrap.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_ROLLBACK_20261008",
+    "endpoint": "127.0.0.1:14349",
+    "referenceSource": "IPWEB_TEACHER_REAL_20261007",
+    "formalReferenceSnapshot": "formal-reference-bootstrap-2026-10-07.json",
+    "formalTargetSchemaSha256": "0f35894bf3b89936c5b677bc21a356d797f8480d10477e68d1feb00a33d00fa6",
+    "targetColumns": 45,
+    "targetIdentity": "RPT_SEQ IDENTITY(1,1)",
+    "targetIndexes": 0,
+    "targetRowsAtCheck": 30430,
+    "references": [
+      {
+        "table": "SYS_B_UNIVERSITY",
+        "sourceRows": 206,
+        "isolatedRows": 206,
+        "sourceRowsSha256": "006ab306a5748165516166fca35b095f430844a2e92b67264f6673aae15dfe02",
+        "isolatedRowsSha256": "006ab306a5748165516166fca35b095f430844a2e92b67264f6673aae15dfe02"
+      },
+      {
+        "table": "SYS_RPT_MST",
+        "sourceRows": 46,
+        "isolatedRows": 46,
+        "sourceRowsSha256": "9f9c6374c0db7372fc8d3dea2333c7a7b66f9d9897b4c5a1f0a874b37d88e1c1",
+        "isolatedRowsSha256": "9f9c6374c0db7372fc8d3dea2333c7a7b66f9d9897b4c5a1f0a874b37d88e1c1"
+      },
+      {
+        "table": "SYS_SEQ",
+        "sourceRows": 1,
+        "isolatedRows": 1,
+        "sourceRowsSha256": "7c0cfa43095d66216b7121a62b07dcd995edfd88c7396c0148808b3c2bf84fb3",
+        "isolatedRowsSha256": "6ca17769b32ebf7846631032c5d09220d79750d871a5376a1704ff09db2fd414"
+      }
+    ],
+    "overlayLimit": "Reference values copied from verified 2026-10-07 formal snapshot; SELECT INTO does not preserve its reference indexes or constraints. Target columns/identity/nullability/types match current formal metadata; target has no formal indexes or constraints.",
+    "productionAccess": "none by this script",
+    "productionWrites": 0
+  },
+  "keySwitchReplay": {
+    "schema": "ipweb.teacher.class-hour.key-switch-replay.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "oldKeyGuardMatches": 0,
+    "periodGuardMatches": 30429,
+    "inactiveOldMasterIncluded": true,
+    "cliExit": 2,
+    "cliErrorCode": "TeacherClassHourImportFailed",
+    "targetAndSequenceBefore": {
+      "rows": 81682,
+      "columnCount": 45,
+      "allRowsSha256": "21436c77de94b929035fd86cb5bdf73549c80c59f4f23d1a3c87f5d8f9b58fe6",
+      "sequence": 81682
+    },
+    "targetAndSequenceAfter": {
+      "rows": 81682,
+      "columnCount": 45,
+      "allRowsSha256": "21436c77de94b929035fd86cb5bdf73549c80c59f4f23d1a3c87f5d8f9b58fe6",
+      "sequence": 81682
+    },
+    "rotatedReferenceRestored": true,
+    "productionWrites": 0
+  },
+  "keySwitchRedGreenSha256": "193790bead8ba68e7162cf9c396a6fff07181f4720df80ca77bab0b7aa392509",
+  "remediationEvidenceSha256": "37583acd26dc6162690f6a5a523949a5c4a40dc457249778b64c24156f5fb5d4",
+  "summaryArchive": {
+    "path": "evidence/acceptance-run-summaries.tar.gz",
+    "sha256": "77a135ed0eefa359d9fe38d10734c43949824403c84a15e62185532adb5ffc95",
+    "members": {
+      "oracle-tvedb.json": "49f2406631d637fd5a74a9ab1b177f9f10e5cedd918fd310f8531782fb2ed7f5",
+      "oracle-hedb.json": "a5ad36236b7739ba55d1cf12b7a47971dce0dd43c01a0a3dc7ce95a0ca26a947",
+      "json-tvedb.json": "e43e853c9377008327615f8517854f920a5299139495cf39e8fdc5b1c84f739a",
+      "json-hedb.json": "8b95fe97ececf2d4cdc1c165b5f2553b83146dcfc26198f4f4b172ae37ff73b6",
+      "bootstrap.json": "ff601a4a1ca324e53720c7e4db07c05f6173211a235e30946074fa4f98ed8319",
+      "postreplay-schema-check.json": "d8fef85e8dd53d251d16a221b8289e4c951847eb655f8b5bf28b4fe2589920a3",
+      "rollback-bootstrap.json": "030d7066c5a65f061ae4f59c73b9f1ca0df67bd171f7c7fd1d8f43a13defd967",
+      "postretry-schema-check.json": "7deec2cff8697d7f6cd1945083af90e768c87fffca6249998ca479d22c7e79ad",
+      "sql-parity.json": "f3a84738e910c8ae9b48a1af420dc4d6c68453b62b7b536b1a9ec8794cf45d42",
+      "duplicate-replay.json": "5a9901123f00fbd789adb4dbe35feeab0f93ed4c8a7c3c7e6c5d9da2351432ac",
+      "rollback-retry.json": "0996f5bfe509762516da77edf8f9d56593d22b5fd10a9f0ebd4ebaa178225ee9",
+      "key-switch-replay.json": "4f74be6a7fb9b3ea126d69c0875ff66cb849c47562a752ad71ccdab4981daa19",
+      "tvedb-json-receipt.json": "90d2912745ae211a2e57db8c292ea5c2a01ea56240161267578c37424a58abfa",
+      "tvedb-sql-first-receipt.json": "3f82ca6ead4c636d3becf0639175c6933e6b327fb7d99b24ce522af2eb33368b",
+      "hedb-json-receipt.json": "ea26bee3c179778068d7f2dd2a4912edf2bcc18a99c51ccd6626f049ab988951",
+      "hedb-sql-first-receipt.json": "f878cfc0bab4a0ab9dab9ea574c53ab053a33bea2d94db9411d33391fa07a40c"
+    },
+    "oracleScriptProcessExitsAllZero": true
+  },
+  "finalRegression": {
+    "commands": [
+      "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --nologo -v:q",
+      "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --logger trx;LogFileName=teacher-class-hour-final-20261008.trx",
+      "PYTHONDONTWRITEBYTECODE=1 /tmp/teacher-class-hour-pytest/bin/python -m pytest -q src/cli/tests/python"
+    ],
+    "exitCodes": [
+      0,
+      0,
+      0
+    ],
+    "result": {
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "unitPassed": 1341,
+      "unitFailed": 0,
+      "pythonPassed": 285,
+      "pythonSubtestsPassed": 28
+    },
+    "archive": {
+      "path": "evidence/final-regression-logs-trx.tar.gz",
+      "sha256": "a1c363242aef6f50a6ffd22cbe43e9dece64caef1c20ffad22375ab36487601d",
+      "members": {
+        "build.log": "a8afe1e50f3fff8dd426ea27fd473d2f29b06d49cb8c7cc9dde325afa24096b3",
+        "unit.log": "6e4b8a9ef2057600b068fe3778bbf152fbaa305a69228343cc06009fc08455dd",
+        "python.log": "af776e336ed6428251c74b96e9e199be855d8d04efbe100dc1023cc45ba0107f",
+        "unit.trx": "5f0595819ff8dcd3f53bc53c9eccbee5c1d8fca1097464036b0d681fc014ba5f"
+      }
+    }
+  }
+}
