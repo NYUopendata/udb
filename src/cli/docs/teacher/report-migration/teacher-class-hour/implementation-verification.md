@@ -30,3 +30,7 @@
 - 最終重新 build UnitTests 專案：**0 warning／0 error**；其後 `--no-build` 執行完整 CLI UnitTests **1,340 passed／0 failed／0 skipped**。完整 Python 再跑 **285 passed／28 subtests passed**。build/test log 與 TRX 在[最終驗證附件](evidence/final-verification.tar.gz)。
 
 資料驗收及正式庫寫入依使用者本輪範圍未執行；完整 migration 仍未關閉。
+
+## SOP 關卡限制
+
+Expected Graph 已與實作後 Observed Graph 比對，但現有紀錄無法證明它在實作前完成審查鎖定；此事前關卡不得以事後比對補算通過。RED 的完整 log／TRX 已保存，審查先於各批 fill 的過程未另有獨立簽核紀錄。資料驗收依本輪授權排除，故本提交只代表匯入實作，不代表 SOP 的完整 migration closeout。
