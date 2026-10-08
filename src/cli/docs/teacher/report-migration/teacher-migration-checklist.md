@@ -21,7 +21,7 @@
 | 3 | 教1-3.專任教師數-以「校(編制內外)」統計 | 2 | derived正式契約1.0／13案＋全Python240 PASS／SQL25欄PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
 | 4 | 教1-4.專任教師數-以「校(編制內外、年齡組別)」統計 | 2 | 真RED21→GREEN／全Python261／SQL27欄及7relations PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
 | 5 | 教1-5.專任教師數-以「校(編制內外、學位別)」統計 | 2 | 114來源範圍驗收PASS：STAT 471×68、技職426×14、整合明細58,098列、正式參照view 777×27；ACTIVE保留未發布N；[契約](../../contracts/teacher-prepared-degree.contract.yaml)與[驗收](teacher-prepared-degree/formal-acceptance-2026-10-07.json) |
-| 6 | 教4-1.專任教師每週授課時數-以「系(所)」統計 | 2 | 待契約／來源版本核定 |
+| 6 | 教4-1.專任教師每週授課時數-以「系(所)」統計 | 2 | 114 技專／高教第三次逐人匯入政策已核定；JSON mapping／Python 前處理與 CLI 七階段匯入已實作；正式 schema 唯讀確認 RPT_SEQ IDENTITY(1,1)、無索引／PK／unique；build、unit 與隔離功能檢查通過（CLI 全套 1,340 passed、Python 285 passed／28 subtests passed）；資料驗收及正式資料寫入本輪不做，完整 migration 尚未關閉；[契約與證據](teacher-class-hour/contract-candidate.md) |
 | 7 | 教5.日間學制生師比-以「校」統計 | 1 | 待契約／來源版本核定 |
 | 8 | 教6.近3學年度專任教師數增減比率-以「校」統計 | 1 | 待契約／來源版本核定 |
 | 9 | 教7.專任教師升等通過人數及其通過比率-以「校」統計 | 2 | 待契約／來源版本核定 |

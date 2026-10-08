@@ -194,6 +194,17 @@
         }
       },
       "additionalProperties": false
+    },
+    "sourceConversion": {
+      "type": "object",
+      "required": ["kind", "toolVersion", "convertedPath", "convertedSha256"],
+      "properties": {
+        "kind": {"const": "libreoffice_xls_to_xlsx"},
+        "toolVersion": {"type": "string", "minLength": 1},
+        "convertedPath": {"type": "string", "minLength": 1},
+        "convertedSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

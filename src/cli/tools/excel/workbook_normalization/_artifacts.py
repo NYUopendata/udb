@@ -22,6 +22,7 @@ def write_normalized_artifacts(
     normalized: NormalizedSheet,
     source_hash_before: str,
     config_sha256: str,
+    source_conversion: dict | None = None,
 ) -> dict:
     data_checksum = checksum_rows(normalized.data_rows)
     source_data_checksum = checksum_rows(normalized.source_data_rows)
@@ -74,6 +75,8 @@ def write_normalized_artifacts(
         report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
                       configSha256=config_sha256, sourceRowMapping=source_row_mapping,
                       columnMappings=column_mapping, isolatedRows=[])
+        if source_conversion is not None:
+            report["sourceConversion"] = source_conversion
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     manifest = {
@@ -103,6 +106,8 @@ def write_normalized_artifacts(
                         validationReportSha256=sha256_file(report_path),
                         columnMapping=normalized.column_mapping,
                         sourceRowMapping=source_row_mapping)
+        if source_conversion is not None:
+            manifest["sourceConversion"] = source_conversion
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if not success:

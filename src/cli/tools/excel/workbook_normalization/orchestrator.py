@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -12,7 +15,7 @@ from ._config import find_matching_rules, load_config
 from ._models import NormalizationError, NormalizationProfile
 from ._normalization import normalize_with_rule
 from ._openxml import read_merged_cell_ranges, read_sheet_matrix, read_workbook
-from ._text import sha256_file
+from ._text import safe_name, sha256_file
 
 
 ACCOUNTING_PROFILE = NormalizationProfile(
@@ -56,7 +59,7 @@ def profile_from_config(path: Path) -> NormalizationProfile:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Normalize Excel sheets using the contract selected by the JSON config schema.")
-    parser.add_argument("--source", required=True, help="Source .xlsx path.")
+    parser.add_argument("--source", required=True, help="Source .xlsx or .xls path.")
     parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
     args = parser.parse_args(argv)
@@ -74,7 +77,6 @@ def main(argv: list[str]) -> int:
     try:
         profile = profile_from_config(config_path)
         config = load_config(config_path, profile.config_schema)
-        sheets = read_workbook(source)
     except (OSError, KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 2
@@ -103,24 +105,59 @@ def main(argv: list[str]) -> int:
 
     succeeded: list[dict] = []
     failed: list[dict] = []
-    for rule in matching_rules:
-        if rule.sheet_name not in sheets:
-            failed.append(failure_item(rule.id, rule.sheet_name, "SheetNotFound", f"Sheet '{rule.sheet_name}' was not found."))
-            continue
+    try:
+        with tempfile.TemporaryDirectory(prefix="workbook-normalization-") as temporary_directory:
+            read_source, source_conversion = prepare_read_source(source, out_dir, Path(temporary_directory))
+            sheets = read_workbook(read_source)
+            for rule in matching_rules:
+                if rule.sheet_name not in sheets:
+                    failed.append(failure_item(rule.id, rule.sheet_name, "SheetNotFound", f"Sheet '{rule.sheet_name}' was not found."))
+                    continue
 
-        try:
-            matrix = read_sheet_matrix(source, sheets[rule.sheet_name])
-            merged_ranges = read_merged_cell_ranges(source, sheets[rule.sheet_name])
-            normalized = normalize_with_rule(matrix, rule, merged_ranges)
-            succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized,
-                                                       source_hash_before, config_hash))
-        except NormalizationError as exc:
-            failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
-        except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
-            failed.append(failure_item(rule.id, rule.sheet_name, "NormalizationFailed", str(exc)))
+                try:
+                    matrix = read_sheet_matrix(read_source, sheets[rule.sheet_name])
+                    merged_ranges = read_merged_cell_ranges(read_source, sheets[rule.sheet_name])
+                    normalized = normalize_with_rule(matrix, rule, merged_ranges)
+                    succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized,
+                                                               source_hash_before, config_hash,
+                                                               source_conversion=source_conversion))
+                except NormalizationError as exc:
+                    failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
+                except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
+                    failed.append(failure_item(rule.id, rule.sheet_name, "NormalizationFailed", str(exc)))
+    except (OSError, ValueError, subprocess.TimeoutExpired, zipfile.BadZipFile, ET.ParseError) as exc:
+        print(f"normalization failed: {exc}", file=sys.stderr)
+        return 2
 
     batch = create_batch_result(source, sha256_file(source), succeeded, failed, profile)
     print(json.dumps(batch, ensure_ascii=False))
     if failed:
         return 3
     return 0
+
+
+def prepare_read_source(source: Path, out_dir: Path, temporary_directory: Path) -> tuple[Path, dict | None]:
+    if source.suffix.lower() == ".xlsx":
+        return source, None
+    if source.suffix.lower() != ".xls":
+        raise ValueError("unsupported source workbook format")
+    command = [
+        "libreoffice",
+        f"-env:UserInstallation={(temporary_directory / 'lo-profile').as_uri()}",
+        "--headless", "--convert-to", "xlsx", "--outdir", str(temporary_directory), str(source),
+    ]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=180, check=False)
+    converted = temporary_directory / f"{source.stem}.xlsx"
+    if result.returncode != 0 or not converted.is_file():
+        raise ValueError("XLS conversion failed")
+    version = subprocess.run(["libreoffice", "--version"], capture_output=True, text=True, timeout=15, check=False)
+    if version.returncode != 0 or not version.stdout.strip():
+        raise ValueError("LibreOffice version unavailable")
+    converted_artifact = out_dir / f"{safe_name(source.stem)}-{sha256_file(source)[:12]}.source-converted.xlsx"
+    shutil.copyfile(converted, converted_artifact)
+    return converted_artifact, {
+        "kind": "libreoffice_xls_to_xlsx",
+        "toolVersion": version.stdout.strip(),
+        "convertedPath": str(converted_artifact),
+        "convertedSha256": sha256_file(converted_artifact),
+    }

@@ -1,0 +1,425 @@
+{
+  "schema": "ipweb.teacher.class-hour.behavior-red-evidence.v1",
+  "recordedUtc": "2026-10-08T00:29:51.353910+00:00",
+  "meaning": "Durable facts and full archived original RED logs/TRX. Historical red source bytes are identified by SHA but not preserved as a separate checkout; replay requires restoring that snapshot.",
+  "items": [
+    {
+      "phase": "contract",
+      "recordedRedSourceSha256": "66fda1fcddf3c22b9e1c405c5905cf49cec034edfbc1a6fee629473b2335fb37",
+      "recordedRedTestSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 4,
+        "passed": 0,
+        "failed": 4,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourContractTests.Source_profile_must_reject_wrong_header_even_when_width_matches",
+          "assertion": "Assert.ThrowsAny() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourContractTests.Hedb_identical_values_remain_two_distinct_original_rows",
+          "assertion": "Assert.Equal() Failure: Collections differ"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourContractTests.Tvedb_normalized_rows_retain_zero_hours_and_original_row_number",
+          "assertion": "Assert.Single() Failure: The collection was empty"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourContractTests.Business_rules_preserve_zero_and_set_active_n",
+          "assertion": "Assert.Single() Failure: The collection was empty"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-red.trx",
+          "sha256": "8a82b760214d0618be18cce3154d3463699d610003cfe2dedf454886498c77fd"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-red-build.log",
+          "sha256": "349838b7a848b968b69035fa28760904dfb938510665667af1228f16f51c13b0"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-red-discovery.log",
+          "sha256": "eb04c440baafb232b2137c7307b024a2763b30604062a1cc1fbc83119ffbafb8"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-red-test.log",
+          "sha256": "b3ccdd5ce37ad9827cfa3f0399523fbd7131ca831354b25db31540eafd106028"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourContractTests"
+    },
+    {
+      "phase": "provenance",
+      "recordedRedSourceSha256": "97bee4c835956f686baa43ce72fe42c453a30269b1a22208faa257db74a19ae8",
+      "recordedRedTestSha256": "dc8d105c43dfb6b60f234a1f8e96e199723c4f5047f92e0c49134ebdad05f414",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourProvenanceTests.Another_approved_profile_cannot_be_used_for_the_hedb_sheet",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourProvenanceTests.Modified_normalized_file_must_be_rejected_before_business_rules",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourProvenanceTests.Approved_manifest_maps_normalized_rows_back_to_original_rows",
+          "assertion": "Assert.Equal() Failure: Values differ"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-provenance-red.trx",
+          "sha256": "e6bac085d55762755dfb39245bc34989221a8bd99a1abb5e759f78232430b1a3"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-provenance-red-build.log",
+          "sha256": "cb1df4019fd7eed1bca328c9f2925fcd7a11fbac4be8c90eff5e91b5b4c36bd2"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-provenance-red-discovery.log",
+          "sha256": "f3152b7521a24c0e76b86ee28e131e924282e93b6c0ef38248b2850e3f96fb93"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-provenance-red-test.log",
+          "sha256": "7d0a06125a0d6d0f9046539f2904429dd467e81a7bc9f146e8bbe5835acfb171"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourProvenanceTests"
+    },
+    {
+      "phase": "reference",
+      "recordedRedSourceSha256": "456c5f23cd12f204a21dd54ec8f67560398e1325b86ae329e7041317d3721533",
+      "recordedRedTestSha256": "5d84ae84c7d537d230e844928ad79746b75f33d8d2f7a564d9f04f795777908c",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourReferenceTests.Missing_source_master_university_rejects_entire_batch",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourReferenceTests.Missing_report_master_rejects_entire_batch",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourReferenceTests.Prepare_write_uses_source_master_university_key_and_report_master_key",
+          "assertion": "Assert.Equal() Failure: Values differ"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-reference-red.trx",
+          "sha256": "4c49b27fc50ef9af37f22be35e3bbc346c2f6a0fe61672f3fc3dacba4bd7da72"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-reference-red-build.log",
+          "sha256": "2c306001bd96d90e5aea60bc5a1bf7bc999212c4d61fcfd202bc063da0c98bdb"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-reference-red-discovery.log",
+          "sha256": "82e9d30f5292b567ad3b49a8687c1bc6ce7b557d3f21fcc3fcedff00e6ab8395"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-reference-red-test.log",
+          "sha256": "384921fe7684b04301e57f00700c16bd3851eab1ca3a31578faff2ba73cbb54c"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourReferenceTests"
+    },
+    {
+      "phase": "shape",
+      "recordedRedSourceSha256": "c684be6676c3096dd5d0cf75f5ebb8db9740baa19141bcdb5446e2dc182d1858",
+      "recordedRedTestSha256": "b67c28f3c203b2e3940e6e703c229376cea9c865b7368b1cd6c958672156bd1c",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourShapeTests.Shape_target_projects_all_45_columns_with_approved_defaults_and_aliases",
+          "assertion": "Assert.IsAssignableFrom() Failure: Value is null"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-shape-red.trx",
+          "sha256": "0adaad73ed65e3dfa87baf8dbc63895e6473cffb02181e747dfa72eee995ced9"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-shape-red-build.log",
+          "sha256": "d49b83e4d9620d3dfd9e2d8b8c172171c1c5201fa727f69a983479322b4c1425"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-shape-red-discovery.log",
+          "sha256": "b664a07e7a642110c677adce2f29d977b6325eb383875caebff47d80b7faeedc"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-shape-red-test.log",
+          "sha256": "dc3ae0623d4963b030e5b313f3ef0ab7527dcd40d26c909035d25e394d106725"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourShapeTests"
+    },
+    {
+      "phase": "transaction",
+      "recordedRedSourceSha256": "a7e1e45dc3325435e57efe3ab2000c56404373b0f3e88ba342bf8f4b35286c56",
+      "recordedRedTestSha256": "106a5492fe485a685d316b45e3d289265eb7631b5fa05b6e287317304ea7d7df",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourTransactionTests.Existing_year_semester_source_batch_is_rejected_before_sequence_or_insert",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourTransactionTests.Successful_batch_locks_checks_allocates_inserts_and_commits_once",
+          "assertion": "Assert.Equal() Failure: Values differ"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourTransactionTests.Bulk_insert_failure_cannot_commit_transaction",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-transaction-red.trx",
+          "sha256": "1c2dd39b1dbe55047fd8e6eff715e9a9dadcb0747d9178c20ebe75a8cfaf512d"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-transaction-red-build.log",
+          "sha256": "246537e1519e664150001756f81cc16dd48c318d448a1df33e5760eeee36e967"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-transaction-red-discovery.log",
+          "sha256": "8ead5cedb2bd1faf926d2ebad1e4e909062c935d17ffc2055900e1ed5259fd65"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-transaction-red-test.log",
+          "sha256": "d95071fdf1000c3ccc7945ac5242c6b083a74266affafaa2170baf8142f92506"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourTransactionTests"
+    },
+    {
+      "phase": "table",
+      "recordedRedSourceSha256": "dc87213c7de4542cfdb65387cd914ed805919a371ff799c127dca7b2f292a685",
+      "recordedRedTestSha256": "a7cc5f1760e937f10d209297cdc59fc87eb999641a6505e4115839ee0698fb1d",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourDataTableTests.Target_table_has_45_typed_columns_and_inserts_one_row_per_source_row",
+          "assertion": "Assert.Equal() Failure: Values differ"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-table-red.trx",
+          "sha256": "34b93d24773cc872d1aad74394bd6b646a2da319ad15645df9f85202bb65bc9f"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-table-red-build.log",
+          "sha256": "387fd9e0a56efa1ee921a6e5c335d642c1f302bdb4188fca27996967f60142ff"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-table-red-discovery.log",
+          "sha256": "33e9a8334d37280c4475f4faf453784ffbf6200b2ba2fecf407d032fdf85a150"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-table-red-test.log",
+          "sha256": "d73bb9fc0fa10d5de659a127f79e869c71255e9026756f2ee1d13a4d286a6d07"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourDataTableTests"
+    },
+    {
+      "phase": "manifest",
+      "recordedRedSourceSha256": "77a74a4b43f8ca6cb00a1e2a6702776c651b5ab36371672fc56aba41e153cf92",
+      "recordedRedTestSha256": "ac66b4dc95d2f5bccd93a8c9d6b0f8f142cfa11146db7d055cec263ea1ce7f40",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 6,
+        "passed": 3,
+        "failed": 3,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourProvenanceTests.Manifest_headers_and_column_mapping_must_match_approved_profile",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourProvenanceTests.Manifest_checksums_must_agree_and_validation_report_must_be_untouched",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourProvenanceTests.Changed_validation_report_is_rejected",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-manifest-red.trx",
+          "sha256": "e3cd794ec38613ed70938826b9113254d41d94ae9087cf6802ccd9aee069823b"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-manifest-red-build.log",
+          "sha256": "dafd2f9f082c86e1a20c1041b03d4d38210ba5674f86e1b31c96fd01b8bbaf2d"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-manifest-red-discovery.log",
+          "sha256": "8def7a82e1bba0dad2d6cf10bb229387ebdc28f68cb7cea456724bc38ec4b23c"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-manifest-red-test.log",
+          "sha256": "d25dd3eef2e3ed514062072f3aeddda8a1fa8f92fafa07b761cad7771b03dd56"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourProvenanceTests"
+    },
+    {
+      "phase": "reader",
+      "recordedRedSourceSha256": "23063cf6500d836822b31deff20f5cc8511f828b1c7f1d47f34fed53ecd29a4c",
+      "recordedRedTestSha256": "0135275af8eaf7a1b7256cdff2d7ca8e6a47943b68a9434552950ac8ccf18242",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 2,
+        "passed": 0,
+        "failed": 2,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourReaderTests.Normalized_reader_preserves_cell_whitespace_and_equal_rows",
+          "assertion": "Assert.Equal() Failure: Collections differ"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourReaderTests.Reader_rejects_wrong_normalized_sheet_instead_of_falling_back",
+          "assertion": "Assert.ThrowsAny() Failure: No exception was thrown"
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-reader-red.trx",
+          "sha256": "68032f0a1c2c5ce015260f9bda106bc7e796b9fbd90f9b58b0aca2c3aed27f87"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-reader-red-build.log",
+          "sha256": "3a9f9f496e7a1f47b23c59bf83eb0b58e73bb78042af91c7f24f90b938669f0e"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-reader-red-discovery.log",
+          "sha256": "6f4bf1e37b22bc5f441cc9825ccbdf3d036b48be7d9c1bdf6c8c1a07d184ad55"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-reader-red-test.log",
+          "sha256": "9590a9fd797f5be0462a05889735ba743d9808348c53df237b9024343f6c0b07"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourReaderTests"
+    },
+    {
+      "phase": "json",
+      "recordedRedSourceSha256": "7ed6a4e52abb0cb7d5942b4f0ea5e57f4f044e5a83db586518757926e78a9a21",
+      "recordedRedTestSha256": "bba349c0efb8c7174475f954d9bc3fd611219809359062902f9c32c1968470ab",
+      "buildExitCode": 0,
+      "discoveryExitCode": 0,
+      "testProcessExitCode": 1,
+      "trxCounters": {
+        "total": 2,
+        "passed": 0,
+        "failed": 2,
+        "error": 0,
+        "notExecuted": 0
+      },
+      "failedAssertions": [
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourJsonTests.Existing_json_artifact_is_never_overwritten",
+          "assertion": "Assert.Throws() Failure: No exception was thrown"
+        },
+        {
+          "test": "IPWeb.AccountingImport.UnitTests.TeacherClassHourJsonTests.Json_preview_records_source_hash_and_both_original_rows_without_database_write",
+          "assertion": "JSON preview artifact must be created."
+        }
+      ],
+      "artifacts": {
+        "trx": {
+          "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/teacher-class-hour-json-red.trx",
+          "sha256": "15bced4fe0c02ce1c52a117a97a94b861c727734ebba72ee3dcad20dedfd1004"
+        },
+        "build": {
+          "path": "/tmp/teacher-class-hour-json-red-build.log",
+          "sha256": "9eea5b6b935e64edcab91d535e84a37a41861e3bd1ea417db2be6e03c844660e"
+        },
+        "discovery": {
+          "path": "/tmp/teacher-class-hour-json-red-discovery.log",
+          "sha256": "b6ca3dc6f647206ba40e8e9a1670851af4a34b09e0e2c2a77f92747c1ab9068a"
+        },
+        "test": {
+          "path": "/tmp/teacher-class-hour-json-red-test.log",
+          "sha256": "c7e38cd09310e949b34004a0a2db0ef9bb9c9309a095d8b52a9fb7ba0fda7d36"
+        }
+      },
+      "replayCommandAfterRestoringRecordedRedSnapshot": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter FullyQualifiedName~TeacherClassHourJsonTests"
+    }
+  ],
+  "archivedFullEvidence": {
+    "path": "src/cli/docs/teacher/report-migration/teacher-class-hour/evidence/behavior-red-logs-trx.tar.gz",
+    "sha256": "575136da4f264fdbf4e85f180fd0742b57de54314c499b4166a40c3a6197565e",
+    "members": 36,
+    "content": "For each of nine RED batches: complete combined build, discovery and test stdout/stderr logs plus original TRX. Member paths use <batch>/build.log, discovery.log, test.log and results.trx."
+  }
+}

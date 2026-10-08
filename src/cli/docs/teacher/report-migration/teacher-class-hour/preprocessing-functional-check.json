@@ -1,0 +1,72 @@
+{
+  "schema": "ipweb.teacher.class-hour.preprocessing-functional-check.v1",
+  "checkedUtc": "2026-10-08T00:12:27.232049+00:00",
+  "scope": "Python preprocessing functionality and provenance only; no independent source-to-output data acceptance or database write",
+  "items": [
+    {
+      "source": "TVEDB",
+      "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/教職類.xlsx",
+      "sourceSha256": "c5d49c4dc9ffeba7b7b81780bff2454b4f3635338ef532433a20480697300b53",
+      "configId": "teacher-class-hour-114-tvedb",
+      "sourceSheet": "教4-1",
+      "sourceHeaderRows": [
+        1
+      ],
+      "sourceDataStartRow": 2,
+      "sourceDataEndRow": 30430,
+      "dataRowCount": 30429,
+      "outputPath": "/tmp/teacher-class-hour-normalized-tech/teacher-tvedb-teacher-class-hour-raw-教4-1-teacher-class-hour-114-tvedb-681fa4c86c2c.normalized.xlsx",
+      "outputSha256": "86870966885758ec132412f19cab33d68b7a114e3a0583651e68083af79f0abb",
+      "manifestPath": "/tmp/teacher-class-hour-normalized-tech/teacher-tvedb-teacher-class-hour-raw-教4-1-teacher-class-hour-114-tvedb-681fa4c86c2c.manifest.json",
+      "manifestSha256": "b520b77ec22cca76333181966980fdfb4dae729d1aa975803ecfcef5dc24cd33",
+      "validationReportPath": "/tmp/teacher-class-hour-normalized-tech/teacher-tvedb-teacher-class-hour-raw-教4-1-teacher-class-hour-114-tvedb-681fa4c86c2c.validation-report.json",
+      "validationReportSha256": "aa39659037fff449d4c938ad0ac3963cb1e5f37075a583951ecff9d56ed0cda7",
+      "sourceConversion": null,
+      "invocation": [
+        "python3",
+        "src/cli/tools/excel/normalize_excel.py",
+        "--source",
+        "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/教職類.xlsx",
+        "--config",
+        "src/cli/docs/teacher/report-migration/teacher-class-hour/normalization.json",
+        "--out",
+        "/tmp/teacher-class-hour-normalized-tech"
+      ]
+    },
+    {
+      "source": "HEDB",
+      "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】教職類.xls",
+      "sourceSha256": "2e29dc732ae903d5cce1d2cca4d2a803c6a71a95ba6ddc607734e31ed9453dad",
+      "configId": "teacher-class-hour-114-hedb",
+      "sourceSheet": "教1",
+      "sourceHeaderRows": [
+        3
+      ],
+      "sourceDataStartRow": 4,
+      "sourceDataEndRow": 51256,
+      "dataRowCount": 51253,
+      "outputPath": "/tmp/teacher-class-hour-normalized-high-v2/teacher-hedb-teacher-class-hour-raw-教1-teacher-class-hour-114-hedb-751923345bde.normalized.xlsx",
+      "outputSha256": "1d50b5855d8652fa47a36bd93f8598c917536adb250f6d9a0bc28c8ccdd025e1",
+      "manifestPath": "/tmp/teacher-class-hour-normalized-high-v2/teacher-hedb-teacher-class-hour-raw-教1-teacher-class-hour-114-hedb-751923345bde.manifest.json",
+      "manifestSha256": "b688109ec5f711d410bdfac943142ca6e7c0c8da77b815e4240b8e1690df9482",
+      "validationReportPath": "/tmp/teacher-class-hour-normalized-high-v2/teacher-hedb-teacher-class-hour-raw-教1-teacher-class-hour-114-hedb-751923345bde.validation-report.json",
+      "validationReportSha256": "aade5f96fdd315f2eb78e198dbdb2299cbdce28cfdd8d126e834dbb95d6bd3cc",
+      "sourceConversion": {
+        "kind": "libreoffice_xls_to_xlsx",
+        "toolVersion": "LibreOffice 7.3.7.2 30(Build:2)",
+        "convertedPath": "/tmp/teacher-class-hour-normalized-high-v2/114_校庫_教職類-2e29dc732ae9.source-converted.xlsx",
+        "convertedSha256": "9264338300bb469fbe91d7cb78a0ba3192d52d15d93dcc104cbadd14706c7bf1"
+      },
+      "invocation": [
+        "python3",
+        "src/cli/tools/excel/normalize_excel.py",
+        "--source",
+        "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】教職類.xls",
+        "--config",
+        "src/cli/docs/teacher/report-migration/teacher-class-hour/normalization.json",
+        "--out",
+        "/tmp/teacher-class-hour-normalized-high-v2"
+      ]
+    }
+  ]
+}
