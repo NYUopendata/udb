@@ -23,6 +23,8 @@ class NormalizedSheet:
     applied_data_row_transforms: list[str]
     source_row_numbers: list[list[int]] | None = None
     column_mapping: list[int] | None = None
+    value_transformations: list[dict] | None = None
+    value_conversion_issues: list[dict] | None = None
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,7 @@ class NormalizationRule:
     data_source: str = "N/A"
     year: int | None = None
     column_mapping: list[int] | None = None
+    value_transforms: list[dict] | None = None
 
 
 @dataclass(frozen=True)

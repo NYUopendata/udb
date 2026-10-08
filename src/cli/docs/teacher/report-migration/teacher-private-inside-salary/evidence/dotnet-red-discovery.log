@@ -1,0 +1,28 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.10]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.28]   Discovered:  IPWeb.AccountingImport.UnitTests
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C01_help_describes_the_public_flat_import_interface
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C02_sql_output_file_is_rejected_before_database_access
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_01_approved_flat_contract_is_accepted
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "wrong-sha", mapping: "teacher-private-inside-salary-114-moe-second", count: 100)
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142"···, mapping: "wrong-map", count: 100)
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142"···, mapping: "teacher-private-inside-salary-114-moe-second", count: 99)
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_03_wrong_same_width_header_is_rejected
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_04_one_school_maps_four_formal_rank_rows_and_preserves_source_line
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "", kind: "一般教師", salary: "118770", ratio: "100", field: "編制內/外")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "未知", kind: "一般教師", salary: "118770", ratio: "100", field: "編制內/外")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "未知", salary: "118770", ratio: "100", field: "教師類別")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "", ratio: "100", field: "平均支給數額")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "1.5", ratio: "100", field: "平均支給數額")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "-2", ratio: "100", field: "平均支給數額")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "", field: "比率")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "abc", field: "比率")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "-1.00", field: "比率")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_06_missing_school_rejects_only_the_source_row
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_07_source_internal_natural_key_collision_reports_both_lines
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_08_existing_key_is_ignored_and_reports_exact_string_difference
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_09_partial_existing_only_adds_missing_rank
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_10_issues_group_ignored_rejected_and_rolled_back_by_original_row
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_11_sql_failure_returns_nonzero_and_rolled_back_rows

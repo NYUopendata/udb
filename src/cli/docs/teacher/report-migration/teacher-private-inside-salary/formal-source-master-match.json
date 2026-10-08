@@ -1,0 +1,26 @@
+{
+  "schema": "teacher9.formal-source-master-match.v1",
+  "checkedUtc": "2026-10-08T06:38:40.563062+00:00",
+  "formalDatabase": "HEIP_114_PRODUCTION",
+  "query": "SELECT UNIVERSITY_ID,UNIVERSITY_KEY,UNIVERSITY_NAME,ACTIVE,IS_OLD FROM dbo.SYS_B_UNIVERSITY ORDER BY UNIVERSITY_ID,UNIVERSITY_KEY,UNIVERSITY_NAME",
+  "referenceRows": 206,
+  "referenceDigestSha256": "97b20ff2e802fd4ebca3a0f684a37d8f566aa91a672e25b654b33a783f4f7d14",
+  "referenceDigestFields": [
+    "UNIVERSITY_ID",
+    "UNIVERSITY_KEY",
+    "UNIVERSITY_NAME",
+    "ACTIVE",
+    "IS_OLD"
+  ],
+  "sourceSha256": "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142ebd2d7a2d20b2c",
+  "sourceSheet": "工作表1",
+  "sourceDataRows": 100,
+  "sourceUniqueIds": 100,
+  "lookupRule": "RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)=sourceId AND ACTIVE=Y AND (IS_OLD IS NULL OR IS_OLD<>Y); distinct key/name pairs",
+  "matchedUnique": 100,
+  "missingIds": [],
+  "ambiguousIds": [],
+  "duplicateResolvedKeys": [],
+  "resolvedPairsDigestSha256": "77b0c1ee99dee02cd611886190b8491b01ab1c8f2b3ec324728c1d228620089d",
+  "formalWrites": 0
+}

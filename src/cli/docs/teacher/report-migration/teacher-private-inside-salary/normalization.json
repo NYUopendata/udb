@@ -1,0 +1,42 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-private-inside-salary-114-moe-second",
+      "fileNamePattern": "^教9\\.編制內專任教師平均支給數額與公立學校支給數額比較表\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教9 編制內專任教師平均支給數額 raw",
+        "legacyForm": "FrmMoeNonRegularTeacherAvgSalary",
+        "table": "MOE_TEACHER_AVG_SALARY",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-private-inside-salary-114-moe",
+        "reportName": "teacher-private-inside-salary-raw"
+      },
+      "sourceHeaders": [["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "編制內/外", "教師類別", "專任教授平均支給數額", "專任教授與公立學校支給數額相較之比率", "專任副教授平均支給數額", "專任副教授與公立學校支給數額相較之比率", "專任助理教授平均支給數額", "專任助理教授與公立學校支給數額相較之比率", "專任講師平均支給數額", "專任講師與公立學校支給數額相較之比率" ]],
+      "headers": ["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "編制內/外", "教師類別", "專任教授平均支給數額", "專任教授與公立學校支給數額相較之比率", "專任副教授平均支給數額", "專任副教授與公立學校支給數額相較之比率", "專任助理教授平均支給數額", "專任助理教授與公立學校支給數額相較之比率", "專任講師平均支給數額", "專任講師與公立學校支給數額相較之比率" ],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      },
+      "valueTransforms": [
+        {
+          "outputColumns": [9, 11, 13, 15],
+          "operation": "scaleDecimal",
+          "sourceScale": "ratio",
+          "targetScale": "percentagePoint",
+          "factor": "100",
+          "decimalPlaces": 2,
+          "rounding": "halfAwayFromZero",
+          "integerInputFormat": "integer",
+          "fractionalInputFormat": "fixedScale",
+          "invalid": "preserveAndReport"
+        }
+      ]
+    }
+  ]
+}

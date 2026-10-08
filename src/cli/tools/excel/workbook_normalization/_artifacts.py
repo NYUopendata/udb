@@ -77,6 +77,9 @@ def write_normalized_artifacts(
                       columnMappings=column_mapping, isolatedRows=[])
         if source_conversion is not None:
             report["sourceConversion"] = source_conversion
+        if rule.value_transforms:
+            report["valueTransformations"] = normalized.value_transformations or []
+            report["valueConversionIssues"] = normalized.value_conversion_issues or []
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     manifest = {
@@ -108,6 +111,10 @@ def write_normalized_artifacts(
                         sourceRowMapping=source_row_mapping)
         if source_conversion is not None:
             manifest["sourceConversion"] = source_conversion
+        if rule.value_transforms:
+            manifest["declaredValueTransforms"] = rule.value_transforms
+            manifest["valueTransformationCount"] = len(normalized.value_transformations or [])
+            manifest["valueConversionIssueCount"] = len(normalized.value_conversion_issues or [])
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if not success:

@@ -1,0 +1,390 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.09]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.29]   Discovered:  IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.32]   Starting:    IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C01_help_describes_the_public_flat_import_interface [FAIL]
+[xUnit.net 00:00:00.35]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.35]       Expected: 0
+[xUnit.net 00:00:00.35]       Actual:   64
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryCommandTests.cs(14,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C01_help_describes_the_public_flat_import_interface()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_06_missing_school_rejects_only_the_source_row [FAIL]
+[xUnit.net 00:00:00.35]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.35]       Expected: 2
+[xUnit.net 00:00:00.35]       Actual:   0
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(107,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_06_missing_school_rejects_only_the_source_row()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C02_sql_output_file_is_rejected_before_database_access [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.36]       String:    ""
+[xUnit.net 00:00:00.36]       Not found: "stdout"
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryCommandTests.cs(33,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C02_sql_output_file_is_rejected_before_database_access()
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_04_one_school_maps_four_formal_rank_rows_and_preserves_source_line [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(67,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_04_one_school_maps_four_formal_rank_rows_and_preserves_source_line()
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "未知", kind: "一般教師", salary: "118770", ratio: "100", field: "編制內/外") [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.36]       Expected: 2
+[xUnit.net 00:00:00.36]       Actual:   0
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "", field: "比率") [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.36]       Expected: 2
+[xUnit.net 00:00:00.36]       Actual:   0
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "", kind: "一般教師", salary: "118770", ratio: "100", field: "編制內/外") [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.36]       Expected: 2
+[xUnit.net 00:00:00.36]       Actual:   0
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "abc", field: "比率") [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.36]       Expected: 2
+[xUnit.net 00:00:00.36]       Actual:   0
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "1.5", ratio: "100", field: "平均支給數額") [FAIL]
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.36]       Expected: 2
+[xUnit.net 00:00:00.36]       Actual:   0
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C01_help_describes_the_public_flat_import_interface [4 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   64
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C01_help_describes_the_public_flat_import_interface() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryCommandTests.cs:line 14
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_06_missing_school_rejects_only_the_source_row [4 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_06_missing_school_rejects_only_the_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 107
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C02_sql_output_file_is_rejected_before_database_access [1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "stdout"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C02_sql_output_file_is_rejected_before_database_access() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryCommandTests.cs:line 33
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_04_one_school_maps_four_formal_rank_rows_and_preserves_source_line [2 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_04_one_school_maps_four_formal_rank_rows_and_preserves_source_line() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 67
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "未知", kind: "一般教師", salary: "118770", ratio: "100", field: "編制內/外") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "", field: "比率") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "", kind: "一般教師", salary: "118770", ratio: "100", field: "編制內/外") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "abc", field: "比率") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "1.5", ratio: "100", field: "平均支給數額") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "-2", ratio: "100", field: "平均支給數額") [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.38]       Expected: 2
+[xUnit.net 00:00:00.38]       Actual:   0
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "-1.00", field: "比率") [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.38]       Expected: 2
+[xUnit.net 00:00:00.38]       Actual:   0
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "未知", salary: "118770", ratio: "100", field: "教師類別") [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.38]       Expected: 2
+[xUnit.net 00:00:00.38]       Actual:   0
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "", ratio: "100", field: "平均支給數額") [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.38]       Expected: 2
+[xUnit.net 00:00:00.38]       Actual:   0
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(92,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142"···, mapping: "wrong-map", count: 100) [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.38]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(49,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(String sha, String mapping, Int32 count)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "wrong-sha", mapping: "teacher-private-inside-salary-114-moe-second", count: 100) [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.38]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(49,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(String sha, String mapping, Int32 count)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142"···, mapping: "teacher-private-inside-salary-114-moe-second", count: 99) [FAIL]
+[xUnit.net 00:00:00.38]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.38]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(49,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(String sha, String mapping, Int32 count)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_01_approved_flat_contract_is_accepted [FAIL]
+[xUnit.net 00:00:00.39]       Assert.True() Failure
+[xUnit.net 00:00:00.39]       Expected: True
+[xUnit.net 00:00:00.39]       Actual:   False
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(37,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_01_approved_flat_contract_is_accepted()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_11_sql_failure_returns_nonzero_and_rolled_back_rows [FAIL]
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(171,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_11_sql_failure_returns_nonzero_and_rolled_back_rows()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "-2", ratio: "100", field: "平均支給數額") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "118770", ratio: "-1.00", field: "比率") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "未知", salary: "118770", ratio: "100", field: "教師類別") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: "編制內", kind: "一般教師", salary: "", ratio: "100", field: "平均支給數額") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(String organization, String kind, String salary, String ratio, String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 92
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142"···, mapping: "wrong-map", count: 100) [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(String sha, String mapping, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 49
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "wrong-sha", mapping: "teacher-private-inside-salary-114-moe-second", count: 100) [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(String sha, String mapping, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 49
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142"···, mapping: "teacher-private-inside-salary-114-moe-second", count: 99) [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(String sha, String mapping, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 49
+   at InvokeStub_TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_01_approved_flat_contract_is_accepted [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_01_approved_flat_contract_is_accepted() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 37
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_11_sql_failure_returns_nonzero_and_rolled_back_rows [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_11_sql_failure_returns_nonzero_and_rolled_back_rows() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 171
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_10_issues_group_ignored_rejected_and_rolled_back_by_original_row [FAIL]
+[xUnit.net 00:00:00.39]       Assert.True() Failure
+[xUnit.net 00:00:00.39]       Expected: True
+[xUnit.net 00:00:00.39]       Actual:   False
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(160,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_10_issues_group_ignored_rejected_and_rolled_back_by_original_row()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_03_wrong_same_width_header_is_rejected [FAIL]
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(58,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_03_wrong_same_width_header_is_rejected()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_08_existing_key_is_ignored_and_reports_exact_string_difference [FAIL]
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 1
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(132,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_08_existing_key_is_ignored_and_reports_exact_string_difference()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_09_partial_existing_only_adds_missing_rank [FAIL]
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 1
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(145,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_09_partial_existing_only_adds_missing_rank()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_07_source_internal_natural_key_collision_reports_both_lines [FAIL]
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs(119,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_07_source_internal_natural_key_collision_reports_both_lines()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]   Finished:    IPWeb.AccountingImport.UnitTests
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_10_issues_group_ignored_rejected_and_rolled_back_by_original_row [2 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_10_issues_group_ignored_rejected_and_rolled_back_by_original_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 160
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_03_wrong_same_width_header_is_rejected [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_03_wrong_same_width_header_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 58
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_08_existing_key_is_ignored_and_reports_exact_string_difference [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_08_existing_key_is_ignored_and_reports_exact_string_difference() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 132
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_09_partial_existing_only_adds_missing_rank [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_09_partial_existing_only_adds_missing_rank() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 145
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_07_source_internal_natural_key_collision_reports_both_lines [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_07_source_internal_natural_key_collision_reports_both_lines() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs:line 119
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/teacher9-red.trx
+
+Test Run Failed.
+Total tests: 23
+     Failed: 23
+ Total time: 0.8054 Seconds

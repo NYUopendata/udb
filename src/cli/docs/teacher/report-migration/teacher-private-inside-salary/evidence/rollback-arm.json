@@ -1,0 +1,1 @@
+{"case": "rollback_arm", "sequenceBefore": 81682, "constraint": "CK_TEACHER9_ACCEPTANCE_FAULT", "result": "PASS"}

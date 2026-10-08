@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import re
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
 from ._models import MergedCellRange, NormalizationError, NormalizationRule, NormalizedSheet
 from ._text import is_blank, is_metadata_row, normalize_header, pad_row, trim_empty_tail
 
@@ -64,6 +67,23 @@ def normalize_with_rule(
         raise NormalizationError("ColumnMappingOutOfRange", f"Sheet '{rule.sheet_name}' columnMapping exceeds source width.")
     rows = [[row[index - 1] for index in column_mapping] for row in source_rows]
     expected_rows = [list(row) for row in rows]
+    value_transformations: list[dict] = []
+    value_conversion_issues: list[dict] = []
+    for transform in rule.value_transforms or []:
+        for output_column in transform["outputColumns"]:
+            source_column = column_mapping[output_column - 1]
+            for index, row in enumerate(rows):
+                source_value = row[output_column - 1]
+                converted, reason = scale_decimal(source_value, transform)
+                item = {"sourceRowNumber": source_row_numbers[index][0],
+                        "sourceColumn": source_column, "outputColumn": output_column,
+                        "sourceValue": source_value}
+                if reason:
+                    value_conversion_issues.append({**item, "reason": reason})
+                    continue
+                row[output_column - 1] = converted
+                expected_rows[index][output_column - 1] = converted
+                value_transformations.append({**item, "outputValue": converted})
     if DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS in allowed_transforms:
         rows = merge_paired_result_explanation_rows(rows, len(headers), rule.sheet_name)
         expected_rows = rows
@@ -79,7 +99,25 @@ def normalize_with_rule(
         expected_rows = [[str(rule.year)] + row for row in expected_rows]
         rows = [[str(rule.year)] + row for row in rows]
     return NormalizedSheet(rule.id, headers, rows, source_rows, expected_rows, source_header_rows,
-                           source_start, source_end, applied_transforms, source_row_numbers, column_mapping)
+                           source_start, source_end, applied_transforms, source_row_numbers, column_mapping,
+                           value_transformations, value_conversion_issues)
+
+
+def scale_decimal(source_value: str, transform: dict) -> tuple[str, str]:
+    if not re.fullmatch(r"(?:0|[1-9]\d*)(?:\.\d+)?", source_value):
+        return source_value, "欄位須為非負十進位數值"
+    try:
+        number = Decimal(source_value)
+        factor = Decimal(str(transform["factor"]))
+        if number == number.to_integral_value():
+            result = number * factor
+            if transform["integerInputFormat"] == "integer" and result == result.to_integral_value():
+                return str(int(result)), ""
+        quantizer = Decimal(1).scaleb(-transform["decimalPlaces"])
+        result = (number * factor).quantize(quantizer, rounding=ROUND_HALF_UP)
+        return f"{result:.{transform['decimalPlaces']}f}", ""
+    except (InvalidOperation, OverflowError, ValueError):
+        return source_value, "欄位無法依 mapping 轉換為有限十進位數值"
 
 
 def find_header_block(matrix: list[list[str]], source_headers: list[list[str]]) -> int:

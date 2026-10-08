@@ -1,0 +1,1 @@
+{"case": "partial_verify", "targetRows": 400, "keptPublishedRows": 2, "newRows": 398, "expectedDigestSha256": "4225da2bb2b1c7e689ce85565d1cc3dbbbec50afcbe99aa5da53e29ec4338f48", "observedDigestSha256": "4225da2bb2b1c7e689ce85565d1cc3dbbbec50afcbe99aa5da53e29ec4338f48", "sequenceAfter": 82080, "result": "PASS"}

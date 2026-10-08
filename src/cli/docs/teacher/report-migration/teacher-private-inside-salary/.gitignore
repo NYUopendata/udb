@@ -1,0 +1,4 @@
+.local/
+oracle/__pycache__/
+oracle/invalid-fixture/bin/
+oracle/invalid-fixture/obj/

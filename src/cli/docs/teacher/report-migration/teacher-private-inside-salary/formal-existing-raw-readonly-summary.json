@@ -1,0 +1,42 @@
+{
+  "schema": "teacher9.formal-existing-raw-readonly.v1",
+  "checkedUtc": "2026-10-08T06:40:39.030360+00:00",
+  "formalDatabase": "HEIP_114_PRODUCTION",
+  "sourceSha256": "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142ebd2d7a2d20b2c",
+  "sourceSheet": "工作表1",
+  "sourceRows": 100,
+  "expectedRawRows": 400,
+  "query": "SELECT UNIVERSITY_KEY,CONTRACT_RANK,AVG_SALARY,AVG_RATIO FROM dbo.MOE_TEACHER_AVG_SALARY WHERE [YEAR]=114 AND DATA_SOURCE='MOE' AND OFFICIAL_POST='In' AND TEACHER_KIND='Normal'",
+  "actualRawRows": 400,
+  "actualNaturalKeyDigestSha256": "ea5d25141d5e11f28b1edb4cdadacf0f4d521e17cf8524a861012e8096d357a6",
+  "expectedNaturalKeyDigestSha256": "ea5d25141d5e11f28b1edb4cdadacf0f4d521e17cf8524a861012e8096d357a6",
+  "missingRawKeys": 0,
+  "extraRawKeys": 0,
+  "unparseableActualValues": 0,
+  "valueDifferenceRows": 0,
+  "salaryDifferenceRows": 0,
+  "ratioDifferenceRows": 0,
+  "differenceByRank": {},
+  "differenceSourceIdAndRank": [],
+  "comparison": "Source salary as decimal yuan; source ratio numeric *100 rounded AwayFromZero to 2 decimal places; actual varchar salary stripped commas and parsed; actual varchar ratio parsed as decimal; compare numeric values. No source values or raw row values retained.",
+  "viewDefinitionQuery": "SELECT OBJECT_DEFINITION(OBJECT_ID('dbo.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW')) AS definition",
+  "viewDefinitionSha256": "34c56e56e4c5753ecfbda1ad31cdf4679519de7541f641d47d0d637a49489507",
+  "viewRankFilters": [
+    "WHERE U.UNIVERSITY_TYPE not in ('Air') AND OFFICIAL_POST='IN' AND CONTRACT_RANK = 'PROF'",
+    "WHERE U.UNIVERSITY_TYPE not in ('Air') AND OFFICIAL_POST='IN' AND CONTRACT_RANK = 'AP'",
+    "WHERE U.UNIVERSITY_TYPE not in ('Air') AND OFFICIAL_POST='IN' AND CONTRACT_RANK = 'Asst Prof'",
+    "WHERE U.UNIVERSITY_TYPE not in ('Air') AND OFFICIAL_POST='IN' AND CONTRACT_RANK = 'INSTRUCTOR'"
+  ],
+  "formalWrites": 0,
+  "fixedValueAggregateQuery": "SELECT NON_REGULAR_AVG_SALARY_SERIAL_KEY,HAVE_DATA,ACTIVE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,COUNT_BIG(*) AS row_count FROM dbo.MOE_TEACHER_AVG_SALARY WHERE [YEAR]=114 AND DATA_SOURCE='MOE' AND OFFICIAL_POST='In' AND TEACHER_KIND='Normal' GROUP BY NON_REGULAR_AVG_SALARY_SERIAL_KEY,HAVE_DATA,ACTIVE,TRX_USER_KEY,TRX_USER_SERIAL_KEY ORDER BY row_count DESC",
+  "fixedValueAggregates": [
+    {
+      "NON_REGULAR_AVG_SALARY_SERIAL_KEY": 1,
+      "HAVE_DATA": "Y",
+      "ACTIVE": "Y",
+      "TRX_USER_KEY": "Robot",
+      "TRX_USER_SERIAL_KEY": 1,
+      "row_count": 400
+    }
+  ]
+}

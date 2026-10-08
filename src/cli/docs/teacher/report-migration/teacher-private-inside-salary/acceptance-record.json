@@ -1,0 +1,127 @@
+{
+  "schema": "teacher9.acceptance-record.v1",
+  "status": "ISOLATED_SQL_PASS_WITH_FORMAL_REFERENCE_LIMITATION_MAIN_REVIEW_PASS_COMMIT_PENDING",
+  "checkedUtc": "2026-10-08T07:10:58.065120+00:00",
+  "source": {
+    "scope": "11410/12-18 second Personnel Office single sheet 工作表1, 114 academic year",
+    "sha256": "5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142ebd2d7a2d20b2c",
+    "originalRows": 100,
+    "candidateRawRows": 400
+  },
+  "target": "dbo.MOE_TEACHER_AVG_SALARY",
+  "formalWrites": 0,
+  "formalEvidence": {
+    "schemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+    "formalDatabase": "HEIP_114_PRODUCTION",
+    "formalMasterRows": 206,
+    "formalMasterFiveFieldDigestSha256": "97b20ff2e802fd4ebca3a0f684a37d8f566aa91a672e25b654b33a783f4f7d14",
+    "formalPriorSourceMatches": 100,
+    "liveRetry": {
+      "schema": "teacher9.formal-retry-readonly.v1",
+      "checkedUtc": "2026-10-08T07:11:40.993735+00:00",
+      "connectionSource": "/home/cys/core/projects/udb/ImportExcel/App.config",
+      "query": "SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY",
+      "formalWrites": 0,
+      "status": "unavailable",
+      "sqlErrorCode": 18456,
+      "sqlErrorEvidence": "pymssql OperationalError; message redacted to avoid connection details"
+    }
+  },
+  "isolatedReference": {
+    "sourceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "sourceMasterFullDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sourceMasterRows": 206,
+    "sourceSchoolMatches": 100,
+    "sourceSchoolPairsDigestSha256": "e4ec037298214fc3023d724eddf604ae0c782a45e0c08dc18cdb72a1ad7efa5b",
+    "schemaColumnsAndIndexesExactAgainstFormalSnapshot": true,
+    "databases": [
+      "IPWEB_TEACHER9_20261008",
+      "IPWEB_TEACHER9_PARTIAL_20261008",
+      "IPWEB_TEACHER9_ROLLBACK_20261008",
+      "IPWEB_TEACHER9_INVALID_20261008"
+    ]
+  },
+  "firstImport": {
+    "entry": "public CLI --target mssql, with manifest and source/reference validation",
+    "written": 400,
+    "ignored": 0,
+    "rejected": 0,
+    "sqlRows": 400,
+    "independentOriginalOracleFieldsPerRow": 13,
+    "expectedDigestSha256": "4aa86da6221e968173b054201d6befb22f16a6600bf8d5d238672427e79e764b",
+    "observedDigestSha256": "4aa86da6221e968173b054201d6befb22f16a6600bf8d5d238672427e79e764b",
+    "differences": 0
+  },
+  "repeatImport": {
+    "entry": "public CLI --target mssql",
+    "written": 0,
+    "ignored": 400,
+    "issuesGroupedOriginalRows": 100,
+    "rankStatusesPerIssue": 4,
+    "fullRowDigestAndSequenceUnchanged": true,
+    "fullRowDigestSha256": "94780679219a77017445567c2bc415b3c40a3393d4ba88e317a1d4336f5574cd",
+    "sequenceNowValue": 82082
+  },
+  "partialExisting": {
+    "entry": "public CLI --target mssql",
+    "seededPublishedActiveYWithDifferentValues": 2,
+    "written": 398,
+    "ignored": 2,
+    "valueDifferencesReported": 2,
+    "issuesGroupedOriginalRows": 1,
+    "issueRankStatuses": [
+      "ignored",
+      "ignored",
+      "written",
+      "written"
+    ],
+    "publishedRowsRetained": 2,
+    "sqlRows": 400,
+    "oracleDigestSha256": "4225da2bb2b1c7e689ce85565d1cc3dbbbec50afcbe99aa5da53e29ec4338f48"
+  },
+  "sqlFault": {
+    "entry": "public CLI --target mssql",
+    "injection": "local CHECK constraint rejects all AVG_SALARY bulk inserts",
+    "exitCode": 2,
+    "rolledBack": 400,
+    "issuesGroupedOriginalRows": 100,
+    "fourRolledBackRanksPerIssue": true,
+    "targetRowsAfterFailure": 0,
+    "sequenceUnchanged": true,
+    "retryWritten": 400,
+    "retryOracleMatched": true
+  },
+  "invalidOriginalRow": {
+    "entry": "isolated SQL fixture through ContractBoundary and actual SQL persistence; approved original contains no invalid cell",
+    "invalidRatioSourceRow": 2,
+    "rejected": 4,
+    "written": 396,
+    "issuesGroupedOriginalRows": 1,
+    "fourRejectedRanks": true,
+    "validRowsOriginalOracleMatched": true
+  },
+  "structuralGuard": {
+    "entry": "public CLI --target mssql",
+    "tamperedSourceShaExitCode": 2,
+    "targetRowsUnchanged": 396
+  },
+  "tests": {
+    "teacher9Dotnet": "23/23",
+    "fullDotnetUnit": "1442/1442",
+    "architecture": "37/37",
+    "pythonTeacher9AndTeacher8Normalization": "8/8",
+    "invalidHarnessBuild": "0 warnings, 0 errors",
+    "solutionBuild": "src/cli/IPWeb.AccountingImport.slnx: 0 errors, 13 pre-existing warnings"
+  },
+  "limitations": [
+    "Formal HEIP_Conn read-only retry at the recorded UTC returned SQL 18456; no new live formal rows were fetched during Gate 4.",
+    "The teacher9 formal 206-row digest covers five fields, while the local teacher8 snapshot digest covers full rows; the prior formal digest algorithm and full row contents were not saved. Counts and 100 unique source matches agree, but row-wise cross-snapshot equality or specific differences cannot be established.",
+    "The approved source has no invalid ratio cells and is SHA pinned, so the invalid-row SQL case uses a synthetic boundary fixture; the public CLI structural guard was separately tested.",
+    "Per-original-row CLI process results remain in ignored .local because they include source salary values; tracked evidence contains aggregates and SHA indices only."
+  ],
+  "commitGate": {
+    "stagedReview": "pending final parent commit",
+    "activePreCommitHook": false,
+    "stagedWhitespaceCheck": "PASS"
+  }
+}

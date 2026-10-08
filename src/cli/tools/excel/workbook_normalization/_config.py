@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from ._models import NormalizationRule
@@ -63,6 +64,34 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         data_row_policy = mapping.get("dataRowPolicy") or {}
         if not isinstance(data_row_policy, dict):
             raise ValueError(f"mapping[{index}] dataRowPolicy must be object")
+        value_transforms = mapping.get("valueTransforms", [])
+        if not isinstance(value_transforms, list):
+            raise ValueError(f"mapping[{index}] valueTransforms must be array")
+        assigned_columns: set[int] = set()
+        for transform in value_transforms:
+            if not isinstance(transform, dict) or transform.get("operation") != "scaleDecimal":
+                raise ValueError(f"mapping[{index}] unsupported value transform")
+            columns = transform.get("outputColumns")
+            if not isinstance(columns, list) or not columns or any(
+                type(column) is not int or column < 1 or column > len(headers) for column in columns
+            ) or len(set(columns)) != len(columns) or assigned_columns.intersection(columns):
+                raise ValueError(f"mapping[{index}] value transform columns must be distinct valid output columns")
+            assigned_columns.update(columns)
+            if not isinstance(transform.get("sourceScale"), str) or not transform["sourceScale"].strip() \
+                    or not isinstance(transform.get("targetScale"), str) or not transform["targetScale"].strip():
+                raise ValueError(f"mapping[{index}] value transform requires explicit source and target scales")
+            try:
+                factor = Decimal(str(transform["factor"]))
+            except (KeyError, InvalidOperation):
+                raise ValueError(f"mapping[{index}] value transform factor must be decimal") from None
+            if not factor.is_finite() or factor <= 0:
+                raise ValueError(f"mapping[{index}] value transform factor must be positive finite decimal")
+            if type(transform.get("decimalPlaces")) is not int or not 0 <= transform["decimalPlaces"] <= 8 \
+                    or transform.get("rounding") != "halfAwayFromZero" \
+                    or transform.get("integerInputFormat") != "integer" \
+                    or transform.get("fractionalInputFormat") != "fixedScale" \
+                    or transform.get("invalid") != "preserveAndReport":
+                raise ValueError(f"mapping[{index}] value transform formatting policy unsupported")
 
         file_name_prefix = str(output.get("fileNamePrefix") or default_file_name_prefix(year_type, data_source)).strip()
         report_name = str(output.get("reportName") or target.get("titleZh") or sheet_name or config_id).strip()
@@ -94,6 +123,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 data_source,
                 year,
                 column_mapping,
+                value_transforms,
             )
         )
 
