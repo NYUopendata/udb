@@ -1,0 +1,31 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-student-ratio-114-stat-summary",
+      "fileNamePattern": "^教5\\.日間學制生師比-以「校」統計\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教5日間學制生師比 raw",
+        "legacyForm": "FrmStatUniversityTeacherStudentRatio",
+        "table": "STAT_UNIVERSITY_TEACHER_STUDENT_RATIO"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-student-ratio-114-stat",
+        "reportName": "teacher-student-ratio-raw"
+      },
+      "sourceHeaders": [[
+        "學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "日間學生數", "日間專任教師(含助教)", "日間生師比"
+      ]],
+      "headers": [
+        "學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "日間學生數", "日間專任教師(含助教)", "日間生師比"
+      ],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

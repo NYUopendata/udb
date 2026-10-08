@@ -1,0 +1,67 @@
+{
+  "schema": "teacher5.behavior-red-evidence.v1",
+  "gate": "REVIEW_REQUIRED",
+  "snapshotHead": "142be2357af18860d98071a96ecf07287b431592",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioPipeline.cs": "c635a50eb73750a0a06a35951434e5d47e349f93b5fbb123e221026e83522ae7",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherStudentRatioContractTests.cs": "0635deb659e6859a911ae09a660abaea51a27d646f4ba1b6ffc7ac6caa6ca2ea",
+    "src/cli/docs/teacher/report-migration/teacher-student-ratio/normalization.json": "e818e1259d3c1e898b65402a73d33426626c17d2497d68082504bae9ebbd39ab",
+    "src/cli/docs/teacher/report-migration/teacher-student-ratio/contract-candidate.md": "80beb3a4eac617f0611c203273d79bb52df97fcfda15c28986713e0c4421ab52"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "rawLogArchiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --list-tests --filter 'FullyQualifiedName~TeacherStudentRatioContractTests'",
+      "processExit": 0,
+      "rawLogArchiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter 'FullyQualifiedName~TeacherStudentRatioContractTests' --logger 'trx;LogFileName=teacher-student-ratio-red.trx' --results-directory src/cli/.local/teacher-student-ratio-red",
+      "processExit": 1,
+      "rawLogArchiveMember": "test.log",
+      "trxArchiveMember": "teacher-student-ratio-red.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-student-ratio/evidence/behavior-red-logs-trx.tar.gz",
+  "rawArchiveSha256": "665a5b095dbdd687e35baacc2ca6ad64fae494cfe2807ab251c5546527fbcba3",
+  "expectedTestCount": 5,
+  "discoveredTestCount": 5,
+  "executedTestCount": 5,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioContractTests.T5_03_unapproved_source_hash_is_rejected_before_lookup",
+      "outcome": "Failed",
+      "assertion": "Assert.False() Failure\nExpected: False\nActual:   True"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioContractTests.T5_04_ratio_uses_source_value_and_rounds_away_from_zero",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ\nExpected: 20.78\nActual:   0"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioContractTests.T5_07_target_row_preserves_approved_inactive_flags",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ\nExpected: 114\nActual:   0"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioContractTests.T5_05_duplicate_school_code_rejects_whole_batch",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioContractTests.T5_05_negative_student_count_rejects_whole_batch_with_source_row",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    }
+  ],
+  "review": "All five are contract assertion failures on the compilable boundary stub; main-agent review is pending. No implementation fill authorized by this record."
+}

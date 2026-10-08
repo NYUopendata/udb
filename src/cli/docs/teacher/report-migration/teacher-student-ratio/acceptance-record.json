@@ -1,0 +1,72 @@
+{
+  "schema": "teacher5.acceptance-record.v1",
+  "status": "isolated-acceptance-passed",
+  "scope": "114 single-sheet summary raw table only",
+  "environments": {
+    "formal": "HEIP_114_PRODUCTION: sys schema metadata SELECT only; zero data reads/writes",
+    "isolated": "IPWEB_TEACHER5_20261008 on 127.0.0.1:14349; reference copied from previously validated local snapshot",
+    "isolatedRollbackReplay": "IPWEB_TEACHER5_ROLLBACK_20261008 on 127.0.0.1:14349; new DB with same verified 206 reference rows and 14-column schema"
+  },
+  "source": {
+    "rows": 147,
+    "originalSha256": "2baadbb424016e39a1252107f9aebfd4814dd2a0f3df72d9b5a56aacdc6fce16",
+    "originalToFlatManifest": "source-flat-verification.json",
+    "summaryVsCompilation": "source-parity.json"
+  },
+  "schemaComparison": "isolated-schema-comparison.json",
+  "independentOracle": {
+    "method": "oracle/verify_acceptance.py reads original XLSX with openpyxl independently of C# and normalization mapping",
+    "previewRows": 147,
+    "sqlRows": 147,
+    "rowFieldDifferences": 0,
+    "studentCountSum": 902240,
+    "teacherCountSum": 41315,
+    "expectedDigest": "aaabdac08efebae869d0aea8482aae9e6b9041ec7955200dfef770587236fc4f",
+    "dynamicColumnChecks": "business keys 000000000001..000000000093 unique; SEQ_RPT=147; TRX_DATE one parseable yyyy/MM/dd HH:mm:ss; RPT_SEQ positive unique; failure identity gap allowed"
+  },
+  "transaction": {
+    "injectedBulkFailure": "SQL CHECK constraint rejected the 147-row BulkInsert; command process exit 2",
+    "failureState": {
+      "existingRows": 1,
+      "seqRptNowValue": "0",
+      "unchanged": "ROLLBACK_EXISTING_AND_SEQUENCE_UNCHANGED"
+    },
+    "retry": {
+      "writtenRows": 147,
+      "sqlTargetRowsWithExisting": 148,
+      "seqRptNowValue": "147"
+    },
+    "repeatImport": {
+      "commandProcessExit": 2,
+      "existingRows": 148,
+      "seqRptNowValue": "147",
+      "unchanged": "REIMPORT_REJECTED_AND_STATE_UNCHANGED"
+    },
+    "fullRowHashRollbackReplay": {
+      "failureBeforeAfterSha256": "34306996ef71aa88be95038eadd63bf1b2f98c52ba65a26633e074d39e527b73",
+      "failureExistingRows": 1,
+      "failureSeqRptNowValue": "0",
+      "successAndRepeatSha256": "7b46ab95f0adf39d523e055479299ae98326f59cfb09b627e5cab3df40077d4a",
+      "successAndRepeatRows": 148,
+      "successAndRepeatSeqRptNowValue": "147",
+      "sentinelPreserved": true
+    }
+  },
+  "checks": {
+    "teacherStudentRatioUnitTests": "14 passed, 0 failed, 0 skipped",
+    "architectureTests": "37 passed, 0 failed, 0 skipped",
+    "debugMssqlPolicy": "PersistenceTargetNotAllowed, process exit 2",
+    "cliBuild": "exit 0, 0 warnings, 0 errors",
+    "fullUnitTests": "1355 passed, 0 failed, 0 skipped",
+    "pythonNormalizationRegression": "2 direct function calls passed; pytest runner unavailable",
+    "observedGraph": "7/7 stages MATCH; registration, target policy and SQL call order matched; static scan limits documented"
+  },
+  "evidenceArchive": "evidence/isolated-acceptance-logs-trx.tar.gz",
+  "evidenceArchiveSha256": "70a57743ac91457642a4d040143ea53b88f949f602c344289cf57be0440f7a54",
+  "limitations": [
+    "No formal database data write or production acceptance",
+    "112/113 and derived view excluded by approved scope",
+    "Python pytest unavailable; two normalization regression functions were invoked directly"
+  ],
+  "observedGraph": "observed-graph.json"
+}

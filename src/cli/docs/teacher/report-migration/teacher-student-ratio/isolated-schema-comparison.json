@@ -1,0 +1,9 @@
+{
+  "schema": "teacher5.isolated-schema-comparison.v1",
+  "formalMetadata": "formal-schema-readonly-check.json",
+  "isolatedDatabase": "IPWEB_TEACHER5_20261008",
+  "columnCount": 14,
+  "indexKeyCount": 4,
+  "columnFieldDifferences": [],
+  "result": "PASS"
+}

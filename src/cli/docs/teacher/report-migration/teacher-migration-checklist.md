@@ -22,7 +22,7 @@
 | 4 | 教1-4.專任教師數-以「校(編制內外、年齡組別)」統計 | 2 | 真RED21→GREEN／全Python261／SQL27欄及7relations PASS；root PASS_WITH_DISCLOSED_LIMITS，formal NOT_RUN |
 | 5 | 教1-5.專任教師數-以「校(編制內外、學位別)」統計 | 2 | 114來源範圍驗收PASS：STAT 471×68、技職426×14、整合明細58,098列、正式參照view 777×27；ACTIVE保留未發布N；[契約](../../contracts/teacher-prepared-degree.contract.yaml)與[驗收](teacher-prepared-degree/formal-acceptance-2026-10-07.json) |
 | 6 | 教4-1.專任教師每週授課時數-以「系(所)」統計 | 2 | 114 技專／高教第三次原件，目標 `SIRD_TEACHER_STATISTICS` 逐人明細：JSON mapping／Python 前處理 PASS，CLI 七階段 PASS，原件獨立 oracle→平面／JSON→本機隔離 SQL `IPWEB_TEACHER_CLASS_HOUR_20261008` 81,682 列逐欄 0 差異，重匯拒絕、SQL rollback／retry、key 切換拒絕 PASS；正式 schema 唯讀、參照用已驗快照，正式庫 0 寫入。最終版 22 案補救 RED→GREEN 完成，舊 table 測試已還原且因 Identity 裁定取代；九批歷史測試檔有五批演進，`historical_sequence_gap` 保留。第二 reviewer 核准限定範圍 closeout；scoped commit `96ae06e99`（未推送）（既有實作 `d7ff6400e`、揭露 `16b3baf1d`）。[契約](teacher-class-hour/contract-candidate.md)／[驗收](teacher-class-hour/acceptance-evidence.md) |
-| 7 | 教5.日間學制生師比-以「校」統計 | 1 | 待契約／來源版本核定 |
+| 7 | 教5.日間學制生師比-以「校」統計 | 1 | 114 單表摘要 raw 匯入完成本機隔離驗收：147 校原件→平面／JSON／SQL 逐欄 0 差異；正式 schema 唯讀、參照用已驗快照；真 SQL 故障 rollback／重試與重匯拒絕均 PASS。完整 Unit 1355、架構 37 PASS；正式庫 0 寫入。112／113 與衍生 view 另案。[契約](teacher-student-ratio/contract-candidate.md)／[驗收](teacher-student-ratio/acceptance-record.json) |
 | 8 | 教6.近3學年度專任教師數增減比率-以「校」統計 | 1 | 待契約／來源版本核定 |
 | 9 | 教7.專任教師升等通過人數及其通過比率-以「校」統計 | 2 | 待契約／來源版本核定 |
 | 10 | 教8.專、兼任輔導人員數-以「校」統計 | 3 | 待契約／來源版本核定 |
