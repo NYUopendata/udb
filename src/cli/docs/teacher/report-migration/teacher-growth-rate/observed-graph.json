@@ -1,0 +1,74 @@
+{
+  "schema": "teacher6.observed-graph-scan.v1",
+  "method": "Exact source-text call and registration pattern scan with line numbers and SHA-256",
+  "expectedGraph": "expected-graph.md",
+  "stageCount": 7,
+  "stages": [
+    {
+      "stage": "ReadSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        20,
+        26
+      ]
+    },
+    {
+      "stage": "Validate",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        29
+      ]
+    },
+    {
+      "stage": "ApplyBusinessRules",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        30
+      ]
+    },
+    {
+      "stage": "ShapeTarget",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        31
+      ]
+    },
+    {
+      "stage": "PrepareWrite",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        33
+      ]
+    },
+    {
+      "stage": "Commit",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        57
+      ]
+    },
+    {
+      "stage": "ProjectResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs",
+      "lines": [
+        59
+      ]
+    }
+  ],
+  "checks": {
+    "programRouteLine": 6,
+    "targetPolicyLine": 35,
+    "sqlDuplicateLine": 118,
+    "sqlSequenceLine": 120,
+    "sqlInsertLine": 123,
+    "sqlCommitLine": 124
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "39e5b0717f06b7a706c4fc3e2841deef367937959e9f89939e9f85400a8a305d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherGrowthRateCommand.cs": "2bb1e812a458eb7464e6dc980078f366ba406e83cfdaf98174eaafaeeaba9eac",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateImporter.cs": "c81eefaae4758fca5ea27dee70d3d3859bb3a28d6ec0f048208e2692639d61cd",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateWriteStages.cs": "05292fe175dd8526b5d720f75d984f2bf5f2b00a920e0a00f5dfc24703ec4ad9"
+  },
+  "result": "MATCH",
+  "limits": "Static text scan confirms only listed call order and route/policy patterns. It does not prove runtime branches, dataflow, or transaction effects; unit and isolated SQL acceptance cover those separately."
+}

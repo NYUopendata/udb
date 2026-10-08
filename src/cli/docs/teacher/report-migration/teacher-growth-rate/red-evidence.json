@@ -1,0 +1,103 @@
+{
+  "schema": "teacher6.behavior-red-evidence.v1",
+  "gate": "REVIEWED_VALID_RED",
+  "snapshotHead": "7214bce055c1793ee28299338ea5e531da3ebb89",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherGrowthRateContractBoundary.cs": "31c4532fa2521fad4afa40cb2e7d84693eaa665c1c9ee6c1c3bc37ed067e05d0",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherGrowthRateContractTests.cs": "4b7ac0f42c8083fb6a9451742e11448df3bdf128b8f5518a931fb2652af40b5c",
+    "src/cli/docs/teacher/report-migration/teacher-growth-rate/normalization.json": "66c66a6feb2f65cf7470c26a46a676b53e3d2b1c1e8416c975bc3bb71993b3ea",
+    "src/cli/docs/teacher/report-migration/teacher-growth-rate/contract-candidate.md": "192d89cde2e47208f02c9be0f1cecbd5c77e642b9f00140b2442c585d1441300"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "rawLogArchiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherGrowthRateContractTests --list-tests",
+      "processExit": 0,
+      "rawLogArchiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherGrowthRateContractTests --logger 'trx;LogFileName=teacher-growth-rate-red.trx' --results-directory /home/cys/core/projects/udb-teacher/src/cli/.local/teacher-growth-rate-red-20261008",
+      "processExit": 1,
+      "rawLogArchiveMember": "test.log",
+      "trxArchiveMember": "teacher-growth-rate-red.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-growth-rate/evidence/behavior-red-logs-trx.tar.gz",
+  "rawArchiveSha256": "bf5d06e283f4998a6a18e06088a886ff0c4b3d9d31bc984dbdc986b7321d59e7",
+  "expectedTestCount": 6,
+  "discoveredTestCount": 6,
+  "executedTestCount": 6,
+  "passed": 0,
+  "failed": 6,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherGrowthRateContractTests.T6_02_wrong_same_width_header_is_rejected",
+      "outcome": "Failed",
+      "assertion": [
+        "Assert.False() Failure",
+        "Expected: False",
+        "Actual:   True"
+      ],
+      "contractRule": "Validate rejects a same-width header alias instead of the exact 12 approved headers"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherGrowthRateContractTests.T6_03_percentages_preserve_114_source_values_without_recalculation",
+      "outcome": "Failed",
+      "assertion": [
+        "Assert.Equal() Failure: Values differ",
+        "Expected: -0.28",
+        "Actual:   0"
+      ],
+      "contractRule": "ApplyBusinessRules preserves the approved source percentage values without recomputation"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherGrowthRateContractTests.T6_04_1R10_source_values_and_zeroes_are_preserved",
+      "outcome": "Failed",
+      "assertion": [
+        "Assert.Equal() Failure: Values differ",
+        "Expected: 7",
+        "Actual:   0"
+      ],
+      "contractRule": "ShapeTarget preserves the approved 1R10 source values and non-source flags"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherGrowthRateContractTests.T6_05_duplicate_school_in_source_rejects_whole_batch",
+      "outcome": "Failed",
+      "assertion": [
+        "Assert.Throws() Failure: No exception was thrown",
+        "Expected: typeof(System.IO.InvalidDataException)"
+      ],
+      "contractRule": "Validate rejects duplicate school codes for the whole source batch"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherGrowthRateContractTests.T6_06_existing_same_year_source_school_regular_is_duplicate",
+      "outcome": "Failed",
+      "assertion": [
+        "Assert.True() Failure",
+        "Expected: True",
+        "Actual:   False"
+      ],
+      "contractRule": "Commit recognizes an existing YEAR/DATA_SOURCE/UNIVERSITY_KEY/REGULAR tuple for whole-batch rejection"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherGrowthRateContractTests.T6_01_unapproved_source_hash_is_rejected",
+      "outcome": "Failed",
+      "assertion": [
+        "Assert.False() Failure",
+        "Expected: False",
+        "Actual:   True"
+      ],
+      "contractRule": "ReadSource rejects a source SHA outside the approved 114 single-sheet contract"
+    }
+  ],
+  "review": "All six discovered tests executed against a compilable boundary stub and failed on contract assertions. Main agent reviewed Gate 2 and authorized implementation fill; this record retains the original prefill hashes and log archive."
+}
