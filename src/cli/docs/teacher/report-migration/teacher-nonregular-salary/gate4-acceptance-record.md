@@ -1,6 +1,6 @@
 # 教10 Gate 4 隔離驗收紀錄
 
-狀態：**隔離驗收完成，待主 agent Gate 4 審查**。核定來源與決策見 [Gate 1 契約](contract-candidate.md)；預期與已觀測路徑見 [Expected Graph](expected-graph.md)、[Gate 3 Observed Graph](observed-graph.md)、[Gate 4 Observed Graph](gate4-observed-graph.md)。完整檔案 SHA、原始 log／exit／TRX 與隔離庫狀態索引見 [Gate 4 證據](gate4-evidence.json)。所有 SQL 寫入限本機 allowlist `IPWEB_TEACHER10_*_20261008`；正式庫零寫入。
+狀態：**隔離驗收與 Gate 4 主審通過；實作與證據 scoped commit `00ac443ff` 已建立（未推送）**。核定來源與決策見 [Gate 1 契約](contract-candidate.md)；預期與已觀測路徑見 [Expected Graph](expected-graph.md)、[Gate 3 Observed Graph](observed-graph.md)、[Gate 4 Observed Graph](gate4-observed-graph.md)。完整檔案 SHA、原始 log／exit／TRX 與隔離庫狀態索引見 [Gate 4 證據](gate4-evidence.json)。所有 SQL 寫入限本機 allowlist `IPWEB_TEACHER10_*_20261008`；正式庫零寫入。
 
 ## 原件、逐欄與首匯
 

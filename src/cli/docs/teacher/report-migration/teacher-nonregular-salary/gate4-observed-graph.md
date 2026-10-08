@@ -1,6 +1,6 @@
 # 教10 Gate 4 Observed Graph
 
-狀態：**本機隔離 SQL 驗收完成，待主 agent 審查**。Gate 3 的 [Observed Graph](observed-graph.md) 保留當時只完成 JSON 預覽的歷史狀態；本圖記錄後續實際執行的 SQL 路徑。案例、逐欄 oracle 與原始證據見 [Gate 4 驗收紀錄](gate4-acceptance-record.md)及[證據索引](gate4-evidence.json)。正式庫零寫入。
+狀態：**本機隔離 SQL 驗收完成，Gate 4 主審通過**。Gate 3 的 [Observed Graph](observed-graph.md) 保留當時只完成 JSON 預覽的歷史狀態；本圖記錄後續實際執行的 SQL 路徑。案例、逐欄 oracle 與原始證據見 [Gate 4 驗收紀錄](gate4-acceptance-record.md)及[證據索引](gate4-evidence.json)。正式庫零寫入。
 
 ```mermaid
 flowchart TD

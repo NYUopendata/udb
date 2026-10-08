@@ -1003,8 +1003,8 @@
       "title_zh": "教10. 編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計",
       "identity_status": "provisional",
       "note": "114 學年度兩份核定整包 raw 已驗收；其餘候選仍保留為盤點資料，不視為已核定來源",
-      "status": "RAW_114_ISOLATED_PASS_GATE5_REVIEW_PENDING",
-      "implementation_status": "CLI_IMPLEMENTED_UNCOMMITTED_GATE5_REVIEW_PENDING",
+      "status": "RAW_114_ISOLATED_PASS_COMMITTED_LOCAL",
+      "implementation_status": "CLI_COMMITTED_ROOT_REVIEW_PASS_WITH_LIMITS",
       "acceptance_status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
       "profiles": [
         "profile-c20da923a4dd52d9",
@@ -1117,7 +1117,8 @@
             "source_sha256": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf"
           }
         ]
-      }
+      },
+      "implementation_commit": "00ac443ff0e26c2f1eba4e76b5f4d8584fe67951"
     },
     {
       "order": 13,
