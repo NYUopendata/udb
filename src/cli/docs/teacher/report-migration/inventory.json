@@ -1127,8 +1127,8 @@
       "title_zh": "教11.編制外專任教師數及其比率-以「校」統計 (112學年度起)",
       "identity_status": "provisional",
       "note": "114 學年度核定兩司三份來源 raw 已完成隔離驗收；112／113 及其他候選仍待審定",
-      "status": "RAW_114_ISOLATED_PASS_LOCAL",
-      "implementation_status": "CLI_IMPLEMENTED_GATE4_REVIEW_PASS",
+      "status": "RAW_114_ISOLATED_PASS_COMMITTED_LOCAL",
+      "implementation_status": "CLI_COMMITTED_GATE4_REVIEW_PASS",
       "acceptance_status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
       "profiles": [
         "profile-95e9ed3e2d3704b3",
@@ -1238,7 +1238,8 @@
           {"unit": "HEDB_MAIN", "original_rows": 222, "source_sha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc"},
           {"unit": "HEDB_CORRECTION", "original_rows": 6, "source_sha256": "67ccc74cec06ffc644b84ee0984510e17c3747bbcf1f7d50dac0ce9d84a6ca52"}
         ]
-      }
+      },
+      "implementation_commit": "af4c98267db86503a17ce80d5eca96256754f5b8"
     },
     {
       "order": 14,
