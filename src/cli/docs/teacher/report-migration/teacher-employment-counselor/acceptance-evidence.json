@@ -1,0 +1,29 @@
+{
+  "schema": "teacher8.acceptance-evidence-index.v1",
+  "archive": "src/cli/docs/teacher/report-migration/teacher-employment-counselor/evidence/isolated-acceptance-summaries-tests.tar.gz",
+  "archiveSha256": "00f7b24091631381b22dd823ddd6d6bb74e886d79663881f237de58b9e94a640",
+  "sanitized": true,
+  "excludes": [
+    "full per-row process result",
+    "database configurations and credentials",
+    "source Excel files"
+  ],
+  "members": {
+    "bootstrap-main.json": "d2ed8003679a9aed1f94945b37dd481988fbf2dc74e0a22af1f0abfb014c21ce",
+    "bootstrap-partial.json": "f1ee34f711d6b546a0c2d83024d32b0110839f3fb6a563c547d17be55466a23c",
+    "bootstrap-rollback.json": "712360d9e21e9fe1dca536afbb4391e0f10044787a508b095820811e520492b0",
+    "bootstrap-invalid.json": "4450e06886bccd4784b95c70a34d6cdd8585137b881eab4ff14452fc97a86642",
+    "main-first-oracle.json": "d99793d67321595d933c502495bfbff177974624b419fadcb40857b3ff43c5bb",
+    "main-repeat-oracle.json": "abf76a10fff8c7fde39c053521e6287c7afad8a21dab5dfef97d09f670c600f1",
+    "transaction-replay.json": "7936ee0849a5131efa06eb9d763793570aef824112a9cc5e689d695f18745207",
+    "cross-db-oracle.json": "89dd830daf155210424da149b7067a95d2f95d9de86aaf3467aed30b7545f991",
+    "mixed-invalid-oracle.json": "b9e669025d6070454af0ea1a3b382557dc874e2cbae3d7cc9f413d4b68c855d7",
+    "final-cli-build.log": "9b6b892013b9336361098358d7829c9a4497b590b51c398563be9f978df694b6",
+    "mixed-build.log": "70fb109028db724faf922fd1c2d2544796b7437d7961826de0093215d9cb0c74",
+    "final-unit.log": "fd366dd8b6de2f3afed2bfac4aeb827bd9cc607544fd8a679d3d158795e32270",
+    "teacher8-final-unit.trx": "43a4516db565ef18f63c13eae5ccd16491b089860d9eb05a7953fecd81613cc8",
+    "final-architecture.log": "54fc327fa4c9d3222b9e49e5301788343825149166b13a31b119236e38fd52a1",
+    "teacher8-final-architecture.trx": "2e1c381a403c5326b592764cea37c8da73d0d51671e743d3cff61b2b485ece36",
+    "final-python-unittest.log": "129eee488f051b2437443b9e905836d4608ea7f609f670083769d273d67d9086"
+  }
+}

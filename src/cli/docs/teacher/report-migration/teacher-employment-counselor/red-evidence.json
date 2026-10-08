@@ -1,0 +1,180 @@
+{
+  "schema": "teacher8.behavior-red-evidence.v1",
+  "gate": "REVIEWED_VALID_RED",
+  "snapshotHead": "4c4e4fae2ab293d00c1a18f9610a58f0a5a9c8cd",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherEmploymentCounselorContractBoundary.cs": "1a50c17f7fd19921af4fda1c7e6c36fb227f6a84f4d5b3ce410ae95e8f0c7698",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherEmploymentCounselorContractTests.cs": "960b0ab781c9ccbae157762e4f651d5482ca44959266f0c005bb04e2da0a77d4",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/normalization.json": "25383ac34d18f0d205ce9e8eeeaaf85fba9e5769de4e6f7b98d753afe2533faa",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/contract-candidate.md": "160d3ca6dc1fdd75a7697da941d10682ef8b59ae878417b06e0f45d80f6e7ab4",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/expected-graph.md": "4600956a9fa222e806071d967f410cc965a882ba33bd81eea21c66e3129b788b"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "rawLogArchiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherEmploymentCounselorContractTests --list-tests",
+      "processExit": 0,
+      "rawLogArchiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherEmploymentCounselorContractTests --logger trx;LogFileName=teacher-employment-counselor-red.trx --results-directory /home/cys/core/projects/udb-teacher/src/cli/.local/teacher-employment-counselor-red-20261008-v1",
+      "processExit": 1,
+      "rawLogArchiveMember": "test.log",
+      "trxArchiveMember": "teacher-employment-counselor-red.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-employment-counselor/evidence/behavior-red-logs-trx.tar.gz",
+  "rawArchiveSha256": "0a2542925bc398bf3c418f854d8ac8973cbb85bddb3e0fb97d9178dbc8c2dde9",
+  "expectedTestCaseCount": 22,
+  "discoveredTestCaseCount": 22,
+  "executedTestCaseCount": 22,
+  "passed": 0,
+  "failed": 22,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_01_approved_flat_source_is_accepted(sha: \"b5e84d776b92e1a3d877d494daec9e0e5ea493ece8adc37b48\"···, mapping: \"teacher-employment-counselor-113-tvedb-third\", count: 584)",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure",
+      "contractRule": "Approved two-source flat manifest accepted"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_01_approved_flat_source_is_accepted(sha: \"eee6aa1b04d2bc9e6cb583115d932fd094b819fb945f37c62a\"···, mapping: \"teacher-employment-counselor-113-hedb-third\", count: 450)",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure",
+      "contractRule": "Approved two-source flat manifest accepted"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_02_unapproved_source_contract_is_rejected(sha: \"b5e84d776b92e1a3d877d494daec9e0e5ea493ece8adc37b48\"···, mapping: \"teacher-employment-counselor-113-tvedb-third\", count: 583)",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Wrong source SHA, mapping ID or row count rejected"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_02_unapproved_source_contract_is_rejected(sha: \"b5e84d776b92e1a3d877d494daec9e0e5ea493ece8adc37b48\"···, mapping: \"wrong-mapping\", count: 584)",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Wrong source SHA, mapping ID or row count rejected"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_02_unapproved_source_contract_is_rejected(sha: \"wrong-sha\", mapping: \"teacher-employment-counselor-113-tvedb-third\", count: 584)",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Wrong source SHA, mapping ID or row count rejected"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_03_same_width_wrong_header_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.False() Failure",
+      "contractRule": "Exact eight-column header contract"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_04_valid_rows_map_one_raw_row_and_keep_zero(source: \"HEDB\", semester: \"1\", kind: \"Full\", license: \"Y\", expectedKind: \"Full\", expectedLicense: \"Y\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Single() Failure: The collection was empty",
+      "contractRule": "One source row maps to one raw row; code aliases and zero counts"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_04_valid_rows_map_one_raw_row_and_keep_zero(source: \"HEDB\", semester: \"2\", kind: \"Part\", license: \"N\", expectedKind: \"Part\", expectedLicense: \"N\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Single() Failure: The collection was empty",
+      "contractRule": "One source row maps to one raw row; code aliases and zero counts"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_04_valid_rows_map_one_raw_row_and_keep_zero(source: \"TVEDB\", semester: \"上\", kind: \"專任\", license: \"是\", expectedKind: \"Full\", expectedLicense: \"Y\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Single() Failure: The collection was empty",
+      "contractRule": "One source row maps to one raw row; code aliases and zero counts"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_04_valid_rows_map_one_raw_row_and_keep_zero(source: \"TVEDB\", semester: \"下\", kind: \"兼任\", license: \"否\", expectedKind: \"Part\", expectedLicense: \"N\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Single() Failure: The collection was empty",
+      "contractRule": "One source row maps to one raw row; code aliases and zero counts"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"\", license: \"是\", counselor: \"5\", employment: \"2\", field: \"專兼任\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"專任\", license: \"\", counselor: \"5\", employment: \"2\", field: \"是否具有專業證照\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"專任\", license: \"是\", counselor: \"\", employment: \"2\", field: \"輔導人員數\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"專任\", license: \"是\", counselor: \"1.5\", employment: \"2\", field: \"輔導人員數\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"專任\", license: \"是\", counselor: \"5\", employment: \"-2\", field: \"就業輔導人員數\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"專任\", license: \"未知\", counselor: \"5\", employment: \"2\", field: \"是否具有專業證照\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_05_invalid_classification_or_count_rejects_only_that_row(kind: \"未知\", license: \"是\", counselor: \"5\", employment: \"2\", field: \"專兼任\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Invalid classification or count rejects only source row and preserves original values"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_06_source_natural_key_collision_rejects_with_both_line_numbers",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Source-internal natural-key collision rejects with both source line numbers"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_07_existing_key_is_ignored_without_count_update",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Existing natural key ignored without updating count"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_08_partial_existing_only_adds_missing_rows",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Partial existing adds only missing row"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_09_process_result_json_has_original_values_and_reason",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure",
+      "contractRule": "Process result JSON has source row, original values, status and reason"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorContractTests.T8_10_sql_failure_projects_rolled_back_status",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure",
+      "contractRule": "SQL rollback projects rolled_back process status"
+    }
+  ],
+  "reviewNote": "Every failure was a behavior assertion; no compile, discovery, dependency, testhost or environment failure. Existing 50 compiler warnings are unrelated baseline warnings.",
+  "sourceSnapshotArchive": "src/cli/docs/teacher/report-migration/teacher-employment-counselor/evidence/red-source-snapshot.tar.gz",
+  "sourceSnapshotArchiveSha256": "c7a9a4d04fe9133956f1d27a244e8fd69d7f1d59496e9af6a7bd5418f64eb07e",
+  "sourceSnapshotNote": "SourceFilesSha256 refer to this frozen pre-fill archive; the working files may change during fill."
+}

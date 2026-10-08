@@ -1,0 +1,72 @@
+{
+  "schema": "teacher8.batch-red-evidence.v1",
+  "gate": "REVIEWED_VALID_RED",
+  "relationshipToFirstRed": "Additive batch RED after original 22-case RED; original evidence and source hashes preserved.",
+  "snapshotHead": "4c4e4fae2ab293d00c1a18f9610a58f0a5a9c8cd",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherEmploymentCounselorBatchBoundary.cs": "cf73bd83d0d77e5de2b7390b090857c81b4aea172fabbe54e5920cd59d968deb",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherEmploymentCounselorBatchContractTests.cs": "e2b95af8da58ff4649b853bc73ec792e5c8f00ec5957d423bbd10267569c6594",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/contract-candidate.md": "160d3ca6dc1fdd75a7697da941d10682ef8b59ae878417b06e0f45d80f6e7ab4",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/expected-graph.md": "4600956a9fa222e806071d967f410cc965a882ba33bd81eea21c66e3129b788b"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "rawLogArchiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherEmploymentCounselorBatchContractTests --list-tests",
+      "processExit": 0,
+      "rawLogArchiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherEmploymentCounselorBatchContractTests --logger trx;LogFileName=teacher-employment-counselor-batch-red.trx --results-directory /home/cys/core/projects/udb-teacher/src/cli/.local/teacher-employment-counselor-batch-red-20261008-v1",
+      "processExit": 1,
+      "rawLogArchiveMember": "test.log",
+      "trxArchiveMember": "teacher-employment-counselor-batch-red.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-employment-counselor/evidence/batch-red-logs-trx.tar.gz",
+  "rawArchiveSha256": "ac2de7dccc34c61da12075eb3504116ca6f09f455f1b453cf25129c8c6a25258",
+  "expectedTestCaseCount": 4,
+  "discoveredTestCaseCount": 4,
+  "executedTestCaseCount": 4,
+  "passed": 0,
+  "failed": 4,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorBatchContractTests.T8B_01_invalid_second_source_prevents_any_commit_callback",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid second source causes zero commit callbacks"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorBatchContractTests.T8B_02_two_valid_sources_commit_once_as_combined_batch",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Two valid sources commit once as a combined batch"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorBatchContractTests.T8B_03_alias_school_codes_same_resolved_key_reject_before_commit",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Different school IDs resolving to same UNIVERSITY_KEY collide before write"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherEmploymentCounselorBatchContractTests.T8B_04_sql_fault_returns_rolled_back_rows_and_nonzero_exit",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "SQL callback fault returns per-row rolled_back and nonzero exit"
+    }
+  ],
+  "reviewNote": "Every failure is an assertion failure; no build, discovery, dependency, testhost or environment failure.",
+  "sourceSnapshotArchive": "src/cli/docs/teacher/report-migration/teacher-employment-counselor/evidence/red-source-snapshot.tar.gz",
+  "sourceSnapshotArchiveSha256": "c7a9a4d04fe9133956f1d27a244e8fd69d7f1d59496e9af6a7bd5418f64eb07e",
+  "sourceSnapshotNote": "SourceFilesSha256 refer to this frozen pre-fill archive; the working files may change during fill."
+}

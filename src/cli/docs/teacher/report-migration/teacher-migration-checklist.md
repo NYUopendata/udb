@@ -25,7 +25,7 @@
 | 7 | 教5.日間學制生師比-以「校」統計 | 1 | 114 單表摘要 raw 匯入完成本機隔離驗收：147 校原件→平面／JSON／SQL 逐欄 0 差異；正式 schema 唯讀、參照用已驗快照；真 SQL 故障 rollback／重試與重匯拒絕均 PASS。完整 Unit 1355、架構 37 PASS；正式庫 0 寫入。112／113 與衍生 view 另案。[契約](teacher-student-ratio/contract-candidate.md)／[驗收](teacher-student-ratio/acceptance-record.json) |
 | 8 | 教6.近3學年度專任教師數增減比率-以「校」統計 | 1 | 114 統計處單表 raw：前處理 147 列逐格 0 差異、CLI JSON／隔離 SQL 逐欄 0 差異、重匯拒絕與真 SQL 故障 rollback／retry PASS；主 agent commit 前審查通過，實作與證據 commit `fc506ef58`（未推送）。正式 schema／參照唯讀，正式庫 0 寫入；112／113、衍生 view、發布另案。[契約](teacher-growth-rate/contract-candidate.md)／[驗收](teacher-growth-rate/acceptance-record.json) |
 | 9 | 教7.專任教師升等通過人數及其通過比率-以「校」統計 | 2 | 113 學年度／11410 第三次技專＋高教 raw 隔離驗收 PASS；312 原列→1,248 raw、預置資料部分重匯及真 SQL rollback／retry PASS，正式庫 0 寫入；衍生 view 另案；主 agent 終審通過，實作與證據 commit `4f652c25a`（未推送）；[驗收](teacher-promotion/acceptance-record.json) |
-| 10 | 教8.專、兼任輔導人員數-以「校」統計 | 3 | 待契約／來源版本核定 |
+| 10 | 教8.專、兼任輔導人員數-以「校」統計 | 3 | 已核定 113 學年度／11410 第三次技專＋高教兩份單表 raw；前處理、CLI 與本機隔離 SQL 驗收 PASS：原件 1,034 列逐欄零差、重匯全忽略、部分既存補缺、真 SQL rollback／retry、無效列逐列拒絕。正式庫 0 寫入；Gate 4 正式庫重查登入 18456，完整 `sys.*` 原始快照缺失，限制詳[驗收](teacher-employment-counselor/acceptance-record.json)。主 agent 終審與 scoped commit 待完成；衍生 view、其他年度及發布另案。 |
 | 11 | 教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計 | 2 | 待契約／來源版本核定 |
 | 12 | 教10. 編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計 | 3 | 待契約／來源版本核定 |
 | 13 | 教11.編制外專任教師數及其比率-以「校」統計 (112學年度起) | 3 | 待契約／來源版本核定 |

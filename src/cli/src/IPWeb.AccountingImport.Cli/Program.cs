@@ -2,6 +2,8 @@ using IPWeb.AccountingImport.Cli.CommandLine;
 
 return args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-employment-counselor"
+        ? TeacherEmploymentCounselorCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-promotion"
         ? TeacherPromotionCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-growth-rate"

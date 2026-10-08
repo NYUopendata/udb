@@ -1,0 +1,43 @@
+{
+  "schema": "teacher8.preprocessing-evidence.v1",
+  "status": "PASS_WITH_DISCLOSED_TYPE_REPRESENTATION",
+  "configSha256": "25383ac34d18f0d205ce9e8eeeaaf85fba9e5769de4e6f7b98d753afe2533faa",
+  "command": "python3 src/cli/tools/excel/normalize_excel.py --source <each approved original> --config src/cli/docs/teacher/report-migration/teacher-employment-counselor/normalization.json --out src/cli/.local/teacher-employment-counselor-preprocessing-20261008",
+  "sources": [
+    {
+      "mappingId": "teacher-employment-counselor-113-tvedb-third",
+      "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/教職類/113技專專、兼任輔導人員數.xlsx",
+      "sourceSha256": "b5e84d776b92e1a3d877d494daec9e0e5ea493ece8adc37b486f36ff8b2306f6",
+      "sourceSheet": "工作表1",
+      "sourceDataRows": 584,
+      "outputPath": "src/cli/.local/teacher-employment-counselor-preprocessing-20261008/teacher-employment-counselor-113-tvedb-teacher-employment-counselor-raw-工作表1-teacher-employment-counselor-113-tvedb-third-2206514506a6.normalized.xlsx",
+      "outputSha256": "35942feb775972178b38d73ab3581fa886ce34224ab8d8f7e8c837fafe2ea4b3",
+      "manifestSha256": "37089d443356751292b60bd038a1549b733d9b72c1cfb7dfcd2a78c6e46e305c",
+      "validationReportSha256": "3a3506398ae561d644ebf34da5a4c341018cd5ca7a9a09e3af903615bb2b3ab3",
+      "sourceRowMapping": {"kind": "contiguous", "outputStartRow": 2, "sourceStartRow": 2, "count": 584},
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "lexicalCellDifferencesIncludingHeader": 0,
+      "cellTypeDifferences": 0,
+      "isolatedRows": 0
+    },
+    {
+      "mappingId": "teacher-employment-counselor-113-hedb-third",
+      "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/教職類/113-高教專、兼任輔導人員數.xlsx",
+      "sourceSha256": "eee6aa1b04d2bc9e6cb583115d932fd094b819fb945f37c62a7b212d36988ae8",
+      "sourceSheet": "工作表2",
+      "sourceDataRows": 450,
+      "outputPath": "src/cli/.local/teacher-employment-counselor-preprocessing-20261008/teacher-employment-counselor-113-hedb-teacher-employment-counselor-raw-工作表2-teacher-employment-counselor-113-hedb-third-8e7dbcdb11eb.normalized.xlsx",
+      "outputSha256": "94e5d23c5311b42a135dced81678d25bc7738510c15203cb27855db9c60303ed",
+      "manifestSha256": "33272f9d2e76164e05222ce45587308207de013140d08507a2ec976417050880",
+      "validationReportSha256": "19e5ead6469eeec98ac04566ae63fc288dfdd0456a5933367d01a6e180fee500",
+      "sourceRowMapping": {"kind": "contiguous", "outputStartRow": 2, "sourceStartRow": 2, "count": 450},
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "lexicalCellDifferencesIncludingHeader": 0,
+      "cellTypeDifferences": 900,
+      "typeDifferenceExplanation": "The 450 numeric Excel cells in each of two count columns became text cells; lexical values match. This is the shared Python normalizer's known format representation.",
+      "isolatedRows": 0
+    }
+  ],
+  "combinedSourceRows": 1034,
+  "note": "Original and normalized workbooks were compared independently cell by cell with openpyxl; source row mapping and hashes were checked against both manifests. Local generated artifacts remain under src/cli/.local."
+}
