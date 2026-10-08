@@ -1,6 +1,6 @@
 {
   "schema": "teacher9.acceptance-record.v1",
-  "status": "ISOLATED_SQL_PASS_WITH_FORMAL_REFERENCE_LIMITATION_MAIN_REVIEW_PASS_COMMIT_PENDING",
+  "status": "ISOLATED_SQL_PASS_WITH_FORMAL_REFERENCE_LIMITATION_COMMITTED_LOCAL",
   "checkedUtc": "2026-10-08T07:10:58.065120+00:00",
   "source": {
     "scope": "11410/12-18 second Personnel Office single sheet 工作表1, 114 academic year",
@@ -120,8 +120,10 @@
     "Per-original-row CLI process results remain in ignored .local because they include source salary values; tracked evidence contains aggregates and SHA indices only."
   ],
   "commitGate": {
-    "stagedReview": "pending final parent commit",
+    "stagedReview": "main agent scoped implementation and evidence commit completed",
     "activePreCommitHook": false,
-    "stagedWhitespaceCheck": "PASS"
+    "stagedWhitespaceCheck": "PASS",
+    "implementationAndEvidenceCommit": "ec059b1fa",
+    "sealedShaIndexScope": "acceptance-evidence.json hashes refer to the artifacts in the first commit; this status-only closeout revision is excluded"
   }
 }
