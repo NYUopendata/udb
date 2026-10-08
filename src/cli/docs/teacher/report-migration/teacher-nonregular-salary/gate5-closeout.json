@@ -1,0 +1,90 @@
+{
+  "schema": "teacher10.gate5-closeout.v1",
+  "status": "READY_FOR_PARENT_PRECOMMIT_REVIEW",
+  "checkedUtc": "2026-10-08T08:27:45.040111+00:00",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "formalWrites": 0,
+  "scope": "114 academic year TVEDB 12/09 and HEDB 12/22 revised whole-workbook raw only",
+  "gate4Evidence": {
+    "path": "gate4-evidence.json",
+    "sha256": "491861e4c423544f430f96ea77b7dc4932b6b2e43c295e98e978a79200963898",
+    "size": 44432
+  },
+  "checks": {
+    "fullSolutionBuild": {
+      "command": "dotnet build src/cli/IPWeb.AccountingImport.slnx --no-restore",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 13
+    },
+    "fullUnit": {
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore --logger trx",
+      "exitCode": 0,
+      "passed": 1474,
+      "failed": 0
+    },
+    "architecture": {
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --no-restore --logger trx",
+      "exitCode": 0,
+      "passed": 37,
+      "failed": 0
+    },
+    "relatedPython": {
+      "teacher10Passed": 3,
+      "teacher9NoSkipPassed": 6,
+      "evidence": "gate4-evidence.json"
+    },
+    "preCommitHook": {
+      "path": "/home/cys/core/projects/udb/.git/hooks/pre-commit",
+      "enabled": false
+    }
+  },
+  "files": {
+    "gate5-full-build.log": {
+      "sha256": "35cd9ea2e571e8ca0a7b541465db5601e5af2b01dcbfd4c8a9805c2b1f9c1eca",
+      "size": 14612
+    },
+    "gate5-full-build.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate5-full-unit.log": {
+      "sha256": "9440f02c864e38eccf678c6b4498c9c352723e78cf7d86d5ae8d0b33fa9ecaca",
+      "size": 1338
+    },
+    "gate5-full-unit.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate5-full-architecture.log": {
+      "sha256": "214de3f833c2e9f01ef6907db9b397f83b585859d809b50f0814ecf99e3d18f3",
+      "size": 1391
+    },
+    "gate5-full-architecture.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "teacher10-gate5-full-unit.trx": {
+      "sha256": "934f5142b031100e72ef5a00eb93adbce404e60ea714a59184a88579e08fce1f",
+      "size": 2311838
+    },
+    "teacher10-gate5-full-architecture.trx": {
+      "sha256": "a8bf94ff64677ec88c073907281868fa9c5ff9751c33d35a479e3e09742516bc",
+      "size": 64184
+    }
+  },
+  "limits": [
+    "Formal database write and publication not performed",
+    "112 and 113 academic years not accepted",
+    "Derived report view not accepted",
+    "Optional broad Python suite could not load because pytest is absent; see gate4-python.log"
+  ],
+  "staging": {
+    "pathCount": 178,
+    "pathsSha256": "c3be1bdcb1dd9f745b2ef57f9ecb2cb32436ff4cb6f16ec8baaa0e16732f35af",
+    "whitespaceCheckExit": 0,
+    "containsOriginalXlsx": false,
+    "containsLocalDetailedOrBuildOutput": false
+  }
+}

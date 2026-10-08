@@ -1,0 +1,122 @@
+{
+  "schema": "ipweb.teacher10.formal-readonly-evidence.v1",
+  "checkedUtc": "2026-10-08T07:32:54.978744+00:00",
+  "formalDatabase": "HEIP_114_PRODUCTION",
+  "readOnlyQueries": {
+    "sourceMaster": "SELECT UNIVERSITY_ID,UNIVERSITY_KEY,UNIVERSITY_NAME,ACTIVE,IS_OLD FROM dbo.SYS_B_UNIVERSITY ORDER BY UNIVERSITY_ID,UNIVERSITY_KEY",
+    "raw": "SELECT r.[YEAR],r.DATA_SOURCE,r.UNIVERSITY_KEY,u.UNIVERSITY_ID,r.OFFICIAL_POST,r.TEACHER_KIND,r.CONTRACT_RANK,r.AVG_SALARY,r.AVG_RATIO,r.NON_REGULAR_AVG_SALARY_SERIAL_KEY,r.HAVE_DATA,r.ACTIVE,r.TRX_USER_KEY,r.TRX_USER_SERIAL_KEY FROM dbo.MOE_TEACHER_AVG_SALARY r LEFT JOIN dbo.SYS_B_UNIVERSITY u ON u.UNIVERSITY_KEY=r.UNIVERSITY_KEY WHERE r.[YEAR]=114 AND r.OFFICIAL_POST='Out' AND r.DATA_SOURCE IN ('TVEDB','HEDB') ORDER BY r.DATA_SOURCE,r.UNIVERSITY_KEY,r.TEACHER_KIND,r.CONTRACT_RANK",
+    "fixedValues": "SELECT DATA_SOURCE,NON_REGULAR_AVG_SALARY_SERIAL_KEY,HAVE_DATA,ACTIVE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,COUNT_BIG(*) AS row_count FROM dbo.MOE_TEACHER_AVG_SALARY WHERE [YEAR]=114 AND OFFICIAL_POST='Out' AND DATA_SOURCE IN ('TVEDB','HEDB') GROUP BY DATA_SOURCE,NON_REGULAR_AVG_SALARY_SERIAL_KEY,HAVE_DATA,ACTIVE,TRX_USER_KEY,TRX_USER_SERIAL_KEY ORDER BY DATA_SOURCE"
+  },
+  "formalReferenceRowCount": 206,
+  "formalReferenceRowsSha256": "3a18a9fbae89a3a4db49fa1fce7e1149c30e0b970850af4368eeedf050bfeabe",
+  "formalRawRowCount": 1068,
+  "formalRawRowsSha256": "809d6198434de746c4fb6a4d11c2eaa74fdfa5f3de319fc1ea4604e683186d35",
+  "schemaSnapshotRelativePath": "../teacher-private-inside-salary/formal-schema-readonly-snapshot.json",
+  "schemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+  "schemaRecheck": {
+    "columns": {
+      "count": 16,
+      "equalToTeacher9Snapshot": true
+    },
+    "identity": {
+      "count": 1,
+      "equalToTeacher9Snapshot": true
+    },
+    "indexes": {
+      "count": 7,
+      "equalToTeacher9Snapshot": true
+    },
+    "keyConstraints": {
+      "count": 2,
+      "equalToTeacher9Snapshot": true
+    },
+    "checkConstraints": {
+      "count": 0,
+      "equalToTeacher9Snapshot": true
+    },
+    "defaultConstraints": {
+      "count": 0,
+      "equalToTeacher9Snapshot": true
+    },
+    "foreignKeys": {
+      "count": 0,
+      "equalToTeacher9Snapshot": true
+    }
+  },
+  "sources": [
+    {
+      "source": "TVEDB",
+      "relativePath": "11410/資訊公開/教育部/技職司/1209/(1階)教10(技職悅音)-回填1209.xlsx",
+      "sheet": "教10",
+      "sourceSha256": "e192ae61b5e8145ddca0e83ab98a057459367664fc13ea39012ac715835138e8",
+      "dataRowStart": 7,
+      "dataRowEnd": 125,
+      "sourceRows": 119,
+      "schoolCodes": 70,
+      "teacherTypes": {
+        "專業技術人員": 44,
+        "專案教學人員": 69,
+        "專業技術教師": 6
+      },
+      "sourceDataRowsSha256": "d19a1593a1933ac3722656b42bea1f74a0edbeb9b38ac0c1badc3ca539c67aec",
+      "referenceMissing": 0,
+      "referenceAmbiguous": 0,
+      "sourceNameDifferentFromMasterRows": 3,
+      "zeroCells": 390,
+      "wuCells": 0,
+      "formalRawRanksMatched": 476,
+      "formalSalaryRatioExactMatchCells": 952,
+      "formalSalaryRatioDifferenceCells": 0,
+      "formalOldUniversityKeyRankCount": 0
+    },
+    {
+      "source": "HEDB",
+      "relativePath": "11410/資訊公開/教育部/高教司/1222/1141219-【教10】114.10期-校庫教8(校庫順序)轉資訊平台-教10@@1219.xlsx",
+      "sheet": "★教10-給校庫 (修正)",
+      "sourceSha256": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf",
+      "dataRowStart": 5,
+      "dataRowEnd": 152,
+      "sourceRows": 148,
+      "schoolCodes": 74,
+      "teacherTypes": {
+        "專案教學人員": 74,
+        "專業技術人員": 74
+      },
+      "sourceDataRowsSha256": "34e6b91dda3ff769894c379998f39bda67ffd356e282d08b0c34434addd1ccab",
+      "referenceMissing": 0,
+      "referenceAmbiguous": 0,
+      "sourceNameDifferentFromMasterRows": 28,
+      "zeroCells": 0,
+      "wuCells": 778,
+      "formalRawRanksMatched": 592,
+      "formalSalaryRatioExactMatchCells": 1184,
+      "formalSalaryRatioDifferenceCells": 0,
+      "formalOldUniversityKeyRankCount": 8
+    }
+  ],
+  "limitations": [
+    "Formal query was SELECT only; no production write",
+    "Old 0007 university key is retained in formal raw; source lookup returns current key",
+    "Raw amount and ratio comparison applies contract rendering and is not an isolated CLI acceptance result"
+  ],
+  "formalFixedValueGroups": [
+    {
+      "DATA_SOURCE": "HEDB",
+      "NON_REGULAR_AVG_SALARY_SERIAL_KEY": 1,
+      "HAVE_DATA": "Y",
+      "ACTIVE": "Y",
+      "TRX_USER_KEY": "Robot",
+      "TRX_USER_SERIAL_KEY": 1,
+      "row_count": 592
+    },
+    {
+      "DATA_SOURCE": "TVEDB",
+      "NON_REGULAR_AVG_SALARY_SERIAL_KEY": 1,
+      "HAVE_DATA": "Y",
+      "ACTIVE": "Y",
+      "TRX_USER_KEY": "Robot",
+      "TRX_USER_SERIAL_KEY": 1,
+      "row_count": 476
+    }
+  ]
+}

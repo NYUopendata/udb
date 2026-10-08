@@ -75,6 +75,8 @@ def write_normalized_artifacts(
         report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
                       configSha256=config_sha256, sourceRowMapping=source_row_mapping,
                       columnMappings=column_mapping, isolatedRows=[])
+        if rule.skip_leading_source_rows:
+            report["skippedRows"] = normalized.skipped_source_rows or []
         if source_conversion is not None:
             report["sourceConversion"] = source_conversion
         if rule.value_transforms:
@@ -109,6 +111,9 @@ def write_normalized_artifacts(
                         validationReportSha256=sha256_file(report_path),
                         columnMapping=normalized.column_mapping,
                         sourceRowMapping=source_row_mapping)
+        if rule.skip_leading_source_rows:
+            manifest["declaredLeadingSourceRowsToSkip"] = rule.skip_leading_source_rows
+            manifest["skippedSourceRowCount"] = len(normalized.skipped_source_rows or [])
         if source_conversion is not None:
             manifest["sourceConversion"] = source_conversion
         if rule.value_transforms:

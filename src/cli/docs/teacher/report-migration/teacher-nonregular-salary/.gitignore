@@ -1,0 +1,4 @@
+.local/
+evidence/normalized-*/
+oracle/synthetic-fixture/bin/
+oracle/synthetic-fixture/obj/

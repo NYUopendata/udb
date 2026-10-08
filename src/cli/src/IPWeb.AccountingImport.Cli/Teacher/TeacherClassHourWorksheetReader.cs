@@ -8,7 +8,17 @@ public sealed class TeacherClassHourWorksheetReader
 {
     public SourceWorkbook Read(string path, string sheetName)
     {
-        if (!File.Exists(path)) throw new FileNotFoundException("Normalized workbook was not found.", path);
+        var rows = ReadAllRows(path, sheetName);
+        if (rows.Count < 2 || rows[0].RowNumber != 1)
+            throw new InvalidDataException("Normalized workbook must have one header row and at least one data row.");
+        var headers = rows[0].Cells.ToArray();
+        if (headers.Length == 0) throw new InvalidDataException("Normalized headers are empty.");
+        return new SourceWorkbook(path, sheetName, headers, rows.Skip(1).ToArray(), null);
+    }
+
+    public IReadOnlyList<WorksheetRow> ReadAllRows(string path, string sheetName)
+    {
+        if (!File.Exists(path)) throw new FileNotFoundException("Workbook was not found.", path);
         using var document = SpreadsheetDocument.Open(path, false);
         var book = document.WorkbookPart ?? throw new InvalidDataException("Normalized workbook part is missing.");
         var workbook = book.Workbook ?? throw new InvalidDataException("Normalized workbook metadata is missing.");
@@ -17,11 +27,7 @@ public sealed class TeacherClassHourWorksheetReader
         var part = (WorksheetPart)book.GetPartById(sheet.Id?.Value ?? throw new InvalidDataException("Normalized sheet ID is missing."));
         var worksheet = part.Worksheet ?? throw new InvalidDataException("Normalized worksheet data is missing.");
         var rows = worksheet.Descendants<Row>().Select(row => ParseRow(book, row)).ToArray();
-        if (rows.Length < 2 || rows[0].RowNumber != 1)
-            throw new InvalidDataException("Normalized workbook must have one header row and at least one data row.");
-        var headers = rows[0].Cells.ToArray();
-        if (headers.Length == 0) throw new InvalidDataException("Normalized headers are empty.");
-        return new SourceWorkbook(path, sheetName, headers, rows.Skip(1).ToArray(), null);
+        return rows;
     }
 
     private static WorksheetRow ParseRow(WorkbookPart book, Row row)

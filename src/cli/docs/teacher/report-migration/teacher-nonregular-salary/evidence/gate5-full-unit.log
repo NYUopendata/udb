@@ -1,0 +1,10 @@
+  IP.Report.Domain -> /home/cys/core/projects/udb-teacher/src/cli/src/IP.Report.Domain/bin/Debug/net10.0/IP.Report.Domain.dll
+  IPWeb.AccountingImport.Analyzers -> /home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Analyzers/bin/Debug/netstandard2.0/IPWeb.AccountingImport.Analyzers.dll
+  IPWeb.AccountingImport.Contracts -> /home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Contracts/bin/Debug/net10.0/IPWeb.AccountingImport.Contracts.dll
+  IPWeb.AccountingImport.Cli -> /home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Cli/bin/Debug/net10.0/IPWeb.AccountingImport.Cli.dll
+  IPWeb.AccountingImport.UnitTests -> /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-nonregular-salary/evidence/teacher10-gate5-full-unit.trx
+
+Passed!  - Failed:     0, Passed:  1474, Skipped:     0, Total:  1474, Duration: 636 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

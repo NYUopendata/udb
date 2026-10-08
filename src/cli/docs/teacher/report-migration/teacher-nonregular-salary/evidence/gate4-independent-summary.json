@@ -1,0 +1,81 @@
+{
+  "schema": "teacher10.gate4.independent-source-transactions.v1",
+  "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+  "initial": {
+    "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+    "rawRows": 0,
+    "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawBySource": {}
+  },
+  "hedbCommitted": {
+    "exitCode": 0,
+    "transactionStatus": "committed",
+    "totals": {
+      "originalRows": 148,
+      "written": 592,
+      "ready": 0,
+      "ignored": 0,
+      "rejected": 0,
+      "rolledBack": 0,
+      "valueDifferences": 0
+    },
+    "after": {
+      "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+      "schoolRows": 206,
+      "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+      "sequenceRows": 1,
+      "sequenceSha256": "a8310eb3ce51528938db707408fb5d8c92dfc0f64904f26caf92cd4b37c6d235",
+      "rawRows": 592,
+      "rawSha256": "b88675debf7a407209713e42898ac07f9672594398c91d93aaf3bceacb51d3d3",
+      "rawBySource": {
+        "HEDB": 592
+      }
+    }
+  },
+  "faultSql": "ALTER TABLE dbo.MOE_TEACHER_AVG_SALARY ADD CONSTRAINT CK_T10_TV_FAIL CHECK (DATA_SOURCE <> 'TVEDB' OR CONTRACT_RANK <> 'AP')",
+  "beforeTvedbFailure": {
+    "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "a8310eb3ce51528938db707408fb5d8c92dfc0f64904f26caf92cd4b37c6d235",
+    "rawRows": 592,
+    "rawSha256": "b88675debf7a407209713e42898ac07f9672594398c91d93aaf3bceacb51d3d3",
+    "rawBySource": {
+      "HEDB": 592
+    }
+  },
+  "tvedbFault": {
+    "exitCode": 2,
+    "transactionStatus": "rolled_back",
+    "totals": {
+      "originalRows": 119,
+      "written": 0,
+      "ready": 0,
+      "ignored": 0,
+      "rejected": 0,
+      "rolledBack": 476,
+      "valueDifferences": 0
+    },
+    "issueCount": 119,
+    "detailSha256": "df7fd90f4a976dacfa5c3ef431fd842753001f49058946e95dd7b949e82e91db"
+  },
+  "afterTvedbFailure": {
+    "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "a8310eb3ce51528938db707408fb5d8c92dfc0f64904f26caf92cd4b37c6d235",
+    "rawRows": 592,
+    "rawSha256": "b88675debf7a407209713e42898ac07f9672594398c91d93aaf3bceacb51d3d3",
+    "rawBySource": {
+      "HEDB": 592
+    }
+  },
+  "hedbAndSequenceUnchanged": true,
+  "formalWrites": 0
+}

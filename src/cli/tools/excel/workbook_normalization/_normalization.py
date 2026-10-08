@@ -11,6 +11,7 @@ DATA_ROW_TRANSFORM_MATERIALIZE_MERGED_CELLS = "materializeMergedCells"
 DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS = "mergePairedResultExplanationRows"
 DATA_ROW_TRANSFORM_PREPEND_TARGET_YEAR = "prependTargetYear"
 DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS = "skipBlankSpacerRows"
+DATA_ROW_TRANSFORM_SKIP_LEADING_SOURCE_ROWS = "skipLeadingSourceRows"
 RESULT_EXPLANATION_SOURCE_INDEX = 7
 
 
@@ -22,6 +23,18 @@ def normalize_with_rule(
     header_index = find_header_block(matrix, rule.source_headers)
     header_row_count = len(rule.source_headers)
     data_start_index = header_index + header_row_count
+    skipped_source_rows: list[dict] = []
+    if rule.skip_leading_source_rows:
+        require_allowed_transform(rule, DATA_ROW_TRANSFORM_SKIP_LEADING_SOURCE_ROWS,
+                                  set(rule.allowed_data_row_transforms or []))
+        if data_start_index + rule.skip_leading_source_rows >= len(matrix):
+            raise NormalizationError("DeclaredSkipExceedsSource",
+                                     f"Sheet '{rule.sheet_name}' declared skip exceeds available source rows.")
+        for row_index in range(data_start_index, data_start_index + rule.skip_leading_source_rows):
+            skipped_source_rows.append({"sourceRowNumber": row_index + 1,
+                                        "sourceValues": list(matrix[row_index]),
+                                        "reason": "mapping 宣告略過表頭後前置說明列"})
+        data_start_index += rule.skip_leading_source_rows
     data_rows: list[list[str]] = []
     source_row_numbers: list[list[int]] = []
     source_start = data_start_index + 1
@@ -55,6 +68,8 @@ def normalize_with_rule(
 
     allowed_transforms = set(rule.allowed_data_row_transforms or [])
     applied_transforms: list[str] = []
+    if skipped_source_rows:
+        applied_transforms.append(DATA_ROW_TRANSFORM_SKIP_LEADING_SOURCE_ROWS)
     if data_rows_include_merged_cells(merged_ranges or [], data_start_index, source_end - 1):
         require_allowed_transform(rule, DATA_ROW_TRANSFORM_MATERIALIZE_MERGED_CELLS, allowed_transforms)
         applied_transforms.append(DATA_ROW_TRANSFORM_MATERIALIZE_MERGED_CELLS)
@@ -100,7 +115,7 @@ def normalize_with_rule(
         rows = [[str(rule.year)] + row for row in rows]
     return NormalizedSheet(rule.id, headers, rows, source_rows, expected_rows, source_header_rows,
                            source_start, source_end, applied_transforms, source_row_numbers, column_mapping,
-                           value_transformations, value_conversion_issues)
+                           value_transformations, value_conversion_issues, skipped_source_rows)
 
 
 def scale_decimal(source_value: str, transform: dict) -> tuple[str, str]:

@@ -1,0 +1,28 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C02_bad_flat_format_is_rejected_before_import_callback
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: "TVEDB", firstRow: 7, count: 119)
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: "HEDB", firstRow: 5, count: 148)
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_04_hedb_literal_wu_remains_literal
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: "專業技術人員", formalKind: "Technical")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: "專業技術教師", formalKind: "TechnicalTeacher")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "", ratio: "100")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "-1", ratio: "100")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "abc", ratio: "100")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "100", ratio: "-0.1")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "100", ratio: "abc")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "100", ratio: "")
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_06_unknown_kind_skips_only_its_original_row
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_07_missing_school_skips_only_its_original_row
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_09_old_0007_key_does_not_suppress_new_key
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_10_issues_group_original_values_and_four_rank_results
+    IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero

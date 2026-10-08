@@ -1,0 +1,36 @@
+test_teacher_class_hour_normalization (unittest.loader._FailedTest) ... ERROR
+test_both_sources_preserve_lexical_values_and_original_row_mapping (test_teacher_employment_counselor_normalization.TeacherEmploymentCounselorNormalizationTests) ... ok
+test_both_sources_reject_wrong_same_width_header (test_teacher_employment_counselor_normalization.TeacherEmploymentCounselorNormalizationTests) ... ok
+test_mapping_without_declared_skip_preserves_existing_data_start (test_teacher_nonregular_salary_normalization.TeacherNonRegularSalaryNormalizationTests) ... ok
+test_tvedb_declared_two_leading_rows_are_skipped_without_consuming_data (test_teacher_nonregular_salary_normalization.TeacherNonRegularSalaryNormalizationTests) ... ok
+test_tvedb_skipped_rows_keep_original_values_and_reasons (test_teacher_nonregular_salary_normalization.TeacherNonRegularSalaryNormalizationTests) ... ok
+test_declared_fractional_ratio_columns_become_percentage_points (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_existing_mapping_without_value_transforms_is_unchanged (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_halfway_ratio_rounds_away_from_zero (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_invalid_ratio_is_preserved_and_reported_with_source_row (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_report_records_original_and_normalized_ratio_values (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... /home/cys/.local/lib/python3.10/site-packages/openpyxl/descriptors/serialisable.py:124: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpgumt3azv/output/teacher-employment-counselor-113-tvedb-teacher-employment-counselor-raw-工作表1-teacher-employment-counselor-113-tvedb-third-a7be43928341.normalized.xlsx'>
+  el = Element(tagname, attrs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_each_source_keeps_whitespace_values_and_row_provenance (test_teacher_promotion_normalization.TeacherPromotionNormalizationTests) ... ok
+test_each_source_rejects_wrong_same_width_header (test_teacher_promotion_normalization.TeacherPromotionNormalizationTests) ... ok
+
+======================================================================
+ERROR: test_teacher_class_hour_normalization (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_teacher_class_hour_normalization
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_class_hour_normalization.py", line 10, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.926s
+
+FAILED (errors=1)

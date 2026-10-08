@@ -25,6 +25,7 @@ class NormalizedSheet:
     column_mapping: list[int] | None = None
     value_transformations: list[dict] | None = None
     value_conversion_issues: list[dict] | None = None
+    skipped_source_rows: list[dict] | None = None
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,7 @@ class NormalizationRule:
     year: int | None = None
     column_mapping: list[int] | None = None
     value_transforms: list[dict] | None = None
+    skip_leading_source_rows: int = 0
 
 
 @dataclass(frozen=True)

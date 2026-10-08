@@ -1,0 +1,89 @@
+{
+  "schema": "teacher10.gate3-evidence.v1",
+  "status": "JSON preview GREEN; isolated SQL acceptance pending",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "sourceArtifacts": {
+    "tvedb": {
+      "sourceSha256": "e192ae61b5e8145ddca0e83ab98a057459367664fc13ea39012ac715835138e8",
+      "sourceSheet": "教10",
+      "sourceDataStartRow": 7,
+      "sourceDataEndRow": 125,
+      "dataRowCount": 119,
+      "configSha256": "981691c3397342b0e94d1a418ba08f7a76924c64b133478f217a6db282f6d217",
+      "flatPath": "evidence/normalized-tvedb/teacher-nonregular-salary-114-tvedb-teacher-nonregular-salary-raw-教10-teacher-nonregular-salary-114-tvedb-4e3d5707c522.normalized.xlsx",
+      "flatSha256": "2f77f90c18233b3c694d5f66d0615ae3926f88b021b2cb598583a18e9ad14f6c",
+      "manifestPath": "evidence/normalized-tvedb/teacher-nonregular-salary-114-tvedb-teacher-nonregular-salary-raw-教10-teacher-nonregular-salary-114-tvedb-4e3d5707c522.manifest.json",
+      "manifestSha256": "a51f0070a01b0ddce5fa5a5d7e853f42a4764cedceb21afbb2cc3b89dab4effb",
+      "reportPath": "evidence/normalized-tvedb/teacher-nonregular-salary-114-tvedb-teacher-nonregular-salary-raw-教10-teacher-nonregular-salary-114-tvedb-4e3d5707c522.validation-report.json",
+      "reportSha256": "3acb3eca366c6dd5ff9c31649e4cec86475d3d0f56fc67f98f1b31c2a97c7830",
+      "normalizationLogSha256": "aeb04337b4bf399be4ba1fd8444284b6f7a5310e41d0fa694fa5f53005af0c30",
+      "normalizationExit": 0,
+      "cliStdoutSha256": "ee3ed5cedeee28fe1f28ffb89ff75dcc5c89dcde65f988db3d1849106dd5fc73",
+      "cliStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cliExit": 0
+    },
+    "hedb": {
+      "sourceSha256": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf",
+      "sourceSheet": "★教10-給校庫 (修正)",
+      "sourceDataStartRow": 5,
+      "sourceDataEndRow": 152,
+      "dataRowCount": 148,
+      "configSha256": "df0c1a81aeb79582205e70acb95c52b0da5d8316806318801fab370bdda0c9fd",
+      "flatPath": "evidence/normalized-hedb/teacher-nonregular-salary-114-hedb-teacher-nonregular-salary-raw-_教10-給校庫_修正_-teacher-nonregular-salary-114-hedb-0f9f6e78d861.normalized.xlsx",
+      "flatSha256": "2ea569cf95982d2d416efac3b2868d4fe8167e324132cc694e5b3da1fd672744",
+      "manifestPath": "evidence/normalized-hedb/teacher-nonregular-salary-114-hedb-teacher-nonregular-salary-raw-_教10-給校庫_修正_-teacher-nonregular-salary-114-hedb-0f9f6e78d861.manifest.json",
+      "manifestSha256": "89a72be3d9d8c949ee45151ec369c501eae5469d75ca6c7cdeebdbdffd82238f",
+      "reportPath": "evidence/normalized-hedb/teacher-nonregular-salary-114-hedb-teacher-nonregular-salary-raw-_教10-給校庫_修正_-teacher-nonregular-salary-114-hedb-0f9f6e78d861.validation-report.json",
+      "reportSha256": "2488a808e3c097351077ea6641c6efc9734ef114aff6059b6978829e7dbb5b66",
+      "normalizationLogSha256": "0a7ed35ccb502baee4e361f712cbac0b292b2e95c1d61242d0d2aa33d95264f0",
+      "normalizationExit": 0,
+      "cliStdoutSha256": "d306de304507a00eb9c0614f71d48749d27d4f504422f49a0a394dd2127c738d",
+      "cliStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cliExit": 0
+    }
+  },
+  "checks": {
+    "python": {
+      "log": "evidence/gate3-python.log",
+      "logSha256": "72c9dfc99b620a66cd3c350da0afae0435e3e4fe32006901969597822457cda5",
+      "exitCode": 0,
+      "passed": 3
+    },
+    "pythonNoSkip": {
+      "log": "evidence/gate3-python-noskip.log",
+      "logSha256": "17aad29ac9f6f26f856036975cbf8a063797be07a4a631e4382fa8ea4d09377b",
+      "exitCode": 0,
+      "passed": 6
+    },
+    "unit": {
+      "log": "evidence/gate3-unit.log",
+      "logSha256": "a02549d2134ac75609bd1a2606a1666146e3af7211d3df361f055e8917d1ac51",
+      "exitCode": 0,
+      "passed": 29,
+      "trxSha256": "74119fe2f12f71bde06458c8eeda8643a436c9f3d0607befb0acfbaa48a4671d"
+    },
+    "architecture": {
+      "log": "evidence/gate3-architecture.log",
+      "logSha256": "f3402aa4c3bb43ea407835d2157b0b1e6ccf29b2738e315df9ebc3e38c1abae7",
+      "exitCode": 0,
+      "passed": 37,
+      "trxSha256": "5e1db8ab187d88f5c83cbb55205b409ff8c9a59f1a5a0f2a55a46b1fee1e83fd"
+    },
+    "cliBuild": {
+      "log": "evidence/gate3-build.log",
+      "logSha256": "c544a92fcbeb05b804c7694d306de13c8f33634a424fb5c57a0d6dd70ebe2a0a",
+      "exitCode": 0,
+      "passed": null
+    }
+  },
+  "publicCliJson": {
+    "command": "dotnet <CLI.dll> teacher-nonregular-salary import --file <normalized.xlsx> --manifest <manifest.json> --config <mapping.json> --target json",
+    "referenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "environment": "Test",
+    "credentialHandling": "in-memory environment override only; not logged",
+    "summaryPath": "evidence/gate3-json-smoke-summary.json",
+    "summarySha256": "8cd6727abc39e240e6e233d21e326569ed0195fc04daa65723f7318533371fb2"
+  },
+  "formalWrites": 0,
+  "sqlAcceptance": "not run"
+}

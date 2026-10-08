@@ -9,7 +9,7 @@ from ._models import NormalizationRule
 from ._text import normalize_header
 
 
-KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear", "skipBlankSpacerRows"}
+KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear", "skipBlankSpacerRows", "skipLeadingSourceRows"}
 
 
 def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
@@ -96,6 +96,9 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         file_name_prefix = str(output.get("fileNamePrefix") or default_file_name_prefix(year_type, data_source)).strip()
         report_name = str(output.get("reportName") or target.get("titleZh") or sheet_name or config_id).strip()
         allowed_data_row_transforms = data_row_policy.get("allowedTransforms", [])
+        skip_leading_source_rows = data_row_policy.get("skipLeadingRows", 0)
+        if type(skip_leading_source_rows) is not int or skip_leading_source_rows < 0:
+            raise ValueError(f"mapping[{index}] dataRowPolicy.skipLeadingRows must be nonnegative integer")
 
         if not report_name:
             raise ValueError(f"mapping[{index}] output.reportName must be non-empty")
@@ -124,6 +127,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 year,
                 column_mapping,
                 value_transforms,
+                skip_leading_source_rows,
             )
         )
 

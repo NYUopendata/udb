@@ -1002,10 +1002,10 @@
       "category": "教職類",
       "title_zh": "教10. 編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計",
       "identity_status": "provisional",
-      "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "note": "114 學年度兩份核定整包 raw 已驗收；其餘候選仍保留為盤點資料，不視為已核定來源",
+      "status": "RAW_114_ISOLATED_PASS_GATE5_REVIEW_PENDING",
+      "implementation_status": "CLI_IMPLEMENTED_UNCOMMITTED_GATE5_REVIEW_PENDING",
+      "acceptance_status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
       "profiles": [
         "profile-c20da923a4dd52d9",
         "profile-2b4a5c88209d0dc9",
@@ -1093,7 +1093,31 @@
           "sheet": "工作表1",
           "flags": ""
         }
-      ]
+      ],
+      "contract_ref": "teacher-nonregular-salary/contract-candidate.md",
+      "acceptance_ref": "teacher-nonregular-salary/gate4-acceptance-record.md",
+      "evidence_ref": "teacher-nonregular-salary/gate4-evidence.json",
+      "handoff_ref": "teacher-nonregular-salary/handoff.md",
+      "approved_scope": {
+        "academic_year": "114",
+        "target": "dbo.MOE_TEACHER_AVG_SALARY raw",
+        "sources": [
+          {
+            "unit": "TVEDB",
+            "version": "12/09 whole workbook",
+            "original_rows": 119,
+            "candidate_raw_rows": 476,
+            "source_sha256": "e192ae61b5e8145ddca0e83ab98a057459367664fc13ea39012ac715835138e8"
+          },
+          {
+            "unit": "HEDB",
+            "version": "12/22 revised whole workbook",
+            "original_rows": 148,
+            "candidate_raw_rows": 592,
+            "source_sha256": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf"
+          }
+        ]
+      }
     },
     {
       "order": 13,

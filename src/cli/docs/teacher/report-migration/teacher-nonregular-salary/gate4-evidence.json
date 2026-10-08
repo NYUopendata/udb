@@ -1,0 +1,1243 @@
+{
+  "schema": "teacher10.gate4-evidence.v1",
+  "status": "isolated acceptance complete; parent review pending",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "formalWrites": 0,
+  "sourceFileSha256": {
+    "tvedb": "e192ae61b5e8145ddca0e83ab98a057459367664fc13ea39012ac715835138e8",
+    "hedb": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf"
+  },
+  "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+  "referenceRows": 206,
+  "referenceDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+  "oracle": {
+    "tvedb": {
+      "preview": {
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "originalRows": 119,
+        "expectedRawRows": 476,
+        "flatRowsCompared": 119,
+        "flatCellsCompared": 1666,
+        "previewFieldsCompared": 6664,
+        "expectedSha256": "5f9b841f66b8ea4b127534983147455e86832c1cb6543d15c9fa7397eb444214",
+        "previewSha256": "b68412fa0a2f5954d1b10589b899d30fc985395734350a5d1f95221ddb69e240",
+        "sqlChecked": false,
+        "sqlKeyDigestSha256": null,
+        "sourceSha256": "e192ae61b5e8145ddca0e83ab98a057459367664fc13ea39012ac715835138e8",
+        "result": "PASS"
+      },
+      "sql": {
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "originalRows": 119,
+        "expectedRawRows": 476,
+        "flatRowsCompared": 119,
+        "flatCellsCompared": 1666,
+        "previewFieldsCompared": 6664,
+        "expectedSha256": "5f9b841f66b8ea4b127534983147455e86832c1cb6543d15c9fa7397eb444214",
+        "previewSha256": "b68412fa0a2f5954d1b10589b899d30fc985395734350a5d1f95221ddb69e240",
+        "sqlChecked": true,
+        "sqlKeyDigestSha256": "1f0e828204f986a75db8144c2e2a243660644e3feb9ae9cc0757ad16260f111c",
+        "sourceSha256": "e192ae61b5e8145ddca0e83ab98a057459367664fc13ea39012ac715835138e8",
+        "result": "PASS"
+      }
+    },
+    "hedb": {
+      "preview": {
+        "source": "hedb",
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "originalRows": 148,
+        "expectedRawRows": 592,
+        "flatRowsCompared": 148,
+        "flatCellsCompared": 2072,
+        "previewFieldsCompared": 8288,
+        "expectedSha256": "35e618c74d565e1b8d5876cb5d666684bb9dafdf698bb4a9a7cf2d583ee1ccd1",
+        "previewSha256": "8c60a34d5b2ee333dcc6da86e1e6f69769701c38d74f266d71fa10f0a42179e8",
+        "sqlChecked": false,
+        "sqlKeyDigestSha256": null,
+        "sourceSha256": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf",
+        "result": "PASS"
+      },
+      "sql": {
+        "source": "hedb",
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "originalRows": 148,
+        "expectedRawRows": 592,
+        "flatRowsCompared": 148,
+        "flatCellsCompared": 2072,
+        "previewFieldsCompared": 8288,
+        "expectedSha256": "35e618c74d565e1b8d5876cb5d666684bb9dafdf698bb4a9a7cf2d583ee1ccd1",
+        "previewSha256": "8c60a34d5b2ee333dcc6da86e1e6f69769701c38d74f266d71fa10f0a42179e8",
+        "sqlChecked": true,
+        "sqlKeyDigestSha256": "3f12ce59663c1bc28d7f2e6b639a72d38ed03aa186126f7c854787009a140a40",
+        "sourceSha256": "bee5a1268928039652434e4afb0fdb307e834497d95cb9fda9c76b3498dc43bf",
+        "result": "PASS"
+      }
+    }
+  },
+  "results": {
+    "bootstrap": {
+      "main": {
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "sourceReferenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+        "schoolRows": 206,
+        "schoolDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+        "tableColumns": 16,
+        "uniqueKey": [
+          "YEAR",
+          "DATA_SOURCE",
+          "UNIVERSITY_KEY",
+          "OFFICIAL_POST",
+          "TEACHER_KIND",
+          "CONTRACT_RANK"
+        ],
+        "targetRows": 0,
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "partial": {
+        "database": "IPWEB_TEACHER10_PARTIAL_20261008",
+        "sourceReferenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+        "schoolRows": 206,
+        "schoolDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+        "tableColumns": 16,
+        "uniqueKey": [
+          "YEAR",
+          "DATA_SOURCE",
+          "UNIVERSITY_KEY",
+          "OFFICIAL_POST",
+          "TEACHER_KIND",
+          "CONTRACT_RANK"
+        ],
+        "targetRows": 0,
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "hist": {
+        "database": "IPWEB_TEACHER10_HIST_20261008",
+        "sourceReferenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+        "schoolRows": 206,
+        "schoolDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+        "tableColumns": 16,
+        "uniqueKey": [
+          "YEAR",
+          "DATA_SOURCE",
+          "UNIVERSITY_KEY",
+          "OFFICIAL_POST",
+          "TEACHER_KIND",
+          "CONTRACT_RANK"
+        ],
+        "targetRows": 0,
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "rollback": {
+        "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+        "sourceReferenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+        "schoolRows": 206,
+        "schoolDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+        "tableColumns": 16,
+        "uniqueKey": [
+          "YEAR",
+          "DATA_SOURCE",
+          "UNIVERSITY_KEY",
+          "OFFICIAL_POST",
+          "TEACHER_KIND",
+          "CONTRACT_RANK"
+        ],
+        "targetRows": 0,
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "invalid": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "sourceReferenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+        "schoolRows": 206,
+        "schoolDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+        "tableColumns": 16,
+        "uniqueKey": [
+          "YEAR",
+          "DATA_SOURCE",
+          "UNIVERSITY_KEY",
+          "OFFICIAL_POST",
+          "TEACHER_KIND",
+          "CONTRACT_RANK"
+        ],
+        "targetRows": 0,
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "independent": {
+        "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+        "sourceReferenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+        "schoolRows": 206,
+        "schoolDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "formalSchemaSnapshotSha256": "3468f69eb18bc41960663494392df636a25d7d99597714d317caeb501a096cbb",
+        "tableColumns": 16,
+        "uniqueKey": [
+          "YEAR",
+          "DATA_SOURCE",
+          "UNIVERSITY_KEY",
+          "OFFICIAL_POST",
+          "TEACHER_KIND",
+          "CONTRACT_RANK"
+        ],
+        "targetRows": 0,
+        "formalWrites": 0,
+        "result": "PASS"
+      }
+    },
+    "firstImport": {
+      "tvedb": {
+        "exitCode": 0,
+        "totals": {
+          "originalRows": 119,
+          "written": 476,
+          "ready": 0,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0,
+          "valueDifferences": 0
+        }
+      },
+      "hedb": {
+        "exitCode": 0,
+        "totals": {
+          "originalRows": 148,
+          "written": 592,
+          "ready": 0,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0,
+          "valueDifferences": 0
+        }
+      }
+    },
+    "mainReimport": {
+      "schema": "teacher10.gate4.full-reimport.v1",
+      "database": "IPWEB_TEACHER10_MAIN_20261008",
+      "before": {
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "0759cc1faadac20c5e0ee5353fa5ad1f8b33b59adf9d09284acca1044a414eac",
+        "rawRows": 1068,
+        "rawSha256": "f9f009de0ebb938b52692da859b9b67f3466b69cdca91f26af4988b28ef50a79",
+        "rawBySource": {
+          "TVEDB": 476,
+          "HEDB": 592
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "0759cc1faadac20c5e0ee5353fa5ad1f8b33b59adf9d09284acca1044a414eac",
+        "rawRows": 1068,
+        "rawSha256": "f9f009de0ebb938b52692da859b9b67f3466b69cdca91f26af4988b28ef50a79",
+        "rawBySource": {
+          "TVEDB": 476,
+          "HEDB": 592
+        }
+      },
+      "unchanged": true,
+      "runs": [
+        {
+          "source": "tvedb",
+          "exitCode": 0,
+          "transactionStatus": "committed",
+          "totals": {
+            "originalRows": 119,
+            "written": 0,
+            "ready": 0,
+            "ignored": 476,
+            "rejected": 0,
+            "rolledBack": 0,
+            "valueDifferences": 0
+          },
+          "issueCount": 119,
+          "detailSha256": "f685ac5ebde983313bc7ad330dcd4fc4bc1a1d40138f0078467f1bb8845f3048",
+          "stderrPresent": false
+        },
+        {
+          "source": "hedb",
+          "exitCode": 0,
+          "transactionStatus": "committed",
+          "totals": {
+            "originalRows": 148,
+            "written": 0,
+            "ready": 0,
+            "ignored": 592,
+            "rejected": 0,
+            "rolledBack": 0,
+            "valueDifferences": 0
+          },
+          "issueCount": 148,
+          "detailSha256": "1e0c28e68ec1b30a62bc617e13d86d2fee130ccc7ed50fe0d15ec0fce6ee1ba7",
+          "stderrPresent": false
+        }
+      ],
+      "formalWrites": 0
+    },
+    "partial": {
+      "schema": "teacher10.gate4.partial.v1",
+      "database": "IPWEB_TEACHER10_PARTIAL_20261008",
+      "runs": [
+        {
+          "source": "tvedb",
+          "exitCode": 0,
+          "transactionStatus": "committed",
+          "totals": {
+            "originalRows": 119,
+            "written": 475,
+            "ready": 0,
+            "ignored": 1,
+            "rejected": 0,
+            "rolledBack": 0,
+            "valueDifferences": 1
+          },
+          "issueCount": 1,
+          "rankStatuses": {
+            "ignored": 1,
+            "written": 3
+          },
+          "detailSha256": "4e1facee6db4125fb4c58f14149a0f3ec1a73a9deb545c7b15a5c955beb056c6",
+          "stderrPresent": false
+        },
+        {
+          "source": "hedb",
+          "exitCode": 0,
+          "transactionStatus": "committed",
+          "totals": {
+            "originalRows": 148,
+            "written": 591,
+            "ready": 0,
+            "ignored": 1,
+            "rejected": 0,
+            "rolledBack": 0,
+            "valueDifferences": 1
+          },
+          "issueCount": 1,
+          "rankStatuses": {
+            "written": 3,
+            "ignored": 1
+          },
+          "detailSha256": "11600e1282a542d4735816a6b0c1614d761be5b021e9e191d1f8cd2a6e18e929",
+          "stderrPresent": false
+        }
+      ],
+      "formalWrites": 0
+    },
+    "historical": {
+      "seed": {
+        "action": "seed",
+        "database": "IPWEB_TEACHER10_HIST_20261008",
+        "oldUniversityKey": "0000000A4983",
+        "currentUniversityKey": "00001820B2E6",
+        "oldKeyRows": 8,
+        "oldRowsSha256": "4e78f93362336a072ff7a04f252bc4cb6e7fe7c37d6e551bbcfa82041313d73d",
+        "currentKeyRows": 0,
+        "hedbRows": 8,
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "verify": {
+        "action": "verify",
+        "database": "IPWEB_TEACHER10_HIST_20261008",
+        "oldUniversityKey": "0000000A4983",
+        "currentUniversityKey": "00001820B2E6",
+        "oldKeyRows": 8,
+        "oldRowsSha256": "4e78f93362336a072ff7a04f252bc4cb6e7fe7c37d6e551bbcfa82041313d73d",
+        "currentKeyRows": 8,
+        "hedbRows": 600,
+        "formalWrites": 0,
+        "result": "PASS"
+      }
+    },
+    "numericZeroWrite": {
+      "schema": "teacher10.gate4.numeric-zero-write.v1",
+      "before": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+        "rawRows": 4,
+        "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+        "rawBySource": {
+          "TVEDB": 4
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+        "rawRows": 4,
+        "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+        "rawBySource": {
+          "TVEDB": 4
+        }
+      },
+      "unchanged": true,
+      "exitCode": 0,
+      "fixture": {
+        "schema": "teacher10.gate4.numeric-only.v1",
+        "numericCases": 6,
+        "numericResults": [
+          {
+            "field": "salary",
+            "classOfValue": "blank",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "salary",
+            "classOfValue": "negative",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "salary",
+            "classOfValue": "nonNumeric",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "ratio",
+            "classOfValue": "blank",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "ratio",
+            "classOfValue": "negative",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "ratio",
+            "classOfValue": "nonNumeric",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          }
+        ],
+        "hedbUnpairedWuBatchRejected": true,
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "stderrPresent": false
+    },
+    "unknownAndMissingRows": {
+      "schema": "teacher10.gate4.synthetic-state.v1",
+      "before": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+        "rawRows": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawBySource": {}
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+        "rawRows": 4,
+        "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+        "rawBySource": {
+          "TVEDB": 4
+        }
+      },
+      "fixtureExit": 0,
+      "fixture": {
+        "schema": "teacher10.gate4.synthetic.v1",
+        "numericCases": 6,
+        "numericResults": [
+          {
+            "field": "salary",
+            "classOfValue": "blank",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "salary",
+            "classOfValue": "negative",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "salary",
+            "classOfValue": "nonNumeric",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "ratio",
+            "classOfValue": "blank",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "ratio",
+            "classOfValue": "negative",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          },
+          {
+            "field": "ratio",
+            "classOfValue": "nonNumeric",
+            "sourceBatchRejected": true,
+            "rejectedOriginalRows": 2
+          }
+        ],
+        "hedbUnpairedWuBatchRejected": true,
+        "skippedSourceRows": [
+          7,
+          8
+        ],
+        "writtenRanks": 4,
+        "issueCount": 2,
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "stderrPresent": false
+    },
+    "ambiguousSchool": {
+      "schema": "teacher10.gate4.ambiguity-state.v1",
+      "before": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "schoolRows": 207,
+        "schoolSha256": "0b67b99c07e606c422f1c62896966288b28abcb1205bb18acf31e89b48275f39",
+        "sequenceRows": 1,
+        "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+        "rawRows": 4,
+        "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+        "rawBySource": {
+          "TVEDB": 4
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "schoolRows": 207,
+        "schoolSha256": "0b67b99c07e606c422f1c62896966288b28abcb1205bb18acf31e89b48275f39",
+        "sequenceRows": 1,
+        "sequenceSha256": "c44f3bdfc9a9d5a1530ac93c085ec178e86f35218953e1b3a6dc28d92df82ee1",
+        "rawRows": 8,
+        "rawSha256": "7e80197e53304f842b4011f8900b0f6718f4db2c8fa177c532a3d96489b30a3c",
+        "rawBySource": {
+          "TVEDB": 8
+        }
+      },
+      "fixtureExit": 0,
+      "fixture": {
+        "schema": "teacher10.gate4.ambiguity.v1",
+        "skippedSourceRow": 10,
+        "writtenSourceRow": 11,
+        "writtenRanks": 4,
+        "issueCount": 1,
+        "database": "IPWEB_TEACHER10_INVALID_20261008",
+        "formalWrites": 0,
+        "result": "PASS"
+      },
+      "stderrPresent": false
+    },
+    "sqlFault": {
+      "schema": "teacher10.gate4.rollback-fault.v1",
+      "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+      "injectedSql": "ALTER TABLE dbo.MOE_TEACHER_AVG_SALARY ADD CONSTRAINT CK_T10_REJECT_AP CHECK (CONTRACT_RANK <> 'AP')",
+      "before": {
+        "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+        "rawRows": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawBySource": {}
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+        "rawRows": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawBySource": {}
+      },
+      "unchanged": true,
+      "cliExit": 2,
+      "transactionStatus": "rolled_back",
+      "totals": {
+        "originalRows": 119,
+        "written": 0,
+        "ready": 0,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 476,
+        "valueDifferences": 0
+      },
+      "issueCount": 119,
+      "detailSha256": "df7fd90f4a976dacfa5c3ef431fd842753001f49058946e95dd7b949e82e91db",
+      "stderrPresent": false,
+      "formalWrites": 0
+    },
+    "sqlRetry": {
+      "schema": "teacher10.gate4.rollback-retry.v1",
+      "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+      "removedFaultSql": "ALTER TABLE dbo.MOE_TEACHER_AVG_SALARY DROP CONSTRAINT CK_T10_REJECT_AP",
+      "before": {
+        "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+        "rawRows": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawBySource": {}
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "942a79ae2a69f9fac9e11a535d26558b4e7b0c15c1c27b9a1e58d42131e5f3fc",
+        "rawRows": 476,
+        "rawSha256": "320f35b5a43622cb0a0115ff44cd6fda4120b77042bebb4df6d7acda1b5b6256",
+        "rawBySource": {
+          "TVEDB": 476
+        }
+      },
+      "cliExit": 0,
+      "transactionStatus": "committed",
+      "totals": {
+        "originalRows": 119,
+        "written": 476,
+        "ready": 0,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 0
+      },
+      "issueCount": 0,
+      "stderrPresent": false,
+      "formalWrites": 0
+    },
+    "independentSources": {
+      "schema": "teacher10.gate4.independent-source-transactions.v1",
+      "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+      "initial": {
+        "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+        "rawRows": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawBySource": {}
+      },
+      "hedbCommitted": {
+        "exitCode": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "originalRows": 148,
+          "written": 592,
+          "ready": 0,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0,
+          "valueDifferences": 0
+        },
+        "after": {
+          "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+          "schoolRows": 206,
+          "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+          "sequenceRows": 1,
+          "sequenceSha256": "a8310eb3ce51528938db707408fb5d8c92dfc0f64904f26caf92cd4b37c6d235",
+          "rawRows": 592,
+          "rawSha256": "b88675debf7a407209713e42898ac07f9672594398c91d93aaf3bceacb51d3d3",
+          "rawBySource": {
+            "HEDB": 592
+          }
+        }
+      },
+      "faultSql": "ALTER TABLE dbo.MOE_TEACHER_AVG_SALARY ADD CONSTRAINT CK_T10_TV_FAIL CHECK (DATA_SOURCE <> 'TVEDB' OR CONTRACT_RANK <> 'AP')",
+      "beforeTvedbFailure": {
+        "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "a8310eb3ce51528938db707408fb5d8c92dfc0f64904f26caf92cd4b37c6d235",
+        "rawRows": 592,
+        "rawSha256": "b88675debf7a407209713e42898ac07f9672594398c91d93aaf3bceacb51d3d3",
+        "rawBySource": {
+          "HEDB": 592
+        }
+      },
+      "tvedbFault": {
+        "exitCode": 2,
+        "transactionStatus": "rolled_back",
+        "totals": {
+          "originalRows": 119,
+          "written": 0,
+          "ready": 0,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 476,
+          "valueDifferences": 0
+        },
+        "issueCount": 119,
+        "detailSha256": "df7fd90f4a976dacfa5c3ef431fd842753001f49058946e95dd7b949e82e91db"
+      },
+      "afterTvedbFailure": {
+        "database": "IPWEB_TEACHER10_INDEPENDENT_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "a8310eb3ce51528938db707408fb5d8c92dfc0f64904f26caf92cd4b37c6d235",
+        "rawRows": 592,
+        "rawSha256": "b88675debf7a407209713e42898ac07f9672594398c91d93aaf3bceacb51d3d3",
+        "rawBySource": {
+          "HEDB": 592
+        }
+      },
+      "hedbAndSequenceUnchanged": true,
+      "formalWrites": 0
+    },
+    "structuralRejections": {
+      "schema": "teacher10.gate4.structural-rejections.v1",
+      "database": "IPWEB_TEACHER10_MAIN_20261008",
+      "before": {
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "0759cc1faadac20c5e0ee5353fa5ad1f8b33b59adf9d09284acca1044a414eac",
+        "rawRows": 1068,
+        "rawSha256": "f9f009de0ebb938b52692da859b9b67f3466b69cdca91f26af4988b28ef50a79",
+        "rawBySource": {
+          "TVEDB": 476,
+          "HEDB": 592
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER10_MAIN_20261008",
+        "schoolRows": 206,
+        "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+        "sequenceRows": 1,
+        "sequenceSha256": "0759cc1faadac20c5e0ee5353fa5ad1f8b33b59adf9d09284acca1044a414eac",
+        "rawRows": 1068,
+        "rawSha256": "f9f009de0ebb938b52692da859b9b67f3466b69cdca91f26af4988b28ef50a79",
+        "rawBySource": {
+          "TVEDB": 476,
+          "HEDB": 592
+        }
+      },
+      "unchanged": true,
+      "cases": [
+        {
+          "case": "wrongSourceHash",
+          "exitCode": 2,
+          "failureCode": "TeacherNonRegularSalaryImportFailed",
+          "resultSha256": "014f61c8aff0bafa7412f90772bf4ca312962e66f4e44df3d8f2cad644d3d9c4",
+          "stderrPresent": false
+        },
+        {
+          "case": "wrongSheet",
+          "exitCode": 2,
+          "failureCode": "TeacherNonRegularSalaryImportFailed",
+          "resultSha256": "014f61c8aff0bafa7412f90772bf4ca312962e66f4e44df3d8f2cad644d3d9c4",
+          "stderrPresent": false
+        },
+        {
+          "case": "wrongFlatHeader",
+          "exitCode": 2,
+          "failureCode": "TeacherNonRegularSalaryImportFailed",
+          "resultSha256": "e59389ffbbcbb02cd4485778c62b979f9d426dbe726df59804c8f0a5ced60547",
+          "stderrPresent": false
+        }
+      ],
+      "formalWrites": 0,
+      "result": "PASS"
+    }
+  },
+  "checks": {
+    "unit": {
+      "passed": 85,
+      "exitCode": 0,
+      "trxSha256": "3e12a2e51f63b52dc10b8d56c530d36f165a4b2419e184dba2e08a2fcdeeed8b"
+    },
+    "architecture": {
+      "passed": 37,
+      "exitCode": 0,
+      "trxSha256": "7d6c732c4b82ebd5bf8667238e21f0e17c4d1abe97a4d81123e0a8f79796fb2d"
+    },
+    "cliBuild": {
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "optionalBroadPython": {
+      "exitCode": 1,
+      "result": "dependency missing: pytest; targeted teacher10 3/3 and teacher9 no-skip 6/6 remain GREEN"
+    }
+  },
+  "commandTemplates": {
+    "bootstrap": "python3 oracle/bootstrap_isolated.py --database <allowlisted-local-database>",
+    "preview": "dotnet <CLI.dll> teacher-nonregular-salary import --file <normalized.xlsx> --manifest <manifest.json> --config <approved-mapping.json> --target json --preview-rows",
+    "sqlImport": "dotnet <CLI.dll> teacher-nonregular-salary import --file <normalized.xlsx> --manifest <manifest.json> --config <approved-mapping.json> --target mssql",
+    "oracle": "python3 oracle/verify_raw.py --source tvedb|hedb --database <allowlisted-local-database> --preview .local/preview-<source>.json [--check-sql]",
+    "state": "python3 oracle/read_isolated_state.py --database <allowlisted-local-database>",
+    "synthetic": "dotnet oracle/synthetic-fixture/bin/Debug/net10.0/SyntheticFixture.dll [--numeric-only|--ambiguity-only]"
+  },
+  "credentialHandling": "local Docker secret read in process memory; env override passed only to child; never written to evidence",
+  "localDetailedArtifacts": {
+    "expected-hedb.json": {
+      "sha256": "35e618c74d565e1b8d5876cb5d666684bb9dafdf698bb4a9a7cf2d583ee1ccd1",
+      "size": 238445,
+      "tracked": false
+    },
+    "expected-tvedb.json": {
+      "sha256": "5f9b841f66b8ea4b127534983147455e86832c1cb6543d15c9fa7397eb444214",
+      "size": 192765,
+      "tracked": false
+    },
+    "independent-tvedb-fault.json": {
+      "sha256": "df7fd90f4a976dacfa5c3ef431fd842753001f49058946e95dd7b949e82e91db",
+      "size": 182995,
+      "tracked": false
+    },
+    "main-reimport-hedb.json": {
+      "sha256": "1e0c28e68ec1b30a62bc617e13d86d2fee130ccc7ed50fe0d15ec0fce6ee1ba7",
+      "size": 168630,
+      "tracked": false
+    },
+    "main-reimport-tvedb.json": {
+      "sha256": "f685ac5ebde983313bc7ad330dcd4fc4bc1a1d40138f0078467f1bb8845f3048",
+      "size": 172282,
+      "tracked": false
+    },
+    "partial-import-hedb.json": {
+      "sha256": "11600e1282a542d4735816a6b0c1614d761be5b021e9e191d1f8cd2a6e18e929",
+      "size": 1370,
+      "tracked": false
+    },
+    "partial-import-tvedb.json": {
+      "sha256": "4e1facee6db4125fb4c58f14149a0f3ec1a73a9deb545c7b15a5c955beb056c6",
+      "size": 38951,
+      "tracked": false
+    },
+    "preview-hedb.json": {
+      "sha256": "8c60a34d5b2ee333dcc6da86e1e6f69769701c38d74f266d71fa10f0a42179e8",
+      "size": 185408,
+      "tracked": false
+    },
+    "preview-tvedb.json": {
+      "sha256": "b68412fa0a2f5954d1b10589b899d30fc985395734350a5d1f95221ddb69e240",
+      "size": 187777,
+      "tracked": false
+    },
+    "rollback-fault-result.json": {
+      "sha256": "df7fd90f4a976dacfa5c3ef431fd842753001f49058946e95dd7b949e82e91db",
+      "size": 182995,
+      "tracked": false
+    }
+  },
+  "evidenceFiles": {
+    "gate4-ambiguity-run.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-ambiguity-run.log": {
+      "sha256": "ac982ee0ec56538c27694c37c888431f0e94038a59444d386ea5067d9903f043",
+      "size": 197
+    },
+    "gate4-ambiguity-seed.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-ambiguity-seed.log": {
+      "sha256": "cfb33f3481c7418c719d48596933d695220d5dce1b245b749ed04442f2c9dffc",
+      "size": 143
+    },
+    "gate4-ambiguity-state.json": {
+      "sha256": "7caecffe0f3493e7749fe342573e2008a774fc7e0cb530cd7f8c759b9e57a094",
+      "size": 1244
+    },
+    "gate4-architecture.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-architecture.log": {
+      "sha256": "8b2bc88bb410af06cf6c95288b826f69f785d9521f5a542572d9427100294b55",
+      "size": 1386
+    },
+    "gate4-bootstrap-hist.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-bootstrap-hist.log": {
+      "sha256": "303e195ddd0ae39f5b15e5156919425bd9461d2de80912594c4b3d87c8e55238",
+      "size": 497
+    },
+    "gate4-bootstrap-independent.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-bootstrap-independent.log": {
+      "sha256": "34a9d8922c472fbd9567f23df49a952e92029eaf8b9efb687be3c00fe9112bb0",
+      "size": 504
+    },
+    "gate4-bootstrap-invalid.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-bootstrap-invalid.log": {
+      "sha256": "3326e3161d222d7e9fad14a8d11437f9e1ce2f4158630289fe2260a8aebecf4a",
+      "size": 500
+    },
+    "gate4-bootstrap-main.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-bootstrap-main.log": {
+      "sha256": "2c9b5aba2b4cedcf6a7d80ea71dc5dc1060a1217d106e73c11cfc0a3bfc08f9a",
+      "size": 497
+    },
+    "gate4-bootstrap-partial.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-bootstrap-partial.log": {
+      "sha256": "6a835128824d0c7725814d9d12fbf1c37b713e48784bb720fa679d8311fcd738",
+      "size": 500
+    },
+    "gate4-bootstrap-rollback.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-bootstrap-rollback.log": {
+      "sha256": "a02f17a7b27cfbf809d4df7fa29f4c4fa25df185817b42029dff02c476f1d5ee",
+      "size": 501
+    },
+    "gate4-build.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-build.log": {
+      "sha256": "ef90cb1949f973c8aedb73f4f722553b490927eda0406244b8a98d8fc15b9b76",
+      "size": 713
+    },
+    "gate4-history-import.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-history-import.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-history-import.stdout.json": {
+      "sha256": "1757613bff872fbb75394f54742bad07a8052df63f8dd0dff1c85749ec7a086f",
+      "size": 232
+    },
+    "gate4-history-seed.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-history-seed.log": {
+      "sha256": "17f94ed76f6e795ff8547d9b179ae34e1e004d0ce7e7698934ba10c7811f81ed",
+      "size": 315
+    },
+    "gate4-history-verify.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-history-verify.log": {
+      "sha256": "a37c20eb3f22ad1a445996e1cb0c753660cc1829a8caf07d0cc5ba33fcbc1df1",
+      "size": 319
+    },
+    "gate4-independent-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-independent-hedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-independent-hedb.stdout.json": {
+      "sha256": "1757613bff872fbb75394f54742bad07a8052df63f8dd0dff1c85749ec7a086f",
+      "size": 232
+    },
+    "gate4-independent-summary.json": {
+      "sha256": "3e04b39f3a86e020405415a7758af4a3942b634cbd29a55b3a4f140e0dd75d63",
+      "size": 2778
+    },
+    "gate4-independent-tvedb.exit": {
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "size": 2
+    },
+    "gate4-independent-tvedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-main-first-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-main-first-hedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-main-first-hedb.stdout.json": {
+      "sha256": "1757613bff872fbb75394f54742bad07a8052df63f8dd0dff1c85749ec7a086f",
+      "size": 232
+    },
+    "gate4-main-first-tvedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-main-first-tvedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-main-first-tvedb.stdout.json": {
+      "sha256": "65ecd2dca7464f16596c178394158daa4d5eeb0f81bfa9ccc88f047e07511864",
+      "size": 37841
+    },
+    "gate4-main-reimport-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-main-reimport-hedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-main-reimport-summary.json": {
+      "sha256": "de22353c2c30838506d9be306629a8ae80684eba1229842719d1d37044c228d7",
+      "size": 1966
+    },
+    "gate4-main-reimport-tvedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-main-reimport-tvedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-numeric-only.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-numeric-only.log": {
+      "sha256": "2c37ad10ec34ea7eb3a896d4d4d17521d6fa7e79242c487b7f01054ef0bae16d",
+      "size": 772
+    },
+    "gate4-numeric-zero-write-summary.json": {
+      "sha256": "a986a87d9a2a0f732ba104eab6a2f28ff874dfc552a3e865b088da76b34a4ccb",
+      "size": 2163
+    },
+    "gate4-oracle-preview-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-oracle-preview-hedb.log": {
+      "sha256": "4ebf06fafa49386285359308564f7ccc4fb643ce93e43f3c1a844d6fa8203fa0",
+      "size": 514
+    },
+    "gate4-oracle-preview-tvedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-oracle-preview-tvedb.log": {
+      "sha256": "bbd3937ff1edfaf81de4de093cbe3afa97ee03afefd9d1e4bba82937a192fd02",
+      "size": 515
+    },
+    "gate4-oracle-sql-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-oracle-sql-hedb.log": {
+      "sha256": "46f02bba802087ec23bd0ca3882e8770d86935f234c76e47ca393e21e5630562",
+      "size": 575
+    },
+    "gate4-oracle-sql-tvedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-oracle-sql-tvedb.log": {
+      "sha256": "86875f42a2964e0b003844642e8c561706ec9aa689c696ed9069b0c7cae99a65",
+      "size": 576
+    },
+    "gate4-partial-import-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-partial-import-hedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-partial-import-tvedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-partial-import-tvedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-partial-seed.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-partial-seed.log": {
+      "sha256": "9f35677a6b562366fbf733b2b1ff6f85c681df5ad501a4bfc21d5de06435cb63",
+      "size": 502
+    },
+    "gate4-partial-summary.json": {
+      "sha256": "b862a146f3b90f314d6910e464e25965d3b5280dd13fd7b7f2b355d68ab479be",
+      "size": 1165
+    },
+    "gate4-partial-verify.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-partial-verify.log": {
+      "sha256": "e7514af85385d67a7ad3579db0fccfd72b2686e667550f676a29af05d511b298",
+      "size": 504
+    },
+    "gate4-preview-green.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-preview-green.log": {
+      "sha256": "4711e86d5c7c88be67fa655afc86deb2a4085c5ec40966a3fc8132af26880c28",
+      "size": 26743
+    },
+    "gate4-preview-hedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-preview-hedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-preview-red.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "size": 2
+    },
+    "gate4-preview-red.log": {
+      "sha256": "e6c304cc50dab1cfa63bc2d2c53f2ef445a938b01687447e072d8d23e75a99f6",
+      "size": 28604
+    },
+    "gate4-preview-tvedb.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-preview-tvedb.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-python.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "size": 2
+    },
+    "gate4-python.log": {
+      "sha256": "679c652feba427b1458b9ee14cb996a334df411d8d97544844dadf31d72dd53e",
+      "size": 3429
+    },
+    "gate4-rollback-fault-summary.json": {
+      "sha256": "d21eb18265163b3a369a3a531d5cf129fde094627fd1d77c4600c7f783cf330f",
+      "size": 1458
+    },
+    "gate4-rollback-fault.exit": {
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "size": 2
+    },
+    "gate4-rollback-fault.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-rollback-retry-oracle.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-rollback-retry-oracle.log": {
+      "sha256": "e160dffe306c6e915d2b30d624be24107f78f557dd7c650136dc0407fea2dce0",
+      "size": 580
+    },
+    "gate4-rollback-retry-summary.json": {
+      "sha256": "c34c37acff80ad0f3f8a9748f18fe04323cfc3e319cfb636e05ad7ea86d129a5",
+      "size": 1348
+    },
+    "gate4-rollback-retry.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-rollback-retry.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gate4-rollback-retry.stdout.json": {
+      "sha256": "65ecd2dca7464f16596c178394158daa4d5eeb0f81bfa9ccc88f047e07511864",
+      "size": 37841
+    },
+    "gate4-structural-rejections.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-structural-rejections.log": {
+      "sha256": "7231c7a521973b3b522d57bb1ddea71ebec325f7b70d9281a15ac7e3829672e1",
+      "size": 1593
+    },
+    "gate4-synthetic-build.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-synthetic-build.log": {
+      "sha256": "c55d6fe3ddc9bdcadfdc5c5642178818fa3322d0fa6fb4082961d0316204e3ae",
+      "size": 899
+    },
+    "gate4-synthetic-run.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-synthetic-run.log": {
+      "sha256": "2411fe34bb4075366abce8732a8dc04d98d8d3d861880d33f81f75e76cf5e2f6",
+      "size": 827
+    },
+    "gate4-synthetic-state.json": {
+      "sha256": "8fb7a68ef6260c3a5490ad33a055cc8c7de72f70b24b88757d87b98674b35a35",
+      "size": 2212
+    },
+    "gate4-unit.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate4-unit.log": {
+      "sha256": "0f15ceae29172ef136ffb877c2619458ab374e97f9231fa2f8547c04dc7b7114",
+      "size": 1333
+    },
+    "teacher10-gate4-architecture.trx": {
+      "sha256": "7d6c732c4b82ebd5bf8667238e21f0e17c4d1abe97a4d81123e0a8f79796fb2d",
+      "size": 64184
+    },
+    "teacher10-gate4-unit.trx": {
+      "sha256": "3e12a2e51f63b52dc10b8d56c530d36f165a4b2419e184dba2e08a2fcdeeed8b",
+      "size": 137206
+    }
+  }
+}

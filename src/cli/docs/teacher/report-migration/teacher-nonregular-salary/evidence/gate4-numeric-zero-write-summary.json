@@ -1,0 +1,76 @@
+{
+  "schema": "teacher10.gate4.numeric-zero-write.v1",
+  "before": {
+    "database": "IPWEB_TEACHER10_INVALID_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+    "rawRows": 4,
+    "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+    "rawBySource": {
+      "TVEDB": 4
+    }
+  },
+  "after": {
+    "database": "IPWEB_TEACHER10_INVALID_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+    "rawRows": 4,
+    "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+    "rawBySource": {
+      "TVEDB": 4
+    }
+  },
+  "unchanged": true,
+  "exitCode": 0,
+  "fixture": {
+    "schema": "teacher10.gate4.numeric-only.v1",
+    "numericCases": 6,
+    "numericResults": [
+      {
+        "field": "salary",
+        "classOfValue": "blank",
+        "sourceBatchRejected": true,
+        "rejectedOriginalRows": 2
+      },
+      {
+        "field": "salary",
+        "classOfValue": "negative",
+        "sourceBatchRejected": true,
+        "rejectedOriginalRows": 2
+      },
+      {
+        "field": "salary",
+        "classOfValue": "nonNumeric",
+        "sourceBatchRejected": true,
+        "rejectedOriginalRows": 2
+      },
+      {
+        "field": "ratio",
+        "classOfValue": "blank",
+        "sourceBatchRejected": true,
+        "rejectedOriginalRows": 2
+      },
+      {
+        "field": "ratio",
+        "classOfValue": "negative",
+        "sourceBatchRejected": true,
+        "rejectedOriginalRows": 2
+      },
+      {
+        "field": "ratio",
+        "classOfValue": "nonNumeric",
+        "sourceBatchRejected": true,
+        "rejectedOriginalRows": 2
+      }
+    ],
+    "hedbUnpairedWuBatchRejected": true,
+    "database": "IPWEB_TEACHER10_INVALID_20261008",
+    "formalWrites": 0,
+    "result": "PASS"
+  },
+  "stderrPresent": false
+}
