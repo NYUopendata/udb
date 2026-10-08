@@ -1,6 +1,8 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == "teacher-nonregular-salary"
+return args.Length > 0 && args[0] == "teacher-nonregular-count"
+    ? TeacherNonRegularCountCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-nonregular-salary"
     ? TeacherNonRegularSalaryCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-private-inside-salary"
     ? TeacherPrivateInsideSalaryCommand.Run(args, Console.Out, Console.Error)

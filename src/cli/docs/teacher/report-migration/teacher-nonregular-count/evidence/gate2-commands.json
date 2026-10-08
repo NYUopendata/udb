@@ -1,0 +1,37 @@
+{
+  "build": [
+    "dotnet",
+    "build",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+    "--no-restore",
+    "-v",
+    "minimal"
+  ],
+  "discovery": [
+    "dotnet",
+    "test",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--list-tests",
+    "--filter",
+    "FullyQualifiedName~TeacherNonRegularCount",
+    "-v",
+    "normal"
+  ],
+  "red": [
+    "dotnet",
+    "test",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~TeacherNonRegularCount",
+    "--logger",
+    "trx;LogFileName=teacher11-gate2-red.trx",
+    "--results-directory",
+    "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence",
+    "-v",
+    "normal"
+  ]
+}

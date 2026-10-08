@@ -1,0 +1,52 @@
+{
+  "hedb-correction": {
+    "dataRows": 6,
+    "checkedCells": 78,
+    "sourceDataStartRow": 2,
+    "sourceDataEndRow": 7,
+    "sourceRatioCellTypesAndFormats": [
+      {
+        "type": "n",
+        "format": "0.00_ ",
+        "count": 2
+      },
+      {
+        "type": "n",
+        "format": "0_);[Red]\\(0\\)",
+        "count": 4
+      }
+    ],
+    "lexicalDifferences": [],
+    "roundedRatioDifferences": []
+  },
+  "hedb-main": {
+    "dataRows": 222,
+    "checkedCells": 2886,
+    "sourceDataStartRow": 2,
+    "sourceDataEndRow": 223,
+    "sourceRatioCellTypesAndFormats": [
+      {
+        "type": "n",
+        "format": "General",
+        "count": 222
+      }
+    ],
+    "lexicalDifferences": [],
+    "roundedRatioDifferences": []
+  },
+  "tvedb": {
+    "dataRows": 219,
+    "checkedCells": 2847,
+    "sourceDataStartRow": 2,
+    "sourceDataEndRow": 220,
+    "sourceRatioCellTypesAndFormats": [
+      {
+        "type": "n",
+        "format": "General",
+        "count": 219
+      }
+    ],
+    "lexicalDifferences": [],
+    "roundedRatioDifferences": []
+  }
+}

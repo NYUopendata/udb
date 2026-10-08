@@ -1126,10 +1126,10 @@
       "category": "教職類",
       "title_zh": "教11.編制外專任教師數及其比率-以「校」統計 (112學年度起)",
       "identity_status": "provisional",
-      "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "note": "114 學年度核定兩司三份來源 raw 已完成隔離驗收；112／113 及其他候選仍待審定",
+      "status": "RAW_114_ISOLATED_PASS_LOCAL",
+      "implementation_status": "CLI_IMPLEMENTED_GATE4_REVIEW_PASS",
+      "acceptance_status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
       "profiles": [
         "profile-95e9ed3e2d3704b3",
         "profile-0c9aa6b3927557b7",
@@ -1222,7 +1222,23 @@
           "sheet": "工作表2",
           "flags": ""
         }
-      ]
+      ],
+      "contract_ref": "teacher-nonregular-count/contract-candidate.md",
+      "acceptance_ref": "teacher-nonregular-count/gate4-acceptance-record.md",
+      "evidence_ref": "teacher-nonregular-count/evidence/gate4-evidence.json",
+      "handoff_ref": "teacher-nonregular-count/handoff.md",
+      "approved_scope": {
+        "academic_year": "114",
+        "target": "dbo.MOE_NON_REGULAR_TEACHER_STATISTICS raw",
+        "source_policy": "技職司扁平單表；高教司主檔加修正按校碼與教師類別覆蓋／新增；排除主檔1195三列",
+        "physical_rows": 447,
+        "candidate_raw_rows": 441,
+        "sources": [
+          {"unit": "TVEDB", "original_rows": 219, "source_sha256": "fd04033afcfaf4a34b2c6110fb2b33e723fb3a1fa8b91c3448fddbc9635dd9e9"},
+          {"unit": "HEDB_MAIN", "original_rows": 222, "source_sha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc"},
+          {"unit": "HEDB_CORRECTION", "original_rows": 6, "source_sha256": "67ccc74cec06ffc644b84ee0984510e17c3747bbcf1f7d50dac0ce9d84a6ca52"}
+        ]
+      }
     },
     {
       "order": 14,
@@ -3090,7 +3106,7 @@
       },
       "path": "11410/資訊公開/教育部/技職司/教11. 教育部技職編制外專任教師數及其比率-以「校」統計(每年10月).xlsx",
       "sheet": "工作表1",
-      "selection_status": "CANDIDATE_NOT_APPROVED",
+      "selection_status": "APPROVED_114_SOURCE",
       "original_flags": "",
       "sha256": "fd04033afcfaf4a34b2c6110fb2b33e723fb3a1fa8b91c3448fddbc9635dd9e9",
       "readable": true,
@@ -3338,7 +3354,7 @@
       },
       "path": "11410/資訊公開/教育部/高教司/教11. 教育部編制外專任教師數及其比率-以「校」統計(每年10月).xlsx",
       "sheet": "工作表2",
-      "selection_status": "CANDIDATE_NOT_APPROVED",
+      "selection_status": "APPROVED_114_SOURCE_WITH_CORRECTION",
       "original_flags": "修正",
       "sha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc",
       "readable": true,

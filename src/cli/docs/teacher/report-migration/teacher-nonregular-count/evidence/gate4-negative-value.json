@@ -1,0 +1,1 @@
+{"schema": "teacher11.gate4.synthetic-negative.v1", "case": "value", "source": "tvedb", "issueRows": [2], "issueOriginalCellCounts": [13], "exit": 2, "target": "json", "formalWrites": 0, "result": "PASS"}

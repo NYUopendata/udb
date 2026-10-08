@@ -1,0 +1,320 @@
+{
+  "schema": "teacher11.gate2-red-evidence.v1",
+  "status": "VALID_BEHAVIOR_RED_MAIN_AGENT_APPROVED",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "sourceFiles": [
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/normalization-tvedb.json",
+      "sha256": "9712fb3d58c16fc55fbb5749702da353d6bb9e68ee3e59cc2cbc42ecc4612823"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/normalization-hedb-main.json",
+      "sha256": "eb3e497721c2707f8d8c60fa6f0efd93304345cb030d3166ee9240ca990065a5"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/normalization-hedb-correction.json",
+      "sha256": "94bcde5f4ad6ef411104114bf61a264e57e31b6970deec387bb3e0383bb19ae1"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/expected-graph.md",
+      "sha256": "d49a101fec458e854e9c833c4cd88120b715d064d22310493820040928617dea"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherNonRegularCountContractBoundary.cs",
+      "sha256": "9bba13df8a0adc914302f849205e3060af0a1f270094dc25c6bc9967d70d6dd2"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherNonRegularCountCommand.cs",
+      "sha256": "1b934d41fe330f37f57bdbe6fa6dbc6f138e6ee34ce77566cca3445a105e88b1"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs",
+      "sha256": "5520c265a14eb64bbd66bc9367437c94bbae72031f1f168c737aad6dee784b06"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularCountContractTests.cs",
+      "sha256": "c2b93882792164c67f8a16b0dbb4a632896d8b86dd9c832b7a567630526d3987"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularCountCommandTests.cs",
+      "sha256": "f82c46f8ca769a82418c4444c5a4901cee464264c986d9d416c365ddbe6c9fa6"
+    },
+    {
+      "path": "src/cli/tests/python/test_teacher_nonregular_count_normalization.py",
+      "sha256": "11c0468a1b08eccf74d2e5cbe24b4d0c5078e69b908341313d10a70e6588adcb"
+    }
+  ],
+  "normalization": [
+    {
+      "sourceId": "hedb-correction",
+      "rowCount": 6,
+      "sourceDataStartRow": 2,
+      "sourceDataEndRow": 7,
+      "configSha256": "94bcde5f4ad6ef411104114bf61a264e57e31b6970deec387bb3e0383bb19ae1",
+      "artifacts": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/教11. 教育部編制外專任教師數及其比率-以「校」統計(每年10月) - 修正.xlsx",
+          "sha256": "67ccc74cec06ffc644b84ee0984510e17c3747bbcf1f7d50dac0ce9d84a6ca52"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-correction/teacher-nonregular-count-114-hedb-correction-teacher-nonregular-count-raw-工作表1-teacher-nonregular-count-114-hedb-correction-d4793ebc0e20.normalized.xlsx",
+          "sha256": "8128979ca1c196365d7bc71b321dfeb1100e6ea73975af6014372182175cd0bd"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-correction/teacher-nonregular-count-114-hedb-correction-teacher-nonregular-count-raw-工作表1-teacher-nonregular-count-114-hedb-correction-d4793ebc0e20.manifest.json",
+          "sha256": "34f8e95d0ec30edeba72f2b5256d51c265d9a9bc52741f60416b3a4bd2f204df"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-correction/teacher-nonregular-count-114-hedb-correction-teacher-nonregular-count-raw-工作表1-teacher-nonregular-count-114-hedb-correction-d4793ebc0e20.validation-report.json",
+          "sha256": "c3843b16adc4f3f8f48e6ad262ce854c07b64f310b67f724d30c80134cec74df"
+        }
+      ],
+      "normalizerExit": 0,
+      "validationSuccess": true
+    },
+    {
+      "sourceId": "hedb-main",
+      "rowCount": 222,
+      "sourceDataStartRow": 2,
+      "sourceDataEndRow": 223,
+      "configSha256": "eb3e497721c2707f8d8c60fa6f0efd93304345cb030d3166ee9240ca990065a5",
+      "artifacts": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/教11. 教育部編制外專任教師數及其比率-以「校」統計(每年10月).xlsx",
+          "sha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-main/teacher-nonregular-count-114-hedb-main-teacher-nonregular-count-raw-工作表2-teacher-nonregular-count-114-hedb-main-c8d6882cb861.normalized.xlsx",
+          "sha256": "89da05abc05f2fba1a6726b74433deb33a07c9cbdc2e217699ed4c8e011058ad"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-main/teacher-nonregular-count-114-hedb-main-teacher-nonregular-count-raw-工作表2-teacher-nonregular-count-114-hedb-main-c8d6882cb861.manifest.json",
+          "sha256": "923ba7c5904d9573c09d26bd348e2a81f2924a9825c0a3a4d856908ebe7790c8"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-main/teacher-nonregular-count-114-hedb-main-teacher-nonregular-count-raw-工作表2-teacher-nonregular-count-114-hedb-main-c8d6882cb861.validation-report.json",
+          "sha256": "cf38bd4473e48a49e6ffa421ac94ea5b8cf34ab7366ebbc9f1e3fc08081ad181"
+        }
+      ],
+      "normalizerExit": 0,
+      "validationSuccess": true
+    },
+    {
+      "sourceId": "tvedb",
+      "rowCount": 219,
+      "sourceDataStartRow": 2,
+      "sourceDataEndRow": 220,
+      "configSha256": "9712fb3d58c16fc55fbb5749702da353d6bb9e68ee3e59cc2cbc42ecc4612823",
+      "artifacts": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/教11. 教育部技職編制外專任教師數及其比率-以「校」統計(每年10月).xlsx",
+          "sha256": "fd04033afcfaf4a34b2c6110fb2b33e723fb3a1fa8b91c3448fddbc9635dd9e9"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/tvedb/teacher-nonregular-count-114-tvedb-teacher-nonregular-count-raw-工作表1-teacher-nonregular-count-114-tvedb-d3120c9c3744.normalized.xlsx",
+          "sha256": "7c1142a6f8ab5586de033c0f47fe35c0ae7eb5114f2751a9e23ebac37e57e691"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/tvedb/teacher-nonregular-count-114-tvedb-teacher-nonregular-count-raw-工作表1-teacher-nonregular-count-114-tvedb-d3120c9c3744.manifest.json",
+          "sha256": "ac4a32286f815e5c28dcc546172c5e3b644f3fed9f4183d422db299ff01a8a36"
+        },
+        {
+          "path": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/tvedb/teacher-nonregular-count-114-tvedb-teacher-nonregular-count-raw-工作表1-teacher-nonregular-count-114-tvedb-d3120c9c3744.validation-report.json",
+          "sha256": "453a6fd2eb555ea1d186dfc212ece0ffcf524f931ddea0589f3109ba9cb1c75a"
+        }
+      ],
+      "normalizerExit": 0,
+      "validationSuccess": true
+    }
+  ],
+  "xmlParity": {
+    "record": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-normalization-parity.json",
+    "exit": 0,
+    "checkedSourceRows": 447,
+    "checkedCells": 5811,
+    "lexicalDifferences": 0,
+    "ratioTwoDecimalDifferences": 0
+  },
+  "pythonControl": {
+    "log": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-python-control.log",
+    "exit": 0,
+    "isBehaviorRed": false
+  },
+  "build": {
+    "command": [
+      "dotnet",
+      "build",
+      "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+      "--no-restore",
+      "-v",
+      "minimal"
+    ],
+    "exit": 0,
+    "log": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-build.log"
+  },
+  "discovery": {
+    "command": [
+      "dotnet",
+      "test",
+      "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+      "--no-build",
+      "--no-restore",
+      "--list-tests",
+      "--filter",
+      "FullyQualifiedName~TeacherNonRegularCount",
+      "-v",
+      "normal"
+    ],
+    "exit": 0,
+    "log": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-discovery.log",
+    "expectedCases": 14
+  },
+  "red": {
+    "command": [
+      "dotnet",
+      "test",
+      "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+      "--no-build",
+      "--no-restore",
+      "--filter",
+      "FullyQualifiedName~TeacherNonRegularCount",
+      "--logger",
+      "trx;LogFileName=teacher11-gate2-red.trx",
+      "--results-directory",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence",
+      "-v",
+      "normal"
+    ],
+    "testProcessExit": 1,
+    "log": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-red.log",
+    "trx": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/teacher11-gate2-red.trx",
+    "counters": {
+      "total": "14",
+      "executed": "14",
+      "passed": "0",
+      "failed": "14",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "results": [
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_02_wrong_source_or_sheet_is_rejected",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountCommandTests.T11_RED_C02_raw_excel_or_missing_manifest_is_rejected_before_import",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Contains() Failure: Sub-string not found"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_05_same_business_values_ignore_published_existing_row",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_01_approved_normalized_source_is_accepted(sha: \"fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33\"···, configId: \"teacher-nonregular-count-114-hedb-main\", sheet: \"工作表2\", firstRow: 2, count: 222)",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.True() Failure"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountCommandTests.T11_RED_C01_three_normalized_inputs_reach_import_boundary",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_07_excluded_issue_preserves_full_original_row_and_reason",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Contains() Failure: Sub-string not found"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_04_percentage_points_are_rounded_to_plain_decimal(raw: \"20.00\", expected: \"20\")",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_06_different_business_values_reject_existing_row",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_04_percentage_points_are_rounded_to_plain_decimal(raw: \"2.3800000000000003\", expected: \"2.38\")",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_03_correction_supersedes_1125_adds_1085_and_excludes_1195",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_01_approved_normalized_source_is_accepted(sha: \"67ccc74cec06ffc644b84ee0984510e17c3747bbcf1f7d50da\"···, configId: \"teacher-nonregular-count-114-hedb-correction\", sheet: \"工作表1\", firstRow: 2, count: 6)",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.True() Failure"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_04_percentage_points_are_rounded_to_plain_decimal(raw: \"26.666666666666668\", expected: \"26.67\")",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_01_approved_normalized_source_is_accepted(sha: \"fd04033afcfaf4a34b2c6110fb2b33e723fb3a1fa8b91c3448\"···, configId: \"teacher-nonregular-count-114-tvedb\", sheet: \"工作表1\", firstRow: 2, count: 219)",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.True() Failure"
+      },
+      {
+        "testName": "IPWeb.AccountingImport.UnitTests.TeacherNonRegularCountContractTests.T11_RED_04_percentage_points_are_rounded_to_plain_decimal(raw: \"0\", expected: \"0\")",
+        "outcome": "Failed",
+        "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+      }
+    ]
+  },
+  "evidenceHashes": [
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-build.log",
+      "sha256": "c0361aa681040cc929df6738809f6b7ace94e40827cec3dc5c637a7d369ed3c0"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-discovery.log",
+      "sha256": "6c981c406aed44e91681b179db611e6f4f5ff07c51a0b7a33551058a5b1f6eb5"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-red.log",
+      "sha256": "bd7c40d2efe544e2f00900905593c053de520ec94684c016b72dba575a1c64a4"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/teacher11-gate2-red.trx",
+      "sha256": "80b494259384f26d278f2e8c3efacc37c0f4d01561c15f3cb074ba862dad2752"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-python-control.log",
+      "sha256": "b31156b3d28648e494a2f861eaa2c50425b0d89db2ef1292f936e7f75ef92a31"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-nonregular-count/evidence/gate2-normalization-parity.json",
+      "sha256": "0026285c6810bf24cb864c160895242208115cb416c8e47470fdc6f061c006cc"
+    }
+  ],
+  "review": {
+    "reviewer": "main agent",
+    "decision": "Gate 2 accepted; fill authorized",
+    "checks": [
+      "same-source-snapshot build exit 0",
+      "discovery 14 expected cases",
+      "TRX 14 executed, 14 assertion failures, 0 skip/abort/testhost error",
+      "XML lexical 5811 cells and two-decimal ratio 0 mismatch"
+    ],
+    "historicalRedArtifactsImmutable": true
+  }
+}

@@ -28,7 +28,7 @@
 | 10 | 教8.專、兼任輔導人員數-以「校」統計 | 3 | 已核定 113 學年度／11410 第三次技專＋高教兩份單表 raw；前處理、CLI 與本機隔離 SQL 驗收 PASS：原件 1,034 列逐欄零差、重匯全忽略、部分既存補缺、真 SQL rollback／retry、無效列逐列拒絕。正式庫 0 寫入；Gate 4 正式庫重查登入 18456，完整 `sys.*` 原始快照缺失，限制詳[驗收](teacher-employment-counselor/acceptance-record.json)。主 agent 終審通過，實作與證據 commit `be828820d`（未推送）；衍生 view、其他年度及發布另案。 |
 | 11 | 教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計 | 2 | 114 學年度／11410 12-18 第二次人事室單表 raw，100 原列→400 筆，獨立原件 oracle 與隔離 SQL 首匯／全重匯忽略／部分補缺／真 rollback-retry PASS；正式 `sys.*` 快照已保存，Gate 4 正式唯讀重試 SQL 18456，跨快照學校逐列同一性不能確認。正式庫 0 寫入，主 agent Gate 4 終審通過，實作與證據 commit `ec059b1fa`（未推送）；112／113、衍生 view 與發布另案。[驗收](teacher-private-inside-salary/acceptance-record.json) |
 | 12 | 教10. 編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計 | 3 | 114 學年度技職 12/09＋高教 12/22 修訂整包 raw，267 原列→1,068 筆；Gate 1–5 主審通過，獨立原件 oracle、隔離 SQL 首匯／重匯／補缺／0007 新鍵／異常處理／真 rollback-retry／跨來源交易獨立 PASS。實作與證據 scoped commit `00ac443ff`（未推送）；正式庫 0 寫入。112／113、衍生 view、正式匯入與發布另案。[契約](teacher-nonregular-salary/contract-candidate.md)／[驗收](teacher-nonregular-salary/gate4-acceptance-record.md) |
-| 13 | 教11.編制外專任教師數及其比率-以「校」統計 (112學年度起) | 3 | 待契約／來源版本核定 |
+| 13 | 教11.編制外專任教師數及其比率-以「校」統計 (112學年度起) | 3 | 114 技職單表＋高教主檔／修正檔 raw：447 原列→441 筆，1195 三列排除；原件／平面／CLI JSON／本機隔離 SQL 逐列對帳 PASS，重匯忽略、部分補缺、異值拒絕及真 rollback／retry PASS；正式庫唯讀、零寫入。112／113、衍生 view、正式匯入及發布另案。[契約](teacher-nonregular-count/contract-candidate.md)／[驗收](teacher-nonregular-count/gate4-acceptance-record.md) |
 | 14 | 教12. 學校學術主管不符合聘任資格統計表-以「校」統計 | 3 | 待契約／來源版本核定 |
 | 15 | 教13.私立學校兼任教師鐘點費-以「校」統計 | 5 | 待契約／來源版本核定 |
 | 16 | 教14.公立學校、政府機關(構)退休再任私立學校人數-以「校」統計 | 1 | 待契約／來源版本核定 |

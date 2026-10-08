@@ -1,0 +1,318 @@
+{
+  "schema": "teacher11.formal-schema-readonly.v1",
+  "database": "HEIP_114_PRODUCTION",
+  "object": "dbo.MOE_NON_REGULAR_TEACHER_STATISTICS",
+  "queries": {
+    "columns": {
+      "sql": "SELECT c.column_id,c.name,t.name AS type_name,c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,c.collation_name,dc.definition AS default_definition FROM sys.columns c JOIN sys.types t ON c.user_type_id=t.user_type_id LEFT JOIN sys.default_constraints dc ON c.default_object_id=dc.object_id WHERE c.object_id=OBJECT_ID('dbo.MOE_NON_REGULAR_TEACHER_STATISTICS') ORDER BY c.column_id",
+      "rows": [
+        {
+          "column_id": 1,
+          "name": "RPT_SEQ",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": true,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 2,
+          "name": "NON_REGULAR_TEACHER_KEY",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 3,
+          "name": "NON_REGULAR_TEACHER_SERIAL_KEY",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 4,
+          "name": "YEAR",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 5,
+          "name": "DATA_SOURCE",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 6,
+          "name": "UNIVERSITY_KEY",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 7,
+          "name": "REGULAR_TEACHER",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 8,
+          "name": "NON_REGULAR_PROF",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 9,
+          "name": "NON_REGULAR_AP",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 10,
+          "name": "NON_REGULAR_ASST_PROF",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 11,
+          "name": "NON_REGULAR_INSTRUCTOR",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 12,
+          "name": "NON_REGULAR_TEACHER",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 13,
+          "name": "NON_REGULAR_RATIO",
+          "type_name": "varchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 14,
+          "name": "HAVE_DATA",
+          "type_name": "varchar",
+          "max_length": 1,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 15,
+          "name": "ACTIVE",
+          "type_name": "varchar",
+          "max_length": 1,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 16,
+          "name": "TRX_DATE",
+          "type_name": "varchar",
+          "max_length": 19,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 17,
+          "name": "TRX_USER_KEY",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": null
+        },
+        {
+          "column_id": 18,
+          "name": "TRX_USER_SERIAL_KEY",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null,
+          "default_definition": null
+        },
+        {
+          "column_id": 19,
+          "name": "TeacherType",
+          "type_name": "varchar",
+          "max_length": 25,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": true,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS",
+          "default_definition": "('-')"
+        }
+      ]
+    },
+    "indexes": {
+      "sql": "SELECT i.name,i.index_id,i.is_unique,i.is_primary_key,i.is_unique_constraint,i.type_desc,i.has_filter,i.filter_definition,ic.key_ordinal,ic.is_included_column,c.name AS column_name FROM sys.indexes i JOIN sys.index_columns ic ON ic.object_id=i.object_id AND ic.index_id=i.index_id JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id WHERE i.object_id=OBJECT_ID('dbo.MOE_NON_REGULAR_TEACHER_STATISTICS') ORDER BY i.index_id,ic.index_column_id",
+      "rows": [
+        {
+          "name": "PK_MOE_NON_REGULAR_TEACHER_STATISTICS",
+          "index_id": 1,
+          "is_unique": true,
+          "is_primary_key": true,
+          "is_unique_constraint": false,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 1,
+          "is_included_column": false,
+          "column_name": "RPT_SEQ"
+        },
+        {
+          "name": "UK_MOE_NON_REGULAR_TEACHER_STATISTICS",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 1,
+          "is_included_column": false,
+          "column_name": "YEAR"
+        },
+        {
+          "name": "UK_MOE_NON_REGULAR_TEACHER_STATISTICS",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 2,
+          "is_included_column": false,
+          "column_name": "DATA_SOURCE"
+        },
+        {
+          "name": "UK_MOE_NON_REGULAR_TEACHER_STATISTICS",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 3,
+          "is_included_column": false,
+          "column_name": "UNIVERSITY_KEY"
+        },
+        {
+          "name": "UK_MOE_NON_REGULAR_TEACHER_STATISTICS",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 4,
+          "is_included_column": false,
+          "column_name": "TeacherType"
+        }
+      ]
+    },
+    "counts": {
+      "sql": "SELECT COUNT(*) AS n FROM dbo.MOE_NON_REGULAR_TEACHER_STATISTICS WHERE YEAR=114 AND DATA_SOURCE='MOE'",
+      "rows": [
+        {
+          "n": 441
+        }
+      ]
+    }
+  }
+}

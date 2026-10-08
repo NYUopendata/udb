@@ -1,0 +1,123 @@
+{
+  "schema": "teacher11.gate3-evidence.v2",
+  "status": "READY_FOR_MAIN_AGENT_REVIEW",
+  "sourceHashes": {
+    "src/IPWeb.AccountingImport.Cli/Teacher/TeacherNonRegularCountContractBoundary.cs": "49f1be9ca406ea0408598852e827c8750d79d1ab31655b6320912249326e353c",
+    "src/IPWeb.AccountingImport.Cli/Teacher/TeacherNonRegularCountImporter.cs": "05ee3c767db797541514ba2c7886f0b8fe598a62eebedbca8773b7128e13aeca",
+    "src/IPWeb.AccountingImport.Cli/Teacher/TeacherNonRegularCountWriteStages.cs": "aa4ebe4970a99940157ff0e04fc72b720b6bd7d30a13d78152ccdca2f571db05",
+    "src/IPWeb.AccountingImport.Cli/Teacher/TeacherNonRegularCountValidationException.cs": "e6703a1e0fed85762d2faa49e4ec0a7802460b315bc87293192624c3fbec5dfa",
+    "src/IPWeb.AccountingImport.Cli/CommandLine/TeacherNonRegularCountCommand.cs": "8d17ea522675a05fc3410c50756c492d1755aa18332d77820cbf839ee305935a",
+    "src/IPWeb.AccountingImport.Cli/Program.cs": "5520c265a14eb64bbd66bc9367437c94bbae72031f1f168c737aad6dee784b06",
+    "tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularCountContractTests.cs": "7620039578a48537e779a05c947c7b52f55ac158c026ab01d1b13575e8ada3f6",
+    "tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularCountCommandTests.cs": "7581df0d4f8b666a9a0987f1ec56d8ffcdb48a8a40c72ccae13bae35df45f392",
+    "tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularCountIssueTests.cs": "e1d1f4e14ca22eb0fb6ff31717c6e5b844904eab4162fc2e6d84fa28198e5030"
+  },
+  "expectedGraphSha256": "d49a101fec458e854e9c833c4cd88120b715d064d22310493820040928617dea",
+  "buildExit": 0,
+  "targetedExit": 0,
+  "unitExit": 0,
+  "architectureExit": 0,
+  "unitCounters": {
+    "total": "1504",
+    "executed": "1504",
+    "passed": "1504",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "architectureCounters": {
+    "total": "37",
+    "executed": "37",
+    "passed": "37",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "preview": {
+    "schema": "teacher11.gate3-preview-summary.v3",
+    "exit": 0,
+    "productionWrites": 0,
+    "stdoutPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/preview-issues.stdout.json",
+    "stdoutSha256": "7f684c8a894a36e43d21188e52ed62c8a9298ab30dd3dac7ebd9d15cd635c2e0",
+    "stderrBytes": 0,
+    "totals": {
+      "original": 447,
+      "ready": 441,
+      "written": 0,
+      "ignored": 0,
+      "superseded": 3,
+      "excluded": 3,
+      "rejected": 0,
+      "rolledBack": 0
+    },
+    "sources": [
+      {
+        "source": "tvedb",
+        "sourceSha256": "fd04033afcfaf4a34b2c6110fb2b33e723fb3a1fa8b91c3448fddbc9635dd9e9",
+        "sheet": "工作表1",
+        "original": 219,
+        "ready": 219,
+        "written": 0,
+        "ignored": 0,
+        "superseded": 0,
+        "excluded": 0,
+        "rejected": 0,
+        "rolledBack": 0
+      },
+      {
+        "source": "hedb-main",
+        "sourceSha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc",
+        "sheet": "工作表2",
+        "original": 222,
+        "ready": 216,
+        "written": 0,
+        "ignored": 0,
+        "superseded": 3,
+        "excluded": 3,
+        "rejected": 0,
+        "rolledBack": 0
+      },
+      {
+        "source": "hedb-correction",
+        "sourceSha256": "67ccc74cec06ffc644b84ee0984510e17c3747bbcf1f7d50dac0ce9d84a6ca52",
+        "sheet": "工作表1",
+        "original": 6,
+        "ready": 6,
+        "written": 0,
+        "ignored": 0,
+        "superseded": 0,
+        "excluded": 0,
+        "rejected": 0,
+        "rolledBack": 0
+      }
+    ],
+    "relatedSourceRowCount": 6,
+    "readyRatioScientificNotationCount": 0,
+    "readyRatioOverVarchar6Count": 0,
+    "issueOriginalCellCounts": [
+      13
+    ]
+  },
+  "sqlIsolatedAcceptance": "NOT_RUN_GATE4",
+  "productionWriteCount": 0
+}
