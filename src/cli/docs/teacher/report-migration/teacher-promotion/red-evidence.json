@@ -1,0 +1,152 @@
+{
+  "schema": "teacher7.behavior-red-evidence.v1",
+  "gate": "REVIEW_PENDING",
+  "snapshotHead": "0d8b9a36fd994addd2a684892dfa4bbea2128680",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionContractBoundary.cs": "475cebf7f51a79347db8bd638fcac49cf43036a8dc8869f4be3cebbe6ccc6c9c",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPromotionContractTests.cs": "711f041144d6521ae2850399ddecdad9ebb39ad2998ec548c9e4fb27a5d87728",
+    "src/cli/docs/teacher/report-migration/teacher-promotion/normalization.json": "2144cef8912ad4daa8fec5b071106c557a079fa1a79ead79dcffe6c34cfc18ae",
+    "src/cli/docs/teacher/report-migration/teacher-promotion/contract-candidate.md": "d27c668c8120fa9e8bea0d1d60076eca405b352f7b124604ace6b2fa965d574d"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "rawLogArchiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherPromotionContractTests --list-tests",
+      "processExit": 0,
+      "rawLogArchiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherPromotionContractTests --logger 'trx;LogFileName=teacher-promotion-red.trx' --results-directory /home/cys/core/projects/udb-teacher/src/cli/.local/teacher-promotion-red-20261008-v3",
+      "processExit": 1,
+      "rawLogArchiveMember": "test.log",
+      "trxArchiveMember": "teacher-promotion-red.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-promotion/evidence/behavior-red-logs-trx.tar.gz",
+  "rawArchiveSha256": "f5960be3877a9631019ef2af13c3bad5b4452c99962ae23db6e7305381043323",
+  "expectedTestCaseCount": 18,
+  "discoveredTestCaseCount": 18,
+  "executedTestCaseCount": 18,
+  "passed": 0,
+  "failed": 18,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_05_invalid_source_row_rejects_with_original_line(method: \"  \", auth: \"是\", applied: \"5\", professor: \"0\", associate: \"2\", assistant: \"1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid method/auth/count rejects with original row number"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_01_same_width_wrong_header_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.False() Failure",
+      "contractRule": "Exact nine-header validation"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_00b_unapproved_flat_contract_is_rejected(sourceSha: \"wrong-source\", configId: \"teacher-promotion-113-tvedb-third\", count: 167)",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Wrong source SHA, mapping ID or row count rejected"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_00b_unapproved_flat_contract_is_rejected(sourceSha: \"50aaba22bf295fcdc97e8a1fef1d7a51bd3f019fef69ab6d92\"···, configId: \"wrong-mapping\", count: 167)",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Wrong source SHA, mapping ID or row count rejected"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_05_invalid_source_row_rejects_with_original_line(method: \"專門著作(學術)\", auth: \"是\", applied: \"5\", professor: \"-1\", associate: \"2\", assistant: \"1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid method/auth/count rejects with original row number"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_05_invalid_source_row_rejects_with_original_line(method: \"\", auth: \"是\", applied: \"5\", professor: \"0\", associate: \"2\", assistant: \"1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid method/auth/count rejects with original row number"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_04_unknown_nonblank_method_maps_to_unknown",
+      "outcome": "Failed",
+      "assertion": "Assert.All() Failure: 4 out of 4 items in the collection did not pass.",
+      "contractRule": "Unknown nonblank method maps to Unknown"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_05_invalid_source_row_rejects_with_original_line(method: \"專門著作(學術)\", auth: \"是\", applied: \"5.5\", professor: \"0\", associate: \"2\", assistant: \"1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid method/auth/count rejects with original row number"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_08_partial_reimport_adds_only_missing_details",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ",
+      "contractRule": "Partial reimport inserts only missing details"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_00_approved_flat_contract_is_accepted(sourceSha: \"50aaba22bf295fcdc97e8a1fef1d7a51bd3f019fef69ab6d92\"···, configId: \"teacher-promotion-113-tvedb-third\", count: 167)",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure",
+      "contractRule": "Approved TVEDB/HEDB normalized source, mapping and row count accepted"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_03_trailing_space_is_kept_as_original_and_trimmed_for_code_lookup",
+      "outcome": "Failed",
+      "assertion": "Assert.All() Failure: 4 out of 4 items in the collection did not pass.",
+      "contractRule": "Original trailing space retained and trimmed only for code lookup"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_00_approved_flat_contract_is_accepted(sourceSha: \"06ec22601ee05bb23f21f111c130c2f79009d5a235c1bff117\"···, configId: \"teacher-promotion-113-hedb-third\", count: 145)",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure",
+      "contractRule": "Approved TVEDB/HEDB normalized source, mapping and row count accepted"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_07_full_reimport_ignores_all_details_even_when_count_differs",
+      "outcome": "Failed",
+      "assertion": "Assert.Empty() Failure: Collection was not empty",
+      "contractRule": "Full reimport ignores existing keys even with COUNT differences"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_05_invalid_source_row_rejects_with_original_line(method: \"專門著作(學術)\", auth: \"是\", applied: \"\", professor: \"0\", associate: \"2\", assistant: \"1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid method/auth/count rejects with original row number"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_06_source_natural_key_collision_rejects_whole_batch",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Source natural-key collision rejects whole batch"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_05_invalid_source_row_rejects_with_original_line(method: \"專門著作(學術)\", auth: \"未知\", applied: \"5\", professor: \"0\", associate: \"2\", assistant: \"1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Invalid method/auth/count rejects with original row number"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_00b_unapproved_flat_contract_is_rejected(sourceSha: \"50aaba22bf295fcdc97e8a1fef1d7a51bd3f019fef69ab6d92\"···, configId: \"teacher-promotion-113-tvedb-third\", count: 166)",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown",
+      "contractRule": "Wrong source SHA, mapping ID or row count rejected"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionContractTests.T7_02_four_raw_details_keep_source_counts_including_zero",
+      "outcome": "Failed",
+      "assertion": "Assert.Collection() Failure: Item comparison failure",
+      "contractRule": "One source row expands to A and three B rows including zero counts"
+    }
+  ],
+  "reviewNote": "All 18 failures are behavior assertions against the compiling stub; this is not fill authorization until main-agent review."
+}

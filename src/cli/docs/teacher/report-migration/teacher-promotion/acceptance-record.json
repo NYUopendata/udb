@@ -1,0 +1,138 @@
+{
+  "schema": "teacher7.raw-isolated-acceptance.v1",
+  "status": "PASS_WITH_DISCLOSED_LIMITS",
+  "scope": "11410 第三次技專與高教、113 學年度教7各工作表1；raw 匯入",
+  "formalDatabase": {
+    "name": "HEIP_114_PRODUCTION",
+    "access": "read-only schema and SYS_B_UNIVERSITY reference queries",
+    "writes": 0,
+    "targetColumns": 16,
+    "targetIdentity": "RPT_SEQ",
+    "targetUniqueColumns": [
+      "YEAR",
+      "DATA_SOURCE",
+      "UNIVERSITY_KEY",
+      "MOE_AUTHORIZE",
+      "PROMOTION_TYPE",
+      "PROMOTION_STATUS",
+      "RANK"
+    ],
+    "sourceMasterRows": 206,
+    "sourceMasterDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385"
+  },
+  "isolatedEnvironment": {
+    "server": "127.0.0.1:14349",
+    "sourceSnapshot": "IPWEB_TEACHER_REAL_20261007",
+    "mainDatabase": "IPWEB_TEACHER7_20261008",
+    "rollbackDatabase": "IPWEB_TEACHER7_ROLLBACK_20261008",
+    "seededPartialDatabase": "IPWEB_TEACHER7_PARTIAL_20261008",
+    "finalReplayDatabase": "IPWEB_TEACHER7_FINAL_20261008",
+    "finalRollbackDatabase": "IPWEB_TEACHER7_ROLLBACK_FINAL_20261008",
+    "finalSeededPartialDatabase": "IPWEB_TEACHER7_PARTIAL_FINAL_20261008",
+    "allDatabasesMatchFormalColumnsAndIndexes": true,
+    "allDatabasesMasterDigestMatchesFormal": true,
+    "mssqlTargetGate": "IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT=Test; default Debug SQL attempt was rejected before a write"
+  },
+  "preprocessing": {
+    "technicalSourceRows": 167,
+    "higherEducationSourceRows": 145,
+    "originalToFlatCellDifferences": 0,
+    "higherEducationTrailingSpacesPreserved": "14/14",
+    "pythonTestsPassed": 2
+  },
+  "behaviorRed": {
+    "originalTests": 18,
+    "additionalAtomicBatchTests": 3,
+    "allExecutedAsAssertionFailures": true,
+    "skippedOrAborted": 0,
+    "historicalSnapshotsPreserved": true
+  },
+  "jsonAndFirstInsert": {
+    "sourceRows": 312,
+    "expandedRows": 1248,
+    "jsonIndependentOriginalOracleRows": 1248,
+    "jsonFieldDifferences": 0,
+    "firstInsertNewRows": 1248,
+    "firstInsertIndependentOriginalOracleRows": 1248,
+    "sqlFieldDifferences": 0,
+    "countSums": {
+      "A:-": 1952,
+      "B:A.P.": 825,
+      "B:Asst.Prof.": 160,
+      "B:Prof.": 625
+    }
+  },
+  "continuousFullReimport": {
+    "database": "IPWEB_TEACHER7_FINAL_20261008",
+    "inserted": 0,
+    "ignored": 1248,
+    "existingRowsUnchanged": true,
+    "sequenceUnchanged": true,
+    "rowsSha256": "ad1a2b1f3d7c4c7013e76978b5cacf2a363e61de30028d79194c731c693740d9"
+  },
+  "seededPartialReimport": {
+    "database": "IPWEB_TEACHER7_PARTIAL_FINAL_20261008",
+    "seedSourceDatabase": "IPWEB_TEACHER7_FINAL_20261008",
+    "seedSourceOriginalOracleRows": 1248,
+    "seededRows": 1246,
+    "seedDigestSha256": "54f2d55c841ba8190a8588777afdb7e4b8617b5f2bbf3352947e6268e7319672",
+    "seedSequence": 1248,
+    "inserted": 2,
+    "ignored": 1246,
+    "seededRowsUnchanged": true,
+    "finalSequence": 1250,
+    "finalOriginalOracleRows": 1248,
+    "existingRowsDeletedOrResetDuringTest": 0
+  },
+  "existingCountDifference": {
+    "database": "IPWEB_TEACHER7_20261008",
+    "modifiedExistingCountRows": 1,
+    "inserted": 0,
+    "ignored": 1248,
+    "ignoredCountDifferences": 1,
+    "modifiedExistingRowUnchangedByReimport": true,
+    "sequenceUnchanged": true
+  },
+  "trueSqlFailureAndRetry": {
+    "database": "IPWEB_TEACHER7_ROLLBACK_FINAL_20261008",
+    "fault": "CHECK ([COUNT] < 0) WITH NOCHECK after one existing row was seeded",
+    "faultExitNonzero": true,
+    "existingRowAndSequenceUnchangedAfterFault": true,
+    "retryInserted": 1247,
+    "retryIgnored": 1,
+    "retryOriginalOracleRows": 1248,
+    "existingRowUnchangedAfterRetry": true
+  },
+  "exploratoryPartialCase": "In the main database, two already imported B Asst.Prof. rows were deleted and restored; result was 2 inserted and 1246 ignored. This is exploratory only; seededPartialReimport is the formal partial acceptance.",
+  "reviewCorrection": "After the initial approved RED and fill, commit review found that two distinct school codes could resolve to one UNIVERSITY_KEY. A prepared-key check now rejects this source-internal collision before any SQL connection or write and reports both source lines. Two focused regression tests were added; historical RED snapshots were not rewritten.",
+  "tests": {
+    "teacher7ContractAndBatchPassed": 23,
+    "allUnitPassed": 1390,
+    "allUnitFailed": 0,
+    "allArchitecturePassed": 37,
+    "allArchitectureFailed": 0,
+    "observedGraph": "MATCH"
+  },
+  "evidence": {
+    "preprocessing": "preprocessing-evidence.json",
+    "originalRed": "red-evidence.json",
+    "batchRed": "batch-red-evidence.json",
+    "observedGraph": "observed-graph.json",
+    "independentOriginalOracle": "oracle/verify_raw.py",
+    "schemaBootstrap": "oracle/bootstrap_isolated.py",
+    "continuousFullAndCountDifference": "oracle/verify_reimport.py",
+    "seededPartial": "oracle/verify_seeded_partial.py",
+    "rollbackRetry": "oracle/verify_rollback_retry.py",
+    "fullRepeat": "oracle/verify_full_repeat.py",
+    "finalEvidenceIndex": "evidence/final-evidence-index.json",
+    "validationLogsArchive": "evidence/implementation-validation-logs.tar.gz",
+    "validationLogsArchiveSha256": "a76b62efa59ab9209845b921d9ea6ae44eca78d498ef25c604e89f5c6b615a7f",
+    "isolatedSummariesArchive": "evidence/isolated-acceptance-summaries.tar.gz",
+    "isolatedSummariesArchiveSha256": "ef0937ee149caab03697ad23d275144a2bf5f5dc02713ef041ef5bb9a7f2d418",
+    "formalMasterDigestEvidence": "evidence/isolated-acceptance-summaries.tar.gz:final-schema-bootstrap.stdout.json,rollback-schema-bootstrap.stdout.json,partial-schema-bootstrap.stdout.json"
+  },
+  "limits": [
+    "Formal target table data was not changed or used for acceptance.",
+    "The derived report view, other data years, production import, and publication remain outside this slice."
+  ]
+}
