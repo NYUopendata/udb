@@ -37,4 +37,5 @@ public sealed class SqlPrivateCapitalExpenditurePersistence(
 
         return new PrivateCapitalExpenditurePersistenceResult("mssql", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, null, true);
     }
+
 }

@@ -38,4 +38,5 @@ public sealed class SqlPrivateCurrentExpenditurePersistence(
 
         return new PrivateCurrentExpenditurePersistenceResult("mssql", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, null, true);
     }
+
 }

@@ -1,0 +1,327 @@
+{
+  "schema": "ipweb.accounting.identity-cleanup-facts.v1",
+  "date": "2026-10-03",
+  "baseRevision": "39aedf0807dfcf24d73df2b738933fdb3fe99712",
+  "scope": "four writers, nine append verifiers, four identity rollback fixtures",
+  "formalDatabaseAccess": false,
+  "formalSchemaEquivalence": "NOT_CLAIMED",
+  "runtime": "RPT_SEQ input placeholder retained; database identity owns persisted value; SYS_SEQ unchanged",
+  "red": {
+    "dotnet": {
+      "failed": 12,
+      "passed": 13,
+      "event": "/tmp/accounting-cleanup-red/events/root/2026-10-03/events.json"
+    },
+    "python": {
+      "failed": 16,
+      "passed": 63,
+      "event": "/tmp/accounting-cleanup-python-red/events/root/2026-10-03/events.json"
+    }
+  },
+  "architecture": {
+    "graphSha256": "e06fd8954bfa639b78d566b09d982537c499ba1e486fd1ba7ede00facc74291a",
+    "graph": "/tmp/accounting-cleanup-graph.json",
+    "diagnostics": 0,
+    "types": 1718,
+    "methodsBefore": 4654,
+    "methodsAfter": 4650,
+    "callsBefore": 16627,
+    "callsAfter": 16615,
+    "bindings": 266,
+    "bindingsUnchanged": true,
+    "removedMethods": [
+      "M:IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlPrivateAllIncomesPersistence.ReportSequence(System.String)",
+      "M:IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlPrivateCapitalExpenditurePersistence.ReportSequence(System.String)",
+      "M:IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlPrivateCurrentExpenditurePersistence.ReportSequence(System.String)",
+      "M:IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlRelatedRatioPersistence.ReportSequence(System.String)"
+    ],
+    "addedMethods": []
+  },
+  "build": {
+    "status": "PASS",
+    "scope": "new .NET CLI solution",
+    "log": "/tmp/build-log-2auamk7q.json",
+    "diagnostics": "/tmp/build-diagnostics-ixn82d6q.json",
+    "note": "incremental build diagnostics empty; does not retract historical nullable warnings"
+  },
+  "tests": {
+    "dotnet": {
+      "passed": 1872,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "formal database lookup",
+      "byProject": {
+        "unit": 1323,
+        "functional": 343,
+        "integration": 89,
+        "architecture": 108,
+        "analyzer": 9
+      },
+      "event": "/tmp/accounting-cleanup-dotnet-green/events/root/2026-10-03/events.json"
+    },
+    "python": {
+      "passed": 326,
+      "event": "/tmp/accounting-cleanup-python-green-final/events/root/2026-10-03/events.json",
+      "environmentCorrection": "initial final run used wrong python3.12 site-packages; rerun with installed python3.10 path passed"
+    }
+  },
+  "replays": [
+    {
+      "logMode": "plain",
+      "facts": "src/cli/.local/accounting-offline-20261003-plain/cleanup/facts.json",
+      "sha256": "8d0a2e65ab12a76ad0489013dc0534d9f4206184ee848fb1d65834c2ce2209fa",
+      "success": true,
+      "profiles": 13,
+      "standalonePasses": 10,
+      "sourcesUnchanged": true,
+      "binarySha256": "6194d05471fca5015fff77a62e7fa58b9e9e78feae58ebe7784cae8e86709915",
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "21ac57e1fe493d6a59d586519f7ea4f2afc4014c353805f5a8674a4b8f067106"
+      },
+      "profileResults": [
+        {
+          "configId": "accounting-cash-flows-statement",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-tuitions-fees-income",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-balance-sheet",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-web-address",
+          "sourceRows": 46,
+          "expandedRows": 46,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-related-ratio",
+          "sourceRows": 46,
+          "expandedRows": 184,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-113",
+          "sourceRows": 8,
+          "expandedRows": 22,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-114",
+          "sourceRows": 8,
+          "expandedRows": 21,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-web-address",
+          "sourceRows": 104,
+          "expandedRows": 104,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-all-incomes",
+          "sourceRows": 102,
+          "expandedRows": 816,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-current-expenditure",
+          "sourceRows": 102,
+          "expandedRows": 1020,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-capital-expenditure",
+          "sourceRows": 102,
+          "expandedRows": 714,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-balance-of-payments",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-cpa-audit-114",
+          "sourceRows": 36,
+          "expandedRows": 100,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        }
+      ]
+    },
+    {
+      "logMode": "identity",
+      "facts": "src/cli/.local/accounting-offline-20261003-identity/cleanup/facts.json",
+      "sha256": "b219b3413da02e03abd9c4ee09eb2f43a26281d081571c97f5257a264f74124b",
+      "success": true,
+      "profiles": 13,
+      "standalonePasses": 10,
+      "sourcesUnchanged": true,
+      "binarySha256": "6194d05471fca5015fff77a62e7fa58b9e9e78feae58ebe7784cae8e86709915",
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "99a3844bd03fe01e6f6ecaa91ed7d1721b4720fc308f0843d6b66b8d3ddd0d11"
+      },
+      "profileResults": [
+        {
+          "configId": "accounting-cash-flows-statement",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-tuitions-fees-income",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-balance-sheet",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-web-address",
+          "sourceRows": 46,
+          "expandedRows": 46,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-related-ratio",
+          "sourceRows": 46,
+          "expandedRows": 184,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-113",
+          "sourceRows": 8,
+          "expandedRows": 22,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-114",
+          "sourceRows": 8,
+          "expandedRows": 21,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-web-address",
+          "sourceRows": 104,
+          "expandedRows": 104,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-all-incomes",
+          "sourceRows": 102,
+          "expandedRows": 816,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-current-expenditure",
+          "sourceRows": 102,
+          "expandedRows": 1020,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-capital-expenditure",
+          "sourceRows": 102,
+          "expandedRows": 714,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-balance-of-payments",
+          "sourceRows": 102,
+          "expandedRows": 102,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        },
+        {
+          "configId": "accounting-private-cpa-audit-114",
+          "sourceRows": 36,
+          "expandedRows": 100,
+          "success": true,
+          "firstValuesMatch": true,
+          "secondValuesMatch": true
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "FinancialSituation dedicated durable verifier and identity mixed rollback fixture: separate SOP batch",
+    "Formal identity metadata: not collected; offline hypothesis is not production proof",
+    "Follow-up list: DOMAIN_DECISION outside thirteen implemented profiles"
+  ]
+}

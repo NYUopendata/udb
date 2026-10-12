@@ -1,32 +1,36 @@
 schema: ipweb.contract.v1
 id: shared.university_lookup
 metadata:
-  version: 2.1.0
-  status: implemented_lookup_verified_source_replay_pending
-  decision_date: '2026-10-02'
-  authority: User approved unified UniversityQueryService current-school selection.
+  version: 3.0.0
+  status: implemented_isolated_lookup_verified_full_source_replay_not_run
+  decision_date: '2026-10-05'
+  authority: User approved source-master school identity for all new .NET CLI imports; root reviewed minimal shared-query change.
 scope:
-  runtime: Student, accounting and school callers of IUniversityQueryService.GetUniversityKey.
-  integration_boundary: Institutional evaluation from master retains GetUniversityKeyByNormalizedId and its separately approved exact-ID, active, non-old contract; adding a CURRENT-state requirement there requires a separate behavior decision and replay validation.
+  runtime: All callers of IUniversityQueryService.GetUniversityKey, including student, accounting, school and research imports.
+  integration_boundary: Institutional evaluation and research-5 retain GetUniversityKeyByNormalizedId and their separately approved exact-ID contract unchanged.
   key_source: SYS_B_UNIVERSITY.UNIVERSITY_KEY
-  state_source: OPENDATA_B_SBRD_UNIVERSITY_MTL.UNIVERSITY_STATE
+  narrative: narratives/shared-source-university-lookup.md
 rules:
   - Match the source school code using the existing four-character code normalization.
   - Require an active university master row.
   - Exclude old master rows using the legacy IsOld classification; null or non-Y is not old.
-  - Require at least one state row with the exact master university code and normalized CURRENT state.
-  - Repeated state rows must not multiply lookup candidates.
-  - Return no result when no current school matches; existing per-pipeline missing-school handling remains unchanged.
+  - State rows and CURRENT status are presentation concerns and do not constrain source-master selection.
+  - Preserve the source master key; do not remap through a university group or successor key.
+  - Return no result when no eligible master matches; existing per-pipeline missing-school handling remains unchanged.
   - Reject multiple distinct key/name candidates instead of choosing an arbitrary first row.
   - SQL values are parameters and the query performs no writes.
 compatibility:
-  - This contract supersedes active-only university lookup assumptions in earlier slice contracts and historical acceptance packets; those packets are not evidence for the new rule.
-  - This intentionally replaces the previous active-only first-row selection, including both legacy and dapper CLI selector labels.
-  - Legacy historical Find(id,false) and Public.GetUniversityKey paths are recorded in the audit, not silently retained as bypasses.
-  - No historical-school mode or key remapping is inferred; historical source misses remain explicit replay findings.
+  - This version supersedes the CURRENT eligibility requirement of versions 2.0 and 2.1 and earlier slice assumptions; historical acceptance evidence is retained as historical.
+  - Preserve existing SQL-side four-character matching, including its short-code and alphanumeric behavior; do not replace callers with exact-ID lookup.
+  - Preserve DISTINCT key/name candidate semantics and QuerySingleOrDefault ambiguity failure; no first-row fallback.
+  - No per-report missing-policy change, pipeline restructure, persistence change or source rewrite is authorized by this shared amendment.
 acceptance:
-  - '0007 selects the non-old current master key 00001820B2E6 from the formal snapshot.'
-  - Old, inactive, non-current and missing-state candidates are excluded.
-  - Repeated matching state rows do not create ambiguity; two qualifying keys do.
+  - Old and inactive master candidates are excluded; null or non-Y old flags remain eligible.
+  - Reorganized, Closed and missing-state sources select the eligible source master key.
+  - Repeated identical key/name projections remain harmless; two distinct qualifying candidates fail.
+  - Short master codes, four-character inputs, alphanumeric IDs and exact-ID differences retain existing semantics.
   - Independent acceptance oracles select the same eligible master set without invoking runtime lookup code.
-  - Formal workbook replay remains NOT_RUN until original source files are available.
+  - Snapshot oracle candidate comparison trims leading and trailing whitespace and ignores case for projected code, key and name, as approved on 2026-10-06; eligibility flags retain their existing SQL comparison rules.
+  - Snapshot oracle emits the normalized uppercase projected code and the first equivalent candidate's trimmed source key with original casing; distinct normalized key/name candidates still fail, and null remains distinct from empty text during candidate comparison.
+  - Snapshot oracle normalization does not rewrite raw reference evidence or claim full SQL Server collation equivalence, including leading whitespace, accents and other Unicode comparisons.
+  - Isolated SQL fixture evidence is distinct from historical formal snapshots and does not assert current formal or full workbook replay acceptance.

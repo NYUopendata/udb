@@ -9,3 +9,7 @@ This folder contains COE records, models, and reusable process guidance.
 - [coe-agent-general-process.md](coe-agent-general-process.md) - General COE process and models.
 
 - [2026-10-01-cli-closeout-linux-legacy-hook-scope.md](2026-10-01-cli-closeout-linux-legacy-hook-scope.md) - CLI closeout與Linux legacy hook範圍限制及實際驗證。
+
+- [2026-10-02-financial-situation-existing-log-date-overflow.md](2026-10-02-financial-situation-existing-log-date-overflow.md) - FinancialSituation既有LOG日期投影長度錯誤，角色重構與完整驗收界線。
+
+- [2026-10-02-accounting-append-rpt-seq-collision.md](2026-10-02-accounting-append-rpt-seq-collision.md) - 已撤回遺漏 identity 測試庫造成的五個寫入器缺陷歸因；會計驗收工具與測試修正已離線完成，正式 schema metadata 尚待核實。

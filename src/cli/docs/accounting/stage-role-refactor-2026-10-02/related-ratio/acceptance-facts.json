@@ -1,0 +1,480 @@
+{
+  "before": {
+    "phase": "before",
+    "workbookSha256": "041c2e6899508c3b4eef61594dafb39b96d5f35a9d9ccb69a9de502a4d8737a0",
+    "initial": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "json": {
+      "exitCode": 0,
+      "success": true,
+      "source": 46,
+      "prepared": 184,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 46
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 46,
+          "outputCount": 184
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 184,
+          "outputCount": 184
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterJson": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "first": {
+      "exitCode": 0,
+      "success": true,
+      "source": 46,
+      "prepared": 184,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 46
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 46,
+          "outputCount": 184
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 184,
+          "outputCount": 184
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterFirst": {
+      "rows": 184,
+      "sequence": 184
+    },
+    "firstParity": {
+      "schema": "ipweb.accounting.related-ratio.mssql-acceptance.v1",
+      "success": true,
+      "sourceRowCount": 46,
+      "databaseRowCount": 184,
+      "expandedRowCount": 184,
+      "expectedStartNowValue": 0,
+      "actualSeqRptNowValue": 184,
+      "numericSums": {
+        "RPT_SEQ": {
+          "source": "16836",
+          "database": "16836",
+          "matched": true
+        },
+        "ACCOUNTING_PERCENT": {
+          "source": "22844.56",
+          "database": "22844.56",
+          "matched": true
+        }
+      },
+      "mismatches": []
+    },
+    "second": {
+      "exitCode": 2,
+      "success": false,
+      "source": 46,
+      "prepared": 0,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 46
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 46,
+          "outputCount": 184
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 184,
+          "outputCount": 184
+        }
+      ],
+      "issueCodes": [
+        "UnexpectedImportError"
+      ]
+    },
+    "afterSecond": {
+      "rows": 184,
+      "sequence": 184
+    }
+  },
+  "after": {
+    "phase": "after",
+    "workbookSha256": "041c2e6899508c3b4eef61594dafb39b96d5f35a9d9ccb69a9de502a4d8737a0",
+    "initial": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "json": {
+      "exitCode": 0,
+      "success": true,
+      "source": 46,
+      "prepared": 184,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 46
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 46,
+          "outputCount": 184
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 184,
+          "outputCount": 184
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterJson": {
+      "rows": 0,
+      "sequence": 0
+    },
+    "first": {
+      "exitCode": 0,
+      "success": true,
+      "source": 46,
+      "prepared": 184,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 46
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 46,
+          "outputCount": 184
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 184,
+          "outputCount": 184
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterFirst": {
+      "rows": 184,
+      "sequence": 184
+    },
+    "firstParity": {
+      "schema": "ipweb.accounting.related-ratio.mssql-acceptance.v1",
+      "success": true,
+      "sourceRowCount": 46,
+      "databaseRowCount": 184,
+      "expandedRowCount": 184,
+      "expectedStartNowValue": 0,
+      "actualSeqRptNowValue": 184,
+      "numericSums": {
+        "RPT_SEQ": {
+          "source": "16836",
+          "database": "16836",
+          "matched": true
+        },
+        "ACCOUNTING_PERCENT": {
+          "source": "22844.56",
+          "database": "22844.56",
+          "matched": true
+        }
+      },
+      "mismatches": []
+    },
+    "second": {
+      "exitCode": 0,
+      "success": true,
+      "source": 46,
+      "prepared": 184,
+      "traces": [
+        {
+          "stage": "ReadSource",
+          "inputCount": 1,
+          "outputCount": 46
+        },
+        {
+          "stage": "Validate",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ApplyBusinessRules",
+          "inputCount": 46,
+          "outputCount": 46
+        },
+        {
+          "stage": "ShapeTarget",
+          "inputCount": 46,
+          "outputCount": 184
+        },
+        {
+          "stage": "PrepareWrite",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "Commit",
+          "inputCount": 184,
+          "outputCount": 184
+        },
+        {
+          "stage": "ProjectResult",
+          "inputCount": 184,
+          "outputCount": 184
+        }
+      ],
+      "issueCodes": []
+    },
+    "afterSecond": {
+      "rows": 368,
+      "sequence": 368
+    },
+    "secondParity": {
+      "schema": "ipweb.accounting.related-ratio.mssql-acceptance.v1",
+      "success": true,
+      "sourceRowCount": 92,
+      "databaseRowCount": 368,
+      "expandedRowCount": 368,
+      "expectedStartNowValue": 0,
+      "actualSeqRptNowValue": 368,
+      "numericSums": {
+        "RPT_SEQ": {
+          "source": "67528",
+          "database": "67528",
+          "matched": true
+        },
+        "ACCOUNTING_PERCENT": {
+          "source": "45689.12",
+          "database": "45689.12",
+          "matched": true
+        }
+      },
+      "mismatches": []
+    },
+    "jsonArtifactUnchanged": true,
+    "jsonComparisonExcludedFields": [
+      "persistence.artifactPath"
+    ],
+    "transactionDatesValid": true,
+    "databaseSchema": [
+      {
+        "name": "RPT_SEQ",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "RELATED_RATIO_KEY",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "RELATED_RATIO_SERIAL_KEY",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "YEAR",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "RATIO_TYPE",
+        "type": "varchar",
+        "max_length": 40,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "ACCOUNTING_PERCENT",
+        "type": "decimal",
+        "max_length": 9,
+        "precision": 15,
+        "scale": 5,
+        "is_nullable": false
+      },
+      {
+        "name": "HAVE_DATA",
+        "type": "varchar",
+        "max_length": 1,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "type": "varchar",
+        "max_length": 1,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "type": "varchar",
+        "max_length": 19,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "type": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "type": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false
+      }
+    ],
+    "databaseSchemaMatches": true
+  },
+  "evidenceTier": "direct_normalized_workbook_to_database",
+  "targetSchemaMode": "documented_erd",
+  "referenceMode": "existing_formal_snapshot",
+  "rawSourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a"
+}

@@ -1,14 +1,23 @@
 # Contract Narrative: ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
 
 Document metadata:
-- Version: 1.2.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-private-capital-expenditure.contract.yaml`
 - Changelog:
+  - 2.0.0 / 2026-10-02: Source-grain stage roles and explicit SQL allocation/schema amendment.
   - 1.2.0 / 2026-04-29: Replaced private-capital-expenditure Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-8`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-8` CLI import narrative.
+
+## Version 2.0.0
+
+Rules keeps one readonly business record per source row, with seven named decimal amounts. Required cells are all read before university normalization/lookup, year parsing and ordered amount parsing. The first exception per row retains all issues; rows accumulate issues in source order. Any failed stage prevents persistence.
+
+Pure Shape materializes seven target rows in EQUIPMENT, LIBEARY, INTANGIBLE, LAND, BUILDING, OTHER, TOTAL order. TOTAL is the source value, not a recomputed sum. Public trace changes from Rules N→7N / Shape 7N→7N to Rules N→N / Shape N→7N. Parser amounts remain unrounded; the target schema is decimal(15,5), not a parser rounding instruction. Lookup predicates, provider guards, JSON write-plan fields and fixed columns remain unchanged.
+
+Expected execution remains Importer → existing Seed definition → seven direct stages → persistence port. Shape cannot query, parse or persist. No new executor or shared helper is authorized; the SQL adapter's private checked-key projection implements the separate persistence amendment.
 
 ## Version 1.2.0
 

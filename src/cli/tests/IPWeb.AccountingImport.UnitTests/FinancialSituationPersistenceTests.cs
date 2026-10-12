@@ -233,7 +233,7 @@ public sealed class FinancialSituationPersistenceTests
         var context = new RecordingDbContext();
         var sequenceService = new RecordingSysSequenceService(["000000000001"]);
         var existing = new FinancialSituationExistingRecord(
-            FinancialSituationKey: "EXISTING-KEY-1",
+            FinancialSituationKey: "EXIST-KEY-1",
             SerialKey: 2,
             RptSeq: 7,
             Year: 113,
@@ -284,14 +284,14 @@ public sealed class FinancialSituationPersistenceTests
         Assert.Empty(sequenceService.Requests);
         Assert.Single(context.BulkTables);
         Assert.Equal("dbo.ACCOUNTING_FINANCIAL_SITUATION_LOG", context.BulkTables[0].TableName);
-        Assert.Equal("EXISTING-KEY-1", context.BulkTables[0].Rows[0]["FINANCIAL_SITUATION_KEY"]);
+        Assert.Equal("EXIST-KEY-1", context.BulkTables[0].Rows[0]["FINANCIAL_SITUATION_KEY"]);
         Assert.Equal(2, context.BulkTables[0].Rows[0]["FINANCIAL_SITUATION_SERIAL_KEY"]);
         Assert.Equal("舊結果", context.BulkTables[0].Rows[0]["RESULT"]);
         Assert.Equal("舊備註", context.BulkTables[0].Rows[0]["COMMENT"]);
         Assert.Equal("2026/04/24 12:00:00", context.BulkTables[0].Rows[0]["LOG_DATE"]);
         Assert.Single(context.ExecutedCommands);
         Assert.Contains("UPDATE dbo.ACCOUNTING_FINANCIAL_SITUATION", context.ExecutedCommands[0].CommandText, StringComparison.Ordinal);
-        Assert.Equal("EXISTING-KEY-1", context.ExecutedCommands[0].Parameters["@Key"]);
+        Assert.Equal("EXIST-KEY-1", context.ExecutedCommands[0].Parameters["@Key"]);
         Assert.Equal("新結果", context.ExecutedCommands[0].Parameters["@Result"]);
         Assert.Equal("新備註", context.ExecutedCommands[0].Parameters["@Comment"]);
         Assert.Equal("2026/04/24 12:00:00", context.ExecutedCommands[0].Parameters["@TrxDate"]);
@@ -303,7 +303,7 @@ public sealed class FinancialSituationPersistenceTests
         var context = new RecordingDbContext();
         var sequenceService = new RecordingSysSequenceService(["000000000001"]);
         var existing = new FinancialSituationExistingRecord(
-            FinancialSituationKey: "EXISTING-KEY-2",
+            FinancialSituationKey: "EXIST-KEY-2",
             SerialKey: 1,
             RptSeq: 4,
             Year: 113,
@@ -374,7 +374,7 @@ public sealed class FinancialSituationPersistenceTests
         Assert.Contains(context.BulkTables, static table => table.TableName == "dbo.ACCOUNTING_FINANCIAL_SITUATION" && table.Rows.Count == 1);
         Assert.Contains(context.BulkTables, static table => table.TableName == "dbo.ACCOUNTING_FINANCIAL_SITUATION_LOG" && table.Rows.Count == 1);
         Assert.Single(context.ExecutedCommands);
-        Assert.Equal("EXISTING-KEY-2", context.ExecutedCommands[0].Parameters["@Key"]);
+        Assert.Equal("EXIST-KEY-2", context.ExecutedCommands[0].Parameters["@Key"]);
     }
 
     private static FinancialSituationWritePlan CreateWritePlan(IReadOnlyList<FinancialSituationWritePlanRow> rows)

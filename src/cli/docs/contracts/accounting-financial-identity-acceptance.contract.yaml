@@ -1,0 +1,44 @@
+schema: ipweb.contract.v1
+id: accounting.financial_identity.acceptance
+kind: acceptance_contract
+metadata: {version: "1.0.2", status: implemented, date: "2026-10-06"}
+bindings:
+  narrative_ref: narratives/accounting-financial-identity-acceptance.md
+scope:
+  runtime: unchanged
+  tools: financial_situation_permanent_verifier_and_source_oracle
+  tests: case_owned_financial_sql_identity_fixtures
+oracle:
+  input: normalized_workbook_and_trusted_pre_import_full_state
+  source_selection: exact_sheet_then_unique_trimmed_match
+  data_source: filename_report_data_source_patterns_unknown_NA
+  reference_coverage: distinguish_missing_fixture_from_excluded_source_master_empty_key
+  reference_predicate: active_Y_and_IS_OLD_null_or_not_Y
+  reference_distinct: normalized_code_university_key_and_name_preserve_ambiguity
+  group_key: [YEAR, UNIVERSITY_KEY]
+  existing_predicate: ACTIVE_N
+  insert: allocate_business_keys_only_for_new_groups_database_identity_independent
+  update: preserve_existing_identity_and_business_columns_increment_serial_replace_first_group_text
+  log: snapshot_old_rows_and_old_audit_date_before_update
+  log_identity: explicit_copy_or_identity_mode
+  unordered_log_assignment: compare_new_identity_set_and_business_key_serial_snapshots_independently
+  prior_rows: preserve_all_unaffected_main_and_prior_log_rows
+  audit_time: validate_one_consistent_new_timestamp_and_exact_prior_timestamps
+  numeric_sums: [RPT_SEQ, YEAR, COUNT]
+  failure: reject_invalid_input_before_target_read_never_derive_expected_from_actual
+cli:
+  version: v3
+  before: required_json_main_log_sequence_captured_before_import
+  server: explicit_pymssql_endpoint
+  removed: implicit_container_defaults_mode_serial_and_allow_seq_advance_switches
+  identity: explicit_main_first_increment_and_log_mode_with_log_first_increment_when_identity
+fixtures:
+  collation: Chinese_Taiwan_Stroke_CI_AS
+  main: identity_101_3_primary_key
+  log_modes: [nonidentity_copy, identity_1001_7]
+  rollback: all_main_log_SYS_SEQ_unchanged_after_second_update_failure
+  gaps: permitted_and_verified_by_successful_retry
+  source: repository_schema_with_explicit_offline_identity_overlay
+verification:
+  source_profiles: [public_113, public_114, private_cpa]
+  formal_schema_equivalence: not_claimed

@@ -1,10 +1,12 @@
 # ACCOUNTING_CASH_FLOWS_STATEMENT Migration PRD
 
 Document metadata:
-- Version: 1.1.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-10-06
 - Changelog:
+  - 2026-10-06: 校正現行學校查詢說明，對齊已核准的 shared.university_lookup 3.0.0；不變更 runtime。
+  - 2.0.0 / 2026-10-02: Bind current provider and single-query-service behavior; preserve initial prototype context as history.
   - 1.1.0 / 2026-04-23: Added config-driven preprocessing scope, optional read-only university lookup, shared domain boundary, and lookup failure constraints.
   - 1.0.0 / 2026-04-23: Established the initial 財2-1 dry-run import PRD.
 
@@ -14,10 +16,10 @@ Document metadata:
 Source Excel 先經 Python 前處理，不修改原檔，並由 JSON config 宣告「檔名 pattern、sheet、扁平化標題陣列」。目前 mapping 先覆蓋 `財2-1`，輸出單 sheet 驗收檔；驗收檔只保留一列 configured header 與資料列，不包含統計說明、備註與資料來源區塊。
 
 ## Outcome
-- CLI 可讀 normalized `財2-1` xlsx，輸出 `ACCOUNTING_CASH_FLOWS_STATEMENT` dry-run write plan。
+- CLI讀normalized `財2-1` xlsx，依明示target輸出JSON artifact或MSSQL寫入，stdout輸出summary。
 - write plan 保留 legacy 主要語意：年度、學校代碼補零、學校可用資金、業務/投資/融資現金流、匯率變動、合計、`HAVE_DATA=Y`、`ACTIVE=N`、`TRX_USER_KEY=Robot`。
-- v1 不連正式 DB、不取 sequence；預設以 deterministic temporary key 與 passthrough university key resolver 供驗收。
-- 可選 `--university-lookup dapper` 只讀 `SYS_B_UNIVERSITY` 相關 lookup，以 readonly DTO 載入後建立 resolver；缺連線或查無 current university 時失敗且不產 write plan。
+- JSON／dry-run仍查學校，MSSQL由交易內SEQ_RPT配號。不存在passthrough公開模式。
+- 學校查詢遵循 [shared.university_lookup 3.0.0](../../contracts/shared-university-lookup.contract.yaml)：保留既有四字元匹配、ACTIVE=Y、IS_OLD 為 NULL 或非 Y、DISTINCT key/name 與唯一候選拒絕；不以 CURRENT／state 限制來源 master，Closed、Reorganized 或無 state 的合格來源仍回傳來源 key。不存在可選策略，`--university-lookup` 依 runtime2.0 拒絕。無匹配沿既有報表 empty-key 處理，不自行改為新業務錯誤。
 
 ## Constraints
 - 原始 Excel 不得被修改，前處理必須回報 source hash 前後一致。
@@ -36,7 +38,7 @@ Source Excel 先經 Python 前處理，不修改原檔，並由 JSON config 宣�
 - Typed pipeline：ReadSource -> Validate -> ApplyBusinessRules -> ShapeTarget -> PrepareWrite -> Commit -> ProjectResult。
 - Tests：unit、functional、integration、analyzer 四層。
 
-## Review Gates
+## Historical Review Gates — initial prototype
 - PO review：通過。v1 驗收聚焦在財2-1 dry-run write plan，不含正式 DB 寫入。
 - System architecture review：通過。DB 與 university lookup 以 interface 隔離，v1 使用 passthrough。
 - QA planner review：通過。測試涵蓋 known contract drift、header alias、資料一致性、invalid input halt。

@@ -66,7 +66,7 @@ public static class PrivateAllIncomesValueParser
 
         if (decimal.TryParse(normalized, PercentStyles, CultureInfo.InvariantCulture, out var percent))
         {
-            return Math.Round(percent, 2, MidpointRounding.AwayFromZero);
+            return Math.Round(percent, 2, MidpointRounding.ToEven);
         }
 
         throw new AccountingImportException(

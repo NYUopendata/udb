@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from oracles.identity import add_identity_arguments, project_identity, validate_identity
+
 import argparse
 import json
 import os
@@ -22,6 +24,7 @@ MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 NUMERIC_COLUMNS = [
+    "RPT_SEQ",
     "AVAILABLE_FUNDS",
     "BUSINESS",
     "INVESTMENT",
@@ -38,7 +41,7 @@ OUTPUT_COLUMNS = [
     "YEAR_TYPE",
     "DATA_SOURCE",
     "UNIVERSITY_KEY",
-    *NUMERIC_COLUMNS,
+    *(column for column in NUMERIC_COLUMNS if column != "RPT_SEQ"),
     "HAVE_DATA",
     "ACTIVE",
     "TRX_USER_KEY",
@@ -77,14 +80,18 @@ def main(argv: list[str]) -> int:
         help="MSSQL credential value.",
     )
     parser.add_argument("--expected-start-now-value", default="0", help="Expected SYS_SEQ.NOW_VALUE before import.")
+    add_identity_arguments(parser)
     args = parser.parse_args(argv)
 
     try:
+        validate_identity(args.expected_first_rpt_seq, args.expected_rpt_seq_increment)
         source = Path(args.xlsx).expanduser().resolve()
         if not args.password:
             raise VerificationError("MSSQL credential value requires --password or MSSQL_SA_PASSWORD.")
         expected_start = int(args.expected_start_now_value)
-        expected_rows = read_expected_rows(source, args.sheet, expected_start)
+        expected_rows = read_expected_rows(source, args.sheet, expected_start,
+            expected_first_rpt_seq=args.expected_first_rpt_seq,
+            expected_rpt_seq_increment=args.expected_rpt_seq_increment)
         database_rows = read_database_rows(args)
         university_map = read_university_map(args)
         seq_value = read_sequence_value(args)
@@ -111,7 +118,9 @@ def main(argv: list[str]) -> int:
     return 0 if result["success"] else 2
 
 
-def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> list[SourceRow]:
+def read_expected_rows(path: Path, sheet_name: str, expected_start: int, *,
+                       expected_first_rpt_seq: int | None = None,
+                       expected_rpt_seq_increment: int | None = None) -> list[SourceRow]:
     if not path.exists():
         raise VerificationError(f"source workbook not found: {path}")
 
@@ -158,6 +167,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> list
     if not rows:
         raise VerificationError("no source data rows found")
 
+    rows = project_identity(rows, expected_first_rpt_seq, expected_rpt_seq_increment)
     return rows
 
 
@@ -209,7 +219,7 @@ def compare(
 
     numeric_sums: dict[str, dict[str, str]] = {}
     for column in NUMERIC_COLUMNS:
-        source_sum = sum((row.values[column] for row in expected_rows), Decimal("0"))
+        source_sum = sum((Decimal(str(row.values[column])) for row in expected_rows), Decimal("0"))
         database_sum = sum((parse_database_decimal(row.get(column, ""), column, index + 1) for index, row in enumerate(database_rows)), Decimal("0"))
         numeric_sums[column] = {
             "source": format_decimal(source_sum),
@@ -260,12 +270,12 @@ SELECT
   YEAR_TYPE,
   DATA_SOURCE,
   UNIVERSITY_KEY,
-  CONVERT(varchar(80), CAST(AVAILABLE_FUNDS AS decimal(38,4))),
-  CONVERT(varchar(80), CAST(BUSINESS AS decimal(38,4))),
-  CONVERT(varchar(80), CAST(INVESTMENT AS decimal(38,4))),
-  CONVERT(varchar(80), CAST(FINANCING AS decimal(38,4))),
-  CONVERT(varchar(80), CAST(REMITTANCE_SPREAD AS decimal(38,4))),
-  CONVERT(varchar(80), CAST(TOTAL AS decimal(38,4))),
+  CONVERT(varchar(80), CAST(AVAILABLE_FUNDS AS decimal(38,5))),
+  CONVERT(varchar(80), CAST(BUSINESS AS decimal(38,5))),
+  CONVERT(varchar(80), CAST(INVESTMENT AS decimal(38,5))),
+  CONVERT(varchar(80), CAST(FINANCING AS decimal(38,5))),
+  CONVERT(varchar(80), CAST(REMITTANCE_SPREAD AS decimal(38,5))),
+  CONVERT(varchar(80), CAST(TOTAL AS decimal(38,5))),
   HAVE_DATA,
   ACTIVE,
   TRX_USER_KEY,
@@ -288,22 +298,22 @@ def read_university_map(args: argparse.Namespace) -> dict[str, str]:
 SET NOCOUNT ON;
 SELECT DISTINCT
   RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4),
-  u.UNIVERSITY_KEY
+  u.UNIVERSITY_KEY,
+  u.UNIVERSITY_NAME
 FROM dbo.SYS_B_UNIVERSITY u
-WHERE u.ACTIVE='Y' AND ISNULL(u.IS_OLD,'N') <> 'Y'
-  AND u.UNIVERSITY_ID IN (
-    SELECT STAT_UNIVERSITY_ID FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL
-    WHERE UPPER(LTRIM(RTRIM(UNIVERSITY_STATE)))='CURRENT'
-  );
+WHERE u.ACTIVE='Y' AND ISNULL(u.IS_OLD,'N') <> 'Y';
 """.strip()
     result: dict[str, str] = {}
+    candidates: dict[str, tuple[str, str]] = {}
     for line in run_sqlcmd(args, query):
         values = line.split("\t")
-        if len(values) != 2:
+        if len(values) != 3:
             raise VerificationError(f"unexpected university query column count: {len(values)} in {line!r}")
-        if values[0] in result and result[values[0]] != values[1].strip():
-            raise VerificationError(f"ambiguous current university reference: {values[0]}")
-        result[values[0]] = values[1].strip()
+        candidate = (values[1].strip(), values[2].strip())
+        if values[0] in candidates and candidates[values[0]] != candidate:
+            raise VerificationError(f"ambiguous source university reference: {values[0]}")
+        candidates[values[0]] = candidate
+        result[values[0]] = candidate[0]
     return result
 
 
@@ -319,14 +329,15 @@ def run_sqlcmd(args: argparse.Namespace, query: str) -> list[str]:
     command = [
         "docker",
         "exec",
+        "-e",
+        "SQLCMDPASSWORD",
         args.container,
         "/opt/mssql-tools18/bin/sqlcmd",
         "-S",
         "localhost",
         "-U",
         args.user,
-        "-P",
-        args.password,
+        "-b",
         "-C",
         "-d",
         args.database,
@@ -338,7 +349,8 @@ def run_sqlcmd(args: argparse.Namespace, query: str) -> list[str]:
         "-Q",
         query,
     ]
-    completed = subprocess.run(command, check=True, capture_output=True, text=True)
+    completed = subprocess.run(command, check=True, capture_output=True, text=True,
+                               env=dict(os.environ, SQLCMDPASSWORD=args.password))
     return [
         line.strip()
         for line in completed.stdout.splitlines()

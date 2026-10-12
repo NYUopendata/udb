@@ -1,0 +1,161 @@
+{
+  "schema": "ipweb.accounting.offline-acceptance.v1",
+  "date": "2026-10-03",
+  "status": "PASS_OFFLINE_HYPOTHESES",
+  "formalReplay": "NOT_RUN",
+  "productionAccess": "NONE",
+  "runtimeModified": false,
+  "targetErdModified": false,
+  "runs": [
+    {
+      "logMode": "plain",
+      "success": true,
+      "rawFacts": "src/cli/.local/accounting-offline-20261003-plain/first/facts.json",
+      "rawFactsSha256": "7b09d7726e0d9ef5e40a9d96c422f3939b07b2ec3ec99737e1f633a03f01094f",
+      "binarySha256": "4d724f1f1168bccc0d6ff8c9866f53206e9c41633722f6f676c3f25caa2841c2",
+      "schemaTables": 11,
+      "profiles": 13,
+      "jsonPassed": 13,
+      "firstSqlPassed": 13,
+      "secondSqlPassed": 13,
+      "sourcesUnchanged": true,
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "2f989e0ef6c6eec9a20d1d431527aa496a54f6d3d8eb2456d1fe3c29ed9ed9b1"
+      }
+    },
+    {
+      "logMode": "identity",
+      "success": true,
+      "rawFacts": "src/cli/.local/accounting-offline-20261003-identity/first/facts.json",
+      "rawFactsSha256": "4284fb0fef4e23e283b058f8e9df05bef87a606d0e3033761fbe01a2de3af0ad",
+      "binarySha256": "4d724f1f1168bccc0d6ff8c9866f53206e9c41633722f6f676c3f25caa2841c2",
+      "schemaTables": 11,
+      "profiles": 13,
+      "jsonPassed": 13,
+      "firstSqlPassed": 13,
+      "secondSqlPassed": 13,
+      "sourcesUnchanged": true,
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "e4e91715289e395dcc786fb7a28f7756d6fb26ca6077d35f9ddf92bbecfb21d4"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "configId": "accounting-cash-flows-statement",
+      "sourceRows": 102,
+      "expandedRows": 102
+    },
+    {
+      "configId": "accounting-tuitions-fees-income",
+      "sourceRows": 102,
+      "expandedRows": 102
+    },
+    {
+      "configId": "accounting-balance-sheet",
+      "sourceRows": 102,
+      "expandedRows": 102
+    },
+    {
+      "configId": "accounting-public-web-address",
+      "sourceRows": 46,
+      "expandedRows": 46
+    },
+    {
+      "configId": "accounting-public-related-ratio",
+      "sourceRows": 46,
+      "expandedRows": 184
+    },
+    {
+      "configId": "accounting-public-financial-situation-113",
+      "sourceRows": 8,
+      "expandedRows": 22
+    },
+    {
+      "configId": "accounting-public-financial-situation-114",
+      "sourceRows": 8,
+      "expandedRows": 21
+    },
+    {
+      "configId": "accounting-private-web-address",
+      "sourceRows": 104,
+      "expandedRows": 104
+    },
+    {
+      "configId": "accounting-private-all-incomes",
+      "sourceRows": 102,
+      "expandedRows": 816
+    },
+    {
+      "configId": "accounting-private-current-expenditure",
+      "sourceRows": 102,
+      "expandedRows": 1020
+    },
+    {
+      "configId": "accounting-private-capital-expenditure",
+      "sourceRows": 102,
+      "expandedRows": 714
+    },
+    {
+      "configId": "accounting-balance-of-payments",
+      "sourceRows": 102,
+      "expandedRows": 102
+    },
+    {
+      "configId": "accounting-private-cpa-audit-114",
+      "sourceRows": 36,
+      "expandedRows": 100
+    }
+  ],
+  "hypotheses": {
+    "mainIdentity": true,
+    "mainSeed": 101,
+    "mainIncrement": 3,
+    "logModes": [
+      "nonidentity",
+      "identity(1001,7)"
+    ],
+    "explicitEdmxIdentity": [
+      "ACCOUNTING_WEB_ADDRESS"
+    ],
+    "otherMainIdentity": "user_directed_offline_assumption_supported_by_legacy_write_behavior_not_catalog_proof",
+    "referenceMode": "historical_locally_reviewed_snapshot",
+    "operationReferenceModeLabel": "formal-snapshot means input envelope only, not target schema authority"
+  },
+  "tests": {
+    "dotnetPassed": 1873,
+    "dotnetFailed": 0,
+    "formalLookupSkipped": 1,
+    "pythonPassed": 246,
+    "build": "PASS",
+    "buildWarningEntries": 98,
+    "buildUniqueWarnings": 49,
+    "buildErrors": 0,
+    "buildWarningScope": "existing test nullability warnings, unchanged this batch",
+    "buildLog": "/tmp/build-log-fre0mcst.json",
+    "buildDiagnostics": "/tmp/build-diagnostics-nht3rgt2.json",
+    "dotnetEvents": "/tmp/accounting-offline-dotnet/events/root/2026-10-03/events.json",
+    "pythonEvents": "/tmp/accounting-offline-python/events/root/2026-10-03/events.json"
+  },
+  "remaining": [
+    "remove_unnecessary_allocated_key_RPT_SEQ_derivation_in_four_expanded_writers_via_separate_SOP_batch",
+    "permanent_identity_aware_oracles_and_fixtures_including_web_year_sum",
+    "identity_schema_transaction_failure_injection_not_covered_by_success_replay",
+    "follow_up_list_DOMAIN_DECISION",
+    "formal_schema_equivalence_not_claimed_not_offline_blocker"
+  ]
+}

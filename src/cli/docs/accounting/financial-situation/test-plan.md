@@ -1,9 +1,9 @@
 # ACCOUNTING_FINANCIAL_SITUATION Test Plan
 
 Document metadata:
-- Version: 1.3.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-10-02
 - Changelog:
   - 1.3.0 / 2026-04-24: Marked upsert test plan implemented after red-first persistence tests, green suite, and dual-mode MSSQL acceptance.
   - 1.2.0 / 2026-04-24: Added upsert AAA/GWT coverage for existing-year update, LOG snapshot, and mixed insert/update behavior.
@@ -17,7 +17,7 @@ Document metadata:
 - Given a source row with trace explanation text, when the report is imported, then the same source row produces a `TRACE` situation row with `COUNT = 0`.
 - Given a source row with business result or comment notes, when the row expands, then every produced situation row carries the same business note values.
 - Given a report missing school code, year, audit range, or a required situation column, when the report is imported, then it is rejected before writeable rows are produced.
-- Given accepted expanded rows are committed to the report table, when keys are assigned, then each expanded row receives the legacy report key shape, ordered `RPT_SEQ`, and `ACTIVE = T`.
+- Given accepted expanded rows are committed to the report table, when keys are assigned, then each expanded row receives the legacy report key shape, ordered `RPT_SEQ`, and `ACTIVE = N`.
 - Given existing 113 findings already exist in the report table, when the normalized workbook is committed, then each matched row is snapshotted to LOG and updated in place without allocating a new key.
 - Given new 114 findings do not exist in the report table, when the normalized workbook is committed, then each row is inserted with first-version serial key and no LOG row is written.
 - Given a mixed batch contains both matched and unmatched findings, when the batch is committed, then inserted and updated counts are reported separately and the transaction commits as one unit.
@@ -47,3 +47,17 @@ Document metadata:
 - JSON artifact schema id must be stable.
 - MSSQL persistence must allocate keys only for insert rows and must keep insert, LOG snapshot, and update inside one context transaction.
 - Architecture tests must keep accounting pipeline code independent from infrastructure adapters.
+
+## 2.0 SH01 packet
+
+- Given公立source blank、0、負整數與trace文字，When產生可寫列，Then只省略blank，保留zero／負数及順序；公立FACTOR=null，RESULT優先結果欄。
+- Given私校V、完整標籤或無標籤total，When展開，ThenNONE固定存在、positive total依核對／fallback產生明細，TRACE保留tracking text；partial mismatch在Rules失敗且不commit。
+- Arrange兩筆相同school來源；Act Rules/Shape；Assert中間兩筆來源且最後完整保留重複順序，不去重。
+- Arrange公立缺AuditRange且Year不合法；Act Rules；Assert先MissingCellValue且lookup未發生。公立ReadRawRow先驗Year／University／AuditRange required，再normalize／lookup／year／counts。
+- Arrange私校Year不合法且AuditRange空；Act Rules；Assertlookup已發生、InvalidYear先於缺AuditRange。私校順序是University required→normalize→lookup→Year required/parse→AuditRange required→total/標籤。
+- Arrange多列不同錯誤；Act Rules；Assert每列首個例外的全部issues按來源順序收集，後續列照常驗證。
+- Technical：Rules來源粒度、六具名nullable counts及trace存在旗標；Shape立即materialize、不得lookup/parser，Seed七bindings/executor不變。公共traceRules N→N、Shape N→M，prepared M。
+- Persistence regression：保留既有單校全部N列更新、incoming第一列文字、non-N排除、更新不配號。現有9 unit／7 functional不是全項acceptance證明。
+- Acceptance：三份normalized XLSX逐欄oracle；第一輪insert、第二輪update main/log完整快照與三項sums、serial/key/sequence/date。JSONbefore/after只排除artifactPath。schema enforcement差距與MT01另列，不宣稱完整SOP sign-off。
+
+- Arrange total=2且detail為建議改進事項：0件；Act展開；Assert IMPROVE=2（sum=0 fallback）。total<=0不解析標籤，overflow沿既有UnexpectedImportError；不新增範圍語意。

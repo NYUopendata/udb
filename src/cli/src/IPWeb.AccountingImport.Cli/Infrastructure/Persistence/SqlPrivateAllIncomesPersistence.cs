@@ -38,4 +38,5 @@ public sealed class SqlPrivateAllIncomesPersistence(
 
         return new PrivateAllIncomesPersistenceResult("mssql", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, null, true);
     }
+
 }

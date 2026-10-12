@@ -1,10 +1,24 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.104.0
+- Version: 1.115.1
 - Status: implemented
-- Last updated: 2026-10-02
+- Last updated: 2026-10-03
 - Changelog:
+  - 1.115.1 / 2026-10-03: Financial identity acceptance1.0.1 aligns current-school predicate and DISTINCT key/name ambiguity with runtime; owned SQL fixtures explicitly use Chinese_Taiwan_Stroke_CI_AS.
+  - 1.115.0 / 2026-10-03: Financial identity acceptance1.0 and persistence2.2 define pre-state upsert/LOG validation, dual-mode identity SQL fixtures and readonly verifier v3; runtime unchanged.
+  - 1.114.0 / 2026-10-03: Accounting identity-acceptance1.0 and four persistence3.0 restore database-owned identity, independent source oracles and identity-backed rollback fixtures; formal schema equivalence remains unclaimed.
+  - 1.113.0 / 2026-10-02: Accounting test-delivery1.0 requires case-owned SQL fixtures, durable mixed commit and reusable source oracle without task dependencies.
+  - 1.112.1 / 2026-10-02: Declare shared SYS_SEQ Int32 capacity and financial-situation serial overflow guards before implementation.
+  - 1.112.0 / 2026-10-02: Runtime2.0 removes accounting lookup selector; cash-flow5.0 and tuition2.0 synchronize CLI options, direct Seed and report parser authority.
+  - 1.111.0 / 2026-10-02: Financial-situation persistence2.1 schema constraints and complete mixed insert/log/update materialization.
+  - 1.110.1 / 2026-10-02: Financial-situation persistence 2.0.1 preserves varchar audit date in query and LOG, without expanding schema scope.
+  - 1.110.0 / 2026-10-02: Financial-situation 2.0 source-grain Rules/Shape contract and user-ratified current ACTIVE=N school-group upsert; persistence runtime unchanged.
+  - 1.109.0 / 2026-10-02: Private-capital-expenditure import/persistence 2.0 source-grain Rules, Shape expansion, allocated SQL primary key and schema constraints.
+  - 1.108.0 / 2026-10-02: Private-current-expenditure 2.0 proposed source-grain/Shape, approved ToEven and persistence/schema amendments before red-first.
+  - 1.107.0 / 2026-10-02: Private-all-incomes 2.0 source-grain/Shape roles and persistence allocation/schema amendment before red-first.
+  - 1.106.0 / 2026-10-02: Related-ratio 2.0.0 proposes source-grain Rules and Shape-owned expansion; explicit breaking intermediate trace counts, contract before red/fill.
+  - 1.105.0 / 2026-10-02: Accounting runtime 1.2.2 declares ten readonly-query Rules stages Effect; metadata-only identity gate, no business or query changes.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
@@ -534,6 +548,12 @@ Change type: initial contract baseline.
 
 ## accounting.cli_runtime.environment
 
+### 1.2.2 - 2026-10-02
+
+- 十條會計 Rules stage 的唯讀 QueryService 依賴宣告 Effect，其餘角色不變。
+- 僅 metadata 修正；要求十個 red、六十個 control、full-source identity 與 fresh semantic binding 比對。
+- 不改查詢、展列、Seed 接線、交易與 CLI 選項；Shape／helper 等重整另批，正式來源重播不升格。
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -561,6 +581,11 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-cli-runtime.md`.
 
 ## accounting.private_all_incomes.import
+
+### 2.0.0 / 2026-10-02
+
+- Rules source-grain business records, Shape-owned eight types including source TOTAL; explicit N/N then N/8N trace.
+- Preserve error order and unrounded amount; user approved restoring percent midpoint ToEven to match legacy, with positive/negative midpoint red-first tests.
 
 ### 1.2.0 - 2026-04-29
 
@@ -590,6 +615,16 @@ Change type: initial contract baseline.
 
 ## accounting.private_all_incomes.persistence
 
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+### 2.0.0 / 2026-10-02
+
+- Same-transaction allocated key minus one checked SQL RPT_SEQ, schema-constrained full materialization, two-run source parity and real rollback.
+- Canonical oracle follows nonzero allocation and full SQL numeric scale; JSON indices remain unchanged.
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -600,6 +635,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-all-incomes-persistence.md`.
 
 ## accounting.private_current_expenditure.import
+
+### 2.0.0 - 2026-10-02
+
+Change type: major, proposed before red-first.
+
+來源粒度 Rules、Shape 十類展開與 trace；使用者核准本張恢復 ToEven，TOTAL 原值保留。
 
 ### 1.2.0 - 2026-04-29
 
@@ -629,6 +670,17 @@ Change type: initial contract baseline.
 
 ## accounting.private_current_expenditure.persistence
 
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+### 2.0.0 - 2026-10-02
+
+Change type: major, proposed before red-first.
+
+同交易 allocated key 減一為 RPT_SEQ；完整 materialization、schema 約束、非零 offset 與 NT 五位 oracle。
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -639,6 +691,8 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-current-expenditure-persistence.md`.
 
 ## accounting.private_capital_expenditure.import
+
+- 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
 
 ### 1.2.0 - 2026-04-29
 
@@ -667,6 +721,13 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
 
 ## accounting.private_capital_expenditure.persistence
+
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+- 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
 
 ### 1.0.0 - 2026-04-24
 
@@ -720,6 +781,12 @@ Change type: initial contract baseline.
 
 ## accounting.financial_situation.import
 
+### 2.0.0 / 2026-10-02
+
+- Rules source grain and Shape expansion; intermediate trace cardinality explicitly changes.
+- User ratified current ACTIVE=N, school-group upsert and profile-specific TRACE semantics; no persistence runtime change.
+- Schema enforcement gaps and MT01 remain separate outstanding work.
+
 ### 1.3.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -759,6 +826,19 @@ Change type: initial contract baseline.
 
 ## accounting.financial_situation.persistence
 
+### 2.2.0 / 2026-10-03
+
+- 主表identity與LOG copy/identity分開驗收，before snapshot＋Excel獨立推導mixed insert/update／舊值LOG，替换v2新值比較。
+- case-owned identity fixtures補兩LOG模式成功、晚期update失敗回滾及容許identity gap的retry；日期與serial容量回歸保留。契約／QA先於red，本中央索引於closeout補登。
+
+- 2.0.1 / 2026-10-02: Preserve stored TRX_DATE text exactly in existing-record query and LOG snapshot; fix second-import length overflow.
+
+### 2.0.0 / 2026-10-02
+
+- Rules source grain and Shape expansion; intermediate trace cardinality explicitly changes.
+- User ratified current ACTIVE=N, school-group upsert and profile-specific TRACE semantics; no persistence runtime change.
+- Schema enforcement gaps and MT01 remain separate outstanding work.
+
 ### 1.1.0 - 2026-04-24
 
 Change type: minor, backward compatible.
@@ -778,6 +858,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-financial-situation-persistence.md`.
 
 ## accounting.related_ratio.import
+
+### 2.0.0 - 2026-10-02
+
+- Rules 保留 N 個來源粒度 business records，Shape 才展開固定四比率。
+- 明示公開中間 trace counts 變更；來源數值、錯誤／lookup 順序、寫入計畫與持久化保持。
+- 契約先於 red／實作；source replay 不豁免，尚未完成驗收。
 
 ### 1.2.0 - 2026-04-29
 
@@ -808,6 +894,17 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-related-ratio.md`.
 
 ## accounting.related_ratio.persistence
+
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+### 2.0.0 - 2026-10-02
+
+- 修正已重現的第二輪匯入 RPT_SEQ PK 碰撞：SQL 使用同交易 SEQ_RPT key 減一、checked Int32；JSON batch index 保持。
+- DataTable NOT NULL／字串長度對齊 ERD；增加兩輪不清表與 materialization／bulk failure 真實回滾 gate。
+- Contract amendment 先於 red／fill；尚未完成驗收。
 
 ### 1.0.0 - 2026-04-23
 
