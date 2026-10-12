@@ -6,4 +6,6 @@ Gate 1–4 經主 agent 審查通過。獨立原件 oracle 對兩份 Python 產�
 
 Gate 5 提交前完整 solution build 0 error／13 warning，C# unit 1,525／1,525、architecture 37／37；inventory JSON 與 `git diff --check` 通過。[收尾證據](evidence/gate5-closeout.json)。
 
+實作與證據 scoped commit `51a46c15091cba3d47300be3b629f4dacb901bec` 已建立，未推送。
+
 112／113 年、原始回填檔額外欄、衍生 view、正式匯入與發布不在本批。核定原件及 normalized XLSX 保留本機原處與 `/tmp/udb-teacher12-gate2/`，版本控制保存契約、程式、驗收腳本與摘要證據；完整 log／TRX 依本 worktree ignore 規則保留本機。教11 的 13 個未追蹤 TRX 不屬本次提交。後續正式作業須另行核定。
