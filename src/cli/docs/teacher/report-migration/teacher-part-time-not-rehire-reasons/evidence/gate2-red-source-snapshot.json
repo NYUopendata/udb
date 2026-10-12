@@ -1,0 +1,10 @@
+{
+  "phase": "before fill",
+  "files": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "537a9756578917b530ef5eb1345c515a6d49eef6bd3d7dc280bd11272c593edf",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeNotRehireReasonsContractBoundary.cs": "60599f8cc69f4605754d6a1364d33b966f67983c0bd770f3b2785907f4b4b9bb",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPartTimeNotRehireReasonsCommand.cs": "ef8e129e567add57f53f89df4ec951b4ab017b9a93030c46a9244959f9249641",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs": "7d261d710ad2c41fa2b6f49cd3f5d2e5688fb95848af7b576d47a926083b9e32",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs": "b4c77e928ba98768b62b132a0f43de378d0eb5976d1e6fb018929ddf79355f6e"
+  }
+}

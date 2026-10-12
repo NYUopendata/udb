@@ -1,0 +1,105 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-part-time-not-rehire-reasons-114-moe",
+      "fileNamePattern": "^教16\\.兼任教師不予再聘理由\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教16 兼任教師不予再聘理由 raw",
+        "legacyForm": "FrmPartTimeTeacherNotRehireReasons",
+        "table": "SIRD_PART_TIME_TEACHER_NOT_REHIRE_REASONS",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-part-time-not-rehire-reasons-114-moe",
+        "reportName": "teacher-part-time-not-rehire-reasons-raw"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "總計",
+          "僅規劃單一學期開課",
+          "課程調整無開課需求",
+          "兼任教師專業與課程不符",
+          "原開設課程改由專任教師授課",
+          "原開設課程改由其他兼任教師授課",
+          "轉任校內專任教師",
+          "轉任校內其他職務",
+          "無繼續任教意願",
+          "教學滿意度不佳",
+          "因學生選課人數未達開課標準",
+          "轉任其他學校(機關或組織)專任職務",
+          "兼任教師本職機關未同意授課",
+          "未能配合課程安排時間",
+          "兼任教師個人健康因素",
+          "兼任教師個人生涯規劃",
+          "經學校聘任程序審議後，未通過聘任",
+          "死亡",
+          "其他因素"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校代碼",
+        "學校名稱",
+        "總計",
+        "僅規劃單一學期開課",
+        "課程調整無開課需求",
+        "兼任教師專業與課程不符",
+        "原開設課程改由專任教師授課",
+        "原開設課程改由其他兼任教師授課",
+        "轉任校內專任教師",
+        "轉任校內其他職務",
+        "無繼續任教意願",
+        "教學滿意度不佳",
+        "因學生選課人數未達開課標準",
+        "轉任其他學校(機關或組織)專任職務",
+        "兼任教師本職機關未同意授課",
+        "未能配合課程安排時間",
+        "兼任教師個人健康因素",
+        "兼任教師個人生涯規劃",
+        "經學校聘任程序審議後，未通過聘任",
+        "死亡",
+        "其他因素"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

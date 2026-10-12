@@ -1,0 +1,68 @@
+{
+  "schema": "teacher16.gate4.schema.v1",
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "targetColumns": 11,
+  "targetMetadataSha256": "52f93759459318d1c1cc2a1257cb7fdc6e41037e843ad4e72f1bbc0fb064da70",
+  "uniqueColumns": [
+    "serial_number",
+    "year",
+    "data_source",
+    "university_key",
+    "reasons"
+  ],
+  "referenceRows": 149,
+  "referenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+  "formalExistingRows114": 2646,
+  "databases": [
+    {
+      "database": "IPWEB_TEACHER16_MAIN_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    },
+    {
+      "database": "IPWEB_TEACHER16_YBOOT_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    },
+    {
+      "database": "IPWEB_TEACHER16_PARTIAL_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    },
+    {
+      "database": "IPWEB_TEACHER16_DIFF_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    },
+    {
+      "database": "IPWEB_TEACHER16_OLDKEY_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    },
+    {
+      "database": "IPWEB_TEACHER16_FAULT_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    },
+    {
+      "database": "IPWEB_TEACHER16_SOURCE_20261012",
+      "columnsEqual": true,
+      "indexesEqualExceptNames": true,
+      "referencesEqual": true,
+      "referenceRows": 149
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "teacher16.gate4.negative.v1",
+  "formalWrites": 0,
+  "cases": [
+    {
+      "case": "multi_invalid",
+      "before": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeNotRehireValidationFailed",
+      "csvRows": 5,
+      "csvSha256": "c59e775735680c62e1cdef75ca2945ba7d7e97cc832f268a824ef8b848a8a120",
+      "sourceRows": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "duplicate_school",
+      "before": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeNotRehireValidationFailed",
+      "csvRows": 1,
+      "csvSha256": "2342686d4d5e412cdc5b7b9b92b057bb53a5aeb74ec05b444e7e5c5cf69052ec",
+      "sourceRows": [
+        3
+      ]
+    },
+    {
+      "case": "subtotal_mismatch",
+      "before": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeNotRehireValidationFailed",
+      "csvRows": 1,
+      "csvSha256": "c887273ed249a28719ccc76f4841946b69f13a7cd31fbe93caf91c44a3b9dfc3",
+      "sourceRows": [
+        2
+      ]
+    },
+    {
+      "case": "unwritable_error_output_preflight",
+      "before": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "exit": 2,
+      "stderrSha256": "aabdfec1ac4f8a32bc48430aba3deeb17e9eb25647512c7c98ec05daab34fca7"
+    }
+  ]
+}

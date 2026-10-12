@@ -1,0 +1,33 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Release/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C01_normalized_artifacts_and_error_path_reach_importer
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "raw", diagnostic: "normalized")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "manifest", diagnostic: "manifest")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "config", diagnostic: "config")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "target", diagnostic: "target")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "errors", diagnostic: "error-output")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_01_approved_114_flat_source_is_accepted
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "source")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "sheet")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "row_count")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "header")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_03_each_school_expands_18_reason_codes_and_preserves_zero
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 5, value: "")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 6, value: "1.5")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 7, value: "-1")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 8, value: "2147483648")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 5, value: "9")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_05_duplicate_school_source_is_rejected
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_06_missing_school_reference_is_rejected_with_original_row
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_07_same_count_ignores_existing_active_y
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_08_different_count_rejects_existing_key
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_09_old_key_conflict_blocks_current_key_and_names_both_keys
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_10_no_old_key_allows_current_key
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_11_issue_csv_has_original_row_school_column_value_reason
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_12_manifest_and_report_with_all_hashes_and_row_map_are_accepted
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "sourceSha256")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "configSha256")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "outputSha256")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "validationReportSha256")
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_14_bad_original_row_map_is_rejected
+    IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_15_failed_conversion_report_is_rejected

@@ -1,0 +1,16 @@
+[
+  "dotnet",
+  "/home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Cli/bin/Release/net10.0/IPWeb.AccountingImport.Cli.dll",
+  "teacher-part-time-not-rehire-reasons",
+  "import",
+  "--file",
+  "/tmp/udb-teacher16-gate2/moe/teacher-part-time-not-rehire-reasons-114-moe-teacher-part-time-not-rehire-reasons-raw-工作表1-teacher-part-time-not-rehire-reasons-114-moe-565a5d6273a8.normalized.xlsx",
+  "--manifest",
+  "/tmp/udb-teacher16-gate2/moe/teacher-part-time-not-rehire-reasons-114-moe-teacher-part-time-not-rehire-reasons-raw-工作表1-teacher-part-time-not-rehire-reasons-114-moe-565a5d6273a8.manifest.json",
+  "--config",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-not-rehire-reasons/normalization-moe.json",
+  "--target",
+  "json",
+  "--error-output",
+  "/tmp/udb-teacher16-gate3/preview-errors.csv"
+]

@@ -1,0 +1,50 @@
+{
+  "preview_sha256": "d0c9ebecf26539c70a4624e08500cbb09f851353ae8d66f0cb1d3d3c19bf085b",
+  "original_sha256": "b7ff9ca17cad678b7268f5c42666fe54524cad7a7972960cfc9a536ae05cf8b9",
+  "success": true,
+  "transaction_status": "preview",
+  "existing_conflict_check": "not_run",
+  "committable": false,
+  "totals": {
+    "original": 147,
+    "expanded": 2646,
+    "written": 0,
+    "ignored": 0,
+    "rejected": 0,
+    "rolledBack": 0
+  },
+  "source_rows": 147,
+  "preview_rows": 2646,
+  "source_cells_compared": 3528,
+  "preview_source_cell_checks": 63504,
+  "source_mismatches": [],
+  "target_count_cells_compared": 2646,
+  "target_missing_keys": [],
+  "target_extra_keys": [],
+  "target_count_mismatches": [],
+  "target_invariant_mismatches": [],
+  "reason_count_distribution": {
+    "1": 147,
+    "2": 147,
+    "3": 147,
+    "4": 147,
+    "5": 147,
+    "6": 147,
+    "7": 147,
+    "8": 147,
+    "9": 147,
+    "10": 147,
+    "11": 147,
+    "12": 147,
+    "13": 147,
+    "14": 147,
+    "15": 147,
+    "16": 147,
+    "17": 147,
+    "18": 147
+  },
+  "reason_count_sum": 9480,
+  "school_0007_target_keys": [
+    "00001820B2E6"
+  ]
+}

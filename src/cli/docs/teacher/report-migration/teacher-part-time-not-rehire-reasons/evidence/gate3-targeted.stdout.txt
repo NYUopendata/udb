@@ -1,0 +1,6 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Release/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-not-rehire-reasons/evidence/teacher16-gate3-targeted.trx
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-not-rehire-reasons/evidence/teacher16-gate3-targeted.trx
+
+Passed!  - Failed:     0, Passed:    41, Skipped:     0, Total:    41, Duration: 124 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)
