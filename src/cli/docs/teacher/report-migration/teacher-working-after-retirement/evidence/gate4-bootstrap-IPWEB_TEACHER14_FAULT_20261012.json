@@ -1,0 +1,22 @@
+{
+  "schema": "teacher14.gate4.bootstrap.v1",
+  "database": "IPWEB_TEACHER14_FAULT_20261012",
+  "endpoint": "127.0.0.1:14352",
+  "targetColumns": 11,
+  "targetColumnMetadataSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+  "targetUniqueColumns": [
+    "serial_number",
+    "year",
+    "data_source",
+    "university_key",
+    "position"
+  ],
+  "targetIndexMetadataSha256": "c1e276baf75003a8029ab794a218227fa02d85a262afe4863c9f9d564173e243",
+  "schoolReferenceRows": 100,
+  "schoolReferenceSha256": "a375a90b03e4c2047823522984bf9776a9ad7e68a372e0c8b48deaf4b3e86e0e",
+  "formalExistingRows114": 300,
+  "formalExistingSha256": "7d143364d1ef00d7212f63e209029eaaba4823491f47d00ab00fcee4f99012f0",
+  "targetRows": 0,
+  "formalAccess": "SELECT only",
+  "formalWrites": 0
+}

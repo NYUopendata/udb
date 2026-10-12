@@ -1,0 +1,8 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "d4ef82de230a92c6d17eff1e92d7c154a49cde5a15b0cbe8fcd9cd2f95d3e052",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherWorkingAfterRetirementContractBoundary.cs": "1286213d9db681f25ec2ba305f0187e579e7271b223b6d36bb64f8ca47345861",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherWorkingAfterRetirementValidationException.cs": "e865afdbf92cef19f79017508943c776f913139664ee0ee885b271a477ecfeb0",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherWorkingAfterRetirementCommand.cs": "4ddd1a698b63f9b71987dfe4c3a4512738658c9b52d752408d9214c5a42b720a",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs": "037d3cc936d3502ac669a5b4a27d369ac9b410e990b62a545377ce0c12d2c549",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementCommandTests.cs": "3defae51274957fd7e20100cc6cc9a307a255ef665e2d0e6822351d9795fb772"
+}

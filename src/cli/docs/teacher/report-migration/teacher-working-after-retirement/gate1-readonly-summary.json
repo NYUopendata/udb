@@ -1,0 +1,189 @@
+{
+  "source": {
+    "flat": {
+      "sha256": "bc5b6389e6fdc025fc1ae8ad8b37d70a80593b6a71d1e305ad94f1a7319903bb",
+      "sheet": "工作表1",
+      "size": [
+        101,
+        9
+      ],
+      "valid_rows": 100,
+      "unique_schools": 100,
+      "duplicate_school_rows": 0
+    },
+    "announcement": {
+      "sha256": "202417b6e6dde8fedc0d45e6697d5d8685e8d11a413c7d77ab00e91fc8914eef",
+      "sheet": "教14",
+      "size": [
+        113,
+        9
+      ],
+      "valid_rows": 100,
+      "unique_schools": 100,
+      "duplicate_school_rows": 0
+    }
+  },
+  "source_comparison": {
+    "flat_only": [],
+    "announcement_only": [],
+    "different_school_values": [],
+    "equal_cells": 900,
+    "flat_count_totals": [
+      504,
+      427,
+      76,
+      1
+    ],
+    "flat_blank_count_cells": 0,
+    "flat_noninteger_count_cells": 0,
+    "flat_subtotal_mismatches": []
+  },
+  "formal": {
+    "database": "HEIP_114_PRODUCTION",
+    "mode": "SELECT only",
+    "columns": [
+      {
+        "name": "rpt_seq",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "name": "serial_number",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "year",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "data_source",
+        "type_name": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "university_key",
+        "type_name": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "position",
+        "type_name": "varchar",
+        "max_length": 20,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "count",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "active",
+        "type_name": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "trx_date",
+        "type_name": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "trx_user",
+        "type_name": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "trx_user_serial_key",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "pk_sird_working_after_retirement",
+        "is_unique": true,
+        "is_primary_key": true,
+        "column_name": "rpt_seq",
+        "key_ordinal": 1
+      },
+      {
+        "name": "uk_sird_working_after_retirement",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "serial_number",
+        "key_ordinal": 1
+      },
+      {
+        "name": "uk_sird_working_after_retirement",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "year",
+        "key_ordinal": 2
+      },
+      {
+        "name": "uk_sird_working_after_retirement",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "data_source",
+        "key_ordinal": 3
+      },
+      {
+        "name": "uk_sird_working_after_retirement",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "university_key",
+        "key_ordinal": 4
+      },
+      {
+        "name": "uk_sird_working_after_retirement",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "position",
+        "key_ordinal": 5
+      }
+    ],
+    "default_count": 0,
+    "foreign_key_count": 0,
+    "rows": 300,
+    "business_keys": 300,
+    "missing": 0,
+    "extra": 0,
+    "value_mismatches": 0,
+    "source_values": {
+      "MOE": 300
+    },
+    "active_values": {
+      "Y": 300
+    },
+    "serial_values": {
+      "1": 300
+    },
+    "noncurrent_university_rows": 0,
+    "unmapped_university_rows": 0,
+    "university_serial_1002": [
+      2
+    ]
+  }
+}

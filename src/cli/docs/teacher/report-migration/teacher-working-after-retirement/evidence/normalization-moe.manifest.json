@@ -1,0 +1,53 @@
+{
+  "schema": "ipweb.teacher.normalized-sheet.v1",
+  "configId": "teacher-working-after-retirement-114-moe",
+  "generatedUtc": "2026-10-12T02:54:11.436950+00:00",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/人事室/教14.公立學校、政府機關(構)退休再任私立學校人數.xlsx",
+  "sourceSha256": "bc5b6389e6fdc025fc1ae8ad8b37d70a80593b6a71d1e305ad94f1a7319903bb",
+  "sourceSheet": "工作表1",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 101,
+  "sourceDataChecksum": "2ade4a8a58428460f2ba63e2db958b5ac4aa2316156796a3ad3e9cc6dfce0678",
+  "outputPath": "/tmp/udb-teacher14-gate2/moe/teacher-working-after-retirement-114-moe-teacher-working-after-retirement-raw-工作表1-teacher-working-after-retirement-114-moe-2ade4a8a5842.normalized.xlsx",
+  "outputSha256": "cb3fd3c73e93ebf997e0ca106de39f71e7ad642791fd05f07cdc9d0de9f3d166",
+  "outputFileNamePrefix": "teacher-working-after-retirement-114-moe",
+  "outputReportName": "teacher-working-after-retirement-raw",
+  "headers": [
+    "學年度",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "小計",
+    "再任專任教師人數",
+    "再任專任職技人員人數",
+    "再任專任研究人員人數"
+  ],
+  "dataRowCount": 100,
+  "dataChecksum": "2ade4a8a58428460f2ba63e2db958b5ac4aa2316156796a3ad3e9cc6dfce0678",
+  "expectedDataChecksum": "2ade4a8a58428460f2ba63e2db958b5ac4aa2316156796a3ad3e9cc6dfce0678",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": [],
+  "configSha256": "93f2a2eeeb56d8f71ac7c457b30118d772493b9eb2558d5d0ed76b0d956d0a7f",
+  "validationReportSha256": "e95c81c3469f6c670cbdf1acb84462582c65f47a9e6beb1e3fb024c1bd77e192",
+  "columnMapping": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 100
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "teacher14.gate5.closeout.v1",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "scope": "教14 114 raw only",
+  "checks": [
+    {
+      "name": "solution-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/cli/IPWeb.AccountingImport.slnx",
+        "-c",
+        "Release",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "e05dd7201fee3b35edc7d32aecfbf4c3102829a369632b061a44df14186779d5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": null,
+      "errors": 0,
+      "warnings": 13
+    },
+    {
+      "name": "unit",
+      "command": [
+        "dotnet",
+        "test",
+        "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "09dd0b5474d19f2be647324ef416d52db69b45f47220e0ce4957d84a27d34b76",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 1581,
+      "errors": null,
+      "warnings": null
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "dotnet",
+        "test",
+        "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "c66f3b973160ba6a16f526f63defaf2ebcf67944aff440b24f37b2ed985602aa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 37,
+      "errors": null,
+      "warnings": null
+    }
+  ],
+  "inventoryJsonValid": true,
+  "gitDiffCheck": true,
+  "activeCommitHooks": [],
+  "fullRawPreview": "local ignored",
+  "trx": "local ignored",
+  "syntheticNegativeSources": "/tmp/udb-teacher14-gate4/negative",
+  "formalWrites": 0,
+  "push": false,
+  "merge": false,
+  "deploy": false
+}

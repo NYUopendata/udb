@@ -1,0 +1,15 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "-c",
+  "Release",
+  "--no-build",
+  "--nologo",
+  "--filter",
+  "FullyQualifiedName~TeacherWorkingAfterRetirement",
+  "--logger",
+  "trx;LogFileName=teacher14-gate2-red.trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-working-after-retirement/evidence"
+]

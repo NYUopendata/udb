@@ -1,0 +1,197 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Release/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_12_failed_conversion_report_is_rejected [19 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_12_failed_conversion_report_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 113
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(defect: "target", diagnostic: "target") [12 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "Teacher 14 command pending RED review.\n"
+Not found: "target"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementCommandTests.cs:line 63
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(defect: "raw", diagnostic: "normalized") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "Teacher 14 command pending RED review.\n"
+Not found: "normalized"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementCommandTests.cs:line 63
+   at InvokeStub_TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(defect: "manifest", diagnostic: "manifest") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "Teacher 14 command pending RED review.\n"
+Not found: "manifest"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementCommandTests.cs:line 63
+   at InvokeStub_TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_09_different_count_rejects_existing_business_key [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_09_different_count_rejects_existing_business_key() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 96
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(defect: "config", diagnostic: "config") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "Teacher 14 command pending RED review.\n"
+Not found: "config"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementCommandTests.cs:line 63
+   at InvokeStub_TeacherWorkingAfterRetirementCommandTests.T14_RED_C02_raw_or_missing_artifact_or_target_rejects_before_delegate(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_11_manifest_bad_original_row_mapping_is_rejected [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_11_manifest_bad_original_row_mapping_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 107
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C01_normalized_file_manifest_config_reach_import_delegate [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   64
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementCommandTests.T14_RED_C01_normalized_file_manifest_config_reach_import_delegate() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementCommandTests.cs:line 26
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(column: 7, value: "-1") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 61
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(column: 5, value: "9") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 61
+   at InvokeStub_TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(column: 6, value: "1.5") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 61
+   at InvokeStub_TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(column: 5, value: "") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 61
+   at InvokeStub_TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(column: 8, value: "2147483648") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 61
+   at InvokeStub_TeacherWorkingAfterRetirementContractTests.T14_RED_05_invalid_count_or_subtotal_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_06_duplicate_school_in_source_rejects_whole_batch [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_06_duplicate_school_in_source_rejects_whole_batch() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 71
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_03_source_expands_three_positions_and_preserves_values [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_03_source_expands_three_positions_and_preserves_values() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 27
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_08_same_business_count_ignores_existing_active_y [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_08_same_business_count_ignores_existing_active_y() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 89
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_10_manifest_checks_all_hashes_and_original_row_mapping [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_10_manifest_checks_all_hashes_and_original_row_mapping() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 102
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_04_zero_counts_still_expand_three_positions [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_04_zero_counts_still_expand_three_positions() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 45
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_02_wrong_source_sha_is_rejected [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_02_wrong_source_sha_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 19
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_07_missing_university_reference_rejects_source_row [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(IPWeb.AccountingImport.Cli.Teacher.TeacherWorkingAfterRetirementValidationException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_07_missing_university_reference_rejects_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 80
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_13_issue_contains_original_nine_cells_row_and_reason [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "{}"
+Not found: ""OriginalRowNumber":19"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_13_issue_contains_original_nine_cells_row_and_reason() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 121
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_01_approved_source_requires_exact_sheet_headers_and_count [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherWorkingAfterRetirementContractTests.T14_RED_01_approved_source_requires_exact_sheet_headers_and_count() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherWorkingAfterRetirementContractTests.cs:line 12
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-working-after-retirement/evidence/teacher14-gate2-red.trx
+
+Failed!  - Failed:    22, Passed:     0, Skipped:     0, Total:    22, Duration: 59 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

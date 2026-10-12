@@ -1,0 +1,386 @@
+{
+  "schema": "teacher14.gate4.replay.v1",
+  "cases": [
+    {
+      "case": "first_import",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "identityLastValue": null,
+        "activeY": 0,
+        "activeN": 0,
+        "distinctBusinessKeys": 0,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "main-first",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "b0da7e5860bff4010a8df0267918698dd58d21fc10e5112810a394cceccd38d9",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/main-first.stdout.json",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 300,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 0,
+        "activeN": 300
+      }
+    },
+    {
+      "case": "same_value_repeat",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "main-repeat",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "db9c13b3341b9ab44ebf26b8977a53a99f4df1e8005fde9cf1b5f5e5e70c1304",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/main-repeat.stdout.json",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 0,
+          "ignored": 300,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 0,
+        "activeN": 300
+      }
+    },
+    {
+      "case": "preserve_existing_y",
+      "before": {
+        "database": "IPWEB_TEACHER14_YBOOT_20261012",
+        "count": 300,
+        "rowsSha256": "87c5cc87144f31f51be34bf6123fbb58224e5386c1dacff3cb215b48c6d7b04e",
+        "identityLastValue": 300,
+        "activeY": 300,
+        "activeN": 0,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "yboot-repeat",
+        "database": "IPWEB_TEACHER14_YBOOT_20261012",
+        "exit": 0,
+        "stdoutSha256": "db9c13b3341b9ab44ebf26b8977a53a99f4df1e8005fde9cf1b5f5e5e70c1304",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/yboot-repeat.stdout.json",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 0,
+          "ignored": 300,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_YBOOT_20261012",
+        "count": 300,
+        "rowsSha256": "87c5cc87144f31f51be34bf6123fbb58224e5386c1dacff3cb215b48c6d7b04e",
+        "identityLastValue": 300,
+        "activeY": 300,
+        "activeN": 0,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 300,
+        "activeN": 0
+      }
+    },
+    {
+      "case": "partial_fill",
+      "before": {
+        "database": "IPWEB_TEACHER14_PARTIAL_20261012",
+        "count": 150,
+        "rowsSha256": "69c47f15426d5166340b33cb935ed1d22e1074829b696e38de2cbf49e326f19d",
+        "identityLastValue": 150,
+        "activeY": 150,
+        "activeN": 0,
+        "distinctBusinessKeys": 150,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "partial",
+        "database": "IPWEB_TEACHER14_PARTIAL_20261012",
+        "exit": 0,
+        "stdoutSha256": "14ab5c42607df41771457b43a12f56d411c4636f17421b0bdb18e2e18b04747c",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/partial.stdout.json",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 150,
+          "ignored": 150,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_PARTIAL_20261012",
+        "count": 300,
+        "rowsSha256": "f04cae9793d76c307c5756b59e8b54765065bb5c71642e8559dcd21e7299940e",
+        "identityLastValue": 300,
+        "activeY": 150,
+        "activeN": 150,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 150,
+        "activeN": 150
+      }
+    },
+    {
+      "case": "existing_diff_rejected",
+      "before": {
+        "database": "IPWEB_TEACHER14_DIFF_20261012",
+        "count": 1,
+        "rowsSha256": "d63c7c3c3c1dbf0b1f0942e140719b56f1142b847c10075dfc67a7490b3f17b3",
+        "identityLastValue": 1,
+        "activeY": 1,
+        "activeN": 0,
+        "distinctBusinessKeys": 1,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "existing-diff",
+        "database": "IPWEB_TEACHER14_DIFF_20261012",
+        "exit": 2,
+        "stdoutSha256": "05bc1b38a83389396f88b3e4e433ba69a6ce80f489ad2ec64993aa7b67cb91dc",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/existing-diff.stdout.json",
+        "transactionStatus": "rejected",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 0,
+          "ignored": 0,
+          "rejected": 300,
+          "rolledBack": 0
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_DIFF_20261012",
+        "count": 1,
+        "rowsSha256": "d63c7c3c3c1dbf0b1f0942e140719b56f1142b847c10075dfc67a7490b3f17b3",
+        "identityLastValue": 1,
+        "activeY": 1,
+        "activeN": 0,
+        "distinctBusinessKeys": 1,
+        "formalWrites": 0
+      },
+      "oracle": null
+    },
+    {
+      "case": "sql_fault_rollback",
+      "before": {
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "identityLastValue": null,
+        "activeY": 0,
+        "activeN": 0,
+        "distinctBusinessKeys": 0,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "sql-fault",
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "exit": 2,
+        "stdoutSha256": "5c9b003d95d30d70ced494f2fd83a48ce3f843cc95277f0230154aef851c4dc6",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/sql-fault.stdout.json",
+        "transactionStatus": "rolled_back",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 0,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 300
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "identityLastValue": 3,
+        "activeY": 0,
+        "activeN": 0,
+        "distinctBusinessKeys": 0,
+        "formalWrites": 0
+      },
+      "oracle": null
+    },
+    {
+      "case": "retry_after_sql_fault",
+      "before": {
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "identityLastValue": 3,
+        "activeY": 0,
+        "activeN": 0,
+        "distinctBusinessKeys": 0,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "sql-retry",
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "exit": 0,
+        "stdoutSha256": "b0da7e5860bff4010a8df0267918698dd58d21fc10e5112810a394cceccd38d9",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/sql-retry.stdout.json",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 100,
+          "expanded": 300,
+          "written": 300,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "count": 300,
+        "rowsSha256": "3d80035006d0a8b77faaf941680f822c90ac1df24f59ffb28075e70183ecfde6",
+        "identityLastValue": 303,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 0,
+        "activeN": 300
+      }
+    }
+  ],
+  "formalWrites": 0,
+  "previewOracle": {
+    "originalRows": 100,
+    "originalCells": 900,
+    "targetRows": 300,
+    "targetCells": 2400,
+    "mismatches": 0,
+    "expectedSha256": "5ae065a47b05d3705b863f1ec431691af7f8a451b9b21031ff84d73fc38688db"
+  },
+  "preview": {
+    "label": "preview",
+    "database": "IPWEB_TEACHER14_MAIN_20261012",
+    "exit": 0,
+    "stdoutSha256": "b82d2b5ab6ae1918da127c04c5f216b961c5d6aa7bb13313435ceec5c0d4c58e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localStdout": "/tmp/udb-teacher14-gate4/preview.stdout.json",
+    "transactionStatus": "preview",
+    "totals": {
+      "original": 100,
+      "expanded": 300,
+      "written": 0,
+      "ignored": 0,
+      "rejected": 0,
+      "rolledBack": 0
+    },
+    "errorCode": null
+  }
+}

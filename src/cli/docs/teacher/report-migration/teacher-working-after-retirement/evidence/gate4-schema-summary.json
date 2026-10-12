@@ -1,0 +1,158 @@
+{
+  "schema": "teacher14.gate4.schema.v1",
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "formalColumnsSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+  "formalIndexProfile": [
+    {
+      "unique": true,
+      "primary": false,
+      "columns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "position"
+      ]
+    },
+    {
+      "unique": true,
+      "primary": true,
+      "columns": [
+        "rpt_seq"
+      ]
+    }
+  ],
+  "databases": [
+    {
+      "database": "IPWEB_TEACHER14_MAIN_20261012",
+      "columnsCompared": 11,
+      "columnMetadataSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+      "indexProfile": [
+        {
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "serial_number",
+            "year",
+            "data_source",
+            "university_key",
+            "position"
+          ]
+        },
+        {
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "rpt_seq"
+          ]
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "database": "IPWEB_TEACHER14_YBOOT_20261012",
+      "columnsCompared": 11,
+      "columnMetadataSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+      "indexProfile": [
+        {
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "serial_number",
+            "year",
+            "data_source",
+            "university_key",
+            "position"
+          ]
+        },
+        {
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "rpt_seq"
+          ]
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "database": "IPWEB_TEACHER14_PARTIAL_20261012",
+      "columnsCompared": 11,
+      "columnMetadataSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+      "indexProfile": [
+        {
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "serial_number",
+            "year",
+            "data_source",
+            "university_key",
+            "position"
+          ]
+        },
+        {
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "rpt_seq"
+          ]
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "database": "IPWEB_TEACHER14_DIFF_20261012",
+      "columnsCompared": 11,
+      "columnMetadataSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+      "indexProfile": [
+        {
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "serial_number",
+            "year",
+            "data_source",
+            "university_key",
+            "position"
+          ]
+        },
+        {
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "rpt_seq"
+          ]
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "database": "IPWEB_TEACHER14_FAULT_20261012",
+      "columnsCompared": 11,
+      "columnMetadataSha256": "065a035de100f7ca44736bdc789f4bf5bb4257528152c9a030c8aa53b6672651",
+      "indexProfile": [
+        {
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "serial_number",
+            "year",
+            "data_source",
+            "university_key",
+            "position"
+          ]
+        },
+        {
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "rpt_seq"
+          ]
+        }
+      ],
+      "mismatches": 0
+    }
+  ]
+}

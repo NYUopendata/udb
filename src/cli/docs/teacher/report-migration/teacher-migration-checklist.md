@@ -31,7 +31,7 @@
 | 13 | 教11.編制外專任教師數及其比率-以「校」統計 (112學年度起) | 3 | 114 技職單表＋高教主檔／修正檔 raw：447 原列→441 筆，1195 三列排除；原件／平面／CLI JSON／本機隔離 SQL 逐列對帳 PASS，重匯忽略、部分補缺、異值拒絕及真 rollback／retry PASS；正式庫唯讀、零寫入。實作與證據 scoped commit `af4c98267`（未推送）；112／113、衍生 view、正式匯入及發布另案。[契約](teacher-nonregular-count/contract-candidate.md)／[驗收](teacher-nonregular-count/gate4-acceptance-record.md) |
 | 14 | 教12. 學校學術主管不符合聘任資格統計表-以「校」統計 | 3 | 114 技職／高教後續平面檔 raw：11＋12 原列→23 筆；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列對帳 PASS；全重匯忽略、部分補缺、空與非空備註異值整批拒絕、真 SQL rollback／retry PASS。實作與證據 scoped commit `51a46c150`（未推送）；正式 schema／參照唯讀，正式庫 0 寫入；112／113、衍生 view、正式匯入及發布另案。[契約](teacher-unqualified-acad-director/contract-candidate.md)／[驗收](teacher-unqualified-acad-director/gate4-acceptance-record.md) |
 | 15 | 教13.私立學校兼任教師鐘點費-以「校」統計 | 5 | 114 技職／高教後續平面檔 raw：198 原列→792 筆；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列逐欄零差，全重匯忽略、部分補缺、異值與重鍵拒絕、真 SQL rollback／retry PASS。實作與證據 scoped commit `a76b7b2f1`（未推送）；正式 schema／參照僅 SELECT、正式庫零寫入；112／113、衍生 view、正式匯入及發布另案。[契約](teacher-part-time-hourly-fare/contract-candidate.md)／[驗收](teacher-part-time-hourly-fare/gate4-acceptance-record.md) |
-| 16 | 教14.公立學校、政府機關(構)退休再任私立學校人數-以「校」統計 | 1 | 待契約／來源版本核定 |
+| 16 | 教14.公立學校、政府機關(構)退休再任私立學校人數-以「校」統計 | 1 | 114 人事室核定獨立平面原件 raw：100 原列→300 筆；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列逐欄零差，同值重匯保留既存 Y、部分補列、異值與六種來源錯誤整批拒絕、真 SQL rollback／retry PASS。1141208 整包公告僅版本對照；正式 schema／參照僅 SELECT、正式庫零寫入。112／113、衍生 view、正式匯入及發布另案。[契約](teacher-working-after-retirement/contract-candidate.md)／[驗收](teacher-working-after-retirement/gate4-isolated-replay-record.md) |
 | 17 | 教15.兼任教師聘任情形-以「校」統計 | 1 | 待契約／來源版本核定 |
 | 18 | 教16.兼任教師不予再聘理由-以「校」統計 | 1 | 待契約／來源版本核定 |
 | 19 | 教17.私立學校調整學術研究加給情形-以「校」統計 | 2 | 待契約／來源版本核定 |

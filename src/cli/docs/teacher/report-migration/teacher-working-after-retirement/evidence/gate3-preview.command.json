@@ -1,0 +1,20 @@
+[
+  "dotnet",
+  "run",
+  "--no-build",
+  "-c",
+  "Release",
+  "--project",
+  "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+  "--",
+  "teacher-working-after-retirement",
+  "import",
+  "--file",
+  "/tmp/udb-teacher14-gate2/moe/teacher-working-after-retirement-114-moe-teacher-working-after-retirement-raw-工作表1-teacher-working-after-retirement-114-moe-2ade4a8a5842.normalized.xlsx",
+  "--manifest",
+  "/tmp/udb-teacher14-gate2/moe/teacher-working-after-retirement-114-moe-teacher-working-after-retirement-raw-工作表1-teacher-working-after-retirement-114-moe-2ade4a8a5842.manifest.json",
+  "--config",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-working-after-retirement/normalization-moe.json",
+  "--target",
+  "json"
+]
