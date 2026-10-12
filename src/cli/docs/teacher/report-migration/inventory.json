@@ -1744,7 +1744,8 @@
         "physical_rows": 100,
         "candidate_raw_rows": 300,
         "source_sha256": "bc5b6389e6fdc025fc1ae8ad8b37d70a80593b6a71d1e305ad94f1a7319903bb"
-      }
+      },
+      "implementation_commit": "28c2f45f942ab9118c6f289a5af5fd55e735bfcf"
     },
     {
       "order": 17,
