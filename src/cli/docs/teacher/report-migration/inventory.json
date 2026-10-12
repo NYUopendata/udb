@@ -1808,7 +1808,8 @@
         "physical_rows": 147,
         "candidate_raw_rows": 882,
         "source_sha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c"
-      }
+      },
+      "implementation_commit": "585755cff976180b20f8a50229964e94188ff0da"
     },
     {
       "order": 18,

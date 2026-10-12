@@ -8,4 +8,6 @@ Gate 1–4 已由主 agent 逐關審查通過。原件對 Python 平面 1617 格
 
 Gate 5 最終 solution build 0 error／0 warning、unit 1,661／1,661、architecture 37／37。結果見[收尾證據](evidence/gate5-closeout.json)。完整 JSON 預覽、TRX、衍生錯誤測資留本機，不納入版控。
 
+實作與證據 scoped commit `585755cff976180b20f8a50229964e94188ff0da` 已建立，未推送；清單與交接的提交識別由後續文件提交補記。
+
 112／113 年原件、衍生 view、正式資料寫入及發布均未做。此本機隔離 raw 驗收不等於正式匯入完成。
