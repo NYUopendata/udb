@@ -6,6 +6,8 @@ Gate 1–4 已由主 agent 逐關審查通過。原件獨立 oracle 對平面 3,
 
 **正式執行限制：**正式 114 MOE 教16已有 0007 舊鍵 `0000000A4983` 的 18 筆資料；新 CLI 使用現行鍵 `00001820B2E6`，在此既存狀態下會整批拒絕並匯出 CSV。正式資料更正須另案設計、審核及執行；本批不自行改鍵、刪除或複製正式列。JSON 預覽只驗來源與參照，明示 `existingConflictCheck=not_run`、`committable=false`。
 
-Gate 5 最終 solution build 0 error／0 warning、unit 1,622／1,622、architecture 37／37；inventory 與本批 27 個 JSON 解析、`git diff --check` 均通過。本 worktree 無啟用的 commit hook。結果見[收尾證據](evidence/gate5-closeout.json)。完整 JSON 預覽、TRX、合成錯誤測資留本機，不納入版控。
+Gate 5 最終 solution build 0 error／0 warning、unit 1,622／1,622、architecture 37／37；inventory 與本批共 28 個 JSON 解析、`git diff --check` 均通過。本 worktree 無啟用的 commit hook。結果見[收尾證據](evidence/gate5-closeout.json)。完整 JSON 預覽、TRX、合成錯誤測資留本機，不納入版控。
+
+實作與證據 scoped commit `7c64b8c03e48fd0a6a9678ce3bb9c9ff5df8a193` 已建立，未推送；清單與交接的提交識別由後續文件提交補記。
 
 112／113 年原件、衍生 view、正式資料寫入及發布均未驗。此本機隔離 raw 驗收不等於正式匯入完成。
