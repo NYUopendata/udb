@@ -1,0 +1,6 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherUnqualifiedAcadDirectorContractBoundary.cs": "8e11e4dc4403b5ec6dc99dfd02aa569712754f8a6288421a3635c0cc5b62f95f",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherUnqualifiedAcadDirectorCommand.cs": "e766b3aeb100f879a0439e8b521c9e6a08f521fc6ac556adf165b6ed8acec091",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherUnqualifiedAcadDirectorContractTests.cs": "c2ee2bf68537ab442a30eeea47951b00c059ff48df256571332f321592e1ca5e",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherUnqualifiedAcadDirectorCommandTests.cs": "e482ed520354e9ead741bf5fc558ef31fd8c7bf799964903d2c3e795bafe4f3a"
+}

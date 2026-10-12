@@ -1,0 +1,1 @@
+["dotnet", "test", "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj", "--no-restore", "--logger", "trx;LogFileName=teacher12-gate3-architecture.trx", "--results-directory", "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence", "-v", "minimal"]

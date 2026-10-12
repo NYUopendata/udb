@@ -1,0 +1,40 @@
+{
+  "schema": "teacher12.gate2.normalization-review.v1",
+  "sources": [
+    {
+      "id": "tvedb",
+      "sourceSha256": "423143bdb92ad3ced152f18da30ad567fa9a9c9a4e161e752f4787faa92a563d",
+      "expectedSourceSha256": "423143bdb92ad3ced152f18da30ad567fa9a9c9a4e161e752f4787faa92a563d",
+      "sourceRows": 11,
+      "outputRows": 11,
+      "cellsCompared": 96,
+      "differentCells": 0,
+      "manifestSourceRowMapping": {
+        "kind": "contiguous",
+        "outputStartRow": 2,
+        "sourceStartRow": 2,
+        "count": 11
+      },
+      "reportSuccess": true,
+      "outputSha256": "30e9a6183e6169509f345a5b982e523e30f7edaef731b2c09e8bbdf8aac159f4"
+    },
+    {
+      "id": "hedb",
+      "sourceSha256": "0d9a73cf5eb5e3431dffe14fa9df8a166857698cc9e50b5b037551af6302f655",
+      "expectedSourceSha256": "0d9a73cf5eb5e3431dffe14fa9df8a166857698cc9e50b5b037551af6302f655",
+      "sourceRows": 12,
+      "outputRows": 12,
+      "cellsCompared": 104,
+      "differentCells": 0,
+      "manifestSourceRowMapping": {
+        "kind": "contiguous",
+        "outputStartRow": 2,
+        "sourceStartRow": 2,
+        "count": 12
+      },
+      "reportSuccess": true,
+      "outputSha256": "0803faf2f274754bd687b8c08b3780ecc6f3fbfdcc8e732a11d69929492d8817"
+    }
+  ],
+  "result": "PASS"
+}

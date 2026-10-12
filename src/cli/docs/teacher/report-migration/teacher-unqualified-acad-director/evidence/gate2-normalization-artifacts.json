@@ -1,0 +1,30 @@
+{
+  "tvedb": {
+    ".xlsx": {
+      "path": "/tmp/udb-teacher12-gate2/tvedb/teacher-unqualified-acad-director-114-tvedb-teacher-unqualified-acad-director-raw-工作表1-teacher-unqualified-acad-director-114-tvedb-be0940428d45.normalized.xlsx",
+      "sha256": "30e9a6183e6169509f345a5b982e523e30f7edaef731b2c09e8bbdf8aac159f4"
+    },
+    "normalization-tvedb.manifest.json": {
+      "path": "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/normalization-tvedb.manifest.json",
+      "sha256": "1b5e3b8e76eaff8ed7121e1c94b8b1e36579d9f566355e7bc3273c68b78b9776"
+    },
+    "normalization-tvedb.validation-report.json": {
+      "path": "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/normalization-tvedb.validation-report.json",
+      "sha256": "17e8c2d2b6fffeb940f6ad924986c882429b3c4ce4b41e9bb9e2b908798aeac8"
+    }
+  },
+  "hedb": {
+    "normalization-hedb.validation-report.json": {
+      "path": "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/normalization-hedb.validation-report.json",
+      "sha256": "62742af7b04516594ed648b3d3072487a321bd1dde49cf87e0fe34b865779f14"
+    },
+    "normalization-hedb.manifest.json": {
+      "path": "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/normalization-hedb.manifest.json",
+      "sha256": "e492b44554204e048691a3472c3665adbeaa7822490d9524d32aa6eba949955f"
+    },
+    ".xlsx": {
+      "path": "/tmp/udb-teacher12-gate2/hedb/teacher-unqualified-acad-director-114-hedb-teacher-unqualified-acad-director-raw-工作表2-teacher-unqualified-acad-director-114-hedb-71549c67b52b.normalized.xlsx",
+      "sha256": "0803faf2f274754bd687b8c08b3780ecc6f3fbfdcc8e732a11d69929492d8817"
+    }
+  }
+}

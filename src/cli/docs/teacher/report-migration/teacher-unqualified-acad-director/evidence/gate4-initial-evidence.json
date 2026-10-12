@@ -1,0 +1,422 @@
+{
+  "schema": "ipweb.teacher12.isolated-sql-acceptance.v1",
+  "sourceOracle": {
+    "tvedb": {
+      "sourceSha256": "423143bdb92ad3ced152f18da30ad567fa9a9c9a4e161e752f4787faa92a563d",
+      "outputSha256": "30e9a6183e6169509f345a5b982e523e30f7edaef731b2c09e8bbdf8aac159f4",
+      "rows": 11,
+      "cellsCompared": 96,
+      "sourceSheet": "工作表1"
+    },
+    "hedb": {
+      "sourceSha256": "0d9a73cf5eb5e3431dffe14fa9df8a166857698cc9e50b5b037551af6302f655",
+      "outputSha256": "0803faf2f274754bd687b8c08b3780ecc6f3fbfdcc8e732a11d69929492d8817",
+      "rows": 12,
+      "cellsCompared": 104,
+      "sourceSheet": "工作表2"
+    }
+  },
+  "formalReadOnly": {
+    "columns": [
+      [
+        1,
+        "RPT_SEQ",
+        "int",
+        4,
+        false,
+        true,
+        null
+      ],
+      [
+        2,
+        "UNQUALIFIED_DIRECTOR_KEY",
+        "varchar",
+        12,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        3,
+        "UNQUALIFIED_DIRECTOR_SERIAL_KEY",
+        "int",
+        4,
+        false,
+        false,
+        null
+      ],
+      [
+        4,
+        "YEAR",
+        "int",
+        4,
+        false,
+        false,
+        null
+      ],
+      [
+        5,
+        "DATA_SOURCE",
+        "varchar",
+        12,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        6,
+        "UNIVERSITY_KEY",
+        "varchar",
+        12,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        7,
+        "UNIT_NAME",
+        "varchar",
+        200,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        8,
+        "MANAGER_TYPE",
+        "varchar",
+        12,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        9,
+        "HAVE_DATA",
+        "varchar",
+        1,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        10,
+        "ACTIVE",
+        "varchar",
+        1,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        11,
+        "TRX_DATE",
+        "varchar",
+        19,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        12,
+        "TRX_USER_KEY",
+        "varchar",
+        12,
+        false,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ],
+      [
+        13,
+        "TRX_USER_SERIAL_KEY",
+        "int",
+        4,
+        false,
+        false,
+        null
+      ],
+      [
+        14,
+        "COMMENT",
+        "nvarchar",
+        400,
+        true,
+        false,
+        "Chinese_Taiwan_Stroke_CI_AS"
+      ]
+    ],
+    "indexes": [
+      [
+        "PK_SIRD_UNQUALIFIED_ACAD_DIRECTOR",
+        true,
+        true,
+        1,
+        "RPT_SEQ"
+      ],
+      [
+        "UK_SIRD_UNQUALIFIED_ACAD_DIRECTOR",
+        true,
+        false,
+        1,
+        "YEAR"
+      ],
+      [
+        "UK_SIRD_UNQUALIFIED_ACAD_DIRECTOR",
+        true,
+        false,
+        2,
+        "DATA_SOURCE"
+      ],
+      [
+        "UK_SIRD_UNQUALIFIED_ACAD_DIRECTOR",
+        true,
+        false,
+        3,
+        "UNIVERSITY_KEY"
+      ],
+      [
+        "UK_SIRD_UNQUALIFIED_ACAD_DIRECTOR",
+        true,
+        false,
+        4,
+        "UNIT_NAME"
+      ],
+      [
+        "UK_SIRD_UNQUALIFIED_ACAD_DIRECTOR",
+        true,
+        false,
+        5,
+        "MANAGER_TYPE"
+      ]
+    ],
+    "universityReferences": [
+      [
+        "1017",
+        "0000000B54BA",
+        "實踐大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1021",
+        "0000000B6796",
+        "真理大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1026",
+        "0000000C89D5",
+        "樹德科技大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1042",
+        "0000000D22A1",
+        "台鋼學校財團法人台鋼科技大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1043",
+        "0000000C4CF7",
+        "大仁科技大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1049",
+        "0000000B9593",
+        "開南大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1053",
+        "0000000C382D",
+        "光宇學校財團法人元培醫事科技大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1083",
+        "00001295621D",
+        "台北海洋學校財團法人台北海洋科技大學",
+        "Y",
+        "N"
+      ],
+      [
+        "1168",
+        "0000000D0578",
+        "南亞科技學校財團法人南亞技術學院",
+        "Y",
+        "N"
+      ],
+      [
+        "1185",
+        "0000000CE78B",
+        "德育學校財團法人德育護理健康學院",
+        "Y",
+        "N"
+      ],
+      [
+        "1291",
+        "0000000D3A38",
+        "聖母醫護管理專科學校",
+        "Y",
+        "N"
+      ],
+      [
+        "1R07",
+        "000011F67CFE",
+        "台灣基督長老教會南神神學院",
+        "Y",
+        "N"
+      ],
+      [
+        "1R08",
+        "000017691F0D",
+        "中華福音神學研究學院",
+        "Y",
+        "N"
+      ],
+      [
+        "1R09",
+        "000017691F0E",
+        "唯心聖教學院",
+        "Y",
+        "N"
+      ]
+    ],
+    "existing114MoeRows": 23
+  },
+  "scenarios": {
+    "preview": {
+      "exit": 0,
+      "totals": {
+        "original": 23,
+        "written": 0,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 0
+      }
+    },
+    "firstImport": {
+      "exit": 0,
+      "totals": {
+        "original": 23,
+        "written": 23,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 0
+      },
+      "snapshot": {
+        "rowCount": 23,
+        "seqRpt": 23,
+        "digest": "c90dc36bc3b406e240bbd559f5d76e25d1042fd55cf64489e703812e50276c84"
+      },
+      "oracle": {
+        "sqlBusinessFieldsChecked": 276,
+        "maxUnitNameBytes": 24,
+        "emptyStringComments": 13,
+        "nonemptyComments": 10,
+        "previewOriginalCellsChecked": 184
+      }
+    },
+    "reimport": {
+      "exit": 0,
+      "totals": {
+        "original": 23,
+        "written": 0,
+        "ignored": 23,
+        "rejected": 0,
+        "rolledBack": 0
+      },
+      "digestUnchanged": true,
+      "seqUnchanged": true
+    },
+    "partial": {
+      "exit": 0,
+      "totals": {
+        "original": 23,
+        "written": 21,
+        "ignored": 2,
+        "rejected": 0,
+        "rolledBack": 0
+      },
+      "seqBefore": 2,
+      "seqAfter": 23,
+      "oracle": {
+        "sqlBusinessFieldsChecked": 276,
+        "maxUnitNameBytes": 24,
+        "emptyStringComments": 13,
+        "nonemptyComments": 10,
+        "previewOriginalCellsChecked": 184
+      }
+    },
+    "null_diff": {
+      "exit": 2,
+      "totals": {
+        "original": 23,
+        "written": 0,
+        "ignored": 0,
+        "rejected": 23,
+        "rolledBack": 0
+      },
+      "digestUnchanged": true,
+      "seqUnchanged": true
+    },
+    "text_diff": {
+      "exit": 2,
+      "totals": {
+        "original": 23,
+        "written": 0,
+        "ignored": 0,
+        "rejected": 23,
+        "rolledBack": 0
+      },
+      "digestUnchanged": true,
+      "seqUnchanged": true
+    },
+    "faultRetry": {
+      "faultExit": 2,
+      "faultTotals": {
+        "original": 23,
+        "written": 0,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 23
+      },
+      "rollbackDigestUnchanged": true,
+      "rollbackSeqUnchanged": true,
+      "retryExit": 0,
+      "retryTotals": {
+        "original": 23,
+        "written": 23,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 0
+      },
+      "oracle": {
+        "sqlBusinessFieldsChecked": 276,
+        "maxUnitNameBytes": 24,
+        "emptyStringComments": 13,
+        "nonemptyComments": 10,
+        "previewOriginalCellsChecked": 184
+      }
+    }
+  },
+  "isolatedSchemaParity": {
+    "databases": {
+      "main": "IPWEB_TEACHER12_MAIN_20261012",
+      "partial": "IPWEB_TEACHER12_PARTIAL_20261012",
+      "null_diff": "IPWEB_TEACHER12_NULL_DIFF_20261012",
+      "text_diff": "IPWEB_TEACHER12_TEXT_DIFF_20261012",
+      "fault": "IPWEB_TEACHER12_FAULT_20261012"
+    },
+    "columns": 14,
+    "indexColumns": 6,
+    "allEqual": true
+  }
+}
