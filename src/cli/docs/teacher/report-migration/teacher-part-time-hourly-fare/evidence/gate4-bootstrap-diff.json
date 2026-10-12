@@ -1,0 +1,24 @@
+{
+  "schema": "teacher13.gate4.bootstrap.v1",
+  "database": "IPWEB_TEACHER13_DIFF_20261012",
+  "endpoint": "127.0.0.1:14352",
+  "targetColumns": 16,
+  "targetUniqueColumns": [
+    "PartTimeTeacherHourlyFareKey",
+    "PeriodKey",
+    "DataSource",
+    "UniversityKey",
+    "Timings",
+    "SameAsPublicUniversity",
+    "Rank"
+  ],
+  "targetRows": 0,
+  "schoolReferenceRows": 206,
+  "schoolReferenceSha256": "277d73dca4de75464ecaad1ba35fb4f50e2b6559688beb71d10c8540081581e2",
+  "periodReferenceRows": 1,
+  "periodReferenceSha256": "05779c18a1cdeed3977c5e8f7a6178baf68ad52fc1313a8b0269ed9d0a7c923c",
+  "sequenceReferenceRows": 1,
+  "sequenceStart": 321703883,
+  "formalAccess": "SELECT only",
+  "formalWrites": 0
+}

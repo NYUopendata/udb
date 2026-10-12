@@ -1,0 +1,10 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj",
+  "--no-restore",
+  "--logger",
+  "trx;LogFileName=teacher13-gate3-architecture.trx",
+  "-v",
+  "quiet"
+]

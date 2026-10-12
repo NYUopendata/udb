@@ -1,0 +1,1 @@
+ConnectionStrings:Opendata supplied from local ImportExcel/App.config HEIP_Conn; secret omitted; target=json; formal database SELECT only.

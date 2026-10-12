@@ -1,0 +1,127 @@
+{
+  "schema": "ipweb.teacher.normalization-validation.v1",
+  "success": true,
+  "checks": [
+    {
+      "name": "source_file_unchanged",
+      "passed": true,
+      "expected": "3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0aad1c206fe215f",
+      "actual": "3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0aad1c206fe215f"
+    },
+    {
+      "name": "data_row_count_preserved",
+      "passed": true,
+      "expected": 84,
+      "actual": 84
+    },
+    {
+      "name": "data_cell_checksum_preserved",
+      "passed": true,
+      "expected": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21",
+      "actual": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21"
+    },
+    {
+      "name": "source_data_rows_match_allowed_transforms",
+      "passed": true,
+      "expected": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21",
+      "actual": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21"
+    },
+    {
+      "name": "source_data_checksum_recorded",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "single_header_row",
+      "passed": true,
+      "expected": 85,
+      "actual": 85
+    },
+    {
+      "name": "definition_sections_removed",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "manifestPath": "/tmp/udb-teacher13-gate2/hedb/teacher-part-time-hourly-fare-114-hedb-teacher-part-time-hourly-fare-raw-工作表1-teacher-part-time-hourly-fare-114-hedb-a395bb7dcfbb.manifest.json",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/教13.高教-私立學校兼任教師鐘點費.xlsx",
+  "sourceSheet": "工作表1",
+  "configSha256": "26851e8b90a358c9e7e5780944c20736321820653efd58455217a2b87c4237f0",
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 84
+  },
+  "columnMappings": [
+    {
+      "outputColumn": 1,
+      "outputHeader": "學年度",
+      "sourceColumn": 1,
+      "sourceHeader": "學年度"
+    },
+    {
+      "outputColumn": 2,
+      "outputHeader": "學期",
+      "sourceColumn": 2,
+      "sourceHeader": "學期"
+    },
+    {
+      "outputColumn": 3,
+      "outputHeader": "學校代碼",
+      "sourceColumn": 3,
+      "sourceHeader": "學校代碼"
+    },
+    {
+      "outputColumn": 4,
+      "outputHeader": "學校名稱",
+      "sourceColumn": 4,
+      "sourceHeader": "學校名稱"
+    },
+    {
+      "outputColumn": 5,
+      "outputHeader": "授課時間",
+      "sourceColumn": 5,
+      "sourceHeader": "授課時間"
+    },
+    {
+      "outputColumn": 6,
+      "outputHeader": "是否與公立大專校院一致",
+      "sourceColumn": 6,
+      "sourceHeader": "是否與公立大專校院一致"
+    },
+    {
+      "outputColumn": 7,
+      "outputHeader": "現行支給數額規定開始適用之日期",
+      "sourceColumn": 7,
+      "sourceHeader": "現行支給數額規定開始適用之日期"
+    },
+    {
+      "outputColumn": 8,
+      "outputHeader": "教授",
+      "sourceColumn": 8,
+      "sourceHeader": "教授"
+    },
+    {
+      "outputColumn": 9,
+      "outputHeader": "副教授",
+      "sourceColumn": 9,
+      "sourceHeader": "副教授"
+    },
+    {
+      "outputColumn": 10,
+      "outputHeader": "助理教授",
+      "sourceColumn": 10,
+      "sourceHeader": "助理教授"
+    },
+    {
+      "outputColumn": 11,
+      "outputHeader": "講師",
+      "sourceColumn": 11,
+      "sourceHeader": "講師"
+    }
+  ],
+  "isolatedRows": []
+}

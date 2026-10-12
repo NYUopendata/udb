@@ -1,0 +1,49 @@
+{
+  "schema": "teacher13.gate4.sql-invariants.v1",
+  "results": [
+    {
+      "database": "IPWEB_TEACHER13_MAIN_20261012",
+      "count": 792,
+      "activeY": 0,
+      "all16ColumnsAsserted": true,
+      "identityUnique": true,
+      "recordKeyUnique": true,
+      "recordKeyLength12": true,
+      "insertedKeyHex12": true,
+      "trxDateFormat19": true,
+      "trxUserRobotSerial1": true,
+      "rowDigestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+      "formalWrites": 0
+    },
+    {
+      "database": "IPWEB_TEACHER13_PARTIAL_20261012",
+      "count": 792,
+      "activeY": 2,
+      "all16ColumnsAsserted": true,
+      "identityUnique": true,
+      "recordKeyUnique": true,
+      "recordKeyLength12": true,
+      "insertedKeyHex12": true,
+      "trxDateFormat19": true,
+      "trxUserRobotSerial1": true,
+      "rowDigestSha256": "11f37352dabaa6c0d9f96e29fff52e8d8467984f39a34b5843836fcd311dc587",
+      "formalWrites": 0
+    },
+    {
+      "database": "IPWEB_TEACHER13_FAULT_20261012",
+      "count": 792,
+      "activeY": 0,
+      "all16ColumnsAsserted": true,
+      "identityUnique": true,
+      "recordKeyUnique": true,
+      "recordKeyLength12": true,
+      "insertedKeyHex12": true,
+      "trxDateFormat19": true,
+      "trxUserRobotSerial1": true,
+      "rowDigestSha256": "a4d671147d3b8364b58f88e261a2294e98fcf65fa9a5b584df2a9747c1668cd6",
+      "formalWrites": 0
+    }
+  ],
+  "result": "PASS",
+  "formalWrites": 0
+}

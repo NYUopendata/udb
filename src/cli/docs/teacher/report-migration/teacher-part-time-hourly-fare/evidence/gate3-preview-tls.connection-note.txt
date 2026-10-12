@@ -1,0 +1,1 @@
+HEIP_Conn from ImportExcel/App.config supplied only in subprocess environment with Encrypt=False;TrustServerCertificate=True. --target json; read-only reference SELECT; no formal write.

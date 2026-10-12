@@ -1,0 +1,14 @@
+{
+  "schema": "teacher13.gate3-source-snapshot.v1",
+  "files": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPartTimeHourlyFareCommand.cs": "eb44105c12a3bbed400b68747925da84bbc5bddfbe9d52af54d39b6019705af0",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "0bfe84cbd6dfb68e8183d05aba3962da036cf1aafed8b9302e9f21f996b019e5",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeHourlyFareContractBoundary.cs": "75af41eeca79bb80eb4cbb71c2c90e928307d6170cfa382bb3511a6df6b56433",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeHourlyFareImporter.cs": "05d0835c67d1aae42513bcae2128ad33a4fa091a4d214f1bc5d176656f759cb5",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeHourlyFareValidationException.cs": "c5155632c639c0c58f4f25b4c54ea9ebe7219bcbb8de710f2997407756ccbc0a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeHourlyFareWriteStages.cs": "f0ab66c92bf92d19a90089781ef78df7132b43a44ef9bf3ced83b74b80473759",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeHourlyFareCommandTests.cs": "d116c2142ef6271c3b9264ac930abdc88cade9ccbf44a619b9983655d8170fbb",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeHourlyFareContractTests.cs": "85ec465d681d3c083151434f2a3f1ecd82c97ce1abc3f1d4d6db1910095e4bd7",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeHourlyFarePersistenceTests.cs": "228d3552c51b0b4366f59b6cb0f428c45a6533218bfbf0f3c47a7946d48acd0f"
+  }
+}

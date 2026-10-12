@@ -1,0 +1,8 @@
+[
+  "dotnet",
+  "build",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-restore",
+  "-v",
+  "quiet"
+]

@@ -1,0 +1,12 @@
+{
+  "schema": "teacher13.gate4.formal-readonly.v1",
+  "database": "HEIP_114_PRODUCTION",
+  "queryKind": "SELECT only",
+  "periodKey": "00002090C5F2",
+  "count": 792,
+  "tvedb": 456,
+  "hedb": 336,
+  "activeY": 792,
+  "rowDigestSha256": "4ba6dc7c3052a15e16478d1886fc3350e3fe0af54920b9000fd01bdd1f711873",
+  "formalWrites": 0
+}

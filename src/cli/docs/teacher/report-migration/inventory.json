@@ -1358,9 +1358,9 @@
       "title_zh": "教13.私立學校兼任教師鐘點費-以「校」統計",
       "identity_status": "provisional",
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "status": "RAW_114_ISOLATED_PASS_COMMITTED_LOCAL",
+      "implementation_status": "CLI_COMMITTED_GATE4_REVIEW_PASS",
+      "acceptance_status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
       "profiles": [
         "profile-0c49dfce56cfab60",
         "profile-27d8914121c19ade",
@@ -1660,7 +1660,22 @@
           "sheet": "工作表2",
           "flags": ""
         }
-      ]
+      ],
+      "contract_ref": "teacher-part-time-hourly-fare/contract-candidate.md",
+      "acceptance_ref": "teacher-part-time-hourly-fare/gate4-acceptance-record.md",
+      "evidence_ref": "teacher-part-time-hourly-fare/evidence/gate4-evidence.json",
+      "handoff_ref": "teacher-part-time-hourly-fare/handoff.md",
+      "approved_scope": {
+        "academic_year": "114",
+        "target": "dbo.SIRD_PART_TIME_TEACHER_HOURLY_FARE raw",
+        "source_policy": "技職司與高教司各一份核定後續平面檔；回填、公告及校庫版本只作對照",
+        "physical_rows": 198,
+        "candidate_raw_rows": 792,
+        "sources": [
+          {"unit": "TVEDB", "original_rows": 114, "source_sha256": "d68c66ebd03d0de27dba562e218dec8abed46f553a8becdd869e8501c3928764"},
+          {"unit": "HEDB", "original_rows": 84, "source_sha256": "3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0aad1c206fe215f"}
+        ]
+      }
     },
     {
       "order": 16,
