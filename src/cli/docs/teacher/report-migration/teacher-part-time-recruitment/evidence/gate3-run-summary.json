@@ -1,0 +1,93 @@
+{
+  "sourceBranch": "refactor/teacher",
+  "formalWriteCount": 0,
+  "preview": {
+    "sourceSha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c",
+    "previewSha256": "6601341db7d2d6aa63d35e03ee0b992f9dc3af68f1f6338efa9e85d1317dff3a",
+    "sourceRows": 147,
+    "sourceCellsChecked": 1617,
+    "targetRowsChecked": 882,
+    "targetFieldsChecked": 7938,
+    "mismatches": 0,
+    "school0007TargetKey": "00001820B2E6",
+    "totals": {
+      "fired:Y": 7727,
+      "fired:N": 1753,
+      "rehired:Y": 21723,
+      "rehired:N": 9110,
+      "new:Y": 7030,
+      "new:N": 1997
+    },
+    "formalMode": "reference SELECT only"
+  },
+  "tests": {
+    "targeted": {
+      "exit": 0,
+      "trxSha256": "bd4317f7110a3f5883cfa36e0f2eff77bcbbd3d94da82492006f9aebe7a6ad11",
+      "counters": {
+        "total": "39",
+        "executed": "39",
+        "passed": "39",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    "unit": {
+      "exit": 0,
+      "trxSha256": "fe6753051dc267f19aab6c9155d7bbf682d80c922f386dc82d817f4034c4577c",
+      "counters": {
+        "total": "1661",
+        "executed": "1661",
+        "passed": "1661",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    "architecture": {
+      "exit": 0,
+      "trxSha256": "8f771ec7ea7edcc63b354af4d8d86054fb1ac1ea91f3d35d44f88b1dc73bc3d1",
+      "counters": {
+        "total": "37",
+        "executed": "37",
+        "passed": "37",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    }
+  },
+  "solutionBuildExit": 0,
+  "previewExit": 0
+}

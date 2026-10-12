@@ -1,0 +1,110 @@
+{
+  "schema": "teacher15.gate4.negative.v1",
+  "formalWrites": 0,
+  "cases": [
+    {
+      "case": "multi_invalid",
+      "before": {
+        "database": "IPWEB_TEACHER15_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER15_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeRecruitmentValidationFailed",
+      "csvRows": 5,
+      "csvSha256": "dd416905513d4740ab9dfe6a7543872b8354d0cc030c72f3cc9e7cd0583e7348",
+      "sourceRows": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "duplicate_school",
+      "before": {
+        "database": "IPWEB_TEACHER15_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER15_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeRecruitmentValidationFailed",
+      "csvRows": 1,
+      "csvSha256": "2342686d4d5e412cdc5b7b9b92b057bb53a5aeb74ec05b444e7e5c5cf69052ec",
+      "sourceRows": [
+        3
+      ]
+    },
+    {
+      "case": "unwritable_error_output_preflight",
+      "before": {
+        "database": "IPWEB_TEACHER15_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER15_SOURCE_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "exit": 2,
+      "stderrSha256": "f4319d2f80dd52a393ba7089a299c14c17ccc9249e25af8d12fc7481ed841d8f"
+    }
+  ]
+}

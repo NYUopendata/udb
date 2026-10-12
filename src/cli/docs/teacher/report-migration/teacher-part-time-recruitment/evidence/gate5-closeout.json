@@ -1,0 +1,74 @@
+{
+  "schema": "teacher15.gate5.closeout.v1",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "scope": "教15 114 raw only",
+  "checks": [
+    {
+      "name": "solution-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/cli/IPWeb.AccountingImport.slnx",
+        "-c",
+        "Release",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "6d69833e3bff5a2d5bd82dd227d1c00ab4c04b55fb65dfb3cd5b6ab9e7a5e349",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "dotnet",
+        "test",
+        "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "5ac2761ab4e9f01ad93cfa2e8030d49dadb90b38b7f1fbbed59e468c55ed708b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "passed": 1661,
+      "skipped": 0,
+      "total": 1661
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "dotnet",
+        "test",
+        "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "c66f3b973160ba6a16f526f63defaf2ebcf67944aff440b24f37b2ed985602aa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "passed": 37,
+      "skipped": 0,
+      "total": 37
+    }
+  ],
+  "jsonFilesParsed": 28,
+  "inventoryJsonValid": true,
+  "gitDiffCheck": true,
+  "activeCommitHooks": [],
+  "fullRawPreview": "local ignored",
+  "trx": "local ignored",
+  "syntheticNegativeSources": "/tmp/udb-teacher15-gate4/negative",
+  "formalWrites": 0,
+  "push": false,
+  "merge": false,
+  "deploy": false,
+  "formalImportBlockedByExistingOldKey0007": true
+}

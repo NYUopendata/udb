@@ -1,0 +1,9 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj",
+  "-c",
+  "Release",
+  "--no-build",
+  "--no-restore"
+]

@@ -1,0 +1,166 @@
+{
+  "schema": "teacher15.gate4.bootstrap-list.v1",
+  "databases": [
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_DIFF_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    },
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_FAULT_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    },
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_MAIN_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    },
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_OLDKEY_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    },
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_PARTIAL_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    },
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_SOURCE_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    },
+    {
+      "schema": "teacher15.gate4.bootstrap.v1",
+      "database": "IPWEB_TEACHER15_YBOOT_20261012",
+      "endpoint": "127.0.0.1:14352",
+      "targetColumns": 12,
+      "targetColumnMetadataSha256": "ac527647ef0b1f9dac46c3aeabb7c48dcc9d8f50530d97393fa0fa71da460eb4",
+      "targetUniqueColumns": [
+        "serial_number",
+        "year",
+        "data_source",
+        "university_key",
+        "situation",
+        "major_job"
+      ],
+      "targetIndexMetadataSha256": "059a1af673dc99290d49ea684eb925b994c0836dfd0fc2ac731687e2ee30e049",
+      "schoolReferenceRows": 149,
+      "schoolReferenceSha256": "09bf8ac691280622fadf4db3485671dd41106a64c2fd076ccd9c5ae2d1c26acc",
+      "formalExistingRows114": 882,
+      "formalExistingSha256": "fb3fdf4cf8b2139e27c363260fcff0b959f0c462bfb7d60e715d9a20a993c07d",
+      "targetRows": 0,
+      "formalAccess": "SELECT only",
+      "formalWrites": 0
+    }
+  ]
+}

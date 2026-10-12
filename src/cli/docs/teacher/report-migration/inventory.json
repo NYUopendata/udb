@@ -1754,9 +1754,9 @@
       "title_zh": "教15.兼任教師聘任情形-以「校」統計",
       "identity_status": "provisional",
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "status": "RAW_114_ISOLATED_PASS_COMMITTED_LOCAL",
+      "implementation_status": "CLI_COMMITTED_GATE4_REVIEW_PASS",
+      "acceptance_status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN_OLD_KEY_CONFLICT",
       "profiles": [
         "profile-b3f0c958014534d6"
       ],
@@ -1797,7 +1797,18 @@
           "sheet": "工作表1",
           "flags": ""
         }
-      ]
+      ],
+      "contract_ref": "teacher-part-time-recruitment/contract-candidate.md",
+      "acceptance_ref": "teacher-part-time-recruitment/gate4-isolated-acceptance.md",
+      "handoff_ref": "teacher-part-time-recruitment/handoff.md",
+      "approved_scope": {
+        "academic_year": "114",
+        "target": "dbo.SIRD_PART_TIME_TEACHER_RECRUITMENT raw",
+        "source_policy": "教育部人事室獨立平面檔核定；1141208 公告僅版本對照；0007 現行鍵遇正式舊鍵既存整批拒絕",
+        "physical_rows": 147,
+        "candidate_raw_rows": 882,
+        "source_sha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c"
+      }
     },
     {
       "order": 18,
@@ -2869,7 +2880,7 @@
       },
       "path": "11410/資訊公開/教育部/人事室/教15.兼任教師聘任情形.xlsx",
       "sheet": "工作表1",
-      "selection_status": "CANDIDATE_NOT_APPROVED",
+      "selection_status": "APPROVED_114_RAW_SOURCE_ONLY",
       "original_flags": "修正",
       "sha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c",
       "readable": true,
