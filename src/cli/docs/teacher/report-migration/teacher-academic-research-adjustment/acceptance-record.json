@@ -4,6 +4,7 @@
   "status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
   "worktree": "/home/cys/core/projects/udb-teacher",
   "branch": "refactor/teacher",
+  "implementationCommit": "92c8b4b6f9bf86d57702cdd85c42d688ddaec629",
   "approvedSource": {
     "batch": "11410",
     "unit": "教育部人事室",

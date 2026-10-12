@@ -6,4 +6,6 @@ Gate 1–4 經主 agent 逐關審查通過。獨立原件 oracle 對 Python 平�
 
 Gate 5 收尾時 Release solution build 0 error，教17 targeted 52/52、全部 unit 1,713/1,713、architecture 37/37；完整命令、TRX SHA、來源雜湊與隔離庫清單見[執行摘要](evidence/gate4-run-summary.json)。正式 `HEIP_114_PRODUCTION` 只作 schema／參照 SELECT，正式寫入 0。完整逐列 JSON、合成錯誤來源、問題 CSV 和 TRX 留本機，不納入版控。
 
+教17實作與驗收證據 scoped commit `92c8b4b6f9bf86d57702cdd85c42d688ddaec629` 已建立，未推送；清單與本交接的提交識別由後續文件提交補記。
+
 112／113 年來源、衍生 view、正式匯入、發布及部署未納入本批。本次本機隔離驗收不能作為正式資料已匯入的證明。
