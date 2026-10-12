@@ -1,0 +1,10 @@
+[
+  "dotnet",
+  "build",
+  "src/cli/IPWeb.AccountingImport.slnx",
+  "-c",
+  "Release",
+  "--no-restore",
+  "-v",
+  "minimal"
+]

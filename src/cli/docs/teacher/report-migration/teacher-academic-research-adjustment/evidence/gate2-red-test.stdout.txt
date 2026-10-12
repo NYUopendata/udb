@@ -1,0 +1,285 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_10_missing_period_reference_reports_source_row [4 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_10_missing_period_reference_reports_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 118
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "是", payment: "調高", agreement: "全部同意", column: "經教師協議同意調整") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "", payment: "-", agreement: "-", column: "是否調整") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "否", payment: "", agreement: "-", column: "支給數額調整情形") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "是(包括配合軍公教員工待遇調整者)", payment: "調高", agreement: "全部完成", column: "是否調整") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "否", payment: "調高", agreement: "-", column: "支給數額調整情形") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "否", payment: "-", agreement: "", column: "經教師協議同意調整") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "是", payment: "-", agreement: "-", column: "支給數額調整情形") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(String adjustment, String payment, String agreement, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 92
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_15_issue_csv_preserves_all_required_fields_and_quotes [1 ms]
+  Error Message:
+   Assert.StartsWith() Failure: String start does not match
+String:         ""
+Expected start: "source_row,university_id,column_name,raw_"···
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_15_issue_csv_preserves_all_required_fields_and_quotes() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 160
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_08_duplicate_source_business_key_rejects [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_08_duplicate_source_business_key_rejects() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 103
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_16_cli_requires_normalized_input_and_issue_output [10 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   64
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_16_cli_requires_normalized_input_and_issue_output() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 184
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_01_approved_source_contract_is_accepted [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_01_approved_source_contract_is_accepted() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 12
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "source") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 26
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "rows") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 26
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "sheet") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 26
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "header") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 26
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(year: "114", semester: "上", periodKey: "00002090C5F2", adjustment: "是", payment: "調低", agreement: "部分完成", expectedAdjustment: "Y", expectedPayment: "l", expectedAgreement: "partially_finished") [2 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(String year, String semester, String periodKey, String adjustment, String payment, String agreement, String expectedAdjustment, String expectedPayment, String expectedAgreement) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 60
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(year: "113", semester: "下", periodKey: "00001F02B421", adjustment: "否", payment: "-", agreement: "-", expectedAdjustment: "N", expectedPayment: "-", expectedAgreement: "-") [< 1 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(String year, String semester, String periodKey, String adjustment, String payment, String agreement, String expectedAdjustment, String expectedPayment, String expectedAgreement) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 60
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(year: "114", semester: "上", periodKey: "00002090C5F2", adjustment: "是", payment: "調高", agreement: "全部完成", expectedAdjustment: "Y", expectedPayment: "h", expectedAgreement: "finished") [< 1 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(String year, String semester, String periodKey, String adjustment, String payment, String agreement, String expectedAdjustment, String expectedPayment, String expectedAgreement) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 60
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(year: "112", semester: "上") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(String year, String semester) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 75
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(year: "114", semester: "下") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(String year, String semester) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 75
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "output") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 44
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "source_rows") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 44
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "mapping") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 44
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "report") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 44
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_09_missing_school_reference_reports_source_row [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_09_missing_school_reference_reports_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 110
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_03_manifest_and_lineage_are_verified [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_03_manifest_and_lineage_are_verified() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 35
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(field: "agreement") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 139
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(field: "payment") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 139
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(field: "adjustment") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 139
+   at InvokeStub_TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_14_old_key_conflict_reports_both_keys [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_14_old_key_conflict_reports_both_keys() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 149
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_11_same_business_values_ignore_existing_active_y [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_11_same_business_values_ignore_existing_active_y() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 125
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_13_missing_existing_row_inserts_active_n [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "inserted"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_13_missing_existing_row_inserts_active_n() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs:line 144
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/evidence/teacher17-gate2-red.trx
+
+Failed!  - Failed:    33, Passed:     0, Skipped:     0, Total:    33, Duration: 55 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

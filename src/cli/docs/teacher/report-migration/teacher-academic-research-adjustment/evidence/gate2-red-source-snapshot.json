@@ -1,0 +1,6 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "9c3c348857af530c25f92d7abd23eae45e3278c190e62eded7049d2b27ed2f27",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherAcademicResearchAdjustmentCommand.cs": "9345feb6779f3b8a1f9a901e5a9fdfc782c487f0749e4fa356936470cc19bb26",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherAcademicResearchAdjustmentContractBoundary.cs": "97dd4afc2c9f764441e99162953419083e3e3d2486c32b1279c65a94f71a1f64",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherAcademicResearchAdjustmentContractTests.cs": "42397453f09bcf0620a53d0bd4f479978b7a54f22b885b52c59fd40e3d6c035e"
+}

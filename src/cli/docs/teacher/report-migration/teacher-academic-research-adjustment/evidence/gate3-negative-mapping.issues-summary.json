@@ -1,0 +1,6 @@
+{
+  "exists": true,
+  "header": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+  "issueLines": 1,
+  "sourceRowIsBlank": true
+}

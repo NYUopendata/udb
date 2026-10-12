@@ -1,0 +1,12 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-build",
+  "--filter",
+  "FullyQualifiedName~TeacherAcademicResearchAdjustment",
+  "--logger",
+  "trx;LogFileName=teacher17-gate2-red.trx",
+  "--results-directory",
+  "src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/evidence"
+]

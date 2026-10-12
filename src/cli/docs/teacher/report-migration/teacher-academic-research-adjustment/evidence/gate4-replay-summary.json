@@ -1,0 +1,748 @@
+{
+  "schema": "teacher17.gate4.replay.v1",
+  "formalWrites": 0,
+  "allowlist": [
+    "IPWEB_TEACHER17_DIFF_20261012",
+    "IPWEB_TEACHER17_FAULT_20261012",
+    "IPWEB_TEACHER17_MAIN_20261012",
+    "IPWEB_TEACHER17_OLDKEY_20261012",
+    "IPWEB_TEACHER17_PARTIAL_20261012",
+    "IPWEB_TEACHER17_YBOOT_20261012"
+  ],
+  "cases": [
+    {
+      "case": "first_import",
+      "before": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0,
+        "identity": {
+          "last_value": null,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "main-first",
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "16f46687802f061b5fbf8e3e312132baf3e71c19f969769190070fcd235a53b8",
+        "csvSha256": "8cac24be863daa6d74c6e1e7ebaf1f9ea6620e64b70ad2a0e5624123e11c212b",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 200,
+          "expanded": 200,
+          "written": 200,
+          "ignored": 0,
+          "rejected": 0
+        },
+        "code": null,
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/main-first.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": {
+        "rowsCompared": 200,
+        "businessCellsCompared": 1400,
+        "schemaColumnsCompared": 12,
+        "activeY": 0,
+        "activeN": 200,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "same_value_repeat",
+      "before": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "main-repeat",
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "01bb7f41040ddb4d0a8622220808f8edb07363f8f9d9300b5bcf300aa2208d24",
+        "csvSha256": "8cac24be863daa6d74c6e1e7ebaf1f9ea6620e64b70ad2a0e5624123e11c212b",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 200,
+          "expanded": 200,
+          "written": 0,
+          "ignored": 200,
+          "rejected": 0
+        },
+        "code": null,
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/main-repeat.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": {
+        "rowsCompared": 200,
+        "businessCellsCompared": 1400,
+        "schemaColumnsCompared": 12,
+        "activeY": 0,
+        "activeN": 200,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "preserve_existing_y",
+      "before": {
+        "database": "IPWEB_TEACHER17_YBOOT_20261012",
+        "count": 200,
+        "rowsSha256": "0023534e25e17520819d44493bebee9d9c656a8c7f6ccf6364b5d122198ae281",
+        "activeY": 200,
+        "activeN": 0,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "yboot",
+        "database": "IPWEB_TEACHER17_YBOOT_20261012",
+        "exit": 0,
+        "stdoutSha256": "01bb7f41040ddb4d0a8622220808f8edb07363f8f9d9300b5bcf300aa2208d24",
+        "csvSha256": "8cac24be863daa6d74c6e1e7ebaf1f9ea6620e64b70ad2a0e5624123e11c212b",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 200,
+          "expanded": 200,
+          "written": 0,
+          "ignored": 200,
+          "rejected": 0
+        },
+        "code": null,
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/yboot.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_YBOOT_20261012",
+        "count": 200,
+        "rowsSha256": "0023534e25e17520819d44493bebee9d9c656a8c7f6ccf6364b5d122198ae281",
+        "activeY": 200,
+        "activeN": 0,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": {
+        "rowsCompared": 200,
+        "businessCellsCompared": 1400,
+        "schemaColumnsCompared": 12,
+        "activeY": 200,
+        "activeN": 0,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "partial_fill",
+      "before": {
+        "database": "IPWEB_TEACHER17_PARTIAL_20261012",
+        "count": 100,
+        "rowsSha256": "dc65fc726015a9571bcf209f06cf5e68ce977b745c4ebf469b8c8a071360730c",
+        "activeY": 100,
+        "activeN": 0,
+        "uniqueBusinessKeys": 100,
+        "identity": {
+          "last_value": 100,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "partial",
+        "database": "IPWEB_TEACHER17_PARTIAL_20261012",
+        "exit": 0,
+        "stdoutSha256": "fe4c3b97d41759bc45a282d0f3a115d0134d96df63ed634311f601175a62eec0",
+        "csvSha256": "8cac24be863daa6d74c6e1e7ebaf1f9ea6620e64b70ad2a0e5624123e11c212b",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 200,
+          "expanded": 200,
+          "written": 100,
+          "ignored": 100,
+          "rejected": 0
+        },
+        "code": null,
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/partial.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_PARTIAL_20261012",
+        "count": 200,
+        "rowsSha256": "5e619ab27b943ccab373cb635cdfd1bab9483ecb3eb4d97738694e30a2a3a23d",
+        "activeY": 100,
+        "activeN": 100,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": {
+        "rowsCompared": 200,
+        "businessCellsCompared": 1400,
+        "schemaColumnsCompared": 12,
+        "activeY": 100,
+        "activeN": 100,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "existing_three_fields_difference",
+      "before": {
+        "database": "IPWEB_TEACHER17_DIFF_20261012",
+        "count": 3,
+        "rowsSha256": "1b5f14b45b383f36e22a01db2b23c76acee3d83beeb5a3a0468a4f3480703422",
+        "activeY": 3,
+        "activeN": 0,
+        "uniqueBusinessKeys": 3,
+        "identity": {
+          "last_value": 3,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "diff",
+        "database": "IPWEB_TEACHER17_DIFF_20261012",
+        "exit": 2,
+        "stdoutSha256": "ecfdaaf1d947a29f6adc0a29f670465bb6663d913ba746fdf0a6b41926ba52c2",
+        "csvSha256": "7f922f5cbaa50521096db46923e8d6ff2f6d0b53561ee9204204bf7e76c072dc",
+        "csvRows": 3,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentValidationFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/diff.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [
+            2,
+            3,
+            4
+          ],
+          "columns": [
+            "支給數額調整情形",
+            "是否調整",
+            "經教師協議同意調整"
+          ],
+          "nonemptyRawValues": 3,
+          "nonemptyConflictKeys": 3,
+          "nonemptyExistingValues": 3
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_DIFF_20261012",
+        "count": 3,
+        "rowsSha256": "1b5f14b45b383f36e22a01db2b23c76acee3d83beeb5a3a0468a4f3480703422",
+        "activeY": 3,
+        "activeN": 0,
+        "uniqueBusinessKeys": 3,
+        "identity": {
+          "last_value": 3,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    },
+    {
+      "case": "old_key_rejected",
+      "before": {
+        "database": "IPWEB_TEACHER17_OLDKEY_20261012",
+        "count": 2,
+        "rowsSha256": "ca1f69387438f7bc1a1eace3fe158d82f2080e6517b9159ff960573ea7344d9d",
+        "activeY": 2,
+        "activeN": 0,
+        "uniqueBusinessKeys": 2,
+        "identity": {
+          "last_value": 2,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "oldkey",
+        "database": "IPWEB_TEACHER17_OLDKEY_20261012",
+        "exit": 2,
+        "stdoutSha256": "a6ae721066434ac9c4cd3e734c1faec5f05e6374327a256d6590b268931f0e0c",
+        "csvSha256": "4846a6e11114733d5544b3a1139bb668ee851c70fe78f2d62f4c8d2ea1d0152c",
+        "csvRows": 2,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentValidationFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/oldkey.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [
+            88,
+            89
+          ],
+          "columns": [
+            "學校代碼"
+          ],
+          "nonemptyRawValues": 2,
+          "nonemptyConflictKeys": 2,
+          "nonemptyExistingValues": 2
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_OLDKEY_20261012",
+        "count": 2,
+        "rowsSha256": "ca1f69387438f7bc1a1eace3fe158d82f2080e6517b9159ff960573ea7344d9d",
+        "activeY": 2,
+        "activeN": 0,
+        "uniqueBusinessKeys": 2,
+        "identity": {
+          "last_value": 2,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    },
+    {
+      "case": "sql_constraint_rollback",
+      "before": {
+        "database": "IPWEB_TEACHER17_FAULT_20261012",
+        "count": 1,
+        "rowsSha256": "730a31e01d98176fe0997aafc0b8c3047934f9b38a3459d5b2074cb764d6943e",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1,
+        "identity": {
+          "last_value": 1,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "sql-fault",
+        "database": "IPWEB_TEACHER17_FAULT_20261012",
+        "exit": 2,
+        "stdoutSha256": "94ff51980850555aa123f56b3989b437248e29153419014efb941cc3d04befc4",
+        "csvSha256": "1b958a329d7d01d7ef7d8629ccf1083eca07f894b3c946be25dfb3da25e69d03",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentImportFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/sql-fault.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [
+            "database"
+          ],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_FAULT_20261012",
+        "count": 1,
+        "rowsSha256": "730a31e01d98176fe0997aafc0b8c3047934f9b38a3459d5b2074cb764d6943e",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1,
+        "identity": {
+          "last_value": 2,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    },
+    {
+      "case": "retry_after_sql_fault",
+      "before": {
+        "database": "IPWEB_TEACHER17_FAULT_20261012",
+        "count": 1,
+        "rowsSha256": "730a31e01d98176fe0997aafc0b8c3047934f9b38a3459d5b2074cb764d6943e",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1,
+        "identity": {
+          "last_value": 2,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "sql-retry",
+        "database": "IPWEB_TEACHER17_FAULT_20261012",
+        "exit": 0,
+        "stdoutSha256": "4dba65bba9a9496f021f40c62aed089da0857ac440af80c45c318105c91f9fb7",
+        "csvSha256": "8cac24be863daa6d74c6e1e7ebaf1f9ea6620e64b70ad2a0e5624123e11c212b",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 200,
+          "expanded": 200,
+          "written": 199,
+          "ignored": 1,
+          "rejected": 0
+        },
+        "code": null,
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/sql-retry.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_FAULT_20261012",
+        "count": 200,
+        "rowsSha256": "4b100f799492cea3d123976752f48d11dd6ee32abaa5ea3b51f9d4330d2612a1",
+        "activeY": 1,
+        "activeN": 199,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 201,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": {
+        "rowsCompared": 200,
+        "businessCellsCompared": 1400,
+        "schemaColumnsCompared": 12,
+        "activeY": 1,
+        "activeN": 199,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "manifest_rejected",
+      "before": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "manifest-bad",
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "d3b374681d2c04d14884f3f6a9644c0e5b4d2814960cdbf3d379d96f0a71162f",
+        "csvSha256": "90bb0650e416e7acaef99b8b007adce5fed4800b424760d25a8e198198177e81",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentImportFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/manifest-bad.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [],
+          "columns": [
+            "manifest"
+          ],
+          "nonemptyRawValues": 0,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    },
+    {
+      "case": "source-duplicate",
+      "before": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "source-duplicate",
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "db23e2e5ba21c24d9aabe3f11f77c9268cb93ff6bf18626806da6a2aa010cf07",
+        "csvSha256": "138fb795283c92261e3eb0edb950818ceaf1bbe86e47d6b19c80c69f599e555b",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentValidationFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/source-duplicate.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [
+            3
+          ],
+          "columns": [
+            "學校代碼"
+          ],
+          "nonemptyRawValues": 1,
+          "nonemptyConflictKeys": 1,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    },
+    {
+      "case": "source-enum",
+      "before": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "source-enum",
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "fa78901b286b3cf1949c483b753f7522adbab4614d6406ad0b990720c898bc57",
+        "csvSha256": "d7ea5a7fb8e59467bba216a8acb108b431cf61ee0ad47fd7ab64059cec89401b",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentValidationFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/source-enum.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [
+            2
+          ],
+          "columns": [
+            "是否調整"
+          ],
+          "nonemptyRawValues": 1,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    },
+    {
+      "case": "missing_reference_still_collects_business_cell",
+      "before": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "run": {
+        "label": "missing-reference-and-enum",
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "9ff6a2278c764298aa2d03fbd576be8e59bbf15a005b50ecf0aa29a13e985691",
+        "csvSha256": "a77c4767501a9e4f3b9b5ff773d4e551c332f099dc4f4a1da557b44173130d7e",
+        "csvRows": 3,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherAcademicResearchAdjustmentValidationFailed",
+        "issueSummary": {
+          "localCsv": "/tmp/udb-teacher17-gate4/missing-reference-and-enum.issues.csv",
+          "fixedSevenColumns": true,
+          "sourceRows": [
+            2,
+            3
+          ],
+          "columns": [
+            "學校代碼",
+            "是否調整"
+          ],
+          "nonemptyRawValues": 3,
+          "nonemptyConflictKeys": 0,
+          "nonemptyExistingValues": 0
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER17_MAIN_20261012",
+        "count": 200,
+        "rowsSha256": "a75ab0dfe58b977a4df95e5436b3e014b4e14df248c73d744abe968d433ab0cc",
+        "activeY": 0,
+        "activeN": 200,
+        "uniqueBusinessKeys": 200,
+        "identity": {
+          "last_value": 200,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "oracle": null
+    }
+  ],
+  "previewOracle": {
+    "sourceRows": 200,
+    "sourceCellsCompared": 1800,
+    "targetFieldsCompared": 1800,
+    "mismatches": 0,
+    "expectedSha256": "b5a113257c81be0ce2bf37d7f3db56c5b8d90743e95fbbdeb3257553f0f7d621"
+  },
+  "pythonFlatOracle": {
+    "sourceRows": 200,
+    "sourceCellsCompared": 1800,
+    "mismatches": 0
+  },
+  "preview": {
+    "label": "preview",
+    "database": "IPWEB_TEACHER17_MAIN_20261012",
+    "exit": 0,
+    "stdoutSha256": "7bcd1d52985551f3081f689a161efdfd73c216f5e8e49da79398baea0ea7c212",
+    "csvSha256": "8cac24be863daa6d74c6e1e7ebaf1f9ea6620e64b70ad2a0e5624123e11c212b",
+    "csvRows": 0,
+    "transactionStatus": "preview",
+    "totals": {
+      "original": 200,
+      "expanded": 200,
+      "written": 0,
+      "ignored": 0,
+      "rejected": 0
+    },
+    "code": null,
+    "issueSummary": {
+      "localCsv": "/tmp/udb-teacher17-gate4/preview.issues.csv",
+      "fixedSevenColumns": true,
+      "sourceRows": [],
+      "columns": [],
+      "nonemptyRawValues": 0,
+      "nonemptyConflictKeys": 0,
+      "nonemptyExistingValues": 0
+    }
+  }
+}

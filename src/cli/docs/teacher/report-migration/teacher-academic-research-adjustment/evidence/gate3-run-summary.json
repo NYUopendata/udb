@@ -1,0 +1,58 @@
+{
+  "solutionBuildExit": 0,
+  "solutionBuildZeroWarnings": false,
+  "solutionBuildZeroErrors": true,
+  "tests": {
+    "gate3-targeted": {
+      "exit": 0,
+      "total": 49,
+      "passed": 49,
+      "failed": 0,
+      "sha256": "b11eb781a7438ac37ea22684930b0e5628a918705c326258a46d41dc3c900299"
+    },
+    "gate3-full-unit": {
+      "exit": 0,
+      "total": 1710,
+      "passed": 1710,
+      "failed": 0,
+      "sha256": "25b8e77912af055dc2cf65a8881f199c486a1f927248fbb26dd384d4cc4dbbf0"
+    },
+    "gate3-architecture": {
+      "exit": 0,
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "sha256": "131ca8f137cf1cb87c31e04ad50cbbb0d6026b1858f8aa4eb6ef6942a97a90a5"
+    }
+  },
+  "previewExit": 0,
+  "previewLocalFile": "/tmp/udb-teacher17-gate3-preview.json",
+  "previewSha256": "7bcd1d52985551f3081f689a161efdfd73c216f5e8e49da79398baea0ea7c212",
+  "previewOracle": {
+    "sourceRows": 200,
+    "comparedOriginalCells": 1800,
+    "comparedTargetFields": 1800,
+    "mismatches": 0,
+    "periods": {
+      "113下": 100,
+      "114上": 100
+    },
+    "partialFinished": 1
+  },
+  "negativeMappingExit": 2,
+  "negativeMappingIssues": {
+    "exists": true,
+    "header": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+    "issueLines": 1,
+    "sourceRowIsBlank": true
+  },
+  "formalDatabaseWrites": 0,
+  "solutionBuildWarningCount": 51,
+  "pathNegatives": {
+    "cases": 6,
+    "validation": "pass",
+    "exit2Csv": 5,
+    "usage64": 1,
+    "evidence": "gate3-path-negatives-summary.json"
+  }
+}

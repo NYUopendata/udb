@@ -1,0 +1,26 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "dotnet",
+    "run",
+    "-c",
+    "Release",
+    "--no-build",
+    "--project",
+    "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+    "--",
+    "teacher-academic-research-adjustment",
+    "import",
+    "--file",
+    "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.normalized.xlsx",
+    "--manifest",
+    "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+    "--config",
+    "/tmp/udb-teacher17-gate3-wrong-mapping.json",
+    "--target",
+    "json",
+    "--error-output",
+    "/tmp/udb-teacher17-gate3-negative-issues.csv"
+  ],
+  "connection": "HEIP_Conn SELECT-only; no formal writes"
+}

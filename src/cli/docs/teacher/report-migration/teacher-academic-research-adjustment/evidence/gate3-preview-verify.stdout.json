@@ -1,0 +1,11 @@
+{
+  "sourceRows": 200,
+  "comparedOriginalCells": 1800,
+  "comparedTargetFields": 1800,
+  "mismatches": 0,
+  "periods": {
+    "113下": 100,
+    "114上": 100
+  },
+  "partialFinished": 1
+}

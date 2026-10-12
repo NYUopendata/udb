@@ -1,0 +1,10 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "python3",
+    "src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/oracle/verify_gate2_original.py",
+    "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.normalized.xlsx",
+    "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+    "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.validation-report.json"
+  ]
+}
