@@ -1,0 +1,14 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-build",
+  "--filter",
+  "FullyQualifiedName~TeacherBasicTeachHoursContractTests",
+  "--logger",
+  "trx;LogFileName=teacher19-gate2-red-v2.trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/evidence",
+  "-v",
+  "normal"
+]

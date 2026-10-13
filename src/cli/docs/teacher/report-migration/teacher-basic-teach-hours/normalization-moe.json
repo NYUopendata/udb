@@ -1,0 +1,28 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-basic-teach-hours-114-moe",
+      "fileNamePattern": "^教19\\.專任教師基本授課時數-以「校」統計\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "教19 專任教師基本授課時數 raw",
+        "legacyForm": "FrmRegularTeacherTeachingHours",
+        "table": "sird_regular_teacher_teaching_hours",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-basic-teach-hours-114-moe",
+        "reportName": "teacher-basic-teach-hours-raw"
+      },
+      "sourceHeaders": [["學年度", "學期", "學校代碼", "學校名稱", "教授", "副教授", "助理教授", "講師"]],
+      "headers": ["學年度", "學期", "學校代碼", "學校名稱", "教授", "副教授", "助理教授", "講師"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

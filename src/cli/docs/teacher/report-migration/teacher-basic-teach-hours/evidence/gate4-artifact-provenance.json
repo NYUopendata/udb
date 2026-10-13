@@ -1,0 +1,529 @@
+{
+  "schema": "teacher19.gate4.provenance.v1",
+  "capturedUtc": "2026-10-13T01:21:38.468167+00:00",
+  "formalWrites": 0,
+  "credentialsStored": false,
+  "localRawLogRoot": "/tmp/udb-teacher19-gate4",
+  "localCliRunCountVerified": 13,
+  "localCliRunChecks": [
+    {
+      "label": "oracle-tvedb",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json",
+        "--target",
+        "json",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/oracle-tvedb.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "oracle-moe",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "json",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/oracle-moe.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "main-tvedb-first",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-tvedb-first.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "main-moe-first",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-moe-first.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "main-tvedb-repeat",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-tvedb-repeat.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "main-moe-repeat",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-moe-repeat.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "partial-complete-group-fill",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/partial-complete-group-fill.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "existing-value-difference",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/existing-value-difference.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "incomplete-current-key-group",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/incomplete-current-key-group.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "old-0007-different-value",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/old-0007-different-value.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "old-and-current-0007-both-exist",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/old-and-current-0007-both-exist.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "sql-constraint-rollback",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/sql-constraint-rollback.issues.csv"
+      ],
+      "localLogsMatch": true
+    },
+    {
+      "label": "retry-after-sql-fault",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/retry-after-sql-fault.issues.csv"
+      ],
+      "localLogsMatch": true
+    }
+  ],
+  "bootstrapReceipts": [
+    {
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "receipt": "evidence/gate4-bootstrap-main.json",
+      "sha256": "01f77b215e73d01bcd5a1a612ff14d2a3f3e978905738756bc0ab3637aa6d062",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    },
+    {
+      "database": "IPWEB_TEACHER19_PARTIAL_20261013",
+      "receipt": "evidence/gate4-bootstrap-partial.json",
+      "sha256": "23db6372bca8c1e763904f3c0e21e6b03b30276bfbea56e5ab8466e48c5f1713",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    },
+    {
+      "database": "IPWEB_TEACHER19_DIFF_20261013",
+      "receipt": "evidence/gate4-bootstrap-diff.json",
+      "sha256": "29581578ed9439e41ab284df34787f40af07469a18467fbaed374bb5c8937541",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    },
+    {
+      "database": "IPWEB_TEACHER19_OLDKEY_20261013",
+      "receipt": "evidence/gate4-bootstrap-oldkey.json",
+      "sha256": "a949ebc7e29e5ea0f72dc33b4b3c1e88e851eccac02f8f63571e3fd869ac4c47",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    },
+    {
+      "database": "IPWEB_TEACHER19_INCOMPLETE_20261013",
+      "receipt": "evidence/gate4-bootstrap-incomplete.json",
+      "sha256": "377894dd0df7ed4d556ecfab473396ae8709142639287788d2d2d1684a81292e",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    },
+    {
+      "database": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+      "receipt": "evidence/gate4-bootstrap-doublekey.json",
+      "sha256": "5cd248a77ad3f6ee2c5b03b1ce2766685156b1465252a4f531bec978d253a76d",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    },
+    {
+      "database": "IPWEB_TEACHER19_FAULT_20261013",
+      "receipt": "evidence/gate4-bootstrap-fault.json",
+      "sha256": "1d67b7d90fc533f57d31ff35976f66e804fd78b0ab9a676fe60bc3b409c8f435",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982"
+    }
+  ],
+  "sqlOracleV2": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 oracle/verify_gate4_sql.py > evidence/gate4-main-sql-oracle-v2.json",
+    "scriptSha256": "b7b4c24534e27633ba2db6551eb4b4035e08f136dfd247cff32f8d0bcc068041",
+    "outputSha256": "bcd65e68bcc936ac65a673a27fe8c6b7b91eea385f2df4793b180a8a22fa8efd",
+    "rows": 1184,
+    "fieldsPerRow": 8,
+    "fieldsCompared": 9472
+  },
+  "artifacts": [
+    {
+      "artifact": "evidence/gate4-bootstrap-diff.json",
+      "sha256": "29581578ed9439e41ab284df34787f40af07469a18467fbaed374bb5c8937541",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_DIFF_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-bootstrap-doublekey.json",
+      "sha256": "5cd248a77ad3f6ee2c5b03b1ce2766685156b1465252a4f531bec978d253a76d",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_DOUBLEKEY_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-bootstrap-fault.json",
+      "sha256": "1d67b7d90fc533f57d31ff35976f66e804fd78b0ab9a676fe60bc3b409c8f435",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_FAULT_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-bootstrap-incomplete.json",
+      "sha256": "377894dd0df7ed4d556ecfab473396ae8709142639287788d2d2d1684a81292e",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_INCOMPLETE_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-bootstrap-main.json",
+      "sha256": "01f77b215e73d01bcd5a1a612ff14d2a3f3e978905738756bc0ab3637aa6d062",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_MAIN_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-bootstrap-oldkey.json",
+      "sha256": "a949ebc7e29e5ea0f72dc33b4b3c1e88e851eccac02f8f63571e3fd869ac4c47",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_OLDKEY_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-bootstrap-partial.json",
+      "sha256": "23db6372bca8c1e763904f3c0e21e6b03b30276bfbea56e5ab8466e48c5f1713",
+      "originCommand": "bootstrap_gate4.bootstrap(\"IPWEB_TEACHER19_PARTIAL_20261013\") via Python; MAIN invoked as python3 oracle/bootstrap_gate4.py <database>; remaining six invoked in one inline Python loop",
+      "sourceScript": "bootstrap_gate4.py",
+      "sourceScriptSha256": "ab94103328af4d0358c5dcd6d3a0433bdb14c06d4ad265c2b6f12f604ef8d982",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-cases.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "originCommand": "exit status captured from replay_gate4_cases.py invocation",
+      "sourceScript": "replay_gate4_cases.py",
+      "sourceScriptSha256": "6a76597fe7c3f56f827c05531628588c399bded81cc2fe77fa3cb1ba3c70a6a0",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-cases.json",
+      "sha256": "97d6d4a1f7e56c2db3e9c28a8dda8d84cb46f4835cf52191d876aec87006bd70",
+      "originCommand": "python3 oracle/replay_gate4_cases.py > /tmp/udb-teacher19-gate4-cases.stdout.txt",
+      "sourceScript": "replay_gate4_cases.py",
+      "sourceScriptSha256": "6a76597fe7c3f56f827c05531628588c399bded81cc2fe77fa3cb1ba3c70a6a0",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-environment-schema-v2.json",
+      "sha256": "24a60fd4bfdae62769e75d642e57fd343a31c5239dd326ce042d520b7116b92c",
+      "originCommand": "PYTHONDONTWRITEBYTECODE=1 python3 oracle/verify_gate4_environment.py > evidence/gate4-environment-schema-v2.json",
+      "sourceScript": "verify_gate4_environment.py",
+      "sourceScriptSha256": "7c885f3a00f934f194798e0b63f73f016f70b06bce941fdbca1b020849c2085a",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-environment.json",
+      "sha256": "f8aa9e8d439e03773563e533d7583f23b252e36980ad02bc7f0b61920ffa99cb",
+      "originCommand": "ad hoc inline Python SELECT, preserved as historical; replaced by reproducible environment-schema-v2",
+      "sourceScript": null,
+      "sourceScriptSha256": null,
+      "classification": "superseded_history"
+    },
+    {
+      "artifact": "evidence/gate4-main-import-commands.json",
+      "sha256": "4225b9ca6989beba0aeb3b60edebe9d668ae7d254a414a427cd0d9007d3127e1",
+      "originCommand": "inline Python summarizer over original main-tvedb-first/main-moe-first CLI logs; each exact CLI argv in receipt",
+      "sourceScript": "verify_gate4_oracle.py",
+      "sourceScriptSha256": "b47f4c80533b7c8ba63a732f59c31983418c91761eb80d5cfb0b6e9b4fa53105",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-main-sql-oracle-9472-prereview.json",
+      "sha256": "bcd65e68bcc936ac65a673a27fe8c6b7b91eea385f2df4793b180a8a22fa8efd",
+      "originCommand": "cp evidence/gate4-main-sql-oracle.json evidence/gate4-main-sql-oracle-9472-prereview.json",
+      "sourceScript": "verify_gate4_sql.py",
+      "sourceScriptSha256": "b7b4c24534e27633ba2db6551eb4b4035e08f136dfd247cff32f8d0bcc068041",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-main-sql-oracle-v1-reconstructed.json",
+      "sha256": "abbca20f3677f03a0dbcf58e1eee2eb188df2ca274ed4dc49bbb84a1a0434bd8",
+      "originCommand": "derived by replacing 9472 with 4736 in prereview JSON; reconstruction, not original file",
+      "sourceScript": null,
+      "sourceScriptSha256": null,
+      "classification": "reconstructed_history"
+    },
+    {
+      "artifact": "evidence/gate4-main-sql-oracle-v2.json",
+      "sha256": "bcd65e68bcc936ac65a673a27fe8c6b7b91eea385f2df4793b180a8a22fa8efd",
+      "originCommand": "PYTHONDONTWRITEBYTECODE=1 python3 oracle/verify_gate4_sql.py > evidence/gate4-main-sql-oracle-v2.json",
+      "sourceScript": "verify_gate4_sql.py",
+      "sourceScriptSha256": "b7b4c24534e27633ba2db6551eb4b4035e08f136dfd247cff32f8d0bcc068041",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-main-sql-oracle.json",
+      "sha256": "bcd65e68bcc936ac65a673a27fe8c6b7b91eea385f2df4793b180a8a22fa8efd",
+      "originCommand": "python3 oracle/verify_gate4_sql.py > evidence/gate4-main-sql-oracle.json (overwritten historical path; now 9472)",
+      "sourceScript": null,
+      "sourceScriptSha256": null,
+      "classification": "superseded_history"
+    },
+    {
+      "artifact": "evidence/gate4-original-flat-json-oracle.json",
+      "sha256": "1ed0c0f5f28d668b95014a8a2a9785f1070426b05c7a3a49f6d9062869724275",
+      "originCommand": "python3 oracle/verify_gate4_oracle.py > evidence/gate4-original-flat-json-oracle.json",
+      "sourceScript": "verify_gate4_oracle.py",
+      "sourceScriptSha256": "b47f4c80533b7c8ba63a732f59c31983418c91761eb80d5cfb0b6e9b4fa53105",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-scenario-postconditions.json",
+      "sha256": "40016195c74d2f4e3b43cb605cb1b0dd92bbfe7070d96012eb50e3e07f32ccf9",
+      "originCommand": "python3 oracle/verify_gate4_scenarios.py > evidence/gate4-scenario-postconditions.json",
+      "sourceScript": "verify_gate4_scenarios.py",
+      "sourceScriptSha256": "dc3fdfd9e6f123edaab84b6e1796ca4dd341ab76de956590d810981bcc9bc1b3",
+      "classification": "current_or_original_receipt"
+    },
+    {
+      "artifact": "evidence/gate4-schema-parity.json",
+      "sha256": "a39445544994a0ae52d8311d95549e5f5a26db674b9de31edfd1428143768ed3",
+      "originCommand": "ad hoc inline Python SELECT, preserved as historical; replaced by reproducible environment-schema-v2",
+      "sourceScript": null,
+      "sourceScriptSha256": null,
+      "classification": "superseded_history"
+    }
+  ],
+  "allLocalLogHashesMatch": true
+}

@@ -1,0 +1,616 @@
+{
+  "schema": "teacher19.gate4.cases.v1",
+  "formalWrites": 0,
+  "allowlist": [
+    "IPWEB_TEACHER19_DIFF_20261013",
+    "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+    "IPWEB_TEACHER19_FAULT_20261013",
+    "IPWEB_TEACHER19_INCOMPLETE_20261013",
+    "IPWEB_TEACHER19_MAIN_20261013",
+    "IPWEB_TEACHER19_OLDKEY_20261013",
+    "IPWEB_TEACHER19_PARTIAL_20261013"
+  ],
+  "cases": [
+    {
+      "label": "main-tvedb-repeat",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-tvedb-repeat.issues.csv"
+      ],
+      "exit": 0,
+      "stdoutSha256": "4b7adf251f2d6e077020efb78ffdb05d012c6411d9cc7ea54e0523d5ca16e6e4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "6d7d950709f6653f23a568803d209fccdeafd91aff618d8008c0ec78c2598766",
+      "transactionStatus": "committed",
+      "code": null,
+      "message": null,
+      "totals": {
+        "original": 147,
+        "expanded": 588,
+        "written": 0,
+        "ignored": 588,
+        "rejected": 0
+      },
+      "issueCount": 0,
+      "issueColumns": [],
+      "issueOriginalCellsValidated": 0,
+      "before": {
+        "database": "IPWEB_TEACHER19_MAIN_20261013",
+        "rows": 1184,
+        "rowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b",
+        "activeY": 1176,
+        "activeN": 8,
+        "uniqueBusinessKeys": 1184,
+        "identity": {
+          "last_value": 8128,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_MAIN_20261013",
+        "rows": 1184,
+        "rowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b",
+        "activeY": 1176,
+        "activeN": 8,
+        "uniqueBusinessKeys": 1184,
+        "identity": {
+          "last_value": 8128,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "main-moe-repeat",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-moe-repeat.issues.csv"
+      ],
+      "exit": 0,
+      "stdoutSha256": "2d7279efe4027c84a19df6ffd1935015630c0f46606bb9cc4d9ff09d45c5b5ef",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "6d7d950709f6653f23a568803d209fccdeafd91aff618d8008c0ec78c2598766",
+      "transactionStatus": "committed",
+      "code": null,
+      "message": null,
+      "totals": {
+        "original": 149,
+        "expanded": 596,
+        "written": 0,
+        "ignored": 596,
+        "rejected": 0
+      },
+      "issueCount": 0,
+      "issueColumns": [],
+      "issueOriginalCellsValidated": 0,
+      "before": {
+        "database": "IPWEB_TEACHER19_MAIN_20261013",
+        "rows": 1184,
+        "rowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b",
+        "activeY": 1176,
+        "activeN": 8,
+        "uniqueBusinessKeys": 1184,
+        "identity": {
+          "last_value": 8128,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_MAIN_20261013",
+        "rows": 1184,
+        "rowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b",
+        "activeY": 1176,
+        "activeN": 8,
+        "uniqueBusinessKeys": 1184,
+        "identity": {
+          "last_value": 8128,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "partial-complete-group-fill",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_PARTIAL_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/partial-complete-group-fill.issues.csv"
+      ],
+      "exit": 0,
+      "stdoutSha256": "091e50bf7381b0263ed10e4e14757db4734b5eac45b4e26f6b987629326ba99c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "6d7d950709f6653f23a568803d209fccdeafd91aff618d8008c0ec78c2598766",
+      "transactionStatus": "committed",
+      "code": null,
+      "message": null,
+      "totals": {
+        "original": 149,
+        "expanded": 596,
+        "written": 8,
+        "ignored": 588,
+        "rejected": 0
+      },
+      "issueCount": 0,
+      "issueColumns": [],
+      "issueOriginalCellsValidated": 0,
+      "before": {
+        "database": "IPWEB_TEACHER19_PARTIAL_20261013",
+        "rows": 1172,
+        "rowsSha256": "664cfc5001d0cd583bfe992262af3b92e08bbff918c80777a82856c2ae7aaed6",
+        "activeY": 1172,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1172,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_PARTIAL_20261013",
+        "rows": 1180,
+        "rowsSha256": "240c93a0b38268a1a05a285d1d1bd5c1187ecd2242875c57ae4ed527866da892",
+        "activeY": 1172,
+        "activeN": 8,
+        "uniqueBusinessKeys": 1180,
+        "identity": {
+          "last_value": 8128,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": false
+    },
+    {
+      "label": "existing-value-difference",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_DIFF_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/existing-value-difference.issues.csv"
+      ],
+      "exit": 2,
+      "stdoutSha256": "c9f45417638977d412870db2c45c4b3edfb9514e7f097ff992283a34a0d569f8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "56fb2ed1f76793819bb70beb721ad7c217056f1b396a9300b3dafbe0fe0269a6",
+      "transactionStatus": null,
+      "code": "TeacherBasicTeachHoursValidationFailed",
+      "message": "教19驗證失敗，共 4 個問題：原列 2 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 2 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 2 hours：既存職級不完整、異值或校碼舊鍵歧義",
+      "totals": null,
+      "issueCount": 4,
+      "issueColumns": [
+        "hours"
+      ],
+      "issueOriginalCellsValidated": 4,
+      "before": {
+        "database": "IPWEB_TEACHER19_DIFF_20261013",
+        "rows": 1176,
+        "rowsSha256": "aeeb62ea1ea740b0aa57700b43c667f1130fddff488aa4968d1e02a0da76251d",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_DIFF_20261013",
+        "rows": 1176,
+        "rowsSha256": "aeeb62ea1ea740b0aa57700b43c667f1130fddff488aa4968d1e02a0da76251d",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "incomplete-current-key-group",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_INCOMPLETE_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/incomplete-current-key-group.issues.csv"
+      ],
+      "exit": 2,
+      "stdoutSha256": "0515a7c9ea493193f1f8f9b45882e338ac05cc0e35d5fd9b8303050c14a973ab",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "7ec40b460014b70e66f98795cf7a21623d01da92bbed65c580f7e677809a9711",
+      "transactionStatus": null,
+      "code": "TeacherBasicTeachHoursValidationFailed",
+      "message": "教19驗證失敗，共 4 個問題：原列 2 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 2 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 2 hours：既存職級不完整、異值或校碼舊鍵歧義",
+      "totals": null,
+      "issueCount": 4,
+      "issueColumns": [
+        "hours"
+      ],
+      "issueOriginalCellsValidated": 4,
+      "before": {
+        "database": "IPWEB_TEACHER19_INCOMPLETE_20261013",
+        "rows": 1175,
+        "rowsSha256": "06e66d5be03a8b7b55fa330b818c13272253700907fa8d6f0603f3af9063365a",
+        "activeY": 1175,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1175,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_INCOMPLETE_20261013",
+        "rows": 1175,
+        "rowsSha256": "06e66d5be03a8b7b55fa330b818c13272253700907fa8d6f0603f3af9063365a",
+        "activeY": 1175,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1175,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "old-0007-different-value",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_OLDKEY_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/old-0007-different-value.issues.csv"
+      ],
+      "exit": 2,
+      "stdoutSha256": "3b776f1b52056851d981d4fc08148f2ad13732215ba69be3c6bf8895228225a2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "bf2fdd4f6e2ced516b2ae408bd0b1352d54dfdd5a7059c92db3f4b2e79d0cfcf",
+      "transactionStatus": null,
+      "code": "TeacherBasicTeachHoursValidationFailed",
+      "message": "教19驗證失敗，共 4 個問題：原列 8 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 8 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 8 hours：既存職級不完整、異值或校碼舊鍵歧義",
+      "totals": null,
+      "issueCount": 4,
+      "issueColumns": [
+        "hours"
+      ],
+      "issueOriginalCellsValidated": 4,
+      "before": {
+        "database": "IPWEB_TEACHER19_OLDKEY_20261013",
+        "rows": 1176,
+        "rowsSha256": "5667cf2cded45d0778a219b666417ff842444d705dea40e840027234519f9700",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_OLDKEY_20261013",
+        "rows": 1176,
+        "rowsSha256": "5667cf2cded45d0778a219b666417ff842444d705dea40e840027234519f9700",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "old-and-current-0007-both-exist",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/old-and-current-0007-both-exist.issues.csv"
+      ],
+      "exit": 2,
+      "stdoutSha256": "b8a25af9f6ef463db682e908018c303451c8423ab783ec0ffcf1e7adfd768fd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "ff40a43c37ecc4c6ba9b9b74d038d30a4641f95a4fc536c8e99026b73d39ea61",
+      "transactionStatus": null,
+      "code": "TeacherBasicTeachHoursValidationFailed",
+      "message": "教19驗證失敗，共 4 個問題：原列 8 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 8 hours：既存職級不完整、異值或校碼舊鍵歧義；原列 8 hours：既存職級不完整、異值或校碼舊鍵歧義",
+      "totals": null,
+      "issueCount": 4,
+      "issueColumns": [
+        "hours"
+      ],
+      "issueOriginalCellsValidated": 4,
+      "before": {
+        "database": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+        "rows": 1180,
+        "rowsSha256": "549776a315714596a5b24da019aaf19a8380c040fa1893d8cbde589e045224ce",
+        "activeY": 1180,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1180,
+        "identity": {
+          "last_value": 8124,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+        "rows": 1180,
+        "rowsSha256": "549776a315714596a5b24da019aaf19a8380c040fa1893d8cbde589e045224ce",
+        "activeY": 1180,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1180,
+        "identity": {
+          "last_value": 8124,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "sql-constraint-rollback",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_FAULT_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/sql-constraint-rollback.issues.csv"
+      ],
+      "exit": 2,
+      "stdoutSha256": "f464b67a2366d3361364e7b6d89813221667e2674da71910e7958213ef84a4d3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "e74dbf2da363c1a455a5a2e5314f1a7420bc1240046afa26511bb59e712d67d8",
+      "transactionStatus": null,
+      "code": "TeacherBasicTeachHoursImportFailed",
+      "message": "The INSERT statement conflicted with the CHECK constraint \"CK_T19_FAULT\". The conflict occurred in database \"IPWEB_TEACHER19_FAULT_20261013\", table \"dbo.sird_regular_teacher_teaching_hours\".\nThe statement has been terminated.",
+      "totals": null,
+      "issueCount": 1,
+      "issueColumns": [
+        "database"
+      ],
+      "issueOriginalCellsValidated": 0,
+      "before": {
+        "database": "IPWEB_TEACHER19_FAULT_20261013",
+        "rows": 1176,
+        "rowsSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8120,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_FAULT_20261013",
+        "rows": 1176,
+        "rowsSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8124,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": true
+    },
+    {
+      "label": "retry-after-sql-fault",
+      "target": "mssql",
+      "database": "IPWEB_TEACHER19_FAULT_20261013",
+      "command": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/retry-after-sql-fault.issues.csv"
+      ],
+      "exit": 0,
+      "stdoutSha256": "0bf7609f639ee42a869cc1808617deca9031447c1f7090b15a137fb3e9d00464",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvSha256": "6d7d950709f6653f23a568803d209fccdeafd91aff618d8008c0ec78c2598766",
+      "transactionStatus": "committed",
+      "code": null,
+      "message": null,
+      "totals": {
+        "original": 149,
+        "expanded": 596,
+        "written": 4,
+        "ignored": 592,
+        "rejected": 0
+      },
+      "issueCount": 0,
+      "issueColumns": [],
+      "issueOriginalCellsValidated": 0,
+      "before": {
+        "database": "IPWEB_TEACHER19_FAULT_20261013",
+        "rows": 1176,
+        "rowsSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+        "activeY": 1176,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1176,
+        "identity": {
+          "last_value": 8124,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "after": {
+        "database": "IPWEB_TEACHER19_FAULT_20261013",
+        "rows": 1180,
+        "rowsSha256": "d6ecea8ee5b8dd683083d628e58fa670512e588f8cb97041c35aa881b4b27f60",
+        "activeY": 1176,
+        "activeN": 4,
+        "uniqueBusinessKeys": 1180,
+        "identity": {
+          "last_value": 8128,
+          "seed_value": 1,
+          "increment_value": 1
+        }
+      },
+      "rowSnapshotUnchanged": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "teacher19.gate4.schema-parity.v1",
+  "formalCatalog": "HEIP_114_PRODUCTION",
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "databases": {
+    "MAIN": {
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    },
+    "PARTIAL": {
+      "database": "IPWEB_TEACHER19_PARTIAL_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    },
+    "DIFF": {
+      "database": "IPWEB_TEACHER19_DIFF_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    },
+    "OLDKEY": {
+      "database": "IPWEB_TEACHER19_OLDKEY_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    },
+    "INCOMPLETE": {
+      "database": "IPWEB_TEACHER19_INCOMPLETE_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    },
+    "DOUBLEKEY": {
+      "database": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    },
+    "FAULT": {
+      "database": "IPWEB_TEACHER19_FAULT_20261013",
+      "targetColumns": 11,
+      "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+      "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+      "matchesFormal": true
+    }
+  }
+}

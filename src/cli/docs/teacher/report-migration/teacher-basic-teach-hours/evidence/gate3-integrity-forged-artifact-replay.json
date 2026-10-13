@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "source": "tvedb",
+      "changedCell": {
+        "row": 2,
+        "column": 7,
+        "before": "8",
+        "after": "8.5"
+      },
+      "forgedDataChecksum": "88ee53c1b310e6cdff318ca1253d0e475186f4d5f0165e20bb6eb21f286c805c",
+      "flatSha256": "01b24a3574dde472870251664f43ba6bc6890e92995b052b8d964abee3271731",
+      "manifestSha256": "b5d7cfa106e236c3a775c0a2cfc667d14d769462d3b09643ebc7923316871f35",
+      "reportSha256": "582c6dcc13e383ae3c635c65d78eeb2100c3d957b511fcb91d8a92a2bdb7a74f",
+      "exit": 2,
+      "code": "TeacherBasicTeachHoursImportFailed",
+      "message": "教19平面資料格與核定原件 checksum 不符。",
+      "passed": true
+    },
+    {
+      "source": "moe",
+      "changedCell": {
+        "row": 2,
+        "column": 5,
+        "before": "6",
+        "after": "6.5"
+      },
+      "forgedDataChecksum": "691aa8fc0713db1497759ba95e39adf04666a8663eecf076ab73ba5c50dd2084",
+      "flatSha256": "61b4bcf5ffa74ae1e51b41ed52294efb96673253c76ab7be4ddefc617d3af628",
+      "manifestSha256": "58c3aebbc77da0ac6b9e000f129671f97a75019877a36d2dc131f25d34e3bee8",
+      "reportSha256": "47480a3af2b498b12fa850eeb482359ce13da52c8bc3a2ce45c1a1dbd3aaa64f",
+      "exit": 2,
+      "code": "TeacherBasicTeachHoursImportFailed",
+      "message": "教19平面資料格與核定原件 checksum 不符。",
+      "passed": true
+    }
+  ],
+  "success": true
+}

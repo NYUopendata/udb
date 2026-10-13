@@ -1,0 +1,10 @@
+[
+  "python3",
+  "/home/cys/core/projects/udb-teacher/src/cli/tools/excel/normalize_excel.py",
+  "--source",
+  "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)教19~教21(技職悅音)-回填.xlsx",
+  "--config",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json",
+  "--out",
+  "/tmp/udb-teacher19-gate2/tvedb"
+]

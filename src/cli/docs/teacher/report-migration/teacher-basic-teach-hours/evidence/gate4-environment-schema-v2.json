@@ -1,0 +1,81 @@
+{
+  "schema": "teacher19.gate4.environment-parity.v2",
+  "capturedUtc": "2026-10-13T01:20:37.429585+00:00",
+  "formal": {
+    "catalog": "HEIP_114_PRODUCTION",
+    "access": "SELECT only",
+    "serverVersion": "Microsoft SQL Server 2019 (RTM-CU32-GDR) (KB5068404) - 15.0.4455.2 (X64) ",
+    "targetColumnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+    "periodRows": 2,
+    "relatedSchoolReferences": 151,
+    "existingRows": 1176,
+    "existingSnapshotSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+    "sourceSchoolCodes": 149
+  },
+  "isolated": {
+    "endpoint": "127.0.0.1:14352",
+    "container": "udb-acceptance-teacher12-20261012",
+    "containerId": "6ffca218de50",
+    "imageId": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "databases": {
+      "MAIN": {
+        "catalog": "IPWEB_TEACHER19_MAIN_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      },
+      "PARTIAL": {
+        "catalog": "IPWEB_TEACHER19_PARTIAL_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      },
+      "DIFF": {
+        "catalog": "IPWEB_TEACHER19_DIFF_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      },
+      "OLDKEY": {
+        "catalog": "IPWEB_TEACHER19_OLDKEY_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      },
+      "INCOMPLETE": {
+        "catalog": "IPWEB_TEACHER19_INCOMPLETE_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      },
+      "DOUBLEKEY": {
+        "catalog": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      },
+      "FAULT": {
+        "catalog": "IPWEB_TEACHER19_FAULT_20261013",
+        "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+        "targetColumns": 11,
+        "columnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+        "indexKeyMetadataSha256": "96a17ad6714290f518ad46ae96a10784e98c814d9caf475bfb988e2b91ab3018",
+        "matchesFormal": true
+      }
+    }
+  },
+  "credentialsStored": false,
+  "formalWrites": 0
+}

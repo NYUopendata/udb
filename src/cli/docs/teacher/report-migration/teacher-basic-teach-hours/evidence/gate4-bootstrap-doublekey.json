@@ -1,0 +1,30 @@
+{
+  "schema": "teacher19.gate4.bootstrap.v1",
+  "capturedUtc": "2026-10-13T01:17:10.028486+00:00",
+  "database": "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+  "endpoint": "127.0.0.1:14352",
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "targetColumns": 11,
+  "targetColumnMetadataSha256": "63dd4ac1120bbaafe6e18adf43d9062c668fbbf167fff0470f9b84cc0871c77d",
+  "targetUniqueColumns": [
+    "serial_number",
+    "period_key",
+    "data_source",
+    "university_key",
+    "class"
+  ],
+  "targetIndexMetadataSha256": "1ac261cb5cb445d04897c16d334b6ed65dc8b10e43bf80837148678ded0722a5",
+  "periodRows": 2,
+  "periodSha256": "2e9d97f10d86cd247200e193e3d6201c1e3096e3be68c25a47795713aa4eb8b8",
+  "schoolReferenceRows": 151,
+  "schoolReferenceSha256": "0ef757e883db55ff1fc34aaa5a9d560bc92b6e10cba763e4e1cb4d008e776bc3",
+  "sourceSchoolCodes": 149,
+  "existingRows": 1176,
+  "existingSnapshotSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+  "existingActiveY": 1176,
+  "existingIdentityMinMax": [
+    6945,
+    8120
+  ]
+}
