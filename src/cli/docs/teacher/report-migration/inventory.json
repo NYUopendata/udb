@@ -1963,9 +1963,9 @@
       "title_zh": "教18.私立學校積欠教師薪資情形-以「校」統計",
       "identity_status": "provisional",
       "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "status": "RAW_114_ISOLATED_PASS_COMMITTED_LOCAL",
+      "implementation_status": "CLI_DONE_114_RAW_LOCAL",
+      "acceptance_status": "114_RAW_ISOLATED_SQL_PASS_FORMAL_NOT_RUN",
       "profiles": [
         "profile-e77c9304379d8bd2"
       ],
@@ -2006,7 +2006,20 @@
           "sheet": "工作表1",
           "flags": ""
         }
-      ]
+      ],
+      "contract_ref": "teacher-private-university-back-pay/contract-candidate.md",
+      "acceptance_ref": "teacher-private-university-back-pay/gate4-isolated-acceptance.md",
+      "handoff_ref": "teacher-private-university-back-pay/handoff.md",
+      "approved_scope": {
+        "source_batch": "11410",
+        "academic_year": 114,
+        "target": "dbo.sird_private_university_back_pay raw",
+        "source_policy": "教育部人事室獨立平面檔核定；1141208 公告僅版本對照；112／113 年來源另案",
+        "physical_rows": 100,
+        "candidate_raw_rows": 100,
+        "source_sha256": "0a38f364ac6e83b8f8113654a192d4a4c5786fa7ddb073c12670db21349a4203"
+      },
+      "implementation_commit": "4c27444cff230374ca366412279a0299db27ed8e"
     },
     {
       "order": 21,
