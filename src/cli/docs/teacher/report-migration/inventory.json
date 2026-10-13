@@ -2399,6 +2399,7 @@
       "status": "114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING",
       "implementation_status": "TEACHER_REDUCING_TEACHING_HOURS_CLI_LOCAL_COMMITTED",
       "acceptance_status": "ISOLATED_114_UNICODE_RAW_PASS_FORMAL_SCHEMA_AND_WRITE_NOT_RUN",
+      "implementation_commit": "a64157369db4be99e69fef501f66b0adc2b70239",
       "acceptance_evidence": "teacher-reducing-teaching-hours/gate4-unicode-acceptance.md",
       "handoff": "teacher-reducing-teaching-hours/handoff.md",
       "profiles": [

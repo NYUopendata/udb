@@ -4,7 +4,7 @@
 
 工作目錄 `/home/cys/core/projects/udb-teacher21`，分支 `migration/teacher21`。公開 CLI `teacher-reducing-teaching-hours import` 以兩份核定的 11410 原件，經 JSON mapping 與共用 Python 平面化後寫入 `dbo.sird_regular_teacher_reducing_teaching_hours`。技職 4,208 列與高教第二次 7,404 列各展開八原因，合計 92,896 raw 列。時數以 DECIMAL(10,2) 及來源浮點殘差容差處理；系名只去頭尾空白並保留來源 Unicode 碼點。
 
-Gate 1–4 已由主 agent 分關審查；狀態為 **114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING**。本次僅本機 `nvarchar(150)` 隔離庫 raw 驗收通過，正式庫 0 寫入。正式 schema 目前是 `varchar(150)`，會改變六個來源列的字形；正式 DDL、既存 48 筆修復、正式匯入及發布均未完成。教21-2 從同一 raw 產生校級 view，無獨立匯入，本輪未驗 view 輸出。
+Gate 1–4 已由主 agent 分關審查；狀態為 **114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING**。實作與證據本地 scoped commit 為 `a64157369db4be99e69fef501f66b0adc2b70239`，未推送。本次僅本機 `nvarchar(150)` 隔離庫 raw 驗收通過，正式庫 0 寫入。正式 schema 目前是 `varchar(150)`，會改變六個來源列的字形；正式 DDL、既存 48 筆修復、正式匯入及發布均未完成。教21-2 從同一 raw 產生校級 view，無獨立匯入，本輪未驗 view 輸出。
 
 ## 可重查證據
 
