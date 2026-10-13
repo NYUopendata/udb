@@ -1,0 +1,5 @@
+Test run for /home/cys/core/projects/udb-teacher21/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/cys/core/projects/udb-teacher21/src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/evidence/teacher21-gate2-red-v2.trx
+
+Failed!  - Failed:    19, Passed:     0, Skipped:     0, Total:    19, Duration: 64 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

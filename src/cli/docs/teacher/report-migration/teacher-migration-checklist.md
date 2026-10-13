@@ -39,7 +39,7 @@
 | 21 | 教19.專任教師基本授課時數-以「校」統計 | 4 | 11410 技職司原始教19＋教育部第二次工作表2 raw：113 下／114 上，296 原列→1,184 四職級列；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列逐欄 0 差，正式既存 1,176 列保留，`1148`／`1R04` 各新增四列、`0007` 舊鍵八列同值保留；重匯、完整群組補缺、異值／缺職級／雙鍵拒絕、真 SQL rollback／retry PASS。正式 schema／參照僅 SELECT、正式庫 0 寫入；實作與證據 scoped commit `d5a4605ff`（未推送）。112／113 年來源、11410 其他版本、衍生 view、正式匯入及發布另案；Gate4 計數覆寫史見驗收紀錄。[契約](teacher-basic-teach-hours/contract-candidate.md)／[隔離驗收](teacher-basic-teach-hours/gate4-isolated-replay-record.md)／[交接](teacher-basic-teach-hours/handoff.md) |
 | 22 | 教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計 | 4 | 待契約／來源版本核定 |
 | 23 | 教20-2.專任教師實際授課時數大於規定職級之基本授課時數情形-以「校」統計 | 1（與教20-1 同本原件） | 依使用者決策跳過獨立匯入：共用教20-1 raw，校級 view 彙總；11210 原件 520 鍵四原因對同本系所聚合及正式 view 唯讀結果均零差，19 列／3 校名稱差異已記錄。衍生 view 完整驗收未做，教20-1 Gate 4 未完成不算本表完成。[共源決策](teacher-school-actual-more-than-basic-hours/shared-source-decision.md)／[唯讀證據](teacher-school-actual-more-than-basic-hours/gate1-readonly-evidence.json) |
-| 24 | 教21-1.專任教師減授授課時數情形-以「系(所)」統計 | 4 | 待契約／來源版本核定 |
+| 24 | 教21-1.專任教師減授授課時數情形-以「系(所)」統計 | 4 | **114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING**：11410 技職 4,208 與高教第二次 7,404 原列，八原因展開 92,896 raw；原件→平面→公開 CLI JSON→本機 `nvarchar(150)` 隔離 SQL 逐鍵逐值通過，同值／舊鍵／異值／rollback／retry 通過。正式庫僅 SELECT；正式 `varchar(150)`、既存 48 筆字形、兩個 view metadata 與正式匯入待另案處理。教21-2 共用此 raw 的校級 view，尚未驗收。[契約](teacher-reducing-teaching-hours/contract-candidate.md)／[隔離驗收](teacher-reducing-teaching-hours/gate4-unicode-acceptance.md)／[交接](teacher-reducing-teaching-hours/handoff.md) |
 
 ## 教1-1至教1-5的CLI實作關係
 

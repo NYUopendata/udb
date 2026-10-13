@@ -1,0 +1,15 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-build",
+  "--no-restore",
+  "--filter",
+  "FullyQualifiedName~TeacherReducingTeachingHoursContractTests",
+  "--logger",
+  "trx;LogFileName=teacher21-gate2-red-v2.trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher21/src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/evidence",
+  "--nologo",
+  "-v:q"
+]

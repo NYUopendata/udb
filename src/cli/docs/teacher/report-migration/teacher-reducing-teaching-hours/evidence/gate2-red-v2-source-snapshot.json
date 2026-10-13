@@ -1,0 +1,13 @@
+{
+  "src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/contract-candidate.md": "f01b85c17793d4efe4658bde56dd585e5420bbc9a1418c80d35be3bed6d4be0e",
+  "src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/decision-record.md": "99544a1bfe95a674ef60134bb8fa15430913b62d5d55058c04e840db15a6bb6a",
+  "src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/normalization-tvedb.json": "9a07e2dfb075f48c6fb5bb2d996929330f7f75779762b247f398ac269ae3ee51",
+  "src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/normalization-moe.json": "10144124babf61101d47d0ffae380a044d6b56d29a8623d63e217adb55f35699",
+  "src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/expected-graph.md": "673389a281499f40b59f422b31f7d1b874bf76acbdafe7d4776e8a3ef160ddfc",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherReducingTeachingHoursContractBoundary.cs": "64f17f1ef6127885a2b5506153ed0af37a45a113d290c61968ac329677529636",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherReducingTeachingHoursCommand.cs": "e78f3bcc1802cfbcff25cbb8cf0c72289e95a2a26a617a14b493fc740ab85c02",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "0b46080169bd546812ff98eced1f398388efef11c286955464db7e4e676f9b41",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherReducingTeachingHoursContractTests.cs": "5cdc51bf664d10d52d9486d8b0697bf8f778c5704f87a4a1425eeb005289d270",
+  "src/cli/tests/python/test_teacher21_normalization.py": "826ea7458c06b772b911ef5db3cea26a4b6095e12b199f84eaae1175afef8c6d",
+  "src/cli/tools/excel/workbook_normalization/_normalization.py": "41fa5a0665b808770d87cb3c6c4d22a9a339e77c6ae8bc2779a6e934f50e2cc2"
+}

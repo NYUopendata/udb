@@ -2,6 +2,8 @@ using IPWeb.AccountingImport.Cli.CommandLine;
 
 return args.Length > 0 && args[0] == "teacher-private-university-back-pay"
     ? TeacherPrivateUniversityBackPayCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-reducing-teaching-hours"
+    ? TeacherReducingTeachingHoursCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-basic-teach-hours"
     ? TeacherBasicTeachHoursCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-academic-research-adjustment"
