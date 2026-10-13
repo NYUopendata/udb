@@ -1,6 +1,6 @@
 # 教19 Gate 5 收尾檢查
 
-狀態：Gate 4 只在本機 SQL 隔離資料庫驗收；正式庫 SELECT only、寫入 0。此紀錄準備 scoped staging 供主 agent 審查，尚未 commit、推送或部署。
+狀態：Gate 4 只在本機 SQL 隔離資料庫驗收；正式庫 SELECT only、寫入 0。主 agent 已審查暫存內容，實作與證據本地提交 `d5a4605ff`；未推送或部署。
 
 ## 驗證
 

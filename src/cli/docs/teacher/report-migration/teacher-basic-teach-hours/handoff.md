@@ -4,7 +4,7 @@
 
 工作目錄 `/home/cys/core/projects/udb-teacher`，分支 `refactor/teacher`。本次只處理 11410 表冊的 `dbo.sird_regular_teacher_teaching_hours` raw 寫入路徑。使用者核定技職司原始檔 `教19`（147 原列，`TVEDB`）與教育部第二次 `工作表2`（149 原列，`MOE`）；涵蓋 113 下及 114 上，共 296 原列、1,184 筆四職級候選列。兩份原件 SHA、資料格 checksum、欄位與版本裁定見[決策紀錄](decision-record.md)與[契約](contract-candidate.md)。公開 CLI 為 `teacher-basic-teach-hours import`。
 
-Gate 1 來源契約、Gate 2 真 RED、Gate 3 實作與測試、Gate 4 隔離 SQL 已完成並由主 agent 分關審查。本次 Gate 5 檔案已準備待主審及 scoped commit；正式資料庫僅做 schema、參照及既存值 SELECT，正式寫入數為 0。112／113 年來源、11410 其他版本、衍生 view、正式匯入及發布均未驗收。跨年度表冊身分仍是 provisional。
+Gate 1 來源契約、Gate 2 真 RED、Gate 3 實作與測試、Gate 4 隔離 SQL 已完成並由主 agent 分關審查。實作與證據已在本地 scoped commit `d5a4605ff` 提交；正式資料庫僅做 schema、參照及既存值 SELECT，正式寫入數為 0。112／113 年來源、11410 其他版本、衍生 view、正式匯入及發布均未驗收。跨年度表冊身分仍是 provisional。
 
 ## 可重查證據
 
@@ -20,4 +20,4 @@ Gate 1 來源契約、Gate 2 真 RED、Gate 3 實作與測試、Gate 4 隔離 SQ
 
 ## 後續審查界線
 
-主 agent 審查 Gate 5 暫存檔與證據後，才決定是否建立本地 scoped commit。正式匯入前仍需另行核定正式寫入及衍生 view 驗收；本次隔離 PASS 不能當成正式資料已匯入。
+主 agent 已審查 Gate 5 範圍與證據並完成本地 scoped commit。正式匯入前仍需另行核定正式寫入及衍生 view 驗收；本次隔離 PASS 不能當成正式資料已匯入。

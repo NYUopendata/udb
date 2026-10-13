@@ -2028,9 +2028,10 @@
       "title_zh": "教19.專任教師基本授課時數-以「校」統計",
       "identity_status": "provisional",
       "note": "11410 技職司原始與教育部第二次 raw 範圍已核定並隔離驗收；跨年度業務身分仍屬 provisional",
-      "status": "RAW_114_ISOLATED_PASS_PENDING_COMMIT",
+      "status": "RAW_114_ISOLATED_PASS_COMMITTED_LOCAL",
       "preprocessing_status": "TWO_SOURCE_JSON_MAPPING_PYTHON_FLAT_PASS",
-      "implementation_status": "CLI_DONE_114_RAW_UNCOMMITTED",
+      "implementation_status": "CLI_DONE_114_RAW_COMMITTED_LOCAL",
+      "implementation_commit": "d5a4605ff01ca1536ba92506f7a2bf682d0cdb00",
       "acceptance_status": "114_RAW_ISOLATED_SQL_PASS_FORMAL_NOT_RUN",
       "profiles": [
         "profile-92c5245e97f2c9bc",
