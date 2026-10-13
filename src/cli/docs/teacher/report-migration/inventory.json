@@ -2371,10 +2371,12 @@
       "category": "教職類",
       "title_zh": "教20-2.專任教師實際授課時數大於規定職級之基本授課時數情形-以「校」統計",
       "identity_status": "provisional",
-      "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "note": "使用者裁定與教20-1同源，跳過教20-2獨立匯入；11210高教司候選原件保留，衍生view完整驗收未做",
+      "status": "SHARED_SOURCE_INDEPENDENT_IMPORT_SKIPPED_DERIVED_VIEW_NOT_ACCEPTED",
+      "implementation_status": "REUSE_TEACHER20_1_RAW_NO_INDEPENDENT_CLI",
+      "acceptance_status": "GATE1_READONLY_SOURCE_AND_FORMAL_VALUE_PARITY_ONLY_DERIVED_VIEW_NOT_RUN",
+      "decision_ref": "teacher-school-actual-more-than-basic-hours/shared-source-decision.md",
+      "evidence_ref": "teacher-school-actual-more-than-basic-hours/gate1-readonly-evidence.json",
       "profiles": [
         "profile-30b8529c01d82a02"
       ],
