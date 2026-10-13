@@ -1,0 +1,26 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "dotnet",
+    "run",
+    "-c",
+    "Release",
+    "--no-build",
+    "--project",
+    "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+    "--",
+    "teacher-private-university-back-pay",
+    "import",
+    "--file",
+    "/tmp/udb-teacher18-gate3-tampered/tampered.normalized.xlsx",
+    "--manifest",
+    "/tmp/udb-teacher18-gate3-tampered/tampered.manifest.json",
+    "--config",
+    "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/normalization-moe.json",
+    "--target",
+    "json",
+    "--error-output",
+    "/tmp/udb-teacher18-gate3-tampered/issues.xlsx"
+  ],
+  "connection": "HEIP_Conn supplied; source checksum rejection occurs before reference SELECT"
+}

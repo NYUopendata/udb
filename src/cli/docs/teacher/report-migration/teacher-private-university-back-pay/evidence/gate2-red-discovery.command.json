@@ -1,0 +1,14 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "dotnet",
+    "test",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+    "--no-build",
+    "--filter",
+    "FullyQualifiedName~TeacherPrivateUniversityBackPayContractTests",
+    "--list-tests",
+    "--verbosity",
+    "normal"
+  ]
+}

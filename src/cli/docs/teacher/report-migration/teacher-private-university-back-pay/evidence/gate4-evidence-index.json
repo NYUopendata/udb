@@ -1,0 +1,95 @@
+{
+  "schema": "teacher18.gate4.evidence-index.v1",
+  "formalWrites": 0,
+  "bootstrap": {
+    "main": {
+      "database": "IPWEB_TEACHER18_MAIN_20261013",
+      "targetRows": 0,
+      "targetColumns": 14,
+      "referenceRows": 101,
+      "sha256": "6403eff32d8e7b45f11a97a8855944ea9cb6585377f51de8dd30a194f796a4c1"
+    },
+    "yboot": {
+      "database": "IPWEB_TEACHER18_YBOOT_20261013",
+      "targetRows": 0,
+      "targetColumns": 14,
+      "referenceRows": 101,
+      "sha256": "b5ecf8ff043a8905c17d9dabc78b434868d72cbba0c0b3ab511b140052de17a6"
+    },
+    "partial": {
+      "database": "IPWEB_TEACHER18_PARTIAL_20261013",
+      "targetRows": 0,
+      "targetColumns": 14,
+      "referenceRows": 101,
+      "sha256": "012cccf82635806c7711153a38b759c1f2851bfc12d5b38101d01542573c0189"
+    },
+    "diff": {
+      "database": "IPWEB_TEACHER18_DIFF_20261013",
+      "targetRows": 0,
+      "targetColumns": 14,
+      "referenceRows": 101,
+      "sha256": "f445c36649ce7d3faf43c12ec306f98af2b23047871719fb439d202f9afdb242"
+    },
+    "oldkey": {
+      "database": "IPWEB_TEACHER18_OLDKEY_20261013",
+      "targetRows": 0,
+      "targetColumns": 14,
+      "referenceRows": 101,
+      "sha256": "f710025a4849db5f06cca94df096b59723a514b4926fad818a26a5f815fae620"
+    },
+    "fault": {
+      "database": "IPWEB_TEACHER18_FAULT_20261013",
+      "targetRows": 0,
+      "targetColumns": 14,
+      "referenceRows": 101,
+      "sha256": "73dc549b0508adc3f100af6cdeaff39ae2b9a9c99ff0aadf92b0e9987ce3c69a"
+    }
+  },
+  "runs": {
+    "gate4-replay": {
+      "exit": 0,
+      "sha256": "208450151e9aed2313852d1ea63de1b4fd3e9c65b08d2ffe9052eee19ce99c61"
+    },
+    "gate4-source-negative": {
+      "exit": 0,
+      "sha256": "d8e80f82178cac88f2e47d2893dc99e26f31c48c8c69934a454b49184abed6e2"
+    },
+    "gate4-state": {
+      "exit": 0,
+      "sha256": "3821adf00012699a2b25f496c278674ef6cbede546dfb613d319aab17cff70e9"
+    }
+  },
+  "tests": {
+    "targeted": {
+      "total": 50,
+      "passed": 50,
+      "failed": 0,
+      "notExecuted": 0,
+      "trxSha256": "ab02221f8a0d403b553ebedb949a04bb815cc5d677603328aca3395e34eeb9c4"
+    },
+    "full-unit": {
+      "total": 1763,
+      "passed": 1763,
+      "failed": 0,
+      "notExecuted": 0,
+      "trxSha256": "57c05b0ba96871e774f319cc3d7a788a720ba36f738efb88ff8c7648aafeaa5e"
+    },
+    "architecture": {
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "notExecuted": 0,
+      "trxSha256": "9c1d39764ed0ac2724242634f77140e627ef36095ccf62af7cde875765c5004a"
+    },
+    "solutionBuild": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 51
+    }
+  },
+  "scripts": {
+    "bootstrap_gate4.py": "09c455bd73abe775fdc95bcaef1d7e56239e5f61c33cd3ec13e828ec10b6eb8a",
+    "negative_gate4.py": "a549e8f6971ef93e7a819c6246ba104f6aa48cdcbe6978738ee59bcd23971031",
+    "replay_gate4.py": "b66a8cba5729a2455b6d6e99684d7841fe1e02d42f48a58cd4f5993bd1635ae8"
+  }
+}

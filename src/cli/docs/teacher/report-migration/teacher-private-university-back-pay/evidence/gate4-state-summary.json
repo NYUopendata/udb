@@ -1,0 +1,54 @@
+{
+  "schema": "teacher18.gate4.state.v1",
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "formalExisting114": 100,
+  "formalTargetColumns": 14,
+  "targetSchemaMatchesFormal": true,
+  "targetUniqueColumns": [
+    "serial_number",
+    "year",
+    "data_source",
+    "university_key"
+  ],
+  "referenceRows": 101,
+  "isolatedReferencesMatchFormal": true,
+  "isolatedCounts": {
+    "IPWEB_TEACHER18_DIFF_20261013": 1,
+    "IPWEB_TEACHER18_FAULT_20261013": 100,
+    "IPWEB_TEACHER18_MAIN_20261013": 100,
+    "IPWEB_TEACHER18_OLDKEY_20261013": 1,
+    "IPWEB_TEACHER18_PARTIAL_20261013": 100,
+    "IPWEB_TEACHER18_YBOOT_20261013": 100
+  },
+  "isolatedActive": {
+    "IPWEB_TEACHER18_DIFF_20261013": {
+      "Y": 1,
+      "N": 0
+    },
+    "IPWEB_TEACHER18_FAULT_20261013": {
+      "Y": 0,
+      "N": 100
+    },
+    "IPWEB_TEACHER18_MAIN_20261013": {
+      "Y": 0,
+      "N": 100
+    },
+    "IPWEB_TEACHER18_OLDKEY_20261013": {
+      "Y": 1,
+      "N": 0
+    },
+    "IPWEB_TEACHER18_PARTIAL_20261013": {
+      "Y": 50,
+      "N": 50
+    },
+    "IPWEB_TEACHER18_YBOOT_20261013": {
+      "Y": 100,
+      "N": 0
+    }
+  },
+  "rowSpecificIssueXlsxCases": 6,
+  "issueOriginalCellsCompared": 60,
+  "issueOriginalDifferences": 0,
+  "sqlFaultIssueOriginalBlank": true
+}

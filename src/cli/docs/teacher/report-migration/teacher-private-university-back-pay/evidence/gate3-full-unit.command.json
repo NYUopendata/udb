@@ -1,0 +1,14 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "dotnet",
+    "test",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+    "--logger",
+    "trx;LogFileName=teacher18-gate3-full-unit.trx",
+    "--results-directory",
+    "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/evidence",
+    "-v",
+    "quiet"
+  ]
+}

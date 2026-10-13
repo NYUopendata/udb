@@ -1,0 +1,6 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "d9c66ce51b254924d5fa8d258d5e0b6208296ad62f54dbeb89fc44deb6d46cb6",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPrivateUniversityBackPayCommand.cs": "94e36d79f3904e5c8ec2168b851ab98ffc2a8ee3de261e135672f873fca64ad9",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPrivateUniversityBackPayContractBoundary.cs": "0bfe4010e64aa52489ff960f2ab258c9f4e5de1672cdde2fa5066cc43e9e4f70",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs": "0c8500b0d6fa0247cc5bdba36c71f38b0a1da7dfd342f5fb8b339f95b1288b82"
+}
