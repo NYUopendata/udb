@@ -1,14 +1,25 @@
 # Contract Narrative: ACCOUNTING_RELATED_RATIO
 
 Document metadata:
-- Version: 1.2.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-related-ratio.contract.yaml`
 - Changelog:
+  - 2.0.0 / 2026-10-02: Rules retain source grain; Shape owns expansion; public intermediate trace counts explicitly change.
   - 1.2.0 / 2026-04-29: Replaced related-ratio Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W2 `財1-5`.
   - 1.0.0 / 2026-04-23: Established the W2 `財1-5` CLI import narrative.
+
+## Version 2.0.0
+
+Rules 每個來源列只產出一筆 readonly business record，保留來源列號、年度、資料來源、學校代碼／key 與四個具名 decimal 比率。Shape 才按來源順序展開 TotalIncome、Debts、Quick、CashFlow，不查詢、不解析、不重新 rounding；PrepareWrite 不變。不新增共用 abstraction 或替代入口。Persistence 另依同批2.0契約修復已重現的重複匯入 RPT_SEQ 主鍵碰撞及 materialization schema，不將此行為修正宣稱為純重構。
+
+這不是 metadata-only：公開 trace 的 Rules 由 N→4N 改為 N→N，Shape 由 4N→4N 改為 N→4N，因此升 major version。來源／準備總數、stage 名稱、write plan、JSON與列順序維持不變；SQL值除persistence2.0明訂的RPT_SEQ修正外保持。不能以虛構筆數掩蓋職責變更。
+
+錯誤優先序保持：先擷取全部必要 cell，再 NormalizeID、Resolve、ParseYear、四個 percent。每列保留第一個 AccountingImportException 的全部 Issues，跨列按來源順序收集且繼續後列；其他例外 fail-stop。任一 issue 禁止 commit。保留已核准的 parser／rounding 與當前 QueryService predicate，不在此批修復其他歷史差異。
+
+核可與完成分開：三輪 contract review、QA packet、red、實作後 fresh Roslyn、完整 green、schema/bootstrap、同來源 JSON／MSSQL ordered values／numeric sums／sequence 與三輪 QA gate 必須各自有證據；未完成不能 sign off。前置與 QA packet 見 `../../../../../plan/reviews/migration-batch-closeout/2026-10-02-related-ratio-sop-preflight.md`。
 
 ## Version 1.2.0
 

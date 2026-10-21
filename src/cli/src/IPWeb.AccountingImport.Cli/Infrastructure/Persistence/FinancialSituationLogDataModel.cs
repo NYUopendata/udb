@@ -7,7 +7,7 @@ public sealed record FinancialSituationLogDataModel(
     int YEAR,
     string DATA_SOURCE,
     string UNIVERSITY_KEY,
-    string? AUDIT_RANGE,
+    string AUDIT_RANGE,
     string SITUATION,
     string? FACTOR,
     int COUNT,

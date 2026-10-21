@@ -1,0 +1,1583 @@
+{
+  "before": {
+    "phase": "before",
+    "database": "IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION",
+    "sourceTier": "A",
+    "runs": [
+      {
+        "configId": "accounting-public-financial-situation-113",
+        "sourceRows": 8,
+        "expandedRows": 22,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "ab95bad178870c3bca41449c1d60363b39706a29c2cc1501a27c3366e1f643b9",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 22,
+        "secondLog": 0,
+        "sequence": 22,
+        "sums": {
+          "RPT_SEQ": 231,
+          "YEAR": 2486,
+          "COUNT": 65
+        },
+        "orderedValues": true,
+        "logAllColumns": false,
+        "secondSuccess": false,
+        "secondIssues": [
+          {
+            "code": "UnexpectedImportError",
+            "message": "Received an invalid column length from the bcp client for colid 15."
+          }
+        ],
+        "rollbackStateUnchanged": true,
+        "stateHashes": [
+          "4c4d766dc9b27c22c5851e0e9a86e6a35c4071abe293195edc5b1531083807f8",
+          "4c4d766dc9b27c22c5851e0e9a86e6a35c4071abe293195edc5b1531083807f8"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/before-accounting-public-financial-situation-113-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 22,
+            "updatedRowCount": 0
+          },
+          null
+        ]
+      },
+      {
+        "configId": "accounting-public-financial-situation-114",
+        "sourceRows": 8,
+        "expandedRows": 21,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "d04850afab1bfd9314f45afe5c6e58608475aa96bc04ef7ce09802e7d5136627",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 21,
+        "secondLog": 0,
+        "sequence": 21,
+        "sums": {
+          "RPT_SEQ": 210,
+          "YEAR": 2394,
+          "COUNT": 61
+        },
+        "orderedValues": true,
+        "logAllColumns": false,
+        "secondSuccess": false,
+        "secondIssues": [
+          {
+            "code": "UnexpectedImportError",
+            "message": "Received an invalid column length from the bcp client for colid 15."
+          }
+        ],
+        "rollbackStateUnchanged": true,
+        "stateHashes": [
+          "d149e95738f7a84cc67a44128a3ec21b41a3269da1070debbae53ae96504448c",
+          "d149e95738f7a84cc67a44128a3ec21b41a3269da1070debbae53ae96504448c"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/before-accounting-public-financial-situation-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 21,
+            "updatedRowCount": 0
+          },
+          null
+        ]
+      },
+      {
+        "configId": "accounting-private-cpa-audit-114",
+        "sourceRows": 36,
+        "expandedRows": 100,
+        "sourceSha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+        "normalizedSha256": "d2e858f74476ac002e356d593a37059851dbb0b137811bb57b0e37f3c34b3682",
+        "sourceCodes": 36,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 100,
+        "secondLog": 0,
+        "sequence": 100,
+        "sums": {
+          "RPT_SEQ": 4950,
+          "YEAR": 11400,
+          "COUNT": 191
+        },
+        "orderedValues": true,
+        "logAllColumns": false,
+        "secondSuccess": false,
+        "secondIssues": [
+          {
+            "code": "UnexpectedImportError",
+            "message": "Received an invalid column length from the bcp client for colid 15."
+          }
+        ],
+        "rollbackStateUnchanged": true,
+        "stateHashes": [
+          "9248f455294627bc7679d278711208ca26358988eeba09d0a993889ee7f8cb96",
+          "9248f455294627bc7679d278711208ca26358988eeba09d0a993889ee7f8cb96"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/before-accounting-private-cpa-audit-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 100,
+            "updatedRowCount": 0
+          },
+          null
+        ]
+      }
+    ],
+    "schema": {
+      "ACCOUNTING_FINANCIAL_SITUATION": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      },
+      "ACCOUNTING_FINANCIAL_SITUATION_LOG": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "LOG_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      }
+    },
+    "roleParitySuccess": true,
+    "fullAcceptanceSuccess": false
+  },
+  "after": {
+    "phase": "after",
+    "database": "IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION",
+    "sourceTier": "A",
+    "runs": [
+      {
+        "configId": "accounting-public-financial-situation-113",
+        "sourceRows": 8,
+        "expandedRows": 22,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "ab95bad178870c3bca41449c1d60363b39706a29c2cc1501a27c3366e1f643b9",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 22,
+        "secondLog": 0,
+        "sequence": 22,
+        "sums": {
+          "RPT_SEQ": 231,
+          "YEAR": 2486,
+          "COUNT": 65
+        },
+        "orderedValues": true,
+        "logAllColumns": false,
+        "secondSuccess": false,
+        "secondIssues": [
+          {
+            "code": "UnexpectedImportError",
+            "message": "Received an invalid column length from the bcp client for colid 15."
+          }
+        ],
+        "rollbackStateUnchanged": true,
+        "stateHashes": [
+          "b7e35565f416f23c6794fe7ccd953c7af96c5cf450e63c1b4a6d184dc07b9408",
+          "b7e35565f416f23c6794fe7ccd953c7af96c5cf450e63c1b4a6d184dc07b9408"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/after-accounting-public-financial-situation-113-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 22,
+            "updatedRowCount": 0
+          },
+          null
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-public-financial-situation-114",
+        "sourceRows": 8,
+        "expandedRows": 21,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "d04850afab1bfd9314f45afe5c6e58608475aa96bc04ef7ce09802e7d5136627",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 21,
+        "secondLog": 0,
+        "sequence": 21,
+        "sums": {
+          "RPT_SEQ": 210,
+          "YEAR": 2394,
+          "COUNT": 61
+        },
+        "orderedValues": true,
+        "logAllColumns": false,
+        "secondSuccess": false,
+        "secondIssues": [
+          {
+            "code": "UnexpectedImportError",
+            "message": "Received an invalid column length from the bcp client for colid 15."
+          }
+        ],
+        "rollbackStateUnchanged": true,
+        "stateHashes": [
+          "768fb8ebe05ae7e04b7d6480da953f1ba8e7b5d40870c67806372ead7a676821",
+          "768fb8ebe05ae7e04b7d6480da953f1ba8e7b5d40870c67806372ead7a676821"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/after-accounting-public-financial-situation-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 21,
+            "updatedRowCount": 0
+          },
+          null
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-private-cpa-audit-114",
+        "sourceRows": 36,
+        "expandedRows": 100,
+        "sourceSha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+        "normalizedSha256": "d2e858f74476ac002e356d593a37059851dbb0b137811bb57b0e37f3c34b3682",
+        "sourceCodes": 36,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 100,
+        "secondLog": 0,
+        "sequence": 100,
+        "sums": {
+          "RPT_SEQ": 4950,
+          "YEAR": 11400,
+          "COUNT": 191
+        },
+        "orderedValues": true,
+        "logAllColumns": false,
+        "secondSuccess": false,
+        "secondIssues": [
+          {
+            "code": "UnexpectedImportError",
+            "message": "Received an invalid column length from the bcp client for colid 15."
+          }
+        ],
+        "rollbackStateUnchanged": true,
+        "stateHashes": [
+          "124f0d5f8af3f0be66cf86a01634cee5b6b1813ca67c289a6b5a5b57f09c16a7",
+          "124f0d5f8af3f0be66cf86a01634cee5b6b1813ca67c289a6b5a5b57f09c16a7"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/after-accounting-private-cpa-audit-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 100,
+            "updatedRowCount": 0
+          },
+          null
+        ],
+        "jsonArtifactUnchanged": true
+      }
+    ],
+    "schema": {
+      "ACCOUNTING_FINANCIAL_SITUATION": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      },
+      "ACCOUNTING_FINANCIAL_SITUATION_LOG": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "LOG_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      }
+    },
+    "roleParitySuccess": true,
+    "fullAcceptanceSuccess": false
+  },
+  "sourceProvenance": [
+    {
+      "source": "/home/cys/external/plan-work/115/會計處/(2階)(會計國立-昱宏)財1-4至財1-6-給二科(115.04.20).xlsx",
+      "sha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+      "unchanged": true
+    },
+    {
+      "source": "/home/cys/external/plan-work/115/會計處/財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx",
+      "sha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+      "unchanged": true
+    }
+  ],
+  "dateDiagnostic": [
+    {
+      "TRX_DATE": "2026/10/02 17:19:24",
+      "stored_length": 19,
+      "projected": "2026/10/02 17:19:24 2026/10/",
+      "projected_length": 28
+    }
+  ],
+  "schemaEnforcement": "OUTSTANDING_EXISTING_DATATABLE_LENGTH_NULLABILITY_AND_AUDIT_RANGE_ANNOTATION",
+  "scope": "Rules_Shape_only_persistence_and_query_source_unchanged",
+  "fullSopSignoff": false,
+  "verification": {
+    "red": {
+      "artifacts": [
+        {
+          "file": "financial-role-red.trx",
+          "sha256": "aa7e41c0224431f0b76ae4d3cf34fae68bd319ec789d1231b992608b3cdadd51",
+          "passed": 12,
+          "failed": 4,
+          "skipped": 0,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/red/financial-role-red.trx"
+        },
+        {
+          "file": "financial-trace-red.trx",
+          "sha256": "8c4d60ec7c9ef29a335d89bc7787711576bba7d119d73fbd3549cc589b14a2a5",
+          "passed": 4,
+          "failed": 2,
+          "skipped": 0,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/red/financial-trace-red.trx"
+        }
+      ],
+      "totals": {
+        "passed": 16,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    "green": {
+      "artifacts": [
+        {
+          "file": "_cys-dell_2026-10-02_17_24_07.trx",
+          "sha256": "d7f134b58266a9e84da199b5f79bd4953f96f13c2cedaccb661a4e42dbbf7b09",
+          "passed": 1322,
+          "failed": 0,
+          "skipped": 0,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/trx/_cys-dell_2026-10-02_17_24_07.trx"
+        },
+        {
+          "file": "_cys-dell_2026-10-02_17_22_45.trx",
+          "sha256": "3124f66af011bb81497a3e17c74f77c50de2347ea74d9d5663be13aa6a370229",
+          "passed": 213,
+          "failed": 0,
+          "skipped": 0,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/trx/_cys-dell_2026-10-02_17_22_45.trx"
+        },
+        {
+          "file": "_cys-dell_2026-10-02_17_22_43.trx",
+          "sha256": "ff0183dbe4a99e4538ed035d5e3812e579c3213858d3b8fbf1b4a74f844d1271",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/trx/_cys-dell_2026-10-02_17_22_43.trx"
+        },
+        {
+          "file": "_cys-dell_2026-10-02_17_22_42.trx",
+          "sha256": "da8603ffb179652557e162d49f0e25a20c26babb9f9d7db06eb419f9f48a21b9",
+          "passed": 108,
+          "failed": 0,
+          "skipped": 0,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/trx/_cys-dell_2026-10-02_17_22_42.trx"
+        },
+        {
+          "file": "_cys-dell_2026-10-02_17_22_44.trx",
+          "sha256": "fa4b2742d1fd87a3d58624b6e3f9262495ee60be5e04dd4402a0191731527229",
+          "passed": 61,
+          "failed": 0,
+          "skipped": 9,
+          "localPath": "src/cli/.local/accounting-sh01-financial-situation/trx/_cys-dell_2026-10-02_17_22_44.trx"
+        }
+      ],
+      "totals": {
+        "passed": 1713,
+        "failed": 0,
+        "skipped": 9
+      }
+    },
+    "python": {
+      "passed": 245,
+      "failed": 0,
+      "logSha256": "38d1d0c2e0c8817a0838061238f9c53002687ee14d7b929e2929e5c5ce4fe99d"
+    }
+  }
+}

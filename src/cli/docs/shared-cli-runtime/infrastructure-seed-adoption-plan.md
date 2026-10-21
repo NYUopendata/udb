@@ -1,10 +1,11 @@
 # Infrastructure.Seed Pipeline Adoption Plan
 
 Document metadata:
-- Version: 1.7.3
+- Version: 1.8.0
 - Status: active
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Changelog:
+  - 1.8.0 / 2026-10-02: Mark all ten accounting pipelines direct and preserve adapter-era status as history.
   - 1.7.3 / 2026-04-29: Completed the second direct Seed-stage convergence slice by removing W1 `財2-2` tuition-fees-income adapter stage wrappers.
   - 1.7.2 / 2026-04-29: Completed the first direct Seed-stage convergence slice by removing W1 `財2-1` cash-flow adapter stage wrappers.
   - 1.7.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
@@ -30,13 +31,19 @@ Document metadata:
 
 This plan controls how accounting import pipelines move from local runtime contracts to `Infrastructure.Seed.DataPipeline` from the `kernal` repository.
 
-The first adoption was adapter mode. Seed is now the orchestrator for all ten active importers. Direct Seed-stage convergence proceeds one importer at a time after adapter-mode behavior and tests are already stable.
+The first adoption was adapter mode. All ten active accounting importers now use direct Seed stage interfaces. No accounting adapter-to-direct migration remains.
 
 Operational steps for each importer are defined in `infrastructure-seed-pipeline-migration-sop.md`.
 
 Agent-effectiveness evaluation items are defined in `infrastructure-seed-agent-effectiveness-evaluation.md`. This evaluation measures whether `Infrastructure.Seed`, contract-driven review, typed stage boundaries, analyzer guards, and acceptance evidence reduce agent implementation mistakes.
 
-## Current Pilot Scope
+## Current Status
+
+十條會計pipeline、70個stage bindings均直接由report stages實作Seed介面。保留report-neutral context、trace及error mapping；不再保留AccountingSeedStageAdapter或report Seed*Stage wrappers。現行架構與驗收狀態見 [audit board](../accounting/stage-role-refactor-2026-10-02/audit-board.yaml)。內部NotRun與公開成功StageTrace是不同契約，不能將未公開NotRun誤當仍有adapter需要移轉。
+
+## Historical Pilot Scope — 2026-04-29
+
+以下scope中的status／acceptance僅記錄該日證據，不表示目前仍有八條adapter。
 
 - First consumer: `accounting.financial_situation.import`.
 - Covered source profiles: public `財1-6` and private CPA audit `財2-9/114年全部畫面`.
@@ -107,7 +114,7 @@ Legacy pipeline runtime can be removed only after all gates below are complete:
 6. Replacement tests cover Seed definition structure, fail-stop `NotRun` behavior, error mapping, and CLI trace projection.
 7. The dependency path is settled as `PackageReference` to `Infrastructure.Seed` 3.2.0 from a documented package source; committed code must not require an undocumented absolute local path, sibling checkout, or submodule.
 
-Current gate status:
+Historical gate status (2026-04-29; not a current migration queue):
 
 - Gates 1, 2, 4, and 7 are satisfied for the ten active accounting importers.
 - Gate 3 is partially satisfied by `AccountingSeedPipelineSupport` and the cash-flow plus tuition-fees-income direct Seed-stage implementations.
@@ -119,7 +126,7 @@ Already removed:
 - `src/cli/src/IPWeb.AccountingImport.Contracts/Pipeline/IStage.cs`
 - Transition-only constructor tests that asserted the removed local executor type name.
 
-When all remaining gates pass, remove:
+Historical removal action (already completed for accounting):
 
 - Remaining adapter wrapper duplication where a smaller Seed-native implementation has equivalent behavior, fail-stop, and trace tests.
 
@@ -141,8 +148,8 @@ Do not delete a legacy test because it is old. Delete it only when there is a re
 
 ## Next Adoption Steps
 
-1. Keep the remaining eight accounting importers in Seed adapter mode until each direct Seed-stage convergence slice is planned and reviewed.
+1. All ten accounting importers are direct; use the active audit board for remaining work, not an adapter-conversion queue.
 2. Do not recreate a repo-local pipeline executor; orchestration authority is now the `Infrastructure.Seed.DataPipeline` package.
 3. Keep report-specific Seed definitions, prepare/commit/project input wrappers, and outcome construction in each importer until a stronger shared abstraction is justified.
 4. Carry forward the finding that verifier source path must match the actual imported normalized file when fields are inferred from file name.
-5. Use the cash-flow and tuition-fees-income direct-stage slices as the reference pattern for the next importer, while adding replacement tests for Seed `NotRun`/fail-stop semantics before changing public trace projection.
+5. Preserve existing Seed fail-stop coverage. Any future public trace projection change requires its own contract and observable tests, not another adapter conversion.

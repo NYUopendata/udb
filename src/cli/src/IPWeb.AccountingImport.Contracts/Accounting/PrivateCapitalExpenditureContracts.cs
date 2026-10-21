@@ -23,6 +23,22 @@ public sealed record PrivateCapitalExpenditureRawRow(
     string OtherAmount,
     string TotalAmount);
 
+[DataContract("accounting.private_capital_expenditure.business_row")]
+public sealed record PrivateCapitalExpenditureBusinessRow(
+    int SourceRowNumber,
+    int Year,
+    string YearType,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    decimal EquipmentAmount,
+    decimal LibearyAmount,
+    decimal IntangibleAmount,
+    decimal LandAmount,
+    decimal BuildingAmount,
+    decimal OtherAmount,
+    decimal TotalAmount);
+
 [DataContract("accounting.private_capital_expenditure.expanded_row")]
 public sealed record PrivateCapitalExpenditureRow(
     int SourceRowNumber,

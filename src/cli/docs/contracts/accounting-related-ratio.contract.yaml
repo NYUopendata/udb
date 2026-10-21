@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_related_ratio_import
 metadata:
   created_date: "2026-04-23"
-  version: "1.2.0"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingrelated_ratioimport
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: major
+      change_set: source_grain_rules_shape_owned_expansion_and_trace_counts
+      binding_ref: narratives/accounting-related-ratio.md#version-200
     - version: "1.2.0"
       date: "2026-04-29"
       category: minor
@@ -52,6 +57,31 @@ pipeline:
   runtime_contract_ref: accounting.cli_runtime.environment
   runtime_mode: infrastructure_seed_data_pipeline_direct
   adoption_scope: related_ratio_import_only
+  role_boundaries:
+    ApplyBusinessRules:
+      boundary: Effect
+      output_grain: one_readonly_business_record_per_source_row
+      metrics: [TotalIncomePercent, DebtsPercent, QuickPercent, CashFlowPercent]
+      ordered_operations: [read_all_required_cells, normalize_university_id, resolve_university_key, parse_year, parse_total_income, parse_debts, parse_quick, parse_cash_flow]
+      row_errors: first_exception_per_row_preserve_all_issues_collect_in_source_order
+      unexpected_errors: fail_stop
+    ShapeTarget:
+      boundary: Pure
+      responsibility: ordered_four_ratio_target_expansion
+      order: [source_row, TotalIncome_Debts_Quick_CashFlow]
+      forbidden: [lookup, parsing, rounding, persistence]
+    PrepareWrite:
+      responsibility: unchanged_technical_projection
+  public_trace_counts:
+    change: breaking_observability_correction
+    ApplyBusinessRules: {input: N, output: N}
+    ShapeTarget: {input: N, output: 4N}
+    other_stages: unchanged
+  compatibility:
+    preserved: [source_values, lookup_predicates, error_order, issue_codes, ratio_order, write_plan, summary_counts, persistence_schema, stage_names]
+    persistence_correction_ref: accounting-related-ratio-persistence.contract.yaml
+    any_row_issue: no_commit
+    replay_exemption: forbidden
   direct_seed_stage:
     mode: report_stages_implement_seed_interfaces
     reason: remove related-ratio adapter wrapper classes after Seed orchestration and public outcome compatibility were proven

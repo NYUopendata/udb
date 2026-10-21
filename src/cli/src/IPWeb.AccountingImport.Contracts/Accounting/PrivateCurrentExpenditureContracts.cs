@@ -36,6 +36,35 @@ public sealed record PrivateCurrentExpenditureRawRow(
     string TotalAmount,
     string TotalPercent);
 
+[DataContract("accounting.private_current_expenditure.business_row")]
+public sealed record PrivateCurrentExpenditureBusinessRow(
+    int SourceRowNumber,
+    int Year,
+    string YearType,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    decimal PersonnelAmount,
+    decimal PersonnelPercent,
+    decimal AgencyAmount,
+    decimal AgencyPercent,
+    decimal DepreciationAmount,
+    decimal DepreciationPercent,
+    decimal ScholarshipAmount,
+    decimal ScholarshipPercent,
+    decimal SubsidizeAmount,
+    decimal SubsidizePercent,
+    decimal MaintenanceAmount,
+    decimal MaintenancePercent,
+    decimal InterestExpenseAmount,
+    decimal InterestExpensePercent,
+    decimal InvestmentLossAmount,
+    decimal InvestmentLossPercent,
+    decimal OtherAmount,
+    decimal OtherPercent,
+    decimal TotalAmount,
+    decimal TotalPercent);
+
 [DataContract("accounting.private_current_expenditure.expanded_row")]
 public sealed record PrivateCurrentExpenditureRow(
     int SourceRowNumber,

@@ -1,10 +1,11 @@
 # Accounting CLI Runtime Handoff
 
 Document metadata:
-- Version: 1.5.3
+- Version: 1.6.0
 - Status: active
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Changelog:
+  - 1.6.0 / 2026-10-02: Separate current ten-direct-pipeline state from the historical adapter handoff.
   - 1.5.3 / 2026-04-29: Recorded W1 `財2-2` tuition-fees-income as the second direct Seed-stage importer and kept the remaining eight importers in adapter mode.
   - 1.5.2 / 2026-04-29: Recorded W1 `財2-1` cash-flow as the first direct Seed-stage importer and kept the remaining nine importers in adapter mode.
   - 1.5.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
@@ -25,6 +26,18 @@ Document metadata:
   - 1.0.0 / 2026-04-27: Captured next-step guidance for Seed adapter-mode pipeline adoption.
 
 ## Current State
+
+十個會計 importer 均為 direct Seed stages，共70個stage bindings；local executor、local IStage與adapter bridge已移除。共用context、trace與錯誤映射仍由AccountingSeedPipelineSupport負責，不再擁有adapter執行橋接。資料查詢遵循shared-university-lookup2.1，不由legacy/dapper名稱選擇另一套SQL。
+
+目前進度與驗收以 [audit board](../accounting/stage-role-refactor-2026-10-02/audit-board.yaml) 及該目錄最新worklog／handoff為準；本文件不將四月驗收視為本次重新驗收。`尚需追蹤名單1`仍屬domain decision，不因runtime重整自動新增importer。
+
+## Next Steps
+
+依audit board未完成項目繼續SOP；不得再安排已完成的八條adapter→direct遷移。維持source／domain／persistence分離、Seed fail-stop及正式DB禁止寫入界線。CLI腳本應移除會計`--university-lookup`參數。
+
+## Historical Snapshot — 2026-04-29
+
+以下為當時移轉與驗收紀錄，不是目前架構或待執行指令。
 
 - `financial-situation import` is the first Seed adapter-mode importer.
 - `related-ratio import` is the second Seed adapter-mode importer.
@@ -78,7 +91,7 @@ Document metadata:
 - Real W3 `財2-4(0130已提供)` JSON and MSSQL acceptance passed after adapter wiring.
 - MSSQL verifier confirmed 104 source rows mapped to 104 database rows with matched `SEQ_RPT` and `RPT_SEQ` sum `5356`.
 
-## Keep
+### Historical Keep
 
 - Keep the public CLI outcome stable until all importers migrate.
 - Keep `IPAC013` active; direct stage execution is allowed only through Seed DataPipeline stage implementations.
@@ -88,14 +101,14 @@ Document metadata:
 - For fields inferred from file name, run the verifier against the same normalized workbook path used by the CLI import.
 - For Python MSSQL verifier runs, pass `--password` or set `MSSQL_SA_PASSWORD`; CLI local appsettings do not supply that to Python.
 
-## Next Steps
+### Historical Next Steps
 
 1. Run the full `src/cli` suite one final time before commit if code changes continue after this handoff.
 2. Treat importer-by-importer Seed adapter migration as complete for the ten active accounting importers.
 3. Continue direct Seed-stage convergence one importer at a time, using cash-flow as the reference slice.
 4. Keep `尚需追蹤名單1` out of importer work until its domain decision is complete.
 
-## Risks
+### Historical Risks
 
 - `Infrastructure.Seed` is currently resolved from the repository-local `src/cli/packages` source. Future upgrades should replace the nupkg intentionally and bump the contract version.
 - Seed internal step traces are not yet surfaced in CLI JSON; only the existing successful-stage `StageTrace` projection is public.

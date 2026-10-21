@@ -6,7 +6,7 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class CashFlowsCommandTests
 {
     [Fact]
-    public void Invalid_university_lookup_mode_returns_structured_failure()
+    public void Removed_university_lookup_option_returns_structured_failure()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
             "會計處私校財2-1.normalized.xlsx",
@@ -30,7 +30,7 @@ public sealed class CashFlowsCommandTests
         using var document = JsonDocument.Parse(output.ToString());
         var root = document.RootElement;
         Assert.False(root.GetProperty("success").GetBoolean());
-        Assert.Equal("InvalidUniversityLookupMode", root.GetProperty("issues")[0].GetProperty("code").GetString());
+        Assert.Equal("UnsupportedOption", root.GetProperty("issues")[0].GetProperty("code").GetString());
         Assert.False(root.TryGetProperty("writePlan", out _));
     }
 

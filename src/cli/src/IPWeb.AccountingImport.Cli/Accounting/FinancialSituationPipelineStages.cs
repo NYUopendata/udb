@@ -69,30 +69,19 @@ public sealed class FinancialSituationValidateStage(AccountingSeedPipelineContex
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class FinancialSituationApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     AccountingSeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<FinancialSituationValidatedSourceWorkbook, FinancialSituationBusinessRulesResult>
 {
-    private static readonly SituationExpansionSpec[] ExpansionOrder =
-    [
-        new(FinancialSituationField.NoneCount, "NONE", false),
-        new(FinancialSituationField.ImproveCount, "IMPROVE", false),
-        new(FinancialSituationField.ReviseCount, "REVISE", false),
-        new(FinancialSituationField.RecoverCount, "RECOVER", false),
-        new(FinancialSituationField.InquiryCount, "INQUIRY", false),
-        new(FinancialSituationField.OtherCount, "OTHER", false),
-        new(FinancialSituationField.TraceFactor, "TRACE", true),
-    ];
-
     private static readonly PrivateCpaTrackingSpec[] PrivateCpaTrackingSpecs =
     [
-        new("IMPROVE", new(@"建議改進事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
-        new("REVISE", new(@"更正事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
-        new("RECOVER", new(@"收回事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
-        new("INQUIRY", new(@"查明事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
-        new("OTHER", new(@"其他事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new(FinancialSituationField.ImproveCount, new(@"建議改進事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new(FinancialSituationField.ReviseCount, new(@"更正事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new(FinancialSituationField.RecoverCount, new(@"收回事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new(FinancialSituationField.InquiryCount, new(@"查明事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new(FinancialSituationField.OtherCount, new(@"其他事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
     ];
 
     public FinancialSituationBusinessRulesResult Execute(FinancialSituationValidatedSourceWorkbook input)
@@ -104,7 +93,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
 
     private FinancialSituationBusinessRulesResult ApplyPublicFinancialSituationRules(FinancialSituationValidatedSourceWorkbook input)
     {
-        var rows = new List<FinancialSituationRow>();
+        var rows = new List<FinancialSituationBusinessRow>();
         var issues = new List<ValidationIssue>();
         var dataSource = FinancialSituationValueParser.InferDataSource(input.Source.FilePath);
 
@@ -121,49 +110,15 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
                 var result = FinancialSituationValueParser.NormalizeOptionalText(raw.Result) ?? traceResult;
                 var comment = FinancialSituationValueParser.NormalizeOptionalText(raw.Comment);
 
-                foreach (var spec in ExpansionOrder)
-                {
-                    if (spec.IsTrace)
-                    {
-                        if (traceResult is null)
-                        {
-                            continue;
-                        }
-
-                        rows.Add(new FinancialSituationRow(
-                            raw.SourceRowNumber,
-                            year,
-                            dataSource,
-                            universityId,
-                            universityKey,
-                            raw.AuditRange,
-                            spec.Situation,
-                            null,   // FACTOR = audit item (not in new Excel format)
-                            0,
-                            result, // RESULT = 本部持續追蹤改善結果說明 (school-level)
-                            comment));
-                        continue;
-                    }
-
-                    var rawCount = GetOptional(raw, spec.Field);
-                    if (string.IsNullOrWhiteSpace(rawCount))
-                    {
-                        continue;
-                    }
-
-                    rows.Add(new FinancialSituationRow(
-                        raw.SourceRowNumber,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        raw.AuditRange,
-                        spec.Situation,
-                        null,
-                        FinancialSituationValueParser.ParseCount(rawCount, raw.SourceRowNumber, spec.Field),
-                        result,
-                        comment));
-                }
+                rows.Add(new FinancialSituationBusinessRow(
+                    raw.SourceRowNumber, year, dataSource, universityId, universityKey, raw.AuditRange,
+                    ParseNullableCount(raw.NoneCount, raw.SourceRowNumber, FinancialSituationField.NoneCount),
+                    ParseNullableCount(raw.ImproveCount, raw.SourceRowNumber, FinancialSituationField.ImproveCount),
+                    ParseNullableCount(raw.ReviseCount, raw.SourceRowNumber, FinancialSituationField.ReviseCount),
+                    ParseNullableCount(raw.RecoverCount, raw.SourceRowNumber, FinancialSituationField.RecoverCount),
+                    ParseNullableCount(raw.InquiryCount, raw.SourceRowNumber, FinancialSituationField.InquiryCount),
+                    ParseNullableCount(raw.OtherCount, raw.SourceRowNumber, FinancialSituationField.OtherCount),
+                    traceResult is not null, null, result, comment));
             }
             catch (AccountingImportException ex)
             {
@@ -181,7 +136,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
 
     private FinancialSituationBusinessRulesResult ApplyPrivateCpaAuditRules(FinancialSituationValidatedSourceWorkbook input)
     {
-        var rows = new List<FinancialSituationRow>();
+        var rows = new List<FinancialSituationBusinessRow>();
         var issues = new List<ValidationIssue>();
         var dataSource = FinancialSituationValueParser.InferDataSource(input.Source.FilePath);
 
@@ -211,56 +166,16 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
                 var comment = FinancialSituationValueParser.NormalizeOptionalText(
                     GetOptional(row, input.HeaderMap, FinancialSituationField.Comment));
 
-                rows.Add(new FinancialSituationRow(
-                    sourceRowNumber,
-                    year,
-                    dataSource,
-                    universityId,
-                    universityKey,
-                    auditRange,
-                    "NONE",
-                    null,
-                    string.Equals(noneMarker, "V", StringComparison.OrdinalIgnoreCase) ? 1 : 0,
-                    result,
-                    comment));
-
+                var counts = new Dictionary<FinancialSituationField, int>();
                 if (totalCount > 0)
                 {
-                    var parsedCounts = ParsePrivateCpaTrackingCounts(trackingDetail);
-                    var parsedTotal = parsedCounts.Values.Sum();
-                    if (parsedTotal == totalCount)
+                    counts = ParsePrivateCpaTrackingCounts(trackingDetail);
+                    var parsedTotal = counts.Values.Sum();
+                    if (parsedTotal == 0)
                     {
-                        rows.AddRange(parsedCounts
-                            .Where(pair => pair.Value > 0)
-                            .Select(pair => new FinancialSituationRow(
-                                sourceRowNumber,
-                                year,
-                                dataSource,
-                                universityId,
-                                universityKey,
-                                auditRange,
-                                pair.Key,
-                                null,
-                                pair.Value,
-                                result,
-                                comment)));
+                        counts[FinancialSituationField.ImproveCount] = totalCount;
                     }
-                    else if (parsedTotal == 0)
-                    {
-                        rows.Add(new FinancialSituationRow(
-                            sourceRowNumber,
-                            year,
-                            dataSource,
-                            universityId,
-                            universityKey,
-                            auditRange,
-                            "IMPROVE",
-                            null,
-                            totalCount,
-                            result,
-                            comment));
-                    }
-                    else
+                    else if (parsedTotal != totalCount)
                     {
                         issues.Add(new(
                             "PrivateCpaAuditCountMismatch",
@@ -270,21 +185,15 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
                     }
                 }
 
-                if (trackingDetail is not null)
-                {
-                    rows.Add(new FinancialSituationRow(
-                        sourceRowNumber,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        auditRange,
-                        "TRACE",
-                        trackingDetail,
-                        0,
-                        result,
-                        comment));
-                }
+                rows.Add(new FinancialSituationBusinessRow(
+                    sourceRowNumber, year, dataSource, universityId, universityKey, auditRange,
+                    string.Equals(noneMarker, "V", StringComparison.OrdinalIgnoreCase) ? 1 : 0,
+                    PositiveCount(counts, FinancialSituationField.ImproveCount),
+                    PositiveCount(counts, FinancialSituationField.ReviseCount),
+                    PositiveCount(counts, FinancialSituationField.RecoverCount),
+                    PositiveCount(counts, FinancialSituationField.InquiryCount),
+                    PositiveCount(counts, FinancialSituationField.OtherCount),
+                    trackingDetail is not null, trackingDetail, result, comment));
             }
             catch (AccountingImportException ex)
             {
@@ -338,25 +247,18 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<FinancialSituationField, int> map, FinancialSituationField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
 
-    private static string? GetOptional(FinancialSituationRawRow row, FinancialSituationField field)
-        => field switch
-        {
-            FinancialSituationField.NoneCount => row.NoneCount,
-            FinancialSituationField.ImproveCount => row.ImproveCount,
-            FinancialSituationField.ReviseCount => row.ReviseCount,
-            FinancialSituationField.RecoverCount => row.RecoverCount,
-            FinancialSituationField.InquiryCount => row.InquiryCount,
-            FinancialSituationField.OtherCount => row.OtherCount,
-            FinancialSituationField.TraceFactor => row.TraceFactor,
-            _ => null,
-        };
+    private static int? ParseNullableCount(string? value, int rowNumber, FinancialSituationField field)
+        => string.IsNullOrWhiteSpace(value) ? null : FinancialSituationValueParser.ParseCount(value, rowNumber, field);
+
+    private static int? PositiveCount(IReadOnlyDictionary<FinancialSituationField, int> counts, FinancialSituationField field)
+        => counts.TryGetValue(field, out var count) && count > 0 ? count : null;
 
     private static int ParseOptionalCount(string? rawValue, int rowNumber, FinancialSituationField field)
         => string.IsNullOrWhiteSpace(rawValue) ? 0 : FinancialSituationValueParser.ParseCount(rawValue, rowNumber, field);
 
-    private static Dictionary<string, int> ParsePrivateCpaTrackingCounts(string? trackingDetail)
+    private static Dictionary<FinancialSituationField, int> ParsePrivateCpaTrackingCounts(string? trackingDetail)
     {
-        var result = PrivateCpaTrackingSpecs.ToDictionary(static spec => spec.Situation, static _ => 0, StringComparer.Ordinal);
+        var result = PrivateCpaTrackingSpecs.ToDictionary(static spec => spec.Field, static _ => 0);
         if (string.IsNullOrWhiteSpace(trackingDetail))
         {
             return result;
@@ -364,15 +266,13 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
 
         foreach (var spec in PrivateCpaTrackingSpecs)
         {
-            result[spec.Situation] = spec.Pattern.Matches(trackingDetail).Sum(static match => int.Parse(match.Groups[1].Value));
+            result[spec.Field] = spec.Pattern.Matches(trackingDetail).Sum(static match => int.Parse(match.Groups[1].Value));
         }
 
         return result;
     }
 
-    private sealed record SituationExpansionSpec(FinancialSituationField Field, string Situation, bool IsTrace);
-
-    private sealed record PrivateCpaTrackingSpec(string Situation, Regex Pattern);
+    private sealed record PrivateCpaTrackingSpec(FinancialSituationField Field, Regex Pattern);
 
     ErrorCollection<FinancialSituationBusinessRulesResult> IStage<FinancialSituationValidatedSourceWorkbook, ErrorCollection<FinancialSituationBusinessRulesResult>>.Execute(FinancialSituationValidatedSourceWorkbook input)
         => AccountingSeedStageExecution.Execute(
@@ -392,7 +292,31 @@ public sealed class FinancialSituationShapeTargetStage(AccountingSeedPipelineCon
     : IShapeTargetStage<FinancialSituationBusinessRulesResult, ShapedFinancialSituationBatch>
 {
     public ShapedFinancialSituationBatch Execute(FinancialSituationBusinessRulesResult input)
-        => new(new FinancialSituationBatch(input.Rows), input.UniversityResolutionMode);
+    {
+        var rows = new List<FinancialSituationRow>();
+        foreach (var source in input.Rows)
+        {
+            AddCount(source, "NONE", source.NoneCount);
+            AddCount(source, "IMPROVE", source.ImproveCount);
+            AddCount(source, "REVISE", source.ReviseCount);
+            AddCount(source, "RECOVER", source.RecoverCount);
+            AddCount(source, "INQUIRY", source.InquiryCount);
+            AddCount(source, "OTHER", source.OtherCount);
+            if (source.HasTrace)
+                rows.Add(new FinancialSituationRow(source.SourceRowNumber, source.Year, source.DataSource,
+                    source.UniversityId, source.UniversityKey, source.AuditRange, "TRACE", source.TraceFactor,
+                    0, source.Result, source.Comment));
+        }
+        return new(new FinancialSituationBatch(rows.ToArray()), input.UniversityResolutionMode);
+
+        void AddCount(FinancialSituationBusinessRow source, string situation, int? count)
+        {
+            if (count.HasValue)
+                rows.Add(new FinancialSituationRow(source.SourceRowNumber, source.Year, source.DataSource,
+                    source.UniversityId, source.UniversityKey, source.AuditRange, situation, null,
+                    count.Value, source.Result, source.Comment));
+        }
+    }
 
     ErrorCollection<ShapedFinancialSituationBatch> IStage<FinancialSituationBusinessRulesResult, ErrorCollection<ShapedFinancialSituationBatch>>.Execute(FinancialSituationBusinessRulesResult input)
         => AccountingSeedStageExecution.Execute(
@@ -509,7 +433,7 @@ public sealed class FinancialSituationProjectResultStage(AccountingSeedPipelineC
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-public sealed record FinancialSituationBusinessRulesResult(IReadOnlyList<FinancialSituationRow> Rows, string UniversityResolutionMode);
+public sealed record FinancialSituationBusinessRulesResult(IReadOnlyList<FinancialSituationBusinessRow> Rows, string UniversityResolutionMode);
 
 public sealed record ShapedFinancialSituationBatch(FinancialSituationBatch Batch, string UniversityResolutionMode);
 

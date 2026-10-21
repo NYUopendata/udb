@@ -5,6 +5,20 @@ namespace IPWeb.AccountingImport.UnitTests;
 
 public sealed class PrivateAllIncomesValueParserTests
 {
+    /// <summary>P15：恢復舊程式的正負 midpoint 取偶數規則。</summary>
+    [Theory]
+    [InlineData("1.225", "1.22")]
+    [InlineData("-1.225", "-1.22")]
+    [InlineData("1.235", "1.24")]
+    [InlineData("-1.235", "-1.24")]
+    public void Percent_midpoints_match_legacy_to_even(string input, string expected)
+        => Assert.Equal(decimal.Parse(expected, System.Globalization.CultureInfo.InvariantCulture),
+            PrivateAllIncomesValueParser.ParsePercent(input, 2, PrivateAllIncomesField.TotalPercent));
+
+    [Fact]
+    public void Amount_does_not_round_away_fifth_decimal_place()
+        => Assert.Equal(1.12345m, PrivateAllIncomesValueParser.ParseAmount("1.12345", 2, PrivateAllIncomesField.TotalAmount));
+
     [Fact]
     public void Parse_amount_supports_parentheses_negative_and_thousands_separator()
     {

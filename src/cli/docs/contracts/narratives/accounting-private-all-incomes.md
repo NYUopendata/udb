@@ -1,14 +1,25 @@
 # Contract Narrative: ACCOUNTING_PRIVATE_ALL_INCOMES
 
 Document metadata:
-- Version: 1.2.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-private-all-incomes.contract.yaml`
 - Changelog:
+  - 2.0.0 / 2026-10-02: Source-grain Rules and Shape-owned eight-row expansion; explicit trace change before red-first.
   - 1.2.0 / 2026-04-29: Replaced private-all-incomes Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-6`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-6` CLI import narrative.
+
+## Version 2.0.0
+
+Round1發現百分比midpoint差異，使用者2026-10-02明示同意恢復legacy ToEven。此修正先補正負midpoint red；正式oracle既有ToEven保留，不改oracle掩蓋runtime差異。
+
+Rules每個來源列產生一個readonly business record，含來源識別及八組具名amount／percent decimal，不是raw DTO或target row清單。先讀完整必要欄位，再正規化學校代碼、既有QueryService解析key、解析year，最後按TUITION、INDUSTRY、GRANTS、RECEIVED、INTEREST、INVEST、OTHER、TOTAL順序交錯解析amount／percent。每列首個AccountingImportException保留全部Issues，跨列保留順序；其他exception fail-stop，有錯不得進Shape／Commit。
+
+Shape單獨擁有八類目標列映射與固定順序，完整materialize後交Prepare；不得查詢、解析或rounding。TOTAL在legacy insert明確持久化，必須保留來源TOTAL而非重算。Trace由N→8N／8N→8N改為N→N／N→8N，此為2.0明示變更；JSON write plan shape不變，midpoint數值依核准修正。SQL配號修正另依persistence2.0。
+
+金額沿既有CLI保留decimal，不做文件舊稱的四位rounding；百分比恢復舊WinForms兩位ToEven，正负1.225→正负1.22，正负1.235→正负1.24。除了此明示核准差異，保留既有parser與錯誤次序。一般真實來源parity不能代替正負midpoint案例。
 
 ## Version 1.2.0
 

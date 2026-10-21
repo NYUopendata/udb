@@ -34,6 +34,18 @@ public sealed record RelatedRatioRow(
     string RatioType,
     decimal AccountingPercent);
 
+[DataContract("accounting.related_ratio.business_row")]
+public sealed record RelatedRatioBusinessRow(
+    int SourceRowNumber,
+    int Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    decimal TotalIncomePercent,
+    decimal DebtsPercent,
+    decimal QuickPercent,
+    decimal CashFlowPercent);
+
 [DataContract("accounting.related_ratio.shaped_batch")]
 public sealed record RelatedRatioBatch(IReadOnlyList<RelatedRatioRow> Rows);
 

@@ -67,27 +67,15 @@ public sealed class PrivateAllIncomesValidateStage(AccountingSeedPipelineContext
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class PrivateAllIncomesApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     AccountingSeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<PrivateAllIncomesValidatedSourceWorkbook, PrivateAllIncomesBusinessRulesResult>
 {
-    private static readonly IncomeExpansionSpec[] ExpansionOrder =
-    [
-        new(PrivateAllIncomesField.TuitionAmount, PrivateAllIncomesField.TuitionPercent, "TUITION"),
-        new(PrivateAllIncomesField.IndustryAmount, PrivateAllIncomesField.IndustryPercent, "INDUSTRY"),
-        new(PrivateAllIncomesField.GrantsAmount, PrivateAllIncomesField.GrantsPercent, "GRANTS"),
-        new(PrivateAllIncomesField.ReceivedAmount, PrivateAllIncomesField.ReceivedPercent, "RECEIVED"),
-        new(PrivateAllIncomesField.InterestAmount, PrivateAllIncomesField.InterestPercent, "INTEREST"),
-        new(PrivateAllIncomesField.InvestAmount, PrivateAllIncomesField.InvestPercent, "INVEST"),
-        new(PrivateAllIncomesField.OtherAmount, PrivateAllIncomesField.OtherPercent, "OTHER"),
-        new(PrivateAllIncomesField.TotalAmount, PrivateAllIncomesField.TotalPercent, "TOTAL"),
-    ];
-
     public PrivateAllIncomesBusinessRulesResult Execute(PrivateAllIncomesValidatedSourceWorkbook input)
     {
-        var rows = new List<PrivateAllIncomesRow>();
+        var rows = new List<PrivateAllIncomesBusinessRow>();
         var issues = new List<ValidationIssue>();
         var dataSource = PrivateAllIncomesValueParser.InferDataSource(input.Source.FilePath);
         var yearType = PrivateAllIncomesValueParser.InferYearType(null, input.Source.FilePath, input.Source.Headers);
@@ -101,19 +89,23 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 var year = PrivateAllIncomesValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
-                foreach (var spec in ExpansionOrder)
-                {
-                    rows.Add(new PrivateAllIncomesRow(
-                        raw.SourceRowNumber,
-                        year,
-                        yearType,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        spec.IncomesType,
-                        PrivateAllIncomesValueParser.ParseAmount(GetRequired(raw, spec.AmountField), raw.SourceRowNumber, spec.AmountField),
-                        PrivateAllIncomesValueParser.ParsePercent(GetRequired(raw, spec.PercentField), raw.SourceRowNumber, spec.PercentField)));
-                }
+                rows.Add(new PrivateAllIncomesBusinessRow(raw.SourceRowNumber, year, yearType, dataSource, universityId, universityKey,
+                    PrivateAllIncomesValueParser.ParseAmount(raw.TuitionAmount, raw.SourceRowNumber, PrivateAllIncomesField.TuitionAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.TuitionPercent, raw.SourceRowNumber, PrivateAllIncomesField.TuitionPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.IndustryAmount, raw.SourceRowNumber, PrivateAllIncomesField.IndustryAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.IndustryPercent, raw.SourceRowNumber, PrivateAllIncomesField.IndustryPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.GrantsAmount, raw.SourceRowNumber, PrivateAllIncomesField.GrantsAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.GrantsPercent, raw.SourceRowNumber, PrivateAllIncomesField.GrantsPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.ReceivedAmount, raw.SourceRowNumber, PrivateAllIncomesField.ReceivedAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.ReceivedPercent, raw.SourceRowNumber, PrivateAllIncomesField.ReceivedPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.InterestAmount, raw.SourceRowNumber, PrivateAllIncomesField.InterestAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.InterestPercent, raw.SourceRowNumber, PrivateAllIncomesField.InterestPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.InvestAmount, raw.SourceRowNumber, PrivateAllIncomesField.InvestAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.InvestPercent, raw.SourceRowNumber, PrivateAllIncomesField.InvestPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.OtherAmount, raw.SourceRowNumber, PrivateAllIncomesField.OtherAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.OtherPercent, raw.SourceRowNumber, PrivateAllIncomesField.OtherPercent),
+                    PrivateAllIncomesValueParser.ParseAmount(raw.TotalAmount, raw.SourceRowNumber, PrivateAllIncomesField.TotalAmount),
+                    PrivateAllIncomesValueParser.ParsePercent(raw.TotalPercent, raw.SourceRowNumber, PrivateAllIncomesField.TotalPercent)));
             }
             catch (AccountingImportException ex)
             {
@@ -173,37 +165,6 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<PrivateAllIncomesField, int> map, PrivateAllIncomesField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
 
-    private static string GetRequired(PrivateAllIncomesRawRow row, PrivateAllIncomesField field)
-        => GetOptional(row, field)
-           ?? throw new AccountingImportException(
-           [
-               new("MissingCellValue", $"Missing required value for {field}.", row.SourceRowNumber, field.ToString()),
-           ]);
-
-    private static string? GetOptional(PrivateAllIncomesRawRow row, PrivateAllIncomesField field)
-        => field switch
-        {
-            PrivateAllIncomesField.TuitionAmount => row.TuitionAmount,
-            PrivateAllIncomesField.TuitionPercent => row.TuitionPercent,
-            PrivateAllIncomesField.IndustryAmount => row.IndustryAmount,
-            PrivateAllIncomesField.IndustryPercent => row.IndustryPercent,
-            PrivateAllIncomesField.GrantsAmount => row.GrantsAmount,
-            PrivateAllIncomesField.GrantsPercent => row.GrantsPercent,
-            PrivateAllIncomesField.ReceivedAmount => row.ReceivedAmount,
-            PrivateAllIncomesField.ReceivedPercent => row.ReceivedPercent,
-            PrivateAllIncomesField.InterestAmount => row.InterestAmount,
-            PrivateAllIncomesField.InterestPercent => row.InterestPercent,
-            PrivateAllIncomesField.InvestAmount => row.InvestAmount,
-            PrivateAllIncomesField.InvestPercent => row.InvestPercent,
-            PrivateAllIncomesField.OtherAmount => row.OtherAmount,
-            PrivateAllIncomesField.OtherPercent => row.OtherPercent,
-            PrivateAllIncomesField.TotalAmount => row.TotalAmount,
-            PrivateAllIncomesField.TotalPercent => row.TotalPercent,
-            _ => null,
-        };
-
-    private sealed record IncomeExpansionSpec(PrivateAllIncomesField AmountField, PrivateAllIncomesField PercentField, string IncomesType);
-
     ErrorCollection<PrivateAllIncomesBusinessRulesResult> IStage<PrivateAllIncomesValidatedSourceWorkbook, ErrorCollection<PrivateAllIncomesBusinessRulesResult>>.Execute(PrivateAllIncomesValidatedSourceWorkbook input)
         => AccountingSeedStageExecution.Execute(
             "ApplyBusinessRules",
@@ -222,7 +183,17 @@ public sealed class PrivateAllIncomesShapeTargetStage(AccountingSeedPipelineCont
     : IShapeTargetStage<PrivateAllIncomesBusinessRulesResult, ShapedPrivateAllIncomesBatch>
 {
     public ShapedPrivateAllIncomesBatch Execute(PrivateAllIncomesBusinessRulesResult input)
-        => new(new PrivateAllIncomesBatch(input.Rows), input.UniversityResolutionMode);
+        => new(new PrivateAllIncomesBatch(input.Rows.SelectMany(static row => new[]
+        {
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "TUITION", row.TuitionAmount, row.TuitionPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "INDUSTRY", row.IndustryAmount, row.IndustryPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "GRANTS", row.GrantsAmount, row.GrantsPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "RECEIVED", row.ReceivedAmount, row.ReceivedPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "INTEREST", row.InterestAmount, row.InterestPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "INVEST", row.InvestAmount, row.InvestPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "OTHER", row.OtherAmount, row.OtherPercent),
+            new PrivateAllIncomesRow(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "TOTAL", row.TotalAmount, row.TotalPercent),
+        }).ToArray()), input.UniversityResolutionMode);
 
     ErrorCollection<ShapedPrivateAllIncomesBatch> IStage<PrivateAllIncomesBusinessRulesResult, ErrorCollection<ShapedPrivateAllIncomesBatch>>.Execute(PrivateAllIncomesBusinessRulesResult input)
         => AccountingSeedStageExecution.Execute(
@@ -337,7 +308,7 @@ public sealed class PrivateAllIncomesProjectResultStage(AccountingSeedPipelineCo
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-public sealed record PrivateAllIncomesBusinessRulesResult(IReadOnlyList<PrivateAllIncomesRow> Rows, string UniversityResolutionMode);
+public sealed record PrivateAllIncomesBusinessRulesResult(IReadOnlyList<PrivateAllIncomesBusinessRow> Rows, string UniversityResolutionMode);
 
 public sealed record ShapedPrivateAllIncomesBatch(PrivateAllIncomesBatch Batch, string UniversityResolutionMode);
 

@@ -1,0 +1,71 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "base": "85d15694b359aa3abd7e46b43db60c6b166ea873",
+  "runtimeChanged": false,
+  "reviewComments": [
+    4171711417,
+    4171711428,
+    4171711440
+  ],
+  "dotnet": {
+    "passed": 1880,
+    "failed": 0,
+    "skipped": 1,
+    "evidence": "/tmp/pr325-dotnet-green/events/root/2026-10-03/events.json"
+  },
+  "python": {
+    "passed": 377,
+    "evidence": "/tmp/pr325-python-green/events/root/2026-10-03/events.json"
+  },
+  "red": {
+    "python": "/tmp/pr325-python-red/events/root/2026-10-03/events.json",
+    "sql": "/tmp/pr325-dotnet-red/events/root/2026-10-03/events.json",
+    "sqlActualCollation": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  "build": "/tmp/build-log-bw14jkqa.json",
+  "replays": [
+    {
+      "mode": "plain",
+      "path": "src/cli/.local/accounting-offline-20261003-plain/pr325-review/facts.json",
+      "sha256": "7032132f4996ae5dc6fdf434266f03b1368ba3d2d639fce2d5b13eeea508d93d",
+      "profiles": 13,
+      "success": true,
+      "sourcesUnchanged": true,
+      "financialStandalonePassed": 6,
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "1cb9647f0aff7359b6489721b0283724063e602a6bc522243d0455c99a605b53"
+      }
+    },
+    {
+      "mode": "identity",
+      "path": "src/cli/.local/accounting-offline-20261003-identity/pr325-review/facts.json",
+      "sha256": "17c290ce6c0d3171f4a8b03d842de17e93ecfb914bcc9e089e220df7fede69c5",
+      "profiles": 13,
+      "success": true,
+      "sourcesUnchanged": true,
+      "financialStandalonePassed": 6,
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "b8284a0c6b59567ac1cb5d99fad75f382c5119a9eaffcbe0ff9eaa05ff942490"
+      }
+    }
+  ],
+  "limitations": [
+    "Counts include pre-existing dirty worktree tests, not clean checkout totals",
+    "SQLite regression covers predicate and DISTINCT, not SQL Server collation",
+    "Formal schema metadata remains unverified; domain decision remains open"
+  ]
+}

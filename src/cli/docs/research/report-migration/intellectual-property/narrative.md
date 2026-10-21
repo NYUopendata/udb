@@ -39,6 +39,8 @@ stdout 輸出單一 JSON summary；持久化 JSON 仍由 provider 寫檔。成�
 
 RPT_SEQ 宣告 INT PK，但沒有 identity 或 collation metadata；不能據此斷言正式表有／無 identity。使用者已明示核准離線 IDENTITY(101,3)、Chinese_Taiwan_Stroke_CI_AS 及模擬學校對照；SQL adapter 必須確認目標符合該技術契約才配業務 key，不自行配 RPT_SEQ。正式資料庫不在本次查詢範圍。
 
+寫入前須核對全部16欄的名稱、順序、型別、長度、precision／scale、nullability、identity、文字 code page 與 computed 狀態。DOLLAR 僅接受同義的 numeric(20,2)／decimal(20,2)，不得由目標型別隱含捨入。任何不符均回報 TargetSchemaMismatch，且不得配置業務序號、bulk 寫入或提交交易。
+
 ## 審查與版本
 
 0.2.0 核准 D01、D02、D04；1.0.0 補來源證據及 D03 離線設定，允許依序骨架／RED／expected graph／填充／observed graph／GREEN／離線驗收。鎖版不是完成；正式 schema 與reference驗收不得以本輪模擬證據代替。
