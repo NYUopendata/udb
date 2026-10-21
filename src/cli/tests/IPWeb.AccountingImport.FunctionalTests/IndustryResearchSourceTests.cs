@@ -86,6 +86,49 @@ public sealed class IndustryResearchSourceTests
         finally{File.Delete(path);File.Delete(path+".manifest.json");File.Delete(artifact);}
     }
 
+    /// <summary>提交失敗仍保留PrepareWrite的12筆收據，並保留原錯誤且不宣稱已提交。</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Commit_failure_preserves_prepared_count_and_failure_receipt(bool existingJson)
+    {
+        var path=TestWorkbookFactory.CreateWorkbook("高教.xlsx","研1",[Headers,Row()]);
+        var artifact=path+".output.json";
+        try
+        {
+            var query=Substitute.For<IUniversityQueryService>();
+            IIndustryResearchPersistence persistence;
+            if(existingJson)
+            {
+                // Create the artifact after the initial output-path guard to exercise the Commit-time race.
+                query.GetUniversityKey("0001").Returns(_=>
+                {
+                    File.WriteAllText(artifact,"preserve");
+                    return new UniversityKeyDto("UNI","學校");
+                });
+                persistence=new JsonIndustryResearchPersistence();
+            }
+            else
+            {
+                persistence=Substitute.For<IIndustryResearchPersistence>();
+                persistence.Commit(Arg.Any<IndustryResearchWritePlan>(),Arg.Any<ImportRequest>())
+                    .Returns(_=>throw new AccountingImportException([new("CommitRejected","SQL constraint failure",null,null)]));
+            }
+            var outcome=new IndustryResearchImporter(query,persistence)
+                .Import(Request(path) with {OutputPath=artifact});
+            Assert.False(outcome.Success);
+            Assert.Equal(1,outcome.SourceRowCount);
+            Assert.Equal(12,outcome.PreparedRowCount);
+            Assert.Equal(12,Assert.Single(outcome.StageTraces,t=>t.Stage=="PrepareWrite").OutputCount);
+            Assert.Equal("PrepareWrite",outcome.StageTraces.Last().Stage);
+            Assert.NotEmpty(outcome.Issues);
+            Assert.Null(outcome.Persistence);
+            if(existingJson) Assert.Equal("preserve",File.ReadAllText(artifact));
+            else Assert.Contains(outcome.Issues,x=>x.Code=="CommitRejected");
+        }
+        finally {File.Delete(path);File.Delete(path+".manifest.json");File.Delete(artifact);}
+    }
+
     [Fact]
     public void Invalid_metric_halts_before_persistence()
     {
@@ -96,6 +139,7 @@ public sealed class IndustryResearchSourceTests
             var persistence=Substitute.For<IIndustryResearchPersistence>();
             var outcome=new IndustryResearchImporter(Substitute.For<IUniversityQueryService>(),persistence).Import(Request(path));
             Assert.False(outcome.Success);
+            Assert.Equal(0,outcome.PreparedRowCount);
             Assert.Contains(outcome.Issues,x=>x.Code=="InvalidAmount");
             persistence.DidNotReceiveWithAnyArgs().Commit(default!,default!);
         }

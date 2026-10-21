@@ -35,6 +35,8 @@ internal sealed class IndustryResearchSeedPipeline(IUniversityQueryService unive
             .AddTransient<IndustryResearchProjectResultStage>().BuildServiceProvider();
         var result=new TrackedPipelineExecutor(services).Execute(Definition,request);
         return result.IsSuccess && result.Response is not null ? result.Response :
-            new(false,"dbo.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT",context.SourceRowCount,0,context.SnapshotStageTraces(),AccountingSeedErrorMapper.ToValidationIssues(result.Errors),null);
+            new(false,"dbo.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT",context.SourceRowCount,
+                context.StageTraces.LastOrDefault(t=>t.Stage=="PrepareWrite")?.OutputCount??0,
+                context.SnapshotStageTraces(),AccountingSeedErrorMapper.ToValidationIssues(result.Errors),null);
     }
 }
