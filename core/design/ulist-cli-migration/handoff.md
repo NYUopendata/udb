@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I17補足N09／R03／R07／R09／D04，64案例為47已證、16部分、1未證，詳[案例對照](qa-case-evidence.md)及[I17證據](evidence/implementation-qa-boundaries.json)。334項一般xUnit及54項新容器xUnit通過，沒有產品業務程式變更。更正I16誤判：原store先建報告才bulk，原報告故障測例已可觸發；I16新增斷言仍有效。元培只跳過公函補值。前一commit為`55497aa6d`，本批SHA由git log取得；歷史限制仍保留，以本節及I17最新交接為準。
+整體目標active。最新I18補足R10／R11／M05，64案例為50已證、13部分、1未證，詳[案例對照](qa-case-evidence.md)及[I18證據](evidence/implementation-qa-exclusions.json)。341項一般xUnit及57項新容器xUnit通過，沒有產品業務程式變更或正式庫存取。元培只跳過公函補值。前一commit為`699629081`，本批SHA由git log取得；歷史限制與I17對I16報告順序的更正仍保留，以本節及I18最新交接為準。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I17實跑27項Python、334項一般xUnit、54項新容器xUnit，全部通過且容器移除已驗證。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I18實跑341項一般xUnit、57項新容器xUnit，全部通過且容器移除已驗證；Python27項沿用I17，本批未重跑。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -191,3 +191,13 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - I16「報告失敗被教師寫入遮蔽」已更正：buildReport先於bulk，原測試可觸發。I16測試改善仍保留，但別再引用舊錯誤結論。
 - 新增一般測試12項，總334；容器新增鍵碰撞與特殊文字2項，總54。最新私有證據container-qa-i17-second.json／同名前綴TRX；first只有nullable編譯失敗、沒有執行測試，已清除容器。一般verify與Python log均為/tmp/ulist-i17-*。
 - 本批產品無變更、未存取正式庫、未重跑完整資料或DOCX。全量仍以I14／I15為準；元培不擴張成整校跳過。不得重問已問未答的相同書冊資源問題，尚有獨立QA可完成。
+
+
+## I18最新交接
+
+- 剩14項：R14、D06／D07／D09／D10、M02、B02～B09。完整DOCX／字型渲染仍未驗收，勿重問已問未答的相同資源問題；繼續可獨立執行的QA。
+- 文件差異來源：format-cells.json的表9／10／11第5列要求離職排除，表3第5列要求校外教學排除，目錄第4列及表4第7列為對內招生／特殊專班等。原碼三路AddTeacher及AreaType未排除；書冊原ExportDoc依STATUS篩選。DocumentOnlyRuleTests以固定非空反例並執行原碼投影，不能改成遵循文件刪列。
+- M05鍵碰撞在第3個配發鍵，113 SECOND人工列、舊selection保留；TVEDB／all替換競爭是不同operation、相同資料。測試沒有宣稱不同即時快照都可通過fresh檢查。
+- 私有最終證據：/tmp/ulist-acceptance-i2/container-qa-i18-first.json與同名前綴TRX（57項）；/tmp/ulist-i18-verify.log（341項、build／publish）；integration-build-second.log為循序建置成功。最初integration-build.log只有deps.json被另一build占用的失敗，之後不要同時build共用obj／bin的專案。
+- R14後續應固定非空行政傳真分機及系所／學制分類的完整標準套件鏈路。原AddUnit不讀傳真分機，AddDepartment不讀分類且忽略FaxExtension；AddEduSystem才將Additional／SchoolSystemType存入學制。先核對這些實際原碼，不能因標準表有欄就自行新增DB映射。
+- 本批只有3個測試檔及QA文件／證據；產品程式不變，未查正式庫、未重跑Python／全量／DOCX。選擇性atomic commit，不push，其他未追蹤工作檔及stash維持原狀。

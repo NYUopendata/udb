@@ -276,3 +276,14 @@ N09由新合成來源產生器建立12張原始XLSX，實際呼叫Python normali
 27項Python、334項一般xUnit、54項新容器xUnit通過，Release build／publish及整合測試專案建置零警告零錯誤。第一次容器runner因新增測試的OpenXML nullable編譯錯誤停止，測試未執行且容器已清除；補齊已驗證節點的nullability後，second完整通過並確認移除。沒有改產品業務程式、沒有存取正式庫或重跑全量資料／DOCX。
 
 詳[最新案例對照](qa-case-evidence.md)及[I17證據](evidence/implementation-qa-boundaries.json)。剩餘優先處理文件排除差異、分類／傳真分機、CLI故障出口、替換競爭與書冊完整渲染；整體目標active。更新本批交接及atomic commit，不push，其他工作檔保持原狀。
+
+
+## I18：文件排除差異與教師替換故障驗收
+
+I17已提交`699629081`。新增7個一般測試固定文件與程式的差異：行政／院聘／系聘離職教師仍接受，校外教學校區對應2且保留；對內招生／特殊專班、Y／N學制均依原碼匯入。每案業務欄位對照實際legacy Reader／AppService／DataTable；格式儲存格的表名與列號已記入[案例對照](qa-case-evidence.md)。書冊容器案例確認兩標籤與STATUS=Y時仍列學系，改N才排除學院而保留學校，未新增文件限定的跨階段刪除。
+
+教師產製新增實際第3個配發鍵碰撞，SQL回2601／2627；舊selection、舊4列、113 SECOND人工列保留，新列／ledger及配號回滾。另用TVEDB與all兩個operation競爭同一舊selection，只有一個成功，另一個回MaterialReplacementRequired，只配號4筆。這兩個請求的資料相同，沒有宣稱不同即時快照同時提交；沒有宣稱IDENTITY回復。
+
+341項一般xUnit、57項全新容器xUnit通過；Release build／publish及整合專案建置零警告零錯誤。第一次同時啟動兩個build造成共用deps.json檔案占用，MSB4018；待一般測試結束後循序重建通過，屬建置排程問題，沒有改產品程式。容器26表415欄metadata回讀通過並確認移除；正式庫沒有存取。Python與全量原始資料本批未重跑，分別沿用I17及I14／I15證據。
+
+本批補足R10／R11／M05，64案例為50已證、13部分、1未證；14項尚未完整證明，完整DOCX與渲染仍未完成。詳[I18證據](evidence/implementation-qa-exclusions.json)。下一步分類／傳真分機、CLI故障出口、年度／section矩陣及完整書冊；整體目標active。元培只跳過公函補值，其他資料照常；本批atomic commit、不push。

@@ -56,6 +56,21 @@ public sealed class BookDatabaseTests : IAsyncLifetime
     }
 
     [Fact]
+    [Trait("CaseId", "R11")]
+    public async Task InternalRecruitmentAndSpecialProgramLabelsDoNotReplaceLegacyStatusSelection()
+    {
+        await Execute("UPDATE dbo.SYS_B_DEP_DET SET STATUS='Y',Additional=N'對內招生',SchoolSystemType=N'特殊專班'");
+        var selected=new BookAssemblyService().Build(await new SqlBookQueryService(connection).ReadAsync(Request));
+        var school=Assert.Single(Assert.Single(selected.Files).Schools);
+        var college=Assert.Single(school.Colleges);
+        Assert.Contains(college.Managers.Rows,r=>r[0].Text=="學系甲" && r[1].Text=="學士");
+        await Execute("UPDATE dbo.SYS_B_DEP_DET SET STATUS='N'");
+        var stopped=new BookAssemblyService().Build(await new SqlBookQueryService(connection).ReadAsync(Request));
+        Assert.Empty(Assert.Single(Assert.Single(stopped.Files).Schools).Colleges);
+        Assert.Equal("Selected",Assert.Single(stopped.Results).Status);
+    }
+
+    [Fact]
     public async Task OriginalViewDoesNotFilterDictionaryActiveAndRetainsLookupMultiplicity()
     {
         await Execute("UPDATE dbo.SSYS_COMBOBOX_LIST SET ACTIVE='N' WHERE DATA_TYPE IN ('BUILD_TYPE','UNIVERSITY_TYPE')");

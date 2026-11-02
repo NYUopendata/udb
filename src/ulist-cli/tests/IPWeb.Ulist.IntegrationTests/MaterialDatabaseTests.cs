@@ -152,6 +152,67 @@ public sealed class MaterialDatabaseTests : IAsyncLifetime
         Assert.Equal(4,await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_SELECTION s JOIN dbo.ULIST_MATERIAL_ROW_MAP m ON m.OPERATION_ID=s.OPERATION_ID AND m.PROVIDER=s.PROVIDER JOIN dbo.SYS_RPT_TEACHER_QUERY q ON q.TEACHER_QUERY_KEY=m.TEACHER_QUERY_KEY WHERE q.EXPERTISE=N'更新專長'"));
     }
     [Fact]
+    [Trait("CaseId", "M05")]
+    public async Task ThirdProjectedKeyCollisionPreservesPreviousSelectionRowsAndManualData()
+    {
+        var old=await Plan();var store=new SqlMaterialStore(connection);await store.CommitAsync(old,null,Report(old));
+        await ExecuteAsync("UPDATE dbo.SYS_B_TEACHER SET EXPERTISE=N'新版本專長' WHERE TEACHER_TYPE='Teacher'");
+        var next=await Plan();Assert.Equal(4,next.Candidates.Count);
+        var before=await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'");
+        var collision=(before+3).ToString("X12",CultureInfo.InvariantCulture);
+        await using(var c=await ContainerDatabaseTests.OpenAsync())
+        await using(var q=new SqlCommand("""
+            INSERT dbo.SYS_RPT_TEACHER_QUERY(TEACHER_QUERY_KEY,TEACHER_QUERY_SERIAL_KEY,YEAR,IMPORT_TYPE,TEACHER_NAME,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+            VALUES(@key,1,113,'SECOND',N'人工保留','Y','2026/11/03 00:00:00','human',1)
+            """,c))
+        {q.Parameters.Add("@key",SqlDbType.NVarChar,12).Value=collision;await q.ExecuteNonQueryAsync();}
+
+        var error=await Assert.ThrowsAsync<SqlException>(()=>store.CommitAsync(next,old.OperationId,Report(next)));
+
+        Assert.Contains(error.Number,new[]{2601,2627});
+        Assert.Equal(before,await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(5,await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY"));
+        Assert.Equal(1,await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY WHERE YEAR=113 AND IMPORT_TYPE='SECOND' AND TEACHER_NAME=N'人工保留' AND ACTIVE='Y'"));
+        Assert.Equal(0,await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY WHERE EXPERTISE=N'新版本專長'"));
+        Assert.Equal(1,await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_OPERATION"));
+        Assert.Equal(4,await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_ROW_MAP"));
+        await using var verify=await ContainerDatabaseTests.OpenAsync();
+        await using var selection=new SqlCommand("SELECT OPERATION_ID FROM dbo.ULIST_MATERIAL_SELECTION",verify);
+        Assert.Equal(old.OperationId,await selection.ExecuteScalarAsync());
+    }
+
+    [Fact]
+    [Trait("CaseId", "M05")]
+    public async Task ConcurrentDifferentReplacementsOfSameSelectionHaveOneWinner()
+    {
+        var old=await Plan();var store=new SqlMaterialStore(connection);await store.CommitAsync(old,null,Report(old));
+        await ExecuteAsync("UPDATE dbo.SYS_B_TEACHER SET EXPERTISE=N'競爭版本專長' WHERE TEACHER_TYPE='Teacher'");
+        var one=await Plan();
+        var allSnapshot=await new SqlMaterialQueryService(connection).ReadAsync(Request with {Source="all"});
+        var two=new TeacherMaterialPlanner(new ImportStorageContract()).Build(allSnapshot,SqlMaterialQueryService.RulesHash,DateTimeOffset.UnixEpoch);
+        Assert.NotEqual(one.OperationId,two.OperationId);
+        Assert.Equal(4,one.Candidates.Count);Assert.Equal(4,two.Candidates.Count);
+        var before=await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'");
+        async Task<(string Id,bool Won)> Attempt(MaterialPlan plan)
+        {
+            try {var saved=await store.CommitAsync(plan,old.OperationId,Report(plan));Assert.False(saved.AlreadyCommitted);return(plan.OperationId,true);}
+            catch(ImportConflictException e){Assert.Equal("MaterialReplacementRequired",e.Message);return(plan.OperationId,false);}
+        }
+
+        var outcomes=await Task.WhenAll(Attempt(one),Attempt(two));
+
+        var winner=Assert.Single(outcomes,r=>r.Won);Assert.Single(outcomes,r=>!r.Won);
+        Assert.Equal(before+4,await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(8,await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY"));
+        Assert.Equal(4,await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY WHERE EXPERTISE=N'競爭版本專長'"));
+        Assert.Equal(2,await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_OPERATION"));
+        Assert.Equal(8,await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_ROW_MAP"));
+        await using var c=await ContainerDatabaseTests.OpenAsync();
+        await using var selection=new SqlCommand("SELECT OPERATION_ID FROM dbo.ULIST_MATERIAL_SELECTION",c);
+        Assert.Equal(winner.Id,await selection.ExecuteScalarAsync());
+    }
+
+    [Fact]
     public async Task SnapshotChangeAndEmptyProjectionCannotReplaceExistingSelection()
     {
         var p=await Plan();var store=new SqlMaterialStore(connection);await store.CommitAsync(p,null,Report(p));
