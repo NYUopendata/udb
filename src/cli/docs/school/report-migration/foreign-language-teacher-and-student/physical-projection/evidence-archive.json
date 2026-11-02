@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/foreign-language-teacher-and-student/physical-projection/evidence/school15-final-acceptance.tar.gz",
+      "sha256": "fbfb53b310bfc62f8bd270dc7e805db8712a92148b5f2e7bcfb1e0b1bf824431",
+      "bytes": 3124055,
+      "files": 386
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/foreign-language-teacher-and-student/physical-projection/evidence/school15-red-tests-reproduce.tar.gz",
+      "sha256": "43248bae2e77ad62e09b10c7e0dcf1c499237c883380c61b96da6952970e225f",
+      "bytes": 3176962,
+      "files": 132
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school15-normalization",
+  "status": "PASS"
+}

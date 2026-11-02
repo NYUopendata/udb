@@ -1,0 +1,225 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14370",
+  "database": "IPWEB_SCHOOL4_20261005",
+  "containerId": "35d9269de77095a44606c7b47b2bf8d63d3a52d11a5b5d28b5d643b2e087fadd",
+  "profiles": 4,
+  "replays": [
+    {
+      "label": "round1-profile0",
+      "sequenceBefore": 1,
+      "sequenceAfter": 318,
+      "existingRowsUnchanged": true,
+      "rows": 317,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 77471,
+        "BETWEEN_100_AND_199_COUNT": 1749,
+        "OVER_200_COUNT": 101
+      },
+      "auditMin": "2026/10/05 23:00:13",
+      "auditMax": "2026/10/05 23:00:13"
+    },
+    {
+      "label": "round1-profile1",
+      "sequenceBefore": 318,
+      "sequenceAfter": 635,
+      "existingRowsUnchanged": true,
+      "rows": 317,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 77647,
+        "BETWEEN_100_AND_199_COUNT": 1965,
+        "OVER_200_COUNT": 107
+      },
+      "auditMin": "2026/10/05 23:00:14",
+      "auditMax": "2026/10/05 23:00:14"
+    },
+    {
+      "label": "round1-profile2",
+      "sequenceBefore": 635,
+      "sequenceAfter": 1148,
+      "existingRowsUnchanged": true,
+      "rows": 513,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 69527,
+        "BETWEEN_100_AND_199_COUNT": 333,
+        "OVER_200_COUNT": 41
+      },
+      "auditMin": "2026/10/05 23:00:15",
+      "auditMax": "2026/10/05 23:00:15"
+    },
+    {
+      "label": "round1-profile3",
+      "sequenceBefore": 1148,
+      "sequenceAfter": 1638,
+      "existingRowsUnchanged": true,
+      "rows": 490,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 71902,
+        "BETWEEN_100_AND_199_COUNT": 682,
+        "OVER_200_COUNT": 61
+      },
+      "auditMin": "2026/10/05 23:00:16",
+      "auditMax": "2026/10/05 23:00:16"
+    },
+    {
+      "label": "round2-profile0",
+      "sequenceBefore": 1638,
+      "sequenceAfter": 1955,
+      "existingRowsUnchanged": true,
+      "rows": 317,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 77471,
+        "BETWEEN_100_AND_199_COUNT": 1749,
+        "OVER_200_COUNT": 101
+      },
+      "auditMin": "2026/10/05 23:00:17",
+      "auditMax": "2026/10/05 23:00:17"
+    },
+    {
+      "label": "round2-profile1",
+      "sequenceBefore": 1955,
+      "sequenceAfter": 2272,
+      "existingRowsUnchanged": true,
+      "rows": 317,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 77647,
+        "BETWEEN_100_AND_199_COUNT": 1965,
+        "OVER_200_COUNT": 107
+      },
+      "auditMin": "2026/10/05 23:00:18",
+      "auditMax": "2026/10/05 23:00:18"
+    },
+    {
+      "label": "round2-profile2",
+      "sequenceBefore": 2272,
+      "sequenceAfter": 2785,
+      "existingRowsUnchanged": true,
+      "rows": 513,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 69527,
+        "BETWEEN_100_AND_199_COUNT": 333,
+        "OVER_200_COUNT": 41
+      },
+      "auditMin": "2026/10/05 23:00:19",
+      "auditMax": "2026/10/05 23:00:19"
+    },
+    {
+      "label": "round2-profile3",
+      "sequenceBefore": 2785,
+      "sequenceAfter": 3275,
+      "existingRowsUnchanged": true,
+      "rows": 490,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 71902,
+        "BETWEEN_100_AND_199_COUNT": 682,
+        "OVER_200_COUNT": 61
+      },
+      "auditMin": "2026/10/05 23:00:20",
+      "auditMax": "2026/10/05 23:00:20"
+    },
+    {
+      "label": "retry-profile0",
+      "sequenceBefore": 3275,
+      "sequenceAfter": 3592,
+      "existingRowsUnchanged": true,
+      "rows": 317,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 77471,
+        "BETWEEN_100_AND_199_COUNT": 1749,
+        "OVER_200_COUNT": 101
+      },
+      "auditMin": "2026/10/05 23:00:22",
+      "auditMax": "2026/10/05 23:00:23"
+    },
+    {
+      "label": "retry-profile1",
+      "sequenceBefore": 3592,
+      "sequenceAfter": 3909,
+      "existingRowsUnchanged": true,
+      "rows": 317,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 77647,
+        "BETWEEN_100_AND_199_COUNT": 1965,
+        "OVER_200_COUNT": 107
+      },
+      "auditMin": "2026/10/05 23:00:25",
+      "auditMax": "2026/10/05 23:00:25"
+    },
+    {
+      "label": "retry-profile2",
+      "sequenceBefore": 3909,
+      "sequenceAfter": 4422,
+      "existingRowsUnchanged": true,
+      "rows": 513,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 69527,
+        "BETWEEN_100_AND_199_COUNT": 333,
+        "OVER_200_COUNT": 41
+      },
+      "auditMin": "2026/10/05 23:00:28",
+      "auditMax": "2026/10/05 23:00:28"
+    },
+    {
+      "label": "retry-profile3",
+      "sequenceBefore": 4422,
+      "sequenceAfter": 4912,
+      "existingRowsUnchanged": true,
+      "rows": 490,
+      "all17ColumnsCompared": true,
+      "countSums": {
+        "EACH_SEMESTER_COUNT": 71902,
+        "BETWEEN_100_AND_199_COUNT": 682,
+        "OVER_200_COUNT": 61
+      },
+      "auditMin": "2026/10/05 23:00:30",
+      "auditMax": "2026/10/05 23:00:30"
+    }
+  ],
+  "rollbacks": [
+    {
+      "profile": 0,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 9923,
+      "identityAfterFailure": 10874,
+      "retry": true
+    },
+    {
+      "profile": 1,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 11825,
+      "identityAfterFailure": 12776,
+      "retry": true
+    },
+    {
+      "profile": 2,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 13727,
+      "identityAfterFailure": 15266,
+      "retry": true
+    },
+    {
+      "profile": 3,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 16805,
+      "identityAfterFailure": 18275,
+      "retry": true
+    }
+  ],
+  "finalRows": 4912,
+  "finalSequence": 4912,
+  "sourceAndNormalizedHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED"
+}

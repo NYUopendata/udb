@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "receipt": "src/cli/.local/school15-normalization/red/receipt.json",
+  "receiptSha256": "da0f7b874f91bd684199fa1194158293108323ad9bab82ac8e168c4d1259b606",
+  "sourceSnapshots": 29,
+  "allSourceAndEvidenceHashesVerified": true,
+  "actualCSharpAssertFailures": 28,
+  "existingPythonControls": 10,
+  "unexpectedPasses": 0,
+  "runtimeUnfilled": true,
+  "fillAuthorized": true,
+  "scope": "fixed17 with explicit missing system/teacher fields; raw Unicode and legacy SQL projection unchanged"
+}

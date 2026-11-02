@@ -21,6 +21,7 @@ class NormalizedSheet:
     source_data_start_row: int
     source_data_end_row: int
     applied_data_row_transforms: list[str]
+    projection_metadata: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,10 @@ class NormalizationRule:
     year_type: str = "N/A"
     data_source: str = "N/A"
     year: int | None = None
+    projection: dict | None = None
+    unpivot: dict | None = None
+    physical_projection: dict | None = None
+    exclusive_group: str | None = None
 
 
 @dataclass(frozen=True)

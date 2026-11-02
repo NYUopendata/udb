@@ -1,0 +1,166 @@
+contract_id: school.fees_charges_standards.import
+version: 0.7.0
+status: approved_for_implementation
+updated: 2026-10-06
+bindings:
+  narrative: narratives/school-fees-charges-standards.md
+  review: ../school/report-migration/school-fees-charges-standards-proposal.md
+  source_observations: ../school/report-migration/school11-source-observations-2026-10-03.json
+command: school-fees-charges-standards import
+source_profiles: [hedb_school11_flat, tvedb_school11_flat]
+source:
+  required_option: --manifest
+  identity: original_full_sourcePath_from_verified_manifest
+  before_any_lookup: [source_readable, sourceSha256_matches_raw, outputSha256_matches_input, normalized_input_boundary_verified]
+  readonly: true
+  normalized_by: shared_workbook_preprocessor
+  blank_row_policy: normalized_rows_must_match_manifest_count_no_silent_blank_termination
+  headers: [學年度, 學校代碼, 學系代碼, 學系名稱, 學費收費基準, 雜費收費基準, 備註]
+  system_headers_any: [學制代碼, 學制名稱]
+  system_lookup_order: fixed_profile_system_column_code_or_name_reference_lookup
+pipeline:
+  runtime: Infrastructure.Seed.DataPipeline
+  ReadSource: {boundary: Effect, owns: [readonly_excel_dto, readonly_reference_snapshots, injectable_single_audit_clock, fresh_json_output_preflight]}
+  Validate: {boundary: Pure, owns: [source_shape, required_headers]}
+  ApplyBusinessRules: {boundary: Pure, owns: [signed_int32_year, filename_data_source, resolved_grain_first_row_wins, empty_lookup_fallback]}
+  ShapeTarget: {boundary: Pure, owns: [single_target_row_per_distinct_grain, varchar_year_representation, explicit_nbsp_to_ascii_space, target_capacity]}
+  PrepareWrite: {boundary: Pure, owns: [provider_independent_full_17_column_plan, ordinal_identity_placeholder, fixed_audit_projection]}
+  Commit: {boundary: Effect, owns: [persistence_port]}
+  ProjectResult: {boundary: Pure, owns: [summary, trace_projection]}
+lookup:
+  university: shared_IUniversityQueryService_GetUniversityKey
+  normalized_id: trimmed_text_padleft4_preserve_alphanumeric
+  missing_university: empty_string
+  shared_predicate_delta: CURRENT_active_nonold_and_duplicate_ambiguity_failure_inherited_not_legacy_equivalence
+  school_system: readonly_Dapper_SYS_SYSTEM_DET
+  school_system_code_predicate: SCHOOL_SYSTEM_equals_parameter
+  school_system_name_predicate: SYSTEM_NAME_equals_parameter
+  school_system_cardinality: first_row_or_empty_string
+  error_precedence_delta: normalized_input_contract_before_lookup_then_ReadSource_snapshots_before_Rules_so_lookup_failure_can_precede_invalid_year
+business:
+  distinct_grain: [raw_year, university_key, isced_id, department_name, system_key]
+  duplicate_policy: first_wins
+  fee_values: trimmed_text_preserve_ranges_and_literal_NULL
+  empty_remark: empty_string
+  data_source: original_full_sourcePath_ordered_contains_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins
+  unknown_data_source: empty_string
+  invalid_year: fail_not_skip
+persistence:
+  table: SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS
+  providers: [json, mssql]
+  json_output: new_file_only_atomic_CreateNew_never_overwrite
+  audit_clock: single_ReadSource_effect_snapshot_same_for_all_rows_and_providers
+  sql_projection: replace_temporary_business_key_only_then_DataTable_materialization
+  transaction: sequence_and_bulk_atomic
+  key: {sequence: SEQ_RPT, format: uppercase_hex12}
+  rpt_seq: database_identity_independent_from_business_key
+  fixed: {CHARGES_STANDARDS_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS.md
+  year_storage: varchar12_from_invariant_signed_int32
+  nullable_columns: [REMARK]
+target_text:
+  approved_mapping: {from: U+00A0, to: U+0020}
+  columns: [YEAR, DATA_SOURCE, UNIVERSITY_KEY, ISCED_ID, DEPARTMENT_NAME, SYSTEM_ID, SCHOOL_FEES, MISCELLANEOUS_FEES, REMARK]
+  order: after_existing_reader_trim_and_business_grain_before_target_capacity
+  unchanged: [source_excel, normalized_excel, manifest_hashes, Rules_grain, other_characters]
+  prohibited: [blanket_unicode_normalization, arbitrary_question_mark_fallback]
+  cjk_compatibility_sql_storage:
+    cli_and_json: preserve_original_codepoints
+    sql: existing_CP950_conversion_only
+    verified_conversions: [{from: U+F9E4, to: U+7406}, {from: U+F969, to: U+6578}]
+    capacity: count_CP950_bytes_of_verified_storage_projection_without_replacing_plan_values
+    other_unrepresentable_characters: reject_no_general_bestfit
+  decision: ../school/report-migration/school11-source-preservation-decision-2026-10-05.md
+acceptance:
+  environment: offline_local_school_acceptance_container_only
+  formal_database_connection: prohibited
+  amendment_scope: explicit_NBSP_target_mapping_and_existing_SQL_CJK_storage_projection
+  oracle: tools/acceptance/verify_school_fees_mssql_acceptance.py
+  expected_authority: independent_raw_openpyxl_and_readonly_reference_snapshot_never_cli_output
+  transport: local_unix_docker_socket_only_inspect_loopback_port_and_database_before_fixed_readonly_sql
+  credentials: SQLCMDPASSWORD_inherited_environment_never_argv_or_logs
+  source_guard: raw_and_normalized_hashes_exact_headers_and_cells_blank_type_loss_fail_closed
+  run_evidence: actual_process_exit_full_stdout_stderr_hash_outcome_hash_run_time_window_schema_before_after_rows_and_sequence
+  replay: manifest_order_each_profile_two_successful_rounds_counts_derived_from_source
+  all_columns: nine_business_and_eight_technical_columns_exact_except_documented_provider_materialization
+  clock: exact_19_character_format_actual_process_window_and_single_value_per_batch
+  rollback: PrepareWrite_success_no_Commit_success_process_exit2_UnexpectedImportError_exact_unique_CHECK_constraint_before_after_all_existing_rows_and_sequence_exact_then_retry
+  evidence_limits: missing_or_stale_process_evidence_fails_no_self_asserted_pass
+  oracle_red_gate: import_compile_and_collection_success_each_expected_test_executes_assertion_failure_before_fill_review
+  formal_schema_metadata: NOT_VERIFIED
+  identity_overlay: explicit_offline_assumption
+  oracle_expected_profile: required_reviewed_identity_seed_increment_and_collation_no_implicit_fixture_defaults
+  collation_assumption: Chinese_Taiwan_Stroke_CI_AS_codepage950_confirm_in_bootstrap
+  normalization_cell_type_limit: shared_normalizer_materializes_text_and_does_not_preserve_physical_blank_type_general_equivalence_not_claimed_selected_sources_require_no_blank_data_rows
+  evidence: [raw_source_hash_unchanged, normalized_parity, ordered_all_columns, true_numeric_sums, two_round_no_reset, rollback_retry, preexisting_rows_unchanged]
+  db_dependencies: [SYS_B_UNIVERSITY, OPENDATA_B_SBRD_UNIVERSITY_MTL, SYS_SYSTEM_DET, SYS_SEQ, SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS]
+  completion: PASS_ISOLATED_REAL_SOURCE_SYNTHETIC_REFERENCES
+  completion_evidence: ../school/report-migration/school11-acceptance-2026-10-05.json
+acceptance_db:
+  university_key_prefix: UNI-
+  reference_kind: synthetic_fixture_from_source_identifiers_not_formal_reference_snapshot
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: source_school_ids_and_names_plus_synthetic_current_flags
+      reset_policy: never_during_two_round_acceptance
+      verification_query_or_assertion: every_source_code_matches_one_active_nonold_fixture
+    - object_name: OPENDATA_B_SBRD_UNIVERSITY_MTL
+      object_role: current_university_projection
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md
+      seed_source: synthetic_CURRENT_projection_not_formal_view
+      reset_policy: never_during_two_round_acceptance
+      verification_query_or_assertion: every_source_code_has_CURRENT_projection
+    - object_name: SYS_SYSTEM_DET
+      object_role: school_system_lookup
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/SchoolFeesSystemQueryService.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      seed_source: eight_source_tokens_with_distinct_synthetic_keys_no_inferred_cross_profile_mapping
+      reset_policy: never_during_two_round_acceptance
+      verification_query_or_assertion: every_source_code_or_name_matches_exactly_one_fixture
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SchoolFeesPersistence.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: shared_SEQ_RPT_zero_safe_initial_value
+      reset_policy: never_during_two_round_acceptance
+      verification_query_or_assertion: two_round_delta_and_failed_bulk_rollback_no_INT_MAX_claim
+    - object_name: SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SchoolFeesPersistence.cs]
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS.md
+      seed_source: empty_then_guard_sentinel_before_real_source_import
+      reset_policy: never_during_two_round_acceptance
+      verification_query_or_assertion: identity_101_3_offline_overlay_full_17_columns_and_source_parity
+  reference_seed_overrides:
+    system_det_rows:
+      - {system_det_key: S11H01, school_system: RB1, system_name: FIXTURE-HEDB-RB1}
+      - {system_det_key: S11H02, school_system: RB6, system_name: FIXTURE-HEDB-RB6}
+      - {system_det_key: S11H03, school_system: TB1, system_name: FIXTURE-HEDB-TB1}
+      - {system_det_key: S11H04, school_system: TB2, system_name: FIXTURE-HEDB-TB2}
+      - {system_det_key: S11T01, school_system: FIX-T01, system_name: 二專(日)}
+      - {system_det_key: S11T02, school_system: FIX-T02, system_name: 二技(日)}
+      - {system_det_key: S11T03, school_system: FIX-T03, system_name: 五專(日)}
+      - {system_det_key: S11T04, school_system: FIX-T04, system_name: 四技(日)}
+
+normalized_input_boundary:
+  manifest_schema: ipweb.school.normalized-sheet.v1
+  mandatory_bindings: [sourcePath, sourceSha256, configPath, configSha256, configId, configMapping, sourceSheet, outputPath, outputSha256, outputSheet, headers, dataRowCount]
+  config_binding: readable_absolute_config_path_hash_and_exact_selected_mapping_object
+  output_binding: exact_absolute_input_path_requested_sheet_and_row_count
+  profiles:
+    school-fees-charges-standards-hedb: [學年度, 學校代碼, 學校名稱, 學系代碼, 學系名稱, 學制代碼, 學制班別, 學費收費基準, 雜費收費基準, 備註]
+    school-fees-charges-standards-tvedb: [學年度, 學校代碼, 學校名稱, 學系代碼, 學系名稱, 學制名稱, 學費收費基準, 雜費收費基準, 備註]
+  layout: exact_profile_headers_at_physical_row_1_contiguous_rows_exact_column_width_unique_cell_references_no_formula_no_merged_cells
+  failure: reject_before_reference_lookup_or_write
+  expected_authority: independent_original_excel_reader_not_mapping_or_normalized_output
+  row_accounting: every_original_data_row_preserved_or_recorded_as_resolved_grain_duplicate_with_first_row_reference
+  mutation_controls: [drop_one_row, duplicate_one_row, swap_values_between_rows_preserving_totals]

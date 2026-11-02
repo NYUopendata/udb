@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/sird-director-and-supervisor-list/physical-projection/evidence/school13-final-acceptance.tar.gz",
+      "sha256": "59bad8d9ae263a462b22b18a874b895a456b3720e5f551b89c9118f5e13faa41",
+      "bytes": 7461705,
+      "files": 428
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/sird-director-and-supervisor-list/physical-projection/evidence/school13-red-tests-reproduce.tar.gz",
+      "sha256": "1912136f856f923f8693dd5e0fc7f92b2d1cd2612f13d262ce4fedddd0a2a8d1",
+      "bytes": 2428543,
+      "files": 136
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school13-normalization",
+  "status": "PASS"
+}

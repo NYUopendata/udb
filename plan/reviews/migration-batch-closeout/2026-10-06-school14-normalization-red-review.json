@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "receipt": "src/cli/.local/school14-normalization/red/receipt.json",
+  "receiptSha256": "9168830f7709ca7bdcace85a417469920f01382989e0493cc913d6c1923464f8",
+  "sourceSnapshots": 31,
+  "allSourceAndEvidenceHashesVerified": true,
+  "actualCSharpAssertFailures": 31,
+  "existingPythonControls": 10,
+  "unexpectedPasses": 0,
+  "runtimeUnfilled": true,
+  "fillAuthorized": true,
+  "scope": "fixed10 text-only input and original6/7-column report passthrough; preserve HTTP and commit/report outcomes"
+}

@@ -1,0 +1,60 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_12",
+  "status": "PASS_APPROVED_113_BOTH_SEMESTERS_TWO_PROFILES_FIXED12_OFFLINE",
+  "buildExit": 0,
+  "dotnetPassed": 3285,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 655,
+  "pythonSubtestsPassed": 28,
+  "originalLossControlsInSuite": 3,
+  "validBehaviorRed": 24,
+  "csharpRed": 24,
+  "pythonRed": 0,
+  "existingPythonControlsPassed": 13,
+  "graph": {
+    "types": 30,
+    "bindings": 7,
+    "calls": 512,
+    "errors": []
+  },
+  "originalRows": 290,
+  "originalPhysicalCellsIncludingHeaders": 2922,
+  "profiles": [
+    {
+      "profile": "hedb",
+      "sourceRows": 144,
+      "targetRowsPerRun": 720
+    },
+    {
+      "profile": "tvedb",
+      "sourceRows": 146,
+      "targetRowsPerRun": 730
+    }
+  ],
+  "initialRows": 4351,
+  "finalRows": 8701,
+  "addedRows": 4350,
+  "initialSequence": 4351,
+  "finalSequence": 8701,
+  "repeatPolicy": "APPEND_ALL_ROWS_TWO_ROUNDS_PLUS_RETRY",
+  "rollbackCases": 2,
+  "successSqlBatches": 6,
+  "rptSeq": "PER_BATCH_ZERO_BASED",
+  "existingCompositeKeysUnchanged": true,
+  "referencesSchemaPkUnchanged": true,
+  "acceptanceReceiptSha256": "8cd0f0d28673f3cbcb0ed40614a234e6ed7604e8748d2e846628582e27df39ca",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school12-normalization-red-review.json": "a94f677fb33055467828a24af8fa9083d55bf0829f74a32657907d87460394ce",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school12-original-excel-review.json": "514fc14bcbe644a4bd871c11c37984ec16d845c3f9535d8d12f0dea0eefdd878",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school12-normalization-second-agent-review-prompt.md": "6af8c3ac13e70fa2344c9ef6d67a6398541a1a472f2bdb5e3191cdfdf36396dc",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school12-normalization-second-agent-review.md": "3d46e90540eb2aea412150a26d96093edd4a025892bf3116e0702e93d2d1ed4d"
+  },
+  "formalSchema": "NOT_VERIFIED_NONIDENTITY_OFFLINE_OVERLAY",
+  "formalReference": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "executionDeviation": "No SQL before final architecture/SHA gate. Initial readonly historical baseline path pointed to school1-2 similarly named local directory; corrected to this slice repository archive before any writes. Related symlink test setup and first-fill collection syntax failures preserved; final fullsuite PASS.",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

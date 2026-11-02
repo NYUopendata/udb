@@ -1,0 +1,589 @@
+[
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+    "recordedSha256": "034cf18e7d29fc137cd2469f07f1bc9207351af05a9b8bd5190272ada056e978",
+    "actualSha256": "034cf18e7d29fc137cd2469f07f1bc9207351af05a9b8bd5190272ada056e978",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json",
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+    "recordedSha256": "9e4b428183be9dccbb312c6a809cd331d11f42ae8b047bbe14ce4d1e8f9d2b76",
+    "actualSha256": "9e4b428183be9dccbb312c6a809cd331d11f42ae8b047bbe14ce4d1e8f9d2b76",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json",
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/(1階)技職-校16.私立學校校長、董事會成員之配偶及三親等任職學校人數(技職俞志).xlsx",
+    "recordedSha256": "ad934f84f9006d515bdf801fcb6ccf165070c41aa5be99ae44ed0c7bda45915d",
+    "actualSha256": "ad934f84f9006d515bdf801fcb6ccf165070c41aa5be99ae44ed0c7bda45915d",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+    "recordedSha256": "b149eaaaba42337fc7e1feca4d8751f41efe94ea937a48d1b4f4db81c9c5e0b8",
+    "actualSha256": "b149eaaaba42337fc7e1feca4d8751f41efe94ea937a48d1b4f4db81c9c5e0b8",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/(1階)高教-校16.私立學校校長、董事會成員之配偶及三親等任職學校人數.xlsx",
+    "recordedSha256": "0b353cc0b997011af958e5bc5e798e43cd4c887af8b1f03fe86f9de21e5e783e",
+    "actualSha256": "0b353cc0b997011af958e5bc5e798e43cd4c887af8b1f03fe86f9de21e5e783e",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+    "recordedSha256": "2b444234c022f2451ea915905048948ad841b4d40ce92cdebbf4093115af5bd1",
+    "actualSha256": "2b444234c022f2451ea915905048948ad841b4d40ce92cdebbf4093115af5bd1",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/(1階)校16.私立學校校長、董事會成員之配偶及三親等任職學校人數(技職俞志).xlsx",
+    "recordedSha256": "8fe5ed6e4e8bc586f1dba5e9f22ac678746ebc062369a2856e58796700cc9356",
+    "actualSha256": "8fe5ed6e4e8bc586f1dba5e9f22ac678746ebc062369a2856e58796700cc9356",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+    "recordedSha256": "687f4d47a14e55d5bff54bbbf11f7fd6cdb52945e53d91df3419d75b0820181c",
+    "actualSha256": "687f4d47a14e55d5bff54bbbf11f7fd6cdb52945e53d91df3419d75b0820181c",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/原-(高3科鎮和)校16.私立學校校長、董事會成員之配偶及三親等任職學校人數.xlsx",
+    "recordedSha256": "fe82b3049139c84d84d67f6fc311975ddb541de24150c4cca98ba51a0250d841",
+    "actualSha256": "fe82b3049139c84d84d67f6fc311975ddb541de24150c4cca98ba51a0250d841",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校16.私立學校校長、董事會成員之配偶及三親等任職學校人數(技職俞志)-回填.xlsx",
+    "recordedSha256": "21b19986649f7705d15ddc529e1dffc9a4fbe8a21eee7fab3201cb017e71c781",
+    "actualSha256": "21b19986649f7705d15ddc529e1dffc9a4fbe8a21eee7fab3201cb017e71c781",
+    "status": "PASS",
+    "factFiles": [
+      "member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+    "recordedSha256": "a0dddae33d7a7eb5db2946264afd42249546c981e1dd577d26c148577fb4b447",
+    "actualSha256": "a0dddae33d7a7eb5db2946264afd42249546c981e1dd577d26c148577fb4b447",
+    "status": "PASS",
+    "factFiles": [
+      "graduate-credit-structure/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+    "recordedSha256": "39723f83ee88e2acb9dfbc8a8b9e229d10ebbb9d5aa1f984b7cac34202e0be0a",
+    "actualSha256": "39723f83ee88e2acb9dfbc8a8b9e229d10ebbb9d5aa1f984b7cac34202e0be0a",
+    "status": "PASS",
+    "factFiles": [
+      "graduate-credit-structure/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+    "recordedSha256": "44292342b102919a2c4227af5d24eea671817a66210839df4367b68812d23696",
+    "actualSha256": "44292342b102919a2c4227af5d24eea671817a66210839df4367b68812d23696",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+    "recordedSha256": "19717ff6967daf09363082b79d1cfcb8702c1bdaadb48e1f9077000848011b40",
+    "actualSha256": "19717ff6967daf09363082b79d1cfcb8702c1bdaadb48e1f9077000848011b40",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊-任期異常名單.xlsx",
+    "recordedSha256": "f8e309191d8414bfc7ef3ef64f8254fc606d3e581d81e8c79c9cd5cf188dc28e",
+    "actualSha256": "f8e309191d8414bfc7ef3ef64f8254fc606d3e581d81e8c79c9cd5cf188dc28e",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+    "recordedSha256": "3207f53564ca8ab4e40f1209542656c4b0030fb2eb68f70a7f29e377474a8654",
+    "actualSha256": "3207f53564ca8ab4e40f1209542656c4b0030fb2eb68f70a7f29e377474a8654",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+    "recordedSha256": "9d910efb3d20bb9ca72d4572fe7697c17b66d83a1846704f005f93196c24e6b9",
+    "actualSha256": "9d910efb3d20bb9ca72d4572fe7697c17b66d83a1846704f005f93196c24e6b9",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊-任期異常名單.xlsx",
+    "recordedSha256": "2a07016156717035674e1e8c55354babc21c5945255338294f858f204cc82fe9",
+    "actualSha256": "2a07016156717035674e1e8c55354babc21c5945255338294f858f204cc82fe9",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+    "recordedSha256": "48db57fbcd6e8f2522cec934b76a6b2f700ba57c2e0a4c1ed42e2946786b6a2e",
+    "actualSha256": "48db57fbcd6e8f2522cec934b76a6b2f700ba57c2e0a4c1ed42e2946786b6a2e",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+    "recordedSha256": "6fb358f0e212efb2e76b815000112421ffad57f57d7e4f7935714cf91ef78e16",
+    "actualSha256": "6fb358f0e212efb2e76b815000112421ffad57f57d7e4f7935714cf91ef78e16",
+    "status": "PASS",
+    "factFiles": [
+      "sird-director-and-supervisor-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計 .xlsx",
+    "recordedSha256": "07530d7947797dcdc29feff7a553a049d834f488ec5ff6cc885457b40f388587",
+    "actualSha256": "07530d7947797dcdc29feff7a553a049d834f488ec5ff6cc885457b40f388587",
+    "status": "PASS",
+    "factFiles": [
+      "sird-assistances-for-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+    "recordedSha256": "ea65e4a94dc373e373e1da55060d0f04c321876239088f44ca946eb6df8f0d20",
+    "actualSha256": "ea65e4a94dc373e373e1da55060d0f04c321876239088f44ca946eb6df8f0d20",
+    "status": "PASS",
+    "factFiles": [
+      "sird-assistances-for-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+    "recordedSha256": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+    "actualSha256": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+    "status": "PASS",
+    "factFiles": [
+      "sird-assistances-for-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/113-技專校10.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+    "recordedSha256": "cc2d2bd9dec92d4b500978236636458ce88090b13b24a3490248d0b20a629f04",
+    "actualSha256": "cc2d2bd9dec92d4b500978236636458ce88090b13b24a3490248d0b20a629f04",
+    "status": "PASS",
+    "factFiles": [
+      "sird-assistances-for-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校10.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+    "recordedSha256": "cd18c3985e5a6c53d29c12f255f1963bd1e0e3ba9e707b9cf748377345aa2781",
+    "actualSha256": "cd18c3985e5a6c53d29c12f255f1963bd1e0e3ba9e707b9cf748377345aa2781",
+    "status": "PASS",
+    "factFiles": [
+      "sird-assistances-for-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+    "recordedSha256": "15977ed5858ad455a5fb5a5484b9f9560b69438c769a975d96a23c8e15315877",
+    "actualSha256": "15977ed5858ad455a5fb5a5484b9f9560b69438c769a975d96a23c8e15315877",
+    "status": "PASS",
+    "factFiles": [
+      "foreign-language-teacher-and-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+    "recordedSha256": "f91e440a18c38817fe9740c501db0f388aaea68598fac5270fe6a03f5fa6d8b7",
+    "actualSha256": "f91e440a18c38817fe9740c501db0f388aaea68598fac5270fe6a03f5fa6d8b7",
+    "status": "PASS",
+    "factFiles": [
+      "foreign-language-teacher-and-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+    "recordedSha256": "a7d3c01bc519588d4a73b4d6a5b5ee0017a34ec464966de035c91e205574def4",
+    "actualSha256": "a7d3c01bc519588d4a73b4d6a5b5ee0017a34ec464966de035c91e205574def4",
+    "status": "PASS",
+    "factFiles": [
+      "foreign-language-teacher-and-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+    "recordedSha256": "2d5c6ab6265645b612db3abe2903248dcdb1e291ea0cbe413f4277be8fb2b3a5",
+    "actualSha256": "2d5c6ab6265645b612db3abe2903248dcdb1e291ea0cbe413f4277be8fb2b3a5",
+    "status": "PASS",
+    "factFiles": [
+      "foreign-language-teacher-and-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+    "recordedSha256": "6c2e1db92ce35bf8711089dafc92f4cc904c93dab250175873d5bb36aea188b8",
+    "actualSha256": "6c2e1db92ce35bf8711089dafc92f4cc904c93dab250175873d5bb36aea188b8",
+    "status": "PASS",
+    "factFiles": [
+      "foreign-language-teacher-and-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+    "recordedSha256": "9e158a41a75341e3482f2f5331041030b85a5079959b2a7df01521d0855d5567",
+    "actualSha256": "9e158a41a75341e3482f2f5331041030b85a5079959b2a7df01521d0855d5567",
+    "status": "PASS",
+    "factFiles": [
+      "foreign-language-teacher-and-student/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+    "recordedSha256": "ac2872f51acc55eaf21842f121b4b2b6ff76b9f57989fdc753e2c17105cf6b65",
+    "actualSha256": "ac2872f51acc55eaf21842f121b4b2b6ff76b9f57989fdc753e2c17105cf6b65",
+    "status": "PASS",
+    "factFiles": [
+      "compulsory-course-credits/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+    "recordedSha256": "0460977d6e6c0c1f7741715c57438124a535363d3759a5a300fba00c5f09cb1a",
+    "actualSha256": "0460977d6e6c0c1f7741715c57438124a535363d3759a5a300fba00c5f09cb1a",
+    "status": "PASS",
+    "factFiles": [
+      "compulsory-course-credits/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/校4.高教日間學士班以下學校課程授課人數11302.xlsx",
+    "recordedSha256": "5fec9b05d14e223d00e091fb3871927fc7024b5fa02233d11844d7eb188c9530",
+    "actualSha256": "5fec9b05d14e223d00e091fb3871927fc7024b5fa02233d11844d7eb188c9530",
+    "status": "PASS",
+    "factFiles": [
+      "moe-lecture-info/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/校4.高教日間學士班以下學校課程授課人數11401.xlsx",
+    "recordedSha256": "39214c8d83ab52dd6ce238e7f652cd40c8a90b2465a22ae5329aff23ff00cb46",
+    "actualSha256": "39214c8d83ab52dd6ce238e7f652cd40c8a90b2465a22ae5329aff23ff00cb46",
+    "status": "PASS",
+    "factFiles": [
+      "moe-lecture-info/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11302.xlsx",
+    "recordedSha256": "394a7433de28527fbc1dc8049d158ce83adf9ef5cf6817ff67d2e4c2bc0e8b99",
+    "actualSha256": "394a7433de28527fbc1dc8049d158ce83adf9ef5cf6817ff67d2e4c2bc0e8b99",
+    "status": "PASS",
+    "factFiles": [
+      "moe-lecture-info/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11401.xlsx",
+    "recordedSha256": "ac933d1e58f4133d6cdb257b1f8a7367fc89e768569cd87bea325ca0e2781f25",
+    "actualSha256": "ac933d1e58f4133d6cdb257b1f8a7367fc89e768569cd87bea325ca0e2781f25",
+    "status": "PASS",
+    "factFiles": [
+      "moe-lecture-info/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校12-學雜費減免人數數據.xlsx",
+    "recordedSha256": "25348660dad29cb83a1b5ab428e1c401af5a19aeba61e9498ffb5af4b5190b5d",
+    "actualSha256": "25348660dad29cb83a1b5ab428e1c401af5a19aeba61e9498ffb5af4b5190b5d",
+    "status": "PASS",
+    "factFiles": [
+      "tuition-and-miscellaneous-fees-exemption/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校12-技專學雜費減免人數數據.xlsx",
+    "recordedSha256": "dde606687a72e41c51c32253c001e4c762f9753e1022083b2e613f4623c6a2e3",
+    "actualSha256": "dde606687a72e41c51c32253c001e4c762f9753e1022083b2e613f4623c6a2e3",
+    "status": "PASS",
+    "factFiles": [
+      "tuition-and-miscellaneous-fees-exemption/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度統計處大專校院校舍及校地面積.xlsx",
+    "recordedSha256": "46671900ee8d655900e45359fe293bc58303ef46526c9b325fdb2dbd5320ae91",
+    "actualSha256": "46671900ee8d655900e45359fe293bc58303ef46526c9b325fdb2dbd5320ae91",
+    "status": "PASS",
+    "factFiles": [
+      "stat-university-area-of-land/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/近三年學校購買圖書資料費及其每生平均經費.xlsx",
+    "recordedSha256": "0b5dda57e20dbb29efed93f02ab89a28a44c55eecd81345983c47b8c902a3d2f",
+    "actualSha256": "0b5dda57e20dbb29efed93f02ab89a28a44c55eecd81345983c47b8c902a3d2f",
+    "status": "PASS",
+    "factFiles": [
+      "stat-university-libeary-avg-fee/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度大專校院及宗教研修學院圖書館統計.xlsx",
+    "recordedSha256": "67cb1e77706bf4e5896e10f47fff3fae9376927b3d22ab35de85e92c046d3fc9",
+    "actualSha256": "67cb1e77706bf4e5896e10f47fff3fae9376927b3d22ab35de85e92c046d3fc9",
+    "status": "PASS",
+    "factFiles": [
+      "stat-university-libeary/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校1-2.技專-日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+    "recordedSha256": "54d6a627bd685c6e7ff3ba3ccc80bd5f0056df80a768a7f8ae4fb94176d21b94",
+    "actualSha256": "54d6a627bd685c6e7ff3ba3ccc80bd5f0056df80a768a7f8ae4fb94176d21b94",
+    "status": "PASS",
+    "factFiles": [
+      "moe-tuition-fee-standard/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校1-2.高教日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+    "recordedSha256": "b4e1dc024ccacec130715b54e452544ffa7f0429d5b31693c00009bcd3896104",
+    "actualSha256": "b4e1dc024ccacec130715b54e452544ffa7f0429d5b31693c00009bcd3896104",
+    "status": "PASS",
+    "factFiles": [
+      "moe-tuition-fee-standard/source-facts.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+    "recordedSha256": "a323e61dcbac56be827b28ffdb512c7522857eba4783df1a8afed74496e58130",
+    "actualSha256": "a323e61dcbac56be827b28ffdb512c7522857eba4783df1a8afed74496e58130",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+    "recordedSha256": "9ffff7c0ea6d7558c7499f61ae284b81b890f250879f4e8e6769cb2fc2d32db7",
+    "actualSha256": "9ffff7c0ea6d7558c7499f61ae284b81b890f250879f4e8e6769cb2fc2d32db7",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+    "recordedSha256": "6719f4a0db85de6a86cfc2a6f074327718a670a5cfc52b398dd04da88557985c",
+    "actualSha256": "6719f4a0db85de6a86cfc2a6f074327718a670a5cfc52b398dd04da88557985c",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+    "recordedSha256": "0b35e8f60b18b64be4dcff828dbbc8b3614ea283eabf0b1c229b3465e08379f5",
+    "actualSha256": "0b35e8f60b18b64be4dcff828dbbc8b3614ea283eabf0b1c229b3465e08379f5",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+    "recordedSha256": "beed132ee5e062078a27db80a11524c966339d5d251fee6ddb945e8a370bea9d",
+    "actualSha256": "beed132ee5e062078a27db80a11524c966339d5d251fee6ddb945e8a370bea9d",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+    "recordedSha256": "94d2a2db5de271388d7aaa46b03511bdc049fc5425383a019202d485b037ec91",
+    "actualSha256": "94d2a2db5de271388d7aaa46b03511bdc049fc5425383a019202d485b037ec91",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+    "recordedSha256": "6f0ea0011fc06e04fac19809fc22b65925e62776264a342544dc62aa059d0f2a",
+    "actualSha256": "6f0ea0011fc06e04fac19809fc22b65925e62776264a342544dc62aa059d0f2a",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+    "recordedSha256": "7889d819edb52108d252a6d096d90a85487717fad2a7a61fbf37cb8882049c10",
+    "actualSha256": "7889d819edb52108d252a6d096d90a85487717fad2a7a61fbf37cb8882049c10",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+    "recordedSha256": "589707c4ffa90ff74c95290e6e57f6455942b9eab39f56d6039d2eddb8d53a14",
+    "actualSha256": "589707c4ffa90ff74c95290e6e57f6455942b9eab39f56d6039d2eddb8d53a14",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+    "recordedSha256": "d344bed3aaa74dfca62a755ef23e05c9110e240c67961703796125bd8597e471",
+    "actualSha256": "d344bed3aaa74dfca62a755ef23e05c9110e240c67961703796125bd8597e471",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+    "recordedSha256": "9d3c6e4bf6997f95034d4e927359e5f0663ca7789bb95ab00a7d42e73a5c6dac",
+    "actualSha256": "9d3c6e4bf6997f95034d4e927359e5f0663ca7789bb95ab00a7d42e73a5c6dac",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+    "recordedSha256": "cc79fa9e5b9df7476682f2b1441e99a2cc014b04eaba8dadf275dcfe7fd1bf3e",
+    "actualSha256": "cc79fa9e5b9df7476682f2b1441e99a2cc014b04eaba8dadf275dcfe7fd1bf3e",
+    "status": "PASS",
+    "factFiles": [
+      "sird-opendata-website-list/source-facts-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+    "recordedSha256": "91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045",
+    "actualSha256": "91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045",
+    "status": "PASS",
+    "factFiles": [
+      "stat-accommodation-status/source-facts-2026-10-05.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx",
+    "recordedSha256": "8b8f805a97bbdba8436590f3c392a8a744ef0fc14443c94514dc93be2481f5a2",
+    "actualSha256": "8b8f805a97bbdba8436590f3c392a8a744ef0fc14443c94514dc93be2481f5a2",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月) - 修正.xlsx",
+    "recordedSha256": "1db0d4642f2849314d30150f1df43c9ac0c86201e8bdc8151376dcaa8b3d3c55",
+    "actualSha256": "1db0d4642f2849314d30150f1df43c9ac0c86201e8bdc8151376dcaa8b3d3c55",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月).xlsx",
+    "recordedSha256": "99ae8e41127a0aad2f677b61b86e328496a83b03eb1ba04feaa2a145d528f2ab",
+    "actualSha256": "99ae8e41127a0aad2f677b61b86e328496a83b03eb1ba04feaa2a145d528f2ab",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/1205/(1階)【校17】113-2學年-大專校院-專兼任教師授課比率表【公告】.xlsx",
+    "recordedSha256": "141d5353f030622a9709ee375ebfff8b6e9323ef152d2693456d4159b0c9aef2",
+    "actualSha256": "141d5353f030622a9709ee375ebfff8b6e9323ef152d2693456d4159b0c9aef2",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/1205/(1階)【校17】114-1大專校院-專兼任教師授課比率表 【公告】.xlsx",
+    "recordedSha256": "c64c5e085d53aca65a85e9009a4bcacf0036a252cc17ba0e2340bf77bbc6bba7",
+    "actualSha256": "c64c5e085d53aca65a85e9009a4bcacf0036a252cc17ba0e2340bf77bbc6bba7",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填.xlsx",
+    "recordedSha256": "0af1aed9e44f3a16f3cbb926994b3213fdada5be3d2f00a6665c74c69ac4d2a9",
+    "actualSha256": "0af1aed9e44f3a16f3cbb926994b3213fdada5be3d2f00a6665c74c69ac4d2a9",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校17.高教-專兼任教師授課比率-以「校」統計(每年3月、10月)113-2.xlsx",
+    "recordedSha256": "e88780d9f14d98e03518215c5dbabe2f58b3bfe36b791c33739b49e8ffd3fb1b",
+    "actualSha256": "e88780d9f14d98e03518215c5dbabe2f58b3bfe36b791c33739b49e8ffd3fb1b",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  },
+  {
+    "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校17.高教-專兼任教師授課比率-以「校」統計(每年3月、10月)114-1.xlsx",
+    "recordedSha256": "b77ffa7749c23c1327f77b8f287b2f783665d2c070aa3f9ab119e863d9971924",
+    "actualSha256": "b77ffa7749c23c1327f77b8f287b2f783665d2c070aa3f9ab119e863d9971924",
+    "status": "PASS",
+    "factFiles": [
+      "teacher-teaching-ratio/source-audit-2026-10-06.json"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/stat-university-area-of-land/physical-projection/evidence/school7-final-acceptance.tar.gz",
+      "sha256": "c4e08391286e38ee5bb9c692691cfce70945768aebc8a19bda4751d8dc3a2b80",
+      "bytes": 1973526,
+      "files": 236
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/stat-university-area-of-land/physical-projection/evidence/school7-red-tests-reproduce.tar.gz",
+      "sha256": "2ef7c5a8c6890719dd55020b98c0d281516c01017e2f776e146d9b480afb0164",
+      "bytes": 1527365,
+      "files": 77
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school7-physical-projection",
+  "status": "PASS"
+}

@@ -1,0 +1,3 @@
+# 校8獨立審查範圍
+
+實作者school_normalization、root覆核。逐原Excel166×17資料及5層表頭/14merge核對轉換ledger，直接原件產生expected比JSON/SQL，不能用normalized或受測oracle。檢查opt-in generic Python數值lexeme/原header cell保存、gradeN requiredmanifest、grade1歷史控制及shared callers回歸。確認全部數值與順序、SQL雙輪回滾及原資料保全、JSON零寫入證據。

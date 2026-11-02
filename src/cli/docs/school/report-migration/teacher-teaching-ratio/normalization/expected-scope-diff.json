@@ -1,0 +1,14 @@
+{
+  "originalExpectedSha256": "857ed3f29e46601e5a5cab5466cb59e66090a345df04d350dc05af5a30e3ef78",
+  "changes": [
+    "contractHashes reflect approved 1.7 fixed9 scope",
+    "all types, seven bindings, pure boundaries and requiredCalls preserved; no heuristic requiredCall existed"
+  ],
+  "runtimeFormatResponsibilitiesRemoved": [
+    "TryReadFlatWorkbook header scanning",
+    "TryReadCourseNetworkWorkbook",
+    "ReadFallbackWorkbook",
+    "optional and bytecopy manifest"
+  ],
+  "status": "before-runtime-fill"
+}

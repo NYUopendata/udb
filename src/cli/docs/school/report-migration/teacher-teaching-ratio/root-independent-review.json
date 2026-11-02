@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "reader": "root independent source ZIP/XML Decimal mapping; no worker oracle imports",
+  "profiles": {
+    "technical_correction": {
+      "primary": 8,
+      "detail": 32,
+      "ratioTotals": [
+        "580.86",
+        "219.14"
+      ],
+      "allocationTotal": 7296
+    },
+    "technical_base": {
+      "primary": 147,
+      "detail": 588,
+      "ratioTotals": [
+        "10542.51",
+        "4157.49"
+      ],
+      "allocationTotal": 209835
+    },
+    "higher_113_2": {
+      "primary": 74,
+      "detail": 296,
+      "ratioTotals": [
+        "5575.07",
+        "1824.93"
+      ],
+      "allocationTotal": 131795
+    },
+    "higher_114_1": {
+      "primary": 73,
+      "detail": 292,
+      "ratioTotals": [
+        "5502.20",
+        "1797.80"
+      ],
+      "allocationTotal": 134806
+    }
+  },
+  "jsonAll11And9Fields": true,
+  "sqlAll12And10Fields": true,
+  "batches": [
+    {
+      "label": "round1-technical_base",
+      "rows": [
+        147,
+        588
+      ],
+      "identities": [
+        148,
+        589
+      ]
+    },
+    {
+      "label": "round1-technical_correction",
+      "rows": [
+        8,
+        32
+      ],
+      "identities": [
+        156,
+        621
+      ]
+    },
+    {
+      "label": "round1-higher_113_2",
+      "rows": [
+        74,
+        296
+      ],
+      "identities": [
+        230,
+        917
+      ]
+    },
+    {
+      "label": "round1-higher_114_1",
+      "rows": [
+        73,
+        292
+      ],
+      "identities": [
+        303,
+        1209
+      ]
+    },
+    {
+      "label": "round2-technical_base",
+      "rows": [
+        147,
+        588
+      ],
+      "identities": [
+        450,
+        1797
+      ]
+    },
+    {
+      "label": "round2-technical_correction",
+      "rows": [
+        8,
+        32
+      ],
+      "identities": [
+        458,
+        1829
+      ]
+    },
+    {
+      "label": "round2-higher_113_2",
+      "rows": [
+        74,
+        296
+      ],
+      "identities": [
+        532,
+        2125
+      ]
+    },
+    {
+      "label": "round2-higher_114_1",
+      "rows": [
+        73,
+        292
+      ],
+      "identities": [
+        605,
+        2417
+      ]
+    },
+    {
+      "label": "technical_base-retry",
+      "rows": [
+        147,
+        588
+      ],
+      "identities": [
+        899,
+        3593
+      ]
+    },
+    {
+      "label": "technical_correction-retry",
+      "rows": [
+        8,
+        32
+      ],
+      "identities": [
+        915,
+        3657
+      ]
+    },
+    {
+      "label": "higher_113_2-retry",
+      "rows": [
+        74,
+        296
+      ],
+      "identities": [
+        1063,
+        4249
+      ]
+    },
+    {
+      "label": "higher_114_1-retry",
+      "rows": [
+        73,
+        292
+      ],
+      "identities": [
+        1209,
+        4833
+      ]
+    }
+  ],
+  "rollbackBothTablesAndNoSEQ": true,
+  "identityGaps": [
+    {
+      "profile": "technical_correction",
+      "before": [
+        899,
+        3593
+      ],
+      "afterFailure": [
+        907,
+        3625
+      ]
+    },
+    {
+      "profile": "technical_base",
+      "before": [
+        605,
+        2417
+      ],
+      "afterFailure": [
+        752,
+        3005
+      ]
+    },
+    {
+      "profile": "higher_113_2",
+      "before": [
+        915,
+        3657
+      ],
+      "afterFailure": [
+        989,
+        3953
+      ]
+    },
+    {
+      "profile": "higher_114_1",
+      "before": [
+        1063,
+        4249
+      ],
+      "afterFailure": [
+        1136,
+        4541
+      ]
+    }
+  ],
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": true,
+  "sentinelsUnchanged": true,
+  "finalRows": [
+    907,
+    3625
+  ],
+  "finalSequence": 0,
+  "finalIdentities": [
+    1209,
+    4833
+  ],
+  "scope": "four flat profiles independent append; synthetic reference and two identity1_1 overlays; formal schema and raw formula workbooks unverified"
+}

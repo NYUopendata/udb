@@ -1,0 +1,137 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14379",
+  "database": "IPWEB_SCHOOL15_20261006",
+  "containerId": "632adfbb8e083bc65cbb30c2554580525f6eb4b4b15a8c84c8984c5d1da64def",
+  "finalRows": 1309,
+  "finalSequence": 1309,
+  "replays": [
+    {
+      "label": "round1-hedb",
+      "rows": 268,
+      "sequenceBefore": 1,
+      "sequenceAfter": 269,
+      "all19Columns": true,
+      "numericSums": {
+        "domesticStudentMaleCount": 2452,
+        "domesticStudentFemaleCount": 2624,
+        "foreignStudentMaleCount": 3268,
+        "foreignStudentFemaleCount": 3271,
+        "fullTimeTeacher": 1110,
+        "partTimeTeacher": 807
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 168,
+      "sequenceBefore": 269,
+      "sequenceAfter": 437,
+      "all19Columns": true,
+      "numericSums": {
+        "domesticStudentMaleCount": 842,
+        "domesticStudentFemaleCount": 976,
+        "foreignStudentMaleCount": 1486,
+        "foreignStudentFemaleCount": 1229,
+        "fullTimeTeacher": 0,
+        "partTimeTeacher": 0
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 268,
+      "sequenceBefore": 437,
+      "sequenceAfter": 705,
+      "all19Columns": true,
+      "numericSums": {
+        "domesticStudentMaleCount": 2452,
+        "domesticStudentFemaleCount": 2624,
+        "foreignStudentMaleCount": 3268,
+        "foreignStudentFemaleCount": 3271,
+        "fullTimeTeacher": 1110,
+        "partTimeTeacher": 807
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 168,
+      "sequenceBefore": 705,
+      "sequenceAfter": 873,
+      "all19Columns": true,
+      "numericSums": {
+        "domesticStudentMaleCount": 842,
+        "domesticStudentFemaleCount": 976,
+        "foreignStudentMaleCount": 1486,
+        "foreignStudentFemaleCount": 1229,
+        "fullTimeTeacher": 0,
+        "partTimeTeacher": 0
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 268,
+      "sequenceBefore": 873,
+      "sequenceAfter": 1141,
+      "all19Columns": true,
+      "numericSums": {
+        "domesticStudentMaleCount": 2452,
+        "domesticStudentFemaleCount": 2624,
+        "foreignStudentMaleCount": 3268,
+        "foreignStudentFemaleCount": 3271,
+        "fullTimeTeacher": 1110,
+        "partTimeTeacher": 807
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 168,
+      "sequenceBefore": 1141,
+      "sequenceAfter": 1309,
+      "all19Columns": true,
+      "numericSums": {
+        "domesticStudentMaleCount": 842,
+        "domesticStudentFemaleCount": 976,
+        "foreignStudentMaleCount": 1486,
+        "foreignStudentFemaleCount": 1229,
+        "fullTimeTeacher": 0,
+        "partTimeTeacher": 0
+      },
+      "existingUnchanged": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "hedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastExpandedRowConstraint": true,
+      "retry": true
+    },
+    {
+      "scope": "tvedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastExpandedRowConstraint": true,
+      "retry": true
+    }
+  ],
+  "encodingGate": "d635e5877d606363c5eed9f1bdd5969e2a07c8afb3d16cb050a0a65564fadc05",
+  "irreversibleDepartmentProjection": {
+    "profile": "hedb",
+    "excelRow": 139,
+    "codepoints": {
+      "F9E4": "7406",
+      "F969": "6578"
+    }
+  },
+  "formalLegacyFrameworkRuntime": "NOT_RUN",
+  "teacherDefaults": "TVEDB_MODEL_DEFAULT0_NOT_SOURCE_VALUES",
+  "clock": "PER_OUTPUT_ROW_WHOLE_SECOND_DATETIME",
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

@@ -1,0 +1,92 @@
+schema: ipweb.contract.v1
+id: school.moe_lecture_info.import
+metadata: {version: 0.2.0, status: approved_by_root_for_this_offline_scope}
+source:
+  facts_ref: ../school/report-migration/moe-lecture-info/source-facts.json
+  profiles: [HEDB_11302, HEDB_11401, TVEDB_11302, TVEDB_11401]
+  worksheet: mapping_sourceSheet_outputSheet_bound_HEDB_work1_TVEDB11302_work2_TVEDB11401_work3
+  normalization: shared_JSON_physicalProjection_fixed13_text_columns_full_source_inventory_provenance_no_symlinks
+  structure: Python_verified_exact_source_headers_no_merge_no_formula_CLI_fixed_headers_no_original_geometry
+  numeric_support: Python_JSON_finite_int32_integer_numeric_General_only_invariant_display_no_rounding_other_numeric_reject
+  text_numeric: Int32_NumberStyles_Integer_zh_TW_reject_decimal_and_thousands
+  scope: selected_four_flat_single_period_sources_only_other_multiheader_multisheet_not_accepted
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: fixed_normalized_text_values_presence_complete_cell_partition_then_readonly_key_current_period_lookup_clock_capture
+    Validate: fixed10_semantic_headers_and_nonempty_batch_presence_encodes_missing
+    ApplyBusinessRules: trim_parse_map_then_accepted_key_dedup_then_current_filter_then_first_retained_period
+    ShapeTarget: one_target_per_retained_source_row_preserve_order_pure
+    PrepareWrite: pure_target_defaults_placeholder_keys_no_IO
+    Commit: persistence_port_JSON_or_atomic_SQL_SEQ_RPT_and_bulk
+    ProjectResult: counts_issues_traces
+behavior:
+  authority: ImportExcel/OpenData/School/FrmMoeLectureInfo.cs
+  row_end: Python_first_physical_all_blank_row_stops_output_all_remaining_actual_rows_and_cells_reported
+  cell_end: Python_declared_blank_tail_policy_retained_no_CLI_original_geometry
+  school_id: Trim_only_no_PadLeft_query_receives_same_original_trimmed_ID
+  key_lookup: shared_university_v3_active_nonold_four_character_comparison_missing_empty_duplicate_ambiguous_reject
+  current_lookup: slice_local_readonly_SYS_B_UNIVERSITY_ACTIVE_Y_exact_ID_join_OPENDATA_B_SBRD_UNIVERSITY_MTL_State_upper_trim_CURRENT_and_IS_OLD_not_Y
+  name_mismatch: WarningSchoolNameMismatch_success_true_SBRD_UNIVERSITY_MTL_ACTIVE_Y_STATE_Current_ordinal_ignorecase_no_trim_UNIVERSITY_TYPE_ordinal_Reg_Rel_Tech_exact_ID_first_name
+  diagnostics_transport: optional_Issues_on_slice_DTOs_Code_Warning_prefix_no_effect_on_success
+  system_mapping: {二專(日間): 2R, 五專: '5', 學士班(日間): 4R, 不分學制: Other}
+  subject_mapping: {專業科目: Professional, 共同科目: Common, 通識科目: GeneralEducation}
+  course_mapping: {必修: Required, 必選修: Optional, 選修: Elective}
+  unknown_mapping: preserve_trimmed_literal_including_五專(日間)_and_五專(日間部)
+  counts: present_cells_Int32_parse_absent_defaults_zero_explicit_blank_fails_negative_retained
+  duplicates: exclude_if_same_UniversityKey_SystemId_SubjectType_CourseType_already_in_accepted_list_period_not_in_key
+  filter_order: duplicate_check_before_current_filter_only_accepted_rows_participate
+  period: all_targets_first_retained_row_Year_Semester_SYS_RPT_MST_ACTIVE_Y_first_match_missing_empty_no_trim_key
+  mixed_period: preserve_legacy_first_retained_period_for_all_targets_no_grouping_no_splitting_issue_warning
+  empty_retained: structured_failure_before_sequence_instead_of_legacy_null_dereference
+  data_source: original_full_path_高教_HEDB_技專_TVEDB_統計處_STAT_會計處_ACCOUNTING_教育部_MOE_last_match_wins
+  unicode: Trim_only_no_NFKC_no_internal_space_normalization
+  repeat: append_new_business_keys_no_existing_DB_dedup_or_update
+persistence:
+  table: MOE_LECTURE_INFO
+  columns: [RPT_SEQ, LECTURE_INFO_KEY, LECTURE_INFO_SERIAL_KEY, RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, SYSTEM_ID, SUBJECT_TYPE, COURSE_TYPE, EACH_SEMESTER_COUNT, BETWEEN_100_AND_199_COUNT, OVER_200_COUNT, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  schema_authority: historical_HEIP_ERD_2026_02_12_only_formal_current_unknown
+  varchar_lengths: {LECTURE_INFO_KEY: 12, RPT_MST_KEY: 12, DATA_SOURCE: 12, UNIVERSITY_KEY: 12, SYSTEM_ID: 12, SUBJECT_TYPE: 50, COURSE_TYPE: 12, HAVE_DATA: 1, ACTIVE: 1, TRX_DATE: 19, TRX_USER_KEY: 12}
+  integers: [RPT_SEQ, LECTURE_INFO_SERIAL_KEY, EACH_SEMESTER_COUNT, BETWEEN_100_AND_199_COUNT, OVER_200_COUNT, TRX_USER_SERIAL_KEY]
+  nullable: []
+  primary_key: [RPT_SEQ, LECTURE_INFO_KEY]
+  offline_overlay: RPT_SEQ_database_owned_identity_and_Chinese_Taiwan_Stroke_CI_AS_for_legacy_passthrough_Chinese_varchar
+  sequence: allocate_actual_retained_count_SEQ_RPT_same_transaction_as_bulk_uppercase_hex12_no_brackets
+  defaults: {LECTURE_INFO_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  clock: ReadSource_per_source_row_local_yyyy/MM/dd_HH:mm:ss
+  json: deterministic_zero_based_RptSeq_empty_business_key_no_DB_write_or_sequence
+  guard: exact_17_columns_types_lengths_nullability_identity_PK_and_supported_collation_before_sequence
+  rollback: SEQ_RPT_and_inserted_rows_revert_existing_sentinel_unchanged_identity_gaps_allowed
+acceptance:
+  environment: existing_isolated_loopback_school4_container_database_append_no_reset_no_formal_connections
+  references: explicit_synthetic_source_derived_keys_current_states_and_report_master_periods
+  required: [four_profiles_original_JSON_SQL_every_column_and_three_count_sums,two_rounds_no_reset,each_profile_true_SQL_constraint_failure_rollback_retry,schema_PK_identity_reference_and_sentinel_preservation,source_hashes_unchanged]
+approved_by_root_for_this_offline_scope:
+  - Shared university v3 active/nonold and ambiguity guard differs from legacy Public unrestricted first row; preserve unchanged shared implementation.
+  - Slice local current lookup reproduces actual Find authority with exact ID; no shared runtime changes.
+  - Offline identity and CP950 collation explicit, historical ERD does not prove current formal schema or identity/collation.
+  - Atomic sequence plus bulk replaces legacy separately allocated sequence.
+  - ReadSource materializes refs and per-row clock; pure stages cannot perform IO.
+  - Header/manifest/unsupported format/empty retained structured guards replace swallowed exceptions; selected data has full physical cells.
+  - Limited integer General numeric profile verified with NPOI; no school3 decimal precision policy reuse.
+exclusions: [formal_schema_or_reference_acceptance,source_edits,other_school_reports,deployment,push]
+delivery:
+  command: moe-lecture-info_import
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  ids: [school-moe-lecture-info-hedb-11302, school-moe-lecture-info-hedb-11401, school-moe-lecture-info-tvedb-11302, school-moe-lecture-info-tvedb-11401]
+  headers: [原始列號, 原始列序, 學年度, 學期, 學校統計處代碼, 學校名稱, 學制班別, 科目類別, 必選修, 每學期課程開課數, 上課人數達100至199人, 上課人數達200人以上, 存在欄位順序]
+  presence: JSON_array_unique_known_semantic_headers_ordered_like_original_selected_physical_cells
+  provenance: required_manifest_source_output_config_hashes_configMapping_equals_actual_config_entry_sheet_id_headers_data_count_bound
+  cell_partition: each_original_cell_exactly_once_output_or_explicit_omission_with_original_raw_type_format_coordinate
+  inventory: actual_physical_rows_including_empty_rows_no_dimension_or_matrix_gap_padding_source_count_includes_excluded
+  source_ordinal: zero_based_original_physical_row_enumeration_metadata_only_no_new_business_mapping
+  normalized_cells: contiguous_fixed_width_text_rows_no_numeric_or_formula_or_duplicate_cell_references
+  reference_guard: entire_normalized_contract_validated_before_any_reference_lookup
+  raw_numeric_report: numeric_original_rawValue_separate_from_invariant_display_value
+  excluded_report: full_original_row_cells_values_and_reason_for_blank_stop_and_remaining_rows
+  business_dispositions_acceptance: every_original_row_retained_or_accepted_duplicate_or_not_current_with_complete_raw_values_and_reason
+  expected_authority: independent_original_Excel_not_normalized_or_JSON_mapping_execution

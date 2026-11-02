@@ -1,0 +1,149 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14376",
+  "database": "IPWEB_SCHOOL12_20261006",
+  "containerId": "a6210410e06b9bcadd939ae9099706daade760437769491a9e0a20539feb3fae",
+  "finalRows": 4351,
+  "finalSequence": 4351,
+  "replays": [
+    {
+      "label": "round1-hedb",
+      "rows": 720,
+      "sequenceBefore": 1,
+      "sequenceAfter": 721,
+      "all13Columns": true,
+      "numericSums": {
+        "RPTMST1131/Disability": 14811,
+        "RPTMST1131/Low-Income": 6572,
+        "RPTMST1131/Middle-low-Income": 6019,
+        "RPTMST1131/Native": 10188,
+        "RPTMST1131/SpecialSituation": 1159,
+        "RPTMST1132/Disability": 14412,
+        "RPTMST1132/Low-Income": 5864,
+        "RPTMST1132/Middle-low-Income": 5291,
+        "RPTMST1132/Native": 9993,
+        "RPTMST1132/SpecialSituation": 1042
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 730,
+      "sequenceBefore": 721,
+      "sequenceAfter": 1451,
+      "all13Columns": true,
+      "numericSums": {
+        "RPTMST1131/Disability": 15818,
+        "RPTMST1131/Low-Income": 10795,
+        "RPTMST1131/Middle-low-Income": 10909,
+        "RPTMST1131/Native": 9332,
+        "RPTMST1131/SpecialSituation": 1442,
+        "RPTMST1132/Disability": 15278,
+        "RPTMST1132/Low-Income": 9339,
+        "RPTMST1132/Middle-low-Income": 9359,
+        "RPTMST1132/Native": 3107,
+        "RPTMST1132/SpecialSituation": 7229
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 720,
+      "sequenceBefore": 1451,
+      "sequenceAfter": 2171,
+      "all13Columns": true,
+      "numericSums": {
+        "RPTMST1131/Disability": 14811,
+        "RPTMST1131/Low-Income": 6572,
+        "RPTMST1131/Middle-low-Income": 6019,
+        "RPTMST1131/Native": 10188,
+        "RPTMST1131/SpecialSituation": 1159,
+        "RPTMST1132/Disability": 14412,
+        "RPTMST1132/Low-Income": 5864,
+        "RPTMST1132/Middle-low-Income": 5291,
+        "RPTMST1132/Native": 9993,
+        "RPTMST1132/SpecialSituation": 1042
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 730,
+      "sequenceBefore": 2171,
+      "sequenceAfter": 2901,
+      "all13Columns": true,
+      "numericSums": {
+        "RPTMST1131/Disability": 15818,
+        "RPTMST1131/Low-Income": 10795,
+        "RPTMST1131/Middle-low-Income": 10909,
+        "RPTMST1131/Native": 9332,
+        "RPTMST1131/SpecialSituation": 1442,
+        "RPTMST1132/Disability": 15278,
+        "RPTMST1132/Low-Income": 9339,
+        "RPTMST1132/Middle-low-Income": 9359,
+        "RPTMST1132/Native": 3107,
+        "RPTMST1132/SpecialSituation": 7229
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 720,
+      "sequenceBefore": 2901,
+      "sequenceAfter": 3621,
+      "all13Columns": true,
+      "numericSums": {
+        "RPTMST1131/Disability": 14811,
+        "RPTMST1131/Low-Income": 6572,
+        "RPTMST1131/Middle-low-Income": 6019,
+        "RPTMST1131/Native": 10188,
+        "RPTMST1131/SpecialSituation": 1159,
+        "RPTMST1132/Disability": 14412,
+        "RPTMST1132/Low-Income": 5864,
+        "RPTMST1132/Middle-low-Income": 5291,
+        "RPTMST1132/Native": 9993,
+        "RPTMST1132/SpecialSituation": 1042
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 730,
+      "sequenceBefore": 3621,
+      "sequenceAfter": 4351,
+      "all13Columns": true,
+      "numericSums": {
+        "RPTMST1131/Disability": 15818,
+        "RPTMST1131/Low-Income": 10795,
+        "RPTMST1131/Middle-low-Income": 10909,
+        "RPTMST1131/Native": 9332,
+        "RPTMST1131/SpecialSituation": 1442,
+        "RPTMST1132/Disability": 15278,
+        "RPTMST1132/Low-Income": 9339,
+        "RPTMST1132/Middle-low-Income": 9359,
+        "RPTMST1132/Native": 3107,
+        "RPTMST1132/SpecialSituation": 7229
+      },
+      "existingUnchanged": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "hedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateSecondPeriodConstraint": true,
+      "retry": true
+    },
+    {
+      "scope": "tvedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateSecondPeriodConstraint": true,
+      "retry": true
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

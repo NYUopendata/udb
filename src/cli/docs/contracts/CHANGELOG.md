@@ -1,10 +1,14 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.116.0
+- Version: 1.117.0
 - Status: implemented
-- Last updated: 2026-10-21
+- Last updated: 2026-11-02
 - Changelog:
+  - 1.117.0 / 2026-11-02: Integrate school and master histories; normalization 3.2 preserves school and research dispatch, shared source-oracle corrections, and both branches' acceptance boundaries.
+  - School branch history (original branch-local versions; retained, not renumbered):
+    - 1.105.0 / 2026-10-03: Lock school1-1 fees/charges contract before red and fill; retain text ranges, first-wins grain, shared-current university lookup with empty fallback, ordered school-system lookup, and independent DB identity assumption.
+      - School0.5: acceptance-only independent raw-source oracle; process-bound replay/rollback evidence and guarded readonly local-Docker transport. Runtime behavior unchanged.
   - 1.116.0 / 2026-10-21: Integrate research and accounting histories; preserve source-oracle normalization, identity acceptance rules and research contracts.
   - Research branch history (original branch-local versions; retained, not renumbered):
     - 1.109.0 / 2026-10-05: Research authorization contract 1.0.1 locks two latest 11410 third-delivery profiles (data113), strict exact Int32 counts with structured InvalidCount, all-school snapshot and seven-stage/15-column transaction boundary; one-way original numeric to normalized text retains exact source lexical authority; offline schema/reference limits retained.
@@ -143,6 +147,20 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## school.fees_charges_standards.import
+
+### 0.1.0 - 2026-10-03
+
+Contract／QA review 後、red 前鎖定校1-1。ReadSource owns readonly source/reference DTO，Rules 純業務、Shape 容量與 VARCHAR YEAR、Prepare technical plan，Commit 單一 JSON/MSSQL port。兩 profile、文字費用、shared-current lookup 差異與 offline identity 假設明列；正式 schema／驗收尚未完成。
+
+0.2.0 provenance amendment（追加 red 前）：既有 --manifest 為校1-1必填，ReadSource先驗原始sourcePath可讀及source/output SHA-256，再lookup；分類以原完整來源路徑而非normalized檔名。Root與research cross-review已核准此protocol。
+
+0.3.0 review amendment（追加 red 前）：ReadSource effect clock沿immutable DTO傳遞；Prepare完整17欄provider-independent plan，SQL只替換實際business key。JSON output強制fresh+CreateNew防source覆寫；CP950離線collation假設與bootstrap核對明列。
+
+Shared preprocessor 3.1.0（追加 red 前）：新增school schema dispatch，沿用同一normalize_excel與engine；不新增專屬腳本或資料轉換。
+
+School0.4.0 clarification（追加red前）：legacy row.Cells physical Blank與顯示空白不同；readonly reader不以空字串／空白文字／formula終止，已觀察兩份來源皆無blank row。
 
 ## shared.acceptance_db.bootstrap
 
@@ -1275,6 +1293,11 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-cash-flows-persistence.md`.
 
 ## accounting.excel_normalization.preprocessor
+
+### 3.2.0 - 2026-11-02
+
+- 整合校務與研究分支的 schema dispatch，保留 accounting、student、school、research 四類產物契約及校務 provenance。
+- 兩個分支的 3.1.0 profile 紀錄各自保留；整合不改變來源數值或既有正規化演算法。
 
 ### 3.0.0 - 2026-04-23
 

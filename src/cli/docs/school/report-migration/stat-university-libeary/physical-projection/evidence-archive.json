@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/stat-university-libeary/physical-projection/evidence/school5-final-acceptance.tar.gz",
+      "sha256": "ae8459775c35b97e0a703ab6bb161c7fb99e70c23159223d0fe0e3b4dc79e37c",
+      "bytes": 5031820,
+      "files": 227
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/stat-university-libeary/physical-projection/evidence/school5-red-tests-reproduce.tar.gz",
+      "sha256": "4cd86276b74526e6036f4f67defdc076437ee8128221259f9e5587d6e3562583",
+      "bytes": 1599562,
+      "files": 91
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school5-physical-projection",
+  "status": "PASS"
+}

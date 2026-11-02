@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/tuition-and-miscellaneous-fees-exemption/physical-projection/evidence/school12-final-acceptance.tar.gz",
+      "sha256": "b142166e859211be3d24ef3d7326b33210630c0c130d4f7826dca1adefab746c",
+      "bytes": 3918558,
+      "files": 374
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/tuition-and-miscellaneous-fees-exemption/physical-projection/evidence/school12-red-tests-reproduce.tar.gz",
+      "sha256": "e09960fa2e41fc70a100f1cf7a74a46abf8ca5f04a645b680f6cfa403df554a4",
+      "bytes": 1680155,
+      "files": 110
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school12-normalization",
+  "status": "PASS"
+}

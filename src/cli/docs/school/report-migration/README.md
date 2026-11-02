@@ -22,7 +22,7 @@ Document metadata:
 
 共用 migration SOP 仍以 `../../shared-workbook-normalization/migration-sop.md` 為主。該 SOP 並不是 accounting 專屬；accounting 只是第一個完整採用這套流程的表冊系列。
 
-目前此資料夾保存第一個 school / 課程網 pilot slice（校17）的 rollout checklist、contract review、test plan 與 acceptance evidence。
+目前清單含校1-1、校1-2離線migration及校17歷史pilot。校1-2已移回 `udb-school`／`refactor/school`，入口為 [校1-2 packet](moe-tuition-fee-standard/README.md)，最新交接為 [2026-10-05校1-2交接](handoff-2026-10-05-school12.md)。
 
 ## Reading Order
 

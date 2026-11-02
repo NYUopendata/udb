@@ -1,0 +1,17 @@
+# 校17固定輸入與原件對帳契約
+
+版本1.7；本次只涵蓋既定七個來源profile，取代CLI原表解析、猜表頭、無manifest及byte-copy入口。各profile独立追加，不合併成最新資料集。
+
+原始Excel經JSON mapping及共用Python projection輸出九個固定業務文字欄。原學校代碼1195保留；1148停辦空白列與1R04全0錯誤比例列依既定精確條件隔離，不補0。CLI只驗固定資料、manifest及來源對應，保留既有業務查詢、比例2位小數、主明細表交易與identity。
+
+`projection.ledgerPolicy=all-physical-cells-v1`為共用opt-in。`sourceWorksheetLedger`含version=1、physicalCellCount、physicalRows、dataRows、merges；physicalRows依原實體row順序，每列sourceRow及cells，每cell保存coordinate、rawValue（解碼原值）、type（原XML缺屬性保null）、cachedValue（原v缺少保null）、formula、formulaPresent、formulaAttributes、styleIndex、numberFormatId（未解析style為null）、numberFormatCode（含內建9/10百分比及原自訂碼，不改值）及唯一disposition。retained輸出格另有outputColumn（1起）；原格不依合併表頭展開改值。dataRows按原資料列序記sourceRow、kind（retained或excluded）、reason及retained的outputRow（Excel平面列2起）。原件多層表頭與左側歷史欄不另行計算或匯入。
+
+格子disposition：header、retained-output、source-column-not-selected、outside-source-range、selection、approved-problem、after-data-boundary。完整selected worksheet所有physicalcells及physicalrows均需列出，不只sourceColumns；空實體列也保留。dataRows、sourceRowNumbers、excludedRows與輸出須形成完整無重複列對帳；每個輸出格恰有一個原格且原文字相等，列不得漏或重複。header與after-boundary不計來源資料列。
+
+其他工作表列在scopeExcluded，含sheetName、sourceSha256、reason=not-selected-worksheet；未聲稱整份workbook均被匯入。七profile原資料列746（raw444+flat302），保留596、排除150；selected sheets合計13754原格。
+
+原比例cache文字不重新格式化；公式只檢既定同列結構與cache一致性，不試算未選历史欄。CLI現行decimal乘100後ROUND2 AwayFromZero是已核定業務表示轉換，不宣稱原數值文字與SQL百分比字面相同。
+
+輸入必須固定第1列表頭、連續平面列、每列9個字串格；不接受額外格、重複座標、公式、numeric原格式或空白截斷。所有guard在lookup前執行，失敗InvalidSourceManifest。manifest/config的ID、sheet、headers、target、policy及hash精確綁定。
+
+驗收expected獨立直接讀七份原件，不用normalized或mapper執行函式組expected。先比全原格與列去向，再核JSON與兩SQL表逐值及順序；每profile各兩輪、真正late CHECK主明細回滾與重試、完整baseline不reset、不reseed。JSON完整before/after及identity/noSEQ獨立記錄。正式環境未驗。

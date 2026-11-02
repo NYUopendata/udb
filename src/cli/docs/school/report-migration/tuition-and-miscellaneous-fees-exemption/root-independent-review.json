@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "reader": "root independent openpyxl mapping; no shared oracle imports",
+  "sourceRows": [
+    144,
+    146
+  ],
+  "originalByteCopy": "PASS",
+  "json12Fields": "PASS",
+  "sql13Fields": "PASS",
+  "periodKindSums": {
+    "hedb": {
+      "113/1/Low-Income": 6572,
+      "113/1/Middle-low-Income": 6019,
+      "113/1/Disability": 14811,
+      "113/1/SpecialSituation": 1159,
+      "113/1/Native": 10188,
+      "113/2/Low-Income": 5864,
+      "113/2/Middle-low-Income": 5291,
+      "113/2/Disability": 14412,
+      "113/2/SpecialSituation": 1042,
+      "113/2/Native": 9993
+    },
+    "tvedb": {
+      "113/1/Low-Income": 10795,
+      "113/1/Middle-low-Income": 10909,
+      "113/1/Disability": 15818,
+      "113/1/SpecialSituation": 1442,
+      "113/1/Native": 9332,
+      "113/2/Low-Income": 9339,
+      "113/2/Middle-low-Income": 9359,
+      "113/2/Disability": 15278,
+      "113/2/SpecialSituation": 7229,
+      "113/2/Native": 3107
+    }
+  },
+  "batches": [
+    {
+      "label": "round1-hedb",
+      "rows": 720
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 730
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 720
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 730
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 720
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 730
+    }
+  ],
+  "compositeKeySnapshots": "PASS",
+  "rollbackSnapshots": "PASS",
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": "PASS",
+  "sentinelUnchanged": true,
+  "finalRows": 4351,
+  "finalSequence": 4351,
+  "scope": "113 two semesters two flat profiles; nonidentity synthetic reference offline only"
+}

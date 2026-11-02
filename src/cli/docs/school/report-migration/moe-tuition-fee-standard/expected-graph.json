@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "contractVersion": "0.1.0",
+  "contractSha256": "4b42dfeff59ea960d5b28d98c270c26806fa6009fb7d762d8f48a05d0fa63430",
+  "status": "approved_locked",
+  "source": "contract-derived before implementation",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardImporter",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardValidateStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardCommitStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardSource",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardValidated",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardRuled",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardShaped",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardOutcome",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeTuitionFeeStandardDataModel",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.IMoeTuitionFeeStandardPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.MoeTuitionFeeStandardCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonMoeTuitionFeeStandardPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlMoeTuitionFeeStandardPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeTuitionFeeStandardDataTable",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardCell",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardPlanRow"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardSource",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardSource",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.MoeTuitionFeeStandardOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.MoeTuitionFeeStandardCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.IMoeTuitionFeeStandardPersistence",
+      "kind": "port-call"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

@@ -1,0 +1,9 @@
+校13本次原件驗收覆核：PASS。
+
+Root獨立openpyxl／OOXML重讀兩原件，與fill前快照一致；高教623列全部保留、技專727列保留689列及38列職稱排除，全部1350原列之原值、target ordinal、排除原因相符。13520原格的rawValue/type及physical row inventory逐一相符；14個診斷按原日期與anchor獨立計算一致。兩原件JSON17欄及六成功SQL批次18欄逐序一致，包含Unicode姓名、法人、日期、global key及RptSeq與单batch clock。
+
+兩次真CHECK失敗前後rows與SEQ一致、retry成功；allfiltered JSON/SQL不變。既存3937資料保留，final7873／SEQ7873；schema/PK/reference不變。Root另將本次baseline与歷史封存逐位元比對一致，receipt全filesSHA一致，final架構與runtime/assembly verify-only通過。
+
+27 CLI及10 Python有效RED核對30 source快照；一個NSubstitute預設空字串fixture修正為明確null，舊reader單案assertion RED及source/assembly SHA另由root覆核。首補證incremental stale-build的unexpected PASS與Python環境路徑錯誤均保留，未當成功。完整.NET3312 PASS加1既有NotExecuted、Python665加28subtests PASS，另三個原件loss控制PASS；freshgraph32types／7bindings／542calls/errors=[]。共用Python只增加空numeric allowlist，非空profiles回歸維持。
+
+限制：僅指定114第三次兩原件，nonidentity離線overlay及synthetic CURRENT refs；正式schema/reference未驗，正式DB零連線，無push或部署。

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "169d09a5cd48bca3b1b8ca73ac0a9ef8e3887d4244fe91bc644cec7c7e04abab",
+  "status": "approved_locked",
+  "source": "approved Gate A explicit role and type declaration before compiling stub",
+  "pipelineType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentImporter",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentCell",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentSource",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentValidated",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentDiagnostic",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentRuled",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentTargetRow",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentShaped",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.ForeignLanguageTeacherAndStudentOutcome",
+    "IPWeb.AccountingImport.Contracts.School.IForeignLanguageTeacherAndStudentPersistence",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentValidateStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentCommitStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentProjectResultStage",
+    "IPWeb.AccountingImport.Cli.School.ForeignLanguageTeacherAndStudentImporter",
+    "IPWeb.AccountingImport.Cli.Queries.IForeignLanguageTeacherAndStudentQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperForeignLanguageTeacherAndStudentQueryService",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.ForeignLanguageTeacherAndStudentDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.ForeignLanguageTeacherAndStudentDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonForeignLanguageTeacherAndStudentPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlForeignLanguageTeacherAndStudentPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.ForeignLanguageTeacherAndStudentCommand"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "ForeignLanguageTeacherAndStudentImporter",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "ForeignLanguageTeacherAndStudentApplyBusinessRulesStage",
+      "IForeignLanguageTeacherAndStudentQueryService.GetUniversityKey"
+    ],
+    [
+      "ForeignLanguageTeacherAndStudentCommitStage",
+      "IForeignLanguageTeacherAndStudentPersistence.Commit"
+    ],
+    [
+      "ForeignLanguageTeacherAndStudentApplyBusinessRulesStage",
+      "IForeignLanguageTeacherAndStudentQueryService.GetSystemKeyByCode"
+    ],
+    [
+      "ForeignLanguageTeacherAndStudentApplyBusinessRulesStage",
+      "IForeignLanguageTeacherAndStudentQueryService.GetSystemKeyByName"
+    ],
+    [
+      "ForeignLanguageTeacherAndStudentApplyBusinessRulesStage",
+      "IForeignLanguageTeacherAndStudentQueryService.GetReportMasterKey"
+    ]
+  ],
+  "limitations": [
+    "Semantic graph does not establish source or SQL parity, dynamic dispatch, formal identity or live reference correctness."
+  ]
+}

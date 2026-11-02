@@ -1,0 +1,113 @@
+schema: ipweb.contract.v1
+id: school.member_of_the_board_relatives_by_blood.import
+metadata:
+  version: 0.2.0
+  status: shared_normalization_approved_for_red
+  date: 2026-10-06
+source:
+  facts_ref: ../school/report-migration/member-of-the-board-relatives-by-blood/source-facts-2026-10-06.json
+  approval_ref: ../school/report-migration/member-of-the-board-relatives-by-blood/gate-a-proposal-2026-10-06.md
+  profiles:
+    moe-113-hedb-flat: {source_sheet: 工作表1, year: 113, rows: 43, schools: 43, columns: 6, count_sum: 34}
+    moe-114-mixed-flat: {source_sheet: 工作表1, year: 114, rows: 60, schools: 60, columns: 6, count_sum: 151}
+  union_schools: 83
+  grain: physical_school_year_row_no_aggregation_or_cross_workbook_deduplication
+  period: original_row_year_no_semester_no_inference_from_path
+  normalization: shared_JSON_physicalProjection_fixed6_complete_original_raw_ledger
+  paths: fully_qualified_distinct_original_output_manifest_no_symlinks_new_outputs
+  worksheet: explicit_mapping_bound_工作表1_no_first_sheet_fallback
+  selected_cell_profile: approved_original_text_and_numeric_finite_Int32_General_113_and_General_grouped3_114_no_formulas_merges
+  termination: Python_declared_blank_stop_and_tail_full_excluded_inventory
+  classification: fixed_MOE_batch_command_ignores_Initial_filename_HEDB_TVEDB_STAT
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: Effect_fixed6_required_manifest_source_config_output_and_cell_ledger_binding
+    Validate: Pure_fixed_semantic_header_presence_structure
+    ApplyBusinessRules: Effect_per_row_year_parse_then_university_lookup_then_count_TryParse_then_filter
+    ShapeTarget: Pure_retained_rows_varchar_CP950_reversibility
+    PrepareWrite: Pure_nine_plan_fields_local_zero_based_RptSeq_defaults_diagnostics
+    Commit: Effect_JSON_or_guarded_identity_SQL_single_batch_slash_clock_bulk_transaction_no_sequence
+    ProjectResult: Pure_counts_stage_traces_and_nonblocking_filter_diagnostics
+behavior:
+  required_headers: [學年度, 學校代碼, 人數]
+  optional_ignored_headers: [設立別, 學校類別, 學校名稱]
+  complete_profile: unique_known_headers_required_three_present_structure_before_row_business_rules
+  text: NPOI_DataFormatter_CurrentCulture_zhTW_then_Trim_no_unicode_normalization
+  row_order: finish_physical_command_cells_then_AcademicYear_UniversityInfo_Count_IsValid_each_source_row
+  year: dotnet_Regex_caret_backslash_d_plus_dollar_then_Int32_Parse_CurrentCulture_zero_allowed_overflow_throws_no_positive_only_rule
+  regex_boundaries: preserve_Unicode_digit_regex_match_then_Int32_parse_and_dollar_final_newline_semantics
+  school_id: PadLeft4_zero_never_truncate
+  university:
+    initial_query: ACTIVE_Y_left_joins_combo_and_material_ORDER_UNIVERSITY_ID_list
+    find: exact_padded_ID_first_row_IsCurrent_false_no_CURRENT_filter_no_alternative_duplicate_selection
+    key: raw_untrimmed
+    old: SQL_CASE_IS_OLD_equals_Y_to_bool
+    filter: after_count_conversion_skip_null_result_or_null_empty_key_or_IsOld_true_whitespace_key_not_empty
+    state: ignored_for_filter
+  count: Int32_TryParse_CurrentCulture_invalid_null_decimal_comma_overflow_zero_negative_legal_preserved
+  count_validation: NOT_CALLED_do_not_add_nonnegative_rule
+  failure_priority: structure_then_each_row_year_parse_lookup_count_filter_then_target_encoding
+  missing_or_old_school: nonblocking_UniversityMissing_or_UniversityOld_diagnostic_source_row_no_target_row
+  all_filtered: legal_zero_rows_JSON_and_SQL_no_fake_rows_identity_or_sequence_consumption
+  encoding: target_varchar_CP950_exact_roundtrip_actual_byte_length_no_bestfit_exceptions
+  repeat: append_each_retained_row_no_deduplication
+persistence:
+  table: sird_member_of_the_board_relatives_by_blood
+  ddl_ref: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_member_of_the_board_relatives_by_blood.md
+  columns: [rpt_seq, serial_number, data_source, year, university_key, count, active, trx_date, trx_user, trx_user_serial_key]
+  int_columns: [rpt_seq, serial_number, year, count, trx_user_serial_key]
+  varchar_CP950_lengths: {data_source: 25, university_key: 25, active: 1, trx_date: 19, trx_user: 12}
+  nullable: []
+  primary_key: [rpt_seq]
+  offline_identity: {column: rpt_seq, seed: 1, increment: 1, synthetic_overlay: true}
+  formal_identity: NOT_VERIFIED_nonidentity_target_NOT_SUPPORTED_failstop
+  business_key_column: NONE
+  sequence: NONE_do_not_inject_allocate_or_mutate_SYS_SEQUENCE_no_SEQ_RPT_consumption
+  legacy_rpt_seq: DataTable_AutoIncrement_local_zero_based_each_batch
+  sql_rpt_seq: identity_generated_by_destination_default_bulk_without_KeepIdentity_not_equal_JSON_local_sequence
+  json: nine_plan_fields_no_trx_date_local_RptSeq_zero_based_new_output_only
+  mapping: actual_lowercase_column_names_for_shared_name_mapping_legacy_TRX_USER_KEY_ordinal9_maps_trx_user
+  defaults: {serial_number: 1, data_source: MOE, active: N, trx_user: Robot, trx_user_serial_key: 1}
+  clock: once_per_batch_DateTime_local_ToString_yyyy_SLASH_MM_SLASH_dd_SPACE_HH_COLON_mm_COLON_ss_varchar19
+  clock_format: yyyy/MM/dd HH:mm:ss
+  guards: [explicit_mssql_nonpreview, exact10schema_lengths_CP950_nullable_singlePK_identity1_1, identity_last_value_capacity_long_not_MAX, existing_positive_rpt_seq, varchar_encoded_bytes_and_exact_roundtrip, full_materialization_one_bulk_commit_no_sequence]
+  identity_readiness: sys_identity_columns_last_value_null_next_seed_else_last_plus_increment_using_long_count_capacity_at_most2147483647
+  identity_terminal: last_valid_generated_id2147483647_next_nonempty_batch_rejected_zero_plan_no_increment
+  transaction: one_workbook_bulk_same_transaction_no_allocator
+  rollback: rows_refs_and_SEQ_unchanged_identity_may_advance_gaps_preserved_no_reseed_or_reset_retry_from_actual_metadata
+approved_differences:
+  - Explicit structure validation precedes legacy row evaluation and structured failures replace swallowed exceptions.
+  - Missing or old universities are still skipped but now expose nonblocking diagnostics.
+  - Offline identity1_1 overlay is synthetic; formal identity metadata is not verified and nonidentity targets are unsupported.
+  - JSON and DataTable keep legacy local preview RptSeq while default bulk generates SQL identity; values must not be falsely compared across batches.
+  - Actual lowercase schema names include trx_user instead of legacy ordinal TRX_USER_KEY; shared bulk uses existing name mapping.
+  - Explicit whole-workbook transaction and CHECK constraints preserve rows on failure but SQL identity gaps are not rolled back.
+acceptance:
+  references: synthetic83school_ACTIVE_Y_IsOld_false_with_join_schema_not_formal_reference_data_no_master_required
+  required: [independent_original_Excel630cells_JSON9_SQL10, original_year113_114_Count_sums34_151, identity_default_bulk_not_KeepIdentity_probe, two_rounds_noreset, each_profile_late_CHECK_rollback_retry_identity_gaps_recorded, no_SEQ_consumption_all_snapshots, zero_plan_no_identity_change, one_batch_slash_clock, schema_PK_refs_pins_sentinel_before_after]
+  formal_schema: NOT_VERIFIED
+  formal_references: NOT_RUN
+  excluded: [earlier_flat_deliveries, multi_sheet_original_forms_and_title_formula_profiles, production_connection, deployment, push]
+delivery:
+  command: member-of-the-board-relatives-by-blood_import_file_manifest_target_output
+  normalizer: src/cli/tools/excel/normalize_excel.py
+  evidence: ../school/report-migration/member-of-the-board-relatives-by-blood/
+
+shared_normalization_amendment:
+  authority: user_Python_JSON_fixed_CLI_root_approved_2026_10_06
+  fixed_columns: [原始列號, 原始列序, 學年度, 學校代碼, 人數, 存在欄位順序]
+  profiles: two_same_basename_explicit_mapping_id_selection_not_heuristic_auto_detection
+  config: school-normalization.headers.json
+  mapping_ids: {year113: school-member-of-the-board-relatives-by-blood-hedb-113, year114mixed: school-member-of-the-board-relatives-by-blood-mixed-114}
+  numeric113: {0: finite-int32-integer}
+  numeric114: {0: finite-int32-integer, 3: integer-grouped}
+  numeric_scope: finite_signed_Int32_only_reject_fraction_overflow_nonfinite_unapproved_format_no_claim_all_legacy_double_G15_formats
+  grouped_display: numeric_format3_thousands_comma_including_negative_text_cells_never_reformatted
+  missing_count: CLI_original_TryParse_null_zero_not_python_source_zero
+  ignored: 設立別_學校類別_學校名稱_complete_original_raw_cells_not_selected
+  ledger: full_original_header_data_cells_raw_value_display_unique_disposition_excluded_rows_retained
+  cli: fixed6_required_manifest_no_original_geometry_numeric_display_blank_tail_or_bytecopy_fallback
+  business: MOE_constant_original_row_year_lookup_count_filter_order_unchanged
+  oracle: original_Excel_direct_independent_expected_JSON9_SQL10_no_normalized_mapping_expected
+  identity: SQL_generated_not_JSON_local_RptSeq_failure_gaps_preserved_no_reseed_no_sequence

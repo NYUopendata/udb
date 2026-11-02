@@ -12,6 +12,11 @@
 - 更正 RPT_SEQ 與 SYS_SEQ 職責：IDENTITY 由資料庫產生，不從業務 key 推算。
 - 加入獨立 identity oracle、兩輪舊列保持、回滾容許 identity gap，以及離線 schema 假設不得冒充正式 metadata 的驗收守則。
 
+## 1.19.1 / 2026-10-03
+
+- 精準附加Behavior RED證據gate：build／discovery成功、指定tests實際執行、完整log／TRX、逐項assertion原因review後才fill；generic失敗不得升格RED。
+- 原歷史缺證與隔離stub補救驗證分欄保存，不以事後mutation或green改写歷史test-first。此修訂以本分支1.19.0為基線，未引入其他分支identity改動。
+
 ## 1.18.0 / 2026-10-01
 
 - 加入使用者授權模擬reference的建置設定邊界與正式SQL新庫重播、actualkeys／numeric驗收條件；禁止把模擬簽核當正式對照驗收。

@@ -1,0 +1,7 @@
+校4 Gate A於2026-10-05由root依使用者自主監控授權通過。核定四profile、legacy period/dedup/current與passthrough、shared v3差異及CP950/identity離線overlay；正式schema/refs仍未知。
+
+contract SHA256 1d8ec57bfac2ae3d8444fc869fecf8e8d3e12c0301fdc19071f04c23e29a2b1c
+
+Expected SHA256 8c91058df945a9678c5c717934cb9e1cd54acfcd24fcae43b0f523827f94f568
+
+現行0.1.1依[診斷修訂](diagnostic-amendment.md)核准。contract SHA256 bc353c0ab0e53ff64cdf73acff32ad3ce7a4d7c2cad926948133e7c7c1faea1f；Expected SHA256 ee669aa02f8347ae622cddd615e5b6fd5d929ffd6d1f6f0043a4e41f52a87c0d。

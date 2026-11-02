@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from ._models import MergedCellRange, SheetInfo
+from ._models import MergedCellRange, NormalizationError, SheetInfo
 from ._text import ensure_columns, trim_empty_tail, trim_empty_tail_rows
 
 
@@ -217,3 +217,80 @@ def column_name(index: int) -> str:
         index, remainder = divmod(index - 1, 26)
         result = chr(ord("A") + remainder) + result
     return result
+
+
+def read_cell_facts(path: Path, sheet: SheetInfo) -> dict:
+    """Resolve shared formula references while preserving stored cache lexemes."""
+    with zipfile.ZipFile(path) as archive:
+        root = ET.fromstring(archive.read(sheet.path))
+        formats = [0]
+        format_codes = {0: "General", 3: "#,##0", 9: "0%", 10: "0.00%", 49: "@"}
+        shared_values = read_shared_strings(archive)
+        if 'xl/styles.xml' in archive.namelist():
+            styles = ET.fromstring(archive.read('xl/styles.xml'))
+            format_codes.update({int(x.get('numFmtId')): x.get('formatCode') for x in styles.findall(f'{{{MAIN_NS}}}numFmts/{{{MAIN_NS}}}numFmt')})
+            formats = [int(x.get('numFmtId', '0')) for x in styles.findall(f'{{{MAIN_NS}}}cellXfs/{{{MAIN_NS}}}xf')] or [0]
+    cells = root.findall(f".//{{{MAIN_NS}}}c")
+    anchors = {}
+    for cell in cells:
+        formula = cell.find(f"{{{MAIN_NS}}}f")
+        if formula is not None and formula.get("t") == "shared" and formula.text:
+            si = formula.get("si")
+            if si is None or si in anchors or not formula.get("ref"):
+                raise NormalizationError("SharedFormulaInvalid", "Invalid shared formula anchor.")
+            anchors[si] = (cell.attrib["r"], formula.text, formula.attrib["ref"])
+    result = {}
+    for cell in cells:
+        if "r" not in cell.attrib:
+            continue
+        coordinate = cell.attrib["r"]
+        if coordinate in result:
+            raise NormalizationError("DuplicateCellReference", "Duplicate physical cell coordinate.")
+        node = cell.find(f"{{{MAIN_NS}}}f")
+        fact = dict(formula=node.text if node is not None else None,
+                    cachedValue=cell.findtext(f"{{{MAIN_NS}}}v"), type=cell.attrib.get("t"),
+                    physicalBlank=cell.find(f"{{{MAIN_NS}}}v") is None and cell.find(f"{{{MAIN_NS}}}is") is None and cell.attrib.get("t") is None and node is None,
+                    numberFormatId=formats[int(cell.get('s', '0'))] if int(cell.get('s', '0')) < len(formats) else None)
+        fact['numberFormatCode'] = format_codes.get(fact['numberFormatId'])
+        fact['decodedRawValue'] = read_cell_text(cell, shared_values)
+        fact['rawFormula'] = node.text or '' if node is not None else ''
+        fact['formulaPresent'] = node is not None
+        fact['formulaAttributes'] = dict(node.attrib) if node is not None else {}
+        fact['styleIndex'] = int(cell.get('s', '0'))
+        if node is not None and node.get("t") == "shared":
+            if node.get("si") not in anchors:
+                raise NormalizationError("SharedFormulaInvalid", "Missing same-sheet shared formula anchor.")
+            anchor, formula, extent = anchors[node.get("si")]
+            endpoints = extent.split(":")
+            if len(endpoints) == 1:
+                endpoints *= 2
+            if len(endpoints) != 2 or any(not re.fullmatch(r"[A-Z]+[1-9][0-9]*", ref) for ref in endpoints):
+                raise NormalizationError("SharedFormulaInvalid", "Invalid shared formula range.")
+            first, last = [cell_position(ref) for ref in endpoints]
+            row, col = cell_position(coordinate)
+            if not first[0] <= row <= last[0] or not first[1] <= col <= last[1]:
+                raise NormalizationError("SharedFormulaInvalid", "Cell outside shared formula range.")
+            origin_row, origin_col = cell_position(anchor)
+            def translate(match):
+                fixed_col, letters, fixed_row, digits = match.groups()
+                target_col = column_index(letters) + (0 if fixed_col else col - origin_col)
+                target_row = int(digits) + (0 if fixed_row else row - origin_row)
+                if target_col < 0 or target_row < 1:
+                    raise NormalizationError("SharedFormulaInvalid", "Invalid relative shared formula reference.")
+                return fixed_col + column_name(target_col + 1) + fixed_row + str(target_row)
+            fact["formula"] = re.sub(r"(\$?)([A-Z]+)(\$?)([1-9][0-9]*)", translate, formula)
+            fact["sharedFormulaAnchor"] = anchor
+        elif node is not None and fact["formula"] is None:
+            fact["formula"] = ""
+        result[coordinate] = fact
+    return result
+
+
+def read_physical_row_numbers(path: Path, sheet: SheetInfo) -> list[int]:
+    """Actual row elements, including empty rows; never worksheet dimension or padded matrix."""
+    with zipfile.ZipFile(path) as archive:
+        root = ET.fromstring(archive.read(sheet.path))
+    numbers = [int(row.get('r', '0')) for row in root.findall(f'.//{{{MAIN_NS}}}row')]
+    if not numbers or numbers[0] != 1 or any(n <= 0 for n in numbers) or numbers != sorted(set(numbers)):
+        raise NormalizationError('InvalidPhysicalRowInventory', 'Physical rows must be unique, ordered and start with header row one.')
+    return numbers

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "independent original Excel direct expected; no normalized/mapping expected",
+  "profiles": [
+    {
+      "profile": "hedb113",
+      "sourceRows": 43,
+      "countSum": 34
+    },
+    {
+      "profile": "mixed114",
+      "sourceRows": 60,
+      "countSum": 151
+    }
+  ],
+  "json9Fields": true,
+  "sql10Fields": true,
+  "batchClock": true,
+  "allExistingRowsAndReferencesAndSchemaUnchanged": true,
+  "identityGapsPreserved": true,
+  "initialRows": 310,
+  "finalRows": 619,
+  "finalIdentity": {
+    "name": "rpt_seq",
+    "seed": 1,
+    "increment": 1,
+    "last": 1765
+  },
+  "formalDatabase": "NOT_CONNECTED",
+  "originalCellsReview": {
+    "status": "PASS",
+    "authority": "root direct original openpyxl and XML without normalizer imports",
+    "profiles": [
+      {
+        "profile": "hedb113",
+        "rows": 43,
+        "rawPhysicalCells": 264,
+        "countSum": 34
+      },
+      {
+        "profile": "mixed114",
+        "rows": 60,
+        "rawPhysicalCells": 366,
+        "countSum": 151
+      }
+    ]
+  },
+  "sourceReconciliation103Rows": "PASS",
+  "reviewHarnessCorrection": "Root initial oracle serial property trxSerial corrected to actual contract trxUserSerialKey; runtime/tests unchanged"
+}

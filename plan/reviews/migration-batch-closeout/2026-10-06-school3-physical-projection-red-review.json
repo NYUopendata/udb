@@ -1,0 +1,11 @@
+{
+  "status": "APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "434d0bcb6e81040d721411bc97a4f8445871d9e7fb5e4520200aaf513154163e",
+  "dotnetAssertionFailures": 21,
+  "pythonAssertionFailures": 10,
+  "sourceAndEvidenceHashesVerified": true,
+  "compileDiscoveryFailures": 0,
+  "scope": "Fixed 21 text columns; physical row inventory and original ordinal; declared binary64 G15 numeric projection; formal YEAR overlay remains pending",
+  "limits": "Python RED rejects new policy InvalidConfig; GREEN must reach all positive/negative numeric/inventory assertions"
+}

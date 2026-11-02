@@ -1,0 +1,100 @@
+schema: ipweb.contract.v1
+id: school.tuition_and_miscellaneous_fees_exemption.import
+metadata:
+  version: 0.2.0
+  status: shared_normalization_approved_for_red
+  date: 2026-10-06
+source:
+  facts_ref: ../school/report-migration/tuition-and-miscellaneous-fees-exemption/source-facts-2026-10-06.json
+  approval_ref: ../school/report-migration/tuition-and-miscellaneous-fees-exemption/gate-a-proposal-2026-10-06.md
+  profiles:
+    HEDB: {first_sheet: 工作表2, rows: 144, columns: 9, target_rows: 720, periods: ['113/1', '113/2']}
+    TVEDB: {first_sheet: 工作表1, rows: 146, columns: 11, target_rows: 730, periods: ['113/1', '113/2']}
+  normalization: shared_JSON_physicalProjection_fixed12_with_source_config_output_hashes_full_original_row_cell_ledger
+  path_policy: absolute_original_and_output_distinct_no_symlinks_no_existing_output_or_manifest
+  scope: explicitly_mapped_approved_first_worksheet_complete_five_kind_profile_secondary_sheet_excluded
+  unsupported: [secondary_gender_sheet, presentation_multirow_or_merged_headers, formulas, non_General_numeric_format]
+  termination: first_all_physical_cells_blank_row
+  legacy_cell_scan: stop_on_blank_cell_when_zero_based_column_exceeds_physical_cell_count
+  source_classification: case_sensitive_full_original_path_independent_matches_高教_HEDB_技專_TVEDB_統計處_STAT_會計處_ACCOUNTING_last_match_wins_empty_default
+  ministry_rule: 教育部_sets_unused_YearType_MOE_and_never_overrides_DataSource
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: Effect_fixed12_manifest_config_source_output_binding_full_ledger_semantic_presence_and_original_path_classification
+    Validate: Pure_nonempty_unique_headers_required_period_school_and_five_kind_headers_and_physical_cells
+    ApplyBusinessRules: Effect_all_counts_strict_Int32_before_any_query_then_university_and_distinct_raw_period_readonly_queries
+    ShapeTarget: Pure_source_major_and_physical_kind_column_order_expand_five_rows
+    PrepareWrite: Pure_one_workbook_plan_batch_local_RPT_SEQ_zero_based_and_twelve_JSON_fields
+    Commit: Effect_JSON_no_DB_writes_or_SQL_guard_allocate_materialize_bulk_commit_one_transaction
+    ProjectResult: Pure_outcome_and_trace_projection
+behavior:
+  count_parser: trim_signed_Int32_NumberStyles_Integer_invalid_blank_decimal_thousands_scientific_text_overflow_failstop_negative_preserved
+  numeric_cells: numeric_General_display_equivalent_to_integer_decimal_text_not_raw_scientific_XML_lexeme
+  kind_mapping:
+    低收入戶學生人數: Low-Income
+    中低收入戶學生人數: Middle-low-Income
+    身心障礙學生及身心障礙人士子女人數: Disability
+    特殊境遇家庭之子女人數: SpecialSituation
+    原住民學生人數: Native
+  kind_order: physical_source_cell_order_no_dictionary_sort
+  missing_kind: reject_incomplete_profile_no_inferred_zero_or_other_kind
+  periods: raw_trimmed_year_semester_strings_distinct_pair_lookup_preserve_source_order_mixed_period_workbook_allowed
+  period_coercion: parameterized_SQL_implicit_integer_coercion_as_legacy_no_positive_year_rule_no_up_down_alias
+  university_lookup: RIGHT_database_ID_pad_expression_equals_raw_trimmed_source_code_no_input_padding_no_ACTIVE_IS_OLD_CURRENT_filters_unsorted_first_key_trim_missing_empty
+  report_lookup: ACTIVE_Y_and_year_semester_unsorted_first_key_not_trimmed_missing_empty
+  error_priority: structural_then_all_count_parsing_then_reference_queries_failstop_structured_errors
+  repeat: append_all_rows_no_dedup_or_update
+persistence:
+  table: MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION
+  columns: [RPT_SEQ, FEES_EXEMPTION_KEY, FEES_EXEMPTION_SERIAL_KEY, RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, KIND, COUNT, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  nullable_columns: [COUNT]
+  ddl_ref: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION.md
+  primary_key: [RPT_SEQ, FEES_EXEMPTION_KEY, FEES_EXEMPTION_SERIAL_KEY]
+  offline_identity: false
+  formal_identity: NOT_VERIFIED
+  codepage: 950
+  rpt_seq: per_batch_zero_based_index_repeats_across_workbooks_not_global_key_minus_one
+  snapshot_identity: complete_composite_primary_key_or_business_key_never_RPT_SEQ_alone
+  defaults: {FEES_EXEMPTION_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  clock: injected_local_clock_per_output_row_in_SQL_adapter_yyyy/MM/dd_HH:mm:ss
+  json: twelve_plan_fields_without_runtime_TRX_DATE_new_output_only_original_normalized_manifest_protected
+  guard_order: [explicit_mssql_nonpreview, exact13columns_types_lengths_precision_scale_nullability_nonidentity_composite_PK_CP950, SEQ_RPT_UPDLOCK_current_domain_capacity, persisted_business_key_integrity_and_readiness, allocation_count_unique_exact_contiguous_keys, complete_DataTable_materialization, single_bulk_commit]
+  existing_business_keys: twelve_hex_decodable_1_to_2147483648_no_invalid_zero_or_out_of_domain_keys
+  readiness: NOW_VALUE_greater_or_equal_to_target_MAX_decoded_business_key_empty_target_zero_no_MAX_RPT_SEQ_use_no_automatic_repair
+  allocator: unchanged_shared_Int32_NOW_0_to_2147483647_long_capacity_current_plus_count_at_most_2147483648
+  terminal: last_key_000080000000_then_existing_allocator_NOW_minus2147483648_next_batch_SequenceExhausted
+  allocated_keys: twelve_hex_unique_values_exact_current_plus_one_through_current_plus_count
+  rollback: target_and_SEQ_together_unchanged_on_failure
+approved_differences:
+  - Complete five-kind profile required rather than partial-kind legacy allocation ambiguity.
+  - Structural then all count validation before readonly lookups replaces interleaved legacy error priority.
+  - Sequence and bulk share one transaction rather than separate legacy sequence SaveChanges.
+  - Actual prepared count determines allocation rather than multiplying by first source row kind count.
+  - Structured errors replace swallowed legacy exceptions.
+acceptance:
+  references: synthetic_university_union_and_master_113_1_113_2_only_new_loopback_DB
+  required: [original_normalized_every_source_cell, JSON12_SQL13_every_field, five_kind_period_sums, each_profile_two_rounds_noreset, each_profile_late_second_period_real_CHECK_rollback_retry, schema_PK_refs_sentinel_unchanged, perrow_clock_and_business_key_continuity]
+  formal_schema: NOT_VERIFIED
+  formal_references: NOT_RUN
+  excluded: [formal_deployment, production_connection, push, other_reports]
+delivery:
+  command: moe-tuition-and-miscellaneous-fees-exemption_import_--file_--manifest_--target_--output_for_JSON
+  normalizer: src/cli/tools/excel/normalize_excel.py
+  evidence: ../school/report-migration/tuition-and-miscellaneous-fees-exemption/
+
+shared_normalization_amendment:
+  authority: user_shared_Python_JSON_fixed_CLI_and_root_approved_2026_10_06
+  fixed_columns: [原始列號, 原始列序, 學年度, 學期, 學校代碼, 名稱, 低收入戶學生人數, 中低收入戶學生人數, 身心障礙學生及身心障礙人士子女人數, 特殊境遇家庭之子女人數, 原住民學生人數, 存在欄位順序]
+  mapping: school-normalization.headers.json_two_explicit_sheet_and_source_header_profiles
+  numeric: Python_existing_finite_Int32_General_display_policy_only_no_business_defaults
+  structure: Python_blank_tail_and_stop_policy_with_full_excluded_original_row_inventory
+  presence: JSON_array_unique_fixed_semantic_headers_in_original_physical_cell_order
+  source_count: entire_source_inventory_including_excluded_rows_never_flat_count
+  cli: no_original_geometry_or_numeric_display_or_blank_tail_logic_no_bytecopy_raw_fallback
+  validation: five_required_counts_physical_presence_no_missing_zero_explicit_blank_InvalidInteger
+  original_classification: unchanged_case_sensitive_original_path_last_match_wins_business_semantics
+  ledger: all_original_cells_including_not_selected_設立別_類別_and_full_header_cells
+  oracle: independent_raw_original_Excel_not_normalized_or_mapping_execution
+  repeats: append_two_rounds_each_profile_CHECK_rollback_retry_noreset_keep_existing_composite_keys
+  schema_and_business: unchanged_per_row_clock_raw_school_code_mixed_113_periods_original_1195_1085

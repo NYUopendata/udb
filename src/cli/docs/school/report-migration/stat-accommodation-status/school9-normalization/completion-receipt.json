@@ -1,0 +1,42 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_9",
+  "status": "PASS_APPROVED_114_STAT_GRADE1_FIXED20_OFFLINE_PROFILE_ONLY",
+  "buildExit": 0,
+  "dotnetPassed": 3202,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 632,
+  "pythonSubtestsPassed": 28,
+  "validBehaviorRed": 29,
+  "csharpRed": 29,
+  "pythonRed": 0,
+  "existingPythonControls": 13,
+  "oracleLosslessnessControls": 3,
+  "graph": {
+    "types": 34,
+    "bindings": 7,
+    "calls": 653,
+    "errors": []
+  },
+  "originalRows": 163,
+  "targetRowsPerImport": 163,
+  "initialRows": 1815,
+  "finalRows": 2304,
+  "addedRows": 489,
+  "initialSequence": 1815,
+  "finalSequence": 2304,
+  "acceptanceReceiptSha256": "53a87d7f4d0a3ccc35145c1ce92201e23bd2559bd7830151ef03bfbe19e69dd8",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school9-normalization-red-review.json": "cd08d5e31535db24fe42dfc5037794f32fd9086f62f8bf280015f78d9a063249",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school9-original-excel-review.json": "c806b18a0d555781f8e6c209741e13f2473a0078efa18f380ade18552d31f5c3",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school9-second-agent-review-prompt.md": "7c18ce8168205274a8abc8b14e099e97c19bb946280ed4762a026c8c0a01209f",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school9-second-agent-review.md": "db05988479f20c88ec5aa5de7965cf1b110be4e066fd2a736db724804cd62ae1"
+  },
+  "formalSchema": "NOT_VERIFIED_OFFLINE_OVERLAY",
+  "formalReference": "NOT_VERIFIED",
+  "productionConnections": 0,
+  "executionDeviation": "NONE; final graph and immutable runtime/assembly gate passed before SQL invocation",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "oracleLossTestsIncludedInSuite": 3,
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

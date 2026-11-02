@@ -1,0 +1,24 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/sird-assistances-for-student/school10-normalization/evidence/school10-final-acceptance.tar.gz",
+      "sha256": "287a7674de9da5f1268645ac0dc3528b8408231de9f9e3190042f6338a82d3a4",
+      "bytes": 562700,
+      "files": 518
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/sird-assistances-for-student/school10-normalization/evidence/school10-red-tests-reproduce.tar.gz",
+      "sha256": "ce0781b09bcd51f24b71e94cf6fb4758f3ce51b140e6e5be45668d9e1bcbd26b",
+      "bytes": 1611961,
+      "files": 101
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches",
+    "unapplied preliminary database authoring render"
+  ],
+  "source": "src/cli/.local/school10-normalization",
+  "status": "PASS"
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "ipweb.school17.normalization-completion.v1",
+  "status": "PASS_APPROVED_PROFILES_OFFLINE",
+  "contractVersion": "1.7.0",
+  "profiles": 7,
+  "sourceDataRows": 746,
+  "sourcePhysicalCells": 13754,
+  "retainedRows": 596,
+  "excludedRows": 150,
+  "fixedTextColumns": 9,
+  "inputProtocol": "SHARED_JSON_PYTHON_REQUIRED_MANIFEST_NO_RAW_FALLBACK",
+  "fullOriginalCellLedger": true,
+  "originalOracle": "INDEPENDENT_DIRECT_OOXML_NO_MAPPER_EXPECTED",
+  "jsonFields": [
+    11,
+    9
+  ],
+  "sqlFields": [
+    12,
+    10
+  ],
+  "sqlSuccessBatches": 21,
+  "realLateCheckRollbacks": 7,
+  "jsonFullStateBeforeAfter": true,
+  "baselineRows": [
+    1789,
+    7153
+  ],
+  "finalRows": [
+    3577,
+    14305
+  ],
+  "liveBaselineIdentities": [
+    3312,
+    10245
+  ],
+  "finalIdentities": [
+    5696,
+    19781
+  ],
+  "identityDriftCause": "UNKNOWN_FULL_HISTORY_ROWS_AND_SEQ_EQUAL_SECOND_LIVE_READ_EQUAL",
+  "identityFailureGaps": "PRESERVED_NO_RESET_RESEED",
+  "sequence": 0,
+  "tests": {
+    "dotnetPassed": 3425,
+    "dotnetExistingNotExecuted": 1,
+    "pythonPassed": 701,
+    "pythonSubtestsPassed": 28,
+    "separateOriginalLossControls": 3
+  },
+  "architecture": {
+    "types": 46,
+    "bindings": 7,
+    "calls": 681,
+    "errors": []
+  },
+  "newRed": {
+    "cliAssertionFailures": 25,
+    "cliExistingControls": 1,
+    "pythonAssertionFailures": 16,
+    "excludedBindingSupplement": 2,
+    "rawFormatSupplement": 3
+  },
+  "preservedAttempts": [
+    "initial Python RED before separate compile/discovery; postcompile verified XML is gate evidence",
+    "schema missing historical projectionVersion/formulaChecks before precise schema fill",
+    "legacy test fixtures adapted to required manifest; new26 unchanged",
+    "pre-format normalized and fullsuite immutable evidence",
+    "initial baseline harness float-vs-Decimal miscomparison; true identity drift unknown"
+  ],
+  "acceptanceReceipt": {
+    "path": "src/cli/.local/school17-normalization/acceptance-final/receipt.json",
+    "sha256": "e5968292dbc10c89bfef7c7917a7777f4b7fbdc321754d9ffbc350a7e4038e0b"
+  },
+  "runtimeHashes": "b0f29ff1c6664dce150c019bbf2bfdfb6f082c1287c33fe1ddbe11491a818f33",
+  "assemblyHashes": "3324de4dd609953e5d6ba1c445738882aca797cdd2dd80487e2eeef79f334fd2",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/school17-normalization-baseline-review.json": "489af53e273de2cbc6ea3e21a6362fce64879261e02e2b505ce1adc5600b2886",
+    "plan/reviews/migration-batch-closeout/school17-normalization-excluded-red-review.json": "3429fba8384f2f8ee36e10a9e81ef840eb8f77f6c4847075c174edb40e6ca22f",
+    "plan/reviews/migration-batch-closeout/school17-normalization-format-red-review.json": "7a10ef832be6808e09249f30c3b52ef47db7fd7eac861cd664fb791e911673d7",
+    "plan/reviews/migration-batch-closeout/school17-normalization-original-excel-review.json": "ed615aa5253dd4107837909962912c7c235a2ff3bcbbc9ac33cf8be2b04f3873",
+    "plan/reviews/migration-batch-closeout/school17-normalization-red-review.json": "3ab2b7d64ccbc6480ef3650cd5bad890d99d2678d60b5604b68258b265828ec9",
+    "plan/reviews/migration-batch-closeout/school17-normalization-second-agent-review-prompt.md": "a6784ba5691a7419f2e2ba961cac5287667852ea42bb0ff4a7860f483ba11315",
+    "plan/reviews/migration-batch-closeout/school17-normalization-second-agent-review.md": "1e96a383a95b3e8ad19e44f025727f9f2bdaec426d2fb0e7654f3b2737ad91b4"
+  },
+  "rootReproduce": {
+    "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/root_preread.py": "5004f4c597baa292af3a55537414fc413c86badb21645f0bf6e2fbe56ed9d657",
+    "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/root-preread-original.json.gz": "f269d26217c16b434c0b1d0ec651afa6e4e4fdfa5705ccaf8013f930df7c0b60",
+    "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/root_original_ledger_review.py": "d3d9283015321f2682ed8e5a79fc2c5fa49365c07d86bc00c0d0ff3827501bc7",
+    "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/root_original_sql_review.py": "f52d1fbb664466ec84e49d0f2396b4d62c9fe870f180e0d948bbf155c8483d6e"
+  },
+  "formalSchema": "NOT_VERIFIED_SYNTHETIC_IDENTITY1_1_OVERLAY",
+  "formalReferences": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "formalRuntime": "NOT_RUN",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

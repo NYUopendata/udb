@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -25,4 +25,19 @@
     <ProjectReference Include="..\..\src\IPWeb.AccountingImport.Cli\IPWeb.AccountingImport.Cli.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="../Shared/School/School12_TuitionExemption/Fixtures/School12NormalizedFixture.cs" Link="School/School12_TuitionExemption/Fixtures/School12NormalizedFixture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/School/School13_DirectorsAndSupervisors/Fixtures/School13NormalizedFixture.cs" Link="School/School13_DirectorsAndSupervisors/Fixtures/School13NormalizedFixture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/School/School14_OpenDataWebsites/Fixtures/School14NormalizedFixture.cs" Link="School/School14_OpenDataWebsites/Fixtures/School14NormalizedFixture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/School/School15_ForeignLanguageTeacherAndStudent/Fixtures/School15NormalizedFixture.cs" Link="School/School15_ForeignLanguageTeacherAndStudent/Fixtures/School15NormalizedFixture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/School/School16_BoardRelatives/Fixtures/School16NormalizedFixture.cs" Link="School/School16_BoardRelatives/Fixtures/School16NormalizedFixture.cs" />
+  </ItemGroup>
 </Project>

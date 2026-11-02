@@ -1,0 +1,169 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14369",
+  "database": "IPWEB_SCHOOL3_20261005",
+  "containerId": "4e8c181c4825b2c076b8e5e63a78db0c8a6de09d0497650d8426bde556b73ecc",
+  "profiles": 2,
+  "replays": [
+    {
+      "label": "round1-profile0",
+      "sequenceBefore": 1,
+      "sequenceAfter": 62844,
+      "existingRowsUnchanged": true,
+      "rows": 57130,
+      "all20ColumnsCompared": true,
+      "areaAllocation": 5713,
+      "creditSums": {
+        "Common/Compulsory": "38660.0",
+        "Common/Elective": "13825.0",
+        "InPractical/Compulsory": "1355.0",
+        "InPractical/Elective": "274.0",
+        "Other/N": "32008.5",
+        "OutSidePractical/Compulsory": "4360.0",
+        "OutSidePractical/Elective": "2675.0",
+        "Profession/Compulsory": "143539.9",
+        "Profession/Elective": "122775.5",
+        "Total/N": "359472.9"
+      },
+      "auditMin": "2026/10/05 22:17:12",
+      "auditMax": "2026/10/05 22:17:13"
+    },
+    {
+      "label": "round1-profile1",
+      "sequenceBefore": 62844,
+      "sequenceAfter": 96958,
+      "existingRowsUnchanged": true,
+      "rows": 31010,
+      "all20ColumnsCompared": true,
+      "areaAllocation": 3104,
+      "creditSums": {
+        "Common/Compulsory": "54070.0",
+        "Common/Elective": "4435.0",
+        "InPractical/Compulsory": "3995.0",
+        "InPractical/Elective": "849.0",
+        "Other/N": "4763.0",
+        "OutSidePractical/Compulsory": "9573.0",
+        "OutSidePractical/Elective": "5275.0",
+        "Profession/Compulsory": "121005.0",
+        "Profession/Elective": "93352.0",
+        "Total/N": "297317.0"
+      },
+      "auditMin": "2026/10/05 22:17:18",
+      "auditMax": "2026/10/05 22:17:18"
+    },
+    {
+      "label": "round2-profile0",
+      "sequenceBefore": 96958,
+      "sequenceAfter": 159801,
+      "existingRowsUnchanged": true,
+      "rows": 57130,
+      "all20ColumnsCompared": true,
+      "areaAllocation": 5713,
+      "creditSums": {
+        "Common/Compulsory": "38660.0",
+        "Common/Elective": "13825.0",
+        "InPractical/Compulsory": "1355.0",
+        "InPractical/Elective": "274.0",
+        "Other/N": "32008.5",
+        "OutSidePractical/Compulsory": "4360.0",
+        "OutSidePractical/Elective": "2675.0",
+        "Profession/Compulsory": "143539.9",
+        "Profession/Elective": "122775.5",
+        "Total/N": "359472.9"
+      },
+      "auditMin": "2026/10/05 22:17:24",
+      "auditMax": "2026/10/05 22:17:24"
+    },
+    {
+      "label": "round2-profile1",
+      "sequenceBefore": 159801,
+      "sequenceAfter": 193915,
+      "existingRowsUnchanged": true,
+      "rows": 31010,
+      "all20ColumnsCompared": true,
+      "areaAllocation": 3104,
+      "creditSums": {
+        "Common/Compulsory": "54070.0",
+        "Common/Elective": "4435.0",
+        "InPractical/Compulsory": "3995.0",
+        "InPractical/Elective": "849.0",
+        "Other/N": "4763.0",
+        "OutSidePractical/Compulsory": "9573.0",
+        "OutSidePractical/Elective": "5275.0",
+        "Profession/Compulsory": "121005.0",
+        "Profession/Elective": "93352.0",
+        "Total/N": "297317.0"
+      },
+      "auditMin": "2026/10/05 22:17:31",
+      "auditMax": "2026/10/05 22:17:32"
+    },
+    {
+      "label": "retry-profile0",
+      "sequenceBefore": 193915,
+      "sequenceAfter": 256758,
+      "existingRowsUnchanged": true,
+      "rows": 57130,
+      "all20ColumnsCompared": true,
+      "areaAllocation": 5713,
+      "creditSums": {
+        "Common/Compulsory": "38660.0",
+        "Common/Elective": "13825.0",
+        "InPractical/Compulsory": "1355.0",
+        "InPractical/Elective": "274.0",
+        "Other/N": "32008.5",
+        "OutSidePractical/Compulsory": "4360.0",
+        "OutSidePractical/Elective": "2675.0",
+        "Profession/Compulsory": "143539.9",
+        "Profession/Elective": "122775.5",
+        "Total/N": "359472.9"
+      },
+      "auditMin": "2026/10/05 22:17:55",
+      "auditMax": "2026/10/05 22:17:55"
+    },
+    {
+      "label": "retry-profile1",
+      "sequenceBefore": 256758,
+      "sequenceAfter": 290872,
+      "existingRowsUnchanged": true,
+      "rows": 31010,
+      "all20ColumnsCompared": true,
+      "areaAllocation": 3104,
+      "creditSums": {
+        "Common/Compulsory": "54070.0",
+        "Common/Elective": "4435.0",
+        "InPractical/Compulsory": "3995.0",
+        "InPractical/Elective": "849.0",
+        "Other/N": "4763.0",
+        "OutSidePractical/Compulsory": "9573.0",
+        "OutSidePractical/Elective": "5275.0",
+        "Profession/Compulsory": "121005.0",
+        "Profession/Elective": "93352.0",
+        "Total/N": "297317.0"
+      },
+      "auditMin": "2026/10/05 22:18:22",
+      "auditMax": "2026/10/05 22:18:23"
+    }
+  ],
+  "rollbacks": [
+    {
+      "profile": 0,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 528941,
+      "identityAfterFailure": 528944,
+      "retry": true
+    },
+    {
+      "profile": 1,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 700334,
+      "identityAfterFailure": 700337,
+      "retry": true
+    }
+  ],
+  "finalRows": 264421,
+  "finalSequence": 290872,
+  "sourceAndNormalizedHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED"
+}

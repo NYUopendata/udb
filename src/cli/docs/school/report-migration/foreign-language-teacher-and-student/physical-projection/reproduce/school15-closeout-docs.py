@@ -1,0 +1,24 @@
+from pathlib import Path
+r=Path.cwd()/'src/cli/docs/school/report-migration';p=r/'school-migration-checklist.yaml';s=p.read_text().replace('version: 1.36.0','version: 1.37.0',1).replace('ordered_next: school_15','ordered_next: school_16').replace('pending_slices: [ school_3, school_15,','pending_slices: [ school_3,').replace('active_slice_review: sird-opendata-website-list/physical-projection/README.md','active_slice_review: foreign-language-teacher-and-student/physical-projection/README.md').replace('school14_done_school3_offline_PASS_formal_pending_other3','school14_school15_done_school3_offline_PASS_formal_pending_other2').replace('migration_complete_count: 14','migration_complete_count: 15').replace('migration_pending_count: 4','migration_pending_count: 3');s=s.replace('revision_log:\n','revision_log:\n  - version: 1.37.0\n    date: 2026-10-06\n    change_set: [school15_shared_JSON_fixed17_original_Excel_SQL_explicit_CP950_projection]\n    status_delta: 15_migration_done_3_pending_school3_formal_issue327_pending\n',1);a=s.index('  - report_code: school_15\n');z=s.index('  - report_code: school_16\n',a);v=s[a:z].replace('status: [DISCOVERED, MIGRATION_PENDING]','status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]').replace('preprocessing_status: PENDING','preprocessing_status: PASS_SHARED_JSON_PROVENANCE').replace('preprocessing_mode: BYTE_COPY_ONLY','preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION').replace('cli_input_contract_status: PENDING','cli_input_contract_status: PASS_FIXED17_REQUIRED_MANIFEST').replace('cli_input_gap: PENDING_SHARED_MAPPING_MANIFEST_AND_FLAT_CONTRACT','cli_input_gap: NONE_APPROVED_TWO_113_THIRD_PROFILES').replace('completed_gate_scope: historical_approved_profiles_not_full_latest_SOP','completed_gate_scope: approved_113_third_436_original_rows_5625_original_cells').replace('latest_sop_end_to_end_status: PENDING','latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_APPROVED_CP950_PROJECTION').replace('remaining_gates: [MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]','remaining_gates: []').replace('acceptance: foreign-language-teacher-and-student/acceptance-2026-10-06.md','acceptance: foreign-language-teacher-and-student/physical-projection/README.md').replace('    submission_commit:','    preceding_submission_commit:',1);v+='''    closeout_status: REVIEWED_PENDING_COMMIT
+    latest_sop_evidence:
+      receipt: foreign-language-teacher-and-student/physical-projection/completion-receipt.json
+      original_rows: 436
+      original_physical_cells_including_headers: 5625
+      target_rows_per_round: 436
+      fixed_columns: 17
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      existing_rows_preserved: 1309
+      final_rows_and_sequence: 2617
+      formal_connection: NONE
+''';p.write_text(s[:a]+v+s[z:])
+p=r/'school-migration-checklist.md';s=p.read_text().replace('Version: 1.36.0','Version: 1.37.0').replace('14項完成、4項待補齊','15項完成、3項待補齊').replace('校13與校14已完成','校13、校14與校15已完成').replace('校14本批待覆核提交，提交後下一項校15','校15本批待覆核提交，提交後下一項校16');s='\n'.join('| `school_15` / 校15 | `FrmForeignLanguageTeacherAndStudent.cs` | `SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC` | `MIGRATION_DONE` | 兩原件436列／5625原格→固定17欄；原件JSON18／SQL19雙輪rollback/retry，技專教師0僅CLI，CP950兩字SQL投影為接受限制；[證據](foreign-language-teacher-and-student/physical-projection/README.md) | 待本批commit |' if line.startswith('| `school_15`')else line for line in s.splitlines())+'\n';p.write_text(s)
+p=r/'python-layer-inventory-2026-10-06.md';s=p.read_text().replace('校13與校14已完成','校13、校14與校15已完成').replace('目前16 個身分','目前17 個身分').replace('2 個僅複製','1 個僅複製');s='\n'.join('| 校15 | 共用JSON固定17欄、全原列原格與缺欄追溯；原字不改，技專教師0與reference保CLI | 有，436原列／5625原格已驗，SQL兩字投影明示 | `config/school-normalization.headers.json`；`tools/excel/normalize_excel.py` |'if line.startswith('| 校15 |')else line for line in s.splitlines())+'\n';p.write_text(s)
+text='''校1-1、校1-2、校2、校4至校15已完成核准離線profiles，合計15完成／3待補齊。校15兩原件436列／5625原格→固定17欄，原Unicode保留，技專缺兩教師欄只由CLI model預設0。原件獨立JSON18／SQL19雙輪與兩真CHECK rollback/retry通過，1309→2617／SEQ2617、既存列refs/schema/PK不變。SQL僅系名F9E4→7406、F969→6578為接受限制，不稱Unicode全等價。3371.NET PASS＋1既有未執行、Python665＋28subtests、原件loss controls3，Roslyn30/7/592 errors=[]及hash gate先於SQL。[校15證據](foreign-language-teacher-and-student/physical-projection/README.md)。
+
+校15待root覆核提交，提交後下一項校16。正式資料庫零連線，nonidentity及合成reference限離線驗收；正式Framework runtime未驗。校3正式Issue327仍pending、維持舊匯入。
+
+'''
+for name in ['handoff.md','worklog.md']:
+ p=r/name;s=p.read_text();a=s.index('## 目前狀態\n')+len('## 目前狀態\n');z=s.index('## 歷史紀錄',a);p.write_text(s[:a]+'\n'+text+s[z:])
+p=r/'foreign-language-teacher-and-student/README.md';s=p.read_text();p.write_text(s.split('\n',1)[0]+'\n\n目前採共用Python＋JSON固定17欄；436原列／5625原格完整保留，原件JSON18／SQL19驗收見[最新證據](physical-projection/README.md)。舊byte-copy入口為歷史證據，新CLI不接受。SQL CP950兩字投影仍為明示限制，原件與JSON原字不變。\n'+s.split('\n',1)[1])

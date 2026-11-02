@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "originalRedPreserved": true,
+  "correctedFixtureReplayedAgainstOriginalReader": true,
+  "assertionFailures": 21,
+  "compileDiscoveryFailures": 0,
+  "allSnapshotHashesVerified": true,
+  "currentRuntimeRestoredVerified": true,
+  "reason": "ToArray materializes per-row sourceCells/outputs before loop variable i advances; original deferred outputRow wrongly became 4 for both rows",
+  "receiptSha256": "fcdbdb355ebbc71d198d1875855eb5d54a2a6801132a26faaaee4ae8f03e8ffe"
+}

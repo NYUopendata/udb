@@ -1,0 +1,92 @@
+{
+  "root-gate-review.json": {
+    "A": {
+      "approved": true,
+      "hashes": {
+        "src/cli/docs/contracts/school-sird-opendata-website-list.contract.yaml": "7db0a7b650048859e44f6f155962dc4a45838f5faaeffbb10505a043b8edb70a",
+        "src/cli/docs/school/report-migration/sird-opendata-website-list/expected-graph.json": "da26106517c5d46df9e150ce294b1178b3a9fa6ab5a42bedd0f7a4c1ee13892b",
+        "src/cli/docs/school/report-migration/sird-opendata-website-list/http-report-contract-2026-10-06.md": "de3c7c12791925408b013cac9979712f985e87254f7cdcc67e0c2881a94b5f64"
+      },
+      "types": 39,
+      "bindings": 7,
+      "projectResult": "Effect",
+      "proposalTypographicAmendmentSha256": "941f16ce3e2bce8f89b52e2188278e45380ea17faea604d4f8e8db98b3848139"
+    },
+    "B": {
+      "approved": true,
+      "assertionFailures": 39,
+      "executed": 39,
+      "buildExit": 0,
+      "discoveryExit": 0,
+      "testExit": 1,
+      "physicalSnapshotMatches": true
+    },
+    "C": {
+      "approved": true,
+      "dotnetPassed": 2960,
+      "existingSkipped": 1,
+      "pythonPassedIncludingSubtests": 524,
+      "newTestsRerun": 39,
+      "roslynTypes": 39,
+      "roslynBindings": 7,
+      "roslynCalls": 420,
+      "roslynErrors": 0
+    },
+    "E": {
+      "approved": true,
+      "originalUrls": 441,
+      "sqlRowsCompared": 1323,
+      "reportDetailRowsCompared": 1764,
+      "controlledHttpDetailsCompared": 8,
+      "fullRawProblemRows": 2,
+      "raceKeepsOriginalReport": true,
+      "liveReadbackRows": 1324
+    },
+    "D": {
+      "approved": true,
+      "manifestSha256": "8f8ac6a6b23a8d079fc414a9ab571bb34b0aa6733377a48e7a2073f1347d12e1",
+      "endpoint": "127.0.0.1,14383",
+      "allowedSql": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "90"
+      ],
+      "resetForbidden": true
+    }
+  },
+  "root-offline-review.json": {
+    "success": true,
+    "originalSources": 2,
+    "sourceUrls": 441,
+    "sqlRowsCompared": 1323,
+    "jsonAll12Fields": true,
+    "sqlAll13Fields": true,
+    "reportFilesReadBack": 8,
+    "reportDetailRowsCompared": 1764,
+    "twoRollbackExact": true,
+    "finalRows": 1324,
+    "finalSequence": 1324,
+    "refsSchemaAndSentinelUnchanged": true,
+    "allConnectionPinsLoopback": true
+  },
+  "root-http-review.json": {
+    "success": true,
+    "fullRawRows": 2,
+    "detailRows": 8,
+    "all14FieldsCompared": true,
+    "controlledHttpLogMatches": true,
+    "redirectFinalUrl": true,
+    "timeoutObserved": true,
+    "reportRaceKeepsFile": true,
+    "importSuccessPreservedAfterReportFailure": true,
+    "databaseStateUnchanged": true
+  },
+  "root-live-readback.json": {
+    "containerId": "ebba8b88a551a06ed2a38af6de2cf3e1747169ed725c75d722256fdab03a2451",
+    "rows": 1324,
+    "allColumnsMatched": true,
+    "readOnly": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "VALID_RED_APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "726f85c58e722e07d4e4394bef4cd678f5ba67c9603ada5d683a376cd448d799",
+  "csharpActualAssertionFailures": 26,
+  "pythonActualAssertionFailures": 16,
+  "buildDiscoveryErrors": 0,
+  "sourceSnapshotsVerified": 31,
+  "evidenceFilesVerified": 46,
+  "scope": "fixed6 and opt-in grouped Int32; old reader rejects normalized input; generic mapper rejects new numeric policy",
+  "formalDatabase": "NOT_CONNECTED"
+}

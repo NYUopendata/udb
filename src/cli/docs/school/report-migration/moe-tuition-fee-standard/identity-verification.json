@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "replays": [
+    {
+      "label": "round1-profile0",
+      "identityBefore": 101,
+      "first": 104,
+      "last": 956,
+      "count": 285,
+      "allExact": true
+    },
+    {
+      "label": "round1-profile1",
+      "identityBefore": 956,
+      "first": 959,
+      "last": 4508,
+      "count": 1184,
+      "allExact": true
+    },
+    {
+      "label": "round2-profile0",
+      "identityBefore": 4508,
+      "first": 4511,
+      "last": 5363,
+      "count": 285,
+      "allExact": true
+    },
+    {
+      "label": "round2-profile1",
+      "identityBefore": 5363,
+      "first": 5366,
+      "last": 8915,
+      "count": 1184,
+      "allExact": true
+    },
+    {
+      "label": "retry-profile0",
+      "identityBefore": 8918,
+      "first": 8921,
+      "last": 9773,
+      "count": 285,
+      "allExact": true
+    },
+    {
+      "label": "retry-profile1",
+      "identityBefore": 9776,
+      "first": 9779,
+      "last": 13328,
+      "count": 1184,
+      "allExact": true
+    }
+  ]
+}

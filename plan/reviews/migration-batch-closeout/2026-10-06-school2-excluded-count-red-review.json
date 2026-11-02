@@ -1,0 +1,8 @@
+{
+  "status": "APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "d374131536bf4c8ca87570393ba7ce3738bf155ad71f3b93ff74f3299550ea74",
+  "scope": "SourceRowCount must count full original inventory including explicitly excluded rows",
+  "sourceAndEvidenceHashesVerified": true,
+  "excludedDraftNotAcceptedAsGate": true
+}

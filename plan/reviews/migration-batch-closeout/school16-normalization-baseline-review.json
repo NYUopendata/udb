@@ -1,0 +1,19 @@
+{
+  "status": "LIVE_BASELINE_ACCEPTED_SECOND_FULL_READ_EQUAL",
+  "reviewer": "root",
+  "historicalArchiveSha256": "d258c9fd0014b45600a93854f79c7144397f56fe0215132e61832936ce43cbf5",
+  "historicalState": "acceptance/final-state.json",
+  "baselineSha256": "73d6a28bfdd8ae3f3eacc9bfb3db84420a2f6e6c6023fdba7bae31e0682e36f5",
+  "fullHistoricalRowsUnchanged": 310,
+  "sequence": 0,
+  "historicalIdentityLast": 413,
+  "liveIdentityLast": 1353,
+  "identitySeedIncrement": [
+    1,
+    1
+  ],
+  "cause": "UNKNOWN; restart/cache only possible explanation, not established",
+  "initialFailurePreserved": true,
+  "authorization": "second full read equality plus same container pin required before SQL; no reseed/reset; preserve runtime and new gate hashes",
+  "secondFullReadEquals": true
+}

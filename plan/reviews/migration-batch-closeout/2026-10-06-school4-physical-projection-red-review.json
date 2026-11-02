@@ -1,0 +1,12 @@
+{
+  "status": "APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "scope": "school4 fixed 13 columns with physical inventory and General Int32 policy; preserve business filter/dedup/period semantics",
+  "receiptSha256": "553e9a96bf5317f312e1648f9f49570592b1f063c8104d4f8df2a637d93319dd",
+  "dotnetAssertionFailures": 23,
+  "pythonAssertionFailures": 13,
+  "sourceSnapshots": 21,
+  "allSourceAndEvidenceHashesVerified": true,
+  "compileDiscoveryFailures": 0,
+  "limits": "GREEN must reach all numeric/inventory/schema assertions; 4 sheet profiles bound 1/1/2/3"
+}

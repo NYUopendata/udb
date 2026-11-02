@@ -1,0 +1,110 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14383",
+  "database": "IPWEB_SCHOOL14_HTTP_20261006",
+  "containerId": "ebba8b88a551a06ed2a38af6de2cf3e1747169ed725c75d722256fdab03a2451",
+  "finalRows": 1324,
+  "finalSequence": 1324,
+  "replays": [
+    {
+      "label": "round1-hedb",
+      "rows": 222,
+      "sequenceBefore": 1,
+      "sequenceAfter": 223,
+      "all13Columns": true,
+      "numericSums": {
+        "114/COURSE": 74,
+        "114/IR": 74,
+        "114/PURCHASE": 74
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 219,
+      "sequenceBefore": 223,
+      "sequenceAfter": 442,
+      "all13Columns": true,
+      "numericSums": {
+        "114/COURSE": 73,
+        "114/IR": 73,
+        "114/PURCHASE": 73
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 222,
+      "sequenceBefore": 442,
+      "sequenceAfter": 664,
+      "all13Columns": true,
+      "numericSums": {
+        "114/COURSE": 74,
+        "114/IR": 74,
+        "114/PURCHASE": 74
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 219,
+      "sequenceBefore": 664,
+      "sequenceAfter": 883,
+      "all13Columns": true,
+      "numericSums": {
+        "114/COURSE": 73,
+        "114/IR": 73,
+        "114/PURCHASE": 73
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 222,
+      "sequenceBefore": 883,
+      "sequenceAfter": 1105,
+      "all13Columns": true,
+      "numericSums": {
+        "114/COURSE": 74,
+        "114/IR": 74,
+        "114/PURCHASE": 74
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 219,
+      "sequenceBefore": 1105,
+      "sequenceAfter": 1324,
+      "all13Columns": true,
+      "numericSums": {
+        "114/COURSE": 73,
+        "114/IR": 73,
+        "114/PURCHASE": 73
+      },
+      "existingUnchanged": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "hedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastExpandedRowConstraint": true,
+      "retry": true
+    },
+    {
+      "scope": "tvedb",
+      "rowsAndSequenceUnchanged": true,
+      "lateLastExpandedRowConstraint": true,
+      "retry": true
+    }
+  ],
+  "URLAccessibility": "EXPLICIT_SKIP_OFFLINE",
+  "problemXlsx": "FULL_DETAIL_REPORT_WRITTEN",
+  "clock": "PER_EXPANDED_OUTPUT_ROW",
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

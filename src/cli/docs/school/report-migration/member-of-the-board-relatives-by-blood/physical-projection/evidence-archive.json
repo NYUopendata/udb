@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/physical-projection/evidence/school16-final-acceptance.tar.gz",
+      "sha256": "5c41312c49680299058a12612edb0c6bfe3077721aecf827c933ac46d7c40fb4",
+      "bytes": 297964,
+      "files": 575
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/physical-projection/evidence/school16-red-tests-reproduce.tar.gz",
+      "sha256": "0615f72efae54ab1455412bea974ae53b2eb73babe0e76ce1ef99bede5bd3b69",
+      "bytes": 1674595,
+      "files": 114
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school16-normalization",
+  "status": "PASS"
+}

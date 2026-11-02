@@ -1,0 +1,247 @@
+{
+  "schema": "ipweb.school.graduate-credit-structure.sources.v1",
+  "selection_status": "accepted_offline_profiles_by_root",
+  "directory_release": "11410/第三次",
+  "data_year": "114",
+  "credit_mapping": {
+    "畢業專業學分數必修": [
+      "Profession",
+      "Compulsory"
+    ],
+    "畢業專業學分數選修": [
+      "Profession",
+      "Elective"
+    ],
+    "畢業通識/共同學分數必修": [
+      "Common",
+      "Compulsory"
+    ],
+    "畢業通識/共同學分數選修": [
+      "Common",
+      "Elective"
+    ],
+    "畢業實習學分數校內必修": [
+      "InPractical",
+      "Compulsory"
+    ],
+    "畢業實習學分數校內選修": [
+      "InPractical",
+      "Elective"
+    ],
+    "畢業實習學分數校外必修": [
+      "OutSidePractical",
+      "Compulsory"
+    ],
+    "畢業實習學分數校外選修": [
+      "OutSidePractical",
+      "Elective"
+    ],
+    "其他畢業學分數": [
+      "Other",
+      "N"
+    ],
+    "畢業總學分數": [
+      "Total",
+      "N"
+    ]
+  },
+  "sources": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+      "sha256": "a0dddae33d7a7eb5db2946264afd42249546c981e1dd577d26c148577fb4b447",
+      "sheet": "工作表3",
+      "rows": 5713,
+      "eligible_rows": 5713,
+      "target_rows": 57130,
+      "area_allocation": 5713,
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "學院名稱",
+        "學系代碼(新制統計處代碼)",
+        "學系名稱",
+        "學制代碼",
+        "學制班別名稱",
+        "畢業專業學分數必修",
+        "畢業專業學分數選修",
+        "畢業通識/共同學分數必修",
+        "畢業通識/共同學分數選修",
+        "畢業實習學分數校內必修",
+        "畢業實習學分數校內選修",
+        "畢業實習學分數校外必修",
+        "畢業實習學分數校外選修",
+        "其他畢業學分數",
+        "畢業總學分數"
+      ],
+      "years": [
+        "114"
+      ],
+      "credits": {
+        "畢業專業學分數必修": {
+          "sum": "143539.9",
+          "scale_distribution": {
+            "0": 5710,
+            "1": 3
+          }
+        },
+        "畢業專業學分數選修": {
+          "sum": "122775.5",
+          "scale_distribution": {
+            "0": 5712,
+            "1": 1
+          }
+        },
+        "畢業通識/共同學分數必修": {
+          "sum": "38660",
+          "scale_distribution": {
+            "0": 5713
+          }
+        },
+        "畢業通識/共同學分數選修": {
+          "sum": "13825",
+          "scale_distribution": {
+            "0": 5713
+          }
+        },
+        "畢業實習學分數校內必修": {
+          "sum": "1355",
+          "scale_distribution": {
+            "0": 5713
+          }
+        },
+        "畢業實習學分數校內選修": {
+          "sum": "274",
+          "scale_distribution": {
+            "0": 5713
+          }
+        },
+        "畢業實習學分數校外必修": {
+          "sum": "4360",
+          "scale_distribution": {
+            "0": 5713
+          }
+        },
+        "畢業實習學分數校外選修": {
+          "sum": "2675",
+          "scale_distribution": {
+            "0": 5713
+          }
+        },
+        "其他畢業學分數": {
+          "sum": "32008.5",
+          "scale_distribution": {
+            "0": 5712,
+            "1": 1
+          }
+        },
+        "畢業總學分數": {
+          "sum": "359472.9",
+          "scale_distribution": {
+            "0": 5710,
+            "1": 3
+          }
+        }
+      },
+      "merged": 0,
+      "formula_count": 0
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+      "sha256": "39723f83ee88e2acb9dfbc8a8b9e229d10ebbb9d5aa1f984b7cac34202e0be0a",
+      "sheet": "工作表1",
+      "rows": 3104,
+      "eligible_rows": 3101,
+      "target_rows": 31010,
+      "area_allocation": 3104,
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "學院名稱",
+        "學系代碼(新制統計處代碼)",
+        "學系名稱",
+        "學制名稱",
+        "畢業專業學分數必修",
+        "畢業專業學分數選修",
+        "畢業通識/共同學分數必修",
+        "畢業通識/共同學分數選修",
+        "畢業實習學分數校內必修",
+        "畢業實習學分數校內選修",
+        "畢業實習學分數校外必修",
+        "畢業實習學分數校外選修",
+        "其他畢業學分數",
+        "畢業總學分數"
+      ],
+      "years": [
+        "114"
+      ],
+      "credits": {
+        "畢業專業學分數必修": {
+          "sum": "121005.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業專業學分數選修": {
+          "sum": "93352.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業通識/共同學分數必修": {
+          "sum": "54070.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業通識/共同學分數選修": {
+          "sum": "4435.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業實習學分數校內必修": {
+          "sum": "3995.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業實習學分數校內選修": {
+          "sum": "849.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業實習學分數校外必修": {
+          "sum": "9573.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業實習學分數校外選修": {
+          "sum": "5275.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "其他畢業學分數": {
+          "sum": "4763.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        },
+        "畢業總學分數": {
+          "sum": "297317.0",
+          "scale_distribution": {
+            "1": 3104
+          }
+        }
+      },
+      "merged": 0,
+      "formula_count": 0
+    }
+  ]
+}

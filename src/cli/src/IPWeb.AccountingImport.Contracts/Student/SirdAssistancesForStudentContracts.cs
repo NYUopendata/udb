@@ -5,13 +5,13 @@ namespace IPWeb.AccountingImport.Contracts.Student;
 
 [DataContract("student.sird_assistances_for_student.request")]
 public sealed record SirdAssistancesForStudentImportRequest(string FilePath, string? SheetName,
-    string DataSource, ReportPersistenceTarget Target = ReportPersistenceTarget.Json, string? OutputPath = null);
+    string DataSource, ReportPersistenceTarget Target = ReportPersistenceTarget.Json, string? OutputPath = null, string? SourceProfile = null, string? SourceManifestPath = null);
 
 [DataContract("student.sird_assistances_for_student.validated_source")]
 public sealed record SirdAssistancesForStudentValidatedSource(SourceWorkbook Source, IReadOnlyDictionary<string, int> Headers);
 
 [DataContract("student.sird_assistances_for_student.values")]
-public sealed record SirdAssistancesForStudentValues(int Count, int MoeDollar, int SchoolDollar);
+public sealed record SirdAssistancesForStudentValues(int Count, decimal MoeDollar, decimal SchoolDollar);
 
 [DataContract("student.sird_assistances_for_student.ruled_row")]
 public sealed record SirdAssistancesForStudentRuledRow(int SourceRowNumber, string ReportMasterKey,

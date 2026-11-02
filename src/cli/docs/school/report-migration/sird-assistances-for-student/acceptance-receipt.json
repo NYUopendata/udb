@@ -1,0 +1,152 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14375",
+  "database": "IPWEB_SCHOOL1011_20261006",
+  "containerId": "72677bca47842351740ca8f496f8aa6c0d9df3dca6f82c17caf894473f32db9a",
+  "finalRows": 4465,
+  "finalSequence": 4465,
+  "replays": [
+    {
+      "label": "round1-moe-school10",
+      "rows": 134,
+      "sequenceBefore": 1,
+      "sequenceAfter": 135,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 13023,
+        "moeDollar": 244999844,
+        "schoolDollar": 0
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round1-hedb-school11",
+      "rows": 748,
+      "sequenceBefore": 135,
+      "sequenceAfter": 883,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 266736,
+        "moeDollar": 813217123,
+        "schoolDollar": 3407452065
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round1-tvedb-school11",
+      "rows": 606,
+      "sequenceBefore": 883,
+      "sequenceAfter": 1489,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 58893,
+        "moeDollar": 289970349,
+        "schoolDollar": 862632203
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-moe-school10",
+      "rows": 134,
+      "sequenceBefore": 1489,
+      "sequenceAfter": 1623,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 13023,
+        "moeDollar": 244999844,
+        "schoolDollar": 0
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-hedb-school11",
+      "rows": 748,
+      "sequenceBefore": 1623,
+      "sequenceAfter": 2371,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 266736,
+        "moeDollar": 813217123,
+        "schoolDollar": 3407452065
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "round2-tvedb-school11",
+      "rows": 606,
+      "sequenceBefore": 2371,
+      "sequenceAfter": 2977,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 58893,
+        "moeDollar": 289970349,
+        "schoolDollar": 862632203
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "moe-school10-retry",
+      "rows": 134,
+      "sequenceBefore": 2977,
+      "sequenceAfter": 3111,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 13023,
+        "moeDollar": 244999844,
+        "schoolDollar": 0
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "hedb-school11-retry",
+      "rows": 748,
+      "sequenceBefore": 3111,
+      "sequenceAfter": 3859,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 266736,
+        "moeDollar": 813217123,
+        "schoolDollar": 3407452065
+      },
+      "existingUnchanged": true
+    },
+    {
+      "label": "tvedb-school11-retry",
+      "rows": 606,
+      "sequenceBefore": 3859,
+      "sequenceAfter": 4465,
+      "all16Columns": true,
+      "numericSums": {
+        "count": 58893,
+        "moeDollar": 289970349,
+        "schoolDollar": 862632203
+      },
+      "existingUnchanged": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "moe-school10",
+      "rowsAndSequenceUnchanged": true,
+      "failedAfterMaleHalf": true,
+      "retry": true
+    },
+    {
+      "scope": "hedb-school11",
+      "rowsAndSequenceUnchanged": true,
+      "failedAfterMaleHalf": true,
+      "retry": true
+    },
+    {
+      "scope": "tvedb-school11",
+      "rowsAndSequenceUnchanged": true,
+      "failedAfterMaleHalf": true,
+      "retry": true
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

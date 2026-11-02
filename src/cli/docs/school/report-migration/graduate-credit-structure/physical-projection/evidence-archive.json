@@ -1,0 +1,47 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/graduate-credit-structure/physical-projection/evidence/school3-failure-retry0.tar.gz",
+      "sha256": "be43a48961f78ffa7a38a977aae02ed4ba9d721588d895dcc26ddbf046bcf928",
+      "bytes": 26847819,
+      "files": 11
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/graduate-credit-structure/physical-projection/evidence/school3-failure-retry1-final.tar.gz",
+      "sha256": "6e27e0b4695ce7725b29d23fd1023b9df2bd8fbec62dda93ed1c5ba79502dc7c",
+      "bytes": 36930675,
+      "files": 12
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/graduate-credit-structure/physical-projection/evidence/school3-initial-json.tar.gz",
+      "sha256": "b3df85dcbdff7a05d491500450df67dedf379849ccfd83db0aefbda9a6c427ce",
+      "bytes": 21440304,
+      "files": 23
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/graduate-credit-structure/physical-projection/evidence/school3-red-tests-reproduce.tar.gz",
+      "sha256": "89cc2ce0b4e2d791f0b19a7fb475028d9fce897516f3bbd5d66f8af83ce9e5aa",
+      "bytes": 7788277,
+      "files": 102
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/graduate-credit-structure/physical-projection/evidence/school3-round1.tar.gz",
+      "sha256": "111870fe301b8aa7d6c1d98b6f1664c193244a43740686e7a364d56eb7fa196a",
+      "bytes": 19285626,
+      "files": 12
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/graduate-credit-structure/physical-projection/evidence/school3-round2.tar.gz",
+      "sha256": "8ef897a7467d29167a1b4f15abb88e4b971750d1118a6dde6988829d95db75c4",
+      "bytes": 24330854,
+      "files": 12
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school3-physical-projection",
+  "status": "PASS"
+}

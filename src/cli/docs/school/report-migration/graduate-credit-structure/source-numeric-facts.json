@@ -1,0 +1,29 @@
+{
+  "note": "Supplement preserves original openpyxl source-facts; XML storage precision differs from legacy display. NPOI evidence contains all numeric display comparisons.",
+  "profiles": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+      "sha256": "a0dddae33d7a7eb5db2946264afd42249546c981e1dd577d26c148577fb4b447",
+      "xmlNumericScaleCounts": {
+        "0": 62835,
+        "14": 1,
+        "1": 7
+      },
+      "rawScaleAboveTwo": [
+        {
+          "cell": "J1356",
+          "xml": "154.19999999999999",
+          "pythonFloat": "154.2"
+        }
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+      "sha256": "39723f83ee88e2acb9dfbc8a8b9e229d10ebbb9d5aa1f984b7cac34202e0be0a",
+      "xmlNumericScaleCounts": {
+        "0": 3104
+      },
+      "rawScaleAboveTwo": []
+    }
+  ]
+}

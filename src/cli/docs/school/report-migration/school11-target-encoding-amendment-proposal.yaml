@@ -1,0 +1,52 @@
+contract_id: school.fees_charges_standards.import
+candidate_version: 0.6.0
+status: superseded_by_approved_contract_0_6
+decision_reference: school11-source-preservation-decision-2026-10-05.md
+decision_date: 2026-10-05
+runtime_changed: true
+superseded_by: ../../contracts/school-fees-charges-standards.contract.yaml
+evidence:
+  raw_inventory: src/cli/.local/school11/encoding-source-audit.json
+  native_and_sql: src/cli/.local/school11/encoding-comparison-v2/comparison.json
+  source_character_count: 727
+  additional_control: U+1F600
+  database: IPWEB_SCHOOL11_ACCEPTANCE_20261003
+  collation: Chinese_Taiwan_Stroke_CI_AS
+  formal_schema_or_conversion: NOT_VERIFIED
+scope:
+  only_stage: ShapeTarget
+  only_columns: [YEAR, DATA_SOURCE, UNIVERSITY_KEY, ISCED_ID, DEPARTMENT_NAME, SYSTEM_ID, SCHOOL_FEES, MISCELLANEOUS_FEES, REMARK]
+  excluded: [source_excel, normalized_excel, manifest_identity, ReadSource, Rules_grain_and_first_wins, shared_normalizer, other_reports]
+  preserve_original_source_hash: true
+  projection: same_target_values_in_JSON_and_SQL
+  capacity: strict_CP950_byte_count_after_explicit_mapping
+  remaining_unrepresentable: fail_not_skip_not_question_mark_fallback
+canonical_candidates:
+  - {from: U+F9E4, to: U+7406, source: 理, target: 理, sql_bytes: B27A}
+  - {from: U+F969, to: U+6578, source: 數, target: 數, sql_bytes: BCC6}
+nbsp_decision:
+  source: U+00A0
+  legacy_sql_projection: U+003F
+  recommended: explicit_U+0020_space_not_legacy_byte_equivalence
+  user_choices: [explicit_U+0020_space, explicit_legacy_U+003F, keep_reject]
+  selected: explicit_U+0020_space
+prohibited:
+  - blanket_NFKC_or_NFC_over_all_fields
+  - default_bestfit_for_arbitrary_unrepresentable_characters
+  - modifying_SQL_schema_to_hide_conversion
+  - changing_source_or_deleting_data
+qa_before_fill:
+  - two_CJK_mappings_each_preserve_remaining_text
+  - literal_question_mark_remains_valid
+  - emoji_remains_rejected
+  - encodable_fullwidth_punctuation_not_normalized
+  - capacity_checked_after_mapping
+  - Rules_dedup_remains_before_target_mapping
+  - approved_nbsp_behavior_only_after_user_decision
+  - JSON_SQL_same_full_target_projection
+  - independent_oracle_explicit_target_mapping_matches_contract_not_native_bestfit
+resume:
+  policy: separate_attempt_directory_no_reset_no_sentinel_reinsert
+  required_guard: original_attempt_evidence_hash_and_exact_17_column_sentinel_plus_SEQ_zero
+  no_business_rows_committed: true
+  execution: requires_review_after_runtime_green

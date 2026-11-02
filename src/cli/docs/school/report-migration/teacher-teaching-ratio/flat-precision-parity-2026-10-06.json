@@ -1,0 +1,4294 @@
+{
+  "npoi": "NPOI.Core, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1",
+  "culture": "zh-TW",
+  "profiles": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月) - 修正.xlsx",
+      "source_sha256": "1db0d4642f2849314d30150f1df43c9ac0c86201e8bdc8151376dcaa8b3d3c55",
+      "rows": 8,
+      "ratio_cells": 16,
+      "allocation_cells": 32,
+      "raw_xml_NPOI_target2dp_parity": "PASS",
+      "ratio_sums": [
+        "580.86",
+        "219.14"
+      ],
+      "allocation_sum": 7296,
+      "ratio_details": [
+        {
+          "cell": "H2",
+          "raw_xml": "0.81422351233671986",
+          "npoi_formatted": "0.8142235123",
+          "target_decimal2": "81.42",
+          "same": true
+        },
+        {
+          "cell": "I2",
+          "raw_xml": "0.18577648766328012",
+          "npoi_formatted": "0.1857764877",
+          "target_decimal2": "18.58",
+          "same": true
+        },
+        {
+          "cell": "H3",
+          "raw_xml": "0.63038219641993232",
+          "npoi_formatted": "0.6303821964",
+          "target_decimal2": "63.04",
+          "same": true
+        },
+        {
+          "cell": "I3",
+          "raw_xml": "0.36961780358006774",
+          "npoi_formatted": "0.3696178036",
+          "target_decimal2": "36.96",
+          "same": true
+        },
+        {
+          "cell": "H4",
+          "raw_xml": "0.65653495440729481",
+          "npoi_formatted": "0.6565349544",
+          "target_decimal2": "65.65",
+          "same": true
+        },
+        {
+          "cell": "I4",
+          "raw_xml": "0.34346504559270519",
+          "npoi_formatted": "0.3434650456",
+          "target_decimal2": "34.35",
+          "same": true
+        },
+        {
+          "cell": "H5",
+          "raw_xml": "0.8330550918196995",
+          "npoi_formatted": "0.8330550918",
+          "target_decimal2": "83.31",
+          "same": true
+        },
+        {
+          "cell": "I5",
+          "raw_xml": "0.1669449081803005",
+          "npoi_formatted": "0.1669449082",
+          "target_decimal2": "16.69",
+          "same": true
+        },
+        {
+          "cell": "H6",
+          "raw_xml": "0.71680216802168017",
+          "npoi_formatted": "0.716802168",
+          "target_decimal2": "71.68",
+          "same": true
+        },
+        {
+          "cell": "I6",
+          "raw_xml": "0.28319783197831977",
+          "npoi_formatted": "0.283197832",
+          "target_decimal2": "28.32",
+          "same": true
+        },
+        {
+          "cell": "H7",
+          "raw_xml": "0.78196078431372551",
+          "npoi_formatted": "0.7819607843",
+          "target_decimal2": "78.20",
+          "same": true
+        },
+        {
+          "cell": "I7",
+          "raw_xml": "0.21803921568627452",
+          "npoi_formatted": "0.2180392157",
+          "target_decimal2": "21.80",
+          "same": true
+        },
+        {
+          "cell": "H8",
+          "raw_xml": "0.81313131313131315",
+          "npoi_formatted": "0.8131313131",
+          "target_decimal2": "81.31",
+          "same": true
+        },
+        {
+          "cell": "I8",
+          "raw_xml": "0.18686868686868688",
+          "npoi_formatted": "0.1868686869",
+          "target_decimal2": "18.69",
+          "same": true
+        },
+        {
+          "cell": "H9",
+          "raw_xml": "0.5625",
+          "npoi_formatted": "0.5625",
+          "target_decimal2": "56.25",
+          "same": true
+        },
+        {
+          "cell": "I9",
+          "raw_xml": "0.4375",
+          "npoi_formatted": "0.4375",
+          "target_decimal2": "43.75",
+          "same": true
+        }
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月).xlsx",
+      "source_sha256": "99ae8e41127a0aad2f677b61b86e328496a83b03eb1ba04feaa2a145d528f2ab",
+      "rows": 147,
+      "ratio_cells": 294,
+      "allocation_cells": 588,
+      "raw_xml_NPOI_target2dp_parity": "PASS",
+      "ratio_sums": [
+        "10542.51",
+        "4157.49"
+      ],
+      "allocation_sum": 209835,
+      "ratio_details": [
+        {
+          "cell": "H2",
+          "raw_xml": "0.85180722891566263",
+          "npoi_formatted": "0.8518072289",
+          "target_decimal2": "85.18",
+          "same": true
+        },
+        {
+          "cell": "I2",
+          "raw_xml": "0.14819277108433734",
+          "npoi_formatted": "0.1481927711",
+          "target_decimal2": "14.82",
+          "same": true
+        },
+        {
+          "cell": "H3",
+          "raw_xml": "0.5662650602409639",
+          "npoi_formatted": "0.5662650602",
+          "target_decimal2": "56.63",
+          "same": true
+        },
+        {
+          "cell": "I3",
+          "raw_xml": "0.43373493975903615",
+          "npoi_formatted": "0.4337349398",
+          "target_decimal2": "43.37",
+          "same": true
+        },
+        {
+          "cell": "H4",
+          "raw_xml": "0.96153846153846156",
+          "npoi_formatted": "0.9615384615",
+          "target_decimal2": "96.15",
+          "same": true
+        },
+        {
+          "cell": "I4",
+          "raw_xml": "3.8461538461538464E-2",
+          "npoi_formatted": "0.0384615385",
+          "target_decimal2": "3.85",
+          "same": true
+        },
+        {
+          "cell": "H5",
+          "raw_xml": "0.61691884456671253",
+          "npoi_formatted": "0.6169188446",
+          "target_decimal2": "61.69",
+          "same": true
+        },
+        {
+          "cell": "I5",
+          "raw_xml": "0.38308115543328747",
+          "npoi_formatted": "0.3830811554",
+          "target_decimal2": "38.31",
+          "same": true
+        },
+        {
+          "cell": "H6",
+          "raw_xml": "0.79567033801747056",
+          "npoi_formatted": "0.795670338",
+          "target_decimal2": "79.57",
+          "same": true
+        },
+        {
+          "cell": "I6",
+          "raw_xml": "0.20432966198252944",
+          "npoi_formatted": "0.204329662",
+          "target_decimal2": "20.43",
+          "same": true
+        },
+        {
+          "cell": "H7",
+          "raw_xml": "0.81429572529782757",
+          "npoi_formatted": "0.8142957253",
+          "target_decimal2": "81.43",
+          "same": true
+        },
+        {
+          "cell": "I7",
+          "raw_xml": "0.18570427470217238",
+          "npoi_formatted": "0.1857042747",
+          "target_decimal2": "18.57",
+          "same": true
+        },
+        {
+          "cell": "H8",
+          "raw_xml": "0.77132486388384758",
+          "npoi_formatted": "0.7713248639",
+          "target_decimal2": "77.13",
+          "same": true
+        },
+        {
+          "cell": "I8",
+          "raw_xml": "0.22867513611615245",
+          "npoi_formatted": "0.2286751361",
+          "target_decimal2": "22.87",
+          "same": true
+        },
+        {
+          "cell": "H9",
+          "raw_xml": "0.67987220447284347",
+          "npoi_formatted": "0.6798722045",
+          "target_decimal2": "67.99",
+          "same": true
+        },
+        {
+          "cell": "I9",
+          "raw_xml": "0.32012779552715653",
+          "npoi_formatted": "0.3201277955",
+          "target_decimal2": "32.01",
+          "same": true
+        },
+        {
+          "cell": "H10",
+          "raw_xml": "0.76625082074852269",
+          "npoi_formatted": "0.7662508207",
+          "target_decimal2": "76.63",
+          "same": true
+        },
+        {
+          "cell": "I10",
+          "raw_xml": "0.23374917925147734",
+          "npoi_formatted": "0.2337491793",
+          "target_decimal2": "23.37",
+          "same": true
+        },
+        {
+          "cell": "H11",
+          "raw_xml": "0.61799999999999999",
+          "npoi_formatted": "0.618",
+          "target_decimal2": "61.80",
+          "same": true
+        },
+        {
+          "cell": "I11",
+          "raw_xml": "0.38200000000000001",
+          "npoi_formatted": "0.382",
+          "target_decimal2": "38.20",
+          "same": true
+        },
+        {
+          "cell": "H12",
+          "raw_xml": "0.69312602291325698",
+          "npoi_formatted": "0.6931260229",
+          "target_decimal2": "69.31",
+          "same": true
+        },
+        {
+          "cell": "I12",
+          "raw_xml": "0.30687397708674302",
+          "npoi_formatted": "0.3068739771",
+          "target_decimal2": "30.69",
+          "same": true
+        },
+        {
+          "cell": "H13",
+          "raw_xml": "0.63038219641993232",
+          "npoi_formatted": "0.6303821964",
+          "target_decimal2": "63.04",
+          "same": true
+        },
+        {
+          "cell": "I13",
+          "raw_xml": "0.36961780358006774",
+          "npoi_formatted": "0.3696178036",
+          "target_decimal2": "36.96",
+          "same": true
+        },
+        {
+          "cell": "H14",
+          "raw_xml": "0.62426674899660384",
+          "npoi_formatted": "0.624266749",
+          "target_decimal2": "62.43",
+          "same": true
+        },
+        {
+          "cell": "I14",
+          "raw_xml": "0.37573325100339611",
+          "npoi_formatted": "0.375733251",
+          "target_decimal2": "37.57",
+          "same": true
+        },
+        {
+          "cell": "H15",
+          "raw_xml": "0.78659793814432988",
+          "npoi_formatted": "0.7865979381",
+          "target_decimal2": "78.66",
+          "same": true
+        },
+        {
+          "cell": "I15",
+          "raw_xml": "0.21340206185567009",
+          "npoi_formatted": "0.2134020619",
+          "target_decimal2": "21.34",
+          "same": true
+        },
+        {
+          "cell": "H16",
+          "raw_xml": "0.78714524207011682",
+          "npoi_formatted": "0.7871452421",
+          "target_decimal2": "78.71",
+          "same": true
+        },
+        {
+          "cell": "I16",
+          "raw_xml": "0.21285475792988315",
+          "npoi_formatted": "0.2128547579",
+          "target_decimal2": "21.29",
+          "same": true
+        },
+        {
+          "cell": "H17",
+          "raw_xml": "0.69557021677662578",
+          "npoi_formatted": "0.6955702168",
+          "target_decimal2": "69.56",
+          "same": true
+        },
+        {
+          "cell": "I17",
+          "raw_xml": "0.30442978322337416",
+          "npoi_formatted": "0.3044297832",
+          "target_decimal2": "30.44",
+          "same": true
+        },
+        {
+          "cell": "H18",
+          "raw_xml": "0.64873417721518989",
+          "npoi_formatted": "0.6487341772",
+          "target_decimal2": "64.87",
+          "same": true
+        },
+        {
+          "cell": "I18",
+          "raw_xml": "0.35126582278481011",
+          "npoi_formatted": "0.3512658228",
+          "target_decimal2": "35.13",
+          "same": true
+        },
+        {
+          "cell": "H19",
+          "raw_xml": "0.67164179104477617",
+          "npoi_formatted": "0.671641791",
+          "target_decimal2": "67.16",
+          "same": true
+        },
+        {
+          "cell": "I19",
+          "raw_xml": "0.32835820895522388",
+          "npoi_formatted": "0.328358209",
+          "target_decimal2": "32.84",
+          "same": true
+        },
+        {
+          "cell": "H20",
+          "raw_xml": "0.71896053897978829",
+          "npoi_formatted": "0.718960539",
+          "target_decimal2": "71.90",
+          "same": true
+        },
+        {
+          "cell": "I20",
+          "raw_xml": "0.28103946102021177",
+          "npoi_formatted": "0.281039461",
+          "target_decimal2": "28.10",
+          "same": true
+        },
+        {
+          "cell": "H21",
+          "raw_xml": "0.67769002961500491",
+          "npoi_formatted": "0.6776900296",
+          "target_decimal2": "67.77",
+          "same": true
+        },
+        {
+          "cell": "I21",
+          "raw_xml": "0.32230997038499504",
+          "npoi_formatted": "0.3223099704",
+          "target_decimal2": "32.23",
+          "same": true
+        },
+        {
+          "cell": "H22",
+          "raw_xml": "0.9220607661822986",
+          "npoi_formatted": "0.9220607662",
+          "target_decimal2": "92.21",
+          "same": true
+        },
+        {
+          "cell": "I22",
+          "raw_xml": "7.7939233817701459E-2",
+          "npoi_formatted": "0.0779392338",
+          "target_decimal2": "7.79",
+          "same": true
+        },
+        {
+          "cell": "H23",
+          "raw_xml": "0.8675623800383877",
+          "npoi_formatted": "0.86756238",
+          "target_decimal2": "86.76",
+          "same": true
+        },
+        {
+          "cell": "I23",
+          "raw_xml": "0.1324376199616123",
+          "npoi_formatted": "0.13243762",
+          "target_decimal2": "13.24",
+          "same": true
+        },
+        {
+          "cell": "H24",
+          "raw_xml": "0.63526570048309183",
+          "npoi_formatted": "0.6352657005",
+          "target_decimal2": "63.53",
+          "same": true
+        },
+        {
+          "cell": "I24",
+          "raw_xml": "0.36473429951690822",
+          "npoi_formatted": "0.3647342995",
+          "target_decimal2": "36.47",
+          "same": true
+        },
+        {
+          "cell": "H25",
+          "raw_xml": "0.61585365853658536",
+          "npoi_formatted": "0.6158536585",
+          "target_decimal2": "61.59",
+          "same": true
+        },
+        {
+          "cell": "I25",
+          "raw_xml": "0.38414634146341464",
+          "npoi_formatted": "0.3841463415",
+          "target_decimal2": "38.41",
+          "same": true
+        },
+        {
+          "cell": "H26",
+          "raw_xml": "0.78474514118078476",
+          "npoi_formatted": "0.7847451412",
+          "target_decimal2": "78.47",
+          "same": true
+        },
+        {
+          "cell": "I26",
+          "raw_xml": "0.21525485881921524",
+          "npoi_formatted": "0.2152548588",
+          "target_decimal2": "21.53",
+          "same": true
+        },
+        {
+          "cell": "H27",
+          "raw_xml": "0.59140518417462484",
+          "npoi_formatted": "0.5914051842",
+          "target_decimal2": "59.14",
+          "same": true
+        },
+        {
+          "cell": "I27",
+          "raw_xml": "0.40859481582537516",
+          "npoi_formatted": "0.4085948158",
+          "target_decimal2": "40.86",
+          "same": true
+        },
+        {
+          "cell": "H28",
+          "raw_xml": "0.78959276018099545",
+          "npoi_formatted": "0.7895927602",
+          "target_decimal2": "78.96",
+          "same": true
+        },
+        {
+          "cell": "I28",
+          "raw_xml": "0.21040723981900453",
+          "npoi_formatted": "0.2104072398",
+          "target_decimal2": "21.04",
+          "same": true
+        },
+        {
+          "cell": "H29",
+          "raw_xml": "0.66475095785440608",
+          "npoi_formatted": "0.6647509579",
+          "target_decimal2": "66.48",
+          "same": true
+        },
+        {
+          "cell": "I29",
+          "raw_xml": "0.33524904214559387",
+          "npoi_formatted": "0.3352490421",
+          "target_decimal2": "33.52",
+          "same": true
+        },
+        {
+          "cell": "H30",
+          "raw_xml": "0.71775700934579434",
+          "npoi_formatted": "0.7177570093",
+          "target_decimal2": "71.78",
+          "same": true
+        },
+        {
+          "cell": "I30",
+          "raw_xml": "0.28224299065420561",
+          "npoi_formatted": "0.2822429907",
+          "target_decimal2": "28.22",
+          "same": true
+        },
+        {
+          "cell": "H31",
+          "raw_xml": "0.85265700483091789",
+          "npoi_formatted": "0.8526570048",
+          "target_decimal2": "85.27",
+          "same": true
+        },
+        {
+          "cell": "I31",
+          "raw_xml": "0.14734299516908211",
+          "npoi_formatted": "0.1473429952",
+          "target_decimal2": "14.73",
+          "same": true
+        },
+        {
+          "cell": "H32",
+          "raw_xml": "0.69744597249508844",
+          "npoi_formatted": "0.6974459725",
+          "target_decimal2": "69.74",
+          "same": true
+        },
+        {
+          "cell": "I32",
+          "raw_xml": "0.30255402750491162",
+          "npoi_formatted": "0.3025540275",
+          "target_decimal2": "30.26",
+          "same": true
+        },
+        {
+          "cell": "H33",
+          "raw_xml": "0.58400809716599189",
+          "npoi_formatted": "0.5840080972",
+          "target_decimal2": "58.40",
+          "same": true
+        },
+        {
+          "cell": "I33",
+          "raw_xml": "0.41599190283400811",
+          "npoi_formatted": "0.4159919028",
+          "target_decimal2": "41.60",
+          "same": true
+        },
+        {
+          "cell": "H34",
+          "raw_xml": "0.75894538606403017",
+          "npoi_formatted": "0.7589453861",
+          "target_decimal2": "75.89",
+          "same": true
+        },
+        {
+          "cell": "I34",
+          "raw_xml": "0.24105461393596986",
+          "npoi_formatted": "0.2410546139",
+          "target_decimal2": "24.11",
+          "same": true
+        },
+        {
+          "cell": "H35",
+          "raw_xml": "0.70548408937034535",
+          "npoi_formatted": "0.7054840894",
+          "target_decimal2": "70.55",
+          "same": true
+        },
+        {
+          "cell": "I35",
+          "raw_xml": "0.29451591062965471",
+          "npoi_formatted": "0.2945159106",
+          "target_decimal2": "29.45",
+          "same": true
+        },
+        {
+          "cell": "H36",
+          "raw_xml": "0.77493010251630945",
+          "npoi_formatted": "0.7749301025",
+          "target_decimal2": "77.49",
+          "same": true
+        },
+        {
+          "cell": "I36",
+          "raw_xml": "0.22506989748369058",
+          "npoi_formatted": "0.2250698975",
+          "target_decimal2": "22.51",
+          "same": true
+        },
+        {
+          "cell": "H37",
+          "raw_xml": "0.8571428571428571",
+          "npoi_formatted": "0.8571428571",
+          "target_decimal2": "85.71",
+          "same": true
+        },
+        {
+          "cell": "I37",
+          "raw_xml": "0.14285714285714285",
+          "npoi_formatted": "0.1428571429",
+          "target_decimal2": "14.29",
+          "same": true
+        },
+        {
+          "cell": "H38",
+          "raw_xml": "0.69598734927851358",
+          "npoi_formatted": "0.6959873493",
+          "target_decimal2": "69.60",
+          "same": true
+        },
+        {
+          "cell": "I38",
+          "raw_xml": "0.30401265072148648",
+          "npoi_formatted": "0.3040126507",
+          "target_decimal2": "30.40",
+          "same": true
+        },
+        {
+          "cell": "H39",
+          "raw_xml": "0.70942408376963351",
+          "npoi_formatted": "0.7094240838",
+          "target_decimal2": "70.94",
+          "same": true
+        },
+        {
+          "cell": "I39",
+          "raw_xml": "0.29057591623036649",
+          "npoi_formatted": "0.2905759162",
+          "target_decimal2": "29.06",
+          "same": true
+        },
+        {
+          "cell": "H40",
+          "raw_xml": "0.81393939393939396",
+          "npoi_formatted": "0.8139393939",
+          "target_decimal2": "81.39",
+          "same": true
+        },
+        {
+          "cell": "I40",
+          "raw_xml": "0.18606060606060607",
+          "npoi_formatted": "0.1860606061",
+          "target_decimal2": "18.61",
+          "same": true
+        },
+        {
+          "cell": "H41",
+          "raw_xml": "0.66511266511266509",
+          "npoi_formatted": "0.6651126651",
+          "target_decimal2": "66.51",
+          "same": true
+        },
+        {
+          "cell": "I41",
+          "raw_xml": "0.33488733488733491",
+          "npoi_formatted": "0.3348873349",
+          "target_decimal2": "33.49",
+          "same": true
+        },
+        {
+          "cell": "H42",
+          "raw_xml": "0.61144578313253017",
+          "npoi_formatted": "0.6114457831",
+          "target_decimal2": "61.14",
+          "same": true
+        },
+        {
+          "cell": "I42",
+          "raw_xml": "0.38855421686746988",
+          "npoi_formatted": "0.3885542169",
+          "target_decimal2": "38.86",
+          "same": true
+        },
+        {
+          "cell": "H43",
+          "raw_xml": "0.803968253968254",
+          "npoi_formatted": "0.803968254",
+          "target_decimal2": "80.40",
+          "same": true
+        },
+        {
+          "cell": "I43",
+          "raw_xml": "0.19603174603174603",
+          "npoi_formatted": "0.196031746",
+          "target_decimal2": "19.60",
+          "same": true
+        },
+        {
+          "cell": "H44",
+          "raw_xml": "0.64538395168248486",
+          "npoi_formatted": "0.6453839517",
+          "target_decimal2": "64.54",
+          "same": true
+        },
+        {
+          "cell": "I44",
+          "raw_xml": "0.35461604831751509",
+          "npoi_formatted": "0.3546160483",
+          "target_decimal2": "35.46",
+          "same": true
+        },
+        {
+          "cell": "H45",
+          "raw_xml": "0.75996015936254979",
+          "npoi_formatted": "0.7599601594",
+          "target_decimal2": "76.00",
+          "same": true
+        },
+        {
+          "cell": "I45",
+          "raw_xml": "0.24003984063745021",
+          "npoi_formatted": "0.2400398406",
+          "target_decimal2": "24.00",
+          "same": true
+        },
+        {
+          "cell": "H46",
+          "raw_xml": "0.8472622478386167",
+          "npoi_formatted": "0.8472622478",
+          "target_decimal2": "84.73",
+          "same": true
+        },
+        {
+          "cell": "I46",
+          "raw_xml": "0.15273775216138327",
+          "npoi_formatted": "0.1527377522",
+          "target_decimal2": "15.27",
+          "same": true
+        },
+        {
+          "cell": "H47",
+          "raw_xml": "0.63752665245202556",
+          "npoi_formatted": "0.6375266525",
+          "target_decimal2": "63.75",
+          "same": true
+        },
+        {
+          "cell": "I47",
+          "raw_xml": "0.36247334754797439",
+          "npoi_formatted": "0.3624733475",
+          "target_decimal2": "36.25",
+          "same": true
+        },
+        {
+          "cell": "H48",
+          "raw_xml": "0.78682572614107882",
+          "npoi_formatted": "0.7868257261",
+          "target_decimal2": "78.68",
+          "same": true
+        },
+        {
+          "cell": "I48",
+          "raw_xml": "0.21317427385892115",
+          "npoi_formatted": "0.2131742739",
+          "target_decimal2": "21.32",
+          "same": true
+        },
+        {
+          "cell": "H49",
+          "raw_xml": "0.64",
+          "npoi_formatted": "0.64",
+          "target_decimal2": "64.00",
+          "same": true
+        },
+        {
+          "cell": "I49",
+          "raw_xml": "0.36",
+          "npoi_formatted": "0.36",
+          "target_decimal2": "36.00",
+          "same": true
+        },
+        {
+          "cell": "H50",
+          "raw_xml": "0.93078324225865205",
+          "npoi_formatted": "0.9307832423",
+          "target_decimal2": "93.08",
+          "same": true
+        },
+        {
+          "cell": "I50",
+          "raw_xml": "6.9216757741347903E-2",
+          "npoi_formatted": "0.0692167577",
+          "target_decimal2": "6.92",
+          "same": true
+        },
+        {
+          "cell": "H51",
+          "raw_xml": "0.65653495440729481",
+          "npoi_formatted": "0.6565349544",
+          "target_decimal2": "65.65",
+          "same": true
+        },
+        {
+          "cell": "I51",
+          "raw_xml": "0.34346504559270519",
+          "npoi_formatted": "0.3434650456",
+          "target_decimal2": "34.35",
+          "same": true
+        },
+        {
+          "cell": "H52",
+          "raw_xml": "0.85283018867924532",
+          "npoi_formatted": "0.8528301887",
+          "target_decimal2": "85.28",
+          "same": true
+        },
+        {
+          "cell": "I52",
+          "raw_xml": "0.14716981132075471",
+          "npoi_formatted": "0.1471698113",
+          "target_decimal2": "14.72",
+          "same": true
+        },
+        {
+          "cell": "H53",
+          "raw_xml": "0.6716609589041096",
+          "npoi_formatted": "0.6716609589",
+          "target_decimal2": "67.17",
+          "same": true
+        },
+        {
+          "cell": "I53",
+          "raw_xml": "0.3283390410958904",
+          "npoi_formatted": "0.3283390411",
+          "target_decimal2": "32.83",
+          "same": true
+        },
+        {
+          "cell": "H54",
+          "raw_xml": "0.60116448326055316",
+          "npoi_formatted": "0.6011644833",
+          "target_decimal2": "60.12",
+          "same": true
+        },
+        {
+          "cell": "I54",
+          "raw_xml": "0.39883551673944689",
+          "npoi_formatted": "0.3988355167",
+          "target_decimal2": "39.88",
+          "same": true
+        },
+        {
+          "cell": "H55",
+          "raw_xml": "0.78773584905660377",
+          "npoi_formatted": "0.7877358491",
+          "target_decimal2": "78.77",
+          "same": true
+        },
+        {
+          "cell": "I55",
+          "raw_xml": "0.21226415094339623",
+          "npoi_formatted": "0.2122641509",
+          "target_decimal2": "21.23",
+          "same": true
+        },
+        {
+          "cell": "H56",
+          "raw_xml": "0.71039022096850024",
+          "npoi_formatted": "0.710390221",
+          "target_decimal2": "71.04",
+          "same": true
+        },
+        {
+          "cell": "I56",
+          "raw_xml": "0.28960977903149976",
+          "npoi_formatted": "0.289609779",
+          "target_decimal2": "28.96",
+          "same": true
+        },
+        {
+          "cell": "H57",
+          "raw_xml": "0.5540983606557377",
+          "npoi_formatted": "0.5540983607",
+          "target_decimal2": "55.41",
+          "same": true
+        },
+        {
+          "cell": "I57",
+          "raw_xml": "0.4459016393442623",
+          "npoi_formatted": "0.4459016393",
+          "target_decimal2": "44.59",
+          "same": true
+        },
+        {
+          "cell": "H58",
+          "raw_xml": "0.7080610021786492",
+          "npoi_formatted": "0.7080610022",
+          "target_decimal2": "70.81",
+          "same": true
+        },
+        {
+          "cell": "I58",
+          "raw_xml": "0.29193899782135074",
+          "npoi_formatted": "0.2919389978",
+          "target_decimal2": "29.19",
+          "same": true
+        },
+        {
+          "cell": "H59",
+          "raw_xml": "0.57811511701454776",
+          "npoi_formatted": "0.578115117",
+          "target_decimal2": "57.81",
+          "same": true
+        },
+        {
+          "cell": "I59",
+          "raw_xml": "0.42188488298545224",
+          "npoi_formatted": "0.421884883",
+          "target_decimal2": "42.19",
+          "same": true
+        },
+        {
+          "cell": "H60",
+          "raw_xml": "0.82487309644670048",
+          "npoi_formatted": "0.8248730964",
+          "target_decimal2": "82.49",
+          "same": true
+        },
+        {
+          "cell": "I60",
+          "raw_xml": "0.17512690355329949",
+          "npoi_formatted": "0.1751269036",
+          "target_decimal2": "17.51",
+          "same": true
+        },
+        {
+          "cell": "H61",
+          "raw_xml": "0.92274678111587982",
+          "npoi_formatted": "0.9227467811",
+          "target_decimal2": "92.27",
+          "same": true
+        },
+        {
+          "cell": "I61",
+          "raw_xml": "7.7253218884120178E-2",
+          "npoi_formatted": "0.0772532189",
+          "target_decimal2": "7.73",
+          "same": true
+        },
+        {
+          "cell": "H62",
+          "raw_xml": "0.65110246433203633",
+          "npoi_formatted": "0.6511024643",
+          "target_decimal2": "65.11",
+          "same": true
+        },
+        {
+          "cell": "I62",
+          "raw_xml": "0.34889753566796367",
+          "npoi_formatted": "0.3488975357",
+          "target_decimal2": "34.89",
+          "same": true
+        },
+        {
+          "cell": "H63",
+          "raw_xml": "0.68877551020408168",
+          "npoi_formatted": "0.6887755102",
+          "target_decimal2": "68.88",
+          "same": true
+        },
+        {
+          "cell": "I63",
+          "raw_xml": "0.31122448979591838",
+          "npoi_formatted": "0.3112244898",
+          "target_decimal2": "31.12",
+          "same": true
+        },
+        {
+          "cell": "H64",
+          "raw_xml": "0.74754558204768584",
+          "npoi_formatted": "0.747545582",
+          "target_decimal2": "74.75",
+          "same": true
+        },
+        {
+          "cell": "I64",
+          "raw_xml": "0.25245441795231416",
+          "npoi_formatted": "0.252454418",
+          "target_decimal2": "25.25",
+          "same": true
+        },
+        {
+          "cell": "H65",
+          "raw_xml": "0.6908212560386473",
+          "npoi_formatted": "0.690821256",
+          "target_decimal2": "69.08",
+          "same": true
+        },
+        {
+          "cell": "I65",
+          "raw_xml": "0.30917874396135264",
+          "npoi_formatted": "0.309178744",
+          "target_decimal2": "30.92",
+          "same": true
+        },
+        {
+          "cell": "H66",
+          "raw_xml": "0.832220367278798",
+          "npoi_formatted": "0.8322203673",
+          "target_decimal2": "83.22",
+          "same": true
+        },
+        {
+          "cell": "I66",
+          "raw_xml": "0.167779632721202",
+          "npoi_formatted": "0.1677796327",
+          "target_decimal2": "16.78",
+          "same": true
+        },
+        {
+          "cell": "H67",
+          "raw_xml": "0.77742946708463945",
+          "npoi_formatted": "0.7774294671",
+          "target_decimal2": "77.74",
+          "same": true
+        },
+        {
+          "cell": "I67",
+          "raw_xml": "0.2225705329153605",
+          "npoi_formatted": "0.2225705329",
+          "target_decimal2": "22.26",
+          "same": true
+        },
+        {
+          "cell": "H68",
+          "raw_xml": "0.71641791044776115",
+          "npoi_formatted": "0.7164179104",
+          "target_decimal2": "71.64",
+          "same": true
+        },
+        {
+          "cell": "I68",
+          "raw_xml": "0.28358208955223879",
+          "npoi_formatted": "0.2835820896",
+          "target_decimal2": "28.36",
+          "same": true
+        },
+        {
+          "cell": "H69",
+          "raw_xml": "0.86545454545454548",
+          "npoi_formatted": "0.8654545455",
+          "target_decimal2": "86.55",
+          "same": true
+        },
+        {
+          "cell": "I69",
+          "raw_xml": "0.13454545454545455",
+          "npoi_formatted": "0.1345454545",
+          "target_decimal2": "13.45",
+          "same": true
+        },
+        {
+          "cell": "H70",
+          "raw_xml": "0.58034800409416576",
+          "npoi_formatted": "0.5803480041",
+          "target_decimal2": "58.03",
+          "same": true
+        },
+        {
+          "cell": "I70",
+          "raw_xml": "0.41965199590583419",
+          "npoi_formatted": "0.4196519959",
+          "target_decimal2": "41.97",
+          "same": true
+        },
+        {
+          "cell": "H71",
+          "raw_xml": "0.67391304347826086",
+          "npoi_formatted": "0.6739130435",
+          "target_decimal2": "67.39",
+          "same": true
+        },
+        {
+          "cell": "I71",
+          "raw_xml": "0.32608695652173914",
+          "npoi_formatted": "0.3260869565",
+          "target_decimal2": "32.61",
+          "same": true
+        },
+        {
+          "cell": "H72",
+          "raw_xml": "0.72842998585572838",
+          "npoi_formatted": "0.7284299859",
+          "target_decimal2": "72.84",
+          "same": true
+        },
+        {
+          "cell": "I72",
+          "raw_xml": "0.27157001414427157",
+          "npoi_formatted": "0.2715700141",
+          "target_decimal2": "27.16",
+          "same": true
+        },
+        {
+          "cell": "H73",
+          "raw_xml": "0.72449869224062768",
+          "npoi_formatted": "0.7244986922",
+          "target_decimal2": "72.45",
+          "same": true
+        },
+        {
+          "cell": "I73",
+          "raw_xml": "0.27550130775937226",
+          "npoi_formatted": "0.2755013078",
+          "target_decimal2": "27.55",
+          "same": true
+        },
+        {
+          "cell": "H74",
+          "raw_xml": "0.59295026557218733",
+          "npoi_formatted": "0.5929502656",
+          "target_decimal2": "59.30",
+          "same": true
+        },
+        {
+          "cell": "I74",
+          "raw_xml": "0.40704973442781267",
+          "npoi_formatted": "0.4070497344",
+          "target_decimal2": "40.70",
+          "same": true
+        },
+        {
+          "cell": "H75",
+          "raw_xml": "0.76351016360932078",
+          "npoi_formatted": "0.7635101636",
+          "target_decimal2": "76.35",
+          "same": true
+        },
+        {
+          "cell": "I75",
+          "raw_xml": "0.23648983639067922",
+          "npoi_formatted": "0.2364898364",
+          "target_decimal2": "23.65",
+          "same": true
+        },
+        {
+          "cell": "H76",
+          "raw_xml": "0.85617977528089884",
+          "npoi_formatted": "0.8561797753",
+          "target_decimal2": "85.62",
+          "same": true
+        },
+        {
+          "cell": "I76",
+          "raw_xml": "0.14382022471910114",
+          "npoi_formatted": "0.1438202247",
+          "target_decimal2": "14.38",
+          "same": true
+        },
+        {
+          "cell": "H77",
+          "raw_xml": "0.56939501779359436",
+          "npoi_formatted": "0.5693950178",
+          "target_decimal2": "56.94",
+          "same": true
+        },
+        {
+          "cell": "I77",
+          "raw_xml": "0.4306049822064057",
+          "npoi_formatted": "0.4306049822",
+          "target_decimal2": "43.06",
+          "same": true
+        },
+        {
+          "cell": "H78",
+          "raw_xml": "0.62774725274725274",
+          "npoi_formatted": "0.6277472527",
+          "target_decimal2": "62.77",
+          "same": true
+        },
+        {
+          "cell": "I78",
+          "raw_xml": "0.37225274725274726",
+          "npoi_formatted": "0.3722527473",
+          "target_decimal2": "37.23",
+          "same": true
+        },
+        {
+          "cell": "H79",
+          "raw_xml": "0.83375634517766495",
+          "npoi_formatted": "0.8337563452",
+          "target_decimal2": "83.38",
+          "same": true
+        },
+        {
+          "cell": "I79",
+          "raw_xml": "0.16624365482233502",
+          "npoi_formatted": "0.1662436548",
+          "target_decimal2": "16.62",
+          "same": true
+        },
+        {
+          "cell": "H80",
+          "raw_xml": "0.83846153846153848",
+          "npoi_formatted": "0.8384615385",
+          "target_decimal2": "83.85",
+          "same": true
+        },
+        {
+          "cell": "I80",
+          "raw_xml": "0.16153846153846155",
+          "npoi_formatted": "0.1615384615",
+          "target_decimal2": "16.15",
+          "same": true
+        },
+        {
+          "cell": "H81",
+          "raw_xml": "0.67307692307692313",
+          "npoi_formatted": "0.6730769231",
+          "target_decimal2": "67.31",
+          "same": true
+        },
+        {
+          "cell": "I81",
+          "raw_xml": "0.32692307692307693",
+          "npoi_formatted": "0.3269230769",
+          "target_decimal2": "32.69",
+          "same": true
+        },
+        {
+          "cell": "H82",
+          "raw_xml": "0.65887207702888584",
+          "npoi_formatted": "0.658872077",
+          "target_decimal2": "65.89",
+          "same": true
+        },
+        {
+          "cell": "I82",
+          "raw_xml": "0.34112792297111416",
+          "npoi_formatted": "0.341127923",
+          "target_decimal2": "34.11",
+          "same": true
+        },
+        {
+          "cell": "H83",
+          "raw_xml": "0.72199999999999998",
+          "npoi_formatted": "0.722",
+          "target_decimal2": "72.20",
+          "same": true
+        },
+        {
+          "cell": "I83",
+          "raw_xml": "0.27800000000000002",
+          "npoi_formatted": "0.278",
+          "target_decimal2": "27.80",
+          "same": true
+        },
+        {
+          "cell": "H84",
+          "raw_xml": "0.60311284046692604",
+          "npoi_formatted": "0.6031128405",
+          "target_decimal2": "60.31",
+          "same": true
+        },
+        {
+          "cell": "I84",
+          "raw_xml": "0.39688715953307391",
+          "npoi_formatted": "0.3968871595",
+          "target_decimal2": "39.69",
+          "same": true
+        },
+        {
+          "cell": "H85",
+          "raw_xml": "0.67678424938474158",
+          "npoi_formatted": "0.6767842494",
+          "target_decimal2": "67.68",
+          "same": true
+        },
+        {
+          "cell": "I85",
+          "raw_xml": "0.32321575061525842",
+          "npoi_formatted": "0.3232157506",
+          "target_decimal2": "32.32",
+          "same": true
+        },
+        {
+          "cell": "H86",
+          "raw_xml": "0.61493040911008012",
+          "npoi_formatted": "0.6149304091",
+          "target_decimal2": "61.49",
+          "same": true
+        },
+        {
+          "cell": "I86",
+          "raw_xml": "0.38506959088991988",
+          "npoi_formatted": "0.3850695909",
+          "target_decimal2": "38.51",
+          "same": true
+        },
+        {
+          "cell": "H87",
+          "raw_xml": "0.61389236545682102",
+          "npoi_formatted": "0.6138923655",
+          "target_decimal2": "61.39",
+          "same": true
+        },
+        {
+          "cell": "I87",
+          "raw_xml": "0.38610763454317898",
+          "npoi_formatted": "0.3861076345",
+          "target_decimal2": "38.61",
+          "same": true
+        },
+        {
+          "cell": "H88",
+          "raw_xml": "0.76080691642651299",
+          "npoi_formatted": "0.7608069164",
+          "target_decimal2": "76.08",
+          "same": true
+        },
+        {
+          "cell": "I88",
+          "raw_xml": "0.23919308357348704",
+          "npoi_formatted": "0.2391930836",
+          "target_decimal2": "23.92",
+          "same": true
+        },
+        {
+          "cell": "H89",
+          "raw_xml": "0.79194630872483218",
+          "npoi_formatted": "0.7919463087",
+          "target_decimal2": "79.19",
+          "same": true
+        },
+        {
+          "cell": "I89",
+          "raw_xml": "0.20805369127516779",
+          "npoi_formatted": "0.2080536913",
+          "target_decimal2": "20.81",
+          "same": true
+        },
+        {
+          "cell": "H90",
+          "raw_xml": "0.74464285714285716",
+          "npoi_formatted": "0.7446428571",
+          "target_decimal2": "74.46",
+          "same": true
+        },
+        {
+          "cell": "I90",
+          "raw_xml": "0.25535714285714284",
+          "npoi_formatted": "0.2553571429",
+          "target_decimal2": "25.54",
+          "same": true
+        },
+        {
+          "cell": "H91",
+          "raw_xml": "0.66044776119402981",
+          "npoi_formatted": "0.6604477612",
+          "target_decimal2": "66.04",
+          "same": true
+        },
+        {
+          "cell": "I91",
+          "raw_xml": "0.33955223880597013",
+          "npoi_formatted": "0.3395522388",
+          "target_decimal2": "33.96",
+          "same": true
+        },
+        {
+          "cell": "H92",
+          "raw_xml": "0.66343042071197411",
+          "npoi_formatted": "0.6634304207",
+          "target_decimal2": "66.34",
+          "same": true
+        },
+        {
+          "cell": "I92",
+          "raw_xml": "0.33656957928802589",
+          "npoi_formatted": "0.3365695793",
+          "target_decimal2": "33.66",
+          "same": true
+        },
+        {
+          "cell": "H93",
+          "raw_xml": "0.72847100175746926",
+          "npoi_formatted": "0.7284710018",
+          "target_decimal2": "72.85",
+          "same": true
+        },
+        {
+          "cell": "I93",
+          "raw_xml": "0.27152899824253074",
+          "npoi_formatted": "0.2715289982",
+          "target_decimal2": "27.15",
+          "same": true
+        },
+        {
+          "cell": "H94",
+          "raw_xml": "0.68219461697722572",
+          "npoi_formatted": "0.682194617",
+          "target_decimal2": "68.22",
+          "same": true
+        },
+        {
+          "cell": "I94",
+          "raw_xml": "0.31780538302277433",
+          "npoi_formatted": "0.317805383",
+          "target_decimal2": "31.78",
+          "same": true
+        },
+        {
+          "cell": "H95",
+          "raw_xml": "0.79943502824858759",
+          "npoi_formatted": "0.7994350282",
+          "target_decimal2": "79.94",
+          "same": true
+        },
+        {
+          "cell": "I95",
+          "raw_xml": "0.20056497175141244",
+          "npoi_formatted": "0.2005649718",
+          "target_decimal2": "20.06",
+          "same": true
+        },
+        {
+          "cell": "H96",
+          "raw_xml": "0.8918032786885246",
+          "npoi_formatted": "0.8918032787",
+          "target_decimal2": "89.18",
+          "same": true
+        },
+        {
+          "cell": "I96",
+          "raw_xml": "0.10819672131147541",
+          "npoi_formatted": "0.1081967213",
+          "target_decimal2": "10.82",
+          "same": true
+        },
+        {
+          "cell": "H97",
+          "raw_xml": "0.69972451790633605",
+          "npoi_formatted": "0.6997245179",
+          "target_decimal2": "69.97",
+          "same": true
+        },
+        {
+          "cell": "I97",
+          "raw_xml": "0.30027548209366389",
+          "npoi_formatted": "0.3002754821",
+          "target_decimal2": "30.03",
+          "same": true
+        },
+        {
+          "cell": "H98",
+          "raw_xml": "0.59467455621301779",
+          "npoi_formatted": "0.5946745562",
+          "target_decimal2": "59.47",
+          "same": true
+        },
+        {
+          "cell": "I98",
+          "raw_xml": "0.40532544378698226",
+          "npoi_formatted": "0.4053254438",
+          "target_decimal2": "40.53",
+          "same": true
+        },
+        {
+          "cell": "H99",
+          "raw_xml": "0.78369195922989809",
+          "npoi_formatted": "0.7836919592",
+          "target_decimal2": "78.37",
+          "same": true
+        },
+        {
+          "cell": "I99",
+          "raw_xml": "0.21630804077010193",
+          "npoi_formatted": "0.2163080408",
+          "target_decimal2": "21.63",
+          "same": true
+        },
+        {
+          "cell": "H100",
+          "raw_xml": "0.58787465940054495",
+          "npoi_formatted": "0.5878746594",
+          "target_decimal2": "58.79",
+          "same": true
+        },
+        {
+          "cell": "I100",
+          "raw_xml": "0.41212534059945505",
+          "npoi_formatted": "0.4121253406",
+          "target_decimal2": "41.21",
+          "same": true
+        },
+        {
+          "cell": "H101",
+          "raw_xml": "0.77177914110429446",
+          "npoi_formatted": "0.7717791411",
+          "target_decimal2": "77.18",
+          "same": true
+        },
+        {
+          "cell": "I101",
+          "raw_xml": "0.22822085889570551",
+          "npoi_formatted": "0.2282208589",
+          "target_decimal2": "22.82",
+          "same": true
+        },
+        {
+          "cell": "H102",
+          "raw_xml": "0.68507157464212676",
+          "npoi_formatted": "0.6850715746",
+          "target_decimal2": "68.51",
+          "same": true
+        },
+        {
+          "cell": "I102",
+          "raw_xml": "0.31492842535787319",
+          "npoi_formatted": "0.3149284254",
+          "target_decimal2": "31.49",
+          "same": true
+        },
+        {
+          "cell": "H103",
+          "raw_xml": "0.71800554016620499",
+          "npoi_formatted": "0.7180055402",
+          "target_decimal2": "71.80",
+          "same": true
+        },
+        {
+          "cell": "I103",
+          "raw_xml": "0.28199445983379501",
+          "npoi_formatted": "0.2819944598",
+          "target_decimal2": "28.20",
+          "same": true
+        },
+        {
+          "cell": "H104",
+          "raw_xml": "0.81847133757961787",
+          "npoi_formatted": "0.8184713376",
+          "target_decimal2": "81.85",
+          "same": true
+        },
+        {
+          "cell": "I104",
+          "raw_xml": "0.18152866242038215",
+          "npoi_formatted": "0.1815286624",
+          "target_decimal2": "18.15",
+          "same": true
+        },
+        {
+          "cell": "H105",
+          "raw_xml": "0.60026212319790306",
+          "npoi_formatted": "0.6002621232",
+          "target_decimal2": "60.03",
+          "same": true
+        },
+        {
+          "cell": "I105",
+          "raw_xml": "0.39973787680209699",
+          "npoi_formatted": "0.3997378768",
+          "target_decimal2": "39.97",
+          "same": true
+        },
+        {
+          "cell": "H106",
+          "raw_xml": "0.63667232597623091",
+          "npoi_formatted": "0.636672326",
+          "target_decimal2": "63.67",
+          "same": true
+        },
+        {
+          "cell": "I106",
+          "raw_xml": "0.36332767402376909",
+          "npoi_formatted": "0.363327674",
+          "target_decimal2": "36.33",
+          "same": true
+        },
+        {
+          "cell": "H107",
+          "raw_xml": "0.70930232558139539",
+          "npoi_formatted": "0.7093023256",
+          "target_decimal2": "70.93",
+          "same": true
+        },
+        {
+          "cell": "I107",
+          "raw_xml": "0.29069767441860467",
+          "npoi_formatted": "0.2906976744",
+          "target_decimal2": "29.07",
+          "same": true
+        },
+        {
+          "cell": "H108",
+          "raw_xml": "0.70319945541184481",
+          "npoi_formatted": "0.7031994554",
+          "target_decimal2": "70.32",
+          "same": true
+        },
+        {
+          "cell": "I108",
+          "raw_xml": "0.29680054458815519",
+          "npoi_formatted": "0.2968005446",
+          "target_decimal2": "29.68",
+          "same": true
+        },
+        {
+          "cell": "H109",
+          "raw_xml": "0.76593886462882099",
+          "npoi_formatted": "0.7659388646",
+          "target_decimal2": "76.59",
+          "same": true
+        },
+        {
+          "cell": "I109",
+          "raw_xml": "0.23406113537117904",
+          "npoi_formatted": "0.2340611354",
+          "target_decimal2": "23.41",
+          "same": true
+        },
+        {
+          "cell": "H110",
+          "raw_xml": "0.86754053121766128",
+          "npoi_formatted": "0.8675405312",
+          "target_decimal2": "86.75",
+          "same": true
+        },
+        {
+          "cell": "I110",
+          "raw_xml": "0.13245946878233875",
+          "npoi_formatted": "0.1324594688",
+          "target_decimal2": "13.25",
+          "same": true
+        },
+        {
+          "cell": "H111",
+          "raw_xml": "0.68946648426812585",
+          "npoi_formatted": "0.6894664843",
+          "target_decimal2": "68.95",
+          "same": true
+        },
+        {
+          "cell": "I111",
+          "raw_xml": "0.31053351573187415",
+          "npoi_formatted": "0.3105335157",
+          "target_decimal2": "31.05",
+          "same": true
+        },
+        {
+          "cell": "H112",
+          "raw_xml": "0.68815331010452963",
+          "npoi_formatted": "0.6881533101",
+          "target_decimal2": "68.82",
+          "same": true
+        },
+        {
+          "cell": "I112",
+          "raw_xml": "0.31184668989547037",
+          "npoi_formatted": "0.3118466899",
+          "target_decimal2": "31.18",
+          "same": true
+        },
+        {
+          "cell": "H113",
+          "raw_xml": "0.8222600795002839",
+          "npoi_formatted": "0.8222600795",
+          "target_decimal2": "82.23",
+          "same": true
+        },
+        {
+          "cell": "I113",
+          "raw_xml": "0.17773992049971607",
+          "npoi_formatted": "0.1777399205",
+          "target_decimal2": "17.77",
+          "same": true
+        },
+        {
+          "cell": "H114",
+          "raw_xml": "0.65080583269378356",
+          "npoi_formatted": "0.6508058327",
+          "target_decimal2": "65.08",
+          "same": true
+        },
+        {
+          "cell": "I114",
+          "raw_xml": "0.34919416730621644",
+          "npoi_formatted": "0.3491941673",
+          "target_decimal2": "34.92",
+          "same": true
+        },
+        {
+          "cell": "H115",
+          "raw_xml": "0.57978385251112519",
+          "npoi_formatted": "0.5797838525",
+          "target_decimal2": "57.98",
+          "same": true
+        },
+        {
+          "cell": "I115",
+          "raw_xml": "0.42021614748887476",
+          "npoi_formatted": "0.4202161475",
+          "target_decimal2": "42.02",
+          "same": true
+        },
+        {
+          "cell": "H116",
+          "raw_xml": "0.78679395385839301",
+          "npoi_formatted": "0.7867939539",
+          "target_decimal2": "78.68",
+          "same": true
+        },
+        {
+          "cell": "I116",
+          "raw_xml": "0.21320604614160701",
+          "npoi_formatted": "0.2132060461",
+          "target_decimal2": "21.32",
+          "same": true
+        },
+        {
+          "cell": "H117",
+          "raw_xml": "0.6527904849039341",
+          "npoi_formatted": "0.6527904849",
+          "target_decimal2": "65.28",
+          "same": true
+        },
+        {
+          "cell": "I117",
+          "raw_xml": "0.34720951509606585",
+          "npoi_formatted": "0.3472095151",
+          "target_decimal2": "34.72",
+          "same": true
+        },
+        {
+          "cell": "H118",
+          "raw_xml": "0.75513557929334429",
+          "npoi_formatted": "0.7551355793",
+          "target_decimal2": "75.51",
+          "same": true
+        },
+        {
+          "cell": "I118",
+          "raw_xml": "0.24486442070665571",
+          "npoi_formatted": "0.2448644207",
+          "target_decimal2": "24.49",
+          "same": true
+        },
+        {
+          "cell": "H119",
+          "raw_xml": "0.81313131313131315",
+          "npoi_formatted": "0.8131313131",
+          "target_decimal2": "81.31",
+          "same": true
+        },
+        {
+          "cell": "I119",
+          "raw_xml": "0.18686868686868688",
+          "npoi_formatted": "0.1868686869",
+          "target_decimal2": "18.69",
+          "same": true
+        },
+        {
+          "cell": "H120",
+          "raw_xml": "0.6541501976284585",
+          "npoi_formatted": "0.6541501976",
+          "target_decimal2": "65.42",
+          "same": true
+        },
+        {
+          "cell": "I120",
+          "raw_xml": "0.3458498023715415",
+          "npoi_formatted": "0.3458498024",
+          "target_decimal2": "34.58",
+          "same": true
+        },
+        {
+          "cell": "H121",
+          "raw_xml": "0.80051282051282047",
+          "npoi_formatted": "0.8005128205",
+          "target_decimal2": "80.05",
+          "same": true
+        },
+        {
+          "cell": "I121",
+          "raw_xml": "0.19948717948717948",
+          "npoi_formatted": "0.1994871795",
+          "target_decimal2": "19.95",
+          "same": true
+        },
+        {
+          "cell": "H122",
+          "raw_xml": "0.59562841530054644",
+          "npoi_formatted": "0.5956284153",
+          "target_decimal2": "59.56",
+          "same": true
+        },
+        {
+          "cell": "I122",
+          "raw_xml": "0.40437158469945356",
+          "npoi_formatted": "0.4043715847",
+          "target_decimal2": "40.44",
+          "same": true
+        },
+        {
+          "cell": "H123",
+          "raw_xml": "0.94202898550724634",
+          "npoi_formatted": "0.9420289855",
+          "target_decimal2": "94.20",
+          "same": true
+        },
+        {
+          "cell": "I123",
+          "raw_xml": "5.7971014492753624E-2",
+          "npoi_formatted": "0.0579710145",
+          "target_decimal2": "5.80",
+          "same": true
+        },
+        {
+          "cell": "H124",
+          "raw_xml": "0.6824427480916031",
+          "npoi_formatted": "0.6824427481",
+          "target_decimal2": "68.24",
+          "same": true
+        },
+        {
+          "cell": "I124",
+          "raw_xml": "0.31755725190839695",
+          "npoi_formatted": "0.3175572519",
+          "target_decimal2": "31.76",
+          "same": true
+        },
+        {
+          "cell": "H125",
+          "raw_xml": "0.81509433962264155",
+          "npoi_formatted": "0.8150943396",
+          "target_decimal2": "81.51",
+          "same": true
+        },
+        {
+          "cell": "I125",
+          "raw_xml": "0.18490566037735848",
+          "npoi_formatted": "0.1849056604",
+          "target_decimal2": "18.49",
+          "same": true
+        },
+        {
+          "cell": "H126",
+          "raw_xml": "0.69706691109074248",
+          "npoi_formatted": "0.6970669111",
+          "target_decimal2": "69.71",
+          "same": true
+        },
+        {
+          "cell": "I126",
+          "raw_xml": "0.30293308890925758",
+          "npoi_formatted": "0.3029330889",
+          "target_decimal2": "30.29",
+          "same": true
+        },
+        {
+          "cell": "H127",
+          "raw_xml": "0.56981664315937941",
+          "npoi_formatted": "0.5698166432",
+          "target_decimal2": "56.98",
+          "same": true
+        },
+        {
+          "cell": "I127",
+          "raw_xml": "0.43018335684062059",
+          "npoi_formatted": "0.4301833568",
+          "target_decimal2": "43.02",
+          "same": true
+        },
+        {
+          "cell": "H128",
+          "raw_xml": "0.73747016706443913",
+          "npoi_formatted": "0.7374701671",
+          "target_decimal2": "73.75",
+          "same": true
+        },
+        {
+          "cell": "I128",
+          "raw_xml": "0.26252983293556087",
+          "npoi_formatted": "0.2625298329",
+          "target_decimal2": "26.25",
+          "same": true
+        },
+        {
+          "cell": "H129",
+          "raw_xml": "0.71985815602836878",
+          "npoi_formatted": "0.719858156",
+          "target_decimal2": "71.99",
+          "same": true
+        },
+        {
+          "cell": "I129",
+          "raw_xml": "0.28014184397163122",
+          "npoi_formatted": "0.280141844",
+          "target_decimal2": "28.01",
+          "same": true
+        },
+        {
+          "cell": "H130",
+          "raw_xml": "0.48201438848920863",
+          "npoi_formatted": "0.4820143885",
+          "target_decimal2": "48.20",
+          "same": true
+        },
+        {
+          "cell": "I130",
+          "raw_xml": "0.51798561151079137",
+          "npoi_formatted": "0.5179856115",
+          "target_decimal2": "51.80",
+          "same": true
+        },
+        {
+          "cell": "H131",
+          "raw_xml": "0.70499999999999996",
+          "npoi_formatted": "0.705",
+          "target_decimal2": "70.50",
+          "same": true
+        },
+        {
+          "cell": "I131",
+          "raw_xml": "0.29499999999999998",
+          "npoi_formatted": "0.295",
+          "target_decimal2": "29.50",
+          "same": true
+        },
+        {
+          "cell": "H132",
+          "raw_xml": "0.5446780551905388",
+          "npoi_formatted": "0.5446780552",
+          "target_decimal2": "54.47",
+          "same": true
+        },
+        {
+          "cell": "I132",
+          "raw_xml": "0.45532194480946125",
+          "npoi_formatted": "0.4553219448",
+          "target_decimal2": "45.53",
+          "same": true
+        },
+        {
+          "cell": "H133",
+          "raw_xml": "0.76142131979695427",
+          "npoi_formatted": "0.7614213198",
+          "target_decimal2": "76.14",
+          "same": true
+        },
+        {
+          "cell": "I133",
+          "raw_xml": "0.23857868020304568",
+          "npoi_formatted": "0.2385786802",
+          "target_decimal2": "23.86",
+          "same": true
+        },
+        {
+          "cell": "H134",
+          "raw_xml": "0.87398373983739841",
+          "npoi_formatted": "0.8739837398",
+          "target_decimal2": "87.40",
+          "same": true
+        },
+        {
+          "cell": "I134",
+          "raw_xml": "0.12601626016260162",
+          "npoi_formatted": "0.1260162602",
+          "target_decimal2": "12.60",
+          "same": true
+        },
+        {
+          "cell": "H135",
+          "raw_xml": "0.65498281786941581",
+          "npoi_formatted": "0.6549828179",
+          "target_decimal2": "65.50",
+          "same": true
+        },
+        {
+          "cell": "I135",
+          "raw_xml": "0.34501718213058419",
+          "npoi_formatted": "0.3450171821",
+          "target_decimal2": "34.50",
+          "same": true
+        },
+        {
+          "cell": "H136",
+          "raw_xml": "0.67203513909224011",
+          "npoi_formatted": "0.6720351391",
+          "target_decimal2": "67.20",
+          "same": true
+        },
+        {
+          "cell": "I136",
+          "raw_xml": "0.32796486090775989",
+          "npoi_formatted": "0.3279648609",
+          "target_decimal2": "32.80",
+          "same": true
+        },
+        {
+          "cell": "H137",
+          "raw_xml": "0.72833178005591803",
+          "npoi_formatted": "0.7283317801",
+          "target_decimal2": "72.83",
+          "same": true
+        },
+        {
+          "cell": "I137",
+          "raw_xml": "0.27166821994408202",
+          "npoi_formatted": "0.2716682199",
+          "target_decimal2": "27.17",
+          "same": true
+        },
+        {
+          "cell": "H138",
+          "raw_xml": "0.67551266586248493",
+          "npoi_formatted": "0.6755126659",
+          "target_decimal2": "67.55",
+          "same": true
+        },
+        {
+          "cell": "I138",
+          "raw_xml": "0.32448733413751507",
+          "npoi_formatted": "0.3244873341",
+          "target_decimal2": "32.45",
+          "same": true
+        },
+        {
+          "cell": "H139",
+          "raw_xml": "0.8003300330033003",
+          "npoi_formatted": "0.800330033",
+          "target_decimal2": "80.03",
+          "same": true
+        },
+        {
+          "cell": "I139",
+          "raw_xml": "0.19966996699669967",
+          "npoi_formatted": "0.199669967",
+          "target_decimal2": "19.97",
+          "same": true
+        },
+        {
+          "cell": "H140",
+          "raw_xml": "0.75730994152046782",
+          "npoi_formatted": "0.7573099415",
+          "target_decimal2": "75.73",
+          "same": true
+        },
+        {
+          "cell": "I140",
+          "raw_xml": "0.24269005847953215",
+          "npoi_formatted": "0.2426900585",
+          "target_decimal2": "24.27",
+          "same": true
+        },
+        {
+          "cell": "H141",
+          "raw_xml": "0.71905424200278167",
+          "npoi_formatted": "0.719054242",
+          "target_decimal2": "71.91",
+          "same": true
+        },
+        {
+          "cell": "I141",
+          "raw_xml": "0.28094575799721838",
+          "npoi_formatted": "0.280945758",
+          "target_decimal2": "28.09",
+          "same": true
+        },
+        {
+          "cell": "H142",
+          "raw_xml": "0.86350974930362112",
+          "npoi_formatted": "0.8635097493",
+          "target_decimal2": "86.35",
+          "same": true
+        },
+        {
+          "cell": "I142",
+          "raw_xml": "0.13649025069637882",
+          "npoi_formatted": "0.1364902507",
+          "target_decimal2": "13.65",
+          "same": true
+        },
+        {
+          "cell": "H143",
+          "raw_xml": "0.5625",
+          "npoi_formatted": "0.5625",
+          "target_decimal2": "56.25",
+          "same": true
+        },
+        {
+          "cell": "I143",
+          "raw_xml": "0.4375",
+          "npoi_formatted": "0.4375",
+          "target_decimal2": "43.75",
+          "same": true
+        },
+        {
+          "cell": "H144",
+          "raw_xml": "0.69490403706154869",
+          "npoi_formatted": "0.6949040371",
+          "target_decimal2": "69.49",
+          "same": true
+        },
+        {
+          "cell": "I144",
+          "raw_xml": "0.30509596293845137",
+          "npoi_formatted": "0.3050959629",
+          "target_decimal2": "30.51",
+          "same": true
+        },
+        {
+          "cell": "H145",
+          "raw_xml": "0.70593869731800762",
+          "npoi_formatted": "0.7059386973",
+          "target_decimal2": "70.59",
+          "same": true
+        },
+        {
+          "cell": "I145",
+          "raw_xml": "0.29406130268199232",
+          "npoi_formatted": "0.2940613027",
+          "target_decimal2": "29.41",
+          "same": true
+        },
+        {
+          "cell": "H146",
+          "raw_xml": "0.70742753623188404",
+          "npoi_formatted": "0.7074275362",
+          "target_decimal2": "70.74",
+          "same": true
+        },
+        {
+          "cell": "I146",
+          "raw_xml": "0.29257246376811596",
+          "npoi_formatted": "0.2925724638",
+          "target_decimal2": "29.26",
+          "same": true
+        },
+        {
+          "cell": "H147",
+          "raw_xml": "0.59850606909430437",
+          "npoi_formatted": "0.5985060691",
+          "target_decimal2": "59.85",
+          "same": true
+        },
+        {
+          "cell": "I147",
+          "raw_xml": "0.40149393090569563",
+          "npoi_formatted": "0.4014939309",
+          "target_decimal2": "40.15",
+          "same": true
+        },
+        {
+          "cell": "H148",
+          "raw_xml": "0.66680725432307042",
+          "npoi_formatted": "0.6668072543",
+          "target_decimal2": "66.68",
+          "same": true
+        },
+        {
+          "cell": "I148",
+          "raw_xml": "0.33319274567692958",
+          "npoi_formatted": "0.3331927457",
+          "target_decimal2": "33.32",
+          "same": true
+        }
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校17.高教-專兼任教師授課比率-以「校」統計(每年3月、10月)113-2.xlsx",
+      "source_sha256": "e88780d9f14d98e03518215c5dbabe2f58b3bfe36b791c33739b49e8ffd3fb1b",
+      "rows": 74,
+      "ratio_cells": 148,
+      "allocation_cells": 296,
+      "raw_xml_NPOI_target2dp_parity": "PASS",
+      "ratio_sums": [
+        "5575.07",
+        "1824.93"
+      ],
+      "allocation_sum": 131795,
+      "ratio_details": [
+        {
+          "cell": "H2",
+          "raw_xml": "1",
+          "npoi_formatted": "1",
+          "target_decimal2": "100.00",
+          "same": true
+        },
+        {
+          "cell": "I2",
+          "raw_xml": "0",
+          "npoi_formatted": "0",
+          "target_decimal2": "0.00",
+          "same": true
+        },
+        {
+          "cell": "H3",
+          "raw_xml": "0.68453865336658359",
+          "npoi_formatted": "0.6845386534",
+          "target_decimal2": "68.45",
+          "same": true
+        },
+        {
+          "cell": "I3",
+          "raw_xml": "0.31546134663341646",
+          "npoi_formatted": "0.3154613466",
+          "target_decimal2": "31.55",
+          "same": true
+        },
+        {
+          "cell": "H4",
+          "raw_xml": "0.8550295857988166",
+          "npoi_formatted": "0.8550295858",
+          "target_decimal2": "85.50",
+          "same": true
+        },
+        {
+          "cell": "I4",
+          "raw_xml": "0.14497041420118342",
+          "npoi_formatted": "0.1449704142",
+          "target_decimal2": "14.50",
+          "same": true
+        },
+        {
+          "cell": "H5",
+          "raw_xml": "0.90525587828492393",
+          "npoi_formatted": "0.9052558783",
+          "target_decimal2": "90.53",
+          "same": true
+        },
+        {
+          "cell": "I5",
+          "raw_xml": "9.4744121715076068E-2",
+          "npoi_formatted": "0.0947441217",
+          "target_decimal2": "9.47",
+          "same": true
+        },
+        {
+          "cell": "H6",
+          "raw_xml": "0.74485596707818935",
+          "npoi_formatted": "0.7448559671",
+          "target_decimal2": "74.49",
+          "same": true
+        },
+        {
+          "cell": "I6",
+          "raw_xml": "0.2551440329218107",
+          "npoi_formatted": "0.2551440329",
+          "target_decimal2": "25.51",
+          "same": true
+        },
+        {
+          "cell": "H7",
+          "raw_xml": "0.65090403337969405",
+          "npoi_formatted": "0.6509040334",
+          "target_decimal2": "65.09",
+          "same": true
+        },
+        {
+          "cell": "I7",
+          "raw_xml": "0.34909596662030595",
+          "npoi_formatted": "0.3490959666",
+          "target_decimal2": "34.91",
+          "same": true
+        },
+        {
+          "cell": "H8",
+          "raw_xml": "0.72373737373737379",
+          "npoi_formatted": "0.7237373737",
+          "target_decimal2": "72.37",
+          "same": true
+        },
+        {
+          "cell": "I8",
+          "raw_xml": "0.27626262626262627",
+          "npoi_formatted": "0.2762626263",
+          "target_decimal2": "27.63",
+          "same": true
+        },
+        {
+          "cell": "H9",
+          "raw_xml": "0.8986700443318556",
+          "npoi_formatted": "0.8986700443",
+          "target_decimal2": "89.87",
+          "same": true
+        },
+        {
+          "cell": "I9",
+          "raw_xml": "0.1013299556681444",
+          "npoi_formatted": "0.1013299557",
+          "target_decimal2": "10.13",
+          "same": true
+        },
+        {
+          "cell": "H10",
+          "raw_xml": "0.78693181818181823",
+          "npoi_formatted": "0.7869318182",
+          "target_decimal2": "78.69",
+          "same": true
+        },
+        {
+          "cell": "I10",
+          "raw_xml": "0.21306818181818182",
+          "npoi_formatted": "0.2130681818",
+          "target_decimal2": "21.31",
+          "same": true
+        },
+        {
+          "cell": "H11",
+          "raw_xml": "0.72600834492350486",
+          "npoi_formatted": "0.7260083449",
+          "target_decimal2": "72.60",
+          "same": true
+        },
+        {
+          "cell": "I11",
+          "raw_xml": "0.27399165507649514",
+          "npoi_formatted": "0.2739916551",
+          "target_decimal2": "27.40",
+          "same": true
+        },
+        {
+          "cell": "H12",
+          "raw_xml": "0.71840738603577614",
+          "npoi_formatted": "0.718407386",
+          "target_decimal2": "71.84",
+          "same": true
+        },
+        {
+          "cell": "I12",
+          "raw_xml": "0.28159261396422391",
+          "npoi_formatted": "0.281592614",
+          "target_decimal2": "28.16",
+          "same": true
+        },
+        {
+          "cell": "H13",
+          "raw_xml": "0.81333333333333335",
+          "npoi_formatted": "0.8133333333",
+          "target_decimal2": "81.33",
+          "same": true
+        },
+        {
+          "cell": "I13",
+          "raw_xml": "0.18666666666666668",
+          "npoi_formatted": "0.1866666667",
+          "target_decimal2": "18.67",
+          "same": true
+        },
+        {
+          "cell": "H14",
+          "raw_xml": "0.70731707317073167",
+          "npoi_formatted": "0.7073170732",
+          "target_decimal2": "70.73",
+          "same": true
+        },
+        {
+          "cell": "I14",
+          "raw_xml": "0.29268292682926828",
+          "npoi_formatted": "0.2926829268",
+          "target_decimal2": "29.27",
+          "same": true
+        },
+        {
+          "cell": "H15",
+          "raw_xml": "0.88308457711442789",
+          "npoi_formatted": "0.8830845771",
+          "target_decimal2": "88.31",
+          "same": true
+        },
+        {
+          "cell": "I15",
+          "raw_xml": "0.11691542288557213",
+          "npoi_formatted": "0.1169154229",
+          "target_decimal2": "11.69",
+          "same": true
+        },
+        {
+          "cell": "H16",
+          "raw_xml": "0.81867145421903054",
+          "npoi_formatted": "0.8186714542",
+          "target_decimal2": "81.87",
+          "same": true
+        },
+        {
+          "cell": "I16",
+          "raw_xml": "0.18132854578096949",
+          "npoi_formatted": "0.1813285458",
+          "target_decimal2": "18.13",
+          "same": true
+        },
+        {
+          "cell": "H17",
+          "raw_xml": "0.7428427925665495",
+          "npoi_formatted": "0.7428427926",
+          "target_decimal2": "74.28",
+          "same": true
+        },
+        {
+          "cell": "I17",
+          "raw_xml": "0.25715720743345055",
+          "npoi_formatted": "0.2571572074",
+          "target_decimal2": "25.72",
+          "same": true
+        },
+        {
+          "cell": "H18",
+          "raw_xml": "0.57785087719298245",
+          "npoi_formatted": "0.5778508772",
+          "target_decimal2": "57.79",
+          "same": true
+        },
+        {
+          "cell": "I18",
+          "raw_xml": "0.42214912280701755",
+          "npoi_formatted": "0.4221491228",
+          "target_decimal2": "42.21",
+          "same": true
+        },
+        {
+          "cell": "H19",
+          "raw_xml": "0.68575518969219762",
+          "npoi_formatted": "0.6857551897",
+          "target_decimal2": "68.58",
+          "same": true
+        },
+        {
+          "cell": "I19",
+          "raw_xml": "0.31424481030780244",
+          "npoi_formatted": "0.3142448103",
+          "target_decimal2": "31.42",
+          "same": true
+        },
+        {
+          "cell": "H20",
+          "raw_xml": "0.69767441860465118",
+          "npoi_formatted": "0.6976744186",
+          "target_decimal2": "69.77",
+          "same": true
+        },
+        {
+          "cell": "I20",
+          "raw_xml": "0.30232558139534882",
+          "npoi_formatted": "0.3023255814",
+          "target_decimal2": "30.23",
+          "same": true
+        },
+        {
+          "cell": "H21",
+          "raw_xml": "0.82532239155920284",
+          "npoi_formatted": "0.8253223916",
+          "target_decimal2": "82.53",
+          "same": true
+        },
+        {
+          "cell": "I21",
+          "raw_xml": "0.17467760844079719",
+          "npoi_formatted": "0.1746776084",
+          "target_decimal2": "17.47",
+          "same": true
+        },
+        {
+          "cell": "H22",
+          "raw_xml": "0.85963455149501666",
+          "npoi_formatted": "0.8596345515",
+          "target_decimal2": "85.96",
+          "same": true
+        },
+        {
+          "cell": "I22",
+          "raw_xml": "0.14036544850498339",
+          "npoi_formatted": "0.1403654485",
+          "target_decimal2": "14.04",
+          "same": true
+        },
+        {
+          "cell": "H23",
+          "raw_xml": "0.76019900497512438",
+          "npoi_formatted": "0.760199005",
+          "target_decimal2": "76.02",
+          "same": true
+        },
+        {
+          "cell": "I23",
+          "raw_xml": "0.23980099502487562",
+          "npoi_formatted": "0.239800995",
+          "target_decimal2": "23.98",
+          "same": true
+        },
+        {
+          "cell": "H24",
+          "raw_xml": "0.82380952380952377",
+          "npoi_formatted": "0.8238095238",
+          "target_decimal2": "82.38",
+          "same": true
+        },
+        {
+          "cell": "I24",
+          "raw_xml": "0.1761904761904762",
+          "npoi_formatted": "0.1761904762",
+          "target_decimal2": "17.62",
+          "same": true
+        },
+        {
+          "cell": "H25",
+          "raw_xml": "0.9",
+          "npoi_formatted": "0.9",
+          "target_decimal2": "90.00",
+          "same": true
+        },
+        {
+          "cell": "I25",
+          "raw_xml": "0.1",
+          "npoi_formatted": "0.1",
+          "target_decimal2": "10.00",
+          "same": true
+        },
+        {
+          "cell": "H26",
+          "raw_xml": "0.80061349693251538",
+          "npoi_formatted": "0.8006134969",
+          "target_decimal2": "80.06",
+          "same": true
+        },
+        {
+          "cell": "I26",
+          "raw_xml": "0.19938650306748465",
+          "npoi_formatted": "0.1993865031",
+          "target_decimal2": "19.94",
+          "same": true
+        },
+        {
+          "cell": "H27",
+          "raw_xml": "0.87623762376237624",
+          "npoi_formatted": "0.8762376238",
+          "target_decimal2": "87.62",
+          "same": true
+        },
+        {
+          "cell": "I27",
+          "raw_xml": "0.12376237623762376",
+          "npoi_formatted": "0.1237623762",
+          "target_decimal2": "12.38",
+          "same": true
+        },
+        {
+          "cell": "H28",
+          "raw_xml": "0.77777777777777779",
+          "npoi_formatted": "0.7777777778",
+          "target_decimal2": "77.78",
+          "same": true
+        },
+        {
+          "cell": "I28",
+          "raw_xml": "0.22222222222222221",
+          "npoi_formatted": "0.2222222222",
+          "target_decimal2": "22.22",
+          "same": true
+        },
+        {
+          "cell": "H29",
+          "raw_xml": "0.88938447814451382",
+          "npoi_formatted": "0.8893844781",
+          "target_decimal2": "88.94",
+          "same": true
+        },
+        {
+          "cell": "I29",
+          "raw_xml": "0.11061552185548618",
+          "npoi_formatted": "0.1106155219",
+          "target_decimal2": "11.06",
+          "same": true
+        },
+        {
+          "cell": "H30",
+          "raw_xml": "0.86432406051732558",
+          "npoi_formatted": "0.8643240605",
+          "target_decimal2": "86.43",
+          "same": true
+        },
+        {
+          "cell": "I30",
+          "raw_xml": "0.13567593948267448",
+          "npoi_formatted": "0.1356759395",
+          "target_decimal2": "13.57",
+          "same": true
+        },
+        {
+          "cell": "H31",
+          "raw_xml": "0.81502016129032262",
+          "npoi_formatted": "0.8150201613",
+          "target_decimal2": "81.50",
+          "same": true
+        },
+        {
+          "cell": "I31",
+          "raw_xml": "0.18497983870967741",
+          "npoi_formatted": "0.1849798387",
+          "target_decimal2": "18.50",
+          "same": true
+        },
+        {
+          "cell": "H32",
+          "raw_xml": "0.80804871591209959",
+          "npoi_formatted": "0.8080487159",
+          "target_decimal2": "80.80",
+          "same": true
+        },
+        {
+          "cell": "I32",
+          "raw_xml": "0.19195128408790044",
+          "npoi_formatted": "0.1919512841",
+          "target_decimal2": "19.20",
+          "same": true
+        },
+        {
+          "cell": "H33",
+          "raw_xml": "0.89012517385257306",
+          "npoi_formatted": "0.8901251739",
+          "target_decimal2": "89.01",
+          "same": true
+        },
+        {
+          "cell": "I33",
+          "raw_xml": "0.10987482614742698",
+          "npoi_formatted": "0.1098748261",
+          "target_decimal2": "10.99",
+          "same": true
+        },
+        {
+          "cell": "H34",
+          "raw_xml": "0.81498612395929693",
+          "npoi_formatted": "0.814986124",
+          "target_decimal2": "81.50",
+          "same": true
+        },
+        {
+          "cell": "I34",
+          "raw_xml": "0.18501387604070305",
+          "npoi_formatted": "0.185013876",
+          "target_decimal2": "18.50",
+          "same": true
+        },
+        {
+          "cell": "H35",
+          "raw_xml": "0.83714880332986474",
+          "npoi_formatted": "0.8371488033",
+          "target_decimal2": "83.71",
+          "same": true
+        },
+        {
+          "cell": "I35",
+          "raw_xml": "0.16285119667013528",
+          "npoi_formatted": "0.1628511967",
+          "target_decimal2": "16.29",
+          "same": true
+        },
+        {
+          "cell": "H36",
+          "raw_xml": "0.80196936542669583",
+          "npoi_formatted": "0.8019693654",
+          "target_decimal2": "80.20",
+          "same": true
+        },
+        {
+          "cell": "I36",
+          "raw_xml": "0.19803063457330417",
+          "npoi_formatted": "0.1980306346",
+          "target_decimal2": "19.80",
+          "same": true
+        },
+        {
+          "cell": "H37",
+          "raw_xml": "0.84833416210840373",
+          "npoi_formatted": "0.8483341621",
+          "target_decimal2": "84.83",
+          "same": true
+        },
+        {
+          "cell": "I37",
+          "raw_xml": "0.15166583789159621",
+          "npoi_formatted": "0.1516658379",
+          "target_decimal2": "15.17",
+          "same": true
+        },
+        {
+          "cell": "H38",
+          "raw_xml": "0.76246669204415685",
+          "npoi_formatted": "0.762466692",
+          "target_decimal2": "76.25",
+          "same": true
+        },
+        {
+          "cell": "I38",
+          "raw_xml": "0.23753330795584315",
+          "npoi_formatted": "0.237533308",
+          "target_decimal2": "23.75",
+          "same": true
+        },
+        {
+          "cell": "H39",
+          "raw_xml": "0.76050753370340995",
+          "npoi_formatted": "0.7605075337",
+          "target_decimal2": "76.05",
+          "same": true
+        },
+        {
+          "cell": "I39",
+          "raw_xml": "0.23949246629659002",
+          "npoi_formatted": "0.2394924663",
+          "target_decimal2": "23.95",
+          "same": true
+        },
+        {
+          "cell": "H40",
+          "raw_xml": "0.63348416289592757",
+          "npoi_formatted": "0.6334841629",
+          "target_decimal2": "63.35",
+          "same": true
+        },
+        {
+          "cell": "I40",
+          "raw_xml": "0.36651583710407237",
+          "npoi_formatted": "0.3665158371",
+          "target_decimal2": "36.65",
+          "same": true
+        },
+        {
+          "cell": "H41",
+          "raw_xml": "0.69134078212290506",
+          "npoi_formatted": "0.6913407821",
+          "target_decimal2": "69.13",
+          "same": true
+        },
+        {
+          "cell": "I41",
+          "raw_xml": "0.30865921787709499",
+          "npoi_formatted": "0.3086592179",
+          "target_decimal2": "30.87",
+          "same": true
+        },
+        {
+          "cell": "H42",
+          "raw_xml": "0.78231707317073174",
+          "npoi_formatted": "0.7823170732",
+          "target_decimal2": "78.23",
+          "same": true
+        },
+        {
+          "cell": "I42",
+          "raw_xml": "0.21768292682926829",
+          "npoi_formatted": "0.2176829268",
+          "target_decimal2": "21.77",
+          "same": true
+        },
+        {
+          "cell": "H43",
+          "raw_xml": "0.86153846153846159",
+          "npoi_formatted": "0.8615384615",
+          "target_decimal2": "86.15",
+          "same": true
+        },
+        {
+          "cell": "I43",
+          "raw_xml": "0.13846153846153847",
+          "npoi_formatted": "0.1384615385",
+          "target_decimal2": "13.85",
+          "same": true
+        },
+        {
+          "cell": "H44",
+          "raw_xml": "0.8030211480362538",
+          "npoi_formatted": "0.803021148",
+          "target_decimal2": "80.30",
+          "same": true
+        },
+        {
+          "cell": "I44",
+          "raw_xml": "0.19697885196374623",
+          "npoi_formatted": "0.196978852",
+          "target_decimal2": "19.70",
+          "same": true
+        },
+        {
+          "cell": "H45",
+          "raw_xml": "0.75819032761310456",
+          "npoi_formatted": "0.7581903276",
+          "target_decimal2": "75.82",
+          "same": true
+        },
+        {
+          "cell": "I45",
+          "raw_xml": "0.24180967238689546",
+          "npoi_formatted": "0.2418096724",
+          "target_decimal2": "24.18",
+          "same": true
+        },
+        {
+          "cell": "H46",
+          "raw_xml": "0.67789165446559296",
+          "npoi_formatted": "0.6778916545",
+          "target_decimal2": "67.79",
+          "same": true
+        },
+        {
+          "cell": "I46",
+          "raw_xml": "0.32210834553440704",
+          "npoi_formatted": "0.3221083455",
+          "target_decimal2": "32.21",
+          "same": true
+        },
+        {
+          "cell": "H47",
+          "raw_xml": "0.73454746136865345",
+          "npoi_formatted": "0.7345474614",
+          "target_decimal2": "73.45",
+          "same": true
+        },
+        {
+          "cell": "I47",
+          "raw_xml": "0.2654525386313466",
+          "npoi_formatted": "0.2654525386",
+          "target_decimal2": "26.55",
+          "same": true
+        },
+        {
+          "cell": "H48",
+          "raw_xml": "0.66306695464362853",
+          "npoi_formatted": "0.6630669546",
+          "target_decimal2": "66.31",
+          "same": true
+        },
+        {
+          "cell": "I48",
+          "raw_xml": "0.33693304535637147",
+          "npoi_formatted": "0.3369330454",
+          "target_decimal2": "33.69",
+          "same": true
+        },
+        {
+          "cell": "H49",
+          "raw_xml": "0.57321076822061723",
+          "npoi_formatted": "0.5732107682",
+          "target_decimal2": "57.32",
+          "same": true
+        },
+        {
+          "cell": "I49",
+          "raw_xml": "0.42678923177938277",
+          "npoi_formatted": "0.4267892318",
+          "target_decimal2": "42.68",
+          "same": true
+        },
+        {
+          "cell": "H50",
+          "raw_xml": "0.76929748482220295",
+          "npoi_formatted": "0.7692974848",
+          "target_decimal2": "76.93",
+          "same": true
+        },
+        {
+          "cell": "I50",
+          "raw_xml": "0.23070251517779705",
+          "npoi_formatted": "0.2307025152",
+          "target_decimal2": "23.07",
+          "same": true
+        },
+        {
+          "cell": "H51",
+          "raw_xml": "0.7153652392947103",
+          "npoi_formatted": "0.7153652393",
+          "target_decimal2": "71.54",
+          "same": true
+        },
+        {
+          "cell": "I51",
+          "raw_xml": "0.28463476070528965",
+          "npoi_formatted": "0.2846347607",
+          "target_decimal2": "28.46",
+          "same": true
+        },
+        {
+          "cell": "H52",
+          "raw_xml": "0.70570570570570568",
+          "npoi_formatted": "0.7057057057",
+          "target_decimal2": "70.57",
+          "same": true
+        },
+        {
+          "cell": "I52",
+          "raw_xml": "0.29429429429429427",
+          "npoi_formatted": "0.2942942943",
+          "target_decimal2": "29.43",
+          "same": true
+        },
+        {
+          "cell": "H53",
+          "raw_xml": "0.87597114317425084",
+          "npoi_formatted": "0.8759711432",
+          "target_decimal2": "87.60",
+          "same": true
+        },
+        {
+          "cell": "I53",
+          "raw_xml": "0.12402885682574917",
+          "npoi_formatted": "0.1240288568",
+          "target_decimal2": "12.40",
+          "same": true
+        },
+        {
+          "cell": "H54",
+          "raw_xml": "0.67935444579780757",
+          "npoi_formatted": "0.6793544458",
+          "target_decimal2": "67.94",
+          "same": true
+        },
+        {
+          "cell": "I54",
+          "raw_xml": "0.32064555420219243",
+          "npoi_formatted": "0.3206455542",
+          "target_decimal2": "32.06",
+          "same": true
+        },
+        {
+          "cell": "H55",
+          "raw_xml": "0.85440180586907444",
+          "npoi_formatted": "0.8544018059",
+          "target_decimal2": "85.44",
+          "same": true
+        },
+        {
+          "cell": "I55",
+          "raw_xml": "0.14559819413092551",
+          "npoi_formatted": "0.1455981941",
+          "target_decimal2": "14.56",
+          "same": true
+        },
+        {
+          "cell": "H56",
+          "raw_xml": "0.3473132372214941",
+          "npoi_formatted": "0.3473132372",
+          "target_decimal2": "34.73",
+          "same": true
+        },
+        {
+          "cell": "I56",
+          "raw_xml": "0.6526867627785059",
+          "npoi_formatted": "0.6526867628",
+          "target_decimal2": "65.27",
+          "same": true
+        },
+        {
+          "cell": "H57",
+          "raw_xml": "0.59205776173285196",
+          "npoi_formatted": "0.5920577617",
+          "target_decimal2": "59.21",
+          "same": true
+        },
+        {
+          "cell": "I57",
+          "raw_xml": "0.40794223826714804",
+          "npoi_formatted": "0.4079422383",
+          "target_decimal2": "40.79",
+          "same": true
+        },
+        {
+          "cell": "H58",
+          "raw_xml": "0.77510040160642568",
+          "npoi_formatted": "0.7751004016",
+          "target_decimal2": "77.51",
+          "same": true
+        },
+        {
+          "cell": "I58",
+          "raw_xml": "0.22489959839357429",
+          "npoi_formatted": "0.2248995984",
+          "target_decimal2": "22.49",
+          "same": true
+        },
+        {
+          "cell": "H59",
+          "raw_xml": "0.70357751277683134",
+          "npoi_formatted": "0.7035775128",
+          "target_decimal2": "70.36",
+          "same": true
+        },
+        {
+          "cell": "I59",
+          "raw_xml": "0.29642248722316866",
+          "npoi_formatted": "0.2964224872",
+          "target_decimal2": "29.64",
+          "same": true
+        },
+        {
+          "cell": "H60",
+          "raw_xml": "0.54166666666666663",
+          "npoi_formatted": "0.5416666667",
+          "target_decimal2": "54.17",
+          "same": true
+        },
+        {
+          "cell": "I60",
+          "raw_xml": "0.45833333333333331",
+          "npoi_formatted": "0.4583333333",
+          "target_decimal2": "45.83",
+          "same": true
+        },
+        {
+          "cell": "H61",
+          "raw_xml": "0.75803402646502838",
+          "npoi_formatted": "0.7580340265",
+          "target_decimal2": "75.80",
+          "same": true
+        },
+        {
+          "cell": "I61",
+          "raw_xml": "0.24196597353497165",
+          "npoi_formatted": "0.2419659735",
+          "target_decimal2": "24.20",
+          "same": true
+        },
+        {
+          "cell": "H62",
+          "raw_xml": "0.75775413176364048",
+          "npoi_formatted": "0.7577541318",
+          "target_decimal2": "75.78",
+          "same": true
+        },
+        {
+          "cell": "I62",
+          "raw_xml": "0.24224586823635952",
+          "npoi_formatted": "0.2422458682",
+          "target_decimal2": "24.22",
+          "same": true
+        },
+        {
+          "cell": "H63",
+          "raw_xml": "0.6943645773433007",
+          "npoi_formatted": "0.6943645773",
+          "target_decimal2": "69.44",
+          "same": true
+        },
+        {
+          "cell": "I63",
+          "raw_xml": "0.30563542265669924",
+          "npoi_formatted": "0.3056354227",
+          "target_decimal2": "30.56",
+          "same": true
+        },
+        {
+          "cell": "H64",
+          "raw_xml": "0.73734177215189878",
+          "npoi_formatted": "0.7373417722",
+          "target_decimal2": "73.73",
+          "same": true
+        },
+        {
+          "cell": "I64",
+          "raw_xml": "0.26265822784810128",
+          "npoi_formatted": "0.2626582278",
+          "target_decimal2": "26.27",
+          "same": true
+        },
+        {
+          "cell": "H65",
+          "raw_xml": "0.70626349892008644",
+          "npoi_formatted": "0.7062634989",
+          "target_decimal2": "70.63",
+          "same": true
+        },
+        {
+          "cell": "I65",
+          "raw_xml": "0.29373650107991361",
+          "npoi_formatted": "0.2937365011",
+          "target_decimal2": "29.37",
+          "same": true
+        },
+        {
+          "cell": "H66",
+          "raw_xml": "0.90044958253050733",
+          "npoi_formatted": "0.9004495825",
+          "target_decimal2": "90.04",
+          "same": true
+        },
+        {
+          "cell": "I66",
+          "raw_xml": "9.9550417469492614E-2",
+          "npoi_formatted": "0.0995504175",
+          "target_decimal2": "9.96",
+          "same": true
+        },
+        {
+          "cell": "H67",
+          "raw_xml": "0.80691912108461894",
+          "npoi_formatted": "0.8069191211",
+          "target_decimal2": "80.69",
+          "same": true
+        },
+        {
+          "cell": "I67",
+          "raw_xml": "0.19308087891538103",
+          "npoi_formatted": "0.1930808789",
+          "target_decimal2": "19.31",
+          "same": true
+        },
+        {
+          "cell": "H68",
+          "raw_xml": "0.57906263688129656",
+          "npoi_formatted": "0.5790626369",
+          "target_decimal2": "57.91",
+          "same": true
+        },
+        {
+          "cell": "I68",
+          "raw_xml": "0.42093736311870344",
+          "npoi_formatted": "0.4209373631",
+          "target_decimal2": "42.09",
+          "same": true
+        },
+        {
+          "cell": "H69",
+          "raw_xml": "0.77404193781634134",
+          "npoi_formatted": "0.7740419378",
+          "target_decimal2": "77.40",
+          "same": true
+        },
+        {
+          "cell": "I69",
+          "raw_xml": "0.22595806218365871",
+          "npoi_formatted": "0.2259580622",
+          "target_decimal2": "22.60",
+          "same": true
+        },
+        {
+          "cell": "H70",
+          "raw_xml": "0.30508474576271188",
+          "npoi_formatted": "0.3050847458",
+          "target_decimal2": "30.51",
+          "same": true
+        },
+        {
+          "cell": "I70",
+          "raw_xml": "0.69491525423728817",
+          "npoi_formatted": "0.6949152542",
+          "target_decimal2": "69.49",
+          "same": true
+        },
+        {
+          "cell": "H71",
+          "raw_xml": "0.92377850162866448",
+          "npoi_formatted": "0.9237785016",
+          "target_decimal2": "92.38",
+          "same": true
+        },
+        {
+          "cell": "I71",
+          "raw_xml": "7.6221498371335503E-2",
+          "npoi_formatted": "0.0762214984",
+          "target_decimal2": "7.62",
+          "same": true
+        },
+        {
+          "cell": "H72",
+          "raw_xml": "0.64944160514858984",
+          "npoi_formatted": "0.6494416051",
+          "target_decimal2": "64.94",
+          "same": true
+        },
+        {
+          "cell": "I72",
+          "raw_xml": "0.35055839485141016",
+          "npoi_formatted": "0.3505583949",
+          "target_decimal2": "35.06",
+          "same": true
+        },
+        {
+          "cell": "H73",
+          "raw_xml": "0.68447082096933731",
+          "npoi_formatted": "0.684470821",
+          "target_decimal2": "68.45",
+          "same": true
+        },
+        {
+          "cell": "I73",
+          "raw_xml": "0.31552917903066269",
+          "npoi_formatted": "0.315529179",
+          "target_decimal2": "31.55",
+          "same": true
+        },
+        {
+          "cell": "H74",
+          "raw_xml": "0.70967741935483875",
+          "npoi_formatted": "0.7096774194",
+          "target_decimal2": "70.97",
+          "same": true
+        },
+        {
+          "cell": "I74",
+          "raw_xml": "0.29032258064516131",
+          "npoi_formatted": "0.2903225806",
+          "target_decimal2": "29.03",
+          "same": true
+        },
+        {
+          "cell": "H75",
+          "raw_xml": "0.68887601390498265",
+          "npoi_formatted": "0.6888760139",
+          "target_decimal2": "68.89",
+          "same": true
+        },
+        {
+          "cell": "I75",
+          "raw_xml": "0.3111239860950174",
+          "npoi_formatted": "0.3111239861",
+          "target_decimal2": "31.11",
+          "same": true
+        }
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校17.高教-專兼任教師授課比率-以「校」統計(每年3月、10月)114-1.xlsx",
+      "source_sha256": "b77ffa7749c23c1327f77b8f287b2f783665d2c070aa3f9ab119e863d9971924",
+      "rows": 73,
+      "ratio_cells": 146,
+      "allocation_cells": 292,
+      "raw_xml_NPOI_target2dp_parity": "PASS",
+      "ratio_sums": [
+        "5502.20",
+        "1797.80"
+      ],
+      "allocation_sum": 134806,
+      "ratio_details": [
+        {
+          "cell": "H2",
+          "raw_xml": "1",
+          "npoi_formatted": "1",
+          "target_decimal2": "100.00",
+          "same": true
+        },
+        {
+          "cell": "I2",
+          "raw_xml": "0",
+          "npoi_formatted": "0",
+          "target_decimal2": "0.00",
+          "same": true
+        },
+        {
+          "cell": "H3",
+          "raw_xml": "0.66417910447761197",
+          "npoi_formatted": "0.6641791045",
+          "target_decimal2": "66.42",
+          "same": true
+        },
+        {
+          "cell": "I3",
+          "raw_xml": "0.33582089552238809",
+          "npoi_formatted": "0.3358208955",
+          "target_decimal2": "33.58",
+          "same": true
+        },
+        {
+          "cell": "H4",
+          "raw_xml": "0.88253012048192769",
+          "npoi_formatted": "0.8825301205",
+          "target_decimal2": "88.25",
+          "same": true
+        },
+        {
+          "cell": "I4",
+          "raw_xml": "0.11746987951807229",
+          "npoi_formatted": "0.1174698795",
+          "target_decimal2": "11.75",
+          "same": true
+        },
+        {
+          "cell": "H5",
+          "raw_xml": "0.89131875414181572",
+          "npoi_formatted": "0.8913187541",
+          "target_decimal2": "89.13",
+          "same": true
+        },
+        {
+          "cell": "I5",
+          "raw_xml": "0.10868124585818423",
+          "npoi_formatted": "0.1086812459",
+          "target_decimal2": "10.87",
+          "same": true
+        },
+        {
+          "cell": "H6",
+          "raw_xml": "0.64575645756457567",
+          "npoi_formatted": "0.6457564576",
+          "target_decimal2": "64.58",
+          "same": true
+        },
+        {
+          "cell": "I6",
+          "raw_xml": "0.35424354243542433",
+          "npoi_formatted": "0.3542435424",
+          "target_decimal2": "35.42",
+          "same": true
+        },
+        {
+          "cell": "H7",
+          "raw_xml": "0.65715256540944611",
+          "npoi_formatted": "0.6571525654",
+          "target_decimal2": "65.72",
+          "same": true
+        },
+        {
+          "cell": "I7",
+          "raw_xml": "0.34284743459055383",
+          "npoi_formatted": "0.3428474346",
+          "target_decimal2": "34.28",
+          "same": true
+        },
+        {
+          "cell": "H8",
+          "raw_xml": "0.71772715370515838",
+          "npoi_formatted": "0.7177271537",
+          "target_decimal2": "71.77",
+          "same": true
+        },
+        {
+          "cell": "I8",
+          "raw_xml": "0.28227284629484156",
+          "npoi_formatted": "0.2822728463",
+          "target_decimal2": "28.23",
+          "same": true
+        },
+        {
+          "cell": "H9",
+          "raw_xml": "0.90085158150851585",
+          "npoi_formatted": "0.9008515815",
+          "target_decimal2": "90.09",
+          "same": true
+        },
+        {
+          "cell": "I9",
+          "raw_xml": "9.9148418491484189E-2",
+          "npoi_formatted": "0.0991484185",
+          "target_decimal2": "9.91",
+          "same": true
+        },
+        {
+          "cell": "H10",
+          "raw_xml": "0.85507246376811596",
+          "npoi_formatted": "0.8550724638",
+          "target_decimal2": "85.51",
+          "same": true
+        },
+        {
+          "cell": "I10",
+          "raw_xml": "0.14492753623188406",
+          "npoi_formatted": "0.1449275362",
+          "target_decimal2": "14.49",
+          "same": true
+        },
+        {
+          "cell": "H11",
+          "raw_xml": "0.73008849557522126",
+          "npoi_formatted": "0.7300884956",
+          "target_decimal2": "73.01",
+          "same": true
+        },
+        {
+          "cell": "I11",
+          "raw_xml": "0.26991150442477874",
+          "npoi_formatted": "0.2699115044",
+          "target_decimal2": "26.99",
+          "same": true
+        },
+        {
+          "cell": "H12",
+          "raw_xml": "0.7153846153846154",
+          "npoi_formatted": "0.7153846154",
+          "target_decimal2": "71.54",
+          "same": true
+        },
+        {
+          "cell": "I12",
+          "raw_xml": "0.2846153846153846",
+          "npoi_formatted": "0.2846153846",
+          "target_decimal2": "28.46",
+          "same": true
+        },
+        {
+          "cell": "H13",
+          "raw_xml": "0.84705882352941175",
+          "npoi_formatted": "0.8470588235",
+          "target_decimal2": "84.71",
+          "same": true
+        },
+        {
+          "cell": "I13",
+          "raw_xml": "0.15294117647058825",
+          "npoi_formatted": "0.1529411765",
+          "target_decimal2": "15.29",
+          "same": true
+        },
+        {
+          "cell": "H14",
+          "raw_xml": "0.78260869565217395",
+          "npoi_formatted": "0.7826086957",
+          "target_decimal2": "78.26",
+          "same": true
+        },
+        {
+          "cell": "I14",
+          "raw_xml": "0.21739130434782608",
+          "npoi_formatted": "0.2173913043",
+          "target_decimal2": "21.74",
+          "same": true
+        },
+        {
+          "cell": "H15",
+          "raw_xml": "0.88020833333333337",
+          "npoi_formatted": "0.8802083333",
+          "target_decimal2": "88.02",
+          "same": true
+        },
+        {
+          "cell": "I15",
+          "raw_xml": "0.11979166666666667",
+          "npoi_formatted": "0.1197916667",
+          "target_decimal2": "11.98",
+          "same": true
+        },
+        {
+          "cell": "H16",
+          "raw_xml": "0.76190476190476186",
+          "npoi_formatted": "0.7619047619",
+          "target_decimal2": "76.19",
+          "same": true
+        },
+        {
+          "cell": "I16",
+          "raw_xml": "0.23809523809523808",
+          "npoi_formatted": "0.2380952381",
+          "target_decimal2": "23.81",
+          "same": true
+        },
+        {
+          "cell": "H17",
+          "raw_xml": "0.74325674325674329",
+          "npoi_formatted": "0.7432567433",
+          "target_decimal2": "74.33",
+          "same": true
+        },
+        {
+          "cell": "I17",
+          "raw_xml": "0.25674325674325676",
+          "npoi_formatted": "0.2567432567",
+          "target_decimal2": "25.67",
+          "same": true
+        },
+        {
+          "cell": "H18",
+          "raw_xml": "0.60927872417542583",
+          "npoi_formatted": "0.6092787242",
+          "target_decimal2": "60.93",
+          "same": true
+        },
+        {
+          "cell": "I18",
+          "raw_xml": "0.39072127582457411",
+          "npoi_formatted": "0.3907212758",
+          "target_decimal2": "39.07",
+          "same": true
+        },
+        {
+          "cell": "H19",
+          "raw_xml": "0.70665251238499649",
+          "npoi_formatted": "0.7066525124",
+          "target_decimal2": "70.67",
+          "same": true
+        },
+        {
+          "cell": "I19",
+          "raw_xml": "0.29334748761500357",
+          "npoi_formatted": "0.2933474876",
+          "target_decimal2": "29.33",
+          "same": true
+        },
+        {
+          "cell": "H20",
+          "raw_xml": "0.66896551724137931",
+          "npoi_formatted": "0.6689655172",
+          "target_decimal2": "66.90",
+          "same": true
+        },
+        {
+          "cell": "I20",
+          "raw_xml": "0.33103448275862069",
+          "npoi_formatted": "0.3310344828",
+          "target_decimal2": "33.10",
+          "same": true
+        },
+        {
+          "cell": "H21",
+          "raw_xml": "0.83881230116648997",
+          "npoi_formatted": "0.8388123012",
+          "target_decimal2": "83.88",
+          "same": true
+        },
+        {
+          "cell": "I21",
+          "raw_xml": "0.16118769883351008",
+          "npoi_formatted": "0.1611876988",
+          "target_decimal2": "16.12",
+          "same": true
+        },
+        {
+          "cell": "H22",
+          "raw_xml": "0.74264007597340931",
+          "npoi_formatted": "0.742640076",
+          "target_decimal2": "74.26",
+          "same": true
+        },
+        {
+          "cell": "I22",
+          "raw_xml": "0.25735992402659069",
+          "npoi_formatted": "0.257359924",
+          "target_decimal2": "25.74",
+          "same": true
+        },
+        {
+          "cell": "H23",
+          "raw_xml": "0.74264007597340931",
+          "npoi_formatted": "0.742640076",
+          "target_decimal2": "74.26",
+          "same": true
+        },
+        {
+          "cell": "I23",
+          "raw_xml": "0.25735992402659069",
+          "npoi_formatted": "0.257359924",
+          "target_decimal2": "25.74",
+          "same": true
+        },
+        {
+          "cell": "H24",
+          "raw_xml": "0.86874154262516912",
+          "npoi_formatted": "0.8687415426",
+          "target_decimal2": "86.87",
+          "same": true
+        },
+        {
+          "cell": "I24",
+          "raw_xml": "0.13125845737483086",
+          "npoi_formatted": "0.1312584574",
+          "target_decimal2": "13.13",
+          "same": true
+        },
+        {
+          "cell": "H25",
+          "raw_xml": "0.79585798816568043",
+          "npoi_formatted": "0.7958579882",
+          "target_decimal2": "79.59",
+          "same": true
+        },
+        {
+          "cell": "I25",
+          "raw_xml": "0.20414201183431951",
+          "npoi_formatted": "0.2041420118",
+          "target_decimal2": "20.41",
+          "same": true
+        },
+        {
+          "cell": "H26",
+          "raw_xml": "0.90027322404371579",
+          "npoi_formatted": "0.900273224",
+          "target_decimal2": "90.03",
+          "same": true
+        },
+        {
+          "cell": "I26",
+          "raw_xml": "9.9726775956284153E-2",
+          "npoi_formatted": "0.099726776",
+          "target_decimal2": "9.97",
+          "same": true
+        },
+        {
+          "cell": "H27",
+          "raw_xml": "0.88235294117647056",
+          "npoi_formatted": "0.8823529412",
+          "target_decimal2": "88.24",
+          "same": true
+        },
+        {
+          "cell": "I27",
+          "raw_xml": "0.11764705882352941",
+          "npoi_formatted": "0.1176470588",
+          "target_decimal2": "11.76",
+          "same": true
+        },
+        {
+          "cell": "H28",
+          "raw_xml": "0.89539913488006295",
+          "npoi_formatted": "0.8953991349",
+          "target_decimal2": "89.54",
+          "same": true
+        },
+        {
+          "cell": "I28",
+          "raw_xml": "0.10460086511993708",
+          "npoi_formatted": "0.1046008651",
+          "target_decimal2": "10.46",
+          "same": true
+        },
+        {
+          "cell": "H29",
+          "raw_xml": "0.87505983724269987",
+          "npoi_formatted": "0.8750598372",
+          "target_decimal2": "87.51",
+          "same": true
+        },
+        {
+          "cell": "I29",
+          "raw_xml": "0.12494016275730015",
+          "npoi_formatted": "0.1249401628",
+          "target_decimal2": "12.49",
+          "same": true
+        },
+        {
+          "cell": "H30",
+          "raw_xml": "0.81929480901077378",
+          "npoi_formatted": "0.819294809",
+          "target_decimal2": "81.93",
+          "same": true
+        },
+        {
+          "cell": "I30",
+          "raw_xml": "0.18070519098922624",
+          "npoi_formatted": "0.180705191",
+          "target_decimal2": "18.07",
+          "same": true
+        },
+        {
+          "cell": "H31",
+          "raw_xml": "0.82133397543944142",
+          "npoi_formatted": "0.8213339754",
+          "target_decimal2": "82.13",
+          "same": true
+        },
+        {
+          "cell": "I31",
+          "raw_xml": "0.17866602456055863",
+          "npoi_formatted": "0.1786660246",
+          "target_decimal2": "17.87",
+          "same": true
+        },
+        {
+          "cell": "H32",
+          "raw_xml": "0.88682136602451844",
+          "npoi_formatted": "0.886821366",
+          "target_decimal2": "88.68",
+          "same": true
+        },
+        {
+          "cell": "I32",
+          "raw_xml": "0.11317863397548161",
+          "npoi_formatted": "0.113178634",
+          "target_decimal2": "11.32",
+          "same": true
+        },
+        {
+          "cell": "H33",
+          "raw_xml": "0.8217734855136084",
+          "npoi_formatted": "0.8217734855",
+          "target_decimal2": "82.18",
+          "same": true
+        },
+        {
+          "cell": "I33",
+          "raw_xml": "0.17822651448639157",
+          "npoi_formatted": "0.1782265145",
+          "target_decimal2": "17.82",
+          "same": true
+        },
+        {
+          "cell": "H34",
+          "raw_xml": "0.84368836291913218",
+          "npoi_formatted": "0.8436883629",
+          "target_decimal2": "84.37",
+          "same": true
+        },
+        {
+          "cell": "I34",
+          "raw_xml": "0.15631163708086784",
+          "npoi_formatted": "0.1563116371",
+          "target_decimal2": "15.63",
+          "same": true
+        },
+        {
+          "cell": "H35",
+          "raw_xml": "0.80984340044742731",
+          "npoi_formatted": "0.8098434004",
+          "target_decimal2": "80.98",
+          "same": true
+        },
+        {
+          "cell": "I35",
+          "raw_xml": "0.19015659955257272",
+          "npoi_formatted": "0.1901565996",
+          "target_decimal2": "19.02",
+          "same": true
+        },
+        {
+          "cell": "H36",
+          "raw_xml": "0.8413625304136253",
+          "npoi_formatted": "0.8413625304",
+          "target_decimal2": "84.14",
+          "same": true
+        },
+        {
+          "cell": "I36",
+          "raw_xml": "0.1586374695863747",
+          "npoi_formatted": "0.1586374696",
+          "target_decimal2": "15.86",
+          "same": true
+        },
+        {
+          "cell": "H37",
+          "raw_xml": "0.7738901429646351",
+          "npoi_formatted": "0.773890143",
+          "target_decimal2": "77.39",
+          "same": true
+        },
+        {
+          "cell": "I37",
+          "raw_xml": "0.22610985703536493",
+          "npoi_formatted": "0.226109857",
+          "target_decimal2": "22.61",
+          "same": true
+        },
+        {
+          "cell": "H38",
+          "raw_xml": "0.7709320695102686",
+          "npoi_formatted": "0.7709320695",
+          "target_decimal2": "77.09",
+          "same": true
+        },
+        {
+          "cell": "I38",
+          "raw_xml": "0.22906793048973143",
+          "npoi_formatted": "0.2290679305",
+          "target_decimal2": "22.91",
+          "same": true
+        },
+        {
+          "cell": "H39",
+          "raw_xml": "0.63550472401790159",
+          "npoi_formatted": "0.635504724",
+          "target_decimal2": "63.55",
+          "same": true
+        },
+        {
+          "cell": "I39",
+          "raw_xml": "0.36449527598209847",
+          "npoi_formatted": "0.364495276",
+          "target_decimal2": "36.45",
+          "same": true
+        },
+        {
+          "cell": "H40",
+          "raw_xml": "0.69065232010759914",
+          "npoi_formatted": "0.6906523201",
+          "target_decimal2": "69.07",
+          "same": true
+        },
+        {
+          "cell": "I40",
+          "raw_xml": "0.30934767989240081",
+          "npoi_formatted": "0.3093476799",
+          "target_decimal2": "30.93",
+          "same": true
+        },
+        {
+          "cell": "H41",
+          "raw_xml": "0.77602147330748583",
+          "npoi_formatted": "0.7760214733",
+          "target_decimal2": "77.60",
+          "same": true
+        },
+        {
+          "cell": "I41",
+          "raw_xml": "0.22397852669251417",
+          "npoi_formatted": "0.2239785267",
+          "target_decimal2": "22.40",
+          "same": true
+        },
+        {
+          "cell": "H42",
+          "raw_xml": "0.85457943925233648",
+          "npoi_formatted": "0.8545794393",
+          "target_decimal2": "85.46",
+          "same": true
+        },
+        {
+          "cell": "I42",
+          "raw_xml": "0.14542056074766355",
+          "npoi_formatted": "0.1454205607",
+          "target_decimal2": "14.54",
+          "same": true
+        },
+        {
+          "cell": "H43",
+          "raw_xml": "0.80859835100117783",
+          "npoi_formatted": "0.808598351",
+          "target_decimal2": "80.86",
+          "same": true
+        },
+        {
+          "cell": "I43",
+          "raw_xml": "0.19140164899882214",
+          "npoi_formatted": "0.191401649",
+          "target_decimal2": "19.14",
+          "same": true
+        },
+        {
+          "cell": "H44",
+          "raw_xml": "0.75988068605518266",
+          "npoi_formatted": "0.7598806861",
+          "target_decimal2": "75.99",
+          "same": true
+        },
+        {
+          "cell": "I44",
+          "raw_xml": "0.24011931394481731",
+          "npoi_formatted": "0.2401193139",
+          "target_decimal2": "24.01",
+          "same": true
+        },
+        {
+          "cell": "H45",
+          "raw_xml": "0.67611622962437989",
+          "npoi_formatted": "0.6761162296",
+          "target_decimal2": "67.61",
+          "same": true
+        },
+        {
+          "cell": "I45",
+          "raw_xml": "0.32388377037562011",
+          "npoi_formatted": "0.3238837704",
+          "target_decimal2": "32.39",
+          "same": true
+        },
+        {
+          "cell": "H46",
+          "raw_xml": "0.78182347800757357",
+          "npoi_formatted": "0.781823478",
+          "target_decimal2": "78.18",
+          "same": true
+        },
+        {
+          "cell": "I46",
+          "raw_xml": "0.21817652199242646",
+          "npoi_formatted": "0.218176522",
+          "target_decimal2": "21.82",
+          "same": true
+        },
+        {
+          "cell": "H47",
+          "raw_xml": "0.67724137931034478",
+          "npoi_formatted": "0.6772413793",
+          "target_decimal2": "67.72",
+          "same": true
+        },
+        {
+          "cell": "I47",
+          "raw_xml": "0.32275862068965516",
+          "npoi_formatted": "0.3227586207",
+          "target_decimal2": "32.28",
+          "same": true
+        },
+        {
+          "cell": "H48",
+          "raw_xml": "0.56431803490627019",
+          "npoi_formatted": "0.5643180349",
+          "target_decimal2": "56.43",
+          "same": true
+        },
+        {
+          "cell": "I48",
+          "raw_xml": "0.43568196509372981",
+          "npoi_formatted": "0.4356819651",
+          "target_decimal2": "43.57",
+          "same": true
+        },
+        {
+          "cell": "H49",
+          "raw_xml": "0.76085106382978729",
+          "npoi_formatted": "0.7608510638",
+          "target_decimal2": "76.09",
+          "same": true
+        },
+        {
+          "cell": "I49",
+          "raw_xml": "0.23914893617021277",
+          "npoi_formatted": "0.2391489362",
+          "target_decimal2": "23.91",
+          "same": true
+        },
+        {
+          "cell": "H50",
+          "raw_xml": "0.67793744716821636",
+          "npoi_formatted": "0.6779374472",
+          "target_decimal2": "67.79",
+          "same": true
+        },
+        {
+          "cell": "I50",
+          "raw_xml": "0.32206255283178359",
+          "npoi_formatted": "0.3220625528",
+          "target_decimal2": "32.21",
+          "same": true
+        },
+        {
+          "cell": "H51",
+          "raw_xml": "0.71729323308270676",
+          "npoi_formatted": "0.7172932331",
+          "target_decimal2": "71.73",
+          "same": true
+        },
+        {
+          "cell": "I51",
+          "raw_xml": "0.28270676691729324",
+          "npoi_formatted": "0.2827067669",
+          "target_decimal2": "28.27",
+          "same": true
+        },
+        {
+          "cell": "H52",
+          "raw_xml": "0.8871140460467607",
+          "npoi_formatted": "0.887114046",
+          "target_decimal2": "88.71",
+          "same": true
+        },
+        {
+          "cell": "I52",
+          "raw_xml": "0.11288595395323933",
+          "npoi_formatted": "0.112885954",
+          "target_decimal2": "11.29",
+          "same": true
+        },
+        {
+          "cell": "H53",
+          "raw_xml": "0.69875326181501884",
+          "npoi_formatted": "0.6987532618",
+          "target_decimal2": "69.88",
+          "same": true
+        },
+        {
+          "cell": "I53",
+          "raw_xml": "0.30124673818498116",
+          "npoi_formatted": "0.3012467382",
+          "target_decimal2": "30.12",
+          "same": true
+        },
+        {
+          "cell": "H54",
+          "raw_xml": "0.80825838103025349",
+          "npoi_formatted": "0.808258381",
+          "target_decimal2": "80.83",
+          "same": true
+        },
+        {
+          "cell": "I54",
+          "raw_xml": "0.19174161896974654",
+          "npoi_formatted": "0.191741619",
+          "target_decimal2": "19.17",
+          "same": true
+        },
+        {
+          "cell": "H55",
+          "raw_xml": "0.36551724137931035",
+          "npoi_formatted": "0.3655172414",
+          "target_decimal2": "36.55",
+          "same": true
+        },
+        {
+          "cell": "I55",
+          "raw_xml": "0.6344827586206897",
+          "npoi_formatted": "0.6344827586",
+          "target_decimal2": "63.45",
+          "same": true
+        },
+        {
+          "cell": "H56",
+          "raw_xml": "0.61123853211009171",
+          "npoi_formatted": "0.6112385321",
+          "target_decimal2": "61.12",
+          "same": true
+        },
+        {
+          "cell": "I56",
+          "raw_xml": "0.38876146788990823",
+          "npoi_formatted": "0.3887614679",
+          "target_decimal2": "38.88",
+          "same": true
+        },
+        {
+          "cell": "H57",
+          "raw_xml": "0.82619647355163728",
+          "npoi_formatted": "0.8261964736",
+          "target_decimal2": "82.62",
+          "same": true
+        },
+        {
+          "cell": "I57",
+          "raw_xml": "0.17380352644836272",
+          "npoi_formatted": "0.1738035264",
+          "target_decimal2": "17.38",
+          "same": true
+        },
+        {
+          "cell": "H58",
+          "raw_xml": "0.81302170283806341",
+          "npoi_formatted": "0.8130217028",
+          "target_decimal2": "81.30",
+          "same": true
+        },
+        {
+          "cell": "I58",
+          "raw_xml": "0.18697829716193656",
+          "npoi_formatted": "0.1869782972",
+          "target_decimal2": "18.70",
+          "same": true
+        },
+        {
+          "cell": "H59",
+          "raw_xml": "0.65909090909090906",
+          "npoi_formatted": "0.6590909091",
+          "target_decimal2": "65.91",
+          "same": true
+        },
+        {
+          "cell": "I59",
+          "raw_xml": "0.34090909090909088",
+          "npoi_formatted": "0.3409090909",
+          "target_decimal2": "34.09",
+          "same": true
+        },
+        {
+          "cell": "H60",
+          "raw_xml": "0.72785388127853878",
+          "npoi_formatted": "0.7278538813",
+          "target_decimal2": "72.79",
+          "same": true
+        },
+        {
+          "cell": "I60",
+          "raw_xml": "0.27214611872146116",
+          "npoi_formatted": "0.2721461187",
+          "target_decimal2": "27.21",
+          "same": true
+        },
+        {
+          "cell": "H61",
+          "raw_xml": "0.73980485364023019",
+          "npoi_formatted": "0.7398048536",
+          "target_decimal2": "73.98",
+          "same": true
+        },
+        {
+          "cell": "I61",
+          "raw_xml": "0.26019514635976981",
+          "npoi_formatted": "0.2601951464",
+          "target_decimal2": "26.02",
+          "same": true
+        },
+        {
+          "cell": "H62",
+          "raw_xml": "0.71927877947295427",
+          "npoi_formatted": "0.7192787795",
+          "target_decimal2": "71.93",
+          "same": true
+        },
+        {
+          "cell": "I62",
+          "raw_xml": "0.28072122052704579",
+          "npoi_formatted": "0.2807212205",
+          "target_decimal2": "28.07",
+          "same": true
+        },
+        {
+          "cell": "H63",
+          "raw_xml": "0.7533783783783784",
+          "npoi_formatted": "0.7533783784",
+          "target_decimal2": "75.34",
+          "same": true
+        },
+        {
+          "cell": "I63",
+          "raw_xml": "0.24662162162162163",
+          "npoi_formatted": "0.2466216216",
+          "target_decimal2": "24.66",
+          "same": true
+        },
+        {
+          "cell": "H64",
+          "raw_xml": "0.69489795918367347",
+          "npoi_formatted": "0.6948979592",
+          "target_decimal2": "69.49",
+          "same": true
+        },
+        {
+          "cell": "I64",
+          "raw_xml": "0.30510204081632653",
+          "npoi_formatted": "0.3051020408",
+          "target_decimal2": "30.51",
+          "same": true
+        },
+        {
+          "cell": "H65",
+          "raw_xml": "0.89610389610389607",
+          "npoi_formatted": "0.8961038961",
+          "target_decimal2": "89.61",
+          "same": true
+        },
+        {
+          "cell": "I65",
+          "raw_xml": "0.1038961038961039",
+          "npoi_formatted": "0.1038961039",
+          "target_decimal2": "10.39",
+          "same": true
+        },
+        {
+          "cell": "H66",
+          "raw_xml": "0.80922930542340632",
+          "npoi_formatted": "0.8092293054",
+          "target_decimal2": "80.92",
+          "same": true
+        },
+        {
+          "cell": "I66",
+          "raw_xml": "0.19077069457659371",
+          "npoi_formatted": "0.1907706946",
+          "target_decimal2": "19.08",
+          "same": true
+        },
+        {
+          "cell": "H67",
+          "raw_xml": "0.56024626209322781",
+          "npoi_formatted": "0.5602462621",
+          "target_decimal2": "56.02",
+          "same": true
+        },
+        {
+          "cell": "I67",
+          "raw_xml": "0.43975373790677219",
+          "npoi_formatted": "0.4397537379",
+          "target_decimal2": "43.98",
+          "same": true
+        },
+        {
+          "cell": "H68",
+          "raw_xml": "0.76548514142499102",
+          "npoi_formatted": "0.7654851414",
+          "target_decimal2": "76.55",
+          "same": true
+        },
+        {
+          "cell": "I68",
+          "raw_xml": "0.23451485857500895",
+          "npoi_formatted": "0.2345148586",
+          "target_decimal2": "23.45",
+          "same": true
+        },
+        {
+          "cell": "H69",
+          "raw_xml": "0.22058823529411764",
+          "npoi_formatted": "0.2205882353",
+          "target_decimal2": "22.06",
+          "same": true
+        },
+        {
+          "cell": "I69",
+          "raw_xml": "0.77941176470588236",
+          "npoi_formatted": "0.7794117647",
+          "target_decimal2": "77.94",
+          "same": true
+        },
+        {
+          "cell": "H70",
+          "raw_xml": "0.95006402048655569",
+          "npoi_formatted": "0.9500640205",
+          "target_decimal2": "95.01",
+          "same": true
+        },
+        {
+          "cell": "I70",
+          "raw_xml": "4.9935979513444299E-2",
+          "npoi_formatted": "0.0499359795",
+          "target_decimal2": "4.99",
+          "same": true
+        },
+        {
+          "cell": "H71",
+          "raw_xml": "0.64613953488372089",
+          "npoi_formatted": "0.6461395349",
+          "target_decimal2": "64.61",
+          "same": true
+        },
+        {
+          "cell": "I71",
+          "raw_xml": "0.35386046511627905",
+          "npoi_formatted": "0.3538604651",
+          "target_decimal2": "35.39",
+          "same": true
+        },
+        {
+          "cell": "H72",
+          "raw_xml": "0.68869506876886954",
+          "npoi_formatted": "0.6886950688",
+          "target_decimal2": "68.87",
+          "same": true
+        },
+        {
+          "cell": "I72",
+          "raw_xml": "0.31130493123113051",
+          "npoi_formatted": "0.3113049312",
+          "target_decimal2": "31.13",
+          "same": true
+        },
+        {
+          "cell": "H73",
+          "raw_xml": "0.54545454545454541",
+          "npoi_formatted": "0.5454545455",
+          "target_decimal2": "54.55",
+          "same": true
+        },
+        {
+          "cell": "I73",
+          "raw_xml": "0.45454545454545453",
+          "npoi_formatted": "0.4545454545",
+          "target_decimal2": "45.45",
+          "same": true
+        },
+        {
+          "cell": "H74",
+          "raw_xml": "0.66370205669816562",
+          "npoi_formatted": "0.6637020567",
+          "target_decimal2": "66.37",
+          "same": true
+        },
+        {
+          "cell": "I74",
+          "raw_xml": "0.33629794330183438",
+          "npoi_formatted": "0.3362979433",
+          "target_decimal2": "33.63",
+          "same": true
+        }
+      ]
+    }
+  ]
+}

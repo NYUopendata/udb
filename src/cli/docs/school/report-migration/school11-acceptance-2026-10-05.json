@@ -1,0 +1,345 @@
+{
+  "schema": "ipweb.school11.acceptance-summary.v1",
+  "status": "PASS",
+  "scope": "isolated_mssql_real_source_synthetic_references",
+  "contractVersion": "0.6.0",
+  "sources": [
+    {
+      "profile": "hedb",
+      "rows": 1846,
+      "sourceSha256": "c834a798b2f801b9633a8883fee22e12d463c6241ba96c88693464ad5f148c39",
+      "manifestSha256": "f0d569a1e3869a22f35f521fbf4bfa1612161515c7044e3da5ad2797395b2a59"
+    },
+    {
+      "profile": "tvedb",
+      "rows": 1173,
+      "sourceSha256": "7bcbfbc203a529b858ca96489f59b7ee30a3cf558af4515b96524fb081147722",
+      "manifestSha256": "830939b03d802f2b64c9f70c3e9ad011cfec2cd2f50470ddafb11d5709997f0e"
+    }
+  ],
+  "runs": [
+    {
+      "kind": "json",
+      "profile": "hedb",
+      "round": 0,
+      "processExit": 0,
+      "beforeRows": 1,
+      "afterRows": 1,
+      "beforeSequence": 0,
+      "afterSequence": 0,
+      "schemaUnchanged": true,
+      "allRowsAndSequenceUnchanged": true,
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/00-json-hedb-0/receipt.json",
+      "receiptSha256": "732e7d89656d4e820f5906d9e8827ba5505432c9be8736bb1543897e7803407b"
+    },
+    {
+      "kind": "json",
+      "profile": "tvedb",
+      "round": 0,
+      "processExit": 0,
+      "beforeRows": 1,
+      "afterRows": 1,
+      "beforeSequence": 0,
+      "afterSequence": 0,
+      "schemaUnchanged": true,
+      "allRowsAndSequenceUnchanged": true,
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/01-json-tvedb-0/receipt.json",
+      "receiptSha256": "cbdbac6ce7ae10d2e1e7aa6b5ca611bf185af1dbfa064dd38f3b8a0a8ae10c5e"
+    },
+    {
+      "kind": "sql",
+      "profile": "hedb",
+      "round": 1,
+      "processExit": 0,
+      "beforeRows": 1,
+      "afterRows": 1847,
+      "beforeSequence": 0,
+      "afterSequence": 1846,
+      "schemaUnchanged": true,
+      "numericSumsExpectedActual": {
+        "YEAR_as_Int32": [
+          210444,
+          210444
+        ],
+        "CHARGES_STANDARDS_SERIAL_KEY": [
+          1846,
+          1846
+        ],
+        "TRX_USER_SERIAL_KEY": [
+          1846,
+          1846
+        ]
+      },
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/02-sql-hedb-1/receipt.json",
+      "receiptSha256": "3b4e965dec24fba67b0186954a78a8f7aeb85edb06aba697c58d62fd207c1eda"
+    },
+    {
+      "kind": "sql",
+      "profile": "tvedb",
+      "round": 1,
+      "processExit": 0,
+      "beforeRows": 1847,
+      "afterRows": 3020,
+      "beforeSequence": 1846,
+      "afterSequence": 3019,
+      "schemaUnchanged": true,
+      "numericSumsExpectedActual": {
+        "YEAR_as_Int32": [
+          133722,
+          133722
+        ],
+        "CHARGES_STANDARDS_SERIAL_KEY": [
+          1173,
+          1173
+        ],
+        "TRX_USER_SERIAL_KEY": [
+          1173,
+          1173
+        ]
+      },
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/03-sql-tvedb-1/receipt.json",
+      "receiptSha256": "21228f44047de75a50e6c7308fcd46eb360704757be1a949c9e52ebfbb1b80e4"
+    },
+    {
+      "kind": "sql",
+      "profile": "hedb",
+      "round": 2,
+      "processExit": 0,
+      "beforeRows": 3020,
+      "afterRows": 4866,
+      "beforeSequence": 3019,
+      "afterSequence": 4865,
+      "schemaUnchanged": true,
+      "numericSumsExpectedActual": {
+        "YEAR_as_Int32": [
+          210444,
+          210444
+        ],
+        "CHARGES_STANDARDS_SERIAL_KEY": [
+          1846,
+          1846
+        ],
+        "TRX_USER_SERIAL_KEY": [
+          1846,
+          1846
+        ]
+      },
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/04-sql-hedb-2/receipt.json",
+      "receiptSha256": "20bdb8625cd2bb42d58039aa0f89de8cc5a16316ed6cba17b6b7f8524043ef3e"
+    },
+    {
+      "kind": "sql",
+      "profile": "tvedb",
+      "round": 2,
+      "processExit": 0,
+      "beforeRows": 4866,
+      "afterRows": 6039,
+      "beforeSequence": 4865,
+      "afterSequence": 6038,
+      "schemaUnchanged": true,
+      "numericSumsExpectedActual": {
+        "YEAR_as_Int32": [
+          133722,
+          133722
+        ],
+        "CHARGES_STANDARDS_SERIAL_KEY": [
+          1173,
+          1173
+        ],
+        "TRX_USER_SERIAL_KEY": [
+          1173,
+          1173
+        ]
+      },
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/05-sql-tvedb-2/receipt.json",
+      "receiptSha256": "1c2c4c5c4207a9db5037bcd94696f2d37f621a459f442edbd6df9be3e0c84585"
+    },
+    {
+      "kind": "failure",
+      "profile": "hedb",
+      "round": 3,
+      "processExit": 2,
+      "beforeRows": 6039,
+      "afterRows": 6039,
+      "beforeSequence": 6038,
+      "afterSequence": 6038,
+      "schemaUnchanged": true,
+      "allRowsAndSequenceUnchanged": true,
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/06-failure-hedb-3/receipt.json",
+      "receiptSha256": "37e8166b4e2e3f212321304bdb6480ef34f18b8ba272318b837eeb83d0918f41"
+    },
+    {
+      "kind": "retry",
+      "profile": "hedb",
+      "round": 3,
+      "processExit": 0,
+      "beforeRows": 6039,
+      "afterRows": 7885,
+      "beforeSequence": 6038,
+      "afterSequence": 7884,
+      "schemaUnchanged": true,
+      "numericSumsExpectedActual": {
+        "YEAR_as_Int32": [
+          210444,
+          210444
+        ],
+        "CHARGES_STANDARDS_SERIAL_KEY": [
+          1846,
+          1846
+        ],
+        "TRX_USER_SERIAL_KEY": [
+          1846,
+          1846
+        ]
+      },
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/07-retry-hedb-3/receipt.json",
+      "receiptSha256": "1b9bb65f1be548f86a9f3e29b2f628a7da8aaba2bbd3de9f4cef4ecafbee46bd"
+    },
+    {
+      "kind": "failure",
+      "profile": "tvedb",
+      "round": 3,
+      "processExit": 2,
+      "beforeRows": 7885,
+      "afterRows": 7885,
+      "beforeSequence": 7884,
+      "afterSequence": 7884,
+      "schemaUnchanged": true,
+      "allRowsAndSequenceUnchanged": true,
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/08-failure-tvedb-3/receipt.json",
+      "receiptSha256": "ff8a5519a4f516506cf2ccecce45c8e21105c5c645be244c00b1629931ed0547"
+    },
+    {
+      "kind": "retry",
+      "profile": "tvedb",
+      "round": 3,
+      "processExit": 0,
+      "beforeRows": 7885,
+      "afterRows": 9058,
+      "beforeSequence": 7884,
+      "afterSequence": 9057,
+      "schemaUnchanged": true,
+      "numericSumsExpectedActual": {
+        "YEAR_as_Int32": [
+          133722,
+          133722
+        ],
+        "CHARGES_STANDARDS_SERIAL_KEY": [
+          1173,
+          1173
+        ],
+        "TRX_USER_SERIAL_KEY": [
+          1173,
+          1173
+        ]
+      },
+      "receiptPath": "/home/cys/core/projects/udb-school/src/cli/.local/school11/acceptance-resume-20261005/09-retry-tvedb-3/receipt.json",
+      "receiptSha256": "9a64dcc372067f7c17749245b8506f58083f9db973d328e97a5e92c0b50f4882"
+    }
+  ],
+  "sentinelUnchanged": true,
+  "finalBusinessRows": 9057,
+  "finalSequence": 9057,
+  "schemaUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_VERIFIED",
+  "productionDatabaseAccess": false,
+  "originalHistoricalSequenceGap": "retained",
+  "artifacts": [
+    {
+      "path": "src/cli/.local/school11/acceptance-resume-20261005/run-manifest.json",
+      "sha256": "5313c2727689b48dc17a4b6bd873021836326b99207f3d332915cb23b7494a1b"
+    },
+    {
+      "path": "src/cli/.local/school11/acceptance-resume-20261005/verification.json",
+      "sha256": "06875958a5bc8e6a6819141d408daed161ec8590e9c1d8dd9a8aa9847c42e384"
+    },
+    {
+      "path": "src/cli/.local/school11/acceptance-resume-20261005/resume-bindings.json",
+      "sha256": "d7161706d03dae93eb8cfad574639b80dd819d6da865b399356579a82ece5087"
+    },
+    {
+      "path": "src/cli/.local/school11/acceptance-resume-20261005/initial-live.json",
+      "sha256": "49e68ebef8e8b2a05696b15112e902d2b9877d9e0ac931fb7b055bf075bdc2ac"
+    },
+    {
+      "path": "src/cli/.local/school11/acceptance-resume-20261005/final-live.json",
+      "sha256": "258f27de2a3a9988ec7a295bd6dd5f674034651b85a68c10a7cfff244c1c0bfc"
+    },
+    {
+      "path": "src/cli/.local/school11/nbsp-20261005/final/graph.json",
+      "sha256": "f19db720b0fd36de583a2798aed7d2e6f827ae5e6276d4a397e84f67e85f8687"
+    },
+    {
+      "path": "src/cli/.local/school11/nbsp-20261005/final/solution-test.stdout",
+      "sha256": "74760fac9bbb8cb41887f1a33ded17081997dc85d28409bcfff3fe265ab3e6e5"
+    },
+    {
+      "path": "src/cli/.local/school11/nbsp-20261005/final/python.stdout",
+      "sha256": "c3977b93ac7c02951859dc3c1df7226e9a38320b78186bd4d5681714976d39cf"
+    },
+    {
+      "path": "src/cli/.local/school11/nbsp-20261005/final/python.xml",
+      "sha256": "49d4fb0d2d2145ca751948893414683233b33ac59976a9432b1c2d4a1067c447"
+    },
+    {
+      "path": "src/cli/.local/school11/nbsp-20261005/red-proof.json",
+      "sha256": "69fd6c353e18f337046421c362078cd5b7ee57092f95fe7689b997ffd921f973"
+    },
+    {
+      "path": "src/cli/.local/school11/nbsp-20261005/cjk/proof.json",
+      "sha256": "961250acbe04704e69c9538f3ea7014d280edf3b35f42ed2a2c8861b2cd60471"
+    }
+  ],
+  "tests": {
+    "dotnet": [
+      {
+        "suite": "IPWeb.AccountingImport.AnalyzerTests",
+        "outcomes": {
+          "Passed": 9
+        },
+        "path": "src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/TestResults/school11-closeout_net10.0_20261005202458.trx",
+        "sha256": "d48606a4894c82cf4c049d3808d959d4cb72bd2407bb123bee92df7a803171d9"
+      },
+      {
+        "suite": "IPWeb.AccountingImport.ArchitectureTests",
+        "outcomes": {
+          "Passed": 37
+        },
+        "path": "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/TestResults/school11-closeout_net10.0_20261005202501.trx",
+        "sha256": "e3187aac11bf9274259e48f41dde2c210e5c6c8a35f91356527a9d9ab2c192bc"
+      },
+      {
+        "suite": "IPWeb.AccountingImport.FunctionalTests",
+        "outcomes": {
+          "Passed": 225
+        },
+        "path": "src/cli/tests/IPWeb.AccountingImport.FunctionalTests/TestResults/school11-closeout_net10.0_20261005202456.trx",
+        "sha256": "f73fb7f7e877179a56f7ebb63e802431ad27f4cc6d71868f41d0860ed2a79a09"
+      },
+      {
+        "suite": "IPWeb.AccountingImport.IntegrationTests",
+        "outcomes": {
+          "Passed": 61,
+          "NotExecuted": 1
+        },
+        "path": "src/cli/tests/IPWeb.AccountingImport.IntegrationTests/TestResults/school11-closeout_net10.0_20261005202457.trx",
+        "sha256": "ca6311795645c06633a446819f63ec4376630ed692ead9394f07a6a4660d3b70"
+      },
+      {
+        "suite": "IPWeb.AccountingImport.UnitTests",
+        "outcomes": {
+          "Passed": 1257
+        },
+        "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TestResults/school11-closeout_net10.0_20261005202456.trx",
+        "sha256": "8ffeb68cae4528fb66ef0bb5c137b7092b743db201c772a927fd4323b5e4b615"
+      }
+    ],
+    "python": {
+      "passed": 322,
+      "failed": 0,
+      "note": "stdout and 322 testcase elements; outer XML tests=350 is not used"
+    }
+  },
+  "databaseConnectionPolicy": "offline_local_school_container_only_formal_connection_prohibited"
+}

@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "d5cbe26d31689542d63cdb438e8ad4f190e7b9aea0735a8c7c523ac07b69c607",
+  "status": "approved_locked",
+  "source": "contract-derived before implementation",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructurePrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureImporter",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureValidateStage",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructurePrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureCommitStage",
+    "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSource",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureValidated",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureRuled",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureShaped",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureOutcome",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.GraduateCreditStructureDataModel",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructurePersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.IGraduateCreditStructurePersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.GraduateCreditStructureCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonGraduateCreditStructurePersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlGraduateCreditStructurePersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.GraduateCreditStructureDataTable",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureCell",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructurePlanRow",
+    "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSubject"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSource",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureSource",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructurePrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.GraduateCreditStructureOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.IGraduateCreditStructurePersistence",
+      "kind": "port-call"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.GraduateCreditStructureReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.ISchoolFeesSystemQueryService",
+      "kind": "reference-read"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

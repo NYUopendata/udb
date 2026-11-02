@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/stat-accommodation-status/school9-normalization/evidence/school9-final-acceptance.tar.gz",
+      "sha256": "340f1b5731463643f1a3044f18b4588384c32745e3a93da7a6ccd51430ed41e5",
+      "bytes": 1997488,
+      "files": 202
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/stat-accommodation-status/school9-normalization/evidence/school9-red-tests-reproduce.tar.gz",
+      "sha256": "cde52ef1ab745534c9e62b4072a77ab7ff4b34132f1184d7608e4a1267047101",
+      "bytes": 1585810,
+      "files": 89
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school9-normalization",
+  "status": "PASS"
+}

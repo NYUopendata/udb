@@ -1,0 +1,40 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_5",
+  "status": "PASS_APPROVED_114_COMPLETE_23_ITEM_OFFLINE_PROFILE_ONLY",
+  "buildExit": 0,
+  "dotnetPassed": 3100,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 595,
+  "pythonSubtestsPassed": 28,
+  "additionalRemediationTestsPassed": 6,
+  "validBehaviorRed": 23,
+  "existingPythonControls": 3,
+  "oracleLosslessnessControls": 3,
+  "graph": {
+    "types": 30,
+    "bindings": 7,
+    "calls": 461,
+    "errors": []
+  },
+  "originalRows": 147,
+  "targetRowsPerImport": 3381,
+  "initialRows": 10144,
+  "finalRows": 20287,
+  "addedRows": 10143,
+  "initialSequence": 10144,
+  "finalSequence": 20287,
+  "acceptanceReceiptSha256": "7eb129d9cf8f904e898dd6fc084e350c242c72e87ecffaf8f069d80c20396a49",
+  "remediationReceiptSha256": "5c0a430402ddfcb3d65c255da108a3aa75132abb01412ad01411858a54b2bcd1",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school5-original-excel-review.json": "f2545d022aab0e3b9c160a493e9c727f295e6d457c75b9cc73398dcb72296c7c",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school5-physical-projection-red-review.json": "8d8ca78e5cd5e0a58aec26f1a084a8446307a4daf7f5ee69e8cb244de944c803",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school5-second-agent-review-prompt.md": "3236b612776223eea3744616543c70c823d8a615b3683ac1655360e6148ab210",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school5-second-agent-review.md": "d1bd62aa76196f5b4db178eb935c6f4915b1d164737bedf89397c993d322e7ae"
+  },
+  "formalSchema": "NOT_VERIFIED_OFFLINE_OVERLAY",
+  "formalReference": "NOT_VERIFIED",
+  "productionConnections": 0,
+  "executionDeviation": "Initial architecture scope comparator FAIL accidentally did not stop SQL. Preserved FAIL, reviewed scope RED/fill, subsequent gate PASS and identical runtime/assembly SHA; fail-fast regressions passed. No repeated SQL and no retrospective claim of pre-SQL gate PASS.",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

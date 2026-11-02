@@ -23,7 +23,7 @@ def invoke(tmp_path, payload):
     return result, output
 
 
-@pytest.mark.parametrize("domain,version", [("accounting", "v2"), ("student", "v1")])
+@pytest.mark.parametrize("domain,version", [("accounting", "v2"), ("student", "v1"), ("school", "v1"), ("research", "v1")])
 def test_selects_profile_and_preserves_artifact_contracts(tmp_path, domain, version):
     result, output = invoke(tmp_path, {
         "schema": f"ipweb.{domain}.normalization-config.v1",

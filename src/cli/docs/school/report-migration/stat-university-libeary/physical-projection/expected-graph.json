@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "7073e3b63d904328abd83988465581943c04457c84f42c51e7328da07d513221",
+  "status": "approved_locked",
+  "source": "contract-derived before implementation",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearySource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearySource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyImporter",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyValidateStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyCommitStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearySource",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyValidated",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyRuled",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyShaped",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyOutcome",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearySourceRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatUniversityLibearyDataModel",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.IStatUniversityLibearyPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.StatUniversityLibearyCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonStatUniversityLibearyPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlStatUniversityLibearyPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatUniversityLibearyDataTable",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyCell",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyItem",
+    "IPWeb.AccountingImport.Cli.Queries.IStatUniversityLibearyQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperStatUniversityLibearyQueryService"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearySource",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearySource",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IStatUniversityLibearyQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.IStatUniversityLibearyPersistence",
+      "kind": "port-call"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

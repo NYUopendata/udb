@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from ._models import NormalizationRule
+from ._models import NormalizationError, NormalizationRule
 from ._text import normalize_header
 
 
@@ -21,6 +21,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         raise ValueError("normalization config requires non-empty mappings")
 
     rules: list[NormalizationRule] = []
+    ids: set[str] = set()
     for index, mapping in enumerate(mappings):
         config_id = str(mapping.get("id") or "").strip()
         file_name_pattern = str(mapping.get("fileNamePattern") or "").strip()
@@ -31,6 +32,12 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
 
         if not config_id:
             raise ValueError(f"mapping[{index}] requires id")
+        if config_id in ids:
+            raise ValueError(f"duplicate mapping id: {config_id}")
+        ids.add(config_id)
+        exclusive_group = mapping.get("exclusiveGroup")
+        if "exclusiveGroup" in mapping and (not isinstance(exclusive_group, str) or not exclusive_group.strip()):
+            raise ValueError(f"mapping[{index}] exclusiveGroup must be a non-empty string")
         if not file_name_pattern:
             raise ValueError(f"mapping[{index}] requires fileNamePattern")
         if not sheet_name.strip():
@@ -70,6 +77,8 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         if unknown_transforms:
             raise ValueError(f"mapping[{index}] dataRowPolicy.allowedTransforms contains unsupported transforms: {unknown_transforms}")
 
+        if sum(mapping.get(k) is not None for k in ("projection", "unpivot", "physicalProjection")) > 1:
+            raise ValueError("projection, unpivot and physicalProjection are mutually exclusive")
         re.compile(file_name_pattern)
         rules.append(
             NormalizationRule(
@@ -85,14 +94,37 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 year_type,
                 data_source,
                 year,
+                mapping.get("projection"),
+                mapping.get("unpivot"),
+                mapping.get("physicalProjection"),
+                exclusive_group.strip() if exclusive_group is not None else None,
             )
         )
 
     return rules
 
 
-def find_matching_rules(config: list[NormalizationRule], source_file_name: str) -> list[NormalizationRule]:
-    return [rule for rule in config if re.search(rule.file_name_pattern, source_file_name)]
+def find_matching_rules(config: list[NormalizationRule], source_file_name: str,
+                        mapping_id: str | None = None) -> list[NormalizationRule]:
+    if mapping_id is not None:
+        selected = next((rule for rule in config if rule.id == mapping_id), None)
+        if selected is None:
+            raise NormalizationError("UnknownMappingId", f"Unknown mapping ID '{mapping_id}'.")
+        if not re.search(selected.file_name_pattern, source_file_name):
+            raise NormalizationError("MappingFileNameMismatch", f"Mapping '{mapping_id}' does not match source file '{source_file_name}'.")
+        return [selected]
+
+    matching = [rule for rule in config if re.search(rule.file_name_pattern, source_file_name)]
+    groups: dict[tuple[str, str], list[str]] = {}
+    for rule in matching:
+        groups.setdefault(("sheet", rule.sheet_name), []).append(rule.id)
+        if rule.exclusive_group is not None:
+            groups.setdefault(("exclusive", rule.exclusive_group), []).append(rule.id)
+    conflicts = {id for ids in groups.values() if len(ids) > 1 for id in ids}
+    if conflicts:
+        candidates = ", ".join(rule.id for rule in matching if rule.id in conflicts)
+        raise NormalizationError("AmbiguousMapping", f"Source '{source_file_name}' has mutually exclusive mappings; specify --mapping-id: {candidates}")
+    return matching
 
 
 def is_valid_header_row(row: object) -> bool:

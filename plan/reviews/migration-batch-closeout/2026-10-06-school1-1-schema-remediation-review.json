@@ -1,0 +1,12 @@
+{
+  "reviewer": "root",
+  "receipt": "src/cli/.local/school11/schema-red-v3/receipt.json",
+  "receiptSha256": "98f6c49ec9e95f0416b60234509bd623255402fedc38bf419280369e8bbf781c",
+  "hashesVerified": true,
+  "sourceSnapshotV2Verified": 10,
+  "result": "PASS_REMEDIATION_RED",
+  "actualCaseCount": 1,
+  "failure": "AssertionError: missing four required provenance fields",
+  "historicalGap": "v2 schema test dependency failure retained; v3 uses isolated pre-fill source after separately approved provenance fill",
+  "next": "verify current implementation GREEN with same schema/test"
+}

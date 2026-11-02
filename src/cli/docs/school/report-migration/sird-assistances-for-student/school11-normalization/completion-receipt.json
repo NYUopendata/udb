@@ -1,0 +1,70 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_11",
+  "status": "PASS_APPROVED_113_1_TWO_NON_A_FIXED14_UNIQUE_REJECT",
+  "buildExit": 0,
+  "dotnetPassed": 3261,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 652,
+  "pythonSubtestsPassed": 28,
+  "originalLossControlsInSuite": 3,
+  "validBehaviorRed": 28,
+  "csharpRed": 28,
+  "pythonRed": 0,
+  "existingPythonControlsPassed": 13,
+  "existingProfileGuardControlsPassed": 2,
+  "graph": {
+    "types": 33,
+    "bindings": 7,
+    "calls": 763,
+    "errors": []
+  },
+  "originalRows": 7703,
+  "profiles": [
+    {
+      "profile": "higher-non-a",
+      "sourceRows": 374,
+      "targetRows": 748
+    },
+    {
+      "profile": "technical-non-a",
+      "sourceRows": 7329,
+      "excludedA": 1876,
+      "eligibleDetails": 5453,
+      "groups": 336,
+      "targetRows": 672
+    }
+  ],
+  "initialRows": 281,
+  "finalRows": 1701,
+  "addedRows": 1420,
+  "initialSequence": 281,
+  "finalSequence": 1701,
+  "initialIdentity": 707,
+  "finalIdentity": 4263,
+  "repeatPolicy": "SECOND_DUPLICATE_REJECTED_ENTIRE_TRANSACTION",
+  "mixedAtomicRollback": true,
+  "emptySelectionNoop": true,
+  "referenceSeedOnlyMissing": 6,
+  "oldDatabase": {
+    "rows": 1701,
+    "sequence": 1701,
+    "identity": 4911,
+    "fullStateEqualPriorBaseline": true
+  },
+  "acceptanceReceiptSha256": "4ad31afa5a48e6f97f12886db45e130239056019be723a674a04237c359ae6cf",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school11-normalization-red-review.json": "ff90c3b6a4836291ea92508a638299004368806c8af4bd37ed070845bd06a6ff",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school11-original-excel-review.json": "5e3f07196ac03ade5c680e861c89d5793dda3dc857a5f636563c51de82f2e7c1",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school11-reference-seed-review.json": "56e39425dfd1e7175573f73dc71dee9ea4a29fb58e47472641c888ae55d0d800",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school11-second-agent-review-prompt.md": "041ff4d3db84c30f54c98c76ae7a0b81a5b5c6ddae3edaa40b86592ee02f0111",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school11-second-agent-review.md": "b0780c483e60b0549447c684a0d1d1b52fa489ea50b26a7068d5498461f1a2a6"
+  },
+  "formalSchema": "READONLY_SNAPSHOT_MATCHED",
+  "formalReference": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "executionDeviation": "No SQL before final architecture/SHA gate. Initial combined config batch exit3 preserved; explicit separate non-A config approved. Initial unapproved seed omitted two NOT NULL fixture fields; corrected before apply. Root oracle trailing-space correction is recorded in root review.",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "APPROVED_AFTER_RUNTIME_GATE",
+  "reviewer": "root",
+  "database": "IPWEB_SCHOOL1011_SCHOOL10_FIXED_20261006",
+  "container": "9162c26e934a2f34f50a69086be98a8269feb0c116397a05782155ef7ca53e56",
+  "endpoint": "127.0.0.1,14382",
+  "sqlSHA256": "d5a8fff6c678cf3864e704d3bab9bf8906493f000f1c893d98e235cfa435a9b3",
+  "baselineSHA256": "5633e485664eb8196317ed19ab2d2f57f8ee246d208cdf62173934fd031b78a1",
+  "rows": 281,
+  "sequence": 281,
+  "identity": 707,
+  "exactMissingSourceCodes": [
+    "1196",
+    "1R02",
+    "1R05",
+    "1R06",
+    "1R07",
+    "1R10"
+  ],
+  "mandatoryTypeKindPresent": true,
+  "existingReferencesNotModified": true,
+  "noDestructiveStatements": true,
+  "limits": "Synthetic type/kind; not formal attributes. Prior incomplete draft preserved and never applied."
+}

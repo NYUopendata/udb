@@ -1,0 +1,17 @@
+{
+  "reviewer": "root",
+  "status": "PASS_VALID_BEHAVIOR_RED",
+  "receipt": "src/cli/.local/school12-shared-unpivot/red-v2/receipt.json",
+  "receiptSha256": "8ca288c0e9e96b505e3cc2ded1231a3461055262fbbe7e796cbefe25b9477cb6",
+  "sourceSnapshotsVerified": 13,
+  "CSharpCases": 13,
+  "PythonCases": 9,
+  "buildCompileDiscovery": "PASS",
+  "interpretation": [
+    "Four CLI cases fail accepting new fixed normalized protocol",
+    "Nine CLI cases fail required normalized-boundary issue assertion, old guard already rejected different protocol",
+    "Nine Python cases fail output, ledger, display or declared policy assertions",
+    "Schema test currently fails earlier missing mode assertion; schema conformance must be reached at GREEN"
+  ],
+  "approvedFill": "Generic JSON physical unpivot and school1-2 fixed five-column input; business code mapping stays CLI; no production database"
+}

@@ -1,0 +1,70 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_16",
+  "status": "PASS_APPROVED_113_HEDB_114_MIXED_FIXED6_OFFLINE",
+  "buildExit": 0,
+  "dotnetPassed": 3397,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 682,
+  "pythonSubtestsPassed": 28,
+  "separateOriginalLossControlsPassed": 3,
+  "validBehaviorRed": 42,
+  "csharpRed": 26,
+  "pythonRed": 16,
+  "originalRedTestsUnchanged": true,
+  "negativeZeroControl": "PASS_NPOI_2_7_ZHTW_FORMAT3_MINUS_ZERO_MATCH_NOT_RED",
+  "graph": {
+    "types": 31,
+    "bindings": 7,
+    "calls": 557,
+    "errors": []
+  },
+  "originalRows": 103,
+  "originalPhysicalCellsIncludingHeaders": 630,
+  "profiles": [
+    {
+      "profile": "hedb113",
+      "sourceRows": 43,
+      "targetRowsPerRun": 43
+    },
+    {
+      "profile": "mixed114",
+      "sourceRows": 60,
+      "targetRowsPerRun": 60
+    }
+  ],
+  "initialRows": 310,
+  "finalRows": 619,
+  "addedRows": 309,
+  "initialSequence": 0,
+  "finalSequence": 0,
+  "historicalIdentity": 413,
+  "initialLiveIdentity": 1353,
+  "finalIdentity": 1765,
+  "identityBaselineDiscrepancy": "UNKNOWN_CAUSE_INITIAL_GUARD_FAILURE_PRESERVED_ROOT_APPROVED_SECOND_READ_IDENTICAL",
+  "repeatPolicy": "APPEND_ALL_RETAINED_ROWS_TWO_ROUNDS_PLUS_RETRY",
+  "rollbackCases": 2,
+  "successSqlBatches": 6,
+  "emptySql": "PASS_NO_ROWS_IDENTITY_OR_SEQUENCE_CHANGE",
+  "sourceRaw": "ALL_SELECTED_AND_NOT_SELECTED_CELLS_RAW_AND_DISPLAY_PRESERVED",
+  "rptSeq": "SQL_IDENTITY1_1_SEPARATE_FROM_JSON_LOCAL_ZERO_BASED",
+  "identityFailureGaps": "PRESERVED_NO_RESEED_RESET",
+  "existingRowsUnchanged": true,
+  "referencesSchemaPkUnchanged": true,
+  "acceptanceReceiptSha256": "6890f764eb081456d4253b7411a07cd4c555e256669a9e9792753824bca695d8",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/school16-normalization-red-review.json": "dab9ea06aa7946296f3bf35b0be5381492769f1cec71842f772e26ec6ea4a560",
+    "plan/reviews/migration-batch-closeout/school16-normalization-baseline-review.json": "a706aa296c3d0df3244a9977f966147c019a0e51e3bedaf3e1861b56bce3268e",
+    "plan/reviews/migration-batch-closeout/school16-normalization-original-excel-review.json": "471c54ea04c1650e1153636b6ada54e8f6b56cec18e9d63690900ec751eb68ba",
+    "plan/reviews/migration-batch-closeout/school16-normalization-second-agent-review-prompt.md": "338bb7c1f160f1dc8138588676004f06a5ae382adaab930304daea3a0d859392",
+    "plan/reviews/migration-batch-closeout/school16-normalization-second-agent-review.md": "7a3d8cd6f2dc44546fd50c28e8c42e459025e9e6441cc280644fff60155487f2"
+  },
+  "formalSchema": "NOT_VERIFIED_SYNTHETIC_IDENTITY1_1_OVERLAY",
+  "formalReference": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "formalRuntime": "NOT_RUN",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "executionDeviation": "Initial identity baseline guard FAIL before any SQL write; rows/SEQ identical, liveidentity1353 root approved and second full read identical before SHA-gated acceptance",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

@@ -1,0 +1,85 @@
+schema: ipweb.contract.v1
+id: school.compulsory_course_credits.import
+metadata: {version: 0.2.0, status: approved_by_root_for_this_offline_scope}
+source:
+  facts_ref: ../school/report-migration/compulsory-course-credits/source-facts.json
+  profiles: [113_HEDB_flat_11410_third, 113_TVEDB_flat_11410_third]
+  worksheet: manifest_outputSheet_bound_to_mapping_sheetName_explicit_override_must_match
+  normalization: shared_JSON_physicalProjection_manifest_source_config_output_hashes_no_symlinks
+  shape: fixed_13_text_columns_contiguous_rows_no_formula_or_merge
+  presence: preserve_physical_cells_and_explicit_blank_absent_distinction
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: verify_fixed_format_provenance_and_complete_ledger_before_materialize_university_system_and_report_master_lookups_and_per_row_local_clock
+    Validate: fixed_13_headers_presence_carries_name_code_semantics
+    ApplyBusinessRules: fixed_semantic_presence_order_trim_semester_decimal_source_mapping_and_missing_defaults
+    ShapeTarget: project_18_column_target_values_no_lookup_parse_or_IO
+    PrepareWrite: pure_18_field_plan_rows_defaults_and_sequence_placeholders
+    Commit: persistence_port_JSON_or_atomic_SQL_sequence_and_bulk
+    ProjectResult: summary_issues_and_traces
+behavior:
+  authority: FrmSirdCompulsoryCourseCredits_Processor_only_delegates
+  row_end: Python_declared_first_physical_all_blank_row_stops_output_remaining_rows_retained_as_excluded_with_full_source_cells
+  cell_end: Python_declared_blank_tail_policy_remaining_cells_retained_as_omitted
+  year: trimmed_string_no_integer_or_positive_validation
+  semester: 上_to_1_下_to_2_other_trimmed_string_unchanged
+  school: trim_and_PadLeft_4_zero_then_shared_university_lookup_v3
+  university_missing: empty_key_and_force_ISCED_ID_dash
+  system: semantic_presence_order_name_or_code_last_wins_SYS_SYSTEM_DET_no_active_filter_first_match_trim_key_missing_empty
+  master: SYS_RPT_MST_year_semester_ACTIVE_Y_first_match_no_trim_key_missing_empty
+  fields:
+    學院名稱: COLLAGE_NAME
+    學系代碼(舊制統計處): DEPARTMENT_ID
+    學系代碼: ISCED_ID
+    學系名稱: DEPARTMENT_NAME
+    專業必修學分數: COMPULSORY_CREDITS
+    專業選修學分數: ELECTIVE_CREDITS
+  absent: nullable_text_preserves_null_credits_decimal_default_zero
+  explicit_blank_credits: parsing_failure_not_zero
+  isced_or_department_name_empty: dash
+  decimal: NumberStyles_Number_zh_TW_explicit_equivalent_to_source_legacy_environment_no_rounding_in_CLI_SQL_numeric_10_2_conversion
+  unicode: preserve_all_characters_except_legacy_Trim_no_NBSP_replacement_NVARCHAR_target
+  data_source: original_full_path_independent_case_sensitive_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins_no_MOE_rule
+  repeat: append_every_row_no_dedup_or_update
+persistence:
+  table: SIRD_COMPULSORY_COURSE_CREDITS
+  ddl_evidence: ../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_COMPULSORY_COURSE_CREDITS.md
+  columns: [RPT_SEQ, COURSE_CREDITS_KEY, COURSE_CREDITS_SERIAL_KEY, RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, COLLAGE_NAME, ISCED_ID, DEPARTMENT_ID, DEPARTMENT_NAME, SYSTEM_ID, COMPULSORY_CREDITS, ELECTIVE_CREDITS, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  datamodel: Infrastructure.Persistence.CompulsoryCourseCreditsDataModel
+  nullable: [ISCED_ID, DEPARTMENT_ID]
+  defaults: {COURSE_CREDITS_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  clock: per_emitted_row_ReadSource_materialized_local_yyyy/MM/dd_HH:mm:ss
+  allocation: SEQ_RPT_actual_row_count_with_bulk_in_one_transaction
+  rpt_seq: database_owned_identity_fixture_only_formal_unknown_runtime_schema_guard_before_sequence
+  rollback: all_rows_and_business_sequence_unchanged_identity_gaps_allowed
+  json: readonly_reference_queries_only_no_DB_writes_no_sequence_allocation_create_new_output
+acceptance:
+  mode: new_isolated_loopback_container_and_database_no_existing_DB_reset_no_formal_connections
+  schema: historical_ERD_columns_types_precision_nullability_PK_with_explicit_fixture_identity
+  references: synthetic_university_system_report_master_not_formal_snapshots
+  required: [both_sources_original_JSON_SQL_every_field_sums, two_runs_no_reset, each_source_real_SQL_failure_rollback_retry, original_hashes_unchanged]
+approved_by_root_for_this_offline_scope:
+  - Shared university lookup v3 resolves active nonold source master rather than legacy legacy lookup authority; same as established school boundary, fixture records limitations.
+  - Explicit zh-TW decimal culture removes host culture dependence without changing selected source values.
+  - ReadSource captures per-row clock before Commit rather than legacy Execute clock; same format and one timestamp per row, acceptance uses bounded execution window.
+  - Unique required headers and unsupported source shapes fail structured before commit rather than silent legacy exception swallowing.
+  - DB-owned identity replaces legacy local RPT_SEQ counter; isolated fixture only and runtime rejects mismatched schema before sequence allocation.
+exclusions: [other_school_reports, source_edits, formal_schema_or_reference_acceptance, deployment, push]
+delivery:
+  command: compulsory-course-credits_import
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  profiles: [school-compulsory-course-credits-hedb, school-compulsory-course-credits-tvedb]
+  headers: [原始列號, 學年度, 學期, 學校代碼, 學院名稱, 學系代碼(舊制統計處), 學系代碼, 學系名稱, 學制名稱, 學制代碼, 專業必修學分數, 專業選修學分數, 存在欄位順序]
+  presence: JSON_array_of_unique_fixed_semantic_headers_in_source_physical_order_unknown_duplicate_or_nonempty_absent_values_rejected
+  missing: empty_materialized_text_plus_absent_presence_no_business_defaults_in_Python
+  ledger: every_original_row_all_physical_cells_raw_value_type_format_display_outputs_or_explicit_omissions_complete_disjoint_partition
+  zero_projection_row: retained_as_fixed_row_with_empty_presence_no_implicit_drop
+  provenance: validate_config_file_hash_actual_mapping_id_sheet_headers_output_hash_row_count_and_ledger_before_any_reference_query
+  CLI: no_original_coordinate_format_or_blank_tail_parsing_only_fixed_semantic_DTO
+  expected: independently_read_original_Excel_not_normalizer_or_normalized_output_compare_every_JSON_SQL_business_field_and_every_source_row
