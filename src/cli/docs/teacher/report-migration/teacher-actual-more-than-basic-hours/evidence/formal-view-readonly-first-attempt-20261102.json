@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_READING_DEFINITION",
+  "operation": "SELECT sys.views / sys.sql_expression_dependencies / OBJECT_DEFINITION only",
+  "errorCode": 20047,
+  "error": "DBPROCESS is dead or not enabled; rollback cleanup then reported disconnected",
+  "databaseWrites": 0,
+  "nextAttempt": "read OBJECT_DEFINITION as varbinary and decode UTF-16LE locally; no fabricated view metadata"
+}

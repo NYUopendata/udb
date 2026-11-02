@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Accounting;
@@ -28,7 +29,28 @@ public sealed class StatTeacherIntegrationImporterTests
             var normalized = Path.Combine(dir, "normalized.xlsx"); File.Copy(source, normalized);
             var manifest = Path.Combine(dir, "manifest.json");
             string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
-            File.WriteAllText(manifest, JsonSerializer.Serialize(new { sourcePath = source, sourceSha256 = Hash(source), outputSha256 = Hash(normalized) }));
+            var config = Path.Combine(dir, "fixture-normalization.json");
+            File.WriteAllText(config, JsonSerializer.Serialize(new
+            {
+                schema = "ipweb.teacher.normalization-config.v1",
+                id = "stat-teacher-integration-114", sheetName = "data",
+                headers = Headers, columnMapping = Enumerable.Range(1, Headers.Length).ToArray()
+            }));
+            var checksum = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
+                new[] { first, second }, new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping })));
+            // Keep the fixture provenance valid so late-row cases reach the original pipeline checks.
+            File.WriteAllText(manifest, JsonSerializer.Serialize(new
+            {
+                schema = "ipweb.teacher.normalized-sheet.v1", configId = "stat-teacher-integration-114",
+                sourcePath = source, sourceSha256 = Hash(source), sourceSheet = "data",
+                sourceHeaderRows = new[] { 1 }, sourceDataStartRow = 2, sourceDataEndRow = 3,
+                sourceDataChecksum = checksum, dataChecksum = checksum, expectedDataChecksum = checksum,
+                configSha256 = Hash(config), outputPath = normalized, outputSha256 = Hash(normalized),
+                headers = Headers, columnMapping = Enumerable.Range(1, Headers.Length).ToArray(),
+                allowedDataRowTransforms = Array.Empty<string>(), appliedDataRowTransforms = Array.Empty<string>(),
+                sourceRowMapping = new { kind = "contiguous", outputStartRow = 2, sourceStartRow = 2, count = 2 },
+                dataRowCount = 2
+            }));
             var queries = new Queries(); var persistence = new Persistence();
             var result = new StatTeacherIntegrationImporter(new(), queries, queries, persistence).Import(new(normalized, "data", true, "json", manifest, OutputPath: Path.Combine(dir, "new.json")));
             Assert.Equal(mode == "valid", result.Success);

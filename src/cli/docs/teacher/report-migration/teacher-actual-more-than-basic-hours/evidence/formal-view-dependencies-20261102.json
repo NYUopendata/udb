@@ -1,0 +1,19 @@
+{
+  "schema": "teacher20-1.formal-view-dependencies.v1",
+  "formalOperations": "SELECT only; definition bytes decoded UTF16LE",
+  "formalWrites": 0,
+  "capturedUtc": "2026-11-02T08:18:55.731678+00:00",
+  "views": [
+    {
+      "name": "OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW",
+      "definitionAvailable": true
+    },
+    {
+      "name": "OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW",
+      "definitionAvailable": true
+    }
+  ],
+  "metadataRows": 32,
+  "localPath": "src/cli/.local/teacher20-unicode-20261102/formal-view-dependencies.json",
+  "sha256": "1c9cb6d0e9da92e52ec1fa203aacd79a1f108246024a436d53831d3ba5fe1341"
+}

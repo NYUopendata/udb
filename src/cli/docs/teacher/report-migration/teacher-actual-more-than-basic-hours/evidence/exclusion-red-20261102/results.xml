@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.096" timestamp="2026-11-02T16:22:55.083175" hostname="cys-dell"><testcase classname="" name="src.cli.docs.teacher.report-migration.teacher-actual-more-than-basic-hours.oracle.test_public_exclusions" time="0.000"><error message="collection failure">ImportError while importing test module '/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py:5: in &lt;module&gt;
+    from unicode_acceptance import LOCAL,expected_exclusions
+src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/unicode_acceptance.py:5: in &lt;module&gt;
+    import pymssql
+E   ModuleNotFoundError: No module named 'pymssql'</error></testcase></testsuite></testsuites>

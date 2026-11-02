@@ -1,0 +1,5 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/unicode-green-20261102/unicode.trx
+
+Passed!  - Failed:     0, Passed:    20, Skipped:     0, Total:    20, Duration: 131 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

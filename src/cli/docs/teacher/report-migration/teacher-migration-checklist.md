@@ -5,6 +5,8 @@
 
 ## 範圍及狀態
 
+- 2026-11-02 教20-1兩核定11410來源已完成Unicode raw隔離驗收：56,804候選、保全56,792既存並補72、兩輪及真SQL rollback/retry通過；正式schema/view/發布另案。[最新交接](teacher-actual-more-than-basic-hours/handoff.md)。教21成果仍在獨立 `migration/teacher21` 工作樹，未整合入本分支，本清單不以其他worktree證據覆寫本分支狀態。
+
 - 教1-1至教1-5在110學年度後共用統計處整合教師明細 `STAT_TEACHER_INTEGATION_STATISTICS`；教1-1／1-2的 view 另保留110學年度前的舊表來源。共用 raw importer 已在正式 schema／參照快照的獨立驗收庫重播114原件58,098筆，完成新版前處理與原件對帳；此結果不替代各衍生報表驗收。[共源匯入驗收](teacher-integration/formal-sop-acceptance-2026-10-07.json)。
 - 教1-2既有隔離驗收（`3c7c305ffa`）保留；教1-3全25欄（`43f889baf4`）及教1-4全27欄（`14933cc53b`）衍生驗收完成，三張皆root PASS_WITH_DISCLOSED_LIMITS。正式 schema 唯一索引使114原件重匯被拒且整筆 rollback；有效兩筆更正可重試。教1-5依使用者「以整合數據為基準」裁定，僅STAT `1-5` 摘要驗收把「專科」對到整合明細「副學士」；完整來源與正式參照快照 view 驗收已通過。[教1-5驗收](teacher-prepared-degree/formal-acceptance-2026-10-07.json)。
 - 51 個 profile 示例皆已讀取：47 個直接 XLSX，4 個 XLS 經隔離 LibreOffice 暫存轉檔後讀取；記錄原檔 SHA-256、sheet、尺寸、首六列指紋。轉檔僅為盤點 preview，不作 source-to-DB 證據。
@@ -37,8 +39,8 @@
 | 19 | 教17.私立學校調整學術研究加給情形-以「校」統計 | 2 | 11410 人事室獨立平面檔 raw：113 下／114 上各 100 列，200 原列→200 筆；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列逐欄零差，正式 schema／期間及 100 個現行校鍵唯讀核對。既存 Y 同值重匯、部分補缺、三欄異值及舊鍵拒絕、來源／manifest 問題 CSV、真 SQL rollback／retry PASS。實作與證據 scoped commit `92c8b4b6f`（未推送）；正式庫零寫入。112／113 年來源、衍生 view、正式匯入與發布另案。[契約](teacher-academic-research-adjustment/contract-candidate.md)／[驗收](teacher-academic-research-adjustment/acceptance-record.json) |
 | 20 | 教18.私立學校積欠教師薪資情形-以「校」統計 | 1 | 11410 人事室獨立平面檔 raw：100 原列→100 筆；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列逐欄零差，同值重匯保留既存 Y、50 筆補列、五業務欄異值與 1036 舊鍵衝突整批拒絕、真 SQL rollback／retry PASS。問題 `.xlsx` 實讀與原件核對；實作與證據 scoped commit `4c27444cf`（未推送）；正式 schema／100 校參照僅 SELECT、正式庫零寫入。112／113、衍生 view、正式匯入與發布另案。[契約](teacher-private-university-back-pay/contract-candidate.md)／[驗收](teacher-private-university-back-pay/gate4-isolated-acceptance.md)／[交接](teacher-private-university-back-pay/handoff.md) |
 | 21 | 教19.專任教師基本授課時數-以「校」統計 | 4 | 11410 技職司原始教19＋教育部第二次工作表2 raw：113 下／114 上，296 原列→1,184 四職級列；原件／Python 平面／CLI JSON／本機隔離 SQL 逐列逐欄 0 差，正式既存 1,176 列保留，`1148`／`1R04` 各新增四列、`0007` 舊鍵八列同值保留；重匯、完整群組補缺、異值／缺職級／雙鍵拒絕、真 SQL rollback／retry PASS。正式 schema／參照僅 SELECT、正式庫 0 寫入；實作與證據 scoped commit `d5a4605ff`（未推送）。112／113 年來源、11410 其他版本、衍生 view、正式匯入及發布另案；Gate4 計數覆寫史見驗收紀錄。[契約](teacher-basic-teach-hours/contract-candidate.md)／[隔離驗收](teacher-basic-teach-hours/gate4-isolated-replay-record.md)／[交接](teacher-basic-teach-hours/handoff.md) |
-| 22 | 教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計 | 4 | 待契約／來源版本核定 |
-| 23 | 教20-2.專任教師實際授課時數大於規定職級之基本授課時數情形-以「校」統計 | 1（與教20-1 同本原件） | 依使用者決策跳過獨立匯入：共用教20-1 raw，校級 view 彙總；11210 原件 520 鍵四原因對同本系所聚合及正式 view 唯讀結果均零差，19 列／3 校名稱差異已記錄。衍生 view 完整驗收未做，教20-1 Gate 4 未完成不算本表完成。[共源決策](teacher-school-actual-more-than-basic-hours/shared-source-decision.md)／[唯讀證據](teacher-school-actual-more-than-basic-hours/gate1-readonly-evidence.json) |
+| 22 | 教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計 | 4 | **114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING**：兩核定11410來源25,953原列、四助教完整排除、56,804 raw；原件→共用Python→CLI JSON／Unicode隔離SQL逐值通過。既存56,792全欄保全＋72新增，第二輪0新增；舊鍵／異值／部分／雙鍵拒絕、真SQL rollback/retry通過。正式僅SELECT，正式varchar schema未變，完整view／正式匯入／發布另案。實作／證據本批一併提交，識別見git log。[契約](teacher-actual-more-than-basic-hours/contract-candidate.md)／[驗收](teacher-actual-more-than-basic-hours/gate4-unicode-acceptance-20261102.md)／[交接](teacher-actual-more-than-basic-hours/handoff.md) |
+| 23 | 教20-2.專任教師實際授課時數大於規定職級之基本授課時數情形-以「校」統計 | 1（與教20-1 同本原件） | 依使用者決策跳過獨立匯入：共用教20-1 raw，校級 view 彙總；11210 原件 520 鍵四原因對同本系所聚合及正式 view 唯讀結果均零差，19 列／3 校名稱差異已記錄。衍生 view 完整驗收未做；教20-1的11410 Unicode raw隔離驗收已完成，仍不能代替本表完整view驗收。[共源決策](teacher-school-actual-more-than-basic-hours/shared-source-decision.md)／[唯讀證據](teacher-school-actual-more-than-basic-hours/gate1-readonly-evidence.json) |
 | 24 | 教21-1.專任教師減授授課時數情形-以「系(所)」統計 | 4 | 待契約／來源版本核定 |
 
 ## 教1-1至教1-5的CLI實作關係

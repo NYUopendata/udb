@@ -1,0 +1,9 @@
+[
+  "/home/cys/core/projects/AssistiveDevice-Management-System/.venv/bin/python",
+  "-m",
+  "pytest",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py",
+  "-q",
+  "--assert=plain",
+  "--junitxml=/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/exclusion-green-20261102/results.xml"
+]

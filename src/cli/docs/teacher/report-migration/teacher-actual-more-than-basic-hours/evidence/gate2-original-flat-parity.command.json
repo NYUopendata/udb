@@ -1,0 +1,8 @@
+[
+  "python3",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/verify_gate2_original_flat.py",
+  "--artifacts",
+  "/tmp/udb-teacher20-1-gate2",
+  "--output",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate2-original-flat-parity.json"
+]

@@ -1,0 +1,25 @@
+{
+  "mode": "formal HEIP_114_PRODUCTION SELECT only; no isolated database created",
+  "targetColumns": 14,
+  "targetColumnMetadataSha256": "49ac95c263d3394c93d7dfac66c569d97930ace5aabd85044719fea81682d987",
+  "targetIndexMetadataSha256": "904796a5cf945789f2120309fd8765c3e1fd1df4f4c1a2133ae4138006d95b94",
+  "targetUniqueColumns": [
+    "serial_number",
+    "period_key",
+    "data_source",
+    "university_key",
+    "isced_id",
+    "department_name",
+    "class",
+    "reasons"
+  ],
+  "periodRows": 2,
+  "periodSha256": "2e9d97f10d86cd247200e193e3d6201c1e3096e3be68c25a47795713aa4eb8b8",
+  "schoolReferenceRows": 147,
+  "schoolReferenceSha256": "74ecc064fbd62507bb4619964516f6a654bcc035032ea0b6a9c3c2d286efd510",
+  "sourceSchoolCodes": 145,
+  "existingRows": 56792,
+  "existingSnapshotSha256": "23908b3f3b3bdd182c758303ac675c3e7b6ee568b35c3347e9e2e9c306ecde27",
+  "activeY": 56792,
+  "isOldY": 408
+}

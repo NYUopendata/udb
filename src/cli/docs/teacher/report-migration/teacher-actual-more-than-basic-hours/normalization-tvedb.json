@@ -1,0 +1,36 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-actual-more-than-basic-hours-114-tvedb",
+      "fileNamePattern": "^\\(1階\\)教19~教21\\(技職悅音\\)-回填\\.xlsx$",
+      "sheetName": "教20-1",
+      "target": {
+        "titleZh": "教20-1 專任教師實際授課時數大於基本時數 raw",
+        "legacyForm": "FrmRegularTeacherTeachingHoursGreaterThanRules",
+        "table": "sird_regular_teacher_teaching_hours_greater_then_rules",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-actual-more-than-basic-hours-114-tvedb",
+        "reportName": "teacher-actual-more-than-basic-hours-raw"
+      },
+      "sourceHeaders": [
+        ["學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "系所代碼", "系所名稱", "教師聘書職級",
+         "實際授課時數大於規定職級基本授課時數之人次", "實際授課時數大於規定職級基本授課時數之人次",
+         "實際授課時數大於規定職級基本授課時數之人次", "實際授課時數大於規定職級基本授課時數之人次"],
+        ["學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "系所代碼", "系所名稱", "教師聘書職級",
+         "因課程修讀學生人數較多", "因帶領學生校外實習或課程安排", "因帶領學生畢業專題或論文指導", "其他"]
+      ],
+      "headers": ["學年度", "學期", "設立別", "學校類別", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "聘書職級",
+                  "因課程修讀學生人數較多", "因帶領學生校外實習或課程安排", "因帶領學生畢業專題或論文指導", "其他"],
+      "stopBefore": ["統計說明", "備註", "資料來源"],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      "dataRowPolicy": {
+        "allowedTransforms": ["skipLeadingSourceRows"],
+        "skipLeadingRows": 4,
+        "range": "physical_rows_8_through_5463; rows_4_through_7_are_template_examples"
+      }
+    }
+  ]
+}

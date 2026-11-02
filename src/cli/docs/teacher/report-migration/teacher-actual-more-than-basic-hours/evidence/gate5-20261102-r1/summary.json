@@ -1,0 +1,128 @@
+{
+  "buildExit": 0,
+  "dotnetExit": 0,
+  "pythonExit": 0,
+  "dotnetTrx": [
+    {
+      "file": "evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_55_net10.0.trx",
+      "counters": {
+        "total": "66",
+        "executed": "64",
+        "passed": "64",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "bfc57c80c01fcaf3fbd1b68dfd4f00be5992fe94b4f40e70d81fcd3210ae807b"
+    },
+    {
+      "file": "evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_55_net10.0[1].trx",
+      "counters": {
+        "total": "205",
+        "executed": "205",
+        "passed": "205",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "6cd9cb1b27b5581713fc9675f4d46b79ac958a8cf331a56beba5888760c05ab4"
+    },
+    {
+      "file": "evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_55_net10.0[2].trx",
+      "counters": {
+        "total": "37",
+        "executed": "37",
+        "passed": "37",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "3836a7f15b991f2ace78cb317078d080466aced647f50bff47000c10b7849d9b"
+    },
+    {
+      "file": "evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_56_net10.0.trx",
+      "counters": {
+        "total": "1879",
+        "executed": "1879",
+        "passed": "1879",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "e58707fd09727b1efd51ea14c59f5171ca452d5a9fe36761c3f932b06adac685"
+    },
+    {
+      "file": "evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_58_net10.0.trx",
+      "counters": {
+        "total": "9",
+        "executed": "9",
+        "passed": "9",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "f7a3fab4e6642ddf89602d6ac418ebce8bc74949fdfed177bdaecc36f2a0a940"
+    }
+  ],
+  "python": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "3",
+    "time": "4.196",
+    "timestamp": "2026-11-02T16:41:03.094124",
+    "hostname": "cys-dell"
+  },
+  "pythonJUnitSha256": "2e8c73a10cd3a3742a00f41a25a6c39add59187e832b99857fa7ab48fe591b8a"
+}

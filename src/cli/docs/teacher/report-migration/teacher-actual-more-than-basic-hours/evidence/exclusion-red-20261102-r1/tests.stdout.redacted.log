@@ -1,0 +1,3 @@
+REDACTED COPY; original full pytest stdout retained locally with SHA receipt.
+2 failed, 0 errors, 0 skips: tvedb and moe successful public CLI JSON lack excludedRows.
+Source response representations removed; assertions and expected behavior unchanged.

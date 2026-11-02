@@ -1,0 +1,22 @@
+{
+  "mode": "formal SELECT only; isolated container master SELECT only; no database writes",
+  "formal_target": "dbo.sird_regular_teacher_teaching_hours_greater_then_rules",
+  "formal_column": {
+    "type_name": "varchar",
+    "max_length": 150,
+    "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+  },
+  "source_rows": [
+    4362,
+    4363
+  ],
+  "source_rank_count": 2,
+  "source_reason_candidates": 8,
+  "formal_existing_reason_rows": 8,
+  "source_character": "U+F9BE",
+  "formal_character": "U+6599",
+  "source_varchar_bytes_hex": "AEC6",
+  "formal_varchar_bytes_hex": "AEC6",
+  "same_varchar_bytes": true,
+  "effect": "source glyph converts to the same varchar bytes as formal glyph under the target collation; eight inserts collide with the existing unique business key"
+}

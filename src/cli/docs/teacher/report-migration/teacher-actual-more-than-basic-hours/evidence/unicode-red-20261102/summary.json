@@ -1,0 +1,132 @@
+{
+  "phase": "red",
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursWriteStages.cs": "16fc1d69a0a33028dd38ef45d0a7f01165d5e89339850ffb30de8df5dc58fd39",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs": "075376920f6213fb2b76d4d09df5e4b3e3d006235010b7baef346f9ef9f47842"
+  },
+  "sourceUnchanged": true,
+  "buildExit": 0,
+  "discoveryExit": 0,
+  "testExit": 1,
+  "counters": {
+    "total": "20",
+    "executed": "20",
+    "passed": "5",
+    "failed": "15",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "tests": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: \"資料系\", expectedWritten: 4)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 300, collation: \"Latin1_General_100_BIN2\", expected: False)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: False\nActual:   True"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"varchar\", length: 150, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: False)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: False\nActual:   True"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 150, accepted: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 151, accepted: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 302, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: False)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: False\nActual:   True"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 200, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: True)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: \"資料系\", expectedWritten: 0)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: True)",
+      "outcome": "Failed",
+      "message": "NSubstitute.Exceptions.CallSequenceNotFoundException : \nExpected to receive these calls in order:\n\n    ReadDepartmentStorage(Substitute.IAccountingDbContext|023f4bb9)\n    ValidateReferences(Substitute.IAccountingDbContext|023f4bb9, any IReadOnlyList<TeacherActualMoreThanBasicHoursProcessGroup>)\n    ReadExisting(Substitute.IAccountingDbContext|023f4bb9, any IReadOnlyList<TeacherActualMoreThanBasicHoursTargetRow>)\n\nActually received matching calls in this order:\n\n    ValidateReferences(Substitute.IAccountingDbContext|023f4bb9, <>z__ReadOnlySingleElementList<TeacherActualMoreThanBasicHoursProcessGroup>)\n    ReadExisting(Substitute.IAccountingDbContext|023f4bb9, TeacherActualMoreThanBasicHoursTargetRow[])\n\n*** Note: calls to property getters are not considered part of the query. ***"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: False)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"varchar\", length: 150, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: False)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"varchar\", length: 150, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: True)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 300, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 300, collation: \"Latin1_General_100_BIN2\", alreadyExists: False)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: True)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: False)",
+      "outcome": "Failed",
+      "message": "NSubstitute.Exceptions.CallSequenceNotFoundException : \nExpected to receive these calls in order:\n\n    ReadDepartmentStorage(Substitute.IAccountingDbContext|02d26c25)\n    ValidateReferences(Substitute.IAccountingDbContext|02d26c25, any IReadOnlyList<TeacherActualMoreThanBasicHoursProcessGroup>)\n    ReadExisting(Substitute.IAccountingDbContext|02d26c25, any IReadOnlyList<TeacherActualMoreThanBasicHoursTargetRow>)\n\nActually received matching calls in this order:\n\n    ValidateReferences(Substitute.IAccountingDbContext|02d26c25, <>z__ReadOnlySingleElementList<TeacherActualMoreThanBasicHoursProcessGroup>)\n    ReadExisting(Substitute.IAccountingDbContext|02d26c25, TeacherActualMoreThanBasicHoursTargetRow[])\n\n*** Note: calls to property getters are not considered part of the query. ***"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: null, length: 0, collation: null, expected: False)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: False\nActual:   True"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 200, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: False)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: False\nActual:   True"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 300, collation: \"Latin1_General_100_BIN2\", alreadyExists: True)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 200, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: False)",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    }
+  ],
+  "trxSha256": "b2c8cdec70b6317af4c9b97e578743998f166eacbf4e02369a91174e9d8b08be"
+}

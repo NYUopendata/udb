@@ -2206,10 +2206,10 @@
       "category": "教職類",
       "title_zh": "教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計",
       "identity_status": "provisional",
-      "note": "依類別及名稱建立盤點身分，尚未完成跨年度業務定義審定",
-      "status": "INVENTORY_PENDING_CONTRACT",
-      "implementation_status": "NO_CONFIRMED_DOTNET_CLI",
-      "acceptance_status": "NOT_RUN",
+      "note": "11410兩核定來源Unicode raw隔離驗收完成；跨年度身分仍provisional，正式schema/view/發布另案",
+      "status": "114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING",
+      "implementation_status": "CLI_DONE_114_UNICODE_RAW",
+      "acceptance_status": "ORIGINAL_FLAT_JSON_UNICODE_SQL_PASS_FORMAL_SCHEMA_PENDING",
       "profiles": [
         "profile-e47fbaa4e53aae43",
         "profile-9ac7fa81a48be115",
@@ -2363,7 +2363,45 @@
           "sheet": "教11(下上)",
           "flags": ""
         }
-      ]
+      ],
+      "preprocessing_status": "TWO_SOURCE_JSON_MAPPING_SHARED_PYTHON_FLAT_PASS",
+      "contract_ref": "teacher-actual-more-than-basic-hours/contract-candidate.md",
+      "acceptance_ref": "teacher-actual-more-than-basic-hours/gate4-unicode-acceptance-20261102.md",
+      "handoff_ref": "teacher-actual-more-than-basic-hours/handoff.md",
+      "commit_reference": "本批實作與證據一併提交；識別見本檔git log與最終回報",
+      "approved_scope": {
+        "source_batch": "11410",
+        "periods": [
+          "113下／2",
+          "114上／1"
+        ],
+        "target": "dbo.sird_regular_teacher_teaching_hours_greater_then_rules raw",
+        "sources": [
+          {
+            "data_source": "TVEDB",
+            "path": "11410/資訊公開/教育部/技職司/原始資料/(1階)教19~教21(技職悅音)-回填.xlsx",
+            "sheet": "教20-1",
+            "physical_rows": 5456,
+            "source_sha256": "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd4fb90d9e23b1ec"
+          },
+          {
+            "data_source": "MOE",
+            "path": "11410/資訊公開/教育部/第二次/教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計.xlsx",
+            "sheet": "工作表3",
+            "physical_rows": 20497,
+            "source_sha256": "5517c7a6696078f843f024e55e5b5916a2f24bc3b358ac73b2d509094d5b81e5"
+          }
+        ],
+        "physical_rows": 25953,
+        "excluded_assistant_rows": 4,
+        "candidate_raw_rows": 56804,
+        "formal_existing_rows_readonly": 56792,
+        "isolated_new_rows": 72,
+        "isolated_final_rows": 56864,
+        "formal_writes": 0,
+        "environment": "Formal SELECT-only frozen schema/reference/existing snapshot; local department_name nvarchar(150), same collation; original formal varchar intentionally rejected",
+        "limits": "112/113及其他114版本、正式Unicode DDL/匯入/發布、教20-1及教20-2完整view未驗；只驗raw ACTIVE/字形影響投影。既存舊字8列不改，原字8列新增；SYS_SEQ未使用。"
+      }
     },
     {
       "order": 23,
@@ -2387,7 +2425,9 @@
           "sheet": "資訊公開-教20-2",
           "flags": ""
         }
-      ]
+      ],
+      "shared_raw_acceptance_ref": "teacher-actual-more-than-basic-hours/gate4-unicode-acceptance-20261102.md",
+      "shared_raw_scope": "11410 教20-1 Unicode raw隔離PASS；不替代11210衍生來源或校級view完整驗收"
     },
     {
       "order": 24,
@@ -4220,7 +4260,7 @@
     "Report identity and source binding remain provisional",
     "Example version is not automatically final",
     "First-six-row hash is observation, not approved header mapping",
-    "No runtime or database acceptance performed"
+    "Initial inventory preview had no runtime/database acceptance; current per-report acceptance_status and evidence references take precedence"
   ],
   "legacy_form_observations": [
     {

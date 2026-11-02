@@ -1,0 +1,25 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Release/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.FunctionalTests/bin/Release/net10.0/IPWeb.AccountingImport.FunctionalTests.dll (.NETCoreApp,Version=v10.0)
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/bin/Release/net10.0/IPWeb.AccountingImport.ArchitectureTests.dll (.NETCoreApp,Version=v10.0)
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll (.NETCoreApp,Version=v10.0)
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.IntegrationTests/bin/Release/net10.0/IPWeb.AccountingImport.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_55_net10.0.trx
+
+Passed!  - Failed:     0, Passed:    64, Skipped:     2, Total:    66, Duration: 663 ms - IPWeb.AccountingImport.IntegrationTests.dll (net10.0)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_55_net10.0[1].trx
+
+Passed!  - Failed:     0, Passed:   205, Skipped:     0, Total:   205, Duration: 1 s - IPWeb.AccountingImport.FunctionalTests.dll (net10.0)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_56_net10.0.trx
+
+Passed!  - Failed:     0, Passed:  1879, Skipped:     0, Total:  1879, Duration: 1 s - IPWeb.AccountingImport.UnitTests.dll (net10.0)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_58_net10.0.trx
+
+Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 2 s - IPWeb.AccountingImport.AnalyzerTests.dll (net10.0)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/trx/_cys-dell_2026-11-02_16_40_55_net10.0[2].trx
+
+Passed!  - Failed:     0, Passed:    37, Skipped:     0, Total:    37, Duration: 6 s - IPWeb.AccountingImport.ArchitectureTests.dll (net10.0)

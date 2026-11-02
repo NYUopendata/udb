@@ -1,0 +1,10 @@
+[
+  "dotnet",
+  "test",
+  "/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-build",
+  "--list-tests",
+  "--filter",
+  "FullyQualifiedName~TeacherActualMoreThanBasicHoursContractTests",
+  "-v:q"
+]

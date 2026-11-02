@@ -1,0 +1,432 @@
+{
+  "schema": "teacher20-1.unicode-negative-acceptance.v1",
+  "formalWrites": 0,
+  "cases": [
+    {
+      "setup": {
+        "scenario": "PARTIAL",
+        "affectedSourceRows": [
+          8
+        ],
+        "source": "tvedb",
+        "existingIdsSha256": "73aa7942489d8cccd9ac960e7e3bcdf19582c6eaec367f4cc8b5a77be70c77d1",
+        "caseSetupOnly": true
+      },
+      "receipt": {
+        "phase": "partial-reject",
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER20U_PARTIAL_20261102",
+        "target": "mssql",
+        "processExit": 2,
+        "stdoutSha256": "568790347af7b5525b20ae4d27f292d19fd73f8c2e828babc28c5230b73d863b",
+        "issueCsvSha256": "ec455ea2a9c9bc5510340ad713bfdda3088cdd32bbb3774affc1df10b2f4afb5",
+        "before": {
+          "database": "IPWEB_TEACHER20U_PARTIAL_20261102",
+          "rows": 56791,
+          "dataSha256": "eae5742a8b6462a1c0863b9dfae8138b5bddbe21a84b0c597e5617ef99ed5d22",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_PARTIAL_20261102",
+          "rows": 56791,
+          "dataSha256": "eae5742a8b6462a1c0863b9dfae8138b5bddbe21a84b0c597e5617ef99ed5d22",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": null,
+        "success": false,
+        "message": "教20-1驗證失敗，共 1 個問題：原列 8 count：既存四原因不完整、異值或校碼舊鍵歧義"
+      },
+      "issues": {
+        "issues": 1,
+        "fullOriginalCellsVerified": true,
+        "technicalFailure": false,
+        "issueCsvSha256": "ec455ea2a9c9bc5510340ad713bfdda3088cdd32bbb3774affc1df10b2f4afb5"
+      }
+    },
+    {
+      "setup": {
+        "scenario": "DIFF",
+        "affectedSourceRows": [
+          8
+        ],
+        "source": "tvedb",
+        "existingIdsSha256": "73aa7942489d8cccd9ac960e7e3bcdf19582c6eaec367f4cc8b5a77be70c77d1",
+        "caseSetupOnly": true
+      },
+      "receipt": {
+        "phase": "diff-reject",
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER20U_DIFF_20261102",
+        "target": "mssql",
+        "processExit": 2,
+        "stdoutSha256": "fb8f0096823d508aeef754dfe77bda942570aa79b68bce5fcb3f86eaa0672cf6",
+        "issueCsvSha256": "ec455ea2a9c9bc5510340ad713bfdda3088cdd32bbb3774affc1df10b2f4afb5",
+        "before": {
+          "database": "IPWEB_TEACHER20U_DIFF_20261102",
+          "rows": 56792,
+          "dataSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_DIFF_20261102",
+          "rows": 56792,
+          "dataSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": null,
+        "success": false,
+        "message": "教20-1驗證失敗，共 1 個問題：原列 8 count：既存四原因不完整、異值或校碼舊鍵歧義"
+      },
+      "issues": {
+        "issues": 1,
+        "fullOriginalCellsVerified": true,
+        "technicalFailure": false,
+        "issueCsvSha256": "ec455ea2a9c9bc5510340ad713bfdda3088cdd32bbb3774affc1df10b2f4afb5"
+      }
+    },
+    {
+      "setup": {
+        "scenario": "OLDKEY",
+        "affectedSourceRows": [
+          1507
+        ],
+        "source": "moe",
+        "existingIdsSha256": "3a218432a76ebe6b3dc76b007fed05557ffec6330dd24a8a084c01ad42685a4b",
+        "caseSetupOnly": true
+      },
+      "receipt": {
+        "phase": "oldkey-reject",
+        "source": "moe",
+        "database": "IPWEB_TEACHER20U_OLDKEY_20261102",
+        "target": "mssql",
+        "processExit": 2,
+        "stdoutSha256": "3d2df15aab725e37e2bb765c821f0420cc0472ef5750b5f5ccafd366cd0a0142",
+        "issueCsvSha256": "c1756aa402e447416f13e6a9bbb6325e4161c93c36dba6319dd6f204149aefd9",
+        "before": {
+          "database": "IPWEB_TEACHER20U_OLDKEY_20261102",
+          "rows": 56792,
+          "dataSha256": "e091b30a2a54fd482f56063bd7a84848068d1f42fc7935b34386801e5f24837f",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_OLDKEY_20261102",
+          "rows": 56792,
+          "dataSha256": "e091b30a2a54fd482f56063bd7a84848068d1f42fc7935b34386801e5f24837f",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": null,
+        "success": false,
+        "message": "教20-1驗證失敗，共 1 個問題：原列 1507 count：既存四原因不完整、異值或校碼舊鍵歧義"
+      },
+      "issues": {
+        "issues": 1,
+        "fullOriginalCellsVerified": true,
+        "technicalFailure": false,
+        "issueCsvSha256": "c1756aa402e447416f13e6a9bbb6325e4161c93c36dba6319dd6f204149aefd9"
+      }
+    },
+    {
+      "setup": {
+        "scenario": "DOUBLEKEY",
+        "affectedSourceRows": [
+          1507
+        ],
+        "source": "moe",
+        "existingIdsSha256": "3a218432a76ebe6b3dc76b007fed05557ffec6330dd24a8a084c01ad42685a4b",
+        "caseSetupOnly": true
+      },
+      "receipt": {
+        "phase": "doublekey-reject",
+        "source": "moe",
+        "database": "IPWEB_TEACHER20U_DOUBLEKEY_20261102",
+        "target": "mssql",
+        "processExit": 2,
+        "stdoutSha256": "0536beee1c92eb93d3cfe56050e7c3d050997d0f77f5d193e6185d8fb562775c",
+        "issueCsvSha256": "c1756aa402e447416f13e6a9bbb6325e4161c93c36dba6319dd6f204149aefd9",
+        "before": {
+          "database": "IPWEB_TEACHER20U_DOUBLEKEY_20261102",
+          "rows": 56796,
+          "dataSha256": "aab283a36a1ae55e7ac2c6e10a895b52b8668a9d0b92ab8a775c39e815e600a6",
+          "identityCurrent": "545872",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_DOUBLEKEY_20261102",
+          "rows": 56796,
+          "dataSha256": "aab283a36a1ae55e7ac2c6e10a895b52b8668a9d0b92ab8a775c39e815e600a6",
+          "identityCurrent": "545872",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": null,
+        "success": false,
+        "message": "教20-1驗證失敗，共 1 個問題：原列 1507 count：既存四原因不完整、異值或校碼舊鍵歧義"
+      },
+      "issues": {
+        "issues": 1,
+        "fullOriginalCellsVerified": true,
+        "technicalFailure": false,
+        "issueCsvSha256": "c1756aa402e447416f13e6a9bbb6325e4161c93c36dba6319dd6f204149aefd9"
+      }
+    },
+    {
+      "case": "varchar-schema-reject",
+      "receipt": {
+        "phase": "varchar-reject",
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER20U_VARCHAR_20261102",
+        "target": "mssql",
+        "processExit": 2,
+        "stdoutSha256": "df8de593075680aa2bdf602ecc548642d02ddbd7a0a1b933b462c01354b3485a",
+        "issueCsvSha256": "56ee72333588cd924e1a7ec4271f1011e192bfd4d8c5d7f281d48dd913621940",
+        "before": {
+          "database": "IPWEB_TEACHER20U_VARCHAR_20261102",
+          "rows": 0,
+          "dataSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "identityCurrent": "1",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_VARCHAR_20261102",
+          "rows": 0,
+          "dataSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "identityCurrent": "1",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": null,
+        "success": false,
+        "message": "教20-1系名須為 nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS，才能保留來源原字；未執行資料寫入。"
+      },
+      "issues": {
+        "issues": 1,
+        "fullOriginalCellsVerified": false,
+        "technicalFailure": true,
+        "issueCsvSha256": "56ee72333588cd924e1a7ec4271f1011e192bfd4d8c5d7f281d48dd913621940"
+      }
+    },
+    {
+      "case": "real-late-bulk-CHECK",
+      "threshold": 545871,
+      "receipt": {
+        "phase": "fault-bulk-reject",
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER20U_FAULT_20261102",
+        "target": "mssql",
+        "processExit": 2,
+        "stdoutSha256": "7f00633abdbf9b954f119e3c444faadce9eadc1f9c2f3e46657b1e3edb642fea",
+        "issueCsvSha256": "df2578aab98c856973abe3bc38dd72dbe85884dbc814a2a47c54ee9b51ce70d1",
+        "before": {
+          "database": "IPWEB_TEACHER20U_FAULT_20261102",
+          "rows": 56792,
+          "dataSha256": "23908b3f3b3bdd182c758303ac675c3e7b6ee568b35c3347e9e2e9c306ecde27",
+          "identityCurrent": "545868",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_FAULT_20261102",
+          "rows": 56792,
+          "dataSha256": "23908b3f3b3bdd182c758303ac675c3e7b6ee568b35c3347e9e2e9c306ecde27",
+          "identityCurrent": "545872",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": null,
+        "success": false,
+        "message": "The INSERT statement conflicted with the CHECK constraint \"CK_T20U_LATE\". The conflict occurred in database \"IPWEB_TEACHER20U_FAULT_20261102\", table \"dbo.sird_regular_teacher_teaching_hours_greater_then_rules\", column 'rpt_seq'.\nThe statement has been terminated."
+      },
+      "issues": {
+        "issues": 1,
+        "fullOriginalCellsVerified": false,
+        "technicalFailure": true,
+        "issueCsvSha256": "df2578aab98c856973abe3bc38dd72dbe85884dbc814a2a47c54ee9b51ce70d1"
+      },
+      "bulkAttemptEvidence": "SQL CHECK name in real DbException plus identity allocation advanced; full raw/reference hashes unchanged"
+    },
+    {
+      "case": "same-db-retry-with-identity-gaps",
+      "receipt": {
+        "phase": "fault-same-db-retry",
+        "source": "tvedb",
+        "database": "IPWEB_TEACHER20U_FAULT_20261102",
+        "target": "mssql",
+        "processExit": 0,
+        "stdoutSha256": "618a4f4957856b9993bdf8ef19dbda2024e73264d707dcf4b7d34506c649f6ae",
+        "issueCsvSha256": "717aca0b2bed90f29574fafff152f86a5b79dcfb9329ac9e873fc1f4e4385d5c",
+        "before": {
+          "database": "IPWEB_TEACHER20U_FAULT_20261102",
+          "rows": 56792,
+          "dataSha256": "23908b3f3b3bdd182c758303ac675c3e7b6ee568b35c3347e9e2e9c306ecde27",
+          "identityCurrent": "545872",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "after": {
+          "database": "IPWEB_TEACHER20U_FAULT_20261102",
+          "rows": 56812,
+          "dataSha256": "486191e10cc4c2360be0dcd99de0773160fa5645b5e74d3f77a68578f3ab5298",
+          "identityCurrent": "545892",
+          "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+          "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+        },
+        "totals": {
+          "original": 5456,
+          "excluded": 4,
+          "groups": 5452,
+          "expanded": 21808,
+          "written": 20,
+          "ignored": 21788,
+          "rejected": 0
+        },
+        "success": true,
+        "message": null
+      },
+      "sql": {
+        "database": "FAULT",
+        "sourceTargetsCompared": 21808,
+        "rows": 56812,
+        "allHistoricalRowsPreserved": 56792,
+        "newActiveN": 20,
+        "sourceGlyphRows": 8,
+        "specialSourceRows": {
+          "1148": 12
+        },
+        "dataSha256": "6b64126ec806ea67364be7cf6c20ae33185640e1e3c08ad6aca1a7eab8ace2b4",
+        "sourceRawDifferentFields": 0,
+        "sysSeq": "not used by this importer"
+      },
+      "originalOracle": {
+        "source": "tvedb",
+        "phase": "fault-same-db-retry",
+        "originalRows": 5456,
+        "originalFlatCells": 70928,
+        "groups": 5452,
+        "targetFields": 239888,
+        "excludedRows": 4,
+        "lineageSha256": "4487831af4b112ad0986f847798562599fd07a3f02b3fade38e37f9eeb4ae20e",
+        "differentCells": 0,
+        "publicJsonSha256": "618a4f4957856b9993bdf8ef19dbda2024e73264d707dcf4b7d34506c649f6ae"
+      }
+    }
+  ],
+  "readProjectionCorrection": "Initial negative runner used raw-driver-v1 and final retry oracle encountered known isced_id CP950 read mismatch; original receipts retained. This continuation performs only canonical SELECT verification.",
+  "projectionBridges": [
+    {
+      "database": "IPWEB_TEACHER20U_PARTIAL_20261102",
+      "priorProjection": "raw-driver-v1",
+      "priorReceiptAfterSha256": "eae5742a8b6462a1c0863b9dfae8138b5bddbe21a84b0c597e5617ef99ed5d22",
+      "sameCurrentDataRawDriverSha256": "eae5742a8b6462a1c0863b9dfae8138b5bddbe21a84b0c597e5617ef99ed5d22",
+      "newCanonicalCheckpoint": {
+        "rowProjection": "unicode-text-v2",
+        "database": "IPWEB_TEACHER20U_PARTIAL_20261102",
+        "rows": 56791,
+        "dataSha256": "eae5742a8b6462a1c0863b9dfae8138b5bddbe21a84b0c597e5617ef99ed5d22",
+        "identityCurrent": "545868",
+        "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+        "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+      },
+      "databaseMutated": false,
+      "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+    },
+    {
+      "database": "IPWEB_TEACHER20U_DIFF_20261102",
+      "priorProjection": "raw-driver-v1",
+      "priorReceiptAfterSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+      "sameCurrentDataRawDriverSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+      "newCanonicalCheckpoint": {
+        "rowProjection": "unicode-text-v2",
+        "database": "IPWEB_TEACHER20U_DIFF_20261102",
+        "rows": 56792,
+        "dataSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+        "identityCurrent": "545868",
+        "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+        "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+      },
+      "databaseMutated": false,
+      "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+    },
+    {
+      "database": "IPWEB_TEACHER20U_OLDKEY_20261102",
+      "priorProjection": "raw-driver-v1",
+      "priorReceiptAfterSha256": "e091b30a2a54fd482f56063bd7a84848068d1f42fc7935b34386801e5f24837f",
+      "sameCurrentDataRawDriverSha256": "e091b30a2a54fd482f56063bd7a84848068d1f42fc7935b34386801e5f24837f",
+      "newCanonicalCheckpoint": {
+        "rowProjection": "unicode-text-v2",
+        "database": "IPWEB_TEACHER20U_OLDKEY_20261102",
+        "rows": 56792,
+        "dataSha256": "e091b30a2a54fd482f56063bd7a84848068d1f42fc7935b34386801e5f24837f",
+        "identityCurrent": "545868",
+        "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+        "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+      },
+      "databaseMutated": false,
+      "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+    },
+    {
+      "database": "IPWEB_TEACHER20U_DOUBLEKEY_20261102",
+      "priorProjection": "raw-driver-v1",
+      "priorReceiptAfterSha256": "aab283a36a1ae55e7ac2c6e10a895b52b8668a9d0b92ab8a775c39e815e600a6",
+      "sameCurrentDataRawDriverSha256": "aab283a36a1ae55e7ac2c6e10a895b52b8668a9d0b92ab8a775c39e815e600a6",
+      "newCanonicalCheckpoint": {
+        "rowProjection": "unicode-text-v2",
+        "database": "IPWEB_TEACHER20U_DOUBLEKEY_20261102",
+        "rows": 56796,
+        "dataSha256": "aab283a36a1ae55e7ac2c6e10a895b52b8668a9d0b92ab8a775c39e815e600a6",
+        "identityCurrent": "545872",
+        "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+        "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+      },
+      "databaseMutated": false,
+      "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+    },
+    {
+      "database": "IPWEB_TEACHER20U_VARCHAR_20261102",
+      "priorProjection": "raw-driver-v1",
+      "priorReceiptAfterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sameCurrentDataRawDriverSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "newCanonicalCheckpoint": {
+        "rowProjection": "unicode-text-v2",
+        "database": "IPWEB_TEACHER20U_VARCHAR_20261102",
+        "rows": 0,
+        "dataSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "identityCurrent": "1",
+        "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+        "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+      },
+      "databaseMutated": false,
+      "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+    },
+    {
+      "database": "IPWEB_TEACHER20U_FAULT_20261102",
+      "priorProjection": "raw-driver-v1",
+      "priorReceiptAfterSha256": "486191e10cc4c2360be0dcd99de0773160fa5645b5e74d3f77a68578f3ab5298",
+      "sameCurrentDataRawDriverSha256": "486191e10cc4c2360be0dcd99de0773160fa5645b5e74d3f77a68578f3ab5298",
+      "newCanonicalCheckpoint": {
+        "rowProjection": "unicode-text-v2",
+        "database": "IPWEB_TEACHER20U_FAULT_20261102",
+        "rows": 56812,
+        "dataSha256": "6b64126ec806ea67364be7cf6c20ae33185640e1e3c08ad6aca1a7eab8ace2b4",
+        "identityCurrent": "545892",
+        "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+        "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+      },
+      "databaseMutated": false,
+      "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+    }
+  ]
+}

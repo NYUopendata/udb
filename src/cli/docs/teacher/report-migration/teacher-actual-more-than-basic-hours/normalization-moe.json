@@ -1,0 +1,30 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-actual-more-than-basic-hours-114-moe",
+      "fileNamePattern": "^教20-1\\.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系\\(所\\)」統計\\.xlsx$",
+      "sheetName": "工作表3",
+      "target": {
+        "titleZh": "教20-1 專任教師實際授課時數大於基本時數 raw",
+        "legacyForm": "FrmRegularTeacherTeachingHoursGreaterThanRules",
+        "table": "sird_regular_teacher_teaching_hours_greater_then_rules",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-actual-more-than-basic-hours-114-moe",
+        "reportName": "teacher-actual-more-than-basic-hours-raw"
+      },
+      "sourceHeaders": [["學年度", "學期", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "聘書職級",
+                         "因課程修讀學生人數較多", "因帶領學生校外實習或課程安排", "因帶領學生畢業專題或論文指導", "其他"]],
+      "headers": ["學年度", "學期", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "聘書職級",
+                  "因課程修讀學生人數較多", "因帶領學生校外實習或課程安排", "因帶領學生畢業專題或論文指導", "其他"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "physical_rows_2_through_20498"
+      }
+    }
+  ]
+}

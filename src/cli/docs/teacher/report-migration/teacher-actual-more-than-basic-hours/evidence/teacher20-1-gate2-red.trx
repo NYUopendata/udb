@@ -1,0 +1,1133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="69d3a031-04e6-4be5-ae16-4a722226cd77" name="@cys-dell 2026-10-13 11:54:13" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-13T11:54:13.6022315+08:00" queuing="2026-10-13T11:54:13.6022316+08:00" start="2026-10-13T11:54:12.8903674+08:00" finish="2026-10-13T11:54:13.6397561+08:00" />
+  <TestSettings name="default" id="cf8051f3-7947-456c-bc4c-c20802a0378e">
+    <Deployment runDeploymentRoot="_cys-dell_2026-10-13_11_54_13" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2f145055-6e31-4bb6-8914-61a3cb970389" testId="1b2b672c-05a3-b575-61a8-997f4335de6e" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;absent&quot;, expected: &quot;inserted&quot;)" computerName="cys-dell" duration="00:00:00.0000433" startTime="2026-10-13T11:54:13.5516029+08:00" endTime="2026-10-13T11:54:13.5516451+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f145055-6e31-4bb6-8914-61a3cb970389">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "inserted"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 162
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="55e8af9e-4f8b-4b91-9adf-55c268da3b03" testId="c7d57824-30e5-1bc1-76a2-bc6151835303" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;same&quot;, expected: &quot;ignored_legacy_key&quot;)" computerName="cys-dell" duration="00:00:00.0002834" startTime="2026-10-13T11:54:13.5790727+08:00" endTime="2026-10-13T11:54:13.5791020+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55e8af9e-4f8b-4b91-9adf-55c268da3b03">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored_legacy_key"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 176
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="129f115a-a6c5-4dc4-a811-60067069edf9" testId="9d24b6cf-a61b-2285-44f0-ae4d9f28bd84" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: &quot;否&quot;)" computerName="cys-dell" duration="00:00:00.0001418" startTime="2026-10-13T11:54:13.5738676+08:00" endTime="2026-10-13T11:54:13.5739216+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="129f115a-a6c5-4dc4-a811-60067069edf9">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(String invalid) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 119
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d0f40a32-cab6-4e4c-a202-a317ec7ad610" testId="b08eb3b6-637d-be9a-10e5-98aa117d2354" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;row_count&quot;)" computerName="cys-dell" duration="00:00:00.0003540" startTime="2026-10-13T11:54:13.5812265+08:00" endTime="2026-10-13T11:54:13.5812551+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0f40a32-cab6-4e4c-a202-a317ec7ad610">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 36
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="eb900178-662b-4d3b-8ffc-09b2340d5358" testId="81ed2c73-b56b-a34e-ee88-7fa28a550d50" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_03_manifest_and_every_original_row_are_verified" computerName="cys-dell" duration="00:00:00.0002276" startTime="2026-10-13T11:54:13.5828041+08:00" endTime="2026-10-13T11:54:13.5828329+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb900178-662b-4d3b-8ffc-09b2340d5358">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_03_manifest_and_every_original_row_are_verified() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 45
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f0e3891f-b0dc-4ec3-9899-8eb638dc5000" testId="0cfdb693-b137-1bd6-11a2-7d381703785d" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: &quot;bad_config_extension&quot;)" computerName="cys-dell" duration="00:00:00.0002436" startTime="2026-10-13T11:54:13.5759223+08:00" endTime="2026-10-13T11:54:13.5759552+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0e3891f-b0dc-4ec3-9899-8eb638dc5000">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "TeacherActualMoreThanBasicHoursValidation"···</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 244
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5137aedd-022c-4e89-88e2-c76da7ed6f1a" testId="ba2bd533-6aae-94fc-5411-7658544e8b3d" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: &quot;raw_multilevel_excel&quot;)" computerName="cys-dell" duration="00:00:00.0004234" startTime="2026-10-13T11:54:13.5757152+08:00" endTime="2026-10-13T11:54:13.5757534+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5137aedd-022c-4e89-88e2-c76da7ed6f1a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "TeacherActualMoreThanBasicHoursValidation"···</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 244
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="676d3bf7-0799-4692-8046-0bdb6e9ef009" testId="fe41862f-c8b1-c21c-e1ad-3c29b5ebec74" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06_moe_duplicate_people_aggregate_yes_and_blank" computerName="cys-dell" duration="00:00:00.0088761" startTime="2026-10-13T11:54:13.5825705+08:00" endTime="2026-10-13T11:54:13.5826026+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="676d3bf7-0799-4692-8046-0bdb6e9ef009">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ
+           ↓ (pos 0)
+Expected: [1, 1, 1, 0]
+Actual:   []</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06_moe_duplicate_people_aggregate_yes_and_blank() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 77
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="18752dfd-b1b8-42ed-8825-0e6af45f16fb" testId="10350832-b89c-dde0-4526-8549fdfa181d" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;flat&quot;)" computerName="cys-dell" duration="00:00:00.0001782" startTime="2026-10-13T11:54:13.5784044+08:00" endTime="2026-10-13T11:54:13.5784352+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18752dfd-b1b8-42ed-8825-0e6af45f16fb">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 54
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3b2654ff-f250-4aaf-960d-c14dcceb65a7" testId="7cc3c050-7f0d-e9c1-16f6-b5880580dae1" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;partial&quot;, expected: &quot;rejected&quot;)" computerName="cys-dell" duration="00:00:00.0000201" startTime="2026-10-13T11:54:13.5803170+08:00" endTime="2026-10-13T11:54:13.5803464+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b2654ff-f250-4aaf-960d-c14dcceb65a7">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 176
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="319fd8ad-a8e4-438a-8ec9-b165a6c5a8d1" testId="9596f46f-364f-a371-0880-04c168815fc9" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_05_tech_preaggregated_row_yields_four_integer_reasons" computerName="cys-dell" duration="00:00:00.0004137" startTime="2026-10-13T11:54:13.5832433+08:00" endTime="2026-10-13T11:54:13.5832793+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="319fd8ad-a8e4-438a-8ec9-b165a6c5a8d1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ
+           ↓ (pos 0)
+Expected: [1, 2, 3, 4]
+Actual:   []</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_05_tech_preaggregated_row_yields_four_integer_reasons() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 66
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="21c223dc-8cc1-4e11-b795-676e9485bb22" testId="6ed58f9b-4c9c-de71-5366-29ee2d4b5307" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;partial&quot;, expected: &quot;rejected&quot;)" computerName="cys-dell" duration="00:00:00.0004619" startTime="2026-10-13T11:54:13.5509623+08:00" endTime="2026-10-13T11:54:13.5510172+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21c223dc-8cc1-4e11-b795-676e9485bb22">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 162
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b7a5fdd0-b772-460e-b3ad-50924500ce67" testId="d903d3a0-723e-6fdf-6288-84ab905c1ffb" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;&quot;)" computerName="cys-dell" duration="00:00:00.0001455" startTime="2026-10-13T11:54:13.5529059+08:00" endTime="2026-10-13T11:54:13.5529354+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7a5fdd0-b772-460e-b3ad-50924500ce67">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 108
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d201b80e-2e2d-463d-abdf-a4e1f32a7d0e" testId="ce273ec8-cc0e-c491-a055-dcc4a0a648cb" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;sheet&quot;)" computerName="cys-dell" duration="00:00:00.0001396" startTime="2026-10-13T11:54:13.5814160+08:00" endTime="2026-10-13T11:54:13.5814473+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d201b80e-2e2d-463d-abdf-a4e1f32a7d0e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 36
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="54b03e1d-d085-4cb3-a23e-af172821c56e" testId="fd0d0c43-498b-630e-955c-924cc9c3edbf" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_13_issue_csv_retains_original_cells_and_neutralizes_formula" computerName="cys-dell" duration="00:00:00.0002764" startTime="2026-10-13T11:54:13.5810069+08:00" endTime="2026-10-13T11:54:13.5810410+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54b03e1d-d085-4cb3-a23e-af172821c56e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "77"</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_13_issue_csv_retains_original_cells_and_neutralizes_formula() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 186
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c99b3401-58e0-4033-9e13-171fbbde88d0" testId="6cae6ef7-bc5d-67bc-4378-6035ccecd53b" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;different&quot;, expected: &quot;rejected&quot;)" computerName="cys-dell" duration="00:00:00.0000280" startTime="2026-10-13T11:54:13.5800969+08:00" endTime="2026-10-13T11:54:13.5801303+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c99b3401-58e0-4033-9e13-171fbbde88d0">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 176
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="51669b0c-f9a7-4858-a82a-c4e09231e01a" testId="b636dd51-f9ba-a8e4-a3eb-dfe0d775683d" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;2147483648&quot;)" computerName="cys-dell" duration="00:00:00.0020274" startTime="2026-10-13T11:54:13.5526395+08:00" endTime="2026-10-13T11:54:13.5526736+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51669b0c-f9a7-4858-a82a-c4e09231e01a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 108
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="11998951-9917-4d79-a398-ab5ea8a6d236" testId="ac122963-cab1-f57d-0d31-9d3205e1f8e3" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;113&quot;, semester: &quot;下&quot;, periodKey: &quot;&quot;, universityKey: &quot;KEY1148&quot;)" computerName="cys-dell" duration="00:00:00.0000284" startTime="2026-10-13T11:54:13.5777771+08:00" endTime="2026-10-13T11:54:13.5778098+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11998951-9917-4d79-a398-ab5ea8a6d236">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 142
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="768f0e8d-1caf-401e-9475-667657c54876" testId="c8d85e85-92f3-ae32-35e1-67c68157bce1" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10_tech_duplicate_group_rejects" computerName="cys-dell" duration="00:00:00.0003796" startTime="2026-10-13T11:54:13.5748193+08:00" endTime="2026-10-13T11:54:13.5748595+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="768f0e8d-1caf-401e-9475-667657c54876">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10_tech_duplicate_group_rejects() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 126
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bfecb377-9a16-4e6b-a449-873cffa1c6c8" testId="55599d6c-5463-7307-8796-f67322e21d5c" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;report&quot;)" computerName="cys-dell" duration="00:00:00.0006788" startTime="2026-10-13T11:54:13.5782065+08:00" endTime="2026-10-13T11:54:13.5782375+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bfecb377-9a16-4e6b-a449-873cffa1c6c8">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 54
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1da0d7c2-1050-4b65-bdaf-1b4d17a413e2" testId="3443f855-544e-3ce1-bfd1-5dd1f6dc2c9a" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(source: &quot;MOE&quot;, sha: &quot;5517c7a6696078f843f024e55e5b5916a2f24bc3b358ac73b2&quot;···, config: &quot;teacher-actual-more-than-basic-hours-114-moe&quot;, sheet: &quot;工作表3&quot;, first: 2, count: 20497)" computerName="cys-dell" duration="00:00:00.0005113" startTime="2026-10-13T11:54:13.5750419+08:00" endTime="2026-10-13T11:54:13.5750730+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1da0d7c2-1050-4b65-bdaf-1b4d17a413e2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(String source, String sha, String config, String sheet, Int32 first, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 24
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7ac5de6b-2de3-46a3-837d-b8dd1f825e24" testId="66ded7ba-f17d-03dd-ab36-993294091091" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;1.5&quot;)" computerName="cys-dell" duration="00:00:00.0000160" startTime="2026-10-13T11:54:13.5533716+08:00" endTime="2026-10-13T11:54:13.5534030+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ac5de6b-2de3-46a3-837d-b8dd1f825e24">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 108
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bf3215ce-3a11-4dbd-ae37-c50a4034e25e" testId="22118ff9-1395-2397-816e-b88465fc0c10" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_15_public_import_accepts_normalized_artifact_bundle_and_invokes_importer" computerName="cys-dell" duration="00:00:00.0005413" startTime="2026-10-13T11:54:13.5807876+08:00" endTime="2026-10-13T11:54:13.5808180+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf3215ce-3a11-4dbd-ae37-c50a4034e25e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_15_public_import_accepts_normalized_artifact_bundle_and_invokes_importer() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 214
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6bf11390-7ad1-4dbf-bebd-ba484d4d15ba" testId="112aab49-ff34-54f8-318b-875378380b9f" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: &quot;missing_manifest&quot;)" computerName="cys-dell" duration="00:00:00.0037498" startTime="2026-10-13T11:54:13.5755007+08:00" endTime="2026-10-13T11:54:13.5755340+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bf11390-7ad1-4dbf-bebd-ba484d4d15ba">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "TeacherActualMoreThanBasicHoursValidation"···</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 244
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e88489fd-183b-46b4-8eec-546a99f67d30" testId="c20362c0-2729-d4b6-3a66-c0a49193df16" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06B_department_name_trims_edges_but_preserves_source_glyph" computerName="cys-dell" duration="00:00:00.0003139" startTime="2026-10-13T11:54:13.5830230+08:00" endTime="2026-10-13T11:54:13.5830542+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e88489fd-183b-46b4-8eec-546a99f67d30">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 4
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06B_department_name_trims_edges_but_preserves_source_glyph() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 86
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4b665833-5490-4fab-8100-6788ee0f24fb" testId="220c753f-95c8-4787-4c1f-7031188a55ed" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;113&quot;, semester: &quot;下&quot;, periodKey: &quot;00001F02B421&quot;, universityKey: &quot;&quot;)" computerName="cys-dell" duration="00:00:00.0004802" startTime="2026-10-13T11:54:13.5772949+08:00" endTime="2026-10-13T11:54:13.5773378+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b665833-5490-4fab-8100-6788ee0f24fb">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 142
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="23cdd8e4-64a3-43af-a413-721b935eabae" testId="799d35b9-6879-52e5-3f3f-4d5dffbea4dc" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;mapping&quot;)" computerName="cys-dell" duration="00:00:00.0000401" startTime="2026-10-13T11:54:13.5786450+08:00" endTime="2026-10-13T11:54:13.5786774+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23cdd8e4-64a3-43af-a413-721b935eabae">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 54
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8cb7a937-ed9f-4de7-903a-9e7e27d89c89" testId="ae873e12-dc86-5f9d-fc4d-45e347b81e01" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;both_keys&quot;, expected: &quot;rejected&quot;)" computerName="cys-dell" duration="00:00:00.0001811" startTime="2026-10-13T11:54:13.5798188+08:00" endTime="2026-10-13T11:54:13.5798569+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8cb7a937-ed9f-4de7-903a-9e7e27d89c89">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 176
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1bb37604-0783-470c-b6ad-d391e474921b" testId="161d5d5b-e969-9db7-c2b2-794b3d98a912" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;same&quot;, expected: &quot;ignored&quot;)" computerName="cys-dell" duration="00:00:00.0051905" startTime="2026-10-13T11:54:13.5266788+08:00" endTime="2026-10-13T11:54:13.5423560+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1bb37604-0783-470c-b6ad-d391e474921b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 162
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b292d86d-61e1-4e51-95d8-974bb1ae16b4" testId="60192fcc-c95c-ae3d-c652-fd7d4a539d02" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;lineage&quot;)" computerName="cys-dell" duration="00:00:00.0000331" startTime="2026-10-13T11:54:13.5788525+08:00" endTime="2026-10-13T11:54:13.5788834+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b292d86d-61e1-4e51-95d8-974bb1ae16b4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 54
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="43c01a80-7012-4b5c-8510-81c5204b3090" testId="0f41cbf3-dc7a-1f6b-163f-dfc853a4aa5d" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;sha&quot;)" computerName="cys-dell" duration="00:00:00.0000218" startTime="2026-10-13T11:54:13.5823190+08:00" endTime="2026-10-13T11:54:13.5823523+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43c01a80-7012-4b5c-8510-81c5204b3090">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 36
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e4ae3362-1f05-423b-b960-294bc97a3e11" testId="bef5318d-e487-e797-c7e7-8fb017c44557" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;-1&quot;)" computerName="cys-dell" duration="00:00:00.0000222" startTime="2026-10-13T11:54:13.5531400+08:00" endTime="2026-10-13T11:54:13.5531724+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4ae3362-1f05-423b-b960-294bc97a3e11">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 108
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="76b81faa-95cf-4f50-acf3-24f993cece6b" testId="418c59d2-427c-bc1b-4c2d-9f2d274ba658" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;112&quot;, semester: &quot;下&quot;, periodKey: &quot;00001F02B421&quot;, universityKey: &quot;KEY1148&quot;)" computerName="cys-dell" duration="00:00:00.0000234" startTime="2026-10-13T11:54:13.5779786+08:00" endTime="2026-10-13T11:54:13.5780090+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="76b81faa-95cf-4f50-acf3-24f993cece6b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 142
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0352ce51-4c6b-4288-852f-cfd07d8bcda3" testId="d62e370c-0c41-006b-7214-7fc65182eb42" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_14_public_cli_help_is_reachable" computerName="cys-dell" duration="00:00:00.0004605" startTime="2026-10-13T11:54:13.5805657+08:00" endTime="2026-10-13T11:54:13.5805975+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0352ce51-4c6b-4288-852f-cfd07d8bcda3">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_14_public_cli_help_is_reachable() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 193
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4727881f-0419-4b9c-8088-1e4c54432dc2" testId="865596d2-29ad-3447-ae17-20ecbdd5ee4b" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;113&quot;, semester: &quot;上&quot;, periodKey: &quot;00001F02B421&quot;, universityKey: &quot;KEY1148&quot;)" computerName="cys-dell" duration="00:00:00.0002109" startTime="2026-10-13T11:54:13.5775352+08:00" endTime="2026-10-13T11:54:13.5775852+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4727881f-0419-4b9c-8088-1e4c54432dc2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 142
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="232335a7-699a-41cb-b068-38779c0a2292" testId="0e21fd65-5857-3996-b4a8-d337b4443733" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;header&quot;)" computerName="cys-dell" duration="00:00:00.0000277" startTime="2026-10-13T11:54:13.5816413+08:00" endTime="2026-10-13T11:54:13.5816718+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="232335a7-699a-41cb-b068-38779c0a2292">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 36
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="46fbee7c-1ea8-472d-b525-ede1b2640bae" testId="5bc5c2ec-3761-da45-18cc-4b052aff7641" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(source: &quot;TVEDB&quot;, sha: &quot;5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd&quot;···, config: &quot;teacher-actual-more-than-basic-hours-114-tvedb&quot;, sheet: &quot;教20-1&quot;, first: 8, count: 5456)" computerName="cys-dell" duration="00:00:00.0002702" startTime="2026-10-13T11:54:13.5752670+08:00" endTime="2026-10-13T11:54:13.5753020+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46fbee7c-1ea8-472d-b525-ede1b2640bae">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(String source, String sha, String config, String sheet, Int32 first, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 24
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1d9930a0-77d0-4246-8379-d8134df19d3c" testId="b967ef64-8714-2db8-6586-b9da753df578" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: &quot;1&quot;)" computerName="cys-dell" duration="00:00:00.0003374" startTime="2026-10-13T11:54:13.5536656+08:00" endTime="2026-10-13T11:54:13.5536966+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d9930a0-77d0-4246-8379-d8134df19d3c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(String invalid) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 119
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="23b4d0f5-644f-43a9-a765-ac5fcfc07710" testId="74d7e6d4-32f4-19bc-c854-2ead51ddf590" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;different&quot;, expected: &quot;rejected&quot;)" computerName="cys-dell" duration="00:00:00.0001951" startTime="2026-10-13T11:54:13.5519265+08:00" endTime="2026-10-13T11:54:13.5519574+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23b4d0f5-644f-43a9-a765-ac5fcfc07710">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 162
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4a24e45b-8a43-4455-8638-9f8691875763" testId="2209a7b5-6f65-a35d-d08c-96b36a331ef3" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: &quot; 是 &quot;)" computerName="cys-dell" duration="00:00:00.0000318" startTime="2026-10-13T11:54:13.5742880+08:00" endTime="2026-10-13T11:54:13.5743288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a24e45b-8a43-4455-8638-9f8691875763">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(String invalid) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 119
+   at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5c0aff0a-1597-49fe-b385-5663f47986dd" testId="bb174bb5-7a93-fc8c-fd2e-5cfd9a11c1ba" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_07_assistant_is_excluded_without_losing_source_row" computerName="cys-dell" duration="00:00:00.0023370" startTime="2026-10-13T11:54:13.5745795+08:00" endTime="2026-10-13T11:54:13.5746131+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c0aff0a-1597-49fe-b385-5663f47986dd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "excluded"</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_07_assistant_is_excluded_without_losing_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs:line 97
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10_tech_duplicate_group_rejects" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="c8d85e85-92f3-ae32-35e1-67c68157bce1">
+      <Execution id="768f0e8d-1caf-401e-9475-667657c54876" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_10_tech_duplicate_group_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: &quot;raw_multilevel_excel&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="ba2bd533-6aae-94fc-5411-7658544e8b3d">
+      <Execution id="5137aedd-022c-4e89-88e2-c76da7ed6f1a" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;same&quot;, expected: &quot;ignored&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="161d5d5b-e969-9db7-c2b2-794b3d98a912">
+      <Execution id="1bb37604-0783-470c-b6ad-d391e474921b" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_11_whole_four_reason_group_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;113&quot;, semester: &quot;下&quot;, periodKey: &quot;00001F02B421&quot;, universityKey: &quot;&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="220c753f-95c8-4787-4c1f-7031188a55ed">
+      <Execution id="4b665833-5490-4fab-8100-6788ee0f24fb" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_10B_unapproved_period_or_missing_reference_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;same&quot;, expected: &quot;ignored_legacy_key&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="c7d57824-30e5-1bc1-76a2-bc6151835303">
+      <Execution id="55e8af9e-4f8b-4b91-9adf-55c268da3b03" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_12_0007_old_key_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;partial&quot;, expected: &quot;rejected&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="6ed58f9b-4c9c-de71-5366-29ee2d4b5307">
+      <Execution id="21c223dc-8cc1-4e11-b795-676e9485bb22" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_11_whole_four_reason_group_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_14_public_cli_help_is_reachable" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="d62e370c-0c41-006b-7214-7fc65182eb42">
+      <Execution id="0352ce51-4c6b-4288-852f-cfd07d8bcda3" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_14_public_cli_help_is_reachable" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: &quot;bad_config_extension&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="0cfdb693-b137-1bd6-11a2-7d381703785d">
+      <Execution id="f0e3891f-b0dc-4ec3-9899-8eb638dc5000" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;2147483648&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b636dd51-f9ba-a8e4-a3eb-dfe0d775683d">
+      <Execution id="51669b0c-f9a7-4858-a82a-c4e09231e01a" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_08_tech_invalid_count_rejects_with_original_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: &quot;否&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="9d24b6cf-a61b-2285-44f0-ae4d9f28bd84">
+      <Execution id="129f115a-a6c5-4dc4-a811-60067069edf9" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_09_moe_only_yes_or_blank_is_accepted" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_13_issue_csv_retains_original_cells_and_neutralizes_formula" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="fd0d0c43-498b-630e-955c-924cc9c3edbf">
+      <Execution id="54b03e1d-d085-4cb3-a23e-af172821c56e" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_13_issue_csv_retains_original_cells_and_neutralizes_formula" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;lineage&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="60192fcc-c95c-ae3d-c652-fd7d4a539d02">
+      <Execution id="b292d86d-61e1-4e51-95d8-974bb1ae16b4" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_04_tampered_artifact_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;flat&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="10350832-b89c-dde0-4526-8549fdfa181d">
+      <Execution id="18752dfd-b1b8-42ed-8825-0e6af45f16fb" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_04_tampered_artifact_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;different&quot;, expected: &quot;rejected&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="74d7e6d4-32f4-19bc-c854-2ead51ddf590">
+      <Execution id="23b4d0f5-644f-43a9-a765-ac5fcfc07710" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_11_whole_four_reason_group_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06B_department_name_trims_edges_but_preserves_source_glyph" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="c20362c0-2729-d4b6-3a66-c0a49193df16">
+      <Execution id="e88489fd-183b-46b4-8eec-546a99f67d30" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_06B_department_name_trims_edges_but_preserves_source_glyph" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: &quot;missing_manifest&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="112aab49-ff34-54f8-318b-875378380b9f">
+      <Execution id="6bf11390-7ad1-4dbf-bebd-ba484d4d15ba" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: &quot; 是 &quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="2209a7b5-6f65-a35d-d08c-96b36a331ef3">
+      <Execution id="4a24e45b-8a43-4455-8638-9f8691875763" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_09_moe_only_yes_or_blank_is_accepted" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;sha&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="0f41cbf3-dc7a-1f6b-163f-dfc853a4aa5d">
+      <Execution id="43c01a80-7012-4b5c-8510-81c5204b3090" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_02_wrong_source_or_structure_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;112&quot;, semester: &quot;下&quot;, periodKey: &quot;00001F02B421&quot;, universityKey: &quot;KEY1148&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="418c59d2-427c-bc1b-4c2d-9f2d274ba658">
+      <Execution id="76b81faa-95cf-4f50-acf3-24f993cece6b" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_10B_unapproved_period_or_missing_reference_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_07_assistant_is_excluded_without_losing_source_row" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="bb174bb5-7a93-fc8c-fd2e-5cfd9a11c1ba">
+      <Execution id="5c0aff0a-1597-49fe-b385-5663f47986dd" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_07_assistant_is_excluded_without_losing_source_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;report&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="55599d6c-5463-7307-8796-f67322e21d5c">
+      <Execution id="bfecb377-9a16-4e6b-a449-873cffa1c6c8" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_04_tampered_artifact_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;113&quot;, semester: &quot;下&quot;, periodKey: &quot;&quot;, universityKey: &quot;KEY1148&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="ac122963-cab1-f57d-0d31-9d3205e1f8e3">
+      <Execution id="11998951-9917-4d79-a398-ab5ea8a6d236" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_10B_unapproved_period_or_missing_reference_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: &quot;113&quot;, semester: &quot;上&quot;, periodKey: &quot;00001F02B421&quot;, universityKey: &quot;KEY1148&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="865596d2-29ad-3447-ae17-20ecbdd5ee4b">
+      <Execution id="4727881f-0419-4b9c-8088-1e4c54432dc2" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_10B_unapproved_period_or_missing_reference_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06_moe_duplicate_people_aggregate_yes_and_blank" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="fe41862f-c8b1-c21c-e1ad-3c29b5ebec74">
+      <Execution id="676d3bf7-0799-4692-8046-0bdb6e9ef009" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_06_moe_duplicate_people_aggregate_yes_and_blank" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;-1&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="bef5318d-e487-e797-c7e7-8fb017c44557">
+      <Execution id="e4ae3362-1f05-423b-b960-294bc97a3e11" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_08_tech_invalid_count_rejects_with_original_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: &quot;mapping&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="799d35b9-6879-52e5-3f3f-4d5dffbea4dc">
+      <Execution id="23cdd8e4-64a3-43af-a413-721b935eabae" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_04_tampered_artifact_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;different&quot;, expected: &quot;rejected&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="6cae6ef7-bc5d-67bc-4378-6035ccecd53b">
+      <Execution id="c99b3401-58e0-4033-9e13-171fbbde88d0" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_12_0007_old_key_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(source: &quot;MOE&quot;, sha: &quot;5517c7a6696078f843f024e55e5b5916a2f24bc3b358ac73b2&quot;···, config: &quot;teacher-actual-more-than-basic-hours-114-moe&quot;, sheet: &quot;工作表3&quot;, first: 2, count: 20497)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="3443f855-544e-3ce1-bfd1-5dd1f6dc2c9a">
+      <Execution id="1da0d7c2-1050-4b65-bdaf-1b4d17a413e2" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_01_approved_source_contract_is_accepted" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_05_tech_preaggregated_row_yields_four_integer_reasons" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="9596f46f-364f-a371-0880-04c168815fc9">
+      <Execution id="319fd8ad-a8e4-438a-8ec9-b165a6c5a8d1" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_05_tech_preaggregated_row_yields_four_integer_reasons" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;1.5&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="66ded7ba-f17d-03dd-ab36-993294091091">
+      <Execution id="7ac5de6b-2de3-46a3-837d-b8dd1f825e24" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_08_tech_invalid_count_rejects_with_original_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: &quot;&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="d903d3a0-723e-6fdf-6288-84ab905c1ffb">
+      <Execution id="b7a5fdd0-b772-460e-b3ad-50924500ce67" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_08_tech_invalid_count_rejects_with_original_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;sheet&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="ce273ec8-cc0e-c491-a055-dcc4a0a648cb">
+      <Execution id="d201b80e-2e2d-463d-abdf-a4e1f32a7d0e" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_02_wrong_source_or_structure_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;row_count&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b08eb3b6-637d-be9a-10e5-98aa117d2354">
+      <Execution id="d0f40a32-cab6-4e4c-a202-a317ec7ad610" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_02_wrong_source_or_structure_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_15_public_import_accepts_normalized_artifact_bundle_and_invokes_importer" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="22118ff9-1395-2397-816e-b88465fc0c10">
+      <Execution id="bf3215ce-3a11-4dbd-ae37-c50a4034e25e" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_15_public_import_accepts_normalized_artifact_bundle_and_invokes_importer" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: &quot;absent&quot;, expected: &quot;inserted&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="1b2b672c-05a3-b575-61a8-997f4335de6e">
+      <Execution id="2f145055-6e31-4bb6-8914-61a3cb970389" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_11_whole_four_reason_group_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;both_keys&quot;, expected: &quot;rejected&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="ae873e12-dc86-5f9d-fc4d-45e347b81e01">
+      <Execution id="8cb7a937-ed9f-4de7-903a-9e7e27d89c89" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_12_0007_old_key_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_03_manifest_and_every_original_row_are_verified" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="81ed2c73-b56b-a34e-ee88-7fa28a550d50">
+      <Execution id="eb900178-662b-4d3b-8ffc-09b2340d5358" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_03_manifest_and_every_original_row_are_verified" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(source: &quot;TVEDB&quot;, sha: &quot;5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd&quot;···, config: &quot;teacher-actual-more-than-basic-hours-114-tvedb&quot;, sheet: &quot;教20-1&quot;, first: 8, count: 5456)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="5bc5c2ec-3761-da45-18cc-4b052aff7641">
+      <Execution id="46fbee7c-1ea8-472d-b525-ede1b2640bae" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_01_approved_source_contract_is_accepted" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: &quot;header&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="0e21fd65-5857-3996-b4a8-d337b4443733">
+      <Execution id="232335a7-699a-41cb-b068-38779c0a2292" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_02_wrong_source_or_structure_rejects" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: &quot;partial&quot;, expected: &quot;rejected&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="7cc3c050-7f0d-e9c1-16f6-b5880580dae1">
+      <Execution id="3b2654ff-f250-4aaf-960d-c14dcceb65a7" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_12_0007_old_key_policy" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: &quot;1&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b967ef64-8714-2db8-6586-b9da753df578">
+      <Execution id="1d9930a0-77d0-4246-8379-d8134df19d3c" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests" name="T20_1_RED_09_moe_only_yes_or_blank_is_accepted" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1b2b672c-05a3-b575-61a8-997f4335de6e" executionId="2f145055-6e31-4bb6-8914-61a3cb970389" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c7d57824-30e5-1bc1-76a2-bc6151835303" executionId="55e8af9e-4f8b-4b91-9adf-55c268da3b03" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d24b6cf-a61b-2285-44f0-ae4d9f28bd84" executionId="129f115a-a6c5-4dc4-a811-60067069edf9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b08eb3b6-637d-be9a-10e5-98aa117d2354" executionId="d0f40a32-cab6-4e4c-a202-a317ec7ad610" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81ed2c73-b56b-a34e-ee88-7fa28a550d50" executionId="eb900178-662b-4d3b-8ffc-09b2340d5358" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0cfdb693-b137-1bd6-11a2-7d381703785d" executionId="f0e3891f-b0dc-4ec3-9899-8eb638dc5000" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba2bd533-6aae-94fc-5411-7658544e8b3d" executionId="5137aedd-022c-4e89-88e2-c76da7ed6f1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fe41862f-c8b1-c21c-e1ad-3c29b5ebec74" executionId="676d3bf7-0799-4692-8046-0bdb6e9ef009" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10350832-b89c-dde0-4526-8549fdfa181d" executionId="18752dfd-b1b8-42ed-8825-0e6af45f16fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7cc3c050-7f0d-e9c1-16f6-b5880580dae1" executionId="3b2654ff-f250-4aaf-960d-c14dcceb65a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9596f46f-364f-a371-0880-04c168815fc9" executionId="319fd8ad-a8e4-438a-8ec9-b165a6c5a8d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6ed58f9b-4c9c-de71-5366-29ee2d4b5307" executionId="21c223dc-8cc1-4e11-b795-676e9485bb22" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d903d3a0-723e-6fdf-6288-84ab905c1ffb" executionId="b7a5fdd0-b772-460e-b3ad-50924500ce67" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce273ec8-cc0e-c491-a055-dcc4a0a648cb" executionId="d201b80e-2e2d-463d-abdf-a4e1f32a7d0e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd0d0c43-498b-630e-955c-924cc9c3edbf" executionId="54b03e1d-d085-4cb3-a23e-af172821c56e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6cae6ef7-bc5d-67bc-4378-6035ccecd53b" executionId="c99b3401-58e0-4033-9e13-171fbbde88d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b636dd51-f9ba-a8e4-a3eb-dfe0d775683d" executionId="51669b0c-f9a7-4858-a82a-c4e09231e01a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac122963-cab1-f57d-0d31-9d3205e1f8e3" executionId="11998951-9917-4d79-a398-ab5ea8a6d236" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8d85e85-92f3-ae32-35e1-67c68157bce1" executionId="768f0e8d-1caf-401e-9475-667657c54876" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55599d6c-5463-7307-8796-f67322e21d5c" executionId="bfecb377-9a16-4e6b-a449-873cffa1c6c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3443f855-544e-3ce1-bfd1-5dd1f6dc2c9a" executionId="1da0d7c2-1050-4b65-bdaf-1b4d17a413e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66ded7ba-f17d-03dd-ab36-993294091091" executionId="7ac5de6b-2de3-46a3-837d-b8dd1f825e24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="22118ff9-1395-2397-816e-b88465fc0c10" executionId="bf3215ce-3a11-4dbd-ae37-c50a4034e25e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="112aab49-ff34-54f8-318b-875378380b9f" executionId="6bf11390-7ad1-4dbf-bebd-ba484d4d15ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c20362c0-2729-d4b6-3a66-c0a49193df16" executionId="e88489fd-183b-46b4-8eec-546a99f67d30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="220c753f-95c8-4787-4c1f-7031188a55ed" executionId="4b665833-5490-4fab-8100-6788ee0f24fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="799d35b9-6879-52e5-3f3f-4d5dffbea4dc" executionId="23cdd8e4-64a3-43af-a413-721b935eabae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ae873e12-dc86-5f9d-fc4d-45e347b81e01" executionId="8cb7a937-ed9f-4de7-903a-9e7e27d89c89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="161d5d5b-e969-9db7-c2b2-794b3d98a912" executionId="1bb37604-0783-470c-b6ad-d391e474921b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="60192fcc-c95c-ae3d-c652-fd7d4a539d02" executionId="b292d86d-61e1-4e51-95d8-974bb1ae16b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f41cbf3-dc7a-1f6b-163f-dfc853a4aa5d" executionId="43c01a80-7012-4b5c-8510-81c5204b3090" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bef5318d-e487-e797-c7e7-8fb017c44557" executionId="e4ae3362-1f05-423b-b960-294bc97a3e11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="418c59d2-427c-bc1b-4c2d-9f2d274ba658" executionId="76b81faa-95cf-4f50-acf3-24f993cece6b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d62e370c-0c41-006b-7214-7fc65182eb42" executionId="0352ce51-4c6b-4288-852f-cfd07d8bcda3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="865596d2-29ad-3447-ae17-20ecbdd5ee4b" executionId="4727881f-0419-4b9c-8088-1e4c54432dc2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e21fd65-5857-3996-b4a8-d337b4443733" executionId="232335a7-699a-41cb-b068-38779c0a2292" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5bc5c2ec-3761-da45-18cc-4b052aff7641" executionId="46fbee7c-1ea8-472d-b525-ede1b2640bae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b967ef64-8714-2db8-6586-b9da753df578" executionId="1d9930a0-77d0-4246-8379-d8134df19d3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="74d7e6d4-32f4-19bc-c854-2ead51ddf590" executionId="23b4d0f5-644f-43a9-a765-ac5fcfc07710" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2209a7b5-6f65-a35d-d08c-96b36a331ef3" executionId="4a24e45b-8a43-4455-8638-9f8691875763" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bb174bb5-7a93-fc8c-fd2e-5cfd9a11c1ba" executionId="5c0aff0a-1597-49fe-b385-5663f47986dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="41" executed="41" passed="0" failed="41" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.08]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.29]   Discovered:  IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.32]   Starting:    IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.35]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.35]                  ↓ (pos 0)
+[xUnit.net 00:00:00.35]       Expected: "ignored"
+[xUnit.net 00:00:00.35]       Actual:   "pending"
+[xUnit.net 00:00:00.35]                  ↑ (pos 0)
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(162,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.36]                  ↓ (pos 0)
+[xUnit.net 00:00:00.36]       Expected: "rejected"
+[xUnit.net 00:00:00.36]       Actual:   "pending"
+[xUnit.net 00:00:00.36]                  ↑ (pos 0)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(162,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.36]                  ↓ (pos 0)
+[xUnit.net 00:00:00.36]       Expected: "inserted"
+[xUnit.net 00:00:00.36]       Actual:   "pending"
+[xUnit.net 00:00:00.36]                  ↑ (pos 0)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(162,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.36]                  ↓ (pos 0)
+[xUnit.net 00:00:00.36]       Expected: "rejected"
+[xUnit.net 00:00:00.36]       Actual:   "pending"
+[xUnit.net 00:00:00.36]                  ↑ (pos 0)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(162,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(String state, String expected)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.36]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(108,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.36]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.36]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(108,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.36]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(108,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.36]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(108,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(String count)
+[xUnit.net 00:00:00.36]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(Object, Span`1)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.36]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.36]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.36]       Stack Trace:
+[xUnit.net 00:00:00.36]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(119,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(String invalid)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.36]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.38]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.38]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(119,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(String invalid)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.38]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(119,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(String invalid)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.38]       String:    ""
+[xUnit.net 00:00:00.38]       Not found: "excluded"
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(97,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_07_assistant_is_excluded_without_losing_source_row()
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.38]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.38]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(126,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10_tech_duplicate_group_rejects()
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.38]       Assert.True() Failure
+[xUnit.net 00:00:00.38]       Expected: True
+[xUnit.net 00:00:00.38]       Actual:   False
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(24,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(String source, String sha, String config, String sheet, Int32 first, Int32 count)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]       Assert.True() Failure
+[xUnit.net 00:00:00.38]       Expected: True
+[xUnit.net 00:00:00.38]       Actual:   False
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(24,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(String source, String sha, String config, String sheet, Int32 first, Int32 count)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.38]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.38]       String:    ""
+[xUnit.net 00:00:00.38]       Not found: "TeacherActualMoreThanBasicHoursValidation"···
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(244,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(String defect)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.38]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.38]       String:    ""
+[xUnit.net 00:00:00.38]       Not found: "TeacherActualMoreThanBasicHoursValidation"···
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(244,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(String defect)
+[xUnit.net 00:00:00.38]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(Object, Span`1)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.39]       String:    ""
+[xUnit.net 00:00:00.39]       Not found: "TeacherActualMoreThanBasicHoursValidation"···
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(244,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(142,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(142,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(142,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(142,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(String year, String semester, String periodKey, String universityKey)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(54,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(54,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(54,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(54,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "ignored_legacy_key"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(176,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(176,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(176,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(176,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(String state, String expected)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 0
+[xUnit.net 00:00:00.39]       Actual:   2
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(193,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_14_public_cli_help_is_reachable()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.True() Failure
+[xUnit.net 00:00:00.39]       Expected: True
+[xUnit.net 00:00:00.39]       Actual:   False
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(214,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_15_public_import_accepts_normalized_artifact_bundle_and_invokes_importer()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.39]       String:    ""
+[xUnit.net 00:00:00.39]       Not found: "77"
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(186,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_13_issue_csv_retains_original_cells_and_neutralizes_formula()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(36,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(36,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(36,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(36,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(String defect)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Collections differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: [1, 1, 1, 0]
+[xUnit.net 00:00:00.39]       Actual:   []
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(77,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06_moe_duplicate_people_aggregate_yes_and_blank()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.True() Failure
+[xUnit.net 00:00:00.39]       Expected: True
+[xUnit.net 00:00:00.39]       Actual:   False
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(45,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_03_manifest_and_every_original_row_are_verified()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 4
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(86,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06B_department_name_trims_edges_but_preserves_source_glyph()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Collections differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: [1, 2, 3, 4]
+[xUnit.net 00:00:00.39]       Actual:   []
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs(66,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_05_tech_preaggregated_row_yields_four_integer_reasons()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]   Finished:    IPWeb.AccountingImport.UnitTests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5443843+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: "same", expected: "ignored") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5511647+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: "partial", expected: "rejected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5517344+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: "absent", expected: "inserted") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5520267+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_11_whole_four_reason_group_policy(state: "different", expected: "rejected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5527631+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: "2147483648") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5530098+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: "") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5532393+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: "-1") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5534609+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_08_tech_invalid_count_rejects_with_original_row(count: "1.5") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.5537717+08:00">
+        <Text>[xUnit.net 00:00:00.36]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: "1") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6069141+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: "否") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6069578+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_09_moe_only_yes_or_blank_is_accepted(invalid: " 是 ") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6069744+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_07_assistant_is_excluded_without_losing_source_row [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6069918+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10_tech_duplicate_group_rejects [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6070152+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(source: "MOE", sha: "5517c7a6696078f843f024e55e5b5916a2f24bc3b358ac73b2"···, config: "teacher-actual-more-than-basic-hours-114-moe", sheet: "工作表3", first: 2, count: 20497) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6070397+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_01_approved_source_contract_is_accepted(source: "TVEDB", sha: "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd"···, config: "teacher-actual-more-than-basic-hours-114-tvedb", sheet: "教20-1", first: 8, count: 5456) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6070738+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: "missing_manifest") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6070908+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: "raw_multilevel_excel") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6071024+08:00">
+        <Text>[xUnit.net 00:00:00.38]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_16_public_import_rejects_unapproved_artifacts_without_invoking_importer(defect: "bad_config_extension") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6074447+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: "113", semester: "下", periodKey: "00001F02B421", universityKey: "") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6074618+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: "113", semester: "上", periodKey: "00001F02B421", universityKey: "KEY1148") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6074792+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: "113", semester: "下", periodKey: "", universityKey: "KEY1148") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6074906+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_10B_unapproved_period_or_missing_reference_rejects(year: "112", semester: "下", periodKey: "00001F02B421", universityKey: "KEY1148") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6075168+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: "report") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6075339+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: "flat") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6075510+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: "mapping") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6075708+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_04_tampered_artifact_rejects(defect: "lineage") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6075885+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: "same", expected: "ignored_legacy_key") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078020+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: "both_keys", expected: "rejected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078192+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: "different", expected: "rejected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078369+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_12_0007_old_key_policy(state: "partial", expected: "rejected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078519+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_14_public_cli_help_is_reachable [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078685+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_15_public_import_accepts_normalized_artifact_bundle_and_invokes_importer [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078796+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_13_issue_csv_retains_original_cells_and_neutralizes_formula [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6078908+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: "row_count") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6079040+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: "sheet") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6079150+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: "header") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6081411+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_02_wrong_source_or_structure_rejects(defect: "sha") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6081546+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06_moe_duplicate_people_aggregate_yes_and_blank [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6081677+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_03_manifest_and_every_original_row_are_verified [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6081825+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_06B_department_name_trims_edges_but_preserves_source_glyph [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T11:54:13.6081933+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursContractTests.T20_1_RED_05_tech_preaggregated_row_yields_four_integer_reasons [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

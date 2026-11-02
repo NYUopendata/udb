@@ -1,0 +1,17 @@
+{
+  "database": "IPWEB_TEACHER20U_DIFF_20261102",
+  "priorProjection": "raw-driver-v1",
+  "priorReceiptAfterSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+  "sameCurrentDataRawDriverSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+  "newCanonicalCheckpoint": {
+    "rowProjection": "unicode-text-v2",
+    "database": "IPWEB_TEACHER20U_DIFF_20261102",
+    "rows": 56792,
+    "dataSha256": "125a0a8332720540dc07970327e0d5ccb0cb4850af4eea01b716992659724297",
+    "identityCurrent": "545868",
+    "referenceSha256": "aa39936b179e1b8f0f574674411de26ebc55b7f8d07dd73922118c7ddcc262e4",
+    "periodSha256": "747d3a7019038b1ee8f830fb5f970f7ec859af14e478715a908446bed4cbb2f0"
+  },
+  "databaseMutated": false,
+  "explanation": "read-only bridge from retained initial raw-driver hashes to explicit SQL Unicode text projection"
+}

@@ -1,0 +1,13 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/IPWeb.AccountingImport.slnx",
+  "-c",
+  "Release",
+  "--no-build",
+  "--logger",
+  "trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/trx",
+  "-v:q"
+]

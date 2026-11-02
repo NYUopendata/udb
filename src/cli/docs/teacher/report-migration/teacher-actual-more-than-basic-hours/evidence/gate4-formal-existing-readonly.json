@@ -1,0 +1,24 @@
+{
+  "mode": "formal HEIP_114_PRODUCTION SELECT only; no writes",
+  "old0007": {
+    "sourceGroups": 102,
+    "sourceReasonRows": 408,
+    "formalReasonRows": 408,
+    "formalIsOldY": 408,
+    "formalActiveY": 408,
+    "fourReasonValueMatches": 408,
+    "existingOldSchoolKeys": 1
+  },
+  "source1148": {
+    "sourceGroups": 3,
+    "sourceReasonRows": 12,
+    "formalSameCodeReasonRows": 0
+  },
+  "source1195": {
+    "sourceGroups": 13,
+    "sourceReasonRows": 52,
+    "formalSameCodeReasonRows": 0,
+    "formal1085SameLogicalValueRows": 52,
+    "formal1085AllReasonRows": 116
+  }
+}

@@ -1,0 +1,10 @@
+[
+  "dotnet",
+  "test",
+  "/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj",
+  "--logger",
+  "trx;LogFileName=architecture.trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/unicode-gate3-20261102",
+  "-v:q"
+]
