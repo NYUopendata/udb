@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I22補足D07；64案例為57已證、6部分、1未證。詳[案例對照](qa-case-evidence.md)及[I22證據](evidence/implementation-qa-scope-preservation.json)。71項新容器xUnit通過；一般344項沿用I21、Python27項沿用I19。本批沒有產品程式變更或正式庫存取。元培只跳過公函補值。前一commit為`c38174de9`，本批SHA由git log取得；以本節及I22交接為準，歷史限制與更正仍保留。
+整體目標active。最新I23補足B06；64案例為58已證、5部分、1未證。詳[案例對照](qa-case-evidence.md)及[I23證據](evidence/implementation-qa-book-dependencies.json)。77項新容器xUnit通過；一般344項沿用I21、Python27項沿用I19。本批沒有產品程式變更或正式庫存取。元培只跳過公函補值。前一commit為`842155ea8`，本批SHA由git log取得；以本節及I23交接為準，歷史限制與更正仍保留。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I22實跑71項新容器xUnit，全部通過且容器移除已驗證；一般344項沿用I21、Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I23實跑77項新容器xUnit，全部通過且容器移除已驗證；一般344項沿用I21、Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -241,3 +241,12 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 最終/tmp/ulist-acceptance-i2/container-qa-i22-second.json及同名前綴TRX為71通過、cleanup verified。first為70通過1失敗：誤把7資料列當全部來源，實際provenance有12標題＋7資料共19列；已修正並保留失敗證據。兩次容器皆已移除。一般344項／Python27項未重跑，分別沿用I21／I19；整合build及runner重新publish成功。
 - 下一步查書冊剩餘情境與既有授權／字型相容方案。I10舊GemBox在.NET10存301段只是私人研究，不能當完整四命令驗收；不抑制產品NU1701、不用替代字型或免費拆檔冒充完成。資源問題已問未答，不重問相同問題。
 - 沒有正式DB存取、真實資料未入Git、沒有全量原始資料或DOCX重播。只提交本批測試及證據／進度／交接文件，不push，其他未追蹤檔與stash保留。
+
+## I23最新交接
+
+- 前一commit為`842155ea8`。B06已由實際creat-book進程補足；剩6項B02／B03／B04／B07／B08／B09都涉及實際DOCX或渲染，不能將資源錯誤已測當成完整書冊可產出。
+- BookCliDependencyDatabaseTests使用既有BookDatabaseTests合成批與fresh publish CLI。必要選校字典UNIVERSITY_TYPE／BUILD_TYPE各缺一時，依原SQL INNER JOIN回EmptyScope／exit3、來源校仍1；沒有自行加另一套字典fallback。缺校區表SQL208、缺ORAGAN_RELATION.SEQ SQL207均exit4；缺授權／字型exit3明確訊息。六案全dbo列hash與配號／ledger不變，沒有DOCX、結果或暫存目錄。
+- 只為SQL失敗路徑設定明示測試layout DejaVu Sans，使用現有/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf及FREE-LIMITED-KEY。六案全在Render之前結束，沒有分拆文件逃避限制；產品預設仍PMingLiU，完整授權與字型資源未解除。測試需要此開放字型，未把字型檔加Git；hash記於摘要。
+- 最新/tmp/ulist-acceptance-i2/container-qa-i23-first.json與同名前綴TRX為77通過、cleanup verified。整合build零警告錯誤、runner重新publish成功；一般344項沿用I21、Python27項沿用I19。沒有失敗迭代、全量或DOCX重播。
+- ImportCliProcessDatabaseTests只把Snapshot改internal供新測試重用，其他行為不改。acceptance-plan將B06原固定View條件釐清為已實作參數化SQL所需表／欄位與字典，依原碼保持EmptyScope語意，沒有新增View部署。
+- 仍缺完整書冊有效授權與PMingLiU資源，先前已詢問，不重問。I10舊GemBox特定API探測可以供後續相容研究，但不能直接宣布整套產品已可用或任意壓掉NU1701。未存取正式庫、不push，其他工作檔與stash維持原狀。

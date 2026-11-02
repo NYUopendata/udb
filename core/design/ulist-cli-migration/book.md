@@ -58,3 +58,10 @@ Documents專案與SQL infrastructure分開，只接受BookFilePlan。沿用A4、
 最新私有結果為`book-full-query-i10-diagnostic.json`及其`-book/`；first為初版驗收範圍未對齊的失敗紀錄，不當作成功。診斷版已保存原查詢期望集並通過；SQL查詢50.453秒只是單次量測。正式資料庫僅SELECT取得7筆校序字典、79筆組織對照與35筆學制顯示對照，沒有正式功能驗收或寫入。
 
 [I10證據](evidence/implementation-book-query.json)不含原始資料或授權。仍須完成可用授權／字型的完整DOCX、逐頁渲染與長內容邊界，以及WI09四命令整體驗收、剩餘匯入欄位等價、提交瞬間網路故障與QA結案。
+
+
+## I23：依賴失敗的實際命令驗收
+
+[BookCliDependencyDatabaseTests](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs)以新容器與fresh publish CLI驗六種反例。缺UNIVERSITY_TYPE或BUILD_TYPE選校字典時，依原INNER JOIN回EmptyScope／exit3，來源校仍保留1筆；缺必要校區表回SQL208、缺組織SEQ欄回SQL207，均BookDatabaseFailed／exit4；缺授權或字型各回明確資源錯誤／exit3。所有dbo列、ledger及配號前後相同，未留下DOCX、成品或暫存目錄。
+
+為使SQL反例通過前置字型檢查，測試明示使用現有開放字型DejaVu Sans及免費測試key；全部在Render之前結束，不代表PMingLiU／完整授權／渲染已驗收。產品預設版型沒有變更，未分拆大型文件規避免費限制。[I23證據](evidence/implementation-qa-book-dependencies.json)補足B06，其他完整書冊案例仍保留未完成狀態。

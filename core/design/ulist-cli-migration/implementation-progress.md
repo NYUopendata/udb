@@ -255,3 +255,11 @@ D06／M02補足後64案例為56已證、7部分、1未證，剩D07與7項書冊�
 - 歷史資料為記憶體修改合成fixture後重建候選，無宣稱所有歷史來自重新驗證的標準Excel；新批由真正CLI讀固定套件。來源共19列（12標題／7資料），不可只用輸出資料列當來源守恆總數。
 - 71項容器xUnit通過，26表415欄DDL回讀一致，fresh publish成功、容器移除已驗證。首次70通過1失敗是上述來源數誤假設，修正後通過；保留失敗紀錄。一般344項沿用I21，Python27項沿用I19，未重跑全量或DOCX。
 - [本批證據](evidence/implementation-qa-scope-preservation.json)含來源與私人產物hash。下一輪從剩餘書冊依賴、實際文件與渲染驗收繼續；授權／字型問題已問未答，不重複詢問。
+
+## I23：書冊命令的依賴失敗與唯讀證據
+
+- 前一commit為`842155ea8`。新增六個真creat-book進程反例，B06補足；64案例58已證／5部分／1未證，剩6項皆涉及實際文件或渲染。產品程式未改、正式庫未存取。
+- 缺UNIVERSITY_TYPE或BUILD_TYPE必要選校字典時沿用原INNER JOIN，回EmptyScope／exit3且來源校仍1；缺校區表或組織SEQ欄回BookDatabaseFailed／exit4與SQL208／207；缺授權或字型明確回exit3。全dbo資料與配號／ledger保持，無DOCX及成品／暫存目錄。
+- 為走到SQL錯誤分支，測試明示使用既有DejaVu Sans及免費key；所有反例都在Render前結束，沒有分拆文件或把此字型當正式PMingLiU替代品。原View已轉參數化SQL，B06不再誤列固定View為必要部署。
+- 全新容器77項xUnit通過，26表415欄DDL回讀一致、fresh publish成功且容器移除已驗證。整合build零警告錯誤；一般344項沿用I21、Python27項沿用I19。沒有完整原始資料／DOCX重播。
+- [證據摘要](evidence/implementation-qa-book-dependencies.json)含來源、測試字型與私人產物hash。完整文件與版面仍需有效資源；先前授權／字型問題已問未答，不重複詢問。

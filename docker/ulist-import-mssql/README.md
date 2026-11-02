@@ -178,3 +178,10 @@ I21的[真正CLI測試](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/I
 
 
 I22另在相同真正CLI測試類加入跨年度／來源／學期／section／批次保留案例：6批合成歷史含正常、四種WRONG與品質錯誤。明示替換只改對應selection與SEQ_RPT增量，全部舊資料／封存、多重集合、其他配號與設定保持；重送後全表及七檔報告完全不變。最新71項容器測試通過，詳[跨範圍證據](../../core/design/ulist-cli-migration/evidence/implementation-qa-scope-preservation.json)。
+
+
+## 書冊依賴拒絕的實際進程
+
+I23的[BookCliDependencyDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs)使用fresh publish CLI及容器合成書冊資料，測兩種必要選校字典缺失、缺表、缺欄位、缺授權、缺字型。資料／ledger／配號全表hash不變，沒有DOCX或成品／暫存目錄；最新77項整合測試通過。
+
+這組反例需要主機現有`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`，以明示測試layout和免費key通過SQL案例的前置檢查，所有案例在Render前結束。它不替代正式PMingLiU，不產出完整書冊，也不代表正式授權可用。字型檔不納入Git；[證據](../../core/design/ulist-cli-migration/evidence/implementation-qa-book-dependencies.json)記錄hash。

@@ -70,7 +70,7 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
     private static async Task<long> Number(string sql)
     {await using var c=await ContainerDatabaseTests.OpenAsync();await using var q=new SqlCommand(sql,c);return Convert.ToInt64(await q.ExecuteScalarAsync(),CultureInfo.InvariantCulture);}
 
-    private static async Task<IReadOnlyDictionary<string,string>> Snapshot()
+    internal static async Task<IReadOnlyDictionary<string,string>> Snapshot()
         => (await CaptureRows()).ToDictionary(t=>t.Key,t=>Convert.ToHexStringLower(
             SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(t.Value)))));
 
