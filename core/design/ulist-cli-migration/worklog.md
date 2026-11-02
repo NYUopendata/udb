@@ -68,3 +68,11 @@
 - 驗證：原文件validator再次通過96筆來源hash、180模板欄映射、19表metadata及64個planned CaseId；新增QA來源hash逐檔核對通過；git diff --check通過。SDK唯讀盤點有10.0.203／10.0.402；未驗證Kernal restore／build。
 - 限制：沒有產品程式變更，沒有新產品測試、Docker或正式DB操作；未重跑既有CLI測試，不以舊測試作新產品驗收證據。
 - 下一步：依QA解除條件補齊當批契約與可執行測例，再完成WI01；高優先缺口須在相應實寫／投影流程之前關閉。審查報告、索引與交接一同atomic commit，不push。
+
+## P7：等價邏輯與功能優先
+
+- 前一邊界commit：`e22d6267f`。使用者指定「先以等價邏輯與功能為主」。
+- 完成：明訂相同輸入／期間／字典／初始狀態的新舊結果比對，涵蓋欄位、關聯、重複基數、業務錯誤及三種衍生輸出；已確認使用者調整保留並列例外，其他業務改善延後。
+- 執行方式：逐批固定legacy行為與具體expected後實作，QA技術查證隨相依功能處理，不等待全部後續設計完成；保留參數化SQL、交易與錯誤可追溯要求。
+- 證據限制：靜態查核／手寫expected與legacy實跑證據分開；不把舊失敗情境猜成成功，也不以新實作反推expected。
+- 驗證：文件validator及git diff --check通過；本批僅文件，未執行產品或Docker驗收。更新index／驗收／執行計畫／決定與handoff，atomic commit，不push。

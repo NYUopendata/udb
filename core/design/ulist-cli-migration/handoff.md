@@ -10,6 +10,10 @@ P1～P5規劃交付完成；產品WI00～WI09仍PLANNED，沒有新CLI、DDL或D
 
 本次修正資源盤點認知：19表及書冊View已有ERD封存，但表DDL未帶IDENTITY，不能直接當完整實體相容證據。受審文件中的缺件描述保留供QA追溯，下一輪依QA-03／05修訂；不再要求提供已存在的View。
 
+## P7 最新執行方向
+
+使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；本輪只更新方向與驗收基準，尚未實作產品。
+
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
