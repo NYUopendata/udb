@@ -67,26 +67,15 @@ public sealed class PrivateCapitalExpenditureValidateStage(AccountingSeedPipelin
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     AccountingSeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<PrivateCapitalExpenditureValidatedSourceWorkbook, PrivateCapitalExpenditureBusinessRulesResult>
 {
-    private static readonly CapitalExpenditureExpansionSpec[] ExpansionOrder =
-    [
-        new(PrivateCapitalExpenditureField.EquipmentAmount, "EQUIPMENT"),
-        new(PrivateCapitalExpenditureField.LibearyAmount, "LIBEARY"),
-        new(PrivateCapitalExpenditureField.IntangibleAmount, "INTANGIBLE"),
-        new(PrivateCapitalExpenditureField.LandAmount, "LAND"),
-        new(PrivateCapitalExpenditureField.BuildingAmount, "BUILDING"),
-        new(PrivateCapitalExpenditureField.OtherAmount, "OTHER"),
-        new(PrivateCapitalExpenditureField.TotalAmount, "TOTAL"),
-    ];
-
     public PrivateCapitalExpenditureBusinessRulesResult Execute(PrivateCapitalExpenditureValidatedSourceWorkbook input)
     {
-        var rows = new List<PrivateCapitalExpenditureRow>();
+        var rows = new List<PrivateCapitalExpenditureBusinessRow>();
         var issues = new List<ValidationIssue>();
         var dataSource = PrivateCapitalExpenditureValueParser.InferDataSource(input.Source.FilePath);
         var yearType = PrivateCapitalExpenditureValueParser.InferYearType(null, input.Source.FilePath, input.Source.Headers);
@@ -100,18 +89,20 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 var year = PrivateCapitalExpenditureValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
-                foreach (var spec in ExpansionOrder)
-                {
-                    rows.Add(new PrivateCapitalExpenditureRow(
-                        raw.SourceRowNumber,
-                        year,
-                        yearType,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        spec.CapitalExpenditureType,
-                        PrivateCapitalExpenditureValueParser.ParseAmount(GetRequired(raw, spec.AmountField), raw.SourceRowNumber, spec.AmountField)));
-                }
+                rows.Add(new PrivateCapitalExpenditureBusinessRow(
+                    raw.SourceRowNumber,
+                    year,
+                    yearType,
+                    dataSource,
+                    universityId,
+                    universityKey,
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.EquipmentAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.EquipmentAmount),
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.LibearyAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.LibearyAmount),
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.IntangibleAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.IntangibleAmount),
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.LandAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.LandAmount),
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.BuildingAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.BuildingAmount),
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.OtherAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.OtherAmount),
+                    PrivateCapitalExpenditureValueParser.ParseAmount(raw.TotalAmount, raw.SourceRowNumber, PrivateCapitalExpenditureField.TotalAmount)));
             }
             catch (AccountingImportException ex)
             {
@@ -162,28 +153,6 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<PrivateCapitalExpenditureField, int> map, PrivateCapitalExpenditureField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
 
-    private static string GetRequired(PrivateCapitalExpenditureRawRow row, PrivateCapitalExpenditureField field)
-        => GetOptional(row, field)
-           ?? throw new AccountingImportException(
-           [
-               new("MissingCellValue", $"Missing required value for {field}.", row.SourceRowNumber, field.ToString()),
-           ]);
-
-    private static string? GetOptional(PrivateCapitalExpenditureRawRow row, PrivateCapitalExpenditureField field)
-        => field switch
-        {
-            PrivateCapitalExpenditureField.EquipmentAmount => row.EquipmentAmount,
-            PrivateCapitalExpenditureField.LibearyAmount => row.LibearyAmount,
-            PrivateCapitalExpenditureField.IntangibleAmount => row.IntangibleAmount,
-            PrivateCapitalExpenditureField.LandAmount => row.LandAmount,
-            PrivateCapitalExpenditureField.BuildingAmount => row.BuildingAmount,
-            PrivateCapitalExpenditureField.OtherAmount => row.OtherAmount,
-            PrivateCapitalExpenditureField.TotalAmount => row.TotalAmount,
-            _ => null,
-        };
-
-    private sealed record CapitalExpenditureExpansionSpec(PrivateCapitalExpenditureField AmountField, string CapitalExpenditureType);
-
     ErrorCollection<PrivateCapitalExpenditureBusinessRulesResult> IStage<PrivateCapitalExpenditureValidatedSourceWorkbook, ErrorCollection<PrivateCapitalExpenditureBusinessRulesResult>>.Execute(PrivateCapitalExpenditureValidatedSourceWorkbook input)
         => AccountingSeedStageExecution.Execute(
             "ApplyBusinessRules",
@@ -202,7 +171,19 @@ public sealed class PrivateCapitalExpenditureShapeTargetStage(AccountingSeedPipe
     : IShapeTargetStage<PrivateCapitalExpenditureBusinessRulesResult, ShapedPrivateCapitalExpenditureBatch>
 {
     public ShapedPrivateCapitalExpenditureBatch Execute(PrivateCapitalExpenditureBusinessRulesResult input)
-        => new(new PrivateCapitalExpenditureBatch(input.Rows), input.UniversityResolutionMode);
+    {
+        var rows = input.Rows.SelectMany(row => new PrivateCapitalExpenditureRow[]
+        {
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "EQUIPMENT", row.EquipmentAmount),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "LIBEARY", row.LibearyAmount),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "INTANGIBLE", row.IntangibleAmount),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "LAND", row.LandAmount),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "BUILDING", row.BuildingAmount),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "OTHER", row.OtherAmount),
+            new(row.SourceRowNumber, row.Year, row.YearType, row.DataSource, row.UniversityId, row.UniversityKey, "TOTAL", row.TotalAmount),
+        }).ToArray();
+        return new(new PrivateCapitalExpenditureBatch(rows), input.UniversityResolutionMode);
+    }
 
     ErrorCollection<ShapedPrivateCapitalExpenditureBatch> IStage<PrivateCapitalExpenditureBusinessRulesResult, ErrorCollection<ShapedPrivateCapitalExpenditureBatch>>.Execute(PrivateCapitalExpenditureBusinessRulesResult input)
         => AccountingSeedStageExecution.Execute(
@@ -316,7 +297,7 @@ public sealed class PrivateCapitalExpenditureProjectResultStage(AccountingSeedPi
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-public sealed record PrivateCapitalExpenditureBusinessRulesResult(IReadOnlyList<PrivateCapitalExpenditureRow> Rows, string UniversityResolutionMode);
+public sealed record PrivateCapitalExpenditureBusinessRulesResult(IReadOnlyList<PrivateCapitalExpenditureBusinessRow> Rows, string UniversityResolutionMode);
 
 public sealed record ShapedPrivateCapitalExpenditureBatch(PrivateCapitalExpenditureBatch Batch, string UniversityResolutionMode);
 

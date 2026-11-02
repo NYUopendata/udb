@@ -36,4 +36,5 @@ public sealed class SqlRelatedRatioPersistence(
 
         return new RelatedRatioPersistenceResult("mssql", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, null, true);
     }
+
 }

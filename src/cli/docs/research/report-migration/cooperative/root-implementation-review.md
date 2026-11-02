@@ -1,0 +1,11 @@
+# 研7實作與隔離建置審查
+
+日期：2026-10-05。root判定：PASS_WITH_DISCLOSED_LIMITS；准完整GREEN後執行已審隔離驗收。
+
+root完整讀取CooperativeStages、CooperativeCommand、CooperativeContracts及Importer，核對先前Legacy與鎖定contract。Observed為32型別、七bindings、359呼叫、零semantic error、零結構偏移；Expected SHA仍為 `287230e17b5d66e4b9e9e613c9dc5edaea5363a48ff23bac65502011b7a190d9`。
+
+已直接核實Program語意呼叫指向CooperativeCommand；command僅參數/設定與既定provider組裝，Importer實際executor使用同一definition。Rules只用已物化snapshot，保留lookup與補零順序、固定113、每cell warning及失敗前capture；Shape產r6尾2與四明細；Prepare映射14/9欄、category2/investment0與單clock。無新SQL或旁路提交入口。共用SQL adapter檢查欄序/型別/長度/nullability/precision/identity/codepage，再同transaction寫主從。
+
+Bootstrap已核對dependency-inventory、renderer summary、兩表DDL與seed操作邊界。允許僅建立新 `udb-acceptance-research7-20261005`／`127.0.0.1:14359`／`IPWEB_RESEARCH7_20261005`。DDL及reference reset只限初次空庫bootstrap；執行須傳明示DB_NAME並核對實際DB_NAME，禁止對既有研6/其他庫重跑。兩輪replay之間禁止reset。
+
+主identity(101,3)、從identity(1001,7)、CP950與84筆模擬校群均屬離線overlay。正式schema/reference仍未驗證。最終審查需完整GREEN原始結果、schema拒絕/恢復、14來源JSON及SQL原Excel獨立oracle、category1不變、兩輪各欄與合計、真CHECK失敗rollback/retry證據。若GREEN或驗收修改架構，須再掃描。

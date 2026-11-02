@@ -40,8 +40,16 @@ SCHOOL_PROFILE = NormalizationProfile(
     validation_schema="ipweb.school.normalization-validation.v1",
 )
 
+RESEARCH_PROFILE = NormalizationProfile(
+    parser_description="Normalize research Excel sheets from JSON header mappings.",
+    config_schema="ipweb.research.normalization-config.v1",
+    batch_schema="ipweb.research.normalization-batch-result.v1",
+    manifest_schema="ipweb.research.normalized-sheet.v1",
+    validation_schema="ipweb.research.normalization-validation.v1",
+)
+
 PROFILES_BY_SCHEMA = {
-    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE, SCHOOL_PROFILE)
+    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE, SCHOOL_PROFILE, RESEARCH_PROFILE)
 }
 
 

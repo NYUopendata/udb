@@ -1,0 +1,238 @@
+{
+  "base": "48ff4315381013f86d539b1ad5165f2e860600b7",
+  "contract": "2.0.0",
+  "semanticErrors": 0,
+  "bindings": [
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 18
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureValidatedSourceWorkbook",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 19
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureValidatedSourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 20
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult",
+      "outputType": "IPWeb.AccountingImport.Cli.Accounting.ShapedPrivateCurrentExpenditureBatch",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 21
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditurePrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Cli.Accounting.ShapedPrivateCurrentExpenditureBatch",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureWritePlan",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 22
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureCommitResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 23
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition",
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureImportOutcome",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 24
+    }
+  ],
+  "executions": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureSeedPipeline.Definition"
+    }
+  ],
+  "beforeExpansion": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 108,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "afterExpansion": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 203,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 204,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 205,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 206,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 207,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 208,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 209,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 210,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 211,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 212,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "businessConstruction": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.PrivateCurrentExpenditureApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.PrivateCurrentExpenditureBusinessRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditurePipelineStages.cs",
+      "line": 92,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "graphHashes": [
+    "d47ae0c53d89be64c8ab0786a3b5dc52ed1f3870e5e64fe8aefed238b9cd27ce",
+    "585f10a57a99bc868bab3d6b7410305140056cca5a3ea287d1986685c79f1b5d"
+  ],
+  "limits": [
+    "Semantic call graph is not execution evidence.",
+    "Deferred Shape lambda is materialized by ToArray; tests/replay must verify cardinality.",
+    "SQL projection is materialized by DataTable.Create before BulkInsert.",
+    "Independent review and data acceptance remain separate gates."
+  ]
+}

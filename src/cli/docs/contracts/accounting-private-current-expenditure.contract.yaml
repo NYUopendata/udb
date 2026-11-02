@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_private_current_expenditure_import
 metadata:
   created_date: "2026-04-24"
-  version: "1.2.0"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingprivate_current_expenditureimport
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: major
+      change_set: source_grain_rules_shape_owned_ten_expenditure_expansion
+      binding_ref: narratives/accounting-private-current-expenditure.md#version-200
     - version: "1.2.0"
       date: "2026-04-29"
       category: minor
@@ -129,6 +134,28 @@ pipeline:
     reason: remove private-current-expenditure adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
     remaining_adapter_gate_ref: ../shared-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
   shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
+  role_boundaries:
+    ApplyBusinessRules:
+      effect: readonly_university_query
+      output: one_readonly_business_record_per_source_row_with_twenty_named_decimals
+      operation_order: [all_required_cells, normalize_university_id, resolve_university_key, parse_year, parse_ten_amount_percent_pairs_in_declared_order]
+      error_policy: first_exception_per_row_preserve_all_issues_collect_in_source_order
+      unexpected_exception: fail_stop
+    ShapeTarget:
+      effect: pure
+      output: ten_ordered_target_rows_per_business_record
+      forbidden: [lookup, string_parsing, rounding, persistence]
+      total: preserve_source_total_as_tenth_business_row
+    PrepareWrite:
+      output: unchanged_technical_write_plan
+  public_trace_counts:
+    ApplyBusinessRules: {input: N, output: N}
+    ShapeTarget: {input: N, output: 10N}
+  compatibility:
+    rounding_decision: user_approved_restore_legacy_midpoint_to_even_2026_10_02
+    preserved: [lookup_predicates, validation_order, amount_values, target_order, json_write_plan_shape, fixed_columns, provider_guards]
+    breaking: [intermediate_trace_counts, percent_midpoints_restore_legacy_to_even]
+    sql_sequence_amendment_ref: accounting.private_current_expenditure.persistence
   stage_order:
     - ReadSource
     - Validate
@@ -242,11 +269,12 @@ rules:
         target_expenditure_type: TOTAL
   amount_parsing:
     supported_tokens: [thousands_separator, decimal_point, leading_sign, parentheses_negative]
-    scale: 4
+    rounding: none_preserve_parsed_decimal
     invalid_failure: InvalidAmount
   percent_parsing:
     supported_tokens: [decimal_point, leading_sign, parentheses_negative]
     scale: 2
+    rounding: midpoint_to_even_legacy_parity
     invalid_failure: InvalidPercent
 write_plan:
   generated_values:

@@ -1,0 +1,188 @@
+{
+  "database": {
+    "name": "IPWEB_RESEARCH3_20261005",
+    "collation": "Chinese_Taiwan_Stroke_CI_AS"
+  },
+  "columns": [
+    {
+      "name": "RPT_SEQ",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": true,
+      "seed": 101,
+      "increment": 3,
+      "codepage": null
+    },
+    {
+      "name": "RESEARCH_AUTH_KEY",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "RESEARCH_AUTH_SERIAL_KEY",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": null
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "YEAR",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": null
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "INVESTIGATE",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "TYPE",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "COUNT",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": null
+    },
+    {
+      "name": "HAVE_DATA",
+      "type": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "ACTIVE",
+      "type": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "TRX_DATE",
+      "type": "varchar",
+      "max_length": 19,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "type": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "type": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": null
+    },
+    {
+      "name": "REPRESENTATIVE_UNIT",
+      "type": "varchar",
+      "max_length": 100,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": true,
+      "is_identity": false,
+      "seed": null,
+      "increment": null,
+      "codepage": 950
+    }
+  ]
+}

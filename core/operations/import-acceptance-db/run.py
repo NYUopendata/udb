@@ -59,7 +59,7 @@ def checked_sql(directory, name, expected_hash):
 
 
 def table_name(value):
-    if not isinstance(value, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", value):
         raise OperationError("Invalid table name in manifest")
     return value
 

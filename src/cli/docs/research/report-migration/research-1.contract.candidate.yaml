@@ -1,0 +1,94 @@
+schema: ipweb.contract.v1
+id: research.industry_cooperative_research_project
+metadata:
+  version: 0.1.0-candidate
+  status: draft_review_required
+  narrative: research-1-design-review.md
+  runtime_implementation_authorized: false
+scope:
+  report_ids: [research-1]
+  command_candidate: research-industry-cooperative-research-project
+  target_table: SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT
+  excluded: [research-2-independent-import, formal-database-writes, legacy-net48-build]
+architecture:
+  executor: Infrastructure.Seed.DataPipeline
+  stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  source_dto: readonly_normalized_workbook_row
+  business_model: one_source_row_with_twelve_named_metrics
+  persistence_model: exact_database_column_names_and_nullability
+  query: shared_IUniversityQueryService_readonly_Dapper
+  persistence_boundary: single_report_port_with_json_and_mssql_adapters
+  new_shared_executor: forbidden
+source:
+  profile_selection: explicit_independent_test_corpora_not_business_version_approval
+  root: /home/cys/external/plan-work
+  raw_mutation: forbidden
+  header_row: 1
+  required_identifiers: [年度, 學校代碼, 學校名稱, 代表單位]
+  old_fifteen_column_profile: unsupported_missing_representative_unit
+  profiles:
+    - id: hedb-113-second
+      path: 匯入資料/11410/資訊公開/高教/第二次/研究類/高教-113-研1.學校承接各單位資助「各類計畫經費」.xlsx
+      sheet: 工作表2
+      sha256: c8c59088c52a42e74c0e35b4c97e0f64e43f72817b9581e8ebdf335f47dc1641
+      candidate_source_rows: 85
+    - id: hedb-113-third
+      path: 匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研1.學校承接各單位資助「各類計畫經費」.xlsx
+      sheet: 工作表1
+      sha256: 1d18d13b1c4db67a38e49d983b0a6c04a5720247e60293e5a55734f0fc352347
+      candidate_source_rows: 85
+    - id: tvedb-113-third
+      path: 匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研1.學校承接各單位資助「各類計畫經費」.xlsx
+      sheet: 工作表1
+      sha256: d02aa7833bf46d9cfd8e7d3a085c149be360b4bc63ed84af5501dc8239cedf31
+      candidate_source_rows: 74
+rules:
+  metric_parse: decimal_with_parentheses_thousands_decimal_point_and_leading_sign
+  rounding: zero_decimal_places_midpoint_away_from_zero
+  signed_amounts: preserve_legacy_acceptance
+  money_capacity: decimal_12_0
+  university:
+    authority: User approved unified UniversityQueryService; shared-university-lookup.contract.yaml v2.1.
+    intentional_legacy_difference: Current active non-old school selection replaces unfiltered Public.GetUniversity; no historical bypass.
+    missing: persist_hyphen_as_legacy
+    ambiguous: fail_shared_lookup
+    fixture_requirement: all_source_codes_accounted_for_in_reference_snapshot_before_acceptance
+  representative_unit: preserve_source_text_with_schema_capacity_check
+  metrics:
+    - {header: 全校總經費, fund: T, project: N}
+    - {header: 政府部門資助產學合作計畫, fund: G, project: A}
+    - {header: 政府部門資助產學合作基礎/環境建構之補助計畫, fund: G, project: B}
+    - {header: 政府部門資助學術研究計畫, fund: G, project: C}
+    - {header: 政府部門資助委訓計畫, fund: G, project: D}
+    - {header: 政府部門資助其他計畫, fund: G, project: E1}
+    - {header: 企業部門資助產學合作計畫, fund: E, project: A}
+    - {header: 企業部門資助產學合作基礎/環境建構之補助計畫, fund: E, project: B}
+    - {header: 企業部門資助委訓計畫, fund: E, project: D}
+    - {header: 其他單位資助產學合作計畫, fund: O, project: A}
+    - {header: 其他單位資助產學合作基礎/環境建構之補助計畫, fund: O, project: B}
+    - {header: 其他單位資助委訓計畫, fund: O, project: D}
+  report_metadata:
+    serial: 1
+    have_data: Y
+    active: N
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+    date_format: yyyy/MM/dd HH:mm:ss
+    data_source: legacy_filename_contains_high_education_then_technical_then_statistics_override
+persistence:
+  mode: append
+  business_key: SYS_SEQ_SEQ_RPT_twelve_uppercase_hex
+  transaction: sequence_allocation_and_all_bulk_rows_atomic
+  rpt_seq: database_identity_if_confirmed_or_explicit_offline_overlay
+  identity_from_business_key: forbidden
+  offline_identity_assumption: ERD omits identity; legacy INSERT omits RPT_SEQ; formal metadata NOT_VERIFIED.
+  schema_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.md
+  nullable_fields: [REPRESENTATIVE_UNIT]
+  dry_run_mssql: reject_before_source_read
+  json_output: explicit_artifact_required
+acceptance:
+  required: [source_checksum_unchanged, normalized_values_exact, full_json_values, sql_all_fifteen_columns, twelve_bucket_sums, two_no_reset_imports, existing_rows_unchanged, sequence_exact, actual_bulk_failure_rollback]
+  identity_gap_after_failure: allowed
+  evidence_target: tier_A_direct_workbook_to_database
+  formal_reference_acceptance: NOT_RUN
+  gates: [contract_review, qa_review, red, implementation, roslyn_review, green, schema_and_bootstrap, source_acceptance, independent_review, scoped_commit, worklog_handoff]

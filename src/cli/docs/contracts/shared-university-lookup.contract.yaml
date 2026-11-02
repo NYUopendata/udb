@@ -30,4 +30,7 @@ acceptance:
   - Repeated identical key/name projections remain harmless; two distinct qualifying candidates fail.
   - Short master codes, four-character inputs, alphanumeric IDs and exact-ID differences retain existing semantics.
   - Independent acceptance oracles select the same eligible master set without invoking runtime lookup code.
+  - Snapshot oracle candidate comparison trims leading and trailing whitespace and ignores case for projected code, key and name, as approved on 2026-10-06; eligibility flags retain their existing SQL comparison rules.
+  - Snapshot oracle emits the normalized uppercase projected code and the first equivalent candidate's trimmed source key with original casing; distinct normalized key/name candidates still fail, and null remains distinct from empty text during candidate comparison.
+  - Snapshot oracle normalization does not rewrite raw reference evidence or claim full SQL Server collation equivalence, including leading whitespace, accents and other Unicode comparisons.
   - Isolated SQL fixture evidence is distinct from historical formal snapshots and does not assert current formal or full workbook replay acceptance.

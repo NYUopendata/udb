@@ -1,0 +1,34 @@
+schema: ipweb.research.acceptance-amendment.v1
+status: USER_APPROVED
+date: '2026-10-05'
+reports:
+- research-6
+- research-7
+approval:
+  decision: 同一份資料已成功匯入後，再次匯入應由唯一性約束拒絕並完整回滾；不要求第二次成功新增。
+  authority: 使用者明示同意上述驗收修正
+requirements:
+  first_import: 每年度每份來源獨立匯入，依既定映射及轉換與原件全欄位一致。
+  duplicate_import: 保留既存資料，再匯入相同來源時拒絕重複；本次交易完整回滾，既存目標列、參照及業務序號不變。
+  identity: DB identity失敗配置可產生空洞，不要求計數器回滾。
+  persistence: 維持append_no_deduplication_no_delete及原unique約束，不增加upsert、刪除或去重。
+scope:
+  source_year: 113
+  profiles:
+  - research6-0
+  - research6-1
+  - research7-0
+  - research7-1
+  other_reports: 不改研1至研5既有重複匯入行為或驗收。
+  historical_years: 既有逐年度離線證據保持獨立；本次正式快照結果不推廣為全部歷史來源通過。
+  excluded:
+  - 教師分母
+  - 每師平均
+  - 跨年校名追蹤
+  - 正式寫入
+  - 部署
+evidence:
+  summary: 2026-10-05-summary.json
+  original_receipt: src/cli/.local/research-formal-replay-20261005/replay-final/receipt.json
+  original_receipt_policy: 原success=false與BLOCKED紀錄保留，代表修正前的判定；現行結論依此核准gate重新評估。
+current_result: PASS_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK

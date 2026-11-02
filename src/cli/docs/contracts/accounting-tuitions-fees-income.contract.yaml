@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_tuitions_fees_income_import
 metadata:
   created_date: "2026-04-23"
-  version: "1.2.0"
+  version: "2.0.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtuitions_fees_incomeimport
   changelog:
+    - version: "2.0.0"
+      date: "2026-10-02"
+      category: breaking_cli
+      change_set: remove_university_lookup_selector
+      binding_ref: narratives/accounting-cli-runtime.md#version-200
     - version: "1.2.0"
       date: "2026-04-29"
       category: minor
@@ -89,12 +94,7 @@ command:
       conflict:
         target: mssql
         issue_code: DryRunTargetConflict
-    university_lookup:
-      token: --university-lookup
-      required: false
-      value_type: enum
-      allowed_values: [legacy, dapper]
-      default: legacy
+  removed_options_contract_ref: accounting.cli_runtime.environment
 preprocess:
   contract_ref: accounting.excel_normalization.preprocessor
   config_id: accounting-tuitions-fees-income
@@ -194,10 +194,9 @@ rules:
     resolver: file_name
     default: N/A
   university_key:
-    default_mode: legacy
-    dry_run_mode: legacy
-    mssql_mode: legacy
-    optional_mode: dapper
+    strategy: single_query_service
+    query_authority: shared-university-lookup.contract.yaml
+    compatibility_trace_mode: Legacy
     connection_string_key: Opendata
     unavailable_failure: UniversityLookupUnavailable
     not_found_value: ""

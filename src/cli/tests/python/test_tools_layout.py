@@ -15,13 +15,20 @@ REQUIRED_VERIFIERS = {
         "studb_student", "studb_suspension", "teacher_teaching_ratio", "tuitions_fees_income",
         "web_address", "school_fees")
 }
-REQUIRED_ACCEPTANCE = REQUIRED_VERIFIERS | {"bootstrap_acceptance_db.py", "snapshot_student_references.py"}
+REQUIRED_ACCEPTANCE = REQUIRED_VERIFIERS | {
+    "bootstrap_acceptance_db.py", "snapshot_student_references.py",
+    "research_industry_acceptance.py", "research_derived_acceptance.py",
+    "research_intellectual_property_acceptance.py", "research_teacher_research_sponsor_acceptance.py",
+    "research_authorization_acceptance.py", "research_cooperative_acceptance.py", "research_spin_out_acceptance.py",
+}
 
 
 def test_tool_responsibilities_are_separated():
     assert REQUIRED_VERIFIERS <= {p.name for p in (TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py")}
     assert (TOOLS / "acceptance/bootstrap_acceptance_db.py").is_file()
     assert (TOOLS / "acceptance/snapshot_student_references.py").is_file()
+    assert (TOOLS / "acceptance/research_industry_acceptance.py").is_file()
+    assert (TOOLS / "acceptance/research_derived_acceptance.py").is_file()
     assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py"}
     assert {p.name for p in TOOLS.glob("*.py")} == {"render_report_migration.py"}
 

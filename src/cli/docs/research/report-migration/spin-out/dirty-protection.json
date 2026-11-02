@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "initial_dirty_count": 40,
+  "unchanged_sha256_count": 36,
+  "shared_deltas": [
+    {
+      "path": "src/cli/docs/research/handoff.md",
+      "policy": "append_only",
+      "original_sha256": "9489f24d43e2d7049244a9139bd0527159e0da58ac748146e51beb0c04c5faee"
+    },
+    {
+      "path": "src/cli/docs/research/worklog.md",
+      "policy": "append_only",
+      "original_sha256": "50c5f4fcb74cabaacd6e9e26f87eddb7532a25b7d738f172e697adde65bb6dec"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/research-migration-checklist.md",
+      "policy": "append_only",
+      "original_sha256": "3be82ab452bd73736b986c1d48a4f419a00d96cf816c38dd9d574845daba00af"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/research-migration-checklist.yaml",
+      "policy": "research6_entry_and_root_approved_top_status_completed_count_only",
+      "original_sha256": "77cfead5beddd0cc4e0ab593964eb685c014ea77f08daa987320c1ed6512a48e"
+    }
+  ],
+  "initial_snapshot": "/tmp/research6-start-dirty.json",
+  "shared_backup_manifest": "src/cli/.local/research6-shared-before/manifest.json",
+  "yaml_delta": "/tmp/research6-shared-yaml-delta.patch",
+  "staged_files": []
+}

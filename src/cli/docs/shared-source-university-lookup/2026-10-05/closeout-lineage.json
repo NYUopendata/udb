@@ -1,0 +1,9 @@
+{
+  "bundle_identity": "32fa9b78-6039-4a17-abc1-2f4c5b2b2f8c",
+  "shared_lineage_id": "8e4637c369635e502fb525a14fc428e08defcd01d3b77e327fa87dfc0c09ac2e",
+  "validated_bundle": "/tmp/session-validated-bundle-zpmaxoz_.json",
+  "worklog_receipt": "/tmp/worklog-receipt-rq38_51q.json",
+  "worklog": "worklog.md",
+  "handoff": "handoff.md",
+  "commit": "INCLUDED_IN_THIS_COMMIT"
+}

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "contractVersion": "1.0.0",
+  "contractSha256": "a78c031817c6cee89d8a7abcbd7eb8cfbf6f6513979addbc290268451d546736",
+  "source": "locked contract, not observed implementation",
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.SpinOutCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonSpinOutPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SpinOutDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlSpinOutPersistence",
+    "IPWeb.AccountingImport.Cli.Queries.DapperSpinOutUniversityQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.ISpinOutUniversityQueryService",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutCommitStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutImporter",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutValidateStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutWarningState",
+    "IPWeb.AccountingImport.Contracts.Research.ISpinOutPersistence",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutCompany",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutEmployeeDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutEmployeeRow",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutMainDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutMainRow",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutOutcome",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutRuled",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutShaped",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutSourceRow",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutUniversity",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutValidated",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutWarning",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan"
+  ],
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutOutcome"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Program",
+      "target": "SpinOutCommand",
+      "kind": "entry"
+    },
+    {
+      "source": "SpinOutCommand",
+      "target": "SpinOutImporter",
+      "kind": "call"
+    },
+    {
+      "source": "SpinOutImporter",
+      "target": "TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutValidated",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutValidated",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutRuled",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutRuled",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutShaped",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutShaped",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutOutcome",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "ReadSource",
+      "target": "ISpinOutUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "Commit",
+      "target": "ISpinOutPersistence",
+      "kind": "port-call"
+    }
+  ],
+  "limitations": [
+    "Graph alone cannot prove business equivalence, runtime dispatch or dependency purity."
+  ]
+}

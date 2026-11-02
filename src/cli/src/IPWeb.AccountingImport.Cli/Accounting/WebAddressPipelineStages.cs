@@ -67,7 +67,7 @@ public sealed class WebAddressValidateStage(AccountingSeedPipelineContext? conte
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class WebAddressApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     AccountingSeedPipelineContext? context = null)

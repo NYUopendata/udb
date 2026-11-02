@@ -1,0 +1,172 @@
+schema: ipweb.accounting.stage_role_audit.v1
+base_revision: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
+branch: refactor/accounting
+scope: new_dotnet_cli_accounting_only
+authority:
+  sop: ../../shared-workbook-normalization/migration-sop.md
+  runtime_contract: ../../contracts/accounting-cli-runtime.contract.yaml
+  runtime_contract_version: 2.0.0
+  original_migration_board: ../../shared-workbook-normalization/migration-checklist.yaml
+counts:
+  pipelines: 10
+  stage_bindings: 70
+  historical_cli_done_sheets: 13
+  domain_decision_sheets: 1
+  support_only_sheets: 4
+policy:
+  historical_migration_status: unchanged
+  whole_architecture_signoff: NOT_COMPLETE
+  open_followup: formal_schema_evidence_and_domain_decision_only
+  prior_persistence_signoffs: suspended_pending_identity_schema_revalidation
+  production_operations: prohibited_this_offline_session
+  previous_uncommitted_review_fixes: excluded
+batches:
+  - id: FINANCIAL_IDENTITY_ACCEPTANCE
+    status: VERIFIED_OFFLINE
+    scope: financial_permanent_prestate_oracle_and_case_owned_dual_log_identity_fixtures
+    evidence: financial-identity-facts.json
+    runtime_modified: false
+    architecture: fresh_graph_byte_identical_266_bindings
+    tests: {dotnet_passed: 1879, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 373}
+    acceptance: THREE_FINANCIAL_PROFILES_TWO_RUNS_TWO_LOG_MODES_TWELVE_STANDALONE_PASS
+    regression: ALL_THIRTEEN_PROFILES_BOTH_LOG_MODES_PASS
+    rollback: main_log_sequence_unchanged_and_real_retry_identity_gaps_allowed
+    whole_sop_signoff: false
+  - id: APPEND_IDENTITY_CLEANUP
+    status: VERIFIED_OFFLINE
+    scope: four_expanded_writers_nine_append_verifiers_four_identity_sql_fixtures
+    evidence: identity-cleanup-facts.json
+    architecture: unchanged_266_stage_bindings_removed_four_helpers
+    tests: {dotnet_passed: 1872, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 326}
+    acceptance: TWO_LOG_MODES_EACH_THIRTEEN_PROFILES_TWO_RUNS_SHARED_WEB_AND_TEN_STANDALONE_RUNS_PASS
+    business_SYS_SEQ: unchanged
+    financial_durable_identity_fixture_oracle: resolved_by_FINANCIAL_IDENTITY_ACCEPTANCE
+    whole_sop_signoff: false
+  - id: OFFLINE_IDENTITY_REPLAY
+    status: PASS_OFFLINE_HYPOTHESES
+    scope: two_log_modes_each_thirteen_profiles_plus_shared_web
+    evidence: offline-acceptance-facts.json
+    acceptance: JSON_26_FIRST_SQL_26_SECOND_SQL_26_SHARED_WEB_2_PASS
+    schema: repository_erd_with_explicit_identity_hypotheses_not_formal_capture
+    main_identity: {seed: 101, increment: 3}
+    log_modes: [nonidentity, identity_1001_7]
+    runtime_modified: false
+    whole_sop_signoff: false
+    blocker: none_for_offline_work
+  - id: FULL_SOURCE_REPLAY
+    status: SCHEMA_AUTHORITY_REVALIDATION_REQUIRED
+    scope: ten_commands_thirteen_implemented_source_profiles
+    evidence: full-source-facts.json
+    acceptance: JSON_13_FIRST_SQL_13_SECOND_SQL_7_PASS_6_PK_FAILURE
+    failure_rollback: all_six_complete_state_unchanged
+    assessment_correction: five_writer_defect_attribution_withdrawn_nonidentity_fixture_only
+    affected_writers: [CashFlows, TuitionsFeesIncome, BalanceSheet, WebAddress, BalanceOfPayments]
+    remaining_tool_fix: standalone_web_address_year_numeric_sum
+    coe: ../../../../../Docs/COE/2026-10-02-accounting-append-rpt-seq-collision.md
+  - id: EF01
+    status: VERIFIED
+    scope: ten_readonly_query_stage_effect_annotations
+    excludes: runtime_logic_sql_shape_helper_options_and_persistence_changes
+    acceptance: compiled_red_then_metadata_identity_fresh_roslyn_and_cli_regression
+    verification:
+      red: {passed: 98, failed: 10, skipped: 0}
+      green_solution: {passed: 1621, failed: 0, skipped: 1}
+      skipped: formal_database_connection_test
+      build: PASS
+      semantic_errors: 0
+      bindings_unchanged: 70
+      runtime_source_identity_except_annotations: PASS
+      source_database_replay: NOT_RUN_METADATA_ONLY_EXEMPTION
+  - id: SH01
+    status: VERIFIED
+    pipelines: [RelatedRatio, PrivateAllIncomes, PrivateCurrentExpenditure, PrivateCapitalExpenditure, FinancialSituation]
+    scope: source_grain_rules_and_shape_owned_target_expansion
+    prerequisite: per_family_contract_qa_red_and_same_source_replay
+    active_slice: SH01-FinancialSituation
+    slices:
+      - id: SH01-RelatedRatio
+        status: VERIFIED
+        acceptance: REAL_WORKBOOK_TWO_RUNS_AND_ROLLBACK_PASS
+        evidence: related-ratio/acceptance.md
+        architecture: related-ratio/architecture.md
+        tests: {dotnet_passed: 1637, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 224}
+      - id: SH01-PrivateAllIncomes
+        status: VERIFIED
+        acceptance: REAL_WORKBOOK_TWO_RUNS_AND_ROLLBACK_PASS
+        evidence: private-all-incomes/acceptance.md
+        architecture: private-all-incomes/architecture.md
+        tests: {dotnet_passed: 1659, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 230}
+      - id: SH01-PrivateCurrentExpenditure
+        status: VERIFIED
+        acceptance: REAL_WORKBOOK_TWO_RUNS_AND_ROLLBACK_PASS
+        evidence: private-current-expenditure/acceptance.md
+        architecture: private-current-expenditure/architecture.md
+        tests: {dotnet_passed: 1684, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 238}
+      - id: SH01-PrivateCapitalExpenditure
+        status: VERIFIED
+        acceptance: REAL_WORKBOOK_TWO_RUNS_AND_ROLLBACK_PASS
+        evidence: private-capital-expenditure/acceptance.md
+        architecture: private-capital-expenditure/architecture.md
+        tests: {dotnet_passed: 1705, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 242}
+      - id: SH01-FinancialSituation
+        status: VERIFIED
+        scope: rules_shape_date_projection_schema_and_mixed_materialization
+        acceptance: THREE_SOURCE_TWO_RUN_UPDATE_LOG_SCHEMA_AND_MIXED_ROLLBACK_PASS
+        evidence: financial-situation/acceptance.md
+        architecture: financial-situation/architecture.md
+        full_sop_signoff: false
+        blocker: none_for_offline_work_formal_schema_equivalence_not_claimed
+        offline_revalidation: three_profiles_pass_both_log_modes_see_offline_acceptance_facts
+        materialization_evidence: financial-situation/materialization-facts.json
+        date_projection_fix: financial-situation/date-fix-facts.json
+        retained: []
+        tests: {dotnet_passed: 1722, dotnet_failed: 0, dotnet_skipped: 9, python_passed: 245}
+        coe: ../../../../../Docs/COE/2026-10-02-financial-situation-existing-log-date-overflow.md
+    gate_policy: each_slice_requires_own_contract_qa_red_roslyn_green_schema_bootstrap_replay_reviews_commit_and_handoff
+    review_ref: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-related-ratio-sop-preflight.md
+    resolved_followups:
+      - id: existing_serial_int32_capacity
+        status: VERIFIED
+        evidence: capacity-facts.json
+        owner: accounting_persistence_maintainer
+        condition: independent_contract_and_real_sql_boundary_red_before_fix
+        scope: FinancialSituation_existing_unchecked_serial_increment
+      - id: shared_allocator_int32_capacity
+        status: VERIFIED
+        evidence: capacity-facts.json
+        owner: shared_cli_infrastructure_maintainer
+        condition: independent_contract_and_real_sql_boundary_red_before_cross_importer_fix
+        scope: DapperSysSequenceService_existing_unchecked_increment
+  - id: HP01
+    status: VERIFIED
+    scope: ten_report_private_parser_candidates
+    policy: review_callers_authority_and_necessity_before_changes_no_blanket_static_ban
+    evidence: maintenance-facts.json
+    decision: retain_ten_pure_report_parsers_only_own_rules_and_self_callers
+  - id: QL01
+    status: VERIFIED
+    scope: misleading_legacy_dapper_public_option
+    issue: ../../../../../external/issues/accounting-university-lookup-strategy-issue.md
+    policy: preserve_approved_current_old_school_predicates
+    evidence: maintenance-facts.json
+  - id: MT01
+    status: VERIFIED
+    scope: financial_situation_mixed_insert_log_materialization
+    acceptance: late_materialization_negative_and_joint_transaction_rollback
+    evidence: financial-situation/materialization-facts.json
+  - id: DOC01
+    status: VERIFIED
+    scope: reconcile_historical_handoff_with_ten_direct_seed_pipelines
+    evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md
+  - id: TEST_DELIVERY_REVIEW
+    status: VERIFIED
+    scope: task_environment_dependencies_in_long_term_regression_tests
+    evidence: ../../../../../plan/reviews/migration-batch-closeout/2026-10-02-test-delivery-review.md
+    remediation: test-isolation-facts.json
+    tests: {dotnet_passed: 1873, dotnet_failed: 0, dotnet_skipped: 1, python_passed: 246, accounting_sql_passed: 17}
+  - id: CAPACITY
+    status: VERIFIED
+    scope: shared_allocator_and_financial_serial_checked_int32
+    evidence: capacity-facts.json
+    tests: {dotnet_passed: 1859, dotnet_failed: 0, dotnet_skipped: 9, python_passed: 245}
+    acceptance: OWNED_SQL_BOUNDARIES_AND_THREE_FINANCIAL_SOURCE_TWO_RUNS_PASS

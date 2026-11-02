@@ -1,14 +1,30 @@
 # Contract Narrative: Accounting CLI Runtime Environment
 
 Document metadata:
-- Version: 1.2.1
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Changelog:
+  - 2.0.0 / 2026-10-02: Remove the accounting-only artificial lookup selector; record ten direct pipelines and report-local parser authority.
+  - 1.2.2 / 2026-10-02: Declare readonly-query accounting Rules stages as Effect without changing runtime behavior.
   - 1.2.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
   - 1.2.0 / 2026-04-29: Started direct Seed-stage convergence by removing the local `IStage` contract and rebinding analyzer stage execution rules to `[Stage]`.
   - 1.1.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for accounting import orchestration.
   - 1.0.0 / 2026-04-24: Established semantic bindings for CLI environment profiles, named connection resolution, target policy, and readiness gates.
+
+## Version 2.0.0
+
+十個會計command只有一個學校查詢行為，沿用shared university lookup 2.1的CURRENT／IS_OLD規則。移除`--university-lookup`，舊參數不論值、缺值、大小寫或等號形式皆在讀設定／來源與建立adapter前，以`UnsupportedOption`／exit2拒絕；既有help優先規則保持。呼叫端移除mode分支，既有共用resolver的`Legacy`僅保留為相容trace名稱，不表示另有舊查詢路徑。學生command及其共用resolver API本批不變。現有腳本需刪除該參數，不能僅改成另一個值。
+
+十個會計pipeline均直接實作Seed介面，無八條adapter尚待移轉。每report的ValueParser保留為純報表文法及欄位診斷，由自家Rules及其私有方法使用；不可擁有IO、QueryService、寫入、跨report呼叫或另一個pipeline入口。百分比倍率、rounding、金額文法及錯誤差異不因helper外觀相似而合併。既有parser回歸測試是長期交付，不能因由重構任務產生就刪除。
+
+## Version 1.2.2
+
+十條會計 pipeline 的 Rules stage 皆透過既有 resolver 與 QueryService 讀取外部資料，必須宣告 Effect；唯讀不等於 Pure。ReadSource／Commit 維持 Effect，Validate／ShapeTarget／PrepareWrite／ProjectResult 維持 Pure。
+
+本批只修正十處 governance metadata，不改 SQL、CURRENT／IS_OLD、查詢順序、來源解析、展列、write plan、Seed 泛型接線、public trace、JSON 或交易語意。驗證須先有十個效果宣告 assertion red、其餘六十個 stage controls，再比對修正後所有來源檔在還原該標記後與基準逐 byte 相同，並取得 fresh Roslyn 七十個 binding 與 executor definition 不變的證據。
+
+只有證明 runtime 不消費此 governance attribute，才可採 metadata-only 豁免，不重播真實 Excel／MSSQL；不得將舊資料驗收升格為本批重播。五條展列職責、十個 parser helper、學校查詢公開選項及 FinancialSituation materialization 另批治理。全體 role/helper 架構尚未通過，不因效果修正完成而關閉。
 
 ## Version 1.2.1
 

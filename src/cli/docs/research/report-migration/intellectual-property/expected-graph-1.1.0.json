@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "contractVersion": "1.1.0",
+  "contractSha256": "11573d1c5d848579203247723c796c26be7fb1f81de87c82c61586272bd3997a",
+  "source": "locked contract, not observed implementation",
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.IntellectualPropertyCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.IntellectualPropertyDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonIntellectualPropertyPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlIntellectualPropertyPersistence",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyCommitStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyImporter",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyValidateStage",
+    "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyWarningState",
+    "IPWeb.AccountingImport.Contracts.Research.IIntellectualPropertyPersistence",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyCommitResult",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyGroup",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyOrganization",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyOutcome",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyRuled",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyShaped",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertySource",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertySourceRow",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyTargetRow",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyValidated",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyWarning",
+    "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyWritePlan"
+  ],
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertySource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertySource",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyOutcome"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Program",
+      "target": "IntellectualPropertyCommand",
+      "kind": "entry"
+    },
+    {
+      "source": "IntellectualPropertyCommand",
+      "target": "IntellectualPropertyImporter",
+      "kind": "call"
+    },
+    {
+      "source": "IntellectualPropertyImporter",
+      "target": "TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertySource",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertySource",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyValidated",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyValidated",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyRuled",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyRuled",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyShaped",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyShaped",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.Research.IntellectualPropertyOutcome",
+      "via": "IPWeb.AccountingImport.Cli.Research.IntellectualPropertyProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "ReadSource",
+      "target": "IUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "Commit",
+      "target": "IIntellectualPropertyPersistence",
+      "kind": "port-call"
+    }
+  ],
+  "limitations": [
+    "Graph alone cannot prove business equivalence, runtime dispatch or dependency purity."
+  ]
+}

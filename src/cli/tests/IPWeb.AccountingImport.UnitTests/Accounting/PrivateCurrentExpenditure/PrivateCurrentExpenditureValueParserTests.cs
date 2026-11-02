@@ -18,6 +18,20 @@ public sealed class PrivateCurrentExpenditureValueParserTests
         Assert.Equal(100m, PrivateCurrentExpenditureValueParser.ParsePercent("100.00000000000001", 2, PrivateCurrentExpenditureField.TotalPercent));
     }
 
+    /// <summary>C15：使用者核准正負中點恢復 legacy ToEven。</summary>
+    [Theory]
+    [InlineData("1.225", "1.22")]
+    [InlineData("-1.225", "-1.22")]
+    [InlineData("1.235", "1.24")]
+    [InlineData("-1.235", "-1.24")]
+    public void Percent_midpoints_match_legacy_to_even(string input, string expected)
+        => Assert.Equal(decimal.Parse(expected, System.Globalization.CultureInfo.InvariantCulture),
+            PrivateCurrentExpenditureValueParser.ParsePercent(input, 2, PrivateCurrentExpenditureField.TotalPercent));
+
+    [Fact]
+    public void Amount_preserves_fifth_decimal()
+        => Assert.Equal(1.23456m, PrivateCurrentExpenditureValueParser.ParseAmount("1.23456", 2, PrivateCurrentExpenditureField.TotalAmount));
+
     [Fact]
     public void Parse_percent_rejects_invalid_value()
     {

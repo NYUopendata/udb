@@ -1,0 +1,982 @@
+schema: ipweb.contract.v1
+id: research.cooperative
+metadata:
+  version: 1.0.1
+  status: root_reviewed_with_user_approved_repeat_acceptance_amendment
+  acceptance_amendment: ../formal-replay/2026-10-05-repeat-import-amendment.yaml
+  candidate_sha256_scope: original_1_0_0_reviewed_candidate_before_acceptance_amendment
+  narrative: review.md
+  bdd: business.feature.md
+  lock_review: root-contract-review.md
+  candidate_sha256: 98776e4ff27b6f6c0340454174f40d9411f1122655d8f49c8a8732d43baff9c5
+scope:
+  report: research-7
+  category: 2
+  command: cooperative
+  tables:
+  - sird_spin_out_and_cooperative_info
+  - sird_spin_out_and_cooperative_employees
+  excluded:
+  - research-6_behavior_changes
+  - formal_database_access
+  - other_slice_changes
+  - source_mutation
+  - push
+source:
+  input: shared_normalized_workbook_and_verified_manifest
+  profiles:
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/研究類/研7.高教學校合作企業新事業部門-以「校」統計
+      - Copy.xlsx
+    sha256: 85ccd79a4b14922f321a7199ee32eaa9994afa304befb70bea8be44b7d27227f
+    sheet: 工作表1
+    rows: 3
+    years:
+    - '111'
+    codes:
+    - '0053'
+    - '1023'
+    - '1030'
+    headers: &id001
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 27
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/研究類/技專-研7.學校合作企業新事業部門-以「校」統計
+      - Copy.xlsx
+    sha256: 85ccd79a4b14922f321a7199ee32eaa9994afa304befb70bea8be44b7d27227f
+    sheet: 工作表1
+    rows: 3
+    years:
+    - '111'
+    codes:
+    - '0053'
+    - '1023'
+    - '1030'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 27
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/研究類/研7.高教學校合作企業新事業部門-以「校」統計
+      - Copy.xlsx
+    sha256: f25ac3756e3bc352272ab50557d40e341cf22ffd167a666b340ec5da5dfe0978
+    sheet: 工作表1
+    rows: 3
+    years:
+    - '111'
+    codes:
+    - '0053'
+    - '1023'
+    - '1030'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 27
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/研究類/研7.高教學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: a09bfe5385187ca1c238ddbad0ff928a1fe0cf0164fc619f9efea31b4bc0e212
+    sheet: 工作表1
+    rows: 1
+    years:
+    - '111'
+    codes:
+    - '1002'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 3
+      n:General: 6
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/研究類/高教-研7.學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: a09bfe5385187ca1c238ddbad0ff928a1fe0cf0164fc619f9efea31b4bc0e212
+    sheet: 工作表1
+    rows: 1
+    years:
+    - '111'
+    codes:
+    - '1002'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 3
+      n:General: 6
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/研究類/研7.高教學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 8ff7f3b8f222b2b9a549f3582954f6e5898733e1ea723358e42eb0aba8b1d632
+    sheet: 工作表1
+    rows: 1
+    years:
+    - '111'
+    codes:
+    - '1002'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 3
+      n:General: 6
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets:
+    - name: 工作表2
+      rows: 2
+      identical: true
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/研究類/研7.技專學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 53b7921da4995a722bfb9fc8b8f62d456d2aab6b3f9f5de94e87f166eed6f904
+    sheet: 工作表2
+    rows: 75
+    years:
+    - '112'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1077'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 231
+      n:@: 444
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/研究類/研7.技專學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 49ece67edbed357b299ee49a28be2371187c2e5ddb562b4fe96e9b964693a04d
+    sheet: 工作表2
+    rows: 75
+    years:
+    - '112'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1077'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 231
+      n:@: 444
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/研究類/研7.技專學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 9ad38da6a5db268e974c5a8df13a6bf80dfbdfe59df6443f1c8e3d5285c9c0c9
+    sheet: 工作表1
+    rows: 75
+    years:
+    - '112'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1077'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1148'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 231
+      n:@: 444
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/研究類/研7.高教學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 0de3092e982e62e60d45c01d50c414061d5e80a98a7f55f5286042e41d05abfd
+    sheet: 工作表2
+    rows: 4
+    years:
+    - '112'
+    codes:
+    - '0002'
+    - '0004'
+    - '0005'
+    - '0031'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 12
+      n:General: 24
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/研究類/研7.高教學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: b5c0ae2c5d6b952017db964742e7a8261dbfc6bfa1bcced484d335010b8e8c46
+    sheet: 工作表1
+    rows: 4
+    years:
+    - '112'
+    codes:
+    - '0002'
+    - '0004'
+    - '0005'
+    - '0031'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 12
+      n:General: 24
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/研究類/研7.技專學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 9a37a52472807542169e8bd94e4915aa103926e5476c489ad5e91c120f8c890e
+    sheet: 工作表1
+    rows: 73
+    years:
+    - '113'
+    codes:
+    - '0022'
+    - '0023'
+    - '0024'
+    - '0025'
+    - '0033'
+    - '0042'
+    - '0043'
+    - '0046'
+    - '0047'
+    - '0050'
+    - '0051'
+    - '0053'
+    - '0144'
+    - '0221'
+    - '0222'
+    - '1018'
+    - '1023'
+    - '1024'
+    - '1025'
+    - '1026'
+    - '1030'
+    - '1031'
+    - '1032'
+    - '1034'
+    - '1036'
+    - '1037'
+    - '1038'
+    - '1040'
+    - '1041'
+    - '1042'
+    - '1043'
+    - '1044'
+    - '1045'
+    - '1046'
+    - '1047'
+    - '1051'
+    - '1052'
+    - '1053'
+    - '1054'
+    - '1055'
+    - '1056'
+    - '1057'
+    - '1060'
+    - '1061'
+    - '1062'
+    - '1063'
+    - '1064'
+    - '1065'
+    - '1069'
+    - '1070'
+    - '1071'
+    - '1072'
+    - '1073'
+    - '1075'
+    - '1076'
+    - '1078'
+    - '1080'
+    - '1082'
+    - '1083'
+    - '1084'
+    - '1168'
+    - '1183'
+    - '1185'
+    - '1282'
+    - '1283'
+    - '1284'
+    - '1285'
+    - '1286'
+    - '1287'
+    - '1289'
+    - '1291'
+    - '1292'
+    - '1293'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 219
+      n:@: 438
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/研究類/研7.高教學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: 24d06d29048df21bb031ccf55e567c0b3ad51f22dc9612be32068ccb7718c771
+    sheet: 工作表1
+    rows: 1
+    years:
+    - '113'
+    codes:
+    - '0002'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 3
+      n:General: 6
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  - path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/研究類/研7.高教學校合作企業新事業部門-以「校」統計.xlsx
+    sha256: e10a752a167281531599dc9bcdd0dffdafd30191886754e9332d374a6086d331
+    sheet: 工作表2
+    rows: 1
+    years:
+    - '113'
+    codes:
+    - '0002'
+    headers:
+    - 年度
+    - 學校代碼
+    - 學校名稱
+    - 合作企業新事業部門總數
+    - 合作企業新事業部門回饋學校之總金額
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    cell_types:
+      s:@: 3
+      n:General: 6
+    max_money_scale: 0
+    unsupported: []
+    merged: []
+    duplicates: []
+    other_sheets: []
+  headers: *id001
+  header_mapping: nine_unique_exact_trimmed_names
+  read_policy: first_physical_blank_row_terminates_preserve_source_order_and_duplicates
+  unsupported_cells:
+  - formula
+  - error
+  - boolean
+  - date
+  - merged
+  numeric: original_numeric_exact_decimal_invariant_no_rounding_identifiers_text_preserve_zeros
+  provenance: original_and_normalized_SHA256_and_original_cells_compare_before_any_query
+  data_source: legacy_ordered_regex_on_original_full_path_MOE_HEDB_TVEDB_STAT_ACCOUNTING_default_MOE
+  data_source_priority:
+  - regex: 教.*育.*部
+    value: MOE
+  - regex: 高.*教
+    value: HEDB
+  - regex: 技.*專
+    value: TVEDB
+  - regex: 統.*計.*處
+    value: STAT
+  - regex: 會.*計.*處
+    value: ACCOUNTING
+  data_source_evaluation: last_matching_regex_on_original_full_path_wins_default_MOE
+  rejection_timing:
+    provenance_and_unsupported: ReadSource_before_query
+    header_and_width: Validate_after_snapshot_read_before_any_write
+  additional_sheet_policy: default_first_physical_sheet; explicit_sheet_allowed_when_original_and_normalized_sheet_names_match_and_nine_headers_validate;
+    acceptance_profiles_cover_first_sheet_only; p05_identical_second_sheet_not_double_imported
+  normalization:
+    prefix: 研究
+    reportName: 研7-學校合作企業新事業部門
+    allowedTransforms: []
+architecture:
+  executor: Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor
+  definition: TrackedPipelineDefinition
+  stages:
+  - role: ReadSource
+    stage: SpinOutReadSourceStage
+    input: ImportRequest
+    output: SpinOutSource
+    responsibilities:
+    - verify_original_normalized_manifest_and_cells
+    - materialize_shared_active_school_snapshot
+  - role: Validate
+    stage: CooperativeValidateStage
+    input: SpinOutSource
+    output: CooperativeValidated
+    responsibilities:
+    - nine_unique_headers_and_row_shape
+    - reject_research6_profile
+  - role: ApplyBusinessRules
+    stage: CooperativeApplyBusinessRulesStage
+    input: CooperativeValidated
+    output: CooperativeRuled
+    responsibilities:
+    - year_counts_feedback
+    - resolve_materialized_snapshot
+    - zero_fill_fixed113_category2
+    - capture_warnings
+  - role: ShapeTarget
+    stage: CooperativeShapeTargetStage
+    input: CooperativeRuled
+    output: CooperativeShaped
+    responsibilities:
+    - category2_id_and_one_parent_four_children
+  - role: PrepareWrite
+    stage: CooperativePrepareWriteStage
+    input: CooperativeShaped
+    output: SpinOutWritePlan
+    responsibilities:
+    - shared_exact_14_9_column_models
+    - exact_decimal_and_text_capacity
+    - single_batch_clock
+  - role: Commit
+    stage: SpinOutCommitStage
+    input: SpinOutWritePlan
+    output: SpinOutCommitResult
+    responsibilities:
+    - invoke_shared_persistence_only
+  - role: ProjectResult
+    stage: SpinOutProjectResultStage
+    input: SpinOutCommitResult
+    output: SpinOutOutcome
+    responsibilities:
+    - summary_trace_warnings
+  query: reuse_existing_ISpinOutUniversityQueryService_LoadSnapshot_and_Dapper_without_changes
+  persistence: reuse_existing_ISpinOutPersistence_JSON_SQL_DataTable_models_without_changes
+  models: shared_readonly_workbook_DTO_separate_Cooperative_business_and_shaped_records_shared_persistence_records
+  forbidden:
+  - DB_access_in_pure_stages
+  - second_executor
+  - eighth_stage
+  - business_logic_in_command
+  new_types:
+  - CooperativeValidated
+  - CooperativeCompany
+  - CooperativeRuled
+  - CooperativeMainRow
+  - CooperativeShaped
+  - CooperativeImporter
+  - CooperativeCommand
+  - CooperativeValidateStage
+  - CooperativeApplyBusinessRulesStage
+  - CooperativeShapeTargetStage
+  - CooperativePrepareWriteStage
+business:
+  school_lookup: trim_source_ID_padleft4_exact_first_match_in_snapshot_including_old_and_nonCURRENT
+  cohort: HEDB_EducationSystem_not_技專校院_including_null_other_datasource_only_技專校院
+  zero_fill: iterate_snapshot_order_skip_when_ANY_current_report_row_UniversityId_matches_append_one_missing_school_then_next_duplicate_skips
+  zero_year: 113
+  source_year: unsigned_digits_Int32
+  counts: legacy_Int32_TryParse_failure_zero_with_located_warning_negative_preserved_with_warning
+  money: legacy_decimal_parse_numeric_grammar_negative_preserved_with_warning_no_rounding
+  money_schema: decimal15_2_max_abs_9999999999999_99_excess_nonzero_scale_reject_before_write
+  id: '{year}-MOE-r6-{resolved_UniversityId}-2'
+  category: source_has_no_investment_header_category2_investment_zero; original filename
+    must not contain 衍生企業 to prevent legacy zero-fill category ambiguity
+  employees:
+  - part-time
+  - secondment
+  - undergraduate
+  - graduate
+  serial_number: 1
+  unknown_school: fail_with_source_location_entire_batch_no_writes_due_required_university_key_schema
+  ambiguous_school: preserve_legacy_FirstOrDefault_do_not_add_nonold_or_CURRENT_filters
+warnings:
+  codes:
+  - InvalidCountZeroed
+  - NegativeCount
+  - NegativeMoney
+  location: source_row_field_school_year_or_zero_fill_school_origin
+  lifetime: per_import_immutable_preserved_on_later_failure
+  fields:
+    InvalidCountZeroed:
+    - 合作企業新事業部門總數
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    NegativeCount:
+    - 合作企業新事業部門總數
+    - 專任教師兼職
+    - 專任教師借調
+    - 在學學生
+    - 畢業學生
+    NegativeMoney:
+    - 合作企業新事業部門回饋學校之總金額
+  granularity: one_code_per_offending_cell_with_original_source_row_field_year_school_raw_value;
+    generated_zero_rows_never_warn
+  failure: capture_each_collected_warning_in_per_import_state_before_possible_later_parse_schema_commit_failure
+persistence:
+  schema_sources:
+  - Docs/ERD/HEIP_114_PRODUCTION/tables/sird_spin_out_and_cooperative_info.md
+  - Docs/ERD/HEIP_114_PRODUCTION/tables/sird_spin_out_and_cooperative_employees.md
+  schema_conflict: ERD_trx_user_accepted_target_candidate_value_Robot_formal_schema_NOT_VERIFIED
+  fixed:
+    active: N
+    trx_user: Robot
+    trx_user_serial_key: 1
+  audit: varchar19_yyyy/MM/dd_HH:mm:ss_batch_clock
+  mode: append_no_deduplication_no_delete
+  repeat_import: reject_duplicate_unique_key_and_rollback_entire_transaction_preserve_existing_rows_references_and_SYS_SEQ
+  unique_keys:
+    main: [serial_number, year, id, data_source, university_key, category]
+    employees: [serial_number, info_id, employees]
+  business_sequence: none_SYS_SEQ_unmodified
+  identity: both_DB_owned_guard_no_KeepIdentity_independent_seeds
+  atomicity: single_transaction_parent_bulk_then_child_bulk_fail_second_rolls_back_both
+  json: new_artifact_object_with_main_and_employees_arrays
+  dry_run: no_writes_MSSQL_conflict_before_source_query_adapter_construction
+  main_columns:
+  - name: rpt_seq
+    sql_type: int
+    nullable: false
+  - name: serial_number
+    sql_type: int
+    nullable: false
+  - name: year
+    sql_type: int
+    nullable: false
+  - name: id
+    sql_type: varchar
+    nullable: false
+    length: 20
+  - name: data_source
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: university_key
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: category
+    sql_type: int
+    nullable: false
+  - name: count
+    sql_type: int
+    nullable: false
+  - name: investment
+    sql_type: decimal
+    nullable: false
+    precision: 15
+    scale: 2
+  - name: feedback_fund
+    sql_type: decimal
+    nullable: false
+    precision: 15
+    scale: 2
+  - name: active
+    sql_type: varchar
+    nullable: false
+    length: 1
+  - name: trx_date
+    sql_type: varchar
+    nullable: false
+    length: 19
+  - name: trx_user
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: trx_user_serial_key
+    sql_type: int
+    nullable: false
+  employee_columns:
+  - name: rpt_seq
+    sql_type: int
+    nullable: false
+  - name: serial_number
+    sql_type: int
+    nullable: false
+  - name: info_id
+    sql_type: varchar
+    nullable: false
+    length: 25
+  - name: employees
+    sql_type: varchar
+    nullable: false
+    length: 15
+  - name: count
+    sql_type: int
+    nullable: false
+  - name: active
+    sql_type: varchar
+    nullable: false
+    length: 1
+  - name: trx_date
+    sql_type: varchar
+    nullable: false
+    length: 19
+  - name: trx_user
+    sql_type: varchar
+    nullable: false
+    length: 12
+  - name: trx_user_serial_key
+    sql_type: int
+    nullable: false
+  json_safety:
+  - absolute_output_path_must_differ_from_original_normalized_manifest
+  - reject_existing_file_directory_or_symlink_before_query_and_at_commit
+  - FileMode_CreateNew_atomic_collision_guard_no_overwrite
+  - artifact_contains_both_arrays_and_preserves_exact_property_names_decimal_values
+  json_artifact_schema: ipweb.research.spin-out.persistence-artifact.v1_shared_table_shape_not_command_identity_category2_marks_research7
+offline_acceptance:
+  overlay: PROPOSED_identity_parent101_step3_child1001_step7_Chinese_Taiwan_Stroke_CI_AS
+  reference: PROPOSED_explicit_source_union_plus_missing_cohort_old_nonCURRENT_inactive_duplicate_null_education_sentinels
+  formal_reference: NOT_RUN
+  formal_schema: NOT_VERIFIED
+  rollback: CHECK_failure_in_child_after_parent_bulk_both_tables_exact_old_rows_unchanged_SYS_SEQ_unmodified_retry_pass
+  evidence: independent_original_Excel_reader_and_snapshot_oracle_JSON_and_SQL
+  all14_sources: two_rounds_no_reset_independent_original_Excel_to_JSON_and_SQL_all_columns_count_sums;
+    preserve_existing_category1_sentinel
+
+formal_snapshot_acceptance:
+  amendment: ../formal-replay/2026-10-05-repeat-import-amendment.yaml
+  source_year: 113
+  first_import: original_Excel_to_JSON_and_SQL_all_fields_match_existing_contract_transforms
+  repeat_import: unique_constraint_rejection_is_expected_existing_rows_and_references_and_SYS_SEQ_unchanged
+  identity_failure: gaps_permitted_no_identity_counter_rollback_requirement
+  evidence: ../formal-replay/2026-10-05-acceptance.md
+  status: PASS_SELECTED_LATEST_PROFILES_FIRST_IMPORT_AND_DUPLICATE_REJECTION_ROLLBACK
+  historical_offline_fields_above: prior_simulated_fixture_results_not_a_formal_repeat_append_requirement

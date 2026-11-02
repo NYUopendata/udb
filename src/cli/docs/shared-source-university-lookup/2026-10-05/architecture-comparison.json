@@ -1,0 +1,16 @@
+{
+  "contract": "shared.university_lookup/3.0.0",
+  "approved_design": "Preserve all runtime types, methods, call edges and stage bindings; change SQL predicate only and rename the misleading SQL constant.",
+  "baseline": "/tmp/research5-filled-roslyn.json",
+  "baseline_sha256": "0b0ea205916cefe88b9c95bc561547fab469ed371ac6c42e5e1a826c6e7584f1",
+  "observed": "/tmp/source-university-roslyn.json",
+  "observed_sha256": "de5eff00fe846525c767f8efee985a41666b7bfa35c6b10d9177b28f66a02d8c",
+  "comparison": "Compare JSON-object multisets after removing file and line location fields, retaining every other field.",
+  "types": {"before":1829,"after":1829,"added":0,"removed":0},
+  "methods": {"before":4930,"after":4930,"added":0,"removed":0},
+  "calls": {"before":17838,"after":17838,"added":0,"removed":0},
+  "stageBindings": {"before":294,"after":294,"added":0,"removed":0},
+  "semantic_diagnostics": 0,
+  "judgment": "PASS",
+  "limitations": ["SQL literal semantics validated by tests, not Roslyn", "Existing AcademicExchange dirty participates in both scans but is not delivered by this batch", "Historical expected graphs remain unchanged"]
+}

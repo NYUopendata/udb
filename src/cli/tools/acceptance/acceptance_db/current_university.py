@@ -3,7 +3,7 @@ import json
 
 
 def sql_text(value):
-    # SQL Server's identifier/status comparisons ignore trailing spaces and case.
+    # Preserve existing CI/trailing-space eligibility checks for status flags.
     return (value or '').rstrip(' ').upper()
 
 
@@ -12,11 +12,16 @@ def select_source_universities(masters):
     for row in masters:
         if sql_text(row.get('ACTIVE')) != 'Y' or sql_text(row.get('IS_OLD')) == 'Y':
             continue
-        eligible.setdefault(row['ID'], set()).add((row['K'], row['NAME']))
+        # Candidate identity explicitly ignores edge whitespace and case.
+        # Keep NULL distinct from empty text; this is not a full collation emulator.
+        code = sql_text(row['ID'].strip())
+        candidate = tuple(None if value is None else sql_text(value.strip())
+                          for value in (row['K'], row['NAME']))
+        eligible.setdefault(code, {}).setdefault(candidate, (row['K'] or '').strip())
     ambiguous = sorted(code for code, candidates in eligible.items() if len(candidates) != 1)
     if ambiguous:
         raise ValueError('Ambiguous source university reference: ' + ','.join(ambiguous))
-    return [dict(ID=code, K=next(iter(candidates))[0]) for code, candidates in sorted(eligible.items())]
+    return [dict(ID=code, K=next(iter(candidates.values()))) for code, candidates in sorted(eligible.items())]
 
 
 def snapshot_source_universities(args, sql_json):

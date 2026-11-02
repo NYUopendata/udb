@@ -27,6 +27,25 @@ public sealed record FinancialSituationRawRow(
     string? Result,
     string? Comment);
 
+[DataContract("accounting.financial_situation.business_row")]
+public sealed record FinancialSituationBusinessRow(
+    int SourceRowNumber,
+    int Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string AuditRange,
+    int? NoneCount,
+    int? ImproveCount,
+    int? ReviseCount,
+    int? RecoverCount,
+    int? InquiryCount,
+    int? OtherCount,
+    bool HasTrace,
+    string? TraceFactor,
+    string? Result,
+    string? Comment);
+
 [DataContract("accounting.financial_situation.normalized_row")]
 public sealed record FinancialSituationRow(
     int SourceRowNumber,

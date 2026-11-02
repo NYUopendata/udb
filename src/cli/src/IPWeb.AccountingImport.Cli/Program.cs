@@ -26,6 +26,18 @@ return args.Length > 0 && args[0] == StatUniversityAreaOfLandCommand.Name
     ? MoeTuitionFeeStandardCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "school-fees-charges-standards"
     ? SchoolFeesCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == ResearchAuthorizationCommand.Name
+    ? ResearchAuthorizationCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == CooperativeCommand.Name
+    ? CooperativeCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == SpinOutCommand.Name
+    ? SpinOutCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == TeacherResearchSponsorCommand.Name
+    ? TeacherResearchSponsorCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == IntellectualPropertyCommand.Name
+    ? IntellectualPropertyCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "research-industry-cooperative-research-project"
+    ? IndustryResearchCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-stat-student-statistics"

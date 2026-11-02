@@ -6,6 +6,11 @@
     <Project Path="src/IPWeb.AccountingImport.Contracts/IPWeb.AccountingImport.Contracts.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/IPWeb.ResearchImport.ResearchAuthorization.Tests/IPWeb.ResearchImport.ResearchAuthorization.Tests.csproj" />
+    <Project Path="tests/IPWeb.ResearchImport.Cooperative.Tests/IPWeb.ResearchImport.Cooperative.Tests.csproj" />
+    <Project Path="tests/IPWeb.ResearchImport.SpinOut.Tests/IPWeb.ResearchImport.SpinOut.Tests.csproj" />
+    <Project Path="tests/IPWeb.ResearchImport.TeacherResearchSponsor.Tests/IPWeb.ResearchImport.TeacherResearchSponsor.Tests.csproj" />
+    <Project Path="tests/IPWeb.ResearchImport.IntellectualProperty.Tests/IPWeb.ResearchImport.IntellectualProperty.Tests.csproj" />
     <Project Path="tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj" />
     <Project Path="tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj" />
     <Project Path="tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj" />

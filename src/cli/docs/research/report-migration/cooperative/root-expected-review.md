@@ -1,0 +1,11 @@
+# 研7骨架、RED與Expected獨立審查
+
+日期：2026-10-05。root判定：PASS，准進入實作填充；非資料驗收完成。
+
+Expected SHA-256 `287230e17b5d66e4b9e9e613c9dc5edaea5363a48ff23bac65502011b7a190d9`，contract SHA-256 `f3971d1fbb55f1f13c5361a8bf0b1bef77c907f2144a488e296960b30a63a223`，本關鎖定後不可由Observed重建覆寫。
+
+root直接讀取新四階段及command，確認仍為NotImplementedException骨架，Importer僅DI、單一TrackedPipelineExecutor及research.cooperative.import definition。skeleton-lock九檔SHA均吻合。Expected的32型別、七角色相鄰input/output與已審contract相符，納入共享reader/query、port與兩adapter。
+
+build結果成功。直接查閱RED原始log：79實際測試中63 FAIL、16 PASS、0 skip；失敗包括業務stub、未知學校錯誤碼不符、缺少warning等可觀察斷言，非編譯或收集失敗。研6原始log為67 PASS、0 fail。已審數值邊界、補零與跨profile測試；重用共同reader控制組不算研7業務GREEN。
+
+骨架semantic輸出32型別、七bindings、209呼叫、零diagnostics與零結構偏移。architecture.py明示PASS_STRUCTURAL_ONLY：不能以型別/名稱掃描取代實作責任及間接效果審查。填充後必須fresh scan，核對Program→command→importer、實際definition executor、共享介面dispatch、純階段helper及無旁路；Observed需另存，差異明列。後續先完成架構審查再完整GREEN與隔離SQL驗收。

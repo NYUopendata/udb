@@ -1,0 +1,36 @@
+schema: ipweb.contract.v1
+id: accounting.identity.acceptance
+kind: acceptance_contract
+metadata:
+  version: "1.0.0"
+  status: implemented
+  date: "2026-10-03"
+bindings:
+  narrative_ref: narratives/accounting-identity-acceptance.md
+scope:
+  runtime: [RelatedRatio, PrivateAllIncomes, PrivateCurrentExpenditure, PrivateCapitalExpenditure]
+  verifiers: nine_append_accounting_commands
+identity:
+  owner: destination_database
+  bulk_keep_identity: false
+  input: batch_local_placeholder_not_allocated_business_key
+  business_key_allocator: unchanged_SEQ_RPT_with_existing_capacity_guards
+oracle:
+  identity_first: explicit_caller_expected_first_value_not_observed_target_minimum
+  identity_increment: explicit_positive_integer
+  business_start: independent_expected_start_now_value
+  api_without_identity_options: source_write_plan_ordinal_only_not_sql_identity_proof
+  cli_identity_options: both_required
+  invalid_configuration: reject_before_database_read
+  numeric_precision: preserve_stored_decimal_scale
+  web_year_sum: exact_decimal_conversion
+fixtures:
+  source: repository_erd_with_explicit_offline_identity_overlay
+  identity: {seed: 101, increment: 3}
+  failure_injection: test_only_business_key_unique_constraint
+  rollback: committed_rows_and_SYS_SEQ_unchanged_identity_gaps_allowed
+verification:
+  red: [four_adapters_keep_placeholder, web_string_year_sum, nine_verifier_cli_identity_options]
+  green: [unit, integration, python, architecture, analyzer, functional]
+  source: thirteen_profiles_two_log_modes_and_shared_web
+  formal_schema_equivalence: not_claimed
