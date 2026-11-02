@@ -1,102 +1,88 @@
 # 四個命令的行為契約
 
-本頁為候選CLI介面，以下命令尚不存在；不能將範例當成已可執行工具。正式實作先鎖定Contracts與BDD。
+本頁為尚未實作的CLI設計；規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
-`ulist` 是獨立可執行檔。所有命令接收明示scope／batch，不從工作目錄、檔名或目前日期推定；`--connection-env` 的值是環境變數名稱，不是連線字串。stdout只輸出結構化結果，診斷走stderr；預設不印教師姓名、電話或連線內容。
+獨立可執行檔`ulist`；四命令明示`--year`、`--source`、`--section first|second|third`。section對應IMPORT_TYPE；`--batch`識別同section內的修訂批次，不能把section與BatchId混用。scope／manifest／Excel「匯入版本」不一致就回結構錯誤，不從檔名或目前時間猜值。
 
-結果目錄包含 `run-result.json` 與命令產物；資料集輸出都要記錄scope、來源hash、rules/profile/schema版本、程式SHA、開始結束時間、寫入狀態及已完成檢查。`success` 必須在所有必要IO完成後成立。
+直接選指定section的資料，不另要求使用者選「校稿／正式」模式或取得ACTIVE發布資格才能產查詢／書冊。只有比較baseline依需求必須是上一期已公開資料。寫入仍不自動發布。
 
-| Exit code（候選） | 語意 |
+`--connection-env`接收環境變數名稱；stdout結構化結果，stderr診斷，不印連線secret或教師個資。所有結果記錄scope、section、BatchId、輸入及規則hash、程式SHA、寫入狀態及來源列數。
+
+| Exit code | 語意 |
 |---:|---|
-| 0 | 完成且無待修正issue，或確認相同batch已完成 |
-| 2 | 處理完成但有拒絕列／品質問題／身份待確認；JSON明示是否已提交 |
-| 3 | 結構／參數／參照契約不成立，零資料寫入 |
-| 4 | 技術失敗；未提交或已回滾 |
-| 5 | 已提交但必要產物尚未完成，可恢復報告；不能重插資料 |
-| 6 | batch內容、scope或並行版本衝突，未寫入 |
+| 0 | 完成且無待修正issue，或同一次操作已完成 |
+| 2 | 有拒絕列／品質問題；JSON明示是否已提交 |
+| 3 | 結構／參數／參照契約錯誤，零寫入 |
+| 4 | 技術失敗，未提交或已回滾 |
+| 5 | 已提交但必要產物尚未完成，可恢復報告 |
+| 6 | 未明示替換、批次或並行版本衝突，未寫入 |
 
 ## import
 
 ```text
 ulist import --input standard.xlsx --manifest manifest.json
+  --year 114 --source HEDB --section third
   --mode validate|commit --connection-env ULIST_TEST_CONNECTION
   --result-dir <new-run-directory>
 ```
 
-- `validate` 可以讀參照資料，但不得取號或寫DB；`commit` 寫已驗證的候選資料、錯誤資料與receipt。
-- 僅讀標準12表及sidecar；不支援直接猜原始高教／技專格式。
-- 所有列先完成結構、型別、關聯、規則判斷；結果分接受、明訂來源排除、拒絕列或候選品質問題，數量可對帳。明訂排除不是品質錯誤，本身不使exit變2。
-- `import-result.xlsx` 具有 Summary、Accepted、Excluded、Rejected、Issues；每表單列表頭，附原始座標、來源列ID、規則ID、原因、處置與已提交鍵。成功沒有錯誤也必須輸出空Issues表。
-- 關聯缺失的子列明示ParentRejected，不能被忽略。傳統WRONG表未涵蓋的錯誤保留Excel與ledger。
-- 以完整batch為SQL交易邊界。`ACTIVE=N` 不發布；不呼叫 expertise-diff、create-material-view 或 creat-book。
-- 重跑同一batch回既有receipt並補產必要產物；內容漂移回Conflict。
+- 接受兩來源合併workbook時`--source all`，仍依各列來源隔離身份；section必須與manifest一致。
+- 結構錯誤全批拒絕；身份／父關聯無效拒絕該列與無法掛接子列；一般品質issue保留候選資料及結果。SQL所有本批表同一交易。
+- 每個教師／主管來源列建立獨立內部記錄；相同姓名、外部ID或內容不合併、不去重。SourceRowId只是來源追蹤與重送保護，不是跨期人員ID。
+- `validate`只讀參照不取號；`commit`寫候選、WRONG／issue及receipt。保持ACTIVE=N，不呼叫其他三命令。
+- `import-result.xlsx`含Summary、Accepted、Excluded、Rejected、Issues；Excluded僅用於程式碼或使用者明定的排除，不因Excel說明自行排除。完整Issues保留，另記舊錯誤輸出是否呈現及理由，不刪除不分系原有issue。
+- 相同batch重跑回receipt、不重插；不同內容為新BatchId。同來源／年度／學期／section修訂須明示`--replace-batch <old-id>`，原子更新選定批次對應，保留舊資料及人工紀錄。first、second、third可並存，不互相替換。
+- 替換只是本CLI批次選擇及候選版本替換，不包含網站發布或人工檢核狀態轉移。未明示替換時回Conflict。
 
 ## expertise-diff
 
 ```text
-ulist expertise-diff --current current-scope.json --baseline baseline-scope.json
-  --policy expertise-policy-v1.json --mode report|commit
-  --include-rejected-teachers --connection-env ULIST_TEST_CONNECTION
+ulist expertise-diff --year 114 --source TVEDB --section third --batch <current-id>
+  --baseline-year 113 --baseline-section second --baseline-snapshot <published-id>
+  --mode report|commit --connection-env ULIST_TEST_CONNECTION
   --result-dir <new-run-directory>
 ```
 
-使用者已指定此功能獨立命令。current與baseline各包含來源、年度、學期、批次、active條件和snapshot／batch ID；不保留硬編碼年份或TRX_DATE門檻。正常教師與錯誤教師分別取資料，不跨來源／期間誤配。預設report；commit只寫可唯一判定且符合政策的QC記錄。
+依FrmRptUlistTeacherExpertiseDifferent，直接比較正常教師三路及WRONG來源；**不要求先執行create-material-view**。本期以指定section／BatchId選取，baseline以指定上一期公開快照選取，不擅自以year-1／SECOND／目前View硬編碼代替。
 
-依格式主要業務邏輯B13，無法匯入教師須視新資料、一律列入檢核報表，不因匹配不到前期而省略。正常教師才走下列歷史配對流程；WRONG教師有可追溯持久鍵時建立新資料QC候選，無安全鍵者仍列報表並回待補狀態，不能假稱QC已寫入。`--include-rejected-teachers`為預設啟用的契約，省略選項不代表排除WRONG路徑。
+行政路徑以學校統計碼＋姓名join；院／系再加單位名稱，來源／路徑範圍隔離。它只是資料比較，沒有穩定人員ID優先配對、改名追蹤、長期身份或去重。多筆歷史命中保留比較組合與兩側列鍵，不取第一筆、不改成身份審核流程。
 
-### 配對與結果決策
+比較選入條件以legacy為主，見程式碼優先文件的NULL真值表。非NULL不同或歷史NULL選入；本期NULL／歷史非NULL依舊SQL不選入並明示原因。若要修正該SQL語意，另列行為變更，不能以測試期望偷偷改掉。WRONG使用同一明示公開baseline，不沿用其錯誤硬編碼期間；不單憑格式改成所有WRONG無條件寫QC。
 
-| 條件 | 分類 | QC處置 |
-|---|---|---|
-| 身份資料無效 | InvalidIdentity | 不建立QC，列錯誤 |
-| 穩定外部ID的跨批次語意已被證明，唯一命中 | Compare | 比較專長 |
-| 無穩定ID；核定舊相容鍵（學校／聘任層級／單位／姓名）唯一命中 | CompareWithFallback | 記錄fallback策略，不隱藏匹配依據 |
-| 配對0筆 | NewTeacher | 依新教師納入政策建立QC，空歷史不冒稱Changed |
-| 配對多筆或單位改名無對照 | Ambiguous | 不自動選一筆／不產多筆QC |
-| 唯一配對、兩側均NULL | BothMissing | 品質問題，不冒稱相同有效專長 |
-| 唯一配對、一側NULL另一側有值 | AddedValue／RemovedValue | null-safe差異 |
-| 唯一配對、非NULL文字相同 | Unchanged | 不建立新的QC |
-| 唯一配對、非NULL文字不同 | Changed | 建立QC候選 |
-| 既有QC符合冪等身份 | AlreadyReviewed | 不重複插入；原CHECK_STATUS不得重置 |
+`report`輸出比較結果，不寫QC；`commit`將選中差異寫`QC_TEACHER_EXPERTISE`，欄位映射沿用SqlExecute（HIS_EXPERTISE、TEACHER_KEY、DATA_SOURCE等），與receipt同一交易。每個被選中的本期列／歷史列組合有可追溯結果，報表分開列來源筆數、比較組合數及QC寫入筆數。
 
-先判身份狀態，再判配對筆數，再比較值，最後判既有QC；每層唯一命中。空字串、空白、「無」、NULL是否等價由policy逐項列明；預設保留區別，不替使用者裁定業務同義。
-
-產物 `expertise-diff.xlsx` 包含 Summary、Changes、New、Unchanged、Ambiguous、Invalid；帶current／baseline來源鍵及比對理由。commit寫 `QC_TEACHER_EXPERTISE` 與ledger同交易；新的CHECK_STATUS=N／ACTIVE=Y。超過HIS_EXPERTISE儲存長度時拒絕該寫入計畫，不截字。
+不管理既有QC的重新審核、停用、重新啟用或人工狀態；不以既有QC狀態決定新的業務流程。只對同次比較操作以current hash＋baseline hash＋rules hash及receipt防止重送。超出DB長度時報錯，不截字；技術冪等不代表教師去重。
 
 ## create-material-view
 
 ```text
-ulist create-material-view --scope scope.json --mode preview|commit
-  --connection-env ULIST_TEST_CONNECTION --result-dir <new-run-directory>
+ulist create-material-view --year 114 --source all --section third --batch <id>
+  --mode preview|commit --connection-env ULIST_TEST_CONNECTION
+  --result-dir <new-run-directory>
 ```
 
-遷移 `FrmTeacherQuery`，目標為填入 `SYS_RPT_TEACHER_QUERY`，不是建立SQL View。scope明示來源、年度、學期、批次、候選／已發布狀態；不能把舊碼註解掉的ACTIVE條件當契約。
+依FrmTeacherQuery，從系／院／行政三路整理到`SYS_RPT_TEACHER_QUERY`，不是CREATE VIEW。支援third，不沿用舊enum只有First／Second的限制。
 
-TeacherMaterialService分別投影系、院、行政教師，保留來源路徑及單位身份；將Full/Part映成專任／兼任、保留POSITION、職級序、學系ISCED及前四碼。所有dictionary查找須可對帳，找不到職級不得因inner filter消失。合法多重聘任保留，重複join擴張拒絕或依明示identity去重。
+每個來源教師列獨立投影，保留TEACHER_KEY與RowMap；多學制join造成的額外展開須從查詢設計避免，不能用全欄DISTINCT把真實來源重複列消掉。原職級、學制與字典篩選依程式保留並提供未投影原因，不直接用文件放寬條件。
 
-preview產 `material-preview.xlsx` 與預期列／scope摘要，零寫入。commit以單一交易替換該scope的既有投影並保存receipt；若scope無預期資料，預設停止，不把意外空結果當成刪空授權。需清空的操作另以明示選項與預覽計畫支持。
-
-新資料預設CHECK_STATUS=N／ACTIVE=N；此命令不等同發布。若替換會影響已發布或已人工檢核列，預設Conflict，另設受控遷移策略，不任意重設人工狀態。新連線驗證28欄投影及範圍外摘要，重跑結果不增加列數。
+`preview`只產預期結果；`commit`依指定批次產資料，同次操作重跑不append。需要重建時明示替換對應產製批次，保留歷史與範圍外資料。初始CHECK_STATUS=N／ACTIVE=N沿用程式，不新增已發布資料才能執行的gate，也不代替網站發布。
 
 ## creat-book
 
 ```text
-ulist creat-book --scope scope.json --layout book-layout-v1.json
-  --universities-per-file 10 --connection-env ULIST_TEST_CONNECTION
-  --output-dir <new-book-directory>
+ulist creat-book --year 114 --source all --section third --batch <id>
+  --layout book-layout-v1.json --universities-per-file 10
+  --connection-env ULIST_TEST_CONNECTION --output-dir <new-book-directory>
 ```
 
-名稱保留 `creat-book`。遷移 `FrmQueryBookByGemBox.cs`＋`ExportDoc.cs`；讀DB不寫DB。scope明示期間、批次及active條件，必要時指定學校範圍。出版名單與查詢資料實體化是兩種不同read model，不以後者替代前者。
+保留使用者拼字；遷移FrmQueryBookByGemBox＋ExportDoc。依指定section產製，不硬編碼SECOND，不增加校稿／正式二選一流程。書冊內容、選校及排序依程式；DOCX說明作對照，不能自動加入新排版業務規則。
 
-- BookModel明示校序、名稱、校區／地址／聯絡、沿革與創校年月、簡史、行政主管、院系學制／主管、其他單位主管、代理標示。
-- 預設每10校一DOCX，沿用範圍檔名與章節規則；以跨平台Path處理輸出路徑。0校回明確EmptyScope，不能成功卻沒有產物；1／10／11校與尾批都有案例。
-- 排序須有穩定tie-breaker；ROWID不連續時檔名與manifest都列實際校序，不能假設是資料庫identity順序。
-- `book-manifest.json` 列每檔包含學校、scope、來源snapshot、字型與renderer版本、章節計數、成功／失敗。先在暫存目錄完整產製，再發布新目錄；失敗不留下貌似完整的輸出集合。
-- GemBox授權由外部設定載入；PMingLiU及中文字型可用性需實測。缺字、license限制、例外或截頁不能回成功。若使用替代字型，必須另核定版面baseline。
-- 驗證DOCX內容／OOXML結構與實際渲染頁面；不以二進位相同作要求。PDF可作驗收視覺產物，正式命令以DOCX為必要輸出。
+BookModel明示學校、校區、沿革、簡史、行政／院系主管與學制。代理旗標為是時，以本列姓名顯示代理。預設10校一DOCX，校序及實際包含學校寫manifest；0校回EmptyScope。只讀DB、不發布網站、不觸發其他命令。
 
-## 禁止隱含耦合
+字型及GemBox版本需可重現，授權由外部設定；缺字、截字或輸出失敗不能回成功。先完整產製暫存目錄，再發布輸出目錄。驗證內容、OOXML及實際渲染，不能只比較DOCX二進位hash。
 
-不提供會自動接著發布／改舊批次／寄信的隱含流程。未來若有批次腳本串命令，每步使用前一步receipt和明確scope，遇到待確認／技術失敗即依執行計畫停在對應邊界；不能忽略exit=2/5。
+## 命令範圍
+
+CLI涵蓋匯入、資料整理、比較選差異寫入及書冊產製；不處理人工審核、發布、通知或QC生命週期。命令可獨立呼叫，批次腳本依明示scope與receipt串接，不忽略失敗。

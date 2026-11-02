@@ -5,11 +5,14 @@
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
 
+**規則以程式碼為主，文件僅參考；使用者明確指定的調整優先。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
 - CLI 與目前資訊公開 `src/cli/` 分開 solution、建置、測試與發佈。
 - 四個命令：`import`、`expertise-diff`、`create-material-view`、`creat-book`。保留使用者指定的 `creat-book` 拼字。
+- 固定欄位規格使用共用、不可變的class primitive參考型別；各角色業務規則分開。
 - 重要業務判斷具名且可獨立測試，例如 `DepartmentManagerCanNotBeEmpty.Apply`。
 - 從 `plan-work` 原始資料走完整驗收；以受控 CREATE TABLE／參照資料建立可拋棄 Docker SQL Server。
 - 每個完成邊界更新 worklog、handoff 並作原子提交。不使用 plan skill 或其狀態管理。
@@ -27,11 +30,13 @@
 
 | 文件 | 用途 |
 |---|---|
+| [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
 | [source-standard.md](source-standard.md) | 兩來源轉換規則、單列表頭與來源對帳 |
 | [standard-columns.md](standard-columns.md) | 12 張標準工作表完整欄名順序 |
 | [schema-and-database.md](schema-and-database.md) | 19 表schema差異、關聯與Docker建置設計 |
+| [primitive-design.md](primitive-design.md) | 參考型別primitive、Shared／legacy對照、共用欄位驗證與測試 |
 | [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |
@@ -72,7 +77,7 @@
 
 ## 7. Current progress
 
-調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00～WI09產品工作尚未執行。P4已下載4份OpenInfo規格／說明並修正契約與規則，產品仍未實作。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
+調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00～WI09產品工作尚未執行。P4已下載4份OpenInfo規格／說明。P5依使用者要求改為程式碼優先、明訂section與教師不去重；撤回文件覆蓋程式的推論，補足Shared／legacy共用primitive參考型別設計，產品仍未實作。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
 
 ## 重現本輪文件檢查
 

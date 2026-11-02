@@ -46,3 +46,15 @@
 - 範圍：本次只有文件、候選契約、唯讀檢查工具及下載參考檔。沿用P3記錄的同產品基準build/test，不重跑無關產品測試；未執行新CLI、Docker或書冊渲染。
 - 下一步：WI00核對格式衝突及逐欄條件必填；WI03解決兩位小數與DB scale=0差異；WI08核對下載DOCX的圖像與當期書冊。全部產品WI仍PLANNED。
 - P4與本段一同原子提交，SHA由git log查詢，不推送分支。
+
+## P5：程式碼優先、使用者決定及共用primitive
+
+- P4 commit：`75123d22a`。接收六項決定、規則以程式碼優先，以及重複欄位採primitive參考型別的要求。
+- 完成：撤回P4僅憑文件新增必填／排除的推論；section明訂first／second／third，契約revision 3新增共用匯入版本欄；教師來源列全部獨立，不去重、不建跨期身份主檔，不擴充人工QC生命週期。
+- 查核：FrmTeacherQuery寫SYS_RPT_TEACHER_QUERY，差異Form直接讀基礎教師／關聯表，未找到前置呼叫；公開View及QcPublishedController不構成差異前置依賴。未檢查正式庫未封存排程。
+- 查核：匯入程式對0年限產issue；UlistErrorQueries.GetEduSystemInfoError依Additional／系名／Comment排除不分系對外錯誤列。拆成匯入驗證與錯誤輸出資格兩個規則，包含SQL NULL行為。
+- 完成：primitive-design整理Shared／UlistInputModel／Seed的class與驗證，規劃不可變參考型別、共用factory結果、raw追溯及角色業務規則。查到ContractRank_Spec與實作不一致，以Instructor實作為準；只讀舊Spec，未執行。
+- 驗收設計：補代理取本列姓名、35中文字當量、六碼郵遞區號、primitive跨表共用／值相等／不可變案例；值相等不得造成教師列去重。
+- 文件驗證：96筆來源hash、180個格式欄位映射、12張標準表、19表metadata、section映射、JSON、本機連結及64個planned CaseId通過；Python語法及git diff --check通過。檢查命令見handoff。
+- 範圍：只有規劃／契約／分析證據與文件檢查工具；沒有產品primitive、新CLI、Docker或書冊渲染測試。無產品程式變更，未重跑P3記錄的既有CLI回歸。
+- 下一步：WI00按程式鎖定逐路判準，WI01建立primitive與獨立solution；schema、baseline、書冊View等資源按相依工作補證。P5與本段一同原子提交，不推送。

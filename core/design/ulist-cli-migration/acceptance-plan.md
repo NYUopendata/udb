@@ -1,5 +1,7 @@
 # 測試與驗收計畫
 
+規則來源以程式碼優先，使用者明確指定的變更覆蓋對應舊行為；文件僅參考。判準見 [已確認決定](code-priority-decisions.md)。
+
 ## 驗收主張
 
 本頁定義後續驗收，所有案例目前均為 **PLANNED**。本輪只完成來源盤點與設計檢查，沒有新版CLI、轉換器或Docker實寫通過的證據。
@@ -24,7 +26,7 @@
 
 初始完整回放使用 [source-workbooks.json](evidence/source-workbooks.json) 中的13份raw_candidate：一份高教xls＋12份技專xlsx。兩份legacy_prepared_reference僅比對，不取代raw；[reference-artifacts.json](evidence/reference-artifacts.json) 的歷史／第二次來源與DOCX只能在各自批次條件確認後作參考。
 
-來源包先明確列檔、hash、provider、year=114、semester候選1、stage=FIRST、profile版本及所有sheet。學期1源自舊碼行為，正式驗收須鎖定此選擇。後續SECOND／113歷史另建manifest，不把不同階段混成一份來源。
+來源包先明確列檔、hash、provider、year=114、semester候選1、section=first、profile版本及所有sheet。學期1源自舊碼行為，正式驗收須鎖定此選擇。後續SECOND／113歷史另建manifest，不把不同階段混成一份來源。
 
 每個來源列都有唯一SourceRowId與處置。必要守恆：
 
@@ -53,20 +55,20 @@
 | N09 | 原始字串含單引號、HTML、全形、emoji、=開頭 | 原值可回復；Excel不執行公式、不加SQL escape污染 |
 | N10 | 手工修改standard.xlsx但不更新manifest | CLI拒絕hash不符，零DB寫入 |
 | N11 | 學院主管舊別名、系聘單位名稱／學院名稱 | 主管不消失；系所名稱不錯塞學院欄 |
-| N12 | 原始缺學年、技專主管ID或單位類別 | manifest／not_supplied逐一套用；必填人員ID缺失回違規，不以row hash補成合法ID |
+| N12 | 原始缺學年、技專主管ID或單位類別 | manifest／not_supplied逐一套用；缺人員ID保留空值及獨立內部鍵，不以文件Null=N新增拒絕 |
 
 ### 領域規則與關聯
 
 | ID | Given／When | Then |
 |---|---|---|
-| R01 | DepartmentManagerCanNotBeEmpty依OpenInfo修正的決策表四列 | 各唯一命中Passed／Violated／NotApplicable／Indeterminate，ERROR_DEP_M對應正確 |
-| R02 | 同教師跨系兼任、同系重複ID、同名不同人 | 保留合法多重聘任；重複依契約拒絕；不得按姓名合併 |
+| R01 | DepartmentManagerCanNotBeEmpty依FrmRptQueryImport的決策表四列 | 各唯一命中Passed／Violated／NotApplicable／Indeterminate，ERROR_DEP_M對應正確 |
+| R02 | 同教師跨系兼任、同系重複ID、同名不同人 | 每個不同來源列都保留，包含相同ID與內容；不按姓名／ID去重；只防同次操作重送 |
 | R03 | 子資料先出現／母資料缺失／母列被拒絕 | 合法順序打亂不影響結果；缺母與ParentRejected可追溯，無孤兒 |
-| R04 | 無沿革／無Build／無校區／無校本部 | 各別規則捕捉；空集合不被Where==null錯誤放過 |
-| R05 | 聯絡值為空、無、合法、不合法，代理Y但無名 | 每欄規則及代理規則各出結果；不改輸入 |
+| R04 | 無沿革／無Build／無校區／無校本部 | 依程式分別記錄檢查結果；Where==null導致未報的舊缺陷另列差異，未核定不以文件新增必須報錯 |
+| R05 | 聯絡值為空、無、合法、不合法，代理Y、本列有名但另一代理姓名欄空 | 聯絡依程式；代理為是且本列姓名存在時合法，另一代理姓名欄可空，輸出取本列姓名 |
 | R06 | 專長空／問號／250／251／450／451與UTF-16邊界 | 內容與長度分開；不得拿空值驗證當長度驗證 |
-| R07 | 招生狀態Y／N／未知，年限0／3.5，備註含不分 | 不分系招生且指定備註時0學分合法；不能套用至0年限；3.5保留；無重複issue或捨入 |
-| R08 | 字典查找0／1／2筆，院主管／系主管旗標反例 | 零／多筆不取第一筆；學院規則不能依錯誤旗標漏報 |
+| R07 | 招生狀態Y／N／未知，年限0／3.5，備註含不分 | Stop=Y時按匯入程式產issue；錯誤輸出依Additional／系名／Comment篩選；NULL與不分系分開說明，不宣稱匯入零錯誤 |
+| R08 | 字典查找0／1／2筆，院主管／系主管旗標反例 | 字典零／多筆可追溯；學院按程式實際旗標結果驗證，建議修正另列 |
 | R09 | 校長、副校長、一般主管、教師 | 唯一角色；分類不在DB寫入時偷偷變更 |
 
 UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命中（適用時）案例；上述矩陣是必測情境，不是單純方法呼叫覆蓋率。
@@ -75,11 +77,21 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 
 | ID | Given／When | Then |
 |---|---|---|
-| R10 | 技專三路離職教師、校外教學、排除系所類別及高教對照 | 來源限定Excluded及原因可查；高教不套技專限定規則；Python不刪資料 |
-| R11 | 對內招生／停招／特殊專班來源列 | 匯入與呈現分離；不呈現不等於來源列消失，分類與狀態可回溯 |
-| R12 | 本年主管12／11位、去年10／12位或缺快照 | 按B9檢核；不足12且缺去年時Indeterminate，不能當通過 |
-| R13 | 專長35／36中文字及混合英文、HTML／電話區碼規格衝突 | 35字填報與DB容量分開；未裁定的混合計數／矛盾regex不得假稱驗收 |
-| R14 | 模板180欄、主管來源ID缺值、表4新增分類與行政傳真分機 | 欄位逐一對應；缺ID回違規，不靠來源row hash冒稱符合Null=N |
+| R10 | 文件要求排除，但程式無對應排除的來源列 | 不因文件刪列；以程式實際分流結果驗收，差異有來源 |
+| R11 | 對內招生／停招／特殊專班來源列 | 按匯入及ExportDoc各自程式條件驗收，不由文件新增跨階段排除 |
+| R12 | 程式未檢查12位主管但文件有此敘述 | 不加入新的12位阻擋規則，保留文件差異 |
+| R13 | 35中文字、70英文字母、69英文字母＋一標點、34中文＋兩英文 | 當量35／35／35.5／35，只有35.5超限；不截字，DB容量另驗 |
+| R14 | 模板180欄、主管來源ID缺值、表4新增分類與行政傳真分機 | 欄位逐一對應；缺ID依程式可建立內部身份但外部ID仍空，不能依文件新增拒絕 |
+
+使用者明確調整及共用欄位物件：
+
+| ID | Given／When | Then |
+|---|---|---|
+| R15 | 郵遞區號012345、12345、1234567、含非數字 | 僅6位數字文字通過，保留前導零；不補碼、不截碼 |
+| R16 | 代理為是、本列姓名有值，另一姓名欄空白或不同值 | 代理投影取本列姓名；舊欄原值保留追溯，不因空白拒絕 |
+| R17 | StatId、YesOrNo、Period、ContractRank的實作與Shared Spec衝突 | 預期以程式為主；講師對應Instructor；不以文件8碼限制取代程式系碼6至8碼 |
+| R18 | 不同工作表使用相同電話／專長值、角色必填不同、解析失敗 | 共用primitive產相同格式結果，角色規則獨立；raw及來源座標保留 |
+| R19 | 相同值的兩個class primitive、重複Validate、兩個教師來源列 | 值相等／hash一致且不可變；兩教師列仍各保留，不因primitive相等去重 |
 
 ### SQL與結果產物
 
@@ -87,10 +99,10 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 |---|---|---|
 | D01 | fresh volume＋CREATE SQL＋seed | sys.columns等與schema-manifest逐欄一致，必要索引／constraint可驗證 |
 | D02 | 一校完整12表的小型兩來源fixture，commit | 實體、關係、錯誤表、ledger逐值相符；新連線可見 |
-| D03 | 有合法列、品質issue、無效子列 | 三種disposition對帳，正常資料不含孤兒，issue不漏不重 |
+| D03 | 有合法列、品質issue、無效子列 | 所有適用disposition對帳，正常資料不含孤兒；legacy重複檢查保留可辨識來源 |
 | D04 | 第k張表bulk故障／長度超限／鍵碰撞 | 所有本批表及ledger零殘留；不假稱identity值回復 |
 | D05 | 相同batch連跑兩次／兩程序同時commit | 僅一批資料；另一AlreadyImported或Conflict，無重複QC |
-| D06 | 同scope不同內容、混年度、錯schema或非測試DB | 預檢拒絕，既有資料與序列安全性可查核 |
+| D06 | 同section修訂內容／first-second-third並存／錯schema或非測試DB | 修訂明示replace-batch才切換，保留舊批及人工紀錄；其他section不變；錯目標拒絕 |
 | D07 | 不同年度／來源／批次已存在 | 本批寫入前後範圍外語意摘要完全一致 |
 | D08 | validate模式執行全量資料 | 無DML與取號；產驗證Excel／JSON |
 | D09 | DB提交後報告磁碟故障 | exit5、CommittedReportPending；恢復只補報告不再insert |
@@ -103,11 +115,11 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 
 | ID | Given／When | Then |
 |---|---|---|
-| X01 | 本次與歷史唯一配對、相同／改變專長 | 分Unchanged／Changed，report不寫QC |
-| X02 | 新教師、歷史NULL、本次NULL、兩側NULL、空字串 | 分開分類，null-safe；不重現SQL三值邏輯漏列 |
-| X03 | 同名多筆、單位改名、來源ID不穩定 | Ambiguous，不選第一人、不join放大 |
+| X01 | 指定section本期列與上一期公開baseline，三路legacy比較鍵 | 按SQL條件選相同／不同；report不寫QC，無Teacher Query前置 |
+| X02 | 無歷史、歷史NULL、本次NULL／歷史非NULL、兩側NULL | 按legacy真值表選入；NULL漏選風險明示，不偷偷更改QC結果 |
+| X03 | 同名同ID多筆、同單位重複列、多筆歷史join | 各來源列及比較組合保留；不去重、不做跨期身份主檔、不取第一筆 |
 | X04 | 行政／院聘／系聘與WRONG四路 | 各路都有獨立期望；WRONG以ledger精確批次，不用TRX_DATE猜 |
-| X05 | 已有QC不同ACTIVE／CHECK_STATUS；重跑commit | 依鎖定政策不重複、不重設人工狀態 |
+| X05 | 同比較操作重送、資料庫有其他人工QC紀錄 | receipt防同操作重送；不管理、不修改其他人工紀錄，沒有停用重啟政策 |
 | X06 | 歷史專長251字／無對照期間 | 明報儲存／期間限制，禁止截斷或用錯誤年度 |
 | X07 | commit中途故障／本次snapshot被更動 | 交易回滾或版本衝突；不得產半份QC |
 
@@ -119,7 +131,7 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 | M02 | Full／Part、職級排序、ISCED前4碼 | 正確投影、固定排序；Unicode/空值有明確結果 |
 | M03 | 職級／字典缺失或多筆 | 可追溯拒絕／阻擋，不經WHERE靜默消失 |
 | M04 | 同scope執行兩次 | 範圍內結果語意不變、不append；範圍外保持原樣 |
-| M05 | 替換途中失敗、意外0列、已發布資料 | 舊投影完整保留；0列／發布衝突不能自動刪除 |
+| M05 | 指定third重建投影途中失敗、意外0列、其他section已有資料 | 舊投影及其他section保留；不新增發布資格gate，不以意外0列刪空 |
 | M06 | preview模式 | 產preview與receipt，零寫入 |
 
 ### creat-book
@@ -130,11 +142,11 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 | B02 | 學校有多校區、沿革、無分機／傳真為無 | BookModel與DOCX內容逐欄一致 |
 | B03 | 代理校長、副校長、院系與其他單位主管 | 代理標示與章節不漏、不重、不串校 |
 | B04 | 多學制、停止招生、不分院、中文排序相同 | 依版型／業務契約去重、排序及篩選 |
-| B05 | SECOND與FIRST、其他年度同時存在 | 僅輸出scope；不沿用硬編碼SECOND |
+| B05 | first／second／third與其他年度同時存在，指定third | 僅輸出third指定批次；不沿用硬編碼SECOND、不要求校稿／正式模式 |
 | B06 | 缺ULISTBOOK View／排序／字典、授權或字型 | 明報阻塞，沒有假成功／截斷書冊 |
 | B07 | DOCX長姓名、長簡史、多頁表格、中文字型 | A4、表頭重複、行不跨頁、章節分頁、無缺字截字；渲染逐頁檢查 |
 | B08 | 第2檔寫入失敗 | 不發布半套成功目錄；重跑能完整產出且不寫DB |
-| B09 | 已下載書冊說明的單行mail、連號、灰底表頭、孤立章節及代理標示 | 核對DOCX文字與圖像後固定baseline，逐頁渲染；歷史矛盾先記錄，不直接當115規則 |
+| B09 | 已下載書冊說明的單行mail、連號、灰底表頭、孤立章節及代理標示 | 以ExportDoc實作固定baseline並逐頁渲染；DOCX僅參考，差異不自動新增規則 |
 
 ## 全量回放流程
 
@@ -145,7 +157,7 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 5. **Validate＋Import**：先validate確認零寫入，再commit；用新連線讀出所有本批表與ledger。
 6. **Compare**：每表business-key集合雙向anti-join、每鍵multiplicity、全欄null-safe比對、relation集合、拒絕／issue集合及範圍外摘要。任何差異輸出可定位的diff，不只總數。
 7. **Replay＋Failure**：同批重跑、修訂內容衝突、故障注入與恢復；另一fresh DB重播，排除內部生成鍵後業務語意一致。
-8. **Derived commands**：明確準備歷史snapshot後跑expertise-diff report／commit；跑create-material-view preview／commit；讀相同選定snapshot產書冊。
+8. **Derived commands**：明確準備上一期公開snapshot後跑expertise-diff report／commit，不需Teacher Query前置；跑create-material-view preview／commit；讀相同選定snapshot產書冊。
 9. **Book verification**：對BookModel與DOCX的章節／表格／文字核對，再在具備核定字型的renderer輸出驗收影像，確認長內容邊界。歷史DOCX不同批次不能要求逐字相等。
 10. **Close**：原始hash再次比對；輸出驗收summary與不足項；清除本run容器與volume，記錄清場receipt，不能清其他資料庫。
 

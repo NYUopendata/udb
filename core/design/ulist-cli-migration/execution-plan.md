@@ -2,7 +2,7 @@
 
 ## 當前與最終成果的區別
 
-本輪工作是分析及產生可交接設計文件，並非立即實作四命令。規劃分支 `docs/ulist-cli-migration-plan` 已用P1／P2保存調查與設計；P3交付本計畫及驗收矩陣。P4補足OpenInfo規格下載、規則依據與欄位對照。下列WI均未實作。
+本輪工作是分析及產生可交接設計文件，並非立即實作四命令。規劃分支 `docs/ulist-cli-migration-plan` 已用P1／P2保存調查與設計；P3交付本計畫及驗收矩陣。P4補足OpenInfo下載與欄位對照。P5依使用者要求改回程式碼優先，文件僅參考，收斂六項決定。下列WI均未實作。
 
 最終產品：Python將高教與技專原始檔轉成一致的12表Excel；獨立一覽表CLI提供import、expertise-diff、create-material-view、creat-book，且通過原始來源→標準表→隔離DB→錯誤結果與衍生產物的回放。
 
@@ -44,7 +44,7 @@ flowchart TD
 ## WI00：來源與規則鎖定
 
 - **Outcome**：本次raw清單、12表欄位、兩來源profile、IssueDispositionPolicy、身份及特殊規則有一致版本；依[decisions.md](decisions.md)逐項保留／修正／暫停。
-- **Verification Surface**：15檔盤點重驗；缺值欄清單、表頭映射逐欄審查、N01–N12與R01–R14的具體期望資料草案；已下載的OpenInfo格式180欄對照及規格矛盾清單。
+- **Verification Surface**：15檔盤點重驗；缺值欄清單、表頭映射逐欄審查、N01–N12與R01–R19的具體期望資料草案；已下載的OpenInfo格式180欄對照及規格矛盾清單。
 - **Constraints**：不把舊程式bug、舊人工整理或樣本尺寸當業務事實；不能把資料owner決策寫成agent已批准。
 - **Boundaries**：本設計、contracts、profile草案及外部資料唯讀；無DB寫入。
 - **Iteration Policy**：有歧義先以原始列與舊邏輯定位；增加可反駁案例後再收斂契約。
@@ -53,11 +53,11 @@ flowchart TD
 
 ## WI01：獨立solution與公開邊界
 
-- **Outcome**：`src/ulist-cli/IPWeb.Ulist.slnx`可獨立build/test/publish，四命令路由與Contracts清楚；命令尚未實作時回NotImplemented而非成功。
+- **Outcome**：`src/ulist-cli/IPWeb.Ulist.slnx`可獨立build/test/publish，四命令路由、Contracts及class參考型別primitive清楚；命令尚未實作時回NotImplemented而非成功。
 - **Verification Surface**：T6依賴檢查；禁止參照ImportExcel WinForms、IPWeb.AccountingImport.Cli、Windows Forms、資料庫driver進Domain；兩個solution各自build，publish輸出互不覆蓋。
 - **Constraints**：不得只在既有資訊公開Program.cs加四個子命令；不得依賴開發者絕對路徑。
 - **Boundaries**：`src/ulist-cli/`、獨立CI／建置入口；Kernal來源唯讀，套件版本固定。
-- **Iteration Policy**：先建最小ports及組裝測試；不為空抽象建多餘adapter。
+- **Iteration Policy**：先建最小ports及共用primitive（見primitive-design），以R17–R19驗證參考型別、不可變、共用格式與不去重；不為空抽象建多餘adapter。
 - **Blocked Stop Condition**：Seed／GemBox版本或依賴供應無法重現時，停止該adapter交付並記錄替代方案需求。
 - **Current progress／commit**：PLANNED；提交「建立獨立一覽表CLI建置與介面」。
 
@@ -84,11 +84,11 @@ flowchart TD
 ## WI04：一校完整匯入垂直流程
 
 - **Outcome**：兩來源各一所學校的12表由Python經CLI寫入隔離DB，含正常／拒絕／品質issue與Excel回報。
-- **Verification Surface**：R01–R14、D02–D04、D08、D11；SourceRowId→實際DB鍵、關聯與錯誤逐值一致。
+- **Verification Surface**：R01–R19、D02–D04、D08、D11；SourceRowId→實際DB鍵、關聯與錯誤逐值一致。
 - **Constraints**：Domain Apply獨立可測；協調者不塞規則；同一SQL交易；不得先上全量才補錯誤報表。
 - **Boundaries**：新CLI Domain／Application／Excel／SQL adapters及測試；不動legacy程式。
 - **Iteration Policy**：針對交易失敗、缺母資料、系主管缺失先RED；每一則必要規則確認反例抓得到bug。
-- **Blocked Stop Condition**：品質issue的可匯入性尚未鎖定、鍵配置不安全、欄位型別存在未解截斷／捨入。
+- **Blocked Stop Condition**：已核定處置無法實現、鍵配置不安全、欄位型別存在未解截斷／捨入。
 - **Current progress／commit**：PLANNED；提交「完成一覽表一校端到端匯入」。
 
 ## WI05：全量、冪等與失敗恢復
@@ -104,11 +104,11 @@ flowchart TD
 ## WI06：獨立expertise-diff
 
 - **Outcome**：正常三路＋錯誤教師的差異報表／明示QC寫入，歷史與本次scope參數化。
-- **Verification Surface**：X01–X07；同名多筆、兩側NULL、WRONG批次與QC重跑；獨立SQL期望集。
+- **Verification Surface**：X01–X07；同名多筆保留、legacy NULL語意、WRONG批次與同操作重送；獨立SQL期望集。
 - **Constraints**：import不得自動觸發；不按姓名取第一筆；不截斷250字；不重設既有人工狀態。
 - **Boundaries**：ComparisonService、QC repository、對應命令與驗收；不修改publication。
-- **Iteration Policy**：先合成配對真值表，再使用已鎖定的歷史來源snapshot；不能以舊SQL全部輸出當golden。
-- **Blocked Stop Condition**：跨批身份政策、歷史來源、期間關聯或QC長度／冪等政策未解。
+- **Iteration Policy**：先固定legacy比較真值表，再使用上一期公開snapshot；獨立期望計算保留程式語意，不做跨期人員身份。
+- **Blocked Stop Condition**：上一期公開來源、期間關聯或QC欄位長度未解；不把人工QC生命週期列阻塞。
 - **Current progress／commit**：PLANNED；提交「新增教師專長差異獨立命令」。
 
 ## WI07：create-material-view
@@ -118,7 +118,7 @@ flowchart TD
 - **Constraints**：不以CREATE VIEW冒充本功能；不發布、不清掉已檢核資料、不因字典inner join漏列。
 - **Boundaries**：MaterialService、query／repository與獨立命令；僅目標projection範圍。
 - **Iteration Policy**：先preview鎖定行集合，再測replace及故障；列數相同仍逐欄比較。
-- **Blocked Stop Condition**：查詢專長長度、publication scope或合法去重身份未解。
+- **Blocked Stop Condition**：查詢專長長度或指定section／BatchId無法解析；教師不去重，不另設publication scope gate。
 - **Current progress／commit**：PLANNED；提交「新增教師查詢資料實體化命令」。
 
 ## WI08：creat-book

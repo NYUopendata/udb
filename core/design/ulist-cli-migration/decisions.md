@@ -1,55 +1,51 @@
-# 設計決定、待確認事項與阻塞範圍
+# 設計決定與資源缺口
 
-下表區分使用者已指定、此次設計建議、尚缺證據。規劃文件可完成，不表示下列產品階段gate已通過。
+最新權威為 [程式碼優先與已確認決定](code-priority-decisions.md)。P4採「文件規則優先」的推論已撤回；來源文件保留參考。明確使用者調整優先，其餘業務判斷以對應執行程式為主。
 
-## 已指定
+## 已指定與已確認
 
-| ID | 決定 | 依據 |
+| ID | 決定 |
+|---|---|
+| U01 | 一覽表CLI與資訊公開CLI獨立建置 |
+| U02 | Python轉換兩來源為標準Excel，CLI匯入並輸出錯誤Excel |
+| U03 | 標準Excel單列表頭、標準欄名 |
+| U04 | expertise-diff獨立命令 |
+| U05 | create-material-view及creat-book命令，名稱保留 |
+| U06 | 參考research／Kernal，規則具名可單測 |
+| U07 | 原始資料、Docker驗收、worklog／handoff／atomic commit |
+| U08 | 不使用plan skill |
+| U09 | 結構錯誤全拒；身份／關聯錯誤列拒；品質問題可存候選；全run單一交易 |
+| U10 | 同批重送冪等；修訂新批，明示替換並保留舊批及人工紀錄 |
+| U11 | first／second／third；section獨立於BatchId，直接指定版本 |
+| U12 | 每筆教師獨立，不去重，不建立跨期人員身份 |
+| U13 | 差異CLI只比較選差異及寫入，不考慮人工QC生命週期政策 |
+| U14 | 勾代理即本列姓名是代理人，不要求另外重填姓名 |
+| U15 | 35中文字當量：英文0.5、中文及標點1；郵遞區號6碼 |
+| U16 | 文件僅參考；業務規則以程式碼為第一依據 |
+| U17 | 固定欄位規格與驗證使用可重用primitive物件，採class參考型別，參考legacy與Shared |
+
+## 調查已釐清
+
+- 系主管仍按舊招生狀態與類別判斷，院主管按實際旗標條件；不以文件改成全面必填。
+- 不分系0年限：匯入仍產issue，但GetEduSystemInfoError依Additional／系名／Comment含不分系排除對外錯誤列；兩個階段分開建模。
+- FrmTeacherQuery整理資料；差異Form直接讀基礎教師與關聯表，沒有Teacher Query前置依賴。前期ACTIVE=Y是公開baseline線索，新版指定baseline並驗證範圍。
+- 缺人員ID不能只因格式Null=N就新增拒絕：依程式允許內部鍵產生；外部ID保留空值，SourceRowId區分每一列。
+- 已取消「跨期身份匹配政策」「停用QC是否重建」「校稿／正式二選一」等先前自行擴大的決策。
+
+## 仍需查證的資源與差異
+
+| ID | 項目 | 下一步／受影響範圍 |
 |---|---|---|
-| U01 | 與資訊公開CLI獨立建置 | 本次使用者需求 |
-| U02 | Python將兩來源整合成標準Excel，CLI處理匯入與錯誤Excel | 本次使用者需求 |
-| U03 | 每張標準表只有一行標題，欄名標準化 | 使用者追加要求 |
-| U04 | 教師專長差異為另一個命令 | 使用者追加要求 |
-| U05 | 新增create-material-view與creat-book | 使用者追加要求，名稱照用 |
-| U06 | 使用research知識、參考Kernal Seed，具名規則可單測 | 本次使用者需求 |
-| U07 | 原始資料回放、Docker測試DB、worklog／handoff／atomic commit | 本次使用者需求 |
-| U08 | 不使用plan skill | 使用者更正；未建立plan runtime或state |
+| Q02 | 技專缺單位類別，舊系主管條件使用該欄 | 核對reader、來源及實際空值行為；不能拿格式猜一般系所，WI04 |
+| Q04 | SSDL專長450→250、學分年限numeric(18,0) | 比對受控實體DDL與程式轉型；小數格式是參考，不等於DB支援；WI03及下游 |
+| Q05 | 完整schema／indexes／trigger／配號 | 檢查既有DDL封存，缺項才補匯出；不連正式庫寫入 |
+| Q06 | 字典實際代碼及版本 | SYS_SYSTEM_DET、職級、行政區、出版排序快照與hash |
+| Q07 | 出版選校View | 取得ULISTBOOK_UNIVERSITY_LIST定義，不能以Teacher Query公開View代替 |
+| Q08 | Seed／GemBox／中文字型 | 固定依賴與可用授權、渲染環境，WI01／08 |
+| Q11 | 前期公開baseline與WRONG期間映射 | 固定實際公開來源、年度、section及hash；不做跨期人員主檔 |
+| Q12 | 全量期望資料及程式／格式差異 | 按程式各路徑獨立oracle；沒有執行證據不得假定全通過 |
+| Q13 | 正式部署schema及ledger | 只影響未來正式交付，本輪測試庫可規劃 |
+| Q14 | 115檔名仍是114內容 | 不用該清單猜115收集範圍；114回放不受影響 |
+| Q15 | 程式bug與文件不一致 | 記錄現行結果，修正提案不混入預設規則；例如NULL漏選及年限重複產錯 |
 
-## 補充權威來源
-
-使用者指定OpenInfo最新一覽表格式；原檔已下載並連結於 [format-reference.md](format-reference.md)。主管必要性、0學分的特定例外、兩位小數及來源排除已有明文，不再列為無依據待選政策。115檔名但114內容的版本差異保留。
-
-## 本輪設計建議
-
-| ID | 建議 | 理由／驗證 |
-|---|---|---|
-| A01 | 同repo新增src/ulist-cli獨立solution | 保留legacy可追溯性，同時分離命令／部署；T6確認 |
-| A02 | 12張標準sheet＋sidecar，不加metadata sheet | 符合單列表頭；來源與契約版本不污染資料表 |
-| A03 | Python只做格式與profile，Domain集中業務規則 | 不把同規則維護兩份；N/R各自驗證 |
-| A04 | 全run單一SQL交易，receipt與資料同交易 | 修復舊bulk Suppress造成部分寫入；D04 |
-| A05 | 新增operational ledger保存batch／row-map／產物狀態 | 兼顧冪等、WRONG精確範圍與提交後產物恢復 |
-| A06 | 重跑同batch冪等，不同內容相同scope預設衝突 | 防止隱含覆寫與重複；D05/D06 |
-| A07 | 可存的品質issue保持候選資料，無效關聯列拒絕 | 保留錯誤查核作業能力，禁止孤兒 |
-| A08 | 資料snapshot與DOCX renderer分離 | SQL業務與排版分別測，減少每校查詢 |
-
-## 需在相依實作前確認
-
-| ID | 問題與證據 | 建議／所需證據 | 阻塞範圍 |
-|---|---|---|---|
-| Q01 | tech主管有無ID；跨批是否穩定未知 | 格式ID為Null=N；來源缺ID應回報違規，row身份只作追蹤；跨批穩定性及例外仍需政策／人工對照 | WI04身份、WI06配對 |
-| Q02 | tech分類缺值；格式已明訂每系主管，並區分不分系建議填報 | 來源補欄或權威字典確認收集範圍／不分系；不用舊招生條件代替規格，未知不得NotApplicable | WI04主管規則 |
-| Q03 | 院主管必要性及不分系0畢業學分已由格式解決；0年限未明訂 | 依格式B10及表5 F25修正旗標與0學分例外；只保留0年限及分類辨識待確認 | WI00/04規則 |
-| Q04 | 專長450→250，年限decimal→numeric(18,0) | 格式允許兩位小數；受控schema確認後安排相容變更。35中文字填報規則與250／450儲存差異分開，禁止截斷 | WI03/04/06/07 |
-| Q05 | SSDL不含完整FK/default/index/trigger | 受控實體DDL或schema匯出；標明與模型庫差異 | WI03完整相容驗收 |
-| Q06 | 必要字典值／版本尚未匯出 | 已取得格式縣市／職級名稱；仍缺SYS_SYSTEM_DET、內部rank代碼、組織、出版排序快照與hash | WI03及其下游 |
-| Q07 | 出版ULISTBOOK_UNIVERSITY_LIST無DDL | 取得定義或核定等價選校／ROWID／排序契約 | WI08書冊，不阻擋其他命令 |
-| Q08 | Seed及GemBox正式依賴／授權／PMingLiU環境 | 固定版本／取得途徑與Linux或Windows runner版面實測 | WI01特定adapter、WI08 |
-| Q09 | 多條命令ACTIVE篩選不一致或被註解 | 明訂candidate／published snapshot、允許替換狀態 | WI06/07/08 |
-| Q10 | QC普通教師排除全部既有，錯誤教師僅排除active | 決定停用QC是否允許新建、人工狀態保留與唯一鍵 | WI06 |
-| Q11 | 歷史比對同時使用PERIOD與RPT_MST | 依各snapshot型別辨識，歷史包與鍵映射可驗證 | WI06真資料驗收 |
-| Q12 | 全量期望列數、原始排除／修正規則尚未逐列核定 | 完整scan＋獨立oracle＋舊整理差異清單，不能用尺寸代count | WI05/09 |
-| Q13 | production是否允許新增ledger與替換scope策略 | 部署前schema／操作契約；本輪只設計測試DB | 正式交付，不阻擋合成測試 |
-
-新增Q14：115年度收集清單是否沿用114內容；Q15：規格內Null／regex／郵遞區號／35字計數衝突，詳見格式分析。兩項只阻塞相依profile或規則；不影響原檔下載與規劃。
-
-目前不向使用者要求逐一確認上述問題；先交付可審閱設計，後續到相依工作項目才集中提出具體選項與證據。未解條目在驗收報告標Blocked／NotRun，不可用agent假設冒稱已核定。
+以上多為查證工作，並非要求使用者再次決定已明確回答的事項。需要業務變更時應附程式位置、目前輸出與新輸出，才提出具體差異。

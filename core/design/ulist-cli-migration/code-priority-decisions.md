@@ -1,0 +1,73 @@
+# 程式碼優先與已確認的六項決定
+
+2026-11-02使用者明確要求：「文件是參考，以程式碼為第一優先使用」。本頁取代P4以格式文件直接覆蓋程式規則的建議；原始格式檔保留作欄位及說明參考。
+
+## 依據順序
+
+1. 使用者本次明確指定的功能與調整。
+2. 對應執行路徑的legacy程式碼與其SQL條件；區分匯入、錯誤輸出、查詢產製及比較，不將不同階段混成單一規則。
+3. plan-work操作SQL作交叉驗證；不能把特定年度／來源的腳本擴張成全系統規則。
+4. Excel／Word說明文件作參考。與程式不同時列差異，不自動新增必填、排除或驗證。
+
+程式的格式解碼、SQL參數化、原子交易、錯誤可追溯性依本案要求改善；涉及接受／拒絕、納入／排除、比較結果的行為變更必須有使用者指定或保留為明示提案。標註bug不等於已授權更改業務結果。
+
+## 使用者已決定
+
+| 項目 | 已確認行為 |
+|---|---|
+| 錯誤匯入 | 結構錯誤整批拒絕；身份／關聯錯誤拒絕該列；可保存的品質問題保留候選資料及錯誤結果。DB仍為單一交易 |
+| 重匯 | 同內容同批重跑不重複寫；修正版建立新BatchId，明示替換範圍並保留舊批次及人工紀錄 |
+| 版本 | section為first／second／third，對應legacy IMPORT_TYPE的FIRST／SECOND／THIRD；與BatchId分開 |
+| 教師 | 每個來源列獨立，包含同名、同ID、同單位及完全相同內容的不同來源列；不去重、不建立跨期人員主檔 |
+| 差異命令 | 只負責選取比較差異及匯入結果，不做人工複核、停用重啟、既有QC狀態生命週期管理 |
+| 選資料 | 直接指定年度、來源與section，例如section=third；同section有修訂批時指定BatchId或明確已選定版本，不用最大序號／最新時間猜 |
+| 代理 | 勾選代理表示本列教師姓名就是代理人姓名；不能因另一個代理人姓名欄空白就拒絕。該舊欄保留原值追溯，DB代理姓名投影取本列姓名 |
+| 專長長度 | 上限35個中文字當量；英文每字0.5，中文及標點每字1，不四捨五入、不截字。70個英文字母=35；69英文字母加1個標點=35.5，超限 |
+| 郵遞區號 | 六位數字文字，保留前導零，不把舊5碼補0成6碼 |
+
+英文字母以A–Z／a–z識別；其他未特別指定的字元暫以每個Unicode scalar計1，原文保留，這是待測例固定的技術預設，不冒稱來自legacy的加權算法。數值與字元長度驗證分開，35當量不取代DB容量檢查。
+
+## 教師查詢與差異流程：查核結果
+
+- [FrmTeacherQuery.cs](../../../ImportExcel/Ulist/FrmTeacherQuery.cs) `ProcessSummary`／`Import`：目前固定114／Second，從系、院、行政教師三路組合後寫入`SYS_RPT_TEACHER_QUERY`；不做前期比較。內部enum只有First／Second，新CLI依使用者要求補third。
+- [FrmRptUlistTeacherExpertiseDifferent.cs](../../../ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs) `ProcessSummary`：直接讀`SYS_B_TEACHER`與UNI／COL／DEP關聯（實際表名為SYS_B_UNI_TEA等）；**沒有讀SYS_RPT_TEACHER_QUERY，也沒有呼叫FrmTeacherQuery**。
+- 其正常路徑固定本期114 FIRST、候選學校ACTIVE=N，對照113 SECOND、學校ACTIVE=Y。行政比對欄位為學校統計碼＋姓名；院／系再加單位名稱。這些是此次比較的join條件，並非跨期人員身份合併。
+- `SqlExecute`將選中的差異寫入`QC_TEACHER_EXPERTISE`，HIS_EXPERTISE保存前期值，初始CHECK_STATUS=N／ACTIVE=Y。
+- WRONG路徑另用`SYS_B_TEACHER_WRONG`，有日期硬編碼，歷史卻固定114 First且用SYS_RPT_MST。新版依使用者指定的「上一期公開」統一baseline範圍，保留錯誤教師來源標記，不照抄日期及錯誤期間。
+- [公開View封存定義](../../../Docs/ERD/IP_114_PRODUCTION/views/ULIST_TEACHER_QUERY_REPORT_VIEW.md) 確實讀Teacher Query，但固定114、SECOND、ACTIVE=Y；它證明公開讀取路徑，不證明差異Form以它為前置。
+- [QcPublishedController.cs](../../../slnOpenInfo/Areas/Backend/Controllers/Verification/QcPublishedController.cs) `AjaxCheck`是QUERY→TEMP及CHECK_STATUS更新，未見前期專長比較。此人工流程不遷移至CLI。
+
+結論：在已查的程式、repo SQL／View定義及plan-work SQL中，未找到「Teacher Query先產製，再由差異Form比較」的呼叫依賴。依程式優先，新CLI保留兩個獨立命令，**不新增create-material-view→expertise-diff強制依賴**。實際人工作業可以先產製查詢資料，但不能把該順序宣稱為已驗證的程式前置條件。未連線正式庫，未檢查未封存的DB排程。
+
+### 比較的精確語意
+
+不做長期人員配對或去重；每個本期來源列按legacy三路join與前期公開資料作資料比較。多筆命中保留每個比較組合及兩側列鍵，不取第一筆，也不把多筆自動轉成「待確認身份」而漏掉差異。SQL意外多學制展開與真實多筆來源須分開：前者按原來源列追蹤防止額外複製，後者全部保留。
+
+沿用legacy篩選式 `A.EXPERTISE != B.EXPERTISE OR B.EXPERTISE IS NULL` 的可觀察結果：
+
+| 本期 | 前期 | legacy是否選入 |
+|---|---|---|
+| 非NULL相同 | 非NULL相同 | 否 |
+| 非NULL不同 | 非NULL不同 | 是 |
+| 任意值 | 無匹配／NULL | 是 |
+| NULL | 非NULL | 否，SQL三值邏輯造成漏選風險 |
+
+最後一列記為相容性風險；不能僅以「更正確」就改成新規則。新版報表可以揭露SkippedByLegacyNullPredicate，但未經確認不新增QC。舊碼普通／WRONG排除既有QC的不同條件列歷史觀察；依使用者第4點，不擴成新CLI的人工狀態決策。只保留同一次操作receipt防止重送的技術保護。
+
+## 不分系與修業年限0：確實有程式依據，但階段不同
+
+1. [FrmRptQueryImport.cs](../../../ImportExcel/Ulist/FrmRptQueryImport.cs) 1481–1501：當`edu.Stop == "Y"`，一般年限、最高年限為0都產生錯誤，且重複檢查。後面的`Comment.Contains("不分")`只包住最後一個「學分0」檢查，未豁免年限，也被前面的學分檢查先產錯。
+2. [UlistErrorQueries.cs](../../../ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs) `GetEduSystemInfoError` 426–434：輸出錯誤時要求學制Additional、系名及Comment都不含「不分系」。任一欄含「不分系」，該列就不出現在此錯誤清單；沒有只限技專，參數決定來源。
+3. plan-work的`表7、學制資料.sql`第一段只針對技專，還要求Comment空白、系名不含不分系；不能拿這一段代替C#通用查詢。
+
+所以「不分系0年限不列在對外錯誤清單」有程式依據；「匯入時0年限完全不產issue」則不符合現碼。新版拆為ImportDurationValidation與DurationErrorReportEligibility兩個具名規則：匯入保留issue，輸出額外記LegacyReportExcluded及原因，不能把例外列無聲丟掉。是否代理、35當量及六碼郵遞區號依使用者本輪明確指定調整；0年限維持上述已查到的程式語意，不將記憶描述視為已批准改寫。
+
+另須測SQL NULL語意：三個`NOT LIKE`欄位有NULL時可能使該錯誤列也不被選中；保留該觀察並揭露原因，不自動認定NULL等於合法不分系。
+
+## 撤回的P4規格推論
+
+- 不以格式B10／B11把所有院系都改為無條件主管必填；恢復FrmRptQueryImport的招生／類別／旗標條件。
+- 不單憑格式新增12位主管、唯一校本部、技專離職／校外教學／系所類別排除。先核對對應執行程式是否存在；未找到即只列文件差異。
+- 不以格式Null=N直接把缺人員ID列拒絕。舊模型允許缺值產內部身份，新版每列獨立產內部鍵並保留外部ID空值，不虛造外部ID。
+- 不把35字、6碼郵遞區號、代理姓名稱作legacy既有驗證；它們是使用者明確的新規則。
+- 不因格式附錄就認定DB字典、年度清單或資料表限制已證實。

@@ -33,7 +33,7 @@
 | 項目 | 觀察 | 實作／驗收要求 |
 |---|---|---|
 | 教師專長長度 | SYS_B_TEACHER.EXPERTISE=nvarchar(450)，QC.HIS_EXPERTISE=nvarchar(250)，查詢表.EXPERTISE=nvarchar(250) | 分別測250／251／450／451；不得在差異或查詢產製時無聲截斷；schema調整另列變更 |
-| 學分／年限 | DataTable decimal，EDMX numeric(18,0) | OpenInfo表5明訂兩位小數，3.5為來源合法值；先取得實體DDL，若仍scale=0需獨立schema調整；相容模式只能明報拒絕，不能宣稱完整支援來源格式 |
+| 學分／年限 | DataTable decimal，EDMX numeric(18,0) | 程式decimal.Parse接受小數，但SSDL為scale=0；格式僅參考。先取得實體DDL及寫入行為證據，不自行捨入或宣稱已支援兩位小數；變更schema另提差異 |
 | 交易時間 | 多表 TRX_DATE 為 nvarchar(19) | 使用鎖定格式，不假設 datetime；新版 ledger 可用 datetime2但不改legacy欄位 |
 | ACTIVE | 不同表長度不同，SYS_B_DEP_DET 可達100 | 語意仍依明示候選／發布政策，不以 SQL 長度推導 enum |
 | RPT_SEQ | 多數 SSDL 標 Identity；DataTable 設 AutoIncrement | 不預估 identity值，不以本地列號當實際鍵；明確 ColumnMappings 排除 DB-generated 欄 |
@@ -103,7 +103,7 @@ SSDL擷取可作 CREATE TABLE 草稿輸入；每表型別／長度／precision�
 
 Operational ledger 是新版必要能力：保存BatchId、SourceRowId、TargetTable、TargetKey、row disposition及產物狀態。它不能只是log，需和該次業務寫入同交易。若部署環境不允許新增ledger，需先核定同等冪等與追蹤方案；不能退回TRX_DATE範圍查找。
 
-相同batch重跑不得重覆插入、消耗不必要鍵或新增QC。新的修訂批次先拒絕既有範圍衝突，除非另有明示replace計畫。`create-material-view` 只能在選定範圍替換查詢資料；其餘年度、來源、批次的語意摘要必須保持不變。
+相同batch重跑不得重覆插入、消耗不必要鍵或新增QC；不同來源教師列不得去重。section=first／second／third對應IMPORT_TYPE，BatchId識別修訂。新的修訂批次以明示replace-batch原子更新所選版本並保留舊批資料／人工紀錄，未指定則Conflict。`create-material-view` 只能在選定範圍替換查詢資料；其餘年度、來源、批次的語意摘要必須保持不變。
 
 SQL錯誤全交易rollback；確認資料表與ledger未改變。原生identity／sequence可能保留缺號，不宣稱rollback後計數器必然復原；應驗證無資料殘留、無鍵重用、下次配置安全。只有明訂transactional allocator才驗證其數值回復。
 

@@ -1,5 +1,7 @@
 # 舊版分析與遷移差距
 
+規則優先順序及本輪使用者修訂見 [code-priority-decisions.md](code-priority-decisions.md)。下列「建議」如會改變業務結果，仍屬提案；不能只憑文件或bug標籤直接取代現碼。
+
 ## 調查依據與限制
 
 本次讀取 UDB `1bc147c40` 的程式與本機外部檔案，未啟動 WinForms、未連正式資料庫。DataTable 是 bulk transport；EDMX 是儲存模型快照，兩者都不是當前正式資料庫的完整 DDL 證明。下列「觀察」與「建議」必須區分。
@@ -53,7 +55,7 @@
 | 電話／傳真／Email | 「無」可視為有效；電話移除非數字及「轉」後內容 | 明訂 sentinel 與完整匹配；保留原值，不將「無」當真聯絡資料 |
 | 教師專長 | `Expertise.Validate()` 只檢查空值或問號，true 表示異常 | 舊程式重用此判斷當字數超限；拆成內容與長度兩條規則 |
 | 學院教師檢查 | Teacher 分支被包在 Manager 分支內 | 不可把未執行的規則當成既有驗證通過 |
-| 學制 | `STATUS=Y` 時檢查學分、年限零值 | 舊版重複產錯，且「不分」例外仍被前段檢查擋住；需決策表 |
+| 學制 | `STATUS=Y` 時檢查學分、年限零值 | 匯入仍產issue；GetEduSystemInfoError另排除Additional／系名／Comment含不分系的對外錯誤列，兩階段不可混為0年限合法 |
 | 校長／副校長 | JobTitle 包含校長，後由副校長覆蓋成 V_President | 顯式角色分類，不在 DB projection 階段修改模型 |
 | 無母資料／重複身份 | 部分方法 return、部分 KeyNotFound、部分 ErrorRow | 統一可追溯的拒絕／隔離結果，不可靜默略過 |
 
@@ -78,7 +80,7 @@
 - `A.EXPERTISE != B.EXPERTISE OR B.EXPERTISE IS NULL` 混合「無歷史」與「歷史 NULL」；本次 NULL／歷史非 NULL 在 SQL 三值邏輯下可能漏掉。
 - 錯誤教師歷史路徑混用 `SYS_RPT_MST` 與正常路徑的 `SYS_B_PERIOD`，需 schema 與期間契約確認。
 
-新版須有相同、不同、新增、歷史空值、本次空值、身份歧義、已檢核等獨立結果；不得在 import 完成後隱式呼叫。
+新版依使用者要求不做長期身份、教師去重或人工QC生命週期；按原SQL比較欄位與選入條件提供可追溯結果。Teacher Query沒有被此Form讀取；不新增強制前置依賴。
 
 ## 教師查詢產製：create-material-view
 

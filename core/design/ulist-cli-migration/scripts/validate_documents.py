@@ -32,15 +32,23 @@ def main():
     if len(contract["sheets"]) != 12 or len({s["name"] for s in contract["sheets"]}) != 12:
         errors.append("standard workbook must have 12 unique sheet names")
     columns_doc = (root / "standard-columns.md").read_text()
+    section = contract["section"]
+    if section["allowed_values"] != ["first", "second", "third"] or section["legacy_import_type"] != {
+        "first": "FIRST", "second": "SECOND", "third": "THIRD"
+    }:
+        errors.append("section versions or legacy mapping drift")
+    if section["column"] not in contract["common_headers"] or section["distinct_from"] == section["column"]:
+        errors.append("section must be a common column distinct from batch")
     for sheet in contract["sheets"]:
         headers = sheet["headers"]
         if len(headers) != len(set(headers)) or any(h != h.strip() or "\n" in h for h in headers):
             errors.append("duplicate or unnormalized header: " + sheet["name"])
-        if headers[:5] != contract["common_headers"] or set(headers) != set(sheet["cell_types"]):
+        if headers[:len(contract["common_headers"])] != contract["common_headers"] or set(headers) != set(sheet["cell_types"]):
             errors.append("header metadata/type mismatch: " + sheet["name"])
         if " → ".join(headers) not in columns_doc:
             errors.append("column documentation drift: " + sheet["name"])
     checks.append("single-row standard workbook design and column projection")
+    checks.append("explicit first/second/third section and legacy mapping")
     format_cells = json.loads((root / "evidence/format-cells.json").read_text())
     format_map = json.loads((root / "evidence/format-header-map.json").read_text())
     source_sheets = {s["name"]: s for s in format_cells["sheets"] if s["name"].startswith("表")}

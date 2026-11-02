@@ -1,6 +1,6 @@
 # 原始 Excel 到標準匯入 Excel
 
-來源格式依 [OpenInfo格式分析與下載](format-reference.md)；115目錄檔案內容仍是114.09.24，兩者hash相同。來源180個表頭欄位均在 [對照表](evidence/format-header-map.json) 明列，不把格式定義表下方說明列當輸入資料。
+規則以程式碼及使用者明確指定為主；[OpenInfo格式分析與下載](format-reference.md) 僅為來源欄位參考。115目錄檔案內容仍是114.09.24，兩者hash相同。來源180個表頭欄位均在 [對照表](evidence/format-header-map.json) 明列，不把格式定義表下方說明列當輸入資料。
 
 ## 固定輸出契約
 
@@ -9,7 +9,7 @@
 - 輸出 `standard.xlsx`，12 張固定名稱工作表；第 1 列只有一行標題，第 2 列起全部是資料。
 - 不放標題說明列、合併表頭、小計列、隱藏資料列、公式、額外 metadata sheet。說明與 provenance 放 sidecar，不影響單列表頭。
 - 欄名不含換行、前後空白或同義別名；同一概念固定名稱，例如「教師姓名」「電子郵件」「學術專長」「校庫人員唯一識別碼」。
-- 每表開頭固定「來源單位、學年度、學期、匯入批次、來源列識別碼」，其餘欄位依 JSON 順序。CLI 對缺欄、多欄、重複欄、次序不符、重複 sheet 都回結構錯誤。
+- 每表開頭固定「來源單位、學年度、學期、匯入批次、來源列識別碼、匯入版本」，其餘欄位依 JSON 順序。CLI 對缺欄、多欄、重複欄、次序不符、重複 sheet 都回結構錯誤。
 - 所有 sheet 都存在；真無資料用僅標題的空表，manifest 必須明示 `declared_empty`。檔案缺失不能偽裝空表。
 - 身份、校碼、學系碼、電話、郵遞區號以文字保存，不變科學記號或丟前導零；學年／學期整數、學分／年限十進位數。非法數值仍保留於錯誤產物，不用 0 代換。
 - 合併兩來源只代表共用 workbook；來源身份不合併，`HEDB` 與 `TVEDB` 的相同外部 ID 仍是不同 key。
@@ -61,15 +61,17 @@
 
 技專表7目前沒有主管唯一 ID；技專校區缺傳真分機／公函發送地，高教校區缺公函發送地，技專學制缺班別／系統補充／單位類別等。標準欄位仍存在，無來源的值留空並標示 `not_supplied`，不能虛構成「無」「一般系所」或 0。
 
-格式已明訂人員ID不可空；以下僅為缺值例外的設計備案，尚未採用。人員無來源 ID 時，曾建議允許「來源列身份」作本批匯入識別：由固定來源檔 SHA256＋sheet＋原始列號取得 `來源列識別碼`，並在 CLI 建立具 `row-v1` 前綴的可追溯替代識別，產出 `DerivedIdentity` 提醒。它只保證同來源重跑，不代表跨年度同一個人；專長差異不得用它自動做跨批次身份配對。是否允許該角色替代識別需在實作批次的規則契約鎖定，不能由 converter 隨機產 GUID。
+使用者指定每列人員獨立，不去重、不建立跨期人員主檔。原始人員ID保留原值，包括空值；不能只因格式Null=N新增拒絕。內部鍵以BatchId＋SourceRowId追蹤，不回填虛造外部ID；相同來源座標的重送與不同來源列的相同內容是兩件事。
 
-新版不以來源列hash填入必填人員ID；缺ID應回報違規並保留SourceRowId供修正，若要接受替代身份須另定例外。
+「匯入版本」固定first／second／third，來源manifest與CLI section必須一致；「匯入批次」是每次內容修訂的BatchId。同section可有修正版，不能以section取代唯一批次。
+
+「是否代理」為是時，本列教師姓名就是代理人；原「代理人姓名」欄保留輸入供追溯，但不要求重複填寫。CLI投影代理姓名取本列教師姓名，不能因舊欄空白拒絕。郵遞區號以6位數字文字檢查，不補0猜值。
 
 縣市名稱／代碼對照可用版本化參照檔；學制原始代碼在標準檔保留，CLI 依來源對 `SYS_SYSTEM_DET.SCHOOL_SYSTEM`（高教）或 `DATABASE_DATA_CODE`（技專）作唯一查找。零筆或多筆均明確拒絕，不取第一筆。
 
 ## Python 的處理責任
 
-一個入口 `tools/ulist-normalize/normalize_ulist.py`，內部可分模組與 profiles；不做資料庫寫入、不執行正式業務規則。技專離職、校外教學及系所類別排除交CLI判斷，Python保留原始列與分類欄；Excluded不等於轉換失敗。將來源解碼、表頭位置、欄名對照、文字／數值表示與檔案整合完成，再交 CLI。
+一個入口 `tools/ulist-normalize/normalize_ulist.py`，內部可分模組與 profiles；不做資料庫寫入、不執行正式業務規則。Python保留原始列與分類欄；CLI只有在程式實際存在或使用者指定的條件才排除，不能僅依Excel備註刪掉離職、校外教學或特殊專班。將來源解碼、表頭位置、欄名對照、文字／數值表示與檔案整合完成，再交 CLI。
 
 處理順序：驗證 manifest → 檔案 hash／格式 → sheet 完整性 → 精確表頭 → 絕對儲存格位置取值 → 分類來源列 → 欄名與型別投影 → 產出候選 workbook 與 sidecar → 重讀驗證 → 原子完成產物目錄。
 
@@ -91,7 +93,7 @@
 | 產物 | 必要內容 |
 |---|---|
 | standard.xlsx | 12 張單列表頭標準資料表，所有資料以值寫入 |
-| manifest.json | contract/profile 版本、來源單位與期間、檔案SHA256、每表來源與空表宣告、輸出 workbook hash |
+| manifest.json | contract/profile 版本、section、BatchId、來源單位與期間、檔案SHA256、每表來源與空表宣告、輸出 workbook hash |
 | provenance.jsonl | 來源列識別碼、原檔ID／sheet／列／欄、標準 sheet／列／欄、轉換規則ID、缺值原因 |
 | normalization-result.json | scanned／emitted／excluded／rejected 計數、失敗碼、輸出狀態 |
 | normalization-errors.xlsx | 單列表頭，來源座標、欄位、規則、原因；不吞失敗 |
