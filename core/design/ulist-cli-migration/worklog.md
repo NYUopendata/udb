@@ -58,3 +58,13 @@
 - 文件驗證：96筆來源hash、180個格式欄位映射、12張標準表、19表metadata、section映射、JSON、本機連結及64個planned CaseId通過；Python語法及git diff --check通過。檢查命令見handoff。
 - 範圍：只有規劃／契約／分析證據與文件檢查工具；沒有產品primitive、新CLI、Docker或書冊渲染測試。無產品程式變更，未重跑P3記錄的既有CLI回歸。
 - 下一步：WI00按程式鎖定逐路判準，WI01建立primitive與獨立solution；schema、baseline、書冊View等資源按相依工作補證。P5與本段一同原子提交，不推送。
+
+## P6：QA實作準備度審查
+
+- 受審基準：`c8bcbd6d5`。使用test-document-writing審查測試計畫／情境，coding處理提交；未使用plan skill或並行agent。
+- 判定：有條件可開始WI00及WI01明確的獨立建置／純primitive；四命令全面實作尚有6項缺口（4高、2中），詳qa-readiness-review。原業務設計未在審查中直接改寫。
+- 發現：規則處置與三路投影判準未完全一致；sidecar／來源身份／語意hash未固定；DDL精度與identity相容性未證實；提交未知／有issue重送／恢復介面需收斂；部分BDD仍是綱要。
+- 補證：19表均有ERD封存，皆未帶IDENTITY宣告；書冊ULISTBOOK_UNIVERSITY_LIST有完整CREATE VIEW，固定114／SECOND。更正先前「缺View定義」判斷，但不假稱封存等同現行正式庫。新增22個來源檔hash於evidence/qa-readiness.json。
+- 驗證：原文件validator再次通過96筆來源hash、180模板欄映射、19表metadata及64個planned CaseId；新增QA來源hash逐檔核對通過；git diff --check通過。SDK唯讀盤點有10.0.203／10.0.402；未驗證Kernal restore／build。
+- 限制：沒有產品程式變更，沒有新產品測試、Docker或正式DB操作；未重跑既有CLI測試，不以舊測試作新產品驗收證據。
+- 下一步：依QA解除條件補齊當批契約與可執行測例，再完成WI01；高優先缺口須在相應實寫／投影流程之前關閉。審查報告、索引與交接一同atomic commit，不push。

@@ -1,0 +1,133 @@
+{
+  "scope": "static_implementation_readiness_review",
+  "reviewed_commit": "c8bcbd6d501c1805f0970241304202bdf4a1f2e2",
+  "date": "2026-11-02",
+  "verdict": "conditional_start_WI00_and_scoped_WI01",
+  "findings": {
+    "high": [
+      "QA-01",
+      "QA-02",
+      "QA-03",
+      "QA-04"
+    ],
+    "medium": [
+      "QA-05",
+      "QA-06"
+    ]
+  },
+  "files": [
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md",
+      "sha256": "6a0655505b6589b4f8029c50fe0c136a6b9c3dfd3dc98935e16e88960f985763",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_UNIVERSITY_DETAIL.md",
+      "sha256": "303b8aff46d7c335439e1634ecb6889351f40d634fc5736a3591b4d83b0f397c",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_UNIVERSITY_AREA.md",
+      "sha256": "e09b503a40794d160d61e098679a21c22bba518ed119f23315de7ce446bf59b1",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_UNI_TEA.md",
+      "sha256": "50bd5118b5c49d0a6ea8626965cb095c61676f57c2fe8f28a4174e3c73b4f1d5",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_UNIT.md",
+      "sha256": "da3a13b6a4ab5d6d69cb0519d2368088c8ed6df6d10f3946d5d897a4eb49f5d6",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_COLLEGE.md",
+      "sha256": "e5dd0cca132c786fca3bcb20373560859703dda011650129f42624a1f86f3ec5",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_COLLEGE_WRONG.md",
+      "sha256": "c1417777eaa860a0f76abfa15a3388e0b366d288abcba33519e836d24582f3ff",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_COL_TEA.md",
+      "sha256": "beca3460a4a2e840450c64869f00ee427f41e49baf015079a999bee24ae3d184",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_COLLEGE_GROUP.md",
+      "sha256": "2f8828b0c32bd5c4202da57a75b8b347dc78965f64c3cdf7e4dbf2f51109b4cf",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_DEPARTMENT.md",
+      "sha256": "04008485e778ccac5246e55fa205bcb140d194e3811509f3d90f455d620c7b58",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_DEPARTMENT_WRONG.md",
+      "sha256": "f7c0c37ffa21e95497abe8b010fe12348bf8a72f895c9f55f651f44e994fb2e9",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_DEP_DET_WRONG.md",
+      "sha256": "7eb21d2786a175d0b0f07dfe9ec48ab8ccc759c4e1b3aa447ddc7a4d574a603b",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_DEP_DET.md",
+      "sha256": "efb88d45604abdc0d00fd4e0239eb96dfe05734c7b75fc495852d923f08befe4",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_DEP_TEA.md",
+      "sha256": "b221873a3d21933f5b5dd3e1fa901535b1f138385fd9bf3cb7f5fe43d0019396",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_TEACHER.md",
+      "sha256": "809b4d40e157e00797b374f2b87f51f79efe76b622658d567918d03cfbe5b671",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_TEACHER_WRONG.md",
+      "sha256": "3619f983ae72e68d8f453ea0b38f6a7b2078e4c92d2e2d8ace294a113d9c29b2",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SBR_IMPORT_ERROR.md",
+      "sha256": "f2b2a796380a8f06ca8f67299a7ae489239a520165e51a040a09937e094bea9d",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/QC_TEACHER_EXPERTISE.md",
+      "sha256": "2c3c17b785a4c2e4a217c3104b9e99d1487d43983037d7fdae0d55e9ec315101",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/tables/SYS_RPT_TEACHER_QUERY.md",
+      "sha256": "b2488cb8b2688fc69f6980a608d74ec7cb7c917673030a3957ba071fc64d5a10",
+      "archived_create_table_has_identity": false
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/views/ULISTBOOK_UNIVERSITY_LIST.md",
+      "sha256": "396e2ded4e827c2a4ffb49f40092804b0c59d1b4547b079c1f38c79106d475bb",
+      "archived_create_table_has_identity": null
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+      "sha256": "c2925c14f4ea67d01ba96ba28a3f32040023a722bb53347a9568745a5af5a6cd",
+      "archived_create_table_has_identity": null
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+      "sha256": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac",
+      "archived_create_table_has_identity": null
+    }
+  ],
+  "product_implementation_tested": false,
+  "docker_acceptance_executed": false,
+  "production_database_accessed": false
+}

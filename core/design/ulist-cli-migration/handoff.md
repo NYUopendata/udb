@@ -4,6 +4,12 @@
 
 P1～P5規劃交付完成；產品WI00～WI09仍PLANNED，沒有新CLI、DDL或Docker回放驗收。P4 commit為`75123d22a`；P5與本文件一同原子提交，最新SHA查`git log -1 -- core/design/ulist-cli-migration`。從[index.md](index.md)開始。
 
+## P6 QA審查結果
+
+受審基準`c8bcbd6d5`。最新判定見[QA審查](qa-readiness-review.md)：有條件開始WI00及WI01明確的建置／primitive範圍；6項發現尚未關閉，未開始產品實作。先處理當批會用到的規則處置、sidecar／身份契約、提交狀態與具體案例，再進入對應寫入工作。
+
+本次修正資源盤點認知：19表及書冊View已有ERD封存，但表DDL未帶IDENTITY，不能直接當完整實體相容證據。受審文件中的缺件描述保留供QA追溯，下一輪依QA-03／05修訂；不再要求提供已存在的View。
+
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
@@ -28,7 +34,7 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 受控實體DDL與reference seeds；學制小數precision、專長450→250欄位差異。
 - 技專單位類別缺值的實際reader行為；不得依格式猜類別或新增人員ID必填。
 - 上一期公開baseline的實際年度、section與hash；WRONG期間映射。
-- ULISTBOOK_UNIVERSITY_LIST定義、校序字典、GemBox版本／授權及中文字型環境。
+- 已有[ULISTBOOK_UNIVERSITY_LIST封存](../../../Docs/ERD/IP_114_PRODUCTION/views/ULISTBOOK_UNIVERSITY_LIST.md)，待核對年度／section參數化及校序字典；GemBox版本／授權及中文字型環境另查。
 - 115檔名格式仍是114.09.24內容，不能當作115學校清單已更新的證據。
 
 以上屬查證工作，沒有重新開放已回答的業務決定。缺項只阻塞相依的產品驗收，不阻塞獨立工作。
@@ -40,4 +46,4 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 下載原檔與連結在[format-reference.md](format-reference.md)，hash在`evidence/format-definition.json`；網路來源不修改。
 - `/home/cys/external/plan-work`唯讀；不將教師資料列或憑證加入Git。
 - 來源collector需要openpyxl／xlrd；盤點使用的xlrd在`/tmp/ulist-planning-python`。正式converter用明確profile，不沿用header heuristic。
-- EDMX不是正式庫schema；未連線正式庫、未查未封存排程；公開Teacher Query View不能代替缺少的書冊View。
+- EDMX不是正式庫schema；未連線正式庫、未查未封存排程；已有書冊View封存須按QA-05查核，不以Teacher Query公開View替代。

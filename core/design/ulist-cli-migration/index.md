@@ -7,6 +7,8 @@
 
 **規則以程式碼為主，文件僅參考；使用者明確指定的調整優先。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
+**QA結論（P6）：有條件可開始WI00與WI01的明確範圍；四命令全面實作仍有6項準備度缺口。** 見[QA審查](qa-readiness-review.md)，不能以文件完成取代實作準備度通過。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
@@ -30,6 +32,7 @@
 
 | 文件 | 用途 |
 |---|---|
+| [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
