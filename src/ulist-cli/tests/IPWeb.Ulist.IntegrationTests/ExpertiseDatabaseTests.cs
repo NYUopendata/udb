@@ -56,6 +56,42 @@ public sealed class ExpertiseDatabaseTests : IAsyncLifetime
     private async Task<ExpertisePlan> Plan()=>new ExpertisePlanner(new ImportStorageContract()).Build(await Snapshot(),SqlExpertiseQueryService.RulesHash,DateTimeOffset.UnixEpoch);
     private static Func<ExpertiseReceipt,IReadOnlyList<ImportRowMap>,CancellationToken,Task<byte[]>> Report(ExpertisePlan p)=>(r,m,ct)=>new ExpertiseReport().BuildAsync(p,r,m,ct);
 
+    [Theory]
+    [InlineData(CommitFault.BeforeRequest)]
+    [InlineData(CommitFault.AfterResponse)]
+    [InlineData(CommitFault.AfterResponseAndReconnectUnavailable)]
+    public async Task RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(CommitFault fault)
+    {
+        var p = await Plan();
+        var before = await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'");
+        await using var proxy = await CommitFaultProxy.StartAsync(connection, fault);
+        var interrupted = new SqlExpertiseStore(proxy.ConnectionString);
+        if (fault == CommitFault.BeforeRequest)
+            await Assert.ThrowsAsync<SqlException>(() => interrupted.CommitAsync(p, Report(p)));
+        else if (fault == CommitFault.AfterResponseAndReconnectUnavailable)
+            await Assert.ThrowsAsync<ImportCommitUnknownException>(() => interrupted.CommitAsync(p, Report(p)));
+        else
+        {
+            var recovered = await interrupted.CommitAsync(p, Report(p));
+            Assert.True(recovered.AlreadyCommitted);
+        }
+        proxy.AssertInjected();
+        var committed = fault != CommitFault.BeforeRequest;
+        Assert.Equal(committed ? 1 : 0, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_EXPERTISE_OPERATION"));
+        Assert.Equal(before + (committed ? p.Candidates.Count : 0), await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(committed ? p.Candidates.Count : 0, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_EXPERTISE_ROW_MAP"));
+        Assert.Equal(committed ? p.Candidates.Count : 0, await NumberAsync("SELECT COUNT(*) FROM dbo.QC_TEACHER_EXPERTISE"));
+        var direct = new SqlExpertiseStore(connection);
+        var saved = await direct.CommitAsync(p, Report(p));
+        Assert.Equal(committed, saved.AlreadyCommitted);
+        var replay = await direct.CommitAsync(p, (_,_,_) => throw new Exception("MustNotRebuild"));
+        Assert.True(replay.AlreadyCommitted); Assert.Equal(saved.ReportArchive, replay.ReportArchive);
+        Assert.Equal(before + p.Candidates.Count, await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(1, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_EXPERTISE_OPERATION"));
+        Assert.Equal(p.Candidates.Count, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_EXPERTISE_ROW_MAP"));
+        Assert.Equal(p.Candidates.Count, await NumberAsync("SELECT COUNT(*) FROM dbo.QC_TEACHER_EXPERTISE"));
+    }
+
     [Fact]
     public async Task SqlJoinsKeepAllThreePathsAndRepeatedHistory_WithoutTeacherQueryOrCurrentPublicationGate()
     {

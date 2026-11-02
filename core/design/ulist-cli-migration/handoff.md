@@ -2,7 +2,7 @@
 
 ## 當前邊界
 
-整體目標active。I1～I9已完成import、expertise-diff、create-material-view的提交與恢復。I10接通creat-book，149校原SQL及BookModel內容驗收通過；完整DOCX、實際渲染與最終QA尚未完成。最新見[書冊設計](book.md)與[I10證據](evidence/implementation-book-query.json)。前一commit為`cde4f8f0f`，本批SHA由git log取得。
+整體目標active。I1～I9已完成import、expertise-diff、create-material-view的提交與恢復。I10接通creat-book，149校原SQL及BookModel內容驗收通過；完整DOCX、實際渲染與最終QA尚未完成。I11另完成三個寫入store的9項真實TCP故障驗收，總計52項容器測試通過，詳[提交網路故障驗收](commit-network-acceptance.md)。最新見[書冊設計](book.md)與[I10證據](evidence/implementation-book-query.json)。前一commit為`cde4f8f0f`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
@@ -127,3 +127,11 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - `/home/cys/external/plan-work`唯讀；不將教師資料列或憑證加入Git。
 - 來源collector需要openpyxl／xlrd；盤點使用的xlrd在`/tmp/ulist-planning-python`。正式converter用明確profile，不沿用header heuristic。
 - EDMX不是正式庫schema；已唯讀查過26表metadata、書冊View定義及校區基準，未查未封存排程；書冊仍須按QA-05參數化及驗收，不以Teacher Query公開View替代。
+
+## I11最新交接
+
+- commit網路故障缺口已有合成容器證據；舊I7～I10的「尚未注入」是當時限制，本節及[I11證據](evidence/implementation-commit-network.json)取代目前進度。I10 commit為`3c9bf49a0`。
+- 最新`/tmp/ulist-acceptance-i2/commit-network-i11-all-stores.json`與同名前綴TRX、`/tmp/ulist-i11-network-all-stores.log`：52通過、0失敗0略過，含3個store×3故障；容器已清除。first為46項中間結果。沒有產品程式變更；312一般測試為I10既有結果，本批未重跑。
+- CommitFaultProxy只在tests，禁止移入產品或對正式庫使用；不輸出封包／憑證。TM_COMMIT_XACT攔截前／完整server response攔截後／後者加拒絕重連，測試逐一assert實際注入。另直連容器驗證持久收據、列數、配號及不重建archive。
+- 仍未完成整套CLI程序斷線測試；目前支持store恢復，CLI未知狀態映射僅靜態核對。不要將store測試擴張為四命令完整端到端驗收。
+- 下一步可獨立處理CLI殘留NotImplemented訊息（import缺--mode）、其餘原碼欄位對照與獨立建置；書冊兩項資源問題仍待使用者回覆，舊GemBox探測路徑見I10，不要反覆詢問或擅自替換字型。

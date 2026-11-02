@@ -63,6 +63,42 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
     private static Func<ImportCommitReceipt,IReadOnlyList<ImportRowMap>,CancellationToken,Task<byte[]>> Report(PreparedImport p)
         => (receipt,map,ct)=>new CommittedImportReport().BuildAsync(p,receipt,map,ct);
 
+    [Theory]
+    [InlineData(CommitFault.BeforeRequest)]
+    [InlineData(CommitFault.AfterResponse)]
+    [InlineData(CommitFault.AfterResponseAndReconnectUnavailable)]
+    public async Task RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(CommitFault fault)
+    {
+        var p = Prepared(); var request = Request(p);
+        await using var proxy = await CommitFaultProxy.StartAsync(connectionString, fault);
+        var interrupted = new SqlImportBatchStore(proxy.ConnectionString);
+        if (fault == CommitFault.BeforeRequest)
+            await Assert.ThrowsAsync<SqlException>(() => interrupted.CommitAsync(p, request, Report(p)));
+        else if (fault == CommitFault.AfterResponseAndReconnectUnavailable)
+            await Assert.ThrowsAsync<ImportCommitUnknownException>(() => interrupted.CommitAsync(p, request, Report(p)));
+        else
+        {
+            var recovered = await interrupted.CommitAsync(p, request, Report(p));
+            Assert.True(recovered.AlreadyImported);
+        }
+        proxy.AssertInjected();
+        var committed = fault != CommitFault.BeforeRequest;
+        Assert.Equal(committed ? 1 : 0, await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+        Assert.Equal(1000 + (committed ? p.Plan.Candidates.Count : 0), await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(committed ? p.Plan.Candidates.Count : 0, await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP"));
+        Assert.Equal(committed ? p.Package.Origins.Count : 0, await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SOURCE_RESULT"));
+        var direct = new SqlImportBatchStore(connectionString);
+        var saved = await direct.CommitAsync(p, request, Report(p));
+        Assert.Equal(committed, saved.AlreadyImported);
+        var replay = await direct.CommitAsync(p, request, (_,_,_) => throw new Exception("MustNotRebuild"));
+        Assert.True(replay.AlreadyImported); Assert.Equal(saved.ReportArchive, replay.ReportArchive);
+        Assert.Equal(1000 + p.Plan.Candidates.Count, await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(1, await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+        Assert.Equal(p.Plan.Candidates.Count, await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP"));
+        foreach (var group in p.Plan.Candidates.GroupBy(c => c.Table))
+            Assert.Equal(group.Count(), await ScalarAsync("SELECT COUNT(*) FROM dbo.[" + group.Key + "]"));
+    }
+
     [Fact]
     public async Task CommitWritesEveryProjectedValueAndReference_WithIndependentTeachersAndConservedSources()
     {

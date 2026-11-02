@@ -39,6 +39,42 @@ public sealed class MaterialDatabaseTests : IAsyncLifetime
     {await using var c=await ContainerDatabaseTests.OpenAsync();await using var q=new SqlCommand(sql,c);return Convert.ToInt64(await q.ExecuteScalarAsync(),CultureInfo.InvariantCulture);}
     private async Task<MaterialPlan> Plan()=>new TeacherMaterialPlanner(new ImportStorageContract()).Build(await new SqlMaterialQueryService(connection).ReadAsync(Request),SqlMaterialQueryService.RulesHash,DateTimeOffset.UnixEpoch);
     private static Func<MaterialReceipt,IReadOnlyList<ImportRowMap>,CancellationToken,Task<byte[]>> Report(MaterialPlan p)=>(r,m,ct)=>new MaterialReport().BuildAsync(p,r,m,ct);
+    [Theory]
+    [InlineData(CommitFault.BeforeRequest)]
+    [InlineData(CommitFault.AfterResponse)]
+    [InlineData(CommitFault.AfterResponseAndReconnectUnavailable)]
+    public async Task RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(CommitFault fault)
+    {
+        var p = await Plan();
+        var before = await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'");
+        await using var proxy = await CommitFaultProxy.StartAsync(connection, fault);
+        var interrupted = new SqlMaterialStore(proxy.ConnectionString);
+        if (fault == CommitFault.BeforeRequest)
+            await Assert.ThrowsAsync<SqlException>(() => interrupted.CommitAsync(p, null, Report(p)));
+        else if (fault == CommitFault.AfterResponseAndReconnectUnavailable)
+            await Assert.ThrowsAsync<ImportCommitUnknownException>(() => interrupted.CommitAsync(p, null, Report(p)));
+        else
+        {
+            var recovered = await interrupted.CommitAsync(p, null, Report(p));
+            Assert.True(recovered.AlreadyCommitted);
+        }
+        proxy.AssertInjected();
+        var committed = fault != CommitFault.BeforeRequest;
+        Assert.Equal(committed ? 1 : 0, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_OPERATION"));
+        Assert.Equal(before + (committed ? p.Candidates.Count : 0), await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(committed ? p.Candidates.Count : 0, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_ROW_MAP"));
+        Assert.Equal(committed ? p.Candidates.Count : 0, await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY"));
+        var direct = new SqlMaterialStore(connection);
+        var saved = await direct.CommitAsync(p, null, Report(p));
+        Assert.Equal(committed, saved.AlreadyCommitted);
+        var replay = await direct.CommitAsync(p, null, (_,_,_) => throw new Exception("MustNotRebuild"));
+        Assert.True(replay.AlreadyCommitted); Assert.Equal(saved.ReportArchive, replay.ReportArchive);
+        Assert.Equal(before + p.Candidates.Count, await NumberAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(1, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_OPERATION"));
+        Assert.Equal(p.Candidates.Count, await NumberAsync("SELECT COUNT(*) FROM dbo.ULIST_MATERIAL_ROW_MAP"));
+        Assert.Equal(p.Candidates.Count, await NumberAsync("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY"));
+    }
+
     [Fact]
     public async Task ThreePathsMap28Fields_MultipleProgramsDoNotMultiplyTeachers_AdditionalAppointmentRemains()
     {

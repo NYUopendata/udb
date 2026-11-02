@@ -1,0 +1,95 @@
+{
+  "boundary": "I11 commit TCP fault injection",
+  "status": "Passed",
+  "production_database_accessed": false,
+  "database_acceptance_target": "isolated_loopback_container",
+  "container_removed_verified": true,
+  "counters": {
+    "total": "52",
+    "executed": "52",
+    "passed": "52",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "fault_tests": [
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.ExpertiseDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: BeforeRequest)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.ImportCommitDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: AfterResponse)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.ImportCommitDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: BeforeRequest)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.ExpertiseDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: AfterResponseAndReconnectUnavailable)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.ImportCommitDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: AfterResponseAndReconnectUnavailable)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.MaterialDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: AfterResponseAndReconnectUnavailable)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.ExpertiseDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: AfterResponse)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.MaterialDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: AfterResponse)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.Ulist.IntegrationTests.MaterialDatabaseTests.RealCommitNetworkFault_RecoversDurableReceiptOrReportsUnknown_WithoutDuplicateWrites(fault: BeforeRequest)",
+      "outcome": "Passed"
+    }
+  ],
+  "fault_modes": [
+    "drop TM_COMMIT_XACT before forwarding",
+    "forward COMMIT and discard complete server response",
+    "discard COMMIT response and refuse reconnection"
+  ],
+  "verified": [
+    "receipt and allocated sequence checked using separate direct connection",
+    "business rows and row maps counted independently",
+    "retry and second replay allocate no duplicate keys and retain original archive"
+  ],
+  "limits": [
+    "synthetic three-store integration, not full source CLI fault replay",
+    "only test proxy uses Encrypt=Optional; product encryption unchanged",
+    "full book DOCX/render and final QA remain incomplete"
+  ],
+  "source_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookDatabaseTests.cs": "b2174d391f40e5ecd43791792978c64df71c0847028f31f6da982ea6eedc2ef7",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerDatabaseTests.cs": "ea2d18ff3e08cdf7f765ec7182e5aeab77487e4d218cfd0feed7193b98321759",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ExpertiseDatabaseTests.cs": "d39233408b801a393164ceeaeb91cd18475979889e8e7522572ca76eba5f7aa1",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "54460d3bb7d471cdec9a396e53ec63acc1e0181e8e8cd64918855d631a4b0552",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialDatabaseTests.cs": "97b44ff2cf660ef1d66aa921ff88f07d7dd006fb535a456a45fa2515d914da8f",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/CommitFaultProxy.cs": "f0beca603fb6d0350e909a5c3e81cdfd65b3e9e4c27ceee6abe6868af2b91333",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlExpertiseStore.cs": "3738ff67112b6236ee4240131512e4faf891979122e65133a7f20f403995017b",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlImportBatchStore.cs": "cac05c5f895f6aafe4dbf7f234cccfda2bdbbae53c1b01a8424a74be33ba0976",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlMaterialStore.cs": "0c933fd7b0c7ebf1a9f237a63935f6fd866feab3a2c648796c658c863f914d6d",
+    "docker/ulist-import-mssql/test-full-schema.py": "315e153c0264d0c939f308b2723b2d4512481f16814cba15fb1fb149e3ed0d16"
+  },
+  "private_artifacts": {
+    "/tmp/ulist-acceptance-i2/commit-network-i11-all-stores.json": "51c9ab75eb3b1ea96e8cd29c0dad1fb859a2dfa839208435760d90b7dfd1c137",
+    "/tmp/ulist-acceptance-i2/commit-network-i11-all-stores-trx/container.trx": "5d9c97f89076c33a0561fb4a8737164b8b86c5cbc67da049f26388a9af2ff932",
+    "/tmp/ulist-i11-network-all-stores.log": "9ee7fcfc88d38f53785daffcd54d73457da0692fda8cbeb2dbde86804714086c"
+  }
+}

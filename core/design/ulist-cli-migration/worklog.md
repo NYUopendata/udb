@@ -194,3 +194,11 @@
 - 所有書冊先在私人目錄製作，全部成功才發布；原始教師資料、授權及字型未加入Git。詳[書冊設計](book.md)及[I10證據](evidence/implementation-book-query.json)。仍需完整DOCX及逐頁渲染、其他匯入欄位、提交瞬間斷線與QA結案，整體目標active。
 
 - 本批仍按coding流程選擇性原子提交、不push，保留其他未追蹤檔及stash；下輪先處理剩餘可獨立驗證項目，不因書冊資源待補停止所有工作。
+
+## I11：三種提交網路故障，三個寫入store通過
+
+I10已提交`3c9bf49a0`。本批新增容器TCP代理，涵蓋COMMIT送出前中斷、提交回應遺失、回應遺失且恢復連線不可用。import／expertise-diff／create-material-view各三案，52項容器測試全數通過。新連線確認收據、業務列、row map與配號；恢復／再次重送保持原archive且不重寫。沒有產品程式變更或正式DB存取。
+
+證據見[提交網路故障驗收](commit-network-acceptance.md)及[I11摘要](evidence/implementation-commit-network.json)。私人最新為`commit-network-i11-all-stores.json`及TRX，容器移除已驗證；first的46項只涵蓋import。一般312項未在本批重跑，沿用I10且不冒稱本輪新結果。
+
+下一步仍為書冊授權／字型與完整渲染、其餘import欄位等價對照、四命令整體回放與既有CLI獨立建置／QA。此批只關閉store提交瞬間斷線缺口，不代表整體完成。
