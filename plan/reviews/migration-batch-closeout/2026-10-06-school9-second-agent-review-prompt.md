@@ -1,0 +1,3 @@
+# 校9獨立審查範圍
+
+實作者school_normalization、root覆核。直接原始Excel校9頁163列及完整header/data格推導expected，比對JSON/SQL，禁用normalized或受測oracle產生expected。核對Grade1必填manifest、grade-profile/sheet精確綁定、移除generic heuristic、combined單commit與後源失敗零lookup，以及SQL雙輪/回滾/重試/JSON零寫入完整證據。

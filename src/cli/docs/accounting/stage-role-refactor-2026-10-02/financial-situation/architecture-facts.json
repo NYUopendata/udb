@@ -1,0 +1,428 @@
+{
+  "base": "a239d45fd",
+  "contract": "2.0.0",
+  "semanticErrors": 0,
+  "bindings": [
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 18
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 19
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 20
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult",
+      "outputType": "IPWeb.AccountingImport.Cli.Accounting.ShapedFinancialSituationBatch",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 21
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Cli.Accounting.ShapedFinancialSituationBatch",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationWritePlan",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 22
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationCommitResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 23
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition",
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationImportOutcome",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 24
+    }
+  ],
+  "execution": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationSeedPipeline.Definition"
+    }
+  ],
+  "beforeExpansion": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPrivateCpaAuditRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 235,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPrivateCpaAuditRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 250,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPrivateCpaAuditRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 275,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPrivateCpaAuditRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 214,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPublicFinancialSituationRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 133,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPublicFinancialSituationRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 154,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "afterExpansion": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 315,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 306,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "business": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPrivateCpaAuditRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Boolean,System.String,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 188,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationApplyBusinessRulesStage.ApplyPublicFinancialSituationRules(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Boolean,System.String,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 113,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "shapeCalls": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 315,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "target": "M:System.Collections.Generic.List`1.Add(`0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 315,
+      "deferred": false,
+      "receiverType": "System.Collections.Generic.List<IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow>",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 299,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 300,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 301,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 302,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 303,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.AddCount(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBusinessRow,System.String,System.Nullable{System.Int32})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 304,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.ShapedFinancialSituationBatch.#ctor(IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBatch,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 310,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationBatch.#ctor(System.Collections.Generic.IReadOnlyList{IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow})",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 310,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 306,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:System.Collections.Generic.List`1.#ctor",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 296,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:System.Collections.Generic.List`1.Add(`0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 306,
+      "deferred": false,
+      "receiverType": "System.Collections.Generic.List<IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow>",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:System.Collections.Generic.List`1.ToArray",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 310,
+      "deferred": false,
+      "receiverType": "System.Collections.Generic.List<IPWeb.AccountingImport.Contracts.Accounting.FinancialSituationRow>",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Cli#Accounting#FinancialSituationBusinessRulesResult,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Cli#Accounting#ShapedFinancialSituationBatch}}#Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.AccountingSeedStageExecution.Execute``2(System.String,System.Func{``0,``1},``0,IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineContext,System.Func{``0,System.Int32},System.Func{``1,System.Int32},System.Action{``1})",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 322,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Cli#Accounting#FinancialSituationBusinessRulesResult,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Cli#Accounting#ShapedFinancialSituationBatch}}#Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "kind": "delegate-binding",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 324,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.Infrastructure#Contract#Pipeline#IStage{IPWeb#AccountingImport#Cli#Accounting#FinancialSituationBusinessRulesResult,Infrastructure#Seed#Errors#ServiceErrors#ErrorCollection{IPWeb#AccountingImport#Cli#Accounting#ShapedFinancialSituationBatch}}#Execute(IPWeb.AccountingImport.Cli.Accounting.FinancialSituationBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.RequiredContext",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 326,
+      "deferred": false,
+      "receiverType": "IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage",
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.FinancialSituationShapeTargetStage.RequiredContext",
+      "target": "M:System.InvalidOperationException.#ctor(System.String)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationPipelineStages.cs",
+      "line": 331,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "graphHashes": [
+    "2e217cac1c3f30911cc281967101f3cf64f1bf1c5b2b62fba05455378702f4c1",
+    "f4d9061991f7b248eeb18fa8bfdffbaf240aef8d58211cbbdf91f1146bcb867f"
+  ],
+  "dotnetSdk": "10.0.203",
+  "msbuildInputHashes": {
+    "before": {
+      "IPWeb.AccountingImport.Cli.json": "1825bc88224bf5bfe209d1beedb9beedc2b60232a8dc4ca80c878d9ee8d49f61",
+      "IP.Report.Domain.json": "b98f748cc56b2c3f83064008e59aa88e9d300fdd090eedf2df32b1fbaa446f86",
+      "IPWeb.AccountingImport.Contracts.json": "a58ef62ddd32edf2dd67526270dce29cd9c6bac11d48b810d484fdb8c1baa0ef"
+    },
+    "after": {
+      "IPWeb.AccountingImport.Cli.json": "b657ed58067d1bea3867553bd057ea0ee552017c3305283451e039387cd1b50a",
+      "IP.Report.Domain.json": "b98f748cc56b2c3f83064008e59aa88e9d300fdd090eedf2df32b1fbaa446f86",
+      "IPWeb.AccountingImport.Contracts.json": "a58ef62ddd32edf2dd67526270dce29cd9c6bac11d48b810d484fdb8c1baa0ef"
+    }
+  },
+  "limits": [
+    "Static constructor call-sites are not execution cardinality.",
+    "Local AddCount is resolved; six guarded invocations and immediate array materialization are reviewed separately.",
+    "Schema enforcement and existing SQL LOG date projection failure are outside role-only scope."
+  ]
+}

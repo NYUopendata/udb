@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "contractVersion": "0.1.0",
+  "contractSha256": "56aab1961a837d32c04cd53e7195db9030ba36b4664869d9163c45ea6edb6809",
+  "status": "approved_locked",
+  "source": "approved Gate A role contract and explicit proposed type declarations before stub implementation",
+  "pipelineType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionImporter",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionCell",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionSource",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionValidated",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionItem",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionRuled",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionTargetRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionShaped",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.MoeTuitionAndMiscellaneousFeesExemptionOutcome",
+    "IPWeb.AccountingImport.Contracts.School.IMoeTuitionAndMiscellaneousFeesExemptionPersistence",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionValidateStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionCommitStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionProjectResultStage",
+    "IPWeb.AccountingImport.Cli.School.MoeTuitionAndMiscellaneousFeesExemptionImporter",
+    "IPWeb.AccountingImport.Cli.Queries.IMoeTuitionAndMiscellaneousFeesExemptionQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperMoeTuitionAndMiscellaneousFeesExemptionQueryService",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeTuitionAndMiscellaneousFeesExemptionDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MoeTuitionAndMiscellaneousFeesExemptionDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonMoeTuitionAndMiscellaneousFeesExemptionPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlMoeTuitionAndMiscellaneousFeesExemptionPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.MoeTuitionAndMiscellaneousFeesExemptionCommand"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "MoeTuitionAndMiscellaneousFeesExemptionImporter",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "MoeTuitionAndMiscellaneousFeesExemptionApplyBusinessRulesStage",
+      "IMoeTuitionAndMiscellaneousFeesExemptionQueryService.GetUniversityKey"
+    ],
+    [
+      "MoeTuitionAndMiscellaneousFeesExemptionApplyBusinessRulesStage",
+      "IMoeTuitionAndMiscellaneousFeesExemptionQueryService.GetReportMasterKey"
+    ],
+    [
+      "MoeTuitionAndMiscellaneousFeesExemptionCommitStage",
+      "IMoeTuitionAndMiscellaneousFeesExemptionPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Observed semantic structure does not establish data parity or runtime dynamic dispatch; isolated SQL and original-source review remain required."
+  ]
+}

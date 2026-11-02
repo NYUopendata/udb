@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "receiptSha256": "1303f2feb4c78f661f5aa691cf3147a145c171d11f622a8d00c6c7b2f7a3df0a",
+  "classification": "Fixture HEDB numericFormats corrected from text-only {} to already approved finite-int32-integer; no assertion or runtime change",
+  "actualCorrectedProfileAssertRed": 2,
+  "allSourceAssemblyEvidenceHashesVerified": true,
+  "runtimeUnfilled": true,
+  "fillAuthorized": true
+}

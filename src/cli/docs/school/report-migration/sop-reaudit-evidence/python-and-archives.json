@@ -1,0 +1,347 @@
+{
+  "baselineCommit": "1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1",
+  "auditKind": "read_only_source_and_historical_evidence_audit_no_DB_replay",
+  "archives": [
+    {
+      "manifest": "src/cli/docs/school/report-migration/compulsory-course-credits/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/compulsory-course-credits/evidence/school2-evidence.tar.gz",
+      "expectedSha256": "7634723bd204370379c7d43ec6ff6a45c627766c05754e234386d2908d831e27",
+      "actualSha256": "7634723bd204370379c7d43ec6ff6a45c627766c05754e234386d2908d831e27",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/foreign-language-teacher-and-student/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/foreign-language-teacher-and-student/evidence/school15-evidence.tar.gz",
+      "expectedSha256": "eb0db095e301a408362ab48213edb56071d4d13ba79372fe7968132549164d2e",
+      "actualSha256": "eb0db095e301a408362ab48213edb56071d4d13ba79372fe7968132549164d2e",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/graduate-credit-structure/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/graduate-credit-structure/evidence/school3-evidence.tar.gz",
+      "expectedSha256": "eb5ba0039130533e2f947d0866ff5cbf947506dd1a3e5e186fa26e369afbefd2",
+      "actualSha256": "eb5ba0039130533e2f947d0866ff5cbf947506dd1a3e5e186fa26e369afbefd2",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/evidence/school16-evidence.tar.gz",
+      "expectedSha256": "d258c9fd0014b45600a93854f79c7144397f56fe0215132e61832936ce43cbf5",
+      "actualSha256": "d258c9fd0014b45600a93854f79c7144397f56fe0215132e61832936ce43cbf5",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/moe-lecture-info/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/moe-lecture-info/evidence/school4-evidence.tar.gz",
+      "expectedSha256": "43c20ed12a5168aa108129c1ad47cc39b0a1091f74d2ee804775d8503e35610f",
+      "actualSha256": "43c20ed12a5168aa108129c1ad47cc39b0a1091f74d2ee804775d8503e35610f",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/moe-tuition-fee-standard/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/moe-tuition-fee-standard/evidence/school12-evidence.tar.gz",
+      "expectedSha256": "263eeeff3d532505b9e731481e38917501fa9512eac54a07117b51f89d365d8b",
+      "actualSha256": "263eeeff3d532505b9e731481e38917501fa9512eac54a07117b51f89d365d8b",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/sird-assistances-for-student/evidence/correction-manifest.json",
+      "archive": "src/cli/docs/school/report-migration/sird-assistances-for-student/evidence/school1011-correction-evidence.tar.gz",
+      "expectedSha256": "1a3c7fc2c013016fe48819dcf3f186042df94b906b66abd2f7cbeae36a639914",
+      "actualSha256": "1a3c7fc2c013016fe48819dcf3f186042df94b906b66abd2f7cbeae36a639914",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/sird-assistances-for-student/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/sird-assistances-for-student/evidence/school1011-evidence.tar.gz",
+      "expectedSha256": "66a63056b73a61817514c5394d8ac0e7db10090a63af9118a5ceb29121c0708a",
+      "actualSha256": "66a63056b73a61817514c5394d8ac0e7db10090a63af9118a5ceb29121c0708a",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/sird-director-and-supervisor-list/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/sird-director-and-supervisor-list/evidence/school13-evidence.tar.gz",
+      "expectedSha256": "363024667c6879ce93267ee7edc502600c860f540694541b749df4c01bfab35c",
+      "actualSha256": "363024667c6879ce93267ee7edc502600c860f540694541b749df4c01bfab35c",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/sird-opendata-website-list/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/sird-opendata-website-list/evidence/school14-evidence.tar.gz",
+      "expectedSha256": "f9f53f2be7892b5456b9c6335b3270477f333d66e91cfad1cf5d3668472a644c",
+      "actualSha256": "f9f53f2be7892b5456b9c6335b3270477f333d66e91cfad1cf5d3668472a644c",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/sird-opendata-website-list/http-report-evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/sird-opendata-website-list/http-report-evidence/school14-http-report-evidence.tar.gz",
+      "expectedSha256": "53d89f38b8a02be55bcc202a00d3333fe5861943e7da70280d736b9334be1e61",
+      "actualSha256": "53d89f38b8a02be55bcc202a00d3333fe5861943e7da70280d736b9334be1e61",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/stat-accommodation-status/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/stat-accommodation-status/evidence/school89-evidence.tar.gz",
+      "expectedSha256": "f02a32df76a30c3fa4f99e243c2b5787b8b66890de5650ab817d99810cdca87a",
+      "actualSha256": "f02a32df76a30c3fa4f99e243c2b5787b8b66890de5650ab817d99810cdca87a",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/stat-university-area-of-land/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/stat-university-area-of-land/evidence/school7-evidence.tar.gz",
+      "expectedSha256": "dc94d581ccd80e3d43ad7efe3ed4fdd1c018c823fe2a6bf00d0bb051f4e79b57",
+      "actualSha256": "dc94d581ccd80e3d43ad7efe3ed4fdd1c018c823fe2a6bf00d0bb051f4e79b57",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/stat-university-libeary/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/stat-university-libeary/evidence/school5-evidence.tar.gz",
+      "expectedSha256": "9df9dd30cdda97e602766125e2ab86fce9d4e385daefa67e69efd4c7cf81ba25",
+      "actualSha256": "9df9dd30cdda97e602766125e2ab86fce9d4e385daefa67e69efd4c7cf81ba25",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/stat-university-libeary-avg-fee/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/stat-university-libeary-avg-fee/evidence/school6-evidence.tar.gz",
+      "expectedSha256": "6ec3e7620bc36f510cba854d9b50970b9d58aaef8f89310b73f523081ea99ad5",
+      "actualSha256": "6ec3e7620bc36f510cba854d9b50970b9d58aaef8f89310b73f523081ea99ad5",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/teacher-teaching-ratio/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/teacher-teaching-ratio/evidence/school17-evidence.tar.gz",
+      "expectedSha256": "eb8f31d7984bcd722b89dacc114da2df94c52ed1616281c3d155baeb64c0df7e",
+      "actualSha256": "eb8f31d7984bcd722b89dacc114da2df94c52ed1616281c3d155baeb64c0df7e",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/teacher-teaching-ratio/flatten-evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/teacher-teaching-ratio/flatten-evidence/school17-flatten-evidence.tar.gz",
+      "expectedSha256": "450e0644b5513cd8410059ddec3760dba57e3c9e64aeb918dca9a9f700d3149e",
+      "actualSha256": "450e0644b5513cd8410059ddec3760dba57e3c9e64aeb918dca9a9f700d3149e",
+      "matches": true
+    },
+    {
+      "manifest": "src/cli/docs/school/report-migration/tuition-and-miscellaneous-fees-exemption/evidence/manifest.json",
+      "archive": "src/cli/docs/school/report-migration/tuition-and-miscellaneous-fees-exemption/evidence/school12-evidence.tar.gz",
+      "expectedSha256": "609977fbfa4932b7bdbc77472ad7284b761c10c04b4da3855e6587cc182c6ad6",
+      "actualSha256": "609977fbfa4932b7bdbc77472ad7284b761c10c04b4da3855e6587cc182c6ad6",
+      "matches": true
+    }
+  ],
+  "pythonLayers": [
+    {
+      "reportCode": "school_1_2",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_moe_tuition_fee_standard.py",
+      "sha256": "570c23d3938248d0d0fb66c36feecd540837c62fd3d1a55bfc74c614fa6634af",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_2",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_compulsory_course_credits.py",
+      "sha256": "094924938e94729883d5bb09c73b110624d8884c32dabd5aa4f4905f3b9c84f7",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_3",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_graduate_credit_structure.py",
+      "sha256": "02d061d6c6b05700099a3a4f8b813cda1956b330118e72f6ca49c41ded0eb254",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_4",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_moe_lecture_info.py",
+      "sha256": "c440a18302f24f54b7a076e4b5add724a876a8dbb1ab21b2231bffcbaa81315c",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_5",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_stat_university_libeary.py",
+      "sha256": "8722b304a3b0f428d8b87487d0fadf31cd8a34d7650a0c70d7ab4cb510ddc4e6",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_6",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_stat_university_libeary_avg_fee.py",
+      "sha256": "4487c90884a0c486031c0ed49a609270ee344047ecb141a6ebf8c1bd28eecd68",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_7",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_stat_university_area_of_land.py",
+      "sha256": "a59015187560ba0791d091e1a11474b12433aaa1d1590061ce06ea81eadc79bb",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_12",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_tuition_and_miscellaneous_fees_exemption.py",
+      "sha256": "b01319d70094bf3152e314be8e26350fca9d7124101ef8458dc2d2af5f724510",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_13",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_sird_director_and_supervisor_list.py",
+      "sha256": "3a8966d5d5478375002880166c94ff9f3653e9836411998cbf102c1304cabb0e",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_14",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_sird_opendata_website_list.py",
+      "sha256": "3bd0e561292fde38dbe841ac0f34e8c18c2bd0a70f0c523ca192570a622af049",
+      "copyLine": 20,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_15",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_foreign_language_teacher_and_student.py",
+      "sha256": "ecd621dcf69edaf689a665d7e057f96371f21ef0e79ff1ff8758c4bcc5529040",
+      "copyLine": 29,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_16",
+      "mode": "BYTE_COPY_ONLY",
+      "tool": "src/cli/tools/excel/normalize_member_of_the_board_relatives_by_blood.py",
+      "sha256": "fb23b2bf6f7507f0f84374995182b50ea55a0875b017339a8020952d90bf70e2",
+      "copyLine": 40,
+      "genericMapping": false
+    },
+    {
+      "reportCode": "school_10",
+      "mode": "DEDICATED_PYTHON_TRANSFORM",
+      "tool": "src/cli/tools/excel/normalize_sird_assistances_for_student.py",
+      "sha256": "6d0b4a61c39ac3f737943c43253240484c53ed14540997af7cba89f5306b6032",
+      "genericMapping": false,
+      "profileLogicLines": [
+        49,
+        59,
+        66,
+        74
+      ]
+    },
+    {
+      "reportCode": "school_11",
+      "mode": "DEDICATED_PYTHON_TRANSFORM",
+      "tool": "src/cli/tools/excel/normalize_sird_assistances_for_student.py",
+      "sha256": "6d0b4a61c39ac3f737943c43253240484c53ed14540997af7cba89f5306b6032",
+      "genericMapping": false,
+      "profileLogicLines": [
+        49,
+        59,
+        66,
+        74
+      ]
+    },
+    {
+      "reportCode": "school_1_1",
+      "mode": "SHARED_JSON_MAPPING",
+      "config": "src/cli/config/school-normalization.headers.json",
+      "sha256": "8e1ad8ddfe7c43368abe2df2c1ba298e85a5ed4fb76d195fee23be3d7ef11b00",
+      "mappingIds": [
+        "school-fees-charges-standards-hedb",
+        "school-fees-charges-standards-tvedb"
+      ],
+      "sourceHeaderRows": [
+        1,
+        1
+      ],
+      "outputColumns": [
+        10,
+        9
+      ],
+      "projectionMetadata": false,
+      "genericMapping": true
+    },
+    {
+      "reportCode": "school_8",
+      "mode": "SHARED_JSON_MAPPING",
+      "config": "src/cli/config/student-normalization.headers.json",
+      "sha256": "c026dd31a03485a4884182d44b40cfd977cd3d8fc626a49c100588c938a8d76f",
+      "mappingIds": [
+        "student-stat-accommodation-status-all"
+      ],
+      "sourceHeaderRows": [
+        5
+      ],
+      "outputColumns": [
+        17
+      ],
+      "projectionMetadata": false,
+      "genericMapping": true
+    },
+    {
+      "reportCode": "school_9",
+      "mode": "SHARED_JSON_MAPPING",
+      "config": "src/cli/config/student-normalization.headers.json",
+      "sha256": "c026dd31a03485a4884182d44b40cfd977cd3d8fc626a49c100588c938a8d76f",
+      "mappingIds": [
+        "student-stat-accommodation-status-freshmen"
+      ],
+      "sourceHeaderRows": [
+        5
+      ],
+      "outputColumns": [
+        17
+      ],
+      "projectionMetadata": false,
+      "genericMapping": true
+    },
+    {
+      "reportCode": "school_17",
+      "mode": "SHARED_JSON_MAPPING",
+      "config": "src/cli/config/school-normalization.headers.json",
+      "sha256": "8e1ad8ddfe7c43368abe2df2c1ba298e85a5ed4fb76d195fee23be3d7ef11b00",
+      "mappingIds": [
+        "school17-technical-raw",
+        "school17-higher-raw-113-2",
+        "school17-higher-raw-114-1",
+        "school17-technical-base",
+        "school17-technical-correction",
+        "school17-higher-113-2",
+        "school17-higher-114-1"
+      ],
+      "sourceHeaderRows": [
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "outputColumns": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "projectionMetadata": true,
+      "genericMapping": true
+    }
+  ],
+  "archiveScope": "outer archive hash integrity only; does not rerun historical SQL acceptance",
+  "manifestGap": "Shared mappings without projection lack configPath/configSha256/configMapping in generic manifest; declared source boundaries alone do not close latest full provenance requirement."
+}

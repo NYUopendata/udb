@@ -1,5 +1,7 @@
 # Cash-Flow CLI Quality Assurance Report
 
+目前補充（2026-10-02）：會計10command的虛構lookup selector已按runtime2.0移除，help與舊option拒絕矩陣由AccountingLookupOptionTests保護；shared lookup2.1為SQL語意權威。最新證據見`plan/reviews/migration-batch-closeout/2026-10-02-accounting-maintenance-review.md`。以下為2026-04-23歷史品質報告，原66tests與mutation分數不是目前重跑結果，lookup選項待辦已由本補充取代。
+
 Document metadata:
 - Version: 1.0.0
 - Status: implemented

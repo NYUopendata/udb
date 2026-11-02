@@ -1,12 +1,13 @@
 # Infrastructure.Seed Pipeline Migration SOP
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.3.1
 - Status: active
-- Last updated: 2026-10-01
+- Last updated: 2026-10-02
 - Owner: Accounting CLI migration
 - Scope: Accounting import pipeline migration from local legacy executor to `Infrastructure.Seed.DataPipeline`.
 - Changelog:
+  - 1.3.1 / 2026-10-02: Separate ten-direct-pipeline current status from historical pilot state.
   - 1.3.0 / 2026-10-01: Added the post-implementation Roslyn architecture conformance gate before analyzer guards and full green; linked approved design-change criteria to the shared migration SOP.
   - 1.2.3 / 2026-04-29: Recorded the second direct Seed-stage slice after W1 `財2-2` tuition-fees-income removed its adapter stage wrappers.
   - 1.2.2 / 2026-04-29: Added the direct Seed-stage path after W1 `財2-1` cash-flow removed its adapter stage wrappers.
@@ -394,6 +395,10 @@ Partial sunset already completed on 2026-04-28:
 - `src/cli/src/IPWeb.AccountingImport.Contracts/Pipeline/IStage.cs` was removed after direct Seed-stage convergence started.
 
 ## 11. Current Pilot Status
+
+截至2026-10-02，十條會計pipeline均為direct Seed stages，無剩餘adapter conversion。下一步依 [active audit board](../accounting/stage-role-refactor-2026-10-02/audit-board.yaml)，不是重新安排八條移轉。以下保留歷史證據，不能當作現況指令。
+
+### Historical Snapshot
 
 As of 2026-04-29:
 

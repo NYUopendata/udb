@@ -1,0 +1,13 @@
+{
+ "schema":"ipweb.accounting.test_isolation.v1",
+ "contract":"accounting.test_delivery@1.0.0",
+ "red":{"dotnet_failed":6,"python_failed":1,"python_controls_passed":3},
+ "green":{"dotnet_passed":1873,"failed":0,"skipped":1,"skip_reason":"formal university lookup connection not configured","python_passed":246,"accounting_sql_passed":17,"accounting_sql_skipped":0,"event_root":"/tmp/accounting-isolation-green-final"},
+ "preserved_cases":{"rollback":8,"financial_date":1,"financial_mixed":2,"capacity_sql":6},
+ "database_lifecycle":{"per_case_owned":true,"remaining_generated_databases":0,"old_report_connection_variables_used":false},
+ "architecture":{"byte_identical":true,"sha256":"dc0353a069f5d8196a67039071e7147a3a0097eea9360f30a769ff50b3d98425","diagnostics":0,"bindings":266,"independent_gate":"PASS"},
+ "oracle":{"function_byte_identical":true,"function_sha256":"afde0833419f633209f86e57ff69af56d66dba5cfb622a4befc7a10be12ad661","three_source_transformation_parity":[22,21,100],"scope":"same explicit lookup; separate real-source SQL replay verifies actual reference mapping"},
+ "source_acceptance":{"phase":"test-isolation","profiles":3,"reference":"previous_reviewed_snapshot","target_schema":"documented_ERD","facts":"src/cli/.local/accounting-sh01-financial-situation/test-isolation-facts.json"},
+ "all_accounting_source_signoff":"PENDING_FOLLOW_ON_BATCH",
+ "production_access":false
+}

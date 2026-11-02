@@ -1,0 +1,202 @@
+{
+  "status": "candidate_for_gate_a",
+  "profile": "STAT_114",
+  "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度大專校院及宗教研修學院圖書館統計.xlsx",
+  "sha256": "67cb1e77706bf4e5896e10f47fff3fae9376927b3d22ab35de85e92c046d3fc9",
+  "sheets": [
+    "工作表1"
+  ],
+  "worksheet": "工作表1",
+  "headers": [
+    "學年度",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "總類",
+    "哲學類",
+    "宗教類",
+    "自然科學類",
+    "應用科學類",
+    "社會科學類",
+    "史地類(含世界史地類)",
+    "語言文學類",
+    "藝術類",
+    "外文圖書",
+    "期刊合訂本(含未以圖書編目/冊數)",
+    "線上資料庫(種)",
+    "光碟及其他類型資料庫(種)",
+    "電子期刊(種)",
+    "電子書(種)",
+    "視聽資料(件)",
+    "報紙(種)",
+    "期刊中日文(種)",
+    "期刊西文(種)",
+    "圖書閱覽座位數",
+    "借書(含視聽資料及其他館藏)人次",
+    "圖書(含視聽資料及其他館藏)借閱冊數",
+    "線上及光碟資料庫(含電子書及電子期刊)人次"
+  ],
+  "row_count": 147,
+  "column_count": 28,
+  "years": {
+    "114": 147
+  },
+  "unique_school_ids": 147,
+  "mappings": [
+    {
+      "header": "總類",
+      "midea": "C1",
+      "column": 5,
+      "sum": 4497311
+    },
+    {
+      "header": "哲學類",
+      "midea": "C2",
+      "column": 6,
+      "sum": 2747975
+    },
+    {
+      "header": "宗教類",
+      "midea": "C3",
+      "column": 7,
+      "sum": 1429584
+    },
+    {
+      "header": "自然科學類",
+      "midea": "C4",
+      "column": 8,
+      "sum": 3448101
+    },
+    {
+      "header": "應用科學類",
+      "midea": "C5",
+      "column": 9,
+      "sum": 7901296
+    },
+    {
+      "header": "社會科學類",
+      "midea": "C6",
+      "column": 10,
+      "sum": 8930962
+    },
+    {
+      "header": "史地類(含世界史地類)",
+      "midea": "C7",
+      "column": 11,
+      "sum": 4651472
+    },
+    {
+      "header": "語言文學類",
+      "midea": "C8",
+      "column": 12,
+      "sum": 9168380
+    },
+    {
+      "header": "藝術類",
+      "midea": "C9",
+      "column": 13,
+      "sum": 3316167
+    },
+    {
+      "header": "外文圖書",
+      "midea": "F1",
+      "column": 14,
+      "sum": 16194328
+    },
+    {
+      "header": "期刊合訂本(含未以圖書編目/冊數)",
+      "midea": "P1",
+      "column": 15,
+      "sum": 5516207
+    },
+    {
+      "header": "線上資料庫(種)",
+      "midea": "E1",
+      "column": 16,
+      "sum": 21656
+    },
+    {
+      "header": "光碟及其他類型資料庫(種)",
+      "midea": "E2",
+      "column": 17,
+      "sum": 6508
+    },
+    {
+      "header": "電子期刊(種)",
+      "midea": "E3",
+      "column": 18,
+      "sum": 6943994
+    },
+    {
+      "header": "電子書(種)",
+      "midea": "E4",
+      "column": 19,
+      "sum": 99018405
+    },
+    {
+      "header": "視聽資料(件)",
+      "midea": "M3",
+      "column": 20,
+      "sum": 3519263
+    },
+    {
+      "header": "報紙(種)",
+      "midea": "P2",
+      "column": 21,
+      "sum": 867
+    },
+    {
+      "header": "期刊中日文(種)",
+      "midea": "P3",
+      "column": 22,
+      "sum": 58537
+    },
+    {
+      "header": "期刊西文(種)",
+      "midea": "P4",
+      "column": 23,
+      "sum": 17998
+    },
+    {
+      "header": "圖書閱覽座位數",
+      "midea": "S1",
+      "column": 24,
+      "sum": 125002
+    },
+    {
+      "header": "借書(含視聽資料及其他館藏)人次",
+      "midea": "S2",
+      "column": 25,
+      "sum": 2274614
+    },
+    {
+      "header": "圖書(含視聽資料及其他館藏)借閱冊數",
+      "midea": "S3",
+      "column": 26,
+      "sum": 5996242
+    },
+    {
+      "header": "線上及光碟資料庫(含電子書及電子期刊)人次",
+      "midea": "S4",
+      "column": 27,
+      "sum": 161162117
+    }
+  ],
+  "target_rows": 3381,
+  "numeric_formats": {
+    "General": 3528
+  },
+  "numeric_cell_count": 3528,
+  "numeric_integer_all": true,
+  "max_count": 13951165,
+  "cell_types": {
+    "s": 616,
+    "n": 3528
+  },
+  "merged_ranges": [],
+  "missing_cells": 0,
+  "blank_cells": 0,
+  "formula_count": 0,
+  "excluded": "112/113 other annual flat sources and multiworksheet consolidated workbooks; no acceptance claim"
+}

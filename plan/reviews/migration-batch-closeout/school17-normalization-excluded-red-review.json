@@ -1,0 +1,9 @@
+{
+  "status": "VALID_SUPPLEMENTAL_RED_APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "e4b02de3b439e8c40d0ff8bfdcd8e06574f551e6bc4068a37411d8df84db4bd0",
+  "assertionFailures": 2,
+  "buildDiscoveryErrors": 0,
+  "sourceSnapshotsVerified": 3,
+  "scope": "Bind excluded sourceValues and selected projectedSourceValues to original physical raw cells; no business rule change"
+}

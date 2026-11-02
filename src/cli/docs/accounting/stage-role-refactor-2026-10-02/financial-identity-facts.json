@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "batch": "financial-identity-acceptance",
+  "status": "VERIFIED_OFFLINE",
+  "baseRevision": "b80319519cba1136ca48d82e4ac71b149c63f867",
+  "runtimeChanged": false,
+  "formalReplay": "NOT_RUN",
+  "limits": [
+    "正式 identity metadata 未核實；main(101,3)、LOG copy 或 identity(1001,7) 為明示離線假設",
+    "尚需追蹤名單維持 DOMAIN_DECISION；整體 SOP NOT_COMPLETE"
+  ],
+  "verification": {
+    "dotnet": {
+      "passed": 1879,
+      "failed": 0,
+      "skipped": 1,
+      "evidence": "/tmp/financial-identity-dotnet-green/events/root/2026-10-03/events.json"
+    },
+    "python": {
+      "passed": 373,
+      "evidence": "/tmp/financial-identity-python-final/events/root/2026-10-03/events.json"
+    },
+    "build": {
+      "success": true,
+      "evidence": "/tmp/build-log-f3y6rntb.json"
+    },
+    "roslyn": {
+      "types": 1718,
+      "methods": 4650,
+      "calls": 16615,
+      "bindings": 266,
+      "diagnostics": 0,
+      "unchanged": true,
+      "sha256": "e06fd8954bfa639b78d566b09d982537c499ba1e486fd1ba7ede00facc74291a"
+    },
+    "financialStandalonePasses": 12,
+    "appendStandalonePasses": 20,
+    "mixedRollbackRetryBothModes": true
+  },
+  "redEvidence": [
+    "/tmp/financial-identity-python-red/events/root/2026-10-03/events.json",
+    "/tmp/financial-identity-sql-red/events/root/2026-10-03/events.json"
+  ],
+  "replays": {
+    "plain": {
+      "path": "src/cli/.local/accounting-offline-20261003-plain/financial-final/facts.json",
+      "sha256": "a188674d17c6c7100e27a263a0da7479a194c6d8bb40c71b158ae6248bd38cd4",
+      "success": true,
+      "sourcesUnchanged": true,
+      "binarySha256": "fae7cbb1c65b1e4aa96a1ff5db63f23387480096e07f099c1902d89fc7187aba",
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "a0d7580961c64d37014ffaa9bb83d17b7e47c7bfc5a691cf6b937ac0d27d9d9a"
+      },
+      "profiles": [
+        {
+          "configId": "accounting-cash-flows-statement",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-tuitions-fees-income",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-balance-sheet",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-web-address",
+          "success": true,
+          "expandedRows": 46,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-related-ratio",
+          "success": true,
+          "expandedRows": 184,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-113",
+          "success": true,
+          "expandedRows": 22,
+          "firstStandaloneVerifierPassed": true,
+          "secondStandaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-114",
+          "success": true,
+          "expandedRows": 21,
+          "firstStandaloneVerifierPassed": true,
+          "secondStandaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-web-address",
+          "success": true,
+          "expandedRows": 104,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-all-incomes",
+          "success": true,
+          "expandedRows": 816,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-current-expenditure",
+          "success": true,
+          "expandedRows": 1020,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-capital-expenditure",
+          "success": true,
+          "expandedRows": 714,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-balance-of-payments",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-cpa-audit-114",
+          "success": true,
+          "expandedRows": 100,
+          "firstStandaloneVerifierPassed": true,
+          "secondStandaloneVerifierPassed": true
+        }
+      ]
+    },
+    "identity": {
+      "path": "src/cli/.local/accounting-offline-20261003-identity/financial-final/facts.json",
+      "sha256": "ce631ffd2318bea502792b89dd49c91061f7f0cb4ec5f2a49d279f7fa508a964",
+      "success": true,
+      "sourcesUnchanged": true,
+      "binarySha256": "fae7cbb1c65b1e4aa96a1ff5db63f23387480096e07f099c1902d89fc7187aba",
+      "sharedWeb": {
+        "success": true,
+        "profileCount": 2,
+        "sequenceStart": 37,
+        "identitySeed": 101,
+        "identityIncrement": 3,
+        "rowCount": 150,
+        "sequenceEnd": 187,
+        "stateHash": "3dc5a8c0108b81fe2b324ac28e5098d6d01e8341ded41c41ab29b8a496e929eb"
+      },
+      "profiles": [
+        {
+          "configId": "accounting-cash-flows-statement",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-tuitions-fees-income",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-balance-sheet",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-web-address",
+          "success": true,
+          "expandedRows": 46,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-related-ratio",
+          "success": true,
+          "expandedRows": 184,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-113",
+          "success": true,
+          "expandedRows": 22,
+          "firstStandaloneVerifierPassed": true,
+          "secondStandaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-public-financial-situation-114",
+          "success": true,
+          "expandedRows": 21,
+          "firstStandaloneVerifierPassed": true,
+          "secondStandaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-web-address",
+          "success": true,
+          "expandedRows": 104,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-all-incomes",
+          "success": true,
+          "expandedRows": 816,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-current-expenditure",
+          "success": true,
+          "expandedRows": 1020,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-capital-expenditure",
+          "success": true,
+          "expandedRows": 714,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-balance-of-payments",
+          "success": true,
+          "expandedRows": 102,
+          "standaloneVerifierPassed": true
+        },
+        {
+          "configId": "accounting-private-cpa-audit-114",
+          "success": true,
+          "expandedRows": 100,
+          "firstStandaloneVerifierPassed": true,
+          "secondStandaloneVerifierPassed": true
+        }
+      ]
+    }
+  }
+}

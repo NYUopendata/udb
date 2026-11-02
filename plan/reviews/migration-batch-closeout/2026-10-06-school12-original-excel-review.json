@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Independent original Excel openpyxl+OOXML; no normalized expected or shared projector",
+  "profiles": [
+    {
+      "profile": "hedb",
+      "sourceRows": 144,
+      "targetRows": 720,
+      "originalPhysicalCells": 1305,
+      "allRawCellsAndDispositions": true
+    },
+    {
+      "profile": "tvedb",
+      "sourceRows": 146,
+      "targetRows": 730,
+      "originalPhysicalCells": 1617,
+      "allRawCellsAndDispositions": true
+    }
+  ],
+  "json12Fields": true,
+  "sql13FieldsIncludingClock": true,
+  "sqlBatches": 6,
+  "trueRollbackCases": 2,
+  "existingCompositeKeysUnchanged": true,
+  "allEvidenceHashesVerified": true,
+  "initialRows": 4351,
+  "finalRows": 8701,
+  "formalDatabase": "NOT_CONNECTED",
+  "formalSchema": "NOT_VERIFIED",
+  "references": "SYNTHETIC"
+}

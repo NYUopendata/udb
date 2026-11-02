@@ -1,0 +1,706 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14381",
+  "database": "IPWEB_SCHOOL17_20261006",
+  "containerId": "c79a05670e0f102ac1c8cdf7177e393dc8554c88727fbaec0ce51af92e88dc7f",
+  "finalRows": [
+    907,
+    3625
+  ],
+  "finalSequence": 0,
+  "finalIdentities": [
+    {
+      "name": "rpt_seq",
+      "seed": 1,
+      "increment": 1,
+      "last": 1209
+    },
+    {
+      "name": "rpt_seq",
+      "seed": 1,
+      "increment": 1,
+      "last": 4833
+    }
+  ],
+  "replays": [
+    {
+      "label": "round1-technical_base",
+      "rowCounts": [
+        147,
+        588
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        10542.51,
+        4157.49,
+        209835
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 148
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 589
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round1-technical_correction",
+      "rowCounts": [
+        8,
+        32
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        580.86,
+        219.14,
+        7296
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 148
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 589
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 156
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 621
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round1-higher_113_2",
+      "rowCounts": [
+        74,
+        296
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        5575.07,
+        1824.93,
+        131795
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 156
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 621
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 230
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 917
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round1-higher_114_1",
+      "rowCounts": [
+        73,
+        292
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        5502.2,
+        1797.8,
+        134806
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 230
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 917
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 303
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1209
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round2-technical_base",
+      "rowCounts": [
+        147,
+        588
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        10542.51,
+        4157.49,
+        209835
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 303
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1209
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 450
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1797
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round2-technical_correction",
+      "rowCounts": [
+        8,
+        32
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        580.86,
+        219.14,
+        7296
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 450
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1797
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 458
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1829
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round2-higher_113_2",
+      "rowCounts": [
+        74,
+        296
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        5575.07,
+        1824.93,
+        131795
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 458
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1829
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 532
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 2125
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "round2-higher_114_1",
+      "rowCounts": [
+        73,
+        292
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        5502.2,
+        1797.8,
+        134806
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 532
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 2125
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 605
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 2417
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "technical_base-retry",
+      "rowCounts": [
+        147,
+        588
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        10542.51,
+        4157.49,
+        209835
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 752
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3005
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 899
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3593
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "technical_correction-retry",
+      "rowCounts": [
+        8,
+        32
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        580.86,
+        219.14,
+        7296
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 907
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3625
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 915
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3657
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "higher_113_2-retry",
+      "rowCounts": [
+        74,
+        296
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        5575.07,
+        1824.93,
+        131795
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 989
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3953
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1063
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 4249
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    },
+    {
+      "label": "higher_114_1-retry",
+      "rowCounts": [
+        73,
+        292
+      ],
+      "all12RatioAnd10DetailColumns": true,
+      "sums": [
+        5502.2,
+        1797.8,
+        134806
+      ],
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1136
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 4541
+        }
+      ],
+      "identityAfter": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1209
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 4833
+        }
+      ],
+      "sequenceUnchangedZero": true,
+      "existingUnchanged": true,
+      "oneBatchSlashClockAcrossBothTables": true
+    }
+  ],
+  "rollbacks": [
+    {
+      "profile": "technical_base",
+      "secondTableLateLastRowCHECK": true,
+      "bothTablesAndSEQUnchanged": true,
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 605
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 2417
+        }
+      ],
+      "identityAfterFailure": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 752
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3005
+        }
+      ],
+      "bothGapsPreservedNoReseed": true,
+      "retry": true
+    },
+    {
+      "profile": "technical_correction",
+      "secondTableLateLastRowCHECK": true,
+      "bothTablesAndSEQUnchanged": true,
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 899
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3593
+        }
+      ],
+      "identityAfterFailure": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 907
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3625
+        }
+      ],
+      "bothGapsPreservedNoReseed": true,
+      "retry": true
+    },
+    {
+      "profile": "higher_113_2",
+      "secondTableLateLastRowCHECK": true,
+      "bothTablesAndSEQUnchanged": true,
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 915
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3657
+        }
+      ],
+      "identityAfterFailure": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 989
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 3953
+        }
+      ],
+      "bothGapsPreservedNoReseed": true,
+      "retry": true
+    },
+    {
+      "profile": "higher_114_1",
+      "secondTableLateLastRowCHECK": true,
+      "bothTablesAndSEQUnchanged": true,
+      "identityBefore": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1063
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 4249
+        }
+      ],
+      "identityAfterFailure": [
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 1136
+        },
+        {
+          "name": "rpt_seq",
+          "seed": 1,
+          "increment": 1,
+          "last": 4541
+        }
+      ],
+      "bothGapsPreservedNoReseed": true,
+      "retry": true
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "sourceNumericOracle": "RAW_XML_DECIMAL",
+  "flatPrecisionEvidence": "rawXML_NPOI_final2dp_locked",
+  "correction": "INDEPENDENT_APPEND_NOT_MERGED_LATEST_DATASET",
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "identityOverlay": "BOTH_SYNTHETIC_IDENTITY_1_1",
+  "nonidentityTargets": "NOT_SUPPORTED"
+}

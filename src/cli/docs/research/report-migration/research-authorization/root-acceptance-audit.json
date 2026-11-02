@@ -1,0 +1,81 @@
+{
+  "originalNormalized": [
+    {
+      "id": "tvedb_114_third",
+      "cells": 682,
+      "numeric_to_text": 0,
+      "rows": 61,
+      "sums": [
+        816,
+        0,
+        33,
+        18,
+        0,
+        61,
+        1
+      ]
+    },
+    {
+      "id": "hedb_114_third",
+      "cells": 693,
+      "numeric_to_text": 434,
+      "rows": 62,
+      "sums": [
+        947,
+        3,
+        234,
+        245,
+        0,
+        413,
+        5
+      ]
+    }
+  ],
+  "sourceToRows": {
+    "status": "PASS",
+    "method": "Independent ZIP/XML original-cell oracle; all fifteen columns; no use of replay oracle",
+    "batches": [
+      {
+        "label": "round1-tvedb_114_third",
+        "rows": 427,
+        "all15ColumnsMatchOriginal": true
+      },
+      {
+        "label": "round1-hedb_114_third",
+        "rows": 434,
+        "all15ColumnsMatchOriginal": true
+      },
+      {
+        "label": "round2-tvedb_114_third",
+        "rows": 427,
+        "all15ColumnsMatchOriginal": true
+      },
+      {
+        "label": "round2-hedb_114_third",
+        "rows": 434,
+        "all15ColumnsMatchOriginal": true
+      },
+      {
+        "label": "retry-after-bulk-failure",
+        "rows": 427,
+        "all15ColumnsMatchOriginal": true
+      }
+    ],
+    "finalRows": 2150,
+    "negativeNoWrite": 10,
+    "sequenceNoWrite": 3,
+    "rollbackSnapshotsEqual": true,
+    "sourceHashesUnchanged": true,
+    "formalSchema": "NOT_VERIFIED",
+    "formalReference": "SIMULATED_SOURCE_DERIVED"
+  },
+  "liveReadOnly": {
+    "status": "PASS",
+    "container": "2409023445d413f1016532dfdfd639c19731f245c3ccb8f904ccfe5bbe957198",
+    "database": "IPWEB_RESEARCH3_20261005",
+    "liveRowsMatchSnapshot": 2150,
+    "liveReferenceTablesMatch": 7,
+    "liveSequence": 2150,
+    "executionLockMatches": 20
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/sird-opendata-website-list/physical-projection/evidence/school14-final-acceptance.tar.gz",
+      "sha256": "15d8c0e96131418a67ffe74e3c610a70969d7ebd51a9746fa0d3079d8a323c37",
+      "bytes": 3219442,
+      "files": 429
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/sird-opendata-website-list/physical-projection/evidence/school14-red-tests-reproduce.tar.gz",
+      "sha256": "df35b7ec5a3b7c5b76d67225144f400e205150873f3895fd478b326561b56204",
+      "bytes": 1701642,
+      "files": 134
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school14-normalization",
+  "status": "PASS"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "receiptSha256": "5d059abf6652ad16b81f59ce28685c428b19cacbbd38ad23e0861905e76dc2ad",
+  "reviewer": "root",
+  "classification": "harness_correction_replaces_NSubstitute_default_empty_string_with_explicit_null_preserving_legacy_business",
+  "actualCorrectedAssertRed": 1,
+  "allHashesVerified": true,
+  "runtimeRestored": true,
+  "staleBuildAttempt": "preserved_not_valid_RED",
+  "next": "fresh_final_full_suite_and_graph_before_SQL"
+}

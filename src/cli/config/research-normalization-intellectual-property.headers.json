@@ -1,0 +1,117 @@
+{
+  "schema": "ipweb.research.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "research-4-hedb",
+      "fileNamePattern": "^高教-111-研4\\.各種智慧財產權衍生運用總金額表\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "研4 各種智慧財產權衍生運用總金額",
+        "legacyForm": "FrmSirdIntellectualProperty.cs",
+        "table": "SIRD_INTELLECTUAL_PROPERTY_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "研究",
+        "reportName": "研4-智慧財產權"
+      },
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼",
+          "學校名稱",
+          "代表單位",
+          "方式",
+          "科技部",
+          "經濟部",
+          "農委會",
+          "內政部",
+          "衛生福利部",
+          "原子能委員會",
+          "勞動部",
+          "中研院",
+          "故宮博物院",
+          "其他部會",
+          "不須繳交科發基金之金額"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "方式",
+        "科技部",
+        "經濟部",
+        "農委會",
+        "內政部",
+        "衛生福利部",
+        "原子能委員會",
+        "勞動部",
+        "中研院",
+        "故宮博物院",
+        "其他部會",
+        "不須繳交科發基金之金額"
+      ],
+      "stopBefore": [],
+      "dataRowPolicy": {
+        "allowedTransforms": []
+      }
+    },
+    {
+      "id": "research-4-tvedb",
+      "fileNamePattern": "^113-技專-研4\\.各種智慧財產權衍生運用總金額表\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "研4 各種智慧財產權衍生運用總金額",
+        "legacyForm": "FrmSirdIntellectualProperty.cs",
+        "table": "SIRD_INTELLECTUAL_PROPERTY_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "研究",
+        "reportName": "研4-智慧財產權"
+      },
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼",
+          "學校名稱",
+          "代表單位",
+          "方式",
+          "科技部",
+          "經濟部",
+          "農委會",
+          "內政部",
+          "衛生福利部",
+          "原子能委員會",
+          "勞動部",
+          "中研院",
+          "故宮博物院",
+          "其他部會",
+          "不須繳交科發基金之金額"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "方式",
+        "科技部",
+        "經濟部",
+        "農委會",
+        "內政部",
+        "衛生福利部",
+        "原子能委員會",
+        "勞動部",
+        "中研院",
+        "故宮博物院",
+        "其他部會",
+        "不須繳交科發基金之金額"
+      ],
+      "stopBefore": [],
+      "dataRowPolicy": {
+        "allowedTransforms": []
+      }
+    }
+  ]
+}

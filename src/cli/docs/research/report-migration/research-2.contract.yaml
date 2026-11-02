@@ -1,0 +1,123 @@
+schema: ipweb.research.derived-report-contract.v1
+id: research.industry_cooperative_project_derived_report
+version: 1.4.0
+status: CLASSIFICATION_FILLED_ATTEMPT2_BUNDLE_REVIEW_REQUIRED
+report_id: report-8048056fd4ad1b65
+authority:
+  reviewer: root
+  decision: Root reviewed the original 23 cases, stub, full RED packet and JUnit 23fail/0error/0skip; base pure characterize and compare_rows fill is authorized. No DB or completion approval.
+  narrative: research-2-design-review.md
+  predecessor: research-2.contract.candidate.yaml
+scope:
+  production_view_changes: forbidden
+  second_raw_importer: forbidden
+  formal_connections: forbidden
+  source_mutation: forbidden
+  verification_tool: tools/acceptance/research_derived_acceptance.py
+  pure_api: characterize(snapshot) -> list[dict]
+  snapshot: Eight named object row collections, with original SQL column names; no connection or writes in pure oracle.
+  adapter: Explicit isolated endpoint and expected database; fixed SELECT inventory only, no caller SQL.
+  setup_module: tools/acceptance/acceptance_db/research_derived_bootstrap.py
+  setup_boundary: Independent setup-only module extends generated files; readonly research_derived_acceptance.py has no artifact writes. Reuse existing bootstrap renderer, no new framework or CLI writer.
+  reference_assumption: Synthetic school metadata is labelled, never claimed to be formal lookup parity.
+view:
+  object: OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW
+  ddl: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW.md
+  mutate: false
+  snapshot_tables:
+    - SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT
+    - SYS_B_UNIVERSITY
+    - SSYS_COMBOBOX_LIST
+    - SYS_RPT_MST
+    - STAT_UNIVERSITY_TEACHER_STATISTICS
+    - STAT_TEACHER_STATISTICS
+    - STAT_TEACHER_INTEGATION_STATISTICS
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+  columns: [YEAR, UNIVERSITY_ID, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID, BUILD_TYPE_NAME, UNIVERSITY_TYPE_NAME, UNIVERSITY_NAME, D_5_COUNT, D_6_COUNT, D_7_COUNT, D_8_COUNT, D_9_COUNT, D_10_COUNT, ACTIVE, UNIVERSITY_KEY]
+rules:
+  R01: Only G/A, E/A, O/A enter totals; other buckets do not. Aggregate across representative units and data sources, retain raw ACTIVE grouping.
+  R02: Raw and teacher rows join SYS_B_UNIVERSITY by key; Air excluded. Raw requires BUILD_TYPE and UNIVERSITY_TYPE combo rows. Preserve join multiplicity.
+  R03: Teacher sources UNION ALL without year-range filters; Full only; source1/source2 group year, school metadata, ACTIVE; source3 additionally groups semester after DISTINCT period key/year/semester.
+  R04: Raw groups join teacher groups on year and school code only. No ACTIVE equality or semester matching, no deduplication.
+  R05: Subtotal must be positive; missing teacher disappears. Positive subtotal with zero teacher raises division error, not 0 or null. Negative teacher count is not corrected.
+  R06: Cast operands decimal(20,3), divide with SQL decimal precision/scale, ROUND half away from zero to 2, cast decimal(20,2). Numeric overflow must be explicit; float forbidden.
+  R07: MTL left joins school code. Current uses school key, noncurrent uses group key, null state follows SQL ELSE; absent MTL yields null; duplicate matches preserve multiplicity.
+  R08: Compare all 15 projected columns as multisets, not keyed dictionaries that conceal duplicate rows.
+  R09: SQL string comparison is restricted to the tested offline CI ASCII-token domain with trailing U+0020 padding ignored; Current/current, Full/full, and padded school keys are equivalent. Non-ASCII collation-sensitive equivalence is not claimed.
+  R10: Teacher SUM(int) overflow raises OverflowError. Decimal operand cast and result overflow raise OverflowError, never silently truncate or coerce to float. sql_mean accepts already aggregated subtotal and denominator, independently tested at cast boundaries.
+  R11: Read-only adapter reuses IsolatedSql with explicit endpoint/database/container/settings; verify DB_NAME before fixed object SELECT. No arbitrary query input; preserve decimals via SQL varchar projection and Decimal decoding, null and duplicate rows.
+  R12: Source reader verifies SHA before/after read, exact headers/width, no formulas or ambiguous text blank; only trailing physical blank permitted. Never silently drop a later nonblank row.
+  R13: Teacher view-input fixture uses raw112 school-code set, not expected-output set. Aggregate original Full/Part counts separately per school, year112 only; unsigned decimal-digit counts and each/group int32 bounds required. Failclosed overflow deliberately does not emulate legacy TryParse failure-to-zero. No teacher CLI completion claim.
+  R14: Whole667 raw uses existing normalizer/CLI; missing historical lookup retains original '-' fallback. Project missing keys locally for existing independent twelve-bucket oracle, do not weaken research1 failclosed tool.
+  R15: Bundle extension verifies all six base SQL hashes before mutation; append full ERD teacher schemas and exact original view SQL, actual aggregate teacher counts as labelled fixture rows, teacher existence/count checks, independent raw identity overlay and refreshed manifest provenance. Reject stale view hash and repeated extension. Never execute SQL.
+  R16: In slice setup only, map source classification labels to canonical school/MTL IDs and combo IDs. Preserve school names and Chinese combo DATA_NAME exactly; only named Kind/Type/Build_Type/University_Type/DATA_ID fields change. Reject unknown labels and duplicate school IDs. Update existing combo rows without inserting duplicate joins.
+classification_mapping:
+  authority: Infrastructure/Helper/Eunm/BuildType.cs and UniversityType.cs; ImportExcel/OpenDataInputModel/Shared/BuildType.cs; research report FilterExecuting.
+  builds:
+    公立: {school_id: Public, combo_id: PUBLIC, name: 公立}
+    私立: {school_id: Private, combo_id: PRIVATE, name: 私立}
+  types:
+    一般大學: {school_id: Reg, combo_id: Reg, name: 一般大學}
+    宗教研修學院: {school_id: Rel, combo_id: Rel, name: 宗教研修學院}
+    技專校院: {school_id: Tech, combo_id: Tech, name: 技專校院}
+  selected_school_list_counts: {公立: 47, 私立: 115, 一般大學: 69, 技專校院: 85, 宗教研修學院: 8}
+  Air: not_present_in_source_not_invented_synthetic_view_exclusion_remains_separate
+  consumer: BuildType matches BUILD_TYPE_ID.ToUpper; UniversityType matches UNIVERSITY_TYPE_ID; Chinese labels are not IDs.
+  formal_metadata: code semantics evidenced in repository, keys/current-state still offline fixtures; not formal lookup verification.
+  school_metadata_code_amendment:
+    status: ROOT_VALID_RED_PASS_FILL_AUTHORIZED
+    evidence: The independent 162-school list includes eight religious institutions with codes 1R02 through 1R09; raw/teacher unsigned lexical restriction does not apply to this reference list.
+    rule: Preserve exactly four ASCII alphanumeric characters verbatim without case conversion; retain shorter unsigned numeric zfill behavior. Reject empty or overlong identifiers. No raw or teacher lexical change.
+    qa: religious school identifier and Reg/Rel/Tech mapping remain exact; original name remains unchanged.
+inputs:
+  root: /home/cys/external/plan-work
+  research_raw: 匯入資料/11410/資訊公開/技專/第二次/研究類/105-112-技專-研1.學校承接各單位資助「各類計畫經費」 - 複製.xlsx
+  research_output: 匯入資料/11410/資訊公開/技專/第二次/研究類/105-112研2學校承接各單位資料「產學合作」計畫經費及其每師平均承接金額-以「校」統計.xlsx
+  teacher_raw: 匯入資料/11210/資訊公開/統計處/教職類/專兼任教師整合數據.xlsx
+  school_list: 匯入資料/11210/資訊公開/教育部/會計處/私立會計/(1階)(會計私立-嘉芸)財2-1至財2-3.xlsx
+  school_list_sha256: cf905969468dc4334887cb0aa93e8a8a680661273b94659b0bb6dfe59f45d1e1
+  missing_historical_school_codes: ['0026', '0027', '0034', '1154', '1166', '1179', '1184', '1187', '1190', '1197', '1281', '1290']
+  metadata_policy: single_112_list_with_4_disclosed_name_mismatches_not_74_school_scope
+  school_code_lexical_scope: This selected corpus contains unsigned digits; zfill is not claimed equivalent to all legacy PadLeft inputs.
+  db_design: research-2-db-design-candidate.md
+profile:
+  id: tvedb-112-research-derived
+  source_status: candidate_test_corpus_not_formal_release_approval
+  year: 112
+  expected_schools: 78
+  coverage_evidence: research-2-source-coverage.md
+  research_raw_sha256: 9e4ac0bb82097a7976fce0dd8ff578459a2946b97d8c844993f8c052372abd0e
+  research_output_sha256: 56ea308746fc98a5eaf1284d2ffdc06b47d316e7122329258f08f4e1049e6ea3
+  teacher_raw_sha256: 56ec251267ea6eac416a9ecf38ecdb5a36bf52ab4571cb482029affb91104f0e
+  historical_105_111: deferred_missing_actual_teacher_inputs
+  metadata_differences: must_resolve_from_evidence_before_full_column_acceptance
+completion:
+  required: Real 112 raw through existing CLI to DB, actual teacher denominator through approved staging, unchanged view to all output columns; two-run and rollback-related invariants.
+  synthetic: characterization_only_never_CLI_DONE
+  actual_source_parity: NOT_RUN
+  formal_reference: NOT_RUN
+  database: New isolated bundle review required; reserved loopback port 14348, never reset research1 database.
+behavior_red:
+  source: /home/cys/core/projects/udb-school/src/cli/docs/shared-workbook-normalization/migration-sop.md
+  version: 1.19.1
+  test_file: tests/python/test_research_derived_acceptance.py
+  requirements: [test_id_rule_mapping, source_sha256, import_compile_success, complete_discovery, full_logs, actual_runner_exit, per_test_machine_results, assertion_failure_due_to_absent_behavior, root_review_before_fill]
+  stub: Importable inert empty list result; no NotImplementedError or intentional runtime exception.
+  base_23_review: ROOT_VALID_RED_PASS
+  base_pure_fill_authorized: true
+  extension_review: ROOT_VALID_RED_PASS_10FAIL_0ERROR_0SKIP_COMPILE_DISCOVERY0_RUNNER1_HASH_VERIFIED
+  extension_fill_authorized: true
+  adapter_source_design: ROOT_DIRECTION_APPROVED_RED_REQUIRED
+  adapter_source_14_review: ROOT_VALID_RED_PASS_14FAIL_0ERROR_0SKIP
+  adapter_source_fill_authorized: true
+  teacher_bounds_3_review: ROOT_VALID_RED_PASS_HASH_AND_ASSERTIONS_VERIFIED
+  teacher_bounds_3_fill_authorized: true
+  adapter_source_review: ROOT_SOURCE_REVIEW_PASS_AND_18_CASES_INDEPENDENT_GREEN
+  bundle_fill_authorized: true
+  bundle_red_review: ROOT_NEW_SETUP_BOUNDARY_9_CASES_VALID_RED_PASS
+  classification_design: ROOT_MAPPING_DIRECTION_APPROVED_ONLY_TARGETED_FIELDS_NO_GLOBAL_REPLACE
+  classification_fill_authorized: true
+  classification_red_review: ROOT_VALID_RED_PASS_12_ASSERTION_FAILURES_0_ERRORS_HASH_VERIFIED
+  classification_db_gate: Verify every canonical COMBO ID is unique and original Chinese DATA_NAME unchanged in actual DB before import; SQL string checks alone are not consumer acceptance.
+  bundle_boundary_review: ROOT_APPROVED_SEPARATE_SETUP_MODULE_REDO_RED_WITH_NEW_IMPORT
+  remaining_semantic_limits: SQL collation general equivalence, collation-sensitive non-ASCII grouping, decimal38 SUM overflow and SQL evaluation-order errors remain outside characterized domain until explicitly tested.

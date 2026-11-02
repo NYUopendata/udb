@@ -1,0 +1,69 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_15",
+  "status": "PASS_APPROVED_TWO_113_THIRD_FIXED17_OFFLINE",
+  "buildExit": 0,
+  "dotnetPassed": 3371,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 665,
+  "pythonSubtestsPassed": 28,
+  "separateOriginalLossControlsPassed": 3,
+  "validBehaviorRed": 28,
+  "csharpRed": 28,
+  "pythonRed": 0,
+  "existingPythonControlsPassed": 10,
+  "originalRedTestsUnchanged": false,
+  "harnessCorrection": "HEDB numericFormats and ignored-cell coordinate/reason fixture fixes; both old-reader assertion RED reproduced with source/assembly hashes; originals preserved",
+  "graph": {
+    "types": 30,
+    "bindings": 7,
+    "calls": 592,
+    "errors": []
+  },
+  "originalRows": 436,
+  "originalPhysicalCellsIncludingHeaders": 5625,
+  "profiles": [
+    {
+      "profile": "hedb",
+      "sourceRows": 268,
+      "targetRowsPerRun": 268
+    },
+    {
+      "profile": "tvedb",
+      "sourceRows": 168,
+      "targetRowsPerRun": 168
+    }
+  ],
+  "initialRows": 1309,
+  "finalRows": 2617,
+  "addedRows": 1308,
+  "initialSequence": 1309,
+  "finalSequence": 2617,
+  "repeatPolicy": "APPEND_ALL_ROWS_TWO_ROUNDS_PLUS_RETRY",
+  "rollbackCases": 2,
+  "successSqlBatches": 6,
+  "sourceUnicode": "PRESERVED_ORIGINAL_PYTHON_JSON_DATATABLE",
+  "sqlProjection": "DEPARTMENT_ONLY_F9E4_TO_7406_F969_TO_6578_ACCEPTED_LIMITATION_NOT_UNICODE_EQUIVALENCE",
+  "teacherDefaults": "TVEDB_ABSENT_HEADERS_CLI_MODEL0_NOT_SOURCE_ZERO",
+  "historicalEncodingProbe": "EXISTING_TWO_DRIVER_CAST_EVIDENCE_REFERENCED_NOT_RERUN",
+  "rptSeq": "GLOBAL_HEXKEY_MINUS_ONE_NONIDENTITY_OFFLINE",
+  "existingRowsUnchanged": true,
+  "referencesSchemaPkUnchanged": true,
+  "acceptanceReceiptSha256": "cefc35ed80706a9507b0b88ce7f77ae4a16f3e9f12bc1f16eb603eefc68db161",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school15-normalization-red-review.json": "636e745097b4b4cbe7105f6ad788b266e6109bf1415d2354fa541e8d04a27273",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school15-normalization-harness-review.json": "23a40da034ecf11f46b2a11b8c7e29ec59f9f7a6b2001558957064cfd1844902",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school15-normalization-omission-harness-review.json": "5fe24019147e43c927c723da0fab9012f4e298e9fa86b7034d23ceb56ddd43ad",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school15-normalization-original-excel-review.json": "20a3a71f16a0c42f785d2ffeb56cc410f5e8ee71dcb0a11e43bab441a184c920",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school15-normalization-second-agent-review-prompt.md": "d136b12ff75149ffee99cca896b4973b2c7cd7bf84533b99c7701f4eb53e3ea1",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school15-normalization-second-agent-review.md": "4d998664cb370f53c0af660b3c2e9cbd972ce2298b0c3463c92353be9341e2da"
+  },
+  "formalSchema": "NOT_VERIFIED_NONIDENTITY_OFFLINE_OVERLAY",
+  "formalReference": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "formalLegacyFrameworkRuntime": "NOT_RUN",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "executionDeviation": "No SQL before final fullsuite architecture SHA gate; fixture correction and original failures preserved",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

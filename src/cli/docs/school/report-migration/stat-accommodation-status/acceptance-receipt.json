@@ -1,0 +1,127 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14374",
+  "database": "IPWEB_SCHOOL89_20261006",
+  "containerId": "1613916c95d18ccd265d5a8e34137e0e1216f16667f857ef61c7b5a8ac5e47fd",
+  "finalRows": 1317,
+  "finalSequence": 1317,
+  "replays": [
+    {
+      "label": "round1-combined",
+      "rows": 329,
+      "sequenceBefore": 1,
+      "sequenceAfter": 330,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 449744.0,
+        "ownersResidenceMale": 172468.0,
+        "ownersResidenceFemale": 202962.0,
+        "rentResidenceMale": 8825.0,
+        "rentResidenceFemale": 10178.0,
+        "outsideResidenceMale": 134205.0,
+        "outsideResidenceFemale": 118816.0,
+        "residencePercent": 25832.55
+      },
+      "countyGradeBuckets": 43
+    },
+    {
+      "label": "round2-combined",
+      "rows": 329,
+      "sequenceBefore": 330,
+      "sequenceAfter": 659,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 449744.0,
+        "ownersResidenceMale": 172468.0,
+        "ownersResidenceFemale": 202962.0,
+        "rentResidenceMale": 8825.0,
+        "rentResidenceFemale": 10178.0,
+        "outsideResidenceMale": 134205.0,
+        "outsideResidenceFemale": 118816.0,
+        "residencePercent": 25832.55
+      },
+      "countyGradeBuckets": 43
+    },
+    {
+      "label": "combined-retry",
+      "rows": 329,
+      "sequenceBefore": 659,
+      "sequenceAfter": 988,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 449744.0,
+        "ownersResidenceMale": 172468.0,
+        "ownersResidenceFemale": 202962.0,
+        "rentResidenceMale": 8825.0,
+        "rentResidenceFemale": 10178.0,
+        "outsideResidenceMale": 134205.0,
+        "outsideResidenceFemale": 118816.0,
+        "residencePercent": 25832.55
+      },
+      "countyGradeBuckets": 43
+    },
+    {
+      "label": "profile0-retry",
+      "rows": 166,
+      "sequenceBefore": 988,
+      "sequenceAfter": 1154,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 317453.0,
+        "ownersResidenceMale": 117899.0,
+        "ownersResidenceFemale": 142325.0,
+        "rentResidenceMale": 6097.0,
+        "rentResidenceFemale": 7564.0,
+        "outsideResidenceMale": 119875.0,
+        "outsideResidenceFemale": 107558.0,
+        "residencePercent": 11417.16
+      },
+      "countyGradeBuckets": 22
+    },
+    {
+      "label": "profile1-retry",
+      "rows": 163,
+      "sequenceBefore": 1154,
+      "sequenceAfter": 1317,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 132291.0,
+        "ownersResidenceMale": 54569.0,
+        "ownersResidenceFemale": 60637.0,
+        "rentResidenceMale": 2728.0,
+        "rentResidenceFemale": 2614.0,
+        "outsideResidenceMale": 14330.0,
+        "outsideResidenceFemale": 11258.0,
+        "residencePercent": 14415.39
+      },
+      "countyGradeBuckets": 21
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "combined",
+      "rowsAndSequenceUnchanged": true,
+      "retry": true
+    },
+    {
+      "scope": "profile0",
+      "rowsAndSequenceUnchanged": true,
+      "retry": true
+    },
+    {
+      "scope": "profile1",
+      "rowsAndSequenceUnchanged": true,
+      "retry": true
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

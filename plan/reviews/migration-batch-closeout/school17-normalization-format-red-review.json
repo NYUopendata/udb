@@ -1,0 +1,8 @@
+{
+  "status": "VALID_SUPPLEMENTAL_RED_APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "62913c30af099f0dd350372f4318b75c16f052d72dc6165c01977c4e8c85c0fe",
+  "assertionFailures": 3,
+  "sourceSnapshotsVerified": 5,
+  "scope": "Generic source metadata only: builtin9/10 code and original numberFormatId; no value conversion changes"
+}

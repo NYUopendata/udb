@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent 教12 source/CLI/isolated SQL replay; formal connection is SELECT-only."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -292,7 +293,9 @@ def seed_from_main(db, count, null_comment=False, text_diff=False):
     conn.close()
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args(argv)
     EVIDENCE.mkdir(exist_ok=True)
     oracle, sources, args = source_oracle()
     formal, refmap = formal_snapshot(oracle)

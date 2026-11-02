@@ -1,0 +1,10 @@
+{
+  "root_approved": "provider guard request-only JSON; SQL fake metadata upgrade with assertions retained",
+  "previousPersistenceSHA256": "f71a22388a7ead593d20ac72dca89acdd43e688b2314de7280112086ef42ed85",
+  "reviewedPersistenceSHA256": "8fa9d4ebe29a4a99d4ecf211e7717d6d29861128b88c497a7baf87deb52da51e",
+  "importSHA256": "5e0dd63ff09509755a7adb389f9b0c618ad30cab614d144eb787112c566cd17c",
+  "expectedSHA256": "97303dbfdab7acc09a9195ced41dd6dc790a00f1e9854f4d08eea50e82781e86",
+  "previousImportSHA256": "5e0dd63ff09509755a7adb389f9b0c618ad30cab614d144eb787112c566cd17c",
+  "reviewedImportSHA256": "da7c9b06d188cab6e2a3384989392753e8fbf311c7e5681612e75f6e4c34cc47",
+  "classificationReview": "Root confirmed full-path 技.*專 spans directory+filename. Technical profiles TVEDB; runtime and Expected unchanged."
+}

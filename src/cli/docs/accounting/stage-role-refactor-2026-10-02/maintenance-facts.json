@@ -1,0 +1,179 @@
+{
+  "base": "0d2a4cdfe",
+  "contract": "accounting.cli_runtime.environment 2.0.0",
+  "diagnostics": 0,
+  "allBindingsUnchanged": 266,
+  "accountingBindings": 70,
+  "red": {
+    "failed": 100,
+    "passed": 10
+  },
+  "green": {
+    "passed": 1852,
+    "failed": 0,
+    "skipped": 9,
+    "pythonPassed": 245
+  },
+  "parserCallerCensus": {
+    "CashFlows": {
+      "callSites": 10,
+      "sources": [
+        "ApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "TuitionsFeesIncome": {
+      "callSites": 7,
+      "sources": [
+        "TuitionsFeesIncomeApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "BalanceSheet": {
+      "callSites": 7,
+      "sources": [
+        "BalanceSheetApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "WebAddress": {
+      "callSites": 4,
+      "sources": [
+        "WebAddressApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "RelatedRatio": {
+      "callSites": 7,
+      "sources": [
+        "RelatedRatioApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "FinancialSituation": {
+      "callSites": 15,
+      "sources": [
+        "FinancialSituationApplyBusinessRulesStage.ApplyPrivateCpaAuditRules",
+        "FinancialSituationApplyBusinessRulesStage.ApplyPublicFinancialSituationRules",
+        "FinancialSituationApplyBusinessRulesStage.ParseNullableCount",
+        "FinancialSituationApplyBusinessRulesStage.ParseOptionalCount"
+      ]
+    },
+    "PrivateAllIncomes": {
+      "callSites": 20,
+      "sources": [
+        "PrivateAllIncomesApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "PrivateCurrentExpenditure": {
+      "callSites": 24,
+      "sources": [
+        "PrivateCurrentExpenditureApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "PrivateCapitalExpenditure": {
+      "callSites": 11,
+      "sources": [
+        "PrivateCapitalExpenditureApplyBusinessRulesStage.Execute"
+      ]
+    },
+    "BalanceOfPayments": {
+      "callSites": 8,
+      "sources": [
+        "BalanceOfPaymentsApplyBusinessRulesStage.Execute",
+        "BalanceOfPaymentsValueParser.ParseAmount"
+      ]
+    }
+  },
+  "graphHashes": [
+    "3b7ad6d469a7d38185e7b3bc66b4587b6dc59775073bcc1c865a04354a753cca",
+    "62339c9e0b4e586655408458f171d21864510ad8d70bd71f827b4eb329820c7e"
+  ],
+  "sourceReplay": {
+    "path": "src/cli/.local/accounting-sh01-financial-situation/maintenance-facts.json",
+    "sha256": "6a1e2c226634c6ded65ae3e848d216563453855dce1be4ef1cf2cd6bf1089dd6",
+    "fullAcceptanceSuccess": true,
+    "schemaMatches": {
+      "ACCOUNTING_FINANCIAL_SITUATION": true,
+      "ACCOUNTING_FINANCIAL_SITUATION_LOG": true
+    },
+    "runs": [
+      {
+        "configId": "accounting-public-financial-situation-113",
+        "sourceRows": 8,
+        "expandedRows": 22,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "ab95bad178870c3bca41449c1d60363b39706a29c2cc1501a27c3366e1f643b9",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 22,
+        "secondLog": 22,
+        "sequence": 22,
+        "sums": {
+          "RPT_SEQ": 231,
+          "YEAR": 2486,
+          "COUNT": 65
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "d7619d81f79b4a27544a2d8e77a254dbee6963d9aaac91a03b5fbba51d3da7c9",
+          "ac3082b8554dcf599d4be8f1da587bf06c05895a88daeb691c7f5a18265f5ccf"
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-public-financial-situation-114",
+        "sourceRows": 8,
+        "expandedRows": 21,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "d04850afab1bfd9314f45afe5c6e58608475aa96bc04ef7ce09802e7d5136627",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 21,
+        "secondLog": 21,
+        "sequence": 21,
+        "sums": {
+          "RPT_SEQ": 210,
+          "YEAR": 2394,
+          "COUNT": 61
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "cbf18a2a8d2fce4efa9befc4fad9106aa460f29808a4a4a12128385b7ae500cb",
+          "5e81f252cd62056d698d835a7e5faa8ddcafbf84f27500a992dc8b4ffff880ae"
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-private-cpa-audit-114",
+        "sourceRows": 36,
+        "expandedRows": 100,
+        "sourceSha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+        "normalizedSha256": "d2e858f74476ac002e356d593a37059851dbb0b137811bb57b0e37f3c34b3682",
+        "sourceCodes": 36,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 100,
+        "secondLog": 100,
+        "sequence": 100,
+        "sums": {
+          "RPT_SEQ": 4950,
+          "YEAR": 11400,
+          "COUNT": 191
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "a9400129a295f7f5bb5f8324bb61b19cb3fdf114f38efc2d266c1da4e963b7cb",
+          "9260f91d0a16e4f9da3fe00d33fdf941c75b00695126fbcabc6151f4375d93f9"
+        ],
+        "jsonArtifactUnchanged": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,4693 @@
+{
+  "schema": "ipweb.school.inventory.v1",
+  "date": "2026-10-03",
+  "base_commit": "00bbda94f3c83bd6f77f4770cbfe08fec296f20f",
+  "source_root": "/home/cys/external/plan-work",
+  "report_count": 18,
+  "reports": [
+    {
+      "registry_id": "report-0541116ebe603369",
+      "code": "校1-1",
+      "title": "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdSchoolFeesChargesStandards.cs",
+      "legacy_target_tables": [
+        "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 42,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sha256": "c834a798b2f801b9633a8883fee22e12d463c6241ba96c88693464ad5f148c39",
+          "size_bytes": 109497,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 1847,
+              "max_column": 10,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "學系代碼",
+                "學系名稱",
+                "學制代碼",
+                "學制班別",
+                "學費收費基準",
+                "雜費收費基準",
+                "備註"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sha256": "7bcbfbc203a529b858ca96489f59b7ee30a3cf558af4515b96524fb081147722",
+          "size_bytes": 67642,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 1174,
+              "max_column": 9,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "學系代碼",
+                "學系名稱",
+                "學制名稱",
+                "學費收費基準",
+                "雜費收費基準",
+                "備註"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/112-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/112-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/112-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/112-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/112-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/112-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/112-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/112-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/112-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/113-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/113-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/113-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校1-1",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校24",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教-校1-1.本國籍日間學士班以下學費、雜費收費基準.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS": []
+      }
+    },
+    {
+      "registry_id": "report-58984aeb94ff2e9c",
+      "code": "校1-2",
+      "title": "校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計 (111學年度起)",
+      "legacy_form": "ImportExcel/OpenData/School/FrmMoeTuitionFeeStandard.cs",
+      "legacy_target_tables": [
+        "MOE_TUITION_FEE_STANDARD"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 15,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校1-2.高教日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sha256": "b4e1dc024ccacec130715b54e452544ffa7f0429d5b31693c00009bcd3896104",
+          "size_bytes": 16866,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 75,
+              "max_column": 21,
+              "first_row_preview": [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "日間學制學士班學雜費收費基準醫學系",
+                "日間學制學士班學雜費收費基準牙醫學系",
+                "日間學制學士班學雜費收費基準醫學院",
+                "日間學制學士班學雜費收費基準工學院",
+                "日間學制學士班學雜費收費基準理農學院",
+                "日間學制學士班學雜費收費基準商學院",
+                "日間學制學士班學雜費收費基準文法學院",
+                "日間學制學士班學雜費收費基準其他",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)護理類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)衛生類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)家事類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)商業類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)工業類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)農業與食品類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)餐旅類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)藝術與設計類"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校1-2.技專-日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sha256": "54d6a627bd685c6e7ff3ba3ccc80bd5f0056df80a768a7f8ae4fb94176d21b94",
+          "size_bytes": 13889,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 74,
+              "max_column": 19,
+              "first_row_preview": [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "日間學制學士班學雜費收費基準醫學系",
+                "日間學制學士班學雜費收費基準工學院",
+                "日間學制學士班學雜費收費基準理農學院",
+                "日間學制學士班學雜費收費基準商學院",
+                "日間學制學士班學雜費收費基準文法學院",
+                "日間學制學士班學雜費收費基準其他",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)護理類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)衛生類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)家事類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)商業類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)工業類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)農業與食品類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)餐旅類",
+                "日間學制副學士班學雜費收費基準(五專後2年、二專)藝術與設計類"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/原始資料/(2階)技職-校1-2.112學年度專科學雜費(for資訊公開)1121101.xls",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/已匯入/校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計(111學年度起)/(2階)(高1科依玲)校1-2.學費、雜費收費基準-以學院(1130118).xlsx",
+          "sheet": "校1-2",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計(111學年度起)/(2階)技職-校1-2.112學年度專科學雜費(for資訊公開)1121101.xls",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計(111學年度起)/校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/(2階)校1-2.學費、雜費收費基準-以學院(技職雅慧).xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/校1-2.技專-日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(2階)(高1科依玲)校1-2.學費、雜費收費基準-以學院(1131120)列印.xlsx",
+          "sheet": "校1-2",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(2階)校1-2.學費、雜費收費基準-以學院(技職雅慧).xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sheet": "工作表2",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(2階)校1-2.學費、雜費收費基準-以學院(技職雅慧).xlsx",
+          "sheet": "校1-2",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校1-2.技專-日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/(2階)校1-2.學費、雜費收費基準-以學院(技職雅慧).xlsx",
+          "sheet": "校1-2",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/(2階)(高1科鈺娟)【校1-2】.學費、雜費收費基準-以學院(給2科).xlsx",
+          "sheet": "校1-2",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校1-2.高教日間學士班以下學費、雜費收費基準-以「學院」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "MOE_TUITION_FEE_STANDARD": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_TUITION_FEE_STANDARD.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "MOE_TUITION_FEE_STANDARD": []
+      }
+    },
+    {
+      "registry_id": "report-4568aea52d2b3291",
+      "code": "校2",
+      "title": "校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdCompulsoryCourseCredits.cs",
+      "legacy_target_tables": [
+        "SIRD_COMPULSORY_COURSE_CREDITS"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 42,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sha256": "ac2872f51acc55eaf21842f121b4b2b6ff76b9f57989fdc753e2c17105cf6b65",
+          "size_bytes": 609274,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 11497,
+              "max_column": 11,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "學院名稱",
+                "學系代碼",
+                "學系名稱",
+                "學制代碼",
+                "學制班別",
+                "專業必修學分數",
+                "專業選修學分數"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sha256": "0460977d6e6c0c1f7741715c57438124a535363d3759a5a300fba00c5f09cb1a",
+          "size_bytes": 346089,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 7062,
+              "max_column": 10,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "學院名稱",
+                "學系代碼",
+                "學系名稱",
+                "學制名稱",
+                "專業必修學分數",
+                "專業選修學分數"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/111-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/111-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/111-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/111-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/111-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/111-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表3",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/112-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/112-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/112-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/112-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/112-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/112-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/113-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校2",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/113-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/113-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校14(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/113-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "SIRD_COMPULSORY_COURSE_CREDITS": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_COMPULSORY_COURSE_CREDITS.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_COMPULSORY_COURSE_CREDITS": []
+      }
+    },
+    {
+      "registry_id": "report-ac0299944fc8aa72",
+      "code": "校3",
+      "title": "校3.日間學士班以下畢業學分結構-以「系(所)」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdGraduateCreditStructure.cs",
+      "legacy_target_tables": [
+        "SIRD_GRADUATE_CREDIT_STRUCTURE"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 42,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sha256": "a0dddae33d7a7eb5db2946264afd42249546c981e1dd577d26c148577fb4b447",
+          "size_bytes": 505649,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表3",
+              "max_row": 5714,
+              "max_column": 19,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "學院名稱",
+                "學系代碼(新制統計處代碼)",
+                "學系名稱",
+                "學制代碼",
+                "學制班別名稱",
+                "畢業專業學分數必修",
+                "畢業專業學分數選修",
+                "畢業通識/共同學分數必修",
+                "畢業通識/共同學分數選修",
+                "畢業實習學分數校內必修",
+                "畢業實習學分數校內選修",
+                "畢業實習學分數校外必修",
+                "畢業實習學分數校外選修",
+                "其他畢業學分數",
+                "畢業總學分數"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sha256": "39723f83ee88e2acb9dfbc8a8b9e229d10ebbb9d5aa1f984b7cac34202e0be0a",
+          "size_bytes": 265271,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 3105,
+              "max_column": 18,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "學院名稱",
+                "學系代碼(新制統計處代碼)",
+                "學系名稱",
+                "學制名稱",
+                "畢業專業學分數必修",
+                "畢業專業學分數選修",
+                "畢業通識/共同學分數必修",
+                "畢業通識/共同學分數選修",
+                "畢業實習學分數校內必修",
+                "畢業實習學分數校內選修",
+                "畢業實習學分數校外必修",
+                "畢業實習學分數校外選修",
+                "其他畢業學分數",
+                "畢業總學分數"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/112-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/112-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/112-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/112-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/112-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/112-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/113-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/113-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/113-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/113-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/113-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/113-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校3",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表3",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校15",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教-校3.日間學士班以下畢業學分結構表(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "SIRD_GRADUATE_CREDIT_STRUCTURE": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_GRADUATE_CREDIT_STRUCTURE.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_GRADUATE_CREDIT_STRUCTURE": []
+      }
+    },
+    {
+      "registry_id": "report-bcbca07147f59db6",
+      "code": "校4",
+      "title": "校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmMoeLectureInfo.cs",
+      "legacy_target_tables": [
+        "MOE_LECTURE_INFO"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 29,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校4.高教日間學士班以下學校課程授課人數11302.xlsx",
+          "sha256": "1c3f33e5d57e9a842b87b950805dc1b93b6f1b2fed0417f67b5f181579f9154f",
+          "size_bytes": 25558,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表2",
+              "max_row": 337,
+              "max_column": 12,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "設立別",
+                "學校類別",
+                "學校統計處代碼",
+                "學校名稱",
+                "學制班別",
+                "科目類別",
+                "必選修",
+                "每學期課程開課數",
+                "上課人數達100至199人",
+                "上課人數達200人以上"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11302.xlsx",
+          "sha256": "394a7433de28527fbc1dc8049d158ce83adf9ef5cf6817ff67d2e4c2bc0e8b99",
+          "size_bytes": 37418,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表2",
+              "max_row": 514,
+              "max_column": 12,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "設立別",
+                "學校類別",
+                "學校統計處代碼",
+                "學校名稱",
+                "學制班別",
+                "科目類別",
+                "必選修",
+                "每學期課程開課數",
+                "上課人數達100至199人",
+                "上課人數達200人以上"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/(技職)校4.日間學士班以下學校課程授課人數及其比率11102、11201.xlsx",
+          "sheet": "校4-111下",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/(技職)校4.日間學士班以下學校課程授課人數及其比率11102、11201.xlsx",
+          "sheet": "校4-112上",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/(高教)校4.日間學士班以下學校課程授課人數及其比率11102、11201剔停辦.xlsx",
+          "sheet": "校4-111下",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/(高教)校4.日間學士班以下學校課程授課人數及其比率11102、11201剔停辦.xlsx",
+          "sheet": "校4-112上",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/校4.技專日間學士班以下學校課程授課人數11102.xlsx",
+          "sheet": "工作表2",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/校4.技專日間學士班以下學校課程授課人數11201.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/校4.高教日間學士班以下學校課程授課人數11102.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/修正/校4.高教日間學士班以下學校課程授課人數11201.xlsx",
+          "sheet": "工作表2",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/校4-11102(高教+技職)剔停辦.xlsx",
+          "sheet": "校4",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/校4-11201(高教+技職)剔停辦.xlsx",
+          "sheet": "校4",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/校4.教育部日間學士班以下學校課程授課人數11102.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/校4.教育部日間學士班以下學校課程授課人數11201.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計/校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計(每年3月、10月)-問題.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(2階)校4.日間學士班以下學校課程授課人數及其比率(技)-冠華.xlsx",
+          "sheet": "校4-112下",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(2階)校4.日間學士班以下學校課程授課人數及其比率(技)-冠華.xlsx",
+          "sheet": "校4-113上",
+          "unit": "第二階段",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(高教司)校4.日間學士班以下學校課程授課人數及其比率.xlsx",
+          "sheet": "校4-112下",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(高教司)校4.日間學士班以下學校課程授課人數及其比率.xlsx",
+          "sheet": "校4-113上",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/校4.教育部日間學士班以下學校課程授課人數11202 - 1.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/校4.教育部日間學士班以下學校課程授課人數11202.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/校4.教育部日間學士班以下學校課程授課人數11301 - 1.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/校4.教育部日間學士班以下學校課程授課人數11301.xlsx",
+          "sheet": "工作表2",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(2階-技職司)校4.日間學士班以下學校課程授課人數及其比率(113-2、114-1).xlsx",
+          "sheet": "校4-113下",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(2階-技職司)校4.日間學士班以下學校課程授課人數及其比率(113-2、114-1).xlsx",
+          "sheet": "校4-114上",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校4.教育部日間學士班以下學校課程授課人數11302.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校4.教育部日間學士班以下學校課程授課人數11401.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/(2階-技職司)校4.日間學士班以下學校課程授課人數及其比率(113-2、114-1)_0121.xlsx",
+          "sheet": "校4-113下",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/(2階-技職司)校4.日間學士班以下學校課程授課人數及其比率(113-2、114-1)_0121.xlsx",
+          "sheet": "校4-114上",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11302.xlsx",
+          "sheet": "工作表2",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/技職司/校4.技專日間學士班以下學校課程授課人數11401.xlsx",
+          "sheet": "工作表3",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/(2階)【校4】日間學士班以下學校課程授課人數及其比率(113-2、114-1)_0122.xlsx",
+          "sheet": "校4-113下 ",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/(2階)【校4】日間學士班以下學校課程授課人數及其比率(113-2、114-1)_0122.xlsx",
+          "sheet": "校4-114上",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/(2階)(高教司)【校4】.日間學士班以下學校課程授課人數及其比率(113-2、114-1)_0128.xlsx",
+          "sheet": "校4-113下 ",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/(2階)(高教司)【校4】.日間學士班以下學校課程授課人數及其比率(113-2、114-1)_0128.xlsx",
+          "sheet": "校4-114上",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/校4.高教日間學士班以下學校課程授課人數11302.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/0128/校4.高教日間學士班以下學校課程授課人數11401.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校4.高教日間學士班以下學校課程授課人數11302.xlsx",
+          "sheet": "工作表2",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/高教司/校4.高教日間學士班以下學校課程授課人數11401.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "MOE_LECTURE_INFO": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_LECTURE_INFO.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "MOE_LECTURE_INFO": []
+      }
+    },
+    {
+      "registry_id": "report-f10863202de6c2f5",
+      "code": "校5",
+      "title": "校5.圖書館統計-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmStatUniversityLibeary.cs",
+      "legacy_target_tables": [
+        "STAT_UNIVERSITY_LIBEARY"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 7,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度大專校院及宗教研修學院圖書館統計.xlsx",
+          "sha256": "67cb1e77706bf4e5896e10f47fff3fae9376927b3d22ab35de85e92c046d3fc9",
+          "size_bytes": 35808,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 148,
+              "max_column": 28,
+              "first_row_preview": [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "總類",
+                "哲學類",
+                "宗教類",
+                "自然科學類",
+                "應用科學類",
+                "社會科學類",
+                "史地類(含世界史地類)",
+                "語言文學類",
+                "藝術類",
+                "外文圖書",
+                "期刊合訂本(含未以圖書編目/冊數)",
+                "線上資料庫(種)",
+                "光碟及其他類型資料庫(種)",
+                "電子期刊(種)",
+                "電子書(種)",
+                "視聽資料(件)",
+                "報紙(種)",
+                "期刊中日文(種)",
+                "期刊西文(種)",
+                "圖書閱覽座位數",
+                "借書(含視聽資料及其他館藏)人次",
+                "圖書(含視聽資料及其他館藏)借閱冊數",
+                "線上及光碟資料庫(含電子書及電子期刊)人次"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/(1階)統計處_112學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校5",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/TO平台_112學年公開指標資料_(非教師類)_重匯學2-1、學2-2.xlsx",
+          "sheet": "校5",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/校務類/112學年度大專校院及宗教研修學院圖書館統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/TO平台_113學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校5",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/校務類/113學年度大專校院及宗教研修學院圖書館統計.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+          "sheet": "校5",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度大專校院及宗教研修學院圖書館統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "STAT_UNIVERSITY_LIBEARY": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_LIBEARY.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "STAT_UNIVERSITY_LIBEARY": []
+      }
+    },
+    {
+      "registry_id": "report-679ea2cf2b9ba58d",
+      "code": "校6",
+      "title": "校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmStatUniversityLibearyAvgFee.cs",
+      "legacy_target_tables": [
+        "STAT_UNIVERSITY_LIBEARY_AVG_FEE"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 7,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/近三年學校購買圖書資料費及其每生平均經費.xlsx",
+          "sha256": "0b5dda57e20dbb29efed93f02ab89a28a44c55eecd81345983c47b8c902a3d2f",
+          "size_bytes": 25823,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表4",
+              "max_row": 148,
+              "max_column": 15,
+              "first_row_preview": [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "110學年度購買圖書經費",
+                "110學年度學生數",
+                "110學年度每生平均圖書經費",
+                "111學年度購買圖書經費",
+                "111學年度學生數",
+                "111學年度每生平均圖書經費",
+                "112學年度購買圖書經費",
+                "112學年度學生數",
+                "112學年度每生平均圖書經費",
+                "近3學年度圖書經費之平均"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/(1階)統計處_112學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校6",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/TO平台_112學年公開指標資料_(非教師類)_重匯學2-1、學2-2.xlsx",
+          "sheet": "校6",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/校務類/近三年學校購買圖書資料費及其每生平均經費.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/TO平台_113學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校6",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/校務類/近三年學校購買圖書資料費及其每生平均經費.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+          "sheet": "校6",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/近三年學校購買圖書資料費及其每生平均經費.xlsx",
+          "sheet": "工作表4",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "STAT_UNIVERSITY_LIBEARY_AVG_FEE": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_LIBEARY_AVG_FEE.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "STAT_UNIVERSITY_LIBEARY_AVG_FEE": []
+      }
+    },
+    {
+      "registry_id": "report-80d15722c68d2a1f",
+      "code": "校7",
+      "title": "校7.校舍及校地面積-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmStatUniversityAreaOfLand.cs",
+      "legacy_target_tables": [
+        "STAT_UNIVERSITY_AREA_OF_LAND"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 7,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度統計處大專校院校舍及校地面積.xlsx",
+          "sha256": "46671900ee8d655900e45359fe293bc58303ef46526c9b325fdb2dbd5320ae91",
+          "size_bytes": 25733,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 218,
+              "max_column": 13,
+              "first_row_preview": [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "縣市別",
+                "校舍總樓地板面積",
+                "校地面積總計",
+                "小計",
+                "校舍基地",
+                "露天運動場地",
+                "其他校地",
+                "無法使用校地"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/(1階)統計處_112學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校7",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/TO平台_112學年公開指標資料_(非教師類)_重匯學2-1、學2-2.xlsx",
+          "sheet": "校7",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/校務類/112學年度統計處大專校院校舍及校地面積.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/TO平台_113學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校7",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/校務類/113學年度統計處大專校院校舍及校地面積.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+          "sheet": "校7",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度統計處大專校院校舍及校地面積.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "STAT_UNIVERSITY_AREA_OF_LAND": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_AREA_OF_LAND.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "STAT_UNIVERSITY_AREA_OF_LAND": []
+      }
+    },
+    {
+      "registry_id": "report-7f3caee50d9d9268",
+      "code": "校8",
+      "title": "校8.提供學生住宿人數及其比率-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmStatAccommodationStatus.cs",
+      "legacy_target_tables": [
+        "STAT_ACCOMMODATION_STATUS"
+      ],
+      "target_binding": "approved_STAT_override_in_existing_contract",
+      "source_candidate_count": 7,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/113學年度統計處大專校院學生宿舍床位數及其比率.xlsx",
+          "sha256": "3443c7970070a771b00a703d4824b957c879840b6648347618c8eab8a0acad65",
+          "size_bytes": 25262,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 169,
+              "max_column": 18,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "縣市名稱",
+                "申請學校宿舍人數",
+                "自有宿舍住宿人數小計",
+                "自有宿舍住宿人數男",
+                "自有宿舍住宿人數女",
+                "學校租賃宿舍住宿人數小計",
+                "學校租賃宿舍住宿人數男",
+                "學校租賃宿舍住宿人數女",
+                "學生校外租屋人數小計",
+                "學生校外租屋人數男",
+                "學生校外租屋人數女",
+                "學校提供住宿之比例"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "EXISTING_TARGET_CLI_SOURCE_PROFILE_REVIEW_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/(1階)統計處_112學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校8 ",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/TO平台_112學年公開指標資料_(非教師類)_重匯學2-1、學2-2.xlsx",
+          "sheet": "校8 ",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/校務類/112學年度統計處大專校院學生宿舍床位數及其比率.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/TO平台_113學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校8 ",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/校務類/113學年度統計處大專校院學生宿舍床位數及其比率.xlsx",
+          "sheet": "工作表4",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+          "sheet": "校8 ",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/113學年度統計處大專校院學生宿舍床位數及其比率.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "STAT_ACCOMMODATION_STATUS": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_ACCOMMODATION_STATUS.md"
+        ]
+      },
+      "new_cli_binding": "student-stat-accommodation-status import",
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "STAT_ACCOMMODATION_STATUS": [
+          "src/cli/src/IPWeb.AccountingImport.Contracts/Student/StatAccommodationStatusContracts.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/StatAccommodationStatusDataTable.cs"
+        ]
+      },
+      "superseded_legacy_candidate": "ImportExcel/OpenData/School/FrmSirdAccommodationStatus.cs",
+      "override_authority": "src/cli/docs/contracts/student-stat-accommodation-status.contract.yaml"
+    },
+    {
+      "registry_id": "report-736aaaaf85fdc183",
+      "code": "校9",
+      "title": "校9.提供一年級學生住宿人數及其比率-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmStatAccommodationStatus.cs",
+      "legacy_target_tables": [
+        "STAT_ACCOMMODATION_STATUS"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 7,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+          "sha256": "91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045",
+          "size_bytes": 9065265,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "校9",
+              "max_row": 168,
+              "max_column": 17,
+              "first_row_preview": [
+                "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "EXISTING_TARGET_CLI_SOURCE_PROFILE_REVIEW_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/(1階)統計處_112學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校9",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/TO平台_112學年公開指標資料_(非教師類)_重匯學2-1、學2-2.xlsx",
+          "sheet": "校9",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/統計處/校務類/112學年度統計處大專校院學校提供一年級學生住宿人數及其比例.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/TO平台_113學年公開指標資料_(非教師類).xlsx",
+          "sheet": "校9",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/統計處/校務類/113學年度統計處大專校院學校提供一年級學生住宿人數及其比例.xlsx",
+          "sheet": "工作表3",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+          "sheet": "校9",
+          "unit": "教育部統計處",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度統計處大專校院學校提供一年級學生住宿人數及其比例.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部統計處",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "STAT_ACCOMMODATION_STATUS": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_ACCOMMODATION_STATUS.md"
+        ]
+      },
+      "new_cli_binding": "student-stat-accommodation-status import",
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "STAT_ACCOMMODATION_STATUS": [
+          "src/cli/src/IPWeb.AccountingImport.Contracts/Student/StatAccommodationStatusContracts.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatAccommodationStatusCommand.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusSeedPipeline.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatAccommodationStatusPipelineStages.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/StatAccommodationStatusDataTable.cs"
+        ]
+      },
+      "existing_binding_limit": "Same destination table found; business/source profile equivalence not yet reviewed. Reuse existing importer if equivalent, do not create parallel writer."
+    },
+    {
+      "registry_id": "report-30934a7f26f7cdbb",
+      "code": "校10",
+      "title": "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdAssistancesForStudent.cs",
+      "legacy_target_tables": [
+        "SIRD_ASSISTANCES_FOR_STUDENT"
+      ],
+      "target_binding": "candidate_shared_with_school11_requires_semantic_review",
+      "source_candidate_count": 23,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計 .xlsx",
+          "sha256": "07530d7947797dcdc29feff7a553a049d834f488ec5ff6cc885457b40f388587",
+          "size_bytes": 13390,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 68,
+              "max_column": 9,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "助學措施類別",
+                "補助人數(次)男",
+                "補助人數(次)女",
+                "教育部補助經費(A)男",
+                "教育部補助經費(A)女"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校10.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sha256": "cd18c3985e5a6c53d29c12f255f1963bd1e0e3ba9e707b9cf748377345aa2781",
+          "size_bytes": 485828,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表2",
+              "max_row": 7330,
+              "max_column": 14,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "系所",
+                "學制",
+                "助學措施類別",
+                "補助人數(次)-男",
+                "補助人數(次)-女",
+                "教育部補助經費-男",
+                "教育部補助經費-女",
+                "學校自籌經費-男",
+                "學校自籌經費-女",
+                "經費總和-男",
+                "經費總和-女"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "EXISTING_TARGET_CLI_SOURCE_PROFILE_REVIEW_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/原始資料/(2階)高教-校10+校12(剔停辦).xls",
+          "sheet": "校10-1",
+          "unit": "教育部高教司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/第一次匯入/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計 .xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校10-1(暫無資料)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計/(2階)校10.獲弱勢助學(技職佳穎).xlsx",
+          "sheet": "校10",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(2階)校10.獲弱勢助學(技職沛妤).xlsx",
+          "sheet": "校10 (2)",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計 .xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校10-1(待補)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校10",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校10",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校10.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校10",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/113-技專校10.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(2階)校10(技職沛妤).xlsx",
+          "sheet": "校10",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計 .xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校10-1",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        }
+      ],
+      "binding_note": "Filename code10 conflicts with 自籌經費 title; source headers match assistance family, not MoeTuitionRemission. Do not invent separate importer before grain review.",
+      "ddl_sources": {
+        "SIRD_ASSISTANCES_FOR_STUDENT": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md"
+        ]
+      },
+      "new_cli_binding": "student-sird-assistances-for-student import",
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_ASSISTANCES_FOR_STUDENT": [
+          "src/cli/src/IPWeb.AccountingImport.Contracts/Student/SirdAssistancesForStudentContracts.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SirdAssistancesForStudentDataTable.cs"
+        ]
+      },
+      "existing_binding_limit": "Same destination table found; business/source profile equivalence not yet reviewed. Reuse existing importer if equivalent, do not create parallel writer."
+    },
+    {
+      "registry_id": "report-e787d154b2bf16a6",
+      "code": "校11",
+      "title": "校11.學校以「自籌經費」提供學生之助學金額-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdAssistancesForStudent.cs",
+      "legacy_target_tables": [
+        "SIRD_ASSISTANCES_FOR_STUDENT"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 44,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sha256": "ea65e4a94dc373e373e1da55060d0f04c321876239088f44ca946eb6df8f0d20",
+          "size_bytes": 37017,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 375,
+              "max_column": 13,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "助學措施類別",
+                "補助人數(次)男",
+                "補助人數(次)女",
+                "教育部補助經費(A)男",
+                "教育部補助經費(A)女",
+                "學校自籌經費(B)男",
+                "學校自籌經費(B)女",
+                "經費總和(C=A+B)男",
+                "經費總和(C=A+B)女"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sha256": "3b7ed9d55ee03f8b52b04d5ca7509ce80931e30c616694a5ca6fcd6c2938d512",
+          "size_bytes": 32641,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 304,
+              "max_column": 13,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "助學措施類別",
+                "補助人數(次)男",
+                "補助人數(次)女",
+                "教育部補助經費(A)男",
+                "教育部補助經費(A)女",
+                "學校自籌經費(B)男",
+                "學校自籌經費(B)女",
+                "經費總和(C=A+B)男",
+                "經費總和(C=A+B)女"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "EXISTING_TARGET_CLI_SOURCE_PROFILE_REVIEW_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/111-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/111-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/111-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/111-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/111-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/111-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計/112-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/112-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/112-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/112-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/112-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/112-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/112-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/112-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表3",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校11",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/113-技專校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/113-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校10-2",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/113-高教校11.學校以「自籌經費」提供學生之助學金額(10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "SIRD_ASSISTANCES_FOR_STUDENT": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md"
+        ]
+      },
+      "new_cli_binding": "student-sird-assistances-for-student import",
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_ASSISTANCES_FOR_STUDENT": [
+          "src/cli/src/IPWeb.AccountingImport.Contracts/Student/SirdAssistancesForStudentContracts.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdAssistancesForStudentCommand.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentPipelineStages.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdAssistancesForStudentSeedPipeline.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SirdAssistancesForStudentDataTable.cs"
+        ]
+      },
+      "existing_binding_limit": "Same destination table found; business/source profile equivalence not yet reviewed. Reuse existing importer if equivalent, do not create parallel writer."
+    },
+    {
+      "registry_id": "report-41d51e6ba5363ba3",
+      "code": "校12",
+      "title": "校12.學雜費減免人數-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmTuitionAndMiscellaneousFeesExemption.cs",
+      "legacy_target_tables": [
+        "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 22,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校12-學雜費減免人數數據.xlsx",
+          "sha256": "25348660dad29cb83a1b5ab428e1c401af5a19aeba61e9498ffb5af4b5190b5d",
+          "size_bytes": 71481,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 286,
+              "max_column": 31,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "學校代碼",
+                "學校名稱",
+                "性別",
+                "軍公教遺族子女卹內人數",
+                "軍公教遺族子女卹內金額",
+                "軍公教遺族子女卹滿人數",
+                "軍公教遺族子女卹滿金額",
+                "現役軍人子女人數",
+                "現役軍人子女金額",
+                "身心障礙學生重度人數",
+                "身心障礙學生重度金額",
+                "身心障礙學生中度人數",
+                "身心障礙學生中度金額",
+                "身心障礙學生輕度人數",
+                "身心障礙學生輕度金額",
+                "身心障礙人士子女重度人數",
+                "身心障礙人士子女重度金額",
+                "身心障礙人士子女中度人數",
+                "身心障礙人士子女中度金額",
+                "身心障礙人士子女輕度人數",
+                "身心障礙人士子女輕度金額",
+                "低收入戶學生人數",
+                "低收入戶學生金額",
+                "中低收入戶學生人數",
+                "中低收入戶學生金額",
+                "原住民學生人數",
+                "原住民學生金額",
+                "特殊境遇家庭之子女人數",
+                "特殊境遇家庭之子女金額"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校12-技專學雜費減免人數數據.xlsx",
+          "sha256": "dde606687a72e41c51c32253c001e4c762f9753e1022083b2e613f4623c6a2e3",
+          "size_bytes": 17840,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 147,
+              "max_column": 11,
+              "first_row_preview": [
+                "學年度",
+                "學期",
+                "設立別",
+                "類別",
+                "學校代碼",
+                "名稱",
+                "低收入戶學生人數",
+                "中低收入戶學生人數",
+                "身心障礙學生及身心障礙人士子女人數",
+                "特殊境遇家庭之子女人數",
+                "原住民學生人數"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/原始資料/(2階)技職-校12.111學年度各校學雜費減免人次-(提供校務資訊公開)1121101.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/已匯入/校12.學雜費減免人數-以「校」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/原始資料/(2階)高教-校10+校12(剔停辦).xls",
+          "sheet": "校9(上下)",
+          "unit": "教育部高教司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/第一次匯入/高教校12-學雜費減免人數數據.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/第一次匯入/高教校12-學雜費減免人數數據.xlsx",
+          "sheet": "工作表3",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校9(上下)(暫無資料)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/第二階段/校12.學雜費減免人數-以「校」統計/(2階)技職-校12.111學年度各校學雜費減免人次-(提供校務資訊公開)1121101.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/校12-技專學雜費減免人數數據.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/第二階段/(2階)校12.學雜費減免-(提供校務資訊公開)1131325.xlsx",
+          "sheet": "工作表1",
+          "unit": "第二階段",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/校12-學雜費減免人數數據.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/校12-學雜費減免人數數據.xlsx",
+          "sheet": "工作表3",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校9(上下)(待補)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(2階)校12.學雜費減免(技職育竹)1031.xlsx",
+          "sheet": "校12",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校12-技專學雜費減免人數數據.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校12-學雜費減免人數數據.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校12-學雜費減免人數數據.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/第二階段/(2階)校12.學雜費減免(技職育竹)1031.xlsx",
+          "sheet": "校12",
+          "unit": "第二階段",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校9(上下)",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION": []
+      }
+    },
+    {
+      "registry_id": "report-ba9a9e673c9f2cf4",
+      "code": "校13",
+      "title": "校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdDirectorAndSupervisorList.cs",
+      "legacy_target_tables": [
+        "SIRD_DIRECTOR_AND_SUPERVISOR_LIST"
+      ],
+      "target_binding": "command_text_reference",
+      "source_candidate_count": 47,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sha256": "19717ff6967daf09363082b79d1cfcb8702c1bdaadb48e1f9077000848011b40",
+          "size_bytes": 40415,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 624,
+              "max_column": 10,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "學校財團法人名稱",
+                "類別",
+                "性別",
+                "姓名",
+                "本屆屆數",
+                "本屆任期起日",
+                "本屆任期迄日"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sha256": "44292342b102919a2c4227af5d24eea671817a66210839df4367b68812d23696",
+          "size_bytes": 47001,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表2",
+              "max_row": 728,
+              "max_column": 10,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "學校財團法人名稱",
+                "類別",
+                "性別",
+                "姓名",
+                "本屆屆數",
+                "本屆任期起日",
+                "本屆任期迄日"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/112-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/112-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/112-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/112-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/112-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/112-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/112-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/問題/112-技專校13.私立學校董事、監察人名單及其任期資訊問題.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/112-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/112-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/問題/112-技專校13.私立學校董事、監察人名單及其任期資訊問題.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/113-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/問題/113-高教校13.私立學校董事、監察人名單及其任期資訊問題.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/113-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/113-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊-任期異常名單.xlsx",
+          "sheet": "Sheet1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校13",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊-任期異常名單.xlsx",
+          "sheet": "Sheet1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校25",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校13.私立學校董事、監察人名單及其任期資訊.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "legacy_command": "ImportExcel/OpenDataInputModel/School/SirdDirectorAndSupervisor/Command/BatchInsertDirectorAndSupervisorCommand.cs",
+      "ddl_sources": {
+        "SIRD_DIRECTOR_AND_SUPERVISOR_LIST": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_DIRECTOR_AND_SUPERVISOR_LIST.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_DIRECTOR_AND_SUPERVISOR_LIST": []
+      }
+    },
+    {
+      "registry_id": "report-e3a664f0292c776b",
+      "code": "校14",
+      "title": "校14.學校課程、採購及校務資訊公開網址-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmSirdOpenDataWebSiteList.cs",
+      "legacy_target_tables": [
+        "SIRD_OPENDATA_WEBSITE_LIST"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 42,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sha256": "589707c4ffa90ff74c95290e6e57f6455942b9eab39f56d6039d2eddb8d53a14",
+          "size_bytes": 16494,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 75,
+              "max_column": 6,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "課程資訊公開網址",
+                "採購案件公告網址",
+                "學校資訊公開網址"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sha256": "6719f4a0db85de6a86cfc2a6f074327718a670a5cfc52b398dd04da88557985c",
+          "size_bytes": 16255,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 74,
+              "max_column": 6,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "課程資訊公開網址",
+                "採購案件公告網址",
+                "學校資訊公開網址"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/112-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/112-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/112-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/112-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/112-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表3",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/112-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/112-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/112-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/112-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/113-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/113-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/113-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校14",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校26",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "SIRD_OPENDATA_WEBSITE_LIST": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_OPENDATA_WEBSITE_LIST.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_OPENDATA_WEBSITE_LIST": []
+      }
+    },
+    {
+      "registry_id": "report-897c998f7d3ef281",
+      "code": "校15",
+      "title": "校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmForeignLanguageTeacherAndStudent.cs",
+      "legacy_target_tables": [
+        "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC"
+      ],
+      "target_binding": "direct_text_reference",
+      "source_candidate_count": 42,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sha256": "6c2e1db92ce35bf8711089dafc92f4cc904c93dab250175873d5bb36aea188b8",
+          "size_bytes": 31200,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 269,
+              "max_column": 14,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "新制學系代碼",
+                "學系名稱",
+                "學制代碼",
+                "學制班別名稱",
+                "授課語言",
+                "本國學生男",
+                "本國學生女",
+                "境外學生男",
+                "境外學生女",
+                "專任師資",
+                "兼任師資"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sha256": "f91e440a18c38817fe9740c501db0f388aaea68598fac5270fe6a03f5fa6d8b7",
+          "size_bytes": 19774,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 169,
+              "max_column": 11,
+              "first_row_preview": [
+                "學年度",
+                "學校代碼",
+                "學校名稱",
+                "新制學系代碼",
+                "學系名稱",
+                "學制名稱",
+                "授課語言",
+                "本國學生男",
+                "本國學生女",
+                "境外學生男",
+                "境外學生女"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/原始資料(不用匯)/校務類.xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第一次/校務類/111-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/原始資料/【匯出資料】112.12.01/校務類.xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第三次/校務類/111-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/原始資料/【匯出資料】112.11.22/校務類.xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類(剔停辦、校3系所為中心及學分0).xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/技專/第二次/校務類/111-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/原始資料(不用匯)/20231102_112【校庫】校務類.xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/20231102_112【校庫】校務類(剔停辦).xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第一次/校務類/111-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/20231201_112【校庫】校務類(少校9校10-1)(剔停辦).xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/原始資料/20231201_112【校庫】校務類(少校9校10-1).xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第三次/校務類/111-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/20231122_112【校庫】校務類(剔停辦、校3系所為中心及學分0).xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/原始資料/20231122_112【校庫】校務類.xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/校庫/第二次/校務類/111-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第一次/校務類/112-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類(剔停辦、校3單位為中心).xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第三次/校務類/112-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類(剔停辦、校3系所有中心及學分0).xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/技專/第二次/校務類/112-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/113【校庫】校務類(剔停辦).xlsx",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第一次/校務類/112-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第三次/校務類/112-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/113【校庫】校務類(剔停辦).xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/高教/第二次/校務類/112-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類.xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類.xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類.xlsx",
+          "sheet": "校15",
+          "unit": "技專校庫",
+          "identity_basis": "工作表編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/113-技專開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "技專校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/114【校庫】校務類.xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/114【校庫】校務類.xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表1",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/114【校庫】校務類.xls",
+          "sheet": "校11",
+          "unit": "高教校庫",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/113-高教-開設全外語授課之院、系所、學位學程統計表.xlsx",
+          "sheet": "工作表2",
+          "unit": "高教校庫",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "ddl_sources": {
+        "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC": []
+      }
+    },
+    {
+      "registry_id": "report-e65da41d7b374e66",
+      "code": "校16",
+      "title": "校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmMemberOfTheBoardRelativeByBlood.cs",
+      "legacy_target_tables": [
+        "sird_member_of_the_board_relatives_by_blood"
+      ],
+      "target_binding": "command_text_reference",
+      "source_candidate_count": 10,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+          "sha256": "2b444234c022f2451ea915905048948ad841b4d40ce92cdebbf4093115af5bd1",
+          "size_bytes": 9870,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表2",
+              "max_row": 22,
+              "max_column": 6,
+              "first_row_preview": [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "人數"
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "CLI_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/(1階)技職-校16.私立學校校長、董事會成員之配偶及三親等任職學校人數(技職俞志).xlsx",
+          "sheet": "校16",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/(1階)高教-校16.私立學校校長、董事會成員之配偶及三親等任職學校人數.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/(1階)校16.私立學校校長、董事會成員之配偶及三親等任職學校人數(技職俞志).xlsx",
+          "sheet": "校16",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/原-(高3科鎮和)校16.私立學校校長、董事會成員之配偶及三親等任職學校人數.xlsx",
+          "sheet": "校16",
+          "unit": "教育部高教司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校16.私立學校校長、董事會成員之配偶及三親等任職學校人數(技職俞志)-回填.xlsx",
+          "sheet": "校16",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        }
+      ],
+      "legacy_command": "ImportExcel/OpenDataInputModel/School/SirdMemberOfTheBoardRelativesByBlood/Commands/BatchInsertMemberOfTheBoardRelativeByBloodCommand.cs",
+      "ddl_sources": {
+        "sird_member_of_the_board_relatives_by_blood": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/sird_member_of_the_board_relatives_by_blood.md"
+        ]
+      },
+      "new_cli_binding": null,
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "sird_member_of_the_board_relatives_by_blood": []
+      }
+    },
+    {
+      "registry_id": "report-237bb5ce9704f124",
+      "code": "校17",
+      "title": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+      "legacy_form": "ImportExcel/OpenData/School/FrmStatTeacherTeachingRatio.cs",
+      "legacy_target_tables": [
+        "sird_regular_adjunct_teacher_ratio",
+        "sird_regular_course_teaching_allocation"
+      ],
+      "target_binding": "command_text_reference",
+      "source_candidate_count": 26,
+      "samples": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填.xlsx",
+          "sha256": "0af1aed9e44f3a16f3cbb926994b3213fdada5be3d2f00a6665c74c69ac4d2a9",
+          "size_bytes": 54201,
+          "selection_status": "candidate_not_owner_approved",
+          "sheets": [
+            {
+              "name": "工作表1",
+              "max_row": 151,
+              "max_column": 37,
+              "first_row_preview": [
+                "112學年度大專校院專兼任教師授課數比率",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "學年度",
+                "學期",
+                "設立別",
+                "學校類別",
+                "學校統計處代碼",
+                "學校名稱",
+                "全校課程數",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "migration_status": "HISTORICAL_CLI_DONE_TIER_B_REAUDIT_PENDING",
+      "observed_source_records": [
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/(1階)技職-校17.課程數比率(技職怡安).xlsx",
+          "sheet": "校17 ",
+          "unit": "教育部技職司",
+          "identity_basis": "工作表表頭",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/(1階)高教-校17.專兼任教師授課比率(公告版).xlsx",
+          "sheet": "公告版",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/修正/(1階)高教-校17-專兼任教師授課比率表_公告版修正.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/修正/校17-草稿.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/修正/校17.專兼任教師授課比率.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/教育部/高教司/校17.專兼任教師授課比率.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/最終修正/(1階)技職-校17.xlsx",
+          "sheet": "工作表1",
+          "unit": "修正彙整（未註明單位）",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/最終修正/(1階)高教-校17(修陽明交通)【1222再修正(公告版)】.xlsx",
+          "sheet": "工作表1",
+          "unit": "修正彙整（未註明單位）",
+          "identity_basis": "檔名／目錄編號",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/最終修正/校17.專兼任教師授課比率/校17.專兼任教師授課比率-技職.xlsx",
+          "sheet": "工作表1",
+          "unit": "修正彙整（未註明單位）",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11210/資訊公開/最終修正/校17.專兼任教師授課比率/校17.專兼任教師授課比率.xlsx",
+          "sheet": "工作表2",
+          "unit": "修正彙整（未註明單位）",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/(技職司-校17)113-1專兼任教師授課比率表.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/校17-高+技112-2專兼任教師授課比率表_所有大專校院.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月).xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/校17-高+技112-2專兼任教師授課比率表_所有大專校院.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部（未分司處）",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/校17.專兼任教師授課比率.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部（未分司處）",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/原-(高+技)校17-113-1專兼任教師授課比率表.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11310/資訊公開/教育部/高教司/校17.專兼任教師授課比率.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx",
+          "sheet": "校17",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月) - 修正.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/校17.專兼任教師授課比率-以「校」統計(每年3月、10月).xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部技職司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/1205/(1階)【校17】113-2學年-大專校院-專兼任教師授課比率表【公告】.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/1205/(1階)【校17】114-1大專校院-專兼任教師授課比率表 【公告】.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校17.高教-專兼任教師授課比率-以「校」統計(每年3月、10月)113-2.xlsx",
+          "sheet": "工作表1",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        },
+        {
+          "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/校17.高教-專兼任教師授課比率-以「校」統計(每年3月、10月)114-1.xlsx",
+          "sheet": "工作表2",
+          "unit": "教育部高教司",
+          "identity_basis": "檔名語意對照",
+          "exists": true
+        }
+      ],
+      "legacy_command": "ImportExcel/OpenDataInputModel/School/StatTeacherCourseRatios/Commands/BatchInsertTeacherTeachingRatioCommand.cs",
+      "ddl_sources": {
+        "sird_regular_adjunct_teacher_ratio": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_adjunct_teacher_ratio.md"
+        ],
+        "sird_regular_course_teaching_allocation": [
+          "Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_course_teaching_allocation.md"
+        ]
+      },
+      "new_cli_binding": "teacher-teaching-ratio import",
+      "deep_equivalence_review": "NOT_RUN",
+      "current_target_references": {
+        "sird_regular_adjunct_teacher_ratio": [
+          "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherTeachingRatioCommand.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioSeedPipeline.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioPipelineStages.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/TeacherTeachingRatioDataTables.cs"
+        ],
+        "sird_regular_course_teaching_allocation": [
+          "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioPipelineStages.cs",
+          "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/TeacherTeachingRatioDataTables.cs"
+        ]
+      }
+    }
+  ],
+  "sop": {
+    "worktree_version": "1.19.0",
+    "review_reference": "/home/cys/core/projects/udb/src/cli/docs/shared-workbook-normalization/migration-sop.md",
+    "review_reference_version": "1.20.0",
+    "adopted_guardrail": "DB IDENTITY independent from SYS_SEQ; no business-key-derived RPT_SEQ; offline overlay not formal metadata",
+    "shared_file_modified": false
+  },
+  "inventory_limit": "Registry bindings provisional; filenames/sheet labels are not business approval. Samples verified readable and hashed; max_row includes headers and is not accepted row count. First row only, not locked complete header matrix. All deep equivalence and acceptance gates pending except historical school17 evidence."
+}

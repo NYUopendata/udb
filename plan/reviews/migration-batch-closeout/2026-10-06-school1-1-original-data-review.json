@@ -1,0 +1,79 @@
+{
+  "reviewer": "root",
+  "mode": "independent_original_openpyxl_to_actual_json_and_sql_no_normalizer_or_oracle_import",
+  "sourceRows": {
+    "hedb": 1846,
+    "tvedb": 1173
+  },
+  "sourceSha256": {
+    "hedb": "c834a798b2f801b9633a8883fee22e12d463c6241ba96c88693464ad5f148c39",
+    "tvedb": "7bcbfbc203a529b858ca96489f59b7ee30a3cf558af4515b96524fb081147722"
+  },
+  "sourceLedger": "complete_no_duplicate_or_excluded_rows_for_selected_profiles",
+  "verifiedRuns": [
+    {
+      "kind": "json",
+      "profile": "hedb",
+      "round": 0,
+      "rows": 1846,
+      "businessCells": 16614
+    },
+    {
+      "kind": "json",
+      "profile": "tvedb",
+      "round": 0,
+      "rows": 1173,
+      "businessCells": 10557
+    },
+    {
+      "kind": "sql",
+      "profile": "hedb",
+      "round": 1,
+      "rows": 1846,
+      "businessCells": 16614
+    },
+    {
+      "kind": "sql",
+      "profile": "tvedb",
+      "round": 1,
+      "rows": 1173,
+      "businessCells": 10557
+    },
+    {
+      "kind": "sql",
+      "profile": "hedb",
+      "round": 2,
+      "rows": 1846,
+      "businessCells": 16614
+    },
+    {
+      "kind": "sql",
+      "profile": "tvedb",
+      "round": 2,
+      "rows": 1173,
+      "businessCells": 10557
+    },
+    {
+      "kind": "retry",
+      "profile": "hedb",
+      "round": 3,
+      "rows": 1846,
+      "businessCells": 16614
+    },
+    {
+      "kind": "retry",
+      "profile": "tvedb",
+      "round": 3,
+      "rows": 1173,
+      "businessCells": 10557
+    }
+  ],
+  "rollbackAndExistingRows": "PASS",
+  "businessComparison": "PASS",
+  "limitations": [
+    "synthetic references and offline identity overlay",
+    "approved NBSP normalization and two CP950 storage codepoint projections retained",
+    "only selected 114 HEDB and TVEDB sources"
+  ],
+  "runManifestSha256": "affcfe807cfcb4799b89bf10c4f09ac3a02488eb287afca33f12684a30b090c0"
+}

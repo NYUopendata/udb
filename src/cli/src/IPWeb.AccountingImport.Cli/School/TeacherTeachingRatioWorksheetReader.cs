@@ -1,336 +1,106 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 
 namespace IPWeb.AccountingImport.Cli.School;
 
 public sealed class TeacherTeachingRatioWorksheetReader
 {
-    private static readonly int[] CourseNetworkColumnOffsets = [0, 1, 4, 6, 7, 8, 9, 10, 11];
-
+    private static readonly string[] Profiles=["school17-technical-raw","school17-higher-raw-113-2","school17-higher-raw-114-1","school17-technical-base","school17-technical-correction","school17-higher-113-2","school17-higher-114-1"];
     public TeacherTeachingRatioSourceWorkbook Read(TeacherTeachingRatioImportRequest request)
     {
-        if (!File.Exists(request.FilePath))
-        {
-            throw new SchoolImportException(
-            [
-                new("FileNotFound", $"File not found: {request.FilePath}", null, null),
-            ]);
-        }
-
-        using var document = SpreadsheetDocument.Open(request.FilePath, false);
-        var workbookPart = document.WorkbookPart ?? throw new SchoolImportException(
-        [
-            new("InvalidWorkbook", "Workbook part is missing.", null, null),
-        ]);
-
-        var sheet = SelectSheet(workbookPart, request.SheetName);
-        var worksheetPart = (WorksheetPart)workbookPart.GetPartById(sheet.Id!.Value!);
-        var rows = ReadRows(workbookPart, worksheetPart).ToArray();
-        if (rows.Length == 0)
-        {
-            throw new SchoolImportException(
-            [
-                new("EmptyWorksheet", $"Worksheet '{sheet.Name}' has no rows.", null, null),
-            ]);
-        }
-
-        var sheetName = sheet.Name?.Value ?? request.SheetName ?? "Sheet1";
-        if (TryReadFlatWorkbook(request.FilePath, sheetName, rows, out var flatWorkbook))
-        {
-            return flatWorkbook;
-        }
-
-        if (TryReadCourseNetworkWorkbook(request.FilePath, sheetName, rows, out var courseNetworkWorkbook))
-        {
-            return courseNetworkWorkbook;
-        }
-
-        return ReadFallbackWorkbook(request.FilePath, sheetName, rows);
+        try { return ReadNormalized(request); }
+        catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or InvalidOperationException or KeyNotFoundException or ArgumentException or FormatException or OverflowException or IndexOutOfRangeException)
+        {throw new SchoolImportException([new("InvalidSourceManifest",e.Message,null,null)]);}
     }
-
-    private static bool TryReadFlatWorkbook(
-        string filePath,
-        string sheetName,
-        IReadOnlyList<TeacherTeachingRatioWorksheetRow> rows,
-        out TeacherTeachingRatioSourceWorkbook workbook)
+    private static TeacherTeachingRatioSourceWorkbook ReadNormalized(TeacherTeachingRatioImportRequest request)
     {
-        for (var index = 0; index < rows.Count; index++)
+        if(string.IsNullOrWhiteSpace(request.SourceManifestPath))throw new InvalidDataException("Shared manifest is required.");
+        using var manifest=JsonDocument.Parse(File.ReadAllText(request.SourceManifestPath));var root=manifest.RootElement;
+        if(root.GetProperty("schema").GetString()!="ipweb.school.normalized-sheet.v1")throw new InvalidDataException("Shared manifest schema is required.");
+        var original=root.GetProperty("sourcePath").GetString()!;var output=root.GetProperty("outputPath").GetString()!;var configPath=root.GetProperty("configPath").GetString()!;
+        var paths=new[]{original,output,Path.GetFullPath(request.SourceManifestPath),configPath};
+        if(paths.Any(p=>!Path.IsPathFullyQualified(p))||paths.Select(Path.GetFullPath).Distinct(StringComparer.Ordinal).Count()!=paths.Length||Path.GetFullPath(output)!=Path.GetFullPath(request.FilePath))throw new InvalidDataException("Manifest paths must be distinct absolute paths matching input.");
+        foreach(var path in paths){if(new FileInfo(path).LinkTarget is not null)throw new InvalidDataException("Symlinks are not supported.");for(var parent=Directory.GetParent(path);parent is not null;parent=parent.Parent)if(parent.LinkTarget is not null)throw new InvalidDataException("Symlink directories are not supported.");}
+        if(!HashMatches(original,root.GetProperty("sourceSha256").GetString())||!HashMatches(output,root.GetProperty("outputSha256").GetString()))throw new InvalidDataException("Source and normalized SHA mismatch.");
+        if(!HashMatches(configPath,root.GetProperty("configSha256").GetString()))throw new InvalidDataException("Config SHA mismatch.");
+        using var config=JsonDocument.Parse(File.ReadAllText(configPath));if(config.RootElement.GetProperty("schema").GetString()!="ipweb.school.normalization-config.v1")throw new InvalidDataException("Config schema mismatch.");
+        var id=root.GetProperty("configId").GetString();var candidates=config.RootElement.GetProperty("mappings").EnumerateArray().Where(m=>m.GetProperty("id").GetString()==id).ToArray();
+        if(!Profiles.Contains(id)||candidates.Length!=1)throw new InvalidDataException("Config mapping not found.");var mapping=candidates[0];
+        if(!JsonNode.DeepEquals(JsonNode.Parse(mapping.GetRawText()),JsonNode.Parse(root.GetProperty("configMapping").GetRawText())))throw new InvalidDataException("Config mapping mismatch.");
+        if(mapping.GetProperty("target").GetProperty("table").GetString()!="SIRD_REGULAR_ADJUNCT_TEACHER_RATIO")throw new InvalidDataException("Config target mismatch.");
+        if(mapping.GetProperty("sheetName").GetString()!=root.GetProperty("sourceSheet").GetString())throw new InvalidDataException("Config mapping mismatch.");
+        if(root.GetProperty("projectionVersion").GetInt32()!=1)throw new InvalidDataException("Projection version mismatch.");
+        if(mapping.GetProperty("projection").GetProperty("ledgerPolicy").GetString()!="all-physical-cells-v1")throw new InvalidDataException("Complete source ledger policy is required.");
+        var headers=TeacherTeachingRatioHeaderMapBuilder.LegacyHeaders;
+        if(!Strings(root.GetProperty("headers")).SequenceEqual(headers)||!Strings(mapping.GetProperty("headers")).SequenceEqual(headers))throw new InvalidDataException("Output headers mismatch.");
+        var outputSheet=root.GetProperty("outputSheet").GetString();if(request.SheetName is not null&&request.SheetName!=outputSheet)throw new InvalidDataException("Output sheet mismatch.");
+        using var doc=SpreadsheetDocument.Open(output,false);var book=doc.WorkbookPart??throw new InvalidDataException("Missing workbook.");var selected=book.Workbook.Sheets!.Elements<Sheet>().Where(s=>s.Name?.Value==outputSheet).ToArray();if(selected.Length!=1)throw new InvalidDataException("Output sheet mismatch.");
+        var sheet=(WorksheetPart)book.GetPartById(selected[0].Id!.Value!);if(sheet.Worksheet.Descendants<MergeCell>().Any()||sheet.Worksheet.Descendants<CellFormula>().Any())throw new InvalidDataException("Normalized cells must be plain text.");
+        var rows=sheet.Worksheet.Descendants<Row>().ToArray();if(rows.Length!=root.GetProperty("dataRowCount").GetInt32()+1)throw new InvalidDataException("Output row count mismatch.");
+        var shared=book.SharedStringTablePart?.SharedStringTable?.Elements<SharedStringItem>().Select(x=>x.InnerText).ToArray()??[];var flat=new List<string[]>();
+        for(int r=0;r<rows.Length;r++)
         {
-            var headers = TrimTrailingEmpty(rows[index].Cells).ToArray();
-            if (headers.Length == 0 || !TeacherTeachingRatioHeaderMapBuilder.ContainsAllRequiredHeaders(headers))
+            var cells=rows[r].Elements<Cell>().ToArray();if(rows[r].RowIndex?.Value!=r+1||cells.Length!=9)throw new InvalidDataException("Fixed rows require nine contiguous cells.");var values=new string[9];
+            for(int c=0;c<9;c++){var cell=cells[c];if(cell.CellReference?.Value!=$"{(char)('A'+c)}{r+1}")throw new InvalidDataException("Fixed cell coordinate mismatch.");values[c]=cell.DataType?.Value==CellValues.InlineString?cell.InlineString?.InnerText??"":cell.DataType?.Value==CellValues.SharedString?shared[int.Parse(cell.CellValue!.InnerText,CultureInfo.InvariantCulture)]:cell.DataType?.Value==CellValues.String?cell.CellValue?.InnerText??"":throw new InvalidDataException("Normalized cells must be text.");}flat.Add(values);
+        }
+        if(flat.Count==0||!flat[0].SequenceEqual(headers))throw new InvalidDataException("Output headers mismatch.");
+        var count=ValidateLedger(root,flat);var sourceNumbers=Ints(root.GetProperty("sourceRowNumbers"));
+        return new(original,outputSheet!,headers,flat.Skip(1).Select((v,i)=>new TeacherTeachingRatioWorksheetRow(sourceNumbers[i],v)).ToArray(),"shared_projection_fixed_9",count);
+    }
+    private static int ValidateLedger(JsonElement root,IReadOnlyList<string[]> flat)
+    {
+        var sourceRows=Ints(root.GetProperty("sourceRowNumbers"));var headerRows=Ints(root.GetProperty("sourceHeaderRows"));var start=root.GetProperty("sourceDataStartRow").GetInt32();var end=root.GetProperty("sourceDataEndRow").GetInt32();
+        if(headerRows.Length==0||sourceRows.Length!=flat.Count-1||sourceRows.Any(n=>n<=headerRows.Max())||!sourceRows.SequenceEqual(sourceRows.Distinct().Order())||start!=headerRows.Max()+1||end<start)throw new InvalidDataException("Source row mapping mismatch.");
+        var ledger=root.GetProperty("sourceWorksheetLedger");if(ledger.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("Ledger version mismatch.");
+        var physical=ledger.GetProperty("physicalRows").EnumerateArray().ToArray();var physicalNumbers=physical.Select(r=>r.GetProperty("sourceRow").GetInt32()).ToArray();
+        if(physicalNumbers.Length==0||physicalNumbers[0]!=1||!physicalNumbers.SequenceEqual(physicalNumbers.Distinct().Order()))throw new InvalidDataException("Physical row inventory mismatch.");
+        var inventory=ledger.GetProperty("dataRows").EnumerateArray().ToArray();var dataNumbers=inventory.Select(r=>r.GetProperty("sourceRow").GetInt32()).ToArray();
+        if(!dataNumbers.SequenceEqual(physicalNumbers.Where(n=>n>=start&&n<=end)))throw new InvalidDataException("Original data row inventory mismatch.");
+        var excluded=root.GetProperty("excludedRows").EnumerateArray().ToDictionary(r=>r.GetProperty("sourceRow").GetInt32());
+        var kept=inventory.Where(r=>r.GetProperty("kind").GetString()=="retained").ToArray();var rejected=inventory.Where(r=>r.GetProperty("kind").GetString()=="excluded").ToArray();
+        if(kept.Length+rejected.Length!=inventory.Length||!kept.Select(r=>r.GetProperty("sourceRow").GetInt32()).SequenceEqual(sourceRows)||!rejected.Select(r=>r.GetProperty("sourceRow").GetInt32()).SequenceEqual(excluded.Keys))throw new InvalidDataException("Excluded and retained rows must partition inventory.");
+        foreach(var row in rejected){var original=excluded[row.GetProperty("sourceRow").GetInt32()];var reason=row.GetProperty("reason").GetString();if(string.IsNullOrWhiteSpace(reason)||reason!=original.GetProperty("reason").GetString()||original.GetProperty("kind").GetString() is not ("selection" or "approved-problem"))throw new InvalidDataException("Excluded reason mismatch.");}
+        for(int i=0;i<kept.Length;i++)if(kept[i].GetProperty("outputRow").GetInt32()!=i+2)throw new InvalidDataException("Output ordinal mismatch.");
+        var coordinates=new HashSet<string>(StringComparer.Ordinal);var count=0;
+        foreach(var row in physical)
+        {
+            var number=row.GetProperty("sourceRow").GetInt32();var cells=row.GetProperty("cells").EnumerateArray().ToArray();var outputs=new Dictionary<int,string>();
+            foreach(var cell in cells)
             {
-                continue;
+                count++;var coordinate=cell.GetProperty("coordinate").GetString()!;var match=Regex.Match(coordinate,"^[A-Z]+([1-9][0-9]*)$");if(!match.Success||int.Parse(match.Groups[1].Value,CultureInfo.InvariantCulture)!=number||!coordinates.Add(coordinate))throw new InvalidDataException("Physical cell partition mismatch.");
+                var disposition=cell.GetProperty("disposition").GetString();if(disposition is not("header" or "retained-output" or "source-column-not-selected" or "outside-source-range" or "selection" or "approved-problem" or "after-data-boundary"))throw new InvalidDataException("Unknown cell disposition.");
+                if(number<start&&disposition!="header"||number>end&&disposition!="after-data-boundary"||number>=start&&number<=end&&disposition is "header" or "after-data-boundary")throw new InvalidDataException("Cell disposition outside row scope.");
+                if(excluded.TryGetValue(number,out var exclusion)&&disposition!=exclusion.GetProperty("kind").GetString()&&disposition!="outside-source-range")throw new InvalidDataException("Excluded cell disposition mismatch.");
+                if(disposition=="retained-output")
+                {if(!sourceRows.Contains(number))throw new InvalidDataException("Output cell on excluded row.");var column=cell.GetProperty("outputColumn").GetInt32();if(column<1||column>9||!outputs.TryAdd(column,cell.GetProperty("rawValue").GetString()!))throw new InvalidDataException("Output cell mapping mismatch.");}
+                else if(cell.TryGetProperty("outputColumn",out _))throw new InvalidDataException("Non-output cell cannot bind output.");
             }
-
-            workbook = new TeacherTeachingRatioSourceWorkbook(
-                filePath,
-                sheetName,
-                headers,
-                ReadDataRows(rows, index + 1, headers.Length).ToArray(),
-                "importexcel_flat_headers");
-            return true;
-        }
-
-        workbook = default!;
-        return false;
-    }
-
-    private static bool TryReadCourseNetworkWorkbook(
-        string filePath,
-        string sheetName,
-        IReadOnlyList<TeacherTeachingRatioWorksheetRow> rows,
-        out TeacherTeachingRatioSourceWorkbook workbook)
-    {
-        for (var rowIndex = 0; rowIndex < rows.Count; rowIndex++)
-        {
-            var startColumn = FindCourseNetworkHeaderStart(rows[rowIndex].Cells);
-            if (startColumn < 0)
+            if(excluded.TryGetValue(number,out var excludedRow))
             {
-                continue;
+                var raw=cells.ToDictionary(c=>CoordinateColumn(c.GetProperty("coordinate").GetString()!),c=>c.GetProperty("rawValue").GetString());
+                var values=Strings(excludedRow.GetProperty("sourceValues"));
+                for(int c=1;c<=Math.Max(values.Length,raw.Keys.DefaultIfEmpty().Max());c++)
+                    if((c<=values.Length?values[c-1]:"")!=(raw.GetValueOrDefault(c)??""))throw new InvalidDataException("Excluded original values differ from physical cells.");
+                var sourceColumns=Ints(root.GetProperty("configMapping").GetProperty("projection").GetProperty("sourceColumns"));
+                if(!Strings(excludedRow.GetProperty("projectedSourceValues")).SequenceEqual(sourceColumns.Select(c=>raw.GetValueOrDefault(c)??"")))throw new InvalidDataException("Excluded projected values differ from physical cells.");
             }
-
-            var mappedRows = new List<TeacherTeachingRatioWorksheetRow>();
-            for (var dataIndex = rowIndex + 3; dataIndex < rows.Count; dataIndex++)
-            {
-                var source = rows[dataIndex];
-                if (IsBlank(source.Cells) || IsMetadataRow(source.Cells))
-                {
-                    break;
-                }
-
-                var cells = CourseNetworkColumnOffsets
-                    .Select(offset => GetCell(source.Cells, startColumn + offset))
-                    .ToArray();
-
-                if (IsBlank(cells))
-                {
-                    break;
-                }
-
-                if (string.IsNullOrWhiteSpace(cells[0]) &&
-                    cells.Skip(3).All(string.IsNullOrWhiteSpace))
-                {
-                    continue;
-                }
-
-                mappedRows.Add(new TeacherTeachingRatioWorksheetRow(source.RowNumber, cells));
-            }
-
-            workbook = new TeacherTeachingRatioSourceWorkbook(
-                filePath,
-                sheetName,
-                TeacherTeachingRatioHeaderMapBuilder.LegacyHeaders,
-                mappedRows,
-                "course_network_school17_header_block");
-            return true;
+            var index=Array.IndexOf(sourceRows,number);if(index>=0&&(outputs.Count!=9||Enumerable.Range(1,9).Any(c=>!outputs.TryGetValue(c,out var value)||value!=flat[index+1][c-1])))throw new InvalidDataException("Original cells and flat values differ.");
         }
-
-        workbook = default!;
-        return false;
+        if(count!=ledger.GetProperty("physicalCellCount").GetInt32())throw new InvalidDataException("Physical cell count mismatch.");
+        var sheets=new HashSet<string>(StringComparer.Ordinal);foreach(var excludedSheet in root.GetProperty("scopeExcluded").EnumerateArray()){var name=excludedSheet.GetProperty("sheetName").GetString()!;if(string.IsNullOrEmpty(name)||!sheets.Add(name)||name==root.GetProperty("sourceSheet").GetString()||excludedSheet.GetProperty("sourceSha256").GetString()!=root.GetProperty("sourceSha256").GetString()||excludedSheet.GetProperty("reason").GetString()!="not-selected-worksheet")throw new InvalidDataException("Other-sheet scope mismatch.");}
+        return inventory.Length;
     }
-
-    private static TeacherTeachingRatioSourceWorkbook ReadFallbackWorkbook(
-        string filePath,
-        string sheetName,
-        IReadOnlyList<TeacherTeachingRatioWorksheetRow> rows)
+    private static int CoordinateColumn(string coordinate)
     {
-        var headerIndex = Array.FindIndex(rows.ToArray(), row => CountNonBlankCells(row.Cells) >= 2);
-        if (headerIndex < 0)
-        {
-            headerIndex = 0;
-        }
-
-        var headers = TrimTrailingEmpty(rows[headerIndex].Cells).ToArray();
-        return new TeacherTeachingRatioSourceWorkbook(
-            filePath,
-            sheetName,
-            headers,
-            ReadDataRows(rows, headerIndex + 1, headers.Length).ToArray(),
-            "unknown");
+        var result=0;foreach(var c in coordinate){if(c<'A'||c>'Z')break;result=checked(result*26+c-'A'+1);}return result;
     }
-
-    private static int FindCourseNetworkHeaderStart(IReadOnlyList<string> cells)
-    {
-        for (var index = 0; index < cells.Count; index++)
-        {
-            if (!string.Equals(HeaderMapBuilder.Normalize(cells[index]), HeaderMapBuilder.Normalize("學年度"), StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            if (string.Equals(HeaderMapBuilder.Normalize(GetCell(cells, index + 1)), HeaderMapBuilder.Normalize("學期"), StringComparison.OrdinalIgnoreCase) &&
-                cells.Skip(index).Take(12).Any(cell => HeaderMapBuilder.Normalize(cell).Contains(HeaderMapBuilder.Normalize("學校統計處代碼"), StringComparison.OrdinalIgnoreCase)) &&
-                cells.Skip(index).Take(12).Any(cell => HeaderMapBuilder.Normalize(cell).Contains(HeaderMapBuilder.Normalize("全校課程數"), StringComparison.OrdinalIgnoreCase)))
-            {
-                return index;
-            }
-        }
-
-        return -1;
-    }
-
-    private static IEnumerable<TeacherTeachingRatioWorksheetRow> ReadDataRows(
-        IReadOnlyList<TeacherTeachingRatioWorksheetRow> rows,
-        int startIndex,
-        int columnCount)
-    {
-        for (var index = startIndex; index < rows.Count; index++)
-        {
-            var row = PadOrTrim(rows[index], columnCount);
-            if (IsBlank(row.Cells) || IsMetadataRow(row.Cells))
-            {
-                break;
-            }
-
-            yield return row;
-        }
-    }
-
-    private static Sheet SelectSheet(WorkbookPart workbookPart, string? sheetName)
-    {
-        var workbook = workbookPart.Workbook ?? throw new SchoolImportException(
-        [
-            new("InvalidWorkbook", "Workbook metadata is missing.", null, null),
-        ]);
-        var sheets = workbook.Sheets?.Elements<Sheet>().ToArray() ?? [];
-        if (sheets.Length == 0)
-        {
-            throw new SchoolImportException(
-            [
-                new("MissingWorksheet", "Workbook has no worksheets.", null, null),
-            ]);
-        }
-
-        if (string.IsNullOrWhiteSpace(sheetName))
-        {
-            return sheets[0];
-        }
-
-        return sheets.FirstOrDefault(sheet => string.Equals(sheet.Name?.Value, sheetName, StringComparison.Ordinal))
-            ?? sheets.FirstOrDefault(sheet => string.Equals(sheet.Name?.Value?.Trim(), sheetName.Trim(), StringComparison.Ordinal))
-            ?? throw new SchoolImportException(
-            [
-                new("SheetNotFound", $"Worksheet '{sheetName}' was not found.", null, null),
-            ]);
-    }
-
-    private static IEnumerable<TeacherTeachingRatioWorksheetRow> ReadRows(WorkbookPart workbookPart, WorksheetPart worksheetPart)
-    {
-        var worksheet = worksheetPart.Worksheet ?? throw new SchoolImportException(
-        [
-            new("InvalidWorksheet", "Worksheet metadata is missing.", null, null),
-        ]);
-
-        foreach (var row in worksheet.Descendants<Row>())
-        {
-            var cells = new Dictionary<int, string>();
-            var maxIndex = -1;
-            foreach (var cell in row.Elements<Cell>())
-            {
-                var columnIndex = ColumnIndex(cell.CellReference?.Value);
-                maxIndex = Math.Max(maxIndex, columnIndex);
-                cells[columnIndex] = GetCellText(workbookPart, cell).Trim();
-            }
-
-            if (maxIndex < 0)
-            {
-                yield return new TeacherTeachingRatioWorksheetRow((int)(row.RowIndex?.Value ?? 0), []);
-                continue;
-            }
-
-            var values = new string[maxIndex + 1];
-            for (var index = 0; index <= maxIndex; index++)
-            {
-                values[index] = cells.GetValueOrDefault(index, string.Empty);
-            }
-
-            yield return new TeacherTeachingRatioWorksheetRow((int)(row.RowIndex?.Value ?? 0), values);
-        }
-    }
-
-    private static string GetCellText(WorkbookPart workbookPart, Cell cell)
-    {
-        if (cell.DataType?.Value == CellValues.SharedString &&
-            int.TryParse(cell.CellValue?.InnerText, out var sharedStringIndex))
-        {
-            var sharedStringTable = workbookPart.SharedStringTablePart?.SharedStringTable;
-            return sharedStringTable?
-                .Elements<SharedStringItem>()
-                .ElementAtOrDefault(sharedStringIndex)
-                ?.InnerText ?? string.Empty;
-        }
-
-        if (cell.DataType?.Value == CellValues.InlineString)
-        {
-            return cell.InlineString?.InnerText ?? string.Empty;
-        }
-
-        if (cell.DataType?.Value == CellValues.Boolean)
-        {
-            return cell.CellValue?.InnerText == "1" ? "TRUE" : "FALSE";
-        }
-
-        return cell.CellValue?.InnerText ?? cell.InnerText ?? string.Empty;
-    }
-
-    private static TeacherTeachingRatioWorksheetRow PadOrTrim(TeacherTeachingRatioWorksheetRow row, int columnCount)
-    {
-        var values = new string[columnCount];
-        for (var index = 0; index < columnCount; index++)
-        {
-            values[index] = index < row.Cells.Count ? row.Cells[index] : string.Empty;
-        }
-
-        return row with { Cells = values };
-    }
-
-    private static IEnumerable<string> TrimTrailingEmpty(IReadOnlyList<string> values)
-    {
-        var last = values.Count - 1;
-        while (last >= 0 && string.IsNullOrWhiteSpace(values[last]))
-        {
-            last--;
-        }
-
-        for (var index = 0; index <= last; index++)
-        {
-            yield return values[index];
-        }
-    }
-
-    private static string GetCell(IReadOnlyList<string> cells, int index)
-        => index >= 0 && index < cells.Count ? cells[index].Trim() : string.Empty;
-
-    private static bool IsBlank(IReadOnlyList<string> values) => values.All(string.IsNullOrWhiteSpace);
-
-    private static int CountNonBlankCells(IReadOnlyList<string> values)
-        => values.Count(value => !string.IsNullOrWhiteSpace(value));
-
-    private static bool IsMetadataRow(IReadOnlyList<string> values)
-    {
-        var firstValue = values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value))?.Trim();
-        return firstValue is not null &&
-               (firstValue.StartsWith("統計說明", StringComparison.Ordinal) ||
-                firstValue.StartsWith("備註", StringComparison.Ordinal) ||
-                firstValue.StartsWith("資料來源", StringComparison.Ordinal));
-    }
-
-    private static int ColumnIndex(string? cellReference)
-    {
-        if (string.IsNullOrWhiteSpace(cellReference))
-        {
-            return 0;
-        }
-
-        var index = 0;
-        foreach (var current in cellReference.TakeWhile(char.IsLetter))
-        {
-            index *= 26;
-            index += char.ToUpperInvariant(current) - 'A' + 1;
-        }
-
-        return Math.Max(index - 1, 0);
-    }
+    private static bool HashMatches(string path,string? hash)=>string.Equals(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))),hash,StringComparison.OrdinalIgnoreCase);
+    private static string?[] Strings(JsonElement element)=>element.EnumerateArray().Select(x=>x.GetString()).ToArray();
+    private static int[] Ints(JsonElement element)=>element.EnumerateArray().Select(x=>x.GetInt32()).ToArray();
 }

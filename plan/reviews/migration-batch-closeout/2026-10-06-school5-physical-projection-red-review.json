@@ -1,0 +1,12 @@
+{
+  "status": "APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "50790fab0b85611ec7b98dc4560c9f3ffa85b12e384059a7ba83c004c6136389",
+  "scope": "school5 fixed 28 text columns with cross-Z coordinates; preserve 23 required physical items and legacy school query",
+  "dotnetAssertionFailures": 23,
+  "pythonExistingFeatureControls": 3,
+  "pythonControlsNotClaimedAsRed": true,
+  "sourceSnapshots": 21,
+  "allSourceAndEvidenceHashesVerified": true,
+  "compileDiscoveryFailures": 0
+}

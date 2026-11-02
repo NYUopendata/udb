@@ -1,0 +1,61 @@
+schema: ipweb.school.migration-proposal.v1
+version: 0.1.0
+status: draft_pending_contract_and_qa_review
+report: 校1-1
+narrative: school-fees-charges-standards-proposal.md
+command_candidate: school-fees-charges-standards import
+scope:
+  target_table: SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS
+  source_profiles: [hedb_school11_flat, tvedb_school11_flat]
+  persistence_boundary: single_table_append
+  runtime_authorized_after_review: false
+  production_database_access: false
+architecture:
+  orchestration: Infrastructure.Seed.DataPipeline
+  stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  dto_business_persistence_separate: true
+  query_adapters: [IUniversityQueryService, school_system_readonly_dapper_candidate]
+  persistence_providers: [json, mssql]
+  normalization: shared_workbook_preprocessor
+legacy_evidence:
+  entry: ImportExcel/AgentMain.cs
+  processor: ImportExcel/ReportProcessing/Processors/SirdSchoolFeesChargesStandardsProcessor.cs
+  form: ImportExcel/OpenData/School/FrmSirdSchoolFeesChargesStandards.cs
+  dto: ImportExcel/OpenDataInputModel/School/SirdSchoolFeesChargesStandards.cs
+  lookup: ImportExcel/Public.cs
+  ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS.md
+behavior_candidates:
+  fees: preserve_trimmed_formatted_text_not_numeric
+  duplicate_grain: [Year, UniversityKey, IscedId, DepartmentName, SystemId]
+  duplicate_selection: first_source_row
+  empty_row: legacy_stops_at_first_all_blank_row
+  literal_NULL_fees: legacy_logs_warning_and_retains_row
+  datasource: ordered_filename_contains_high_education_then_technical_then_statistics_last_match_wins
+  unknown_datasource: empty_string
+  school_system: high_education_by_school_system_code_technical_by_system_name
+  audit: {serial: 1, have_data: Y, active: N, trx_user_key: Robot, trx_user_serial_key: 1}
+  business_key: SYS_SEQ_SEQ_RPT_12_character_upper_hex
+  rpt_seq: destination_identity_independent_from_business_key_if_confirmed_or_explicit_offline_overlay
+guardrails:
+  materialized_header_matrix: {decision: skip, reason: selected_candidates_flat_single_header_row_no_merged_transform}
+  verification_only_totals: {decision: skip, reason: selected_fee_text_columns_have_no_derived_totals}
+  derived_companion_summary: {decision: skip, reason: legacy_only_inserts_one_table}
+  identifier_text_parity: {decision: apply, reason: leading_zero_school_codes_and_varchar_text_must_match}
+  bootstrap_config_precedence: {decision: apply, reason: must_explicitly_target_isolated_school_test_database}
+review_questions:
+  - shared_current_university_query_differs_from_legacy_unfiltered_predicate_requires_explicit_contract_basis
+  - missing_university_legacy_empty_key_vs_existing_pipeline_unknown_school_skip_must_not_silently_change
+  - YEAR_is_varchar12_in_DDL_but_int_in_legacy_DataTable_requires_lossless_boundary_decision
+  - repository_DDL_omits_identity_seed_increment_formal_metadata_unknown
+  - malformed_YEAR_or_missing_required_values_error_contract_not_yet_approved
+  - school_system_query_reuse_or_new_adapter_needs_review_before_fill
+gates:
+  inventory: complete_for_candidate_scope
+  baseline: not_run
+  contract_review: pending
+  qa_review: pending
+  red: not_run
+  implementation: not_run
+  roslyn: not_run
+  green: not_run
+  source_to_db: not_run

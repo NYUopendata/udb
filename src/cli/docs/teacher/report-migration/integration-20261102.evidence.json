@@ -1,0 +1,202 @@
+{
+  "schema": "ipweb.teacher.branch-integration-evidence.v1",
+  "date": "2026-11-02",
+  "teacher21_merge": "e72108e3d",
+  "master": "040df6e3fbf36813fdc025a86320c7e9d1e9ae08",
+  "dotnet": {
+    "passed": 4826,
+    "failed": 0,
+    "skipped": [
+      "IPWeb.AccountingImport.IntegrationTests.FinancialIdentitySchemaSqlTests.Owned_database_uses_accounting_collation_and_preserves_Chinese_varchar",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateAllIncomesRollbackSqlTests.Late_materialization_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateCapitalExpenditureRollbackSqlTests.Late_materialization_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.FinancialIdentitySchemaSqlTests.Financial_main_uses_independent_database_identity",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateAllIncomesRollbackSqlTests.Repeated_import_uses_database_identity_independent_of_business_keys",
+      "IPWeb.AccountingImport.IntegrationTests.StatTeacherIntegrationPeriodSqlTests.Period_service_materializes_native_SQL_integers_as_ordered_comparison_strings",
+      "IPWeb.AccountingImport.IntegrationTests.CurrentUniversityLookupSqlTests.Source_master_boundaries_hold_independently_of_presentation_state_in_a_rolled_back_transaction",
+      "IPWeb.AccountingImport.IntegrationTests.RelatedRatioRollbackSqlTests.Late_materialization_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateCurrentExpenditureRollbackSqlTests.Bulk_primary_key_collision_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.FinancialSituationDateSqlTests.Existing_audit_date_is_returned_verbatim",
+      "IPWeb.AccountingImport.IntegrationTests.FinancialSituationMixedSqlTests.Mixed_insert_and_two_updates_preserve_full_snapshots",
+      "IPWeb.AccountingImport.IntegrationTests.IndustryResearchSchemaSqlTests.Nonidentity_target_is_rejected_without_sequence_or_rows",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateAllIncomesRollbackSqlTests.Bulk_primary_key_collision_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateCurrentExpenditureRollbackSqlTests.Late_materialization_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.IndustryResearchSchemaSqlTests.Valid_schema_generates_identity_and_business_keys_independently",
+      "IPWeb.AccountingImport.IntegrationTests.TeacherResearchSponsorSchemaSqlTests.Valid_schema_preserves_exact_Int32_and_Unicode_across_two_imports",
+      "IPWeb.AccountingImport.IntegrationTests.RelatedRatioRollbackSqlTests.Repeated_import_uses_database_identity_independent_of_business_keys",
+      "IPWeb.AccountingImport.IntegrationTests.FinancialSituationCapacitySqlTests.Serial_overflow_rejects_all_writes_and_rolls_back_allocated_sequence",
+      "IPWeb.AccountingImport.IntegrationTests.FinancialSituationCapacitySqlTests.Last_legal_serial_commits_mixed_insert_update_and_old_log_durably",
+      "IPWeb.AccountingImport.IntegrationTests.IntellectualPropertySchemaSqlTests.Exact_fractional_amounts_survive_two_imports_with_server_identity",
+      "IPWeb.AccountingImport.IntegrationTests.FinancialSituationMixedSqlTests.Second_update_failure_rolls_back_insert_log_first_update_and_sequence",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateCapitalExpenditureRollbackSqlTests.Bulk_primary_key_collision_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.IntellectualPropertySchemaSqlTests.Schema_drift_keeps_sequence_and_existing_rows_unchanged",
+      "IPWeb.AccountingImport.IntegrationTests.RelatedRatioRollbackSqlTests.Bulk_primary_key_collision_rolls_back_real_sequence_and_all_rows",
+      "IPWeb.AccountingImport.IntegrationTests.TeacherResearchSponsorSchemaSqlTests.Schema_drift_preserves_existing_rows_and_business_sequence",
+      "IPWeb.AccountingImport.IntegrationTests.IndustryResearchSchemaSqlTests.Bulk_failure_preserves_existing_rows_and_sequence_then_retry_succeeds",
+      "IPWeb.AccountingImport.IntegrationTests.IndustryResearchSchemaSqlTests.Wrong_decimal_precision_is_rejected_without_sequence_or_rows",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateCapitalExpenditureRollbackSqlTests.Repeated_import_uses_database_identity_independent_of_business_keys",
+      "IPWeb.AccountingImport.IntegrationTests.SequenceCapacitySqlTests.Zero_count_validates_sequence_but_never_updates_it",
+      "IPWeb.AccountingImport.IntegrationTests.TeacherResearchSponsorSchemaSqlTests.Bulk_failure_rolls_back_rows_and_sequence_then_retry_succeeds",
+      "IPWeb.AccountingImport.IntegrationTests.SequenceCapacitySqlTests.Negative_current_value_is_rejected_even_for_zero_count",
+      "IPWeb.AccountingImport.IntegrationTests.SequenceCapacitySqlTests.Last_legal_key_is_committed_without_wrapping",
+      "IPWeb.AccountingImport.IntegrationTests.PrivateCurrentExpenditureRollbackSqlTests.Repeated_import_uses_database_identity_independent_of_business_keys",
+      "IPWeb.AccountingImport.IntegrationTests.SequenceCapacitySqlTests.Overflow_is_rejected_before_any_update"
+    ],
+    "artifacts": [
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0.trx",
+        "sha256": "1a9692f02d6423d682c296080ecdfe391532588ef8303b1b28711472fa4ec7d7",
+        "total": 67,
+        "passed": 67,
+        "failed": 0,
+        "executed": 67
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0[1].trx",
+        "sha256": "293209d6d75da7d1d666f127856e1a999b8cdd807de70242ef3efdc964993bcf",
+        "total": 45,
+        "passed": 45,
+        "failed": 0,
+        "executed": 45
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0[2].trx",
+        "sha256": "68724924a9dedae8e3a619167215e5ff911396dcbc4d560d715a6f3d88339661",
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "executed": 38
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0[3].trx",
+        "sha256": "a57e4203bc57195a8aae6ac2ca8f4fe8d0c185113bdecca6cfaccd4af630ba17",
+        "total": 79,
+        "passed": 79,
+        "failed": 0,
+        "executed": 79
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0[4].trx",
+        "sha256": "fc26ef763b6ceea7f0f0aed361cef2cddbf041ba300890d02488ed060407df80",
+        "total": 92,
+        "passed": 92,
+        "failed": 0,
+        "executed": 92
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0[5].trx",
+        "sha256": "e0338d9101ae089be265fab649d09c25e40958c054bc55e57d7679b88280ea3c",
+        "total": 133,
+        "passed": 99,
+        "failed": 0,
+        "executed": 99
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_25_net10.0[6].trx",
+        "sha256": "646377400133a25778f4a2323761224c7abfdedd321011c83b11e61160f24ea9",
+        "total": 152,
+        "passed": 152,
+        "failed": 0,
+        "executed": 152
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_26_net10.0.trx",
+        "sha256": "3f50e96dc799074a06faedaf4144ab4ae57f3a7a3125bc369acc3e00c6272b67",
+        "total": 911,
+        "passed": 911,
+        "failed": 0,
+        "executed": 911
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_27_net10.0.trx",
+        "sha256": "a5e49026863741dd7b6924efda175f3ac3cf8348af4c5f30708b6a8b1ecbdb76",
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "executed": 9
+      },
+      {
+        "path": "/tmp/udb-teacher-master-tests/_cys-dell_2026-11-02_17_04_27_net10.0[1].trx",
+        "sha256": "1a597cb2a7f14f697a31e7dc937c32d7e7deb3aacd7c423966826a493a46c4ad",
+        "total": 3334,
+        "passed": 3334,
+        "failed": 0,
+        "executed": 3334
+      }
+    ]
+  },
+  "python": {
+    "tests": 1078,
+    "failures": 0,
+    "errors": 0
+  },
+  "logs": [
+    {
+      "path": "/tmp/udb-teacher21-merge-build.log",
+      "sha256": "2b4ab97fccb1527e8f31e30400d916d0291025ebae678ae7a9b28708e666526c"
+    },
+    {
+      "path": "/tmp/udb-teacher21-merge-tests.log",
+      "sha256": "2b2c73f513e8d11166d028e151c630528e26a0417958b2c917a54790e06b9117"
+    },
+    {
+      "path": "/tmp/udb-teacher21-merge-python.log",
+      "sha256": "c1827fa87626f0539fca49203e3203528d8e6b7107735936e75134839663ca3e"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-build.log",
+      "sha256": "e7eaaa07d734d4a318b5739593c77710439da1542b4950e4d3b9c053dc6836c7"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-restore.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-build-restored.log",
+      "sha256": "71e5276ce4748c1e2691060f06cd6e6363616bfe13e2bb1b9ee4556c7517c8f8"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-tests.log",
+      "sha256": "7ae92e2cf138894a98418a193cd6396f152978ad2f22b6d16042bc4f94377c15"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-python.log",
+      "sha256": "19527d515ec58dafe91265147e83b9b7a6f89ab8816381d5439700ba6b9c91a0"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-python-green.log",
+      "sha256": "844b3c2e647be6e4d5241c5f5de58c96c9f8ef7570b2247f4107ebffbaa51fdb"
+    },
+    {
+      "path": "/tmp/udb-teacher-merge-normalization-green.log",
+      "sha256": "554a6b6da4bd5b633fdda77815e3f169728672b608a8c434c8300c1529d9f583"
+    },
+    {
+      "path": "/tmp/udb-teacher-entrypoints-green.log",
+      "sha256": "f1a78849b7d5f2b730faafaa65eaff847b109bc562a12e8b47d132378baa39b1"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-python-final.log",
+      "sha256": "4d75a69e97a74de34ef6354850a15759db35eacf6921bf7fe620ee9285beefec"
+    },
+    {
+      "path": "/tmp/udb-teacher-master-python-final.xml",
+      "sha256": "8ec3d1e579ee4c4db4155c0550fe77107437ff29d02ad4d2a7fb4e2f248454a3"
+    }
+  ],
+  "source_hashes": {
+    "src/cli/tools/excel/workbook_normalization/_models.py": "435d6822ff0952a789f2619fbb83fe4b9e41ce06043992b32151bf7b5088c434",
+    "src/cli/tools/excel/workbook_normalization/_config.py": "9469448c39032edd589324117223b8b9b43b352556549fccceaf36b940deebeb",
+    "src/cli/tools/excel/workbook_normalization/_normalization.py": "9efd34d8c8b517be03b94866c32e2438aec002510e2365dd707b826596801da2",
+    "src/cli/tools/excel/workbook_normalization/_artifacts.py": "bb2c63d15ad95bdd3cd2c0065d7f0b1b3ef2f7166aafe5d6a8822534d0c60a28",
+    "src/cli/tools/excel/workbook_normalization/orchestrator.py": "9b79c98950e3de543dad12bebbe11f6730dcf6439c2c2ef656cf7409ae754c82",
+    "src/cli/tools/acceptance/verify_teacher_unqualified_acad_director_mssql_acceptance.py": "20457c376b7a63e40f27b12c347e599adb0674486fd30499acad2b470835be21",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "5e81746ec99fadbff764c435777911d9eb89874584f2eccebac85141a8c16681"
+  },
+  "limits": [
+    "34 SQL integration cases skipped because their dedicated fixtures were not configured",
+    "No production import, schema migration, data repair or publication performed",
+    "Per-report isolated SQL acceptance was not replayed during this branch merge",
+    "Teacher21 interim TRX files shared a filename and were overwritten; complete console counts retained, final full-suite TRX files have distinct names"
+  ]
+}

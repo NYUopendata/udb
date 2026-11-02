@@ -1,0 +1,248 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "worktree": "/home/cys/core/projects/udb-school",
+  "branch": "refactor/school",
+  "checklistVersion": "1.39.0",
+  "total": 18,
+  "sharedPythonJSON": 18,
+  "fixedCLI": 18,
+  "approvedOriginalProfilesOfflineAcceptance": 18,
+  "migrationDone": 17,
+  "formalCompatibilityPending": [
+    "school_3"
+  ],
+  "pendingIssue": 327,
+  "productionConnection": false,
+  "productionWrite": false,
+  "push": false,
+  "scope": "Approved source profiles only. Offline evidence does not prove formal schema/reference/deployment. Approved aggregation/exclusions/storage projections retain explicit reasons.",
+  "rows": [
+    {
+      "report": "school_1_1",
+      "preprocessing": "PASS_APPROVED_PROFILES",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "28a9869690039b02566b3d456dff3712ef1eb8f1",
+      "evidence": "school1-1-normalization/acceptance-summary.json"
+    },
+    {
+      "report": "school_1_2",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "4ab221a4bd1394e6bc4fc258d9304fd562add61c",
+      "evidence": "moe-tuition-fee-standard/shared-unpivot/README.md"
+    },
+    {
+      "report": "school_2",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "ac0a9cdf137ac886920ac47ef246c91dd24781ee",
+      "evidence": "compulsory-course-credits/physical-projection/README.md"
+    },
+    {
+      "report": "school_3",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS_OFFLINE_ONLY_FORMAL_PENDING",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_PENDING"
+      ],
+      "submissionCommit": "d6b92af8d69419822c93d7f7dbee133dbf739f2b",
+      "evidence": "graduate-credit-structure/physical-projection/README.md"
+    },
+    {
+      "report": "school_4",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "db810fe947a4a565840f81710729da6080231340",
+      "evidence": "moe-lecture-info/physical-projection/README.md"
+    },
+    {
+      "report": "school_5",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "03a7c8f8fe87ed63ba98548c7956909c247742cd",
+      "evidence": "stat-university-libeary/physical-projection/README.md"
+    },
+    {
+      "report": "school_6",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "d63f955294ca2cfa21e07a91edb2c05569f4ddc2",
+      "evidence": "stat-university-libeary-avg-fee/physical-projection/README.md"
+    },
+    {
+      "report": "school_7",
+      "preprocessing": "PASS",
+      "fixedCLI": "PASS",
+      "originalExcelAcceptance": "PASS",
+      "migrationStatus": [
+        "DISCOVERED",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "ab8c68ec77523421d0d271873c001a5cd897600e",
+      "evidence": "stat-university-area-of-land/physical-projection/README.md"
+    },
+    {
+      "report": "school_8",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED_20_COLUMNS_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "b2c1695ff136f4328bd187f49bdec021258d8753",
+      "evidence": "stat-accommodation-status/school8-normalization/completion-receipt.json"
+    },
+    {
+      "report": "school_9",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED_20_COLUMNS_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "938b721017f86462a306a480b1baff53aea4b13f",
+      "evidence": "stat-accommodation-status/school9-normalization/completion-receipt.json"
+    },
+    {
+      "report": "school_10",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED14_REQUIRED_PROFILE_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL_UNIQUE_REJECT",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "94815ef544a5d51d880d946a3fb10b5da616e80e",
+      "evidence": "sird-assistances-for-student/school10-normalization/completion-receipt.json"
+    },
+    {
+      "report": "school_11",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED14_REQUIRED_PROFILE_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL_UNIQUE_REJECT",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "a32c46fe35c1699d58560752e47ee3cee25cb32b",
+      "evidence": "sird-assistances-for-student/school11-normalization/completion-receipt.json"
+    },
+    {
+      "report": "school_12",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED12_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "b4eeb8d126cb63fbc2858f1bd892fd96b7c7dd2d",
+      "evidence": "tuition-and-miscellaneous-fees-exemption/physical-projection/completion-receipt.json"
+    },
+    {
+      "report": "school_13",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED13_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "4120740bff7034928efea86b3b6b81d05e3eac0b",
+      "evidence": "sird-director-and-supervisor-list/physical-projection/completion-receipt.json"
+    },
+    {
+      "report": "school_14",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED10_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL_HTTP_REPORT",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "f8e62362dbbc3ba0f2872d189134f1b7d96a878a",
+      "evidence": "sird-opendata-website-list/physical-projection/completion-receipt.json"
+    },
+    {
+      "report": "school_15",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED17_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL_APPROVED_CP950_PROJECTION",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "65b1b842f27ef6ac1c1575a776d91c17b48d9115",
+      "evidence": "foreign-language-teacher-and-student/physical-projection/completion-receipt.json"
+    },
+    {
+      "report": "school_16",
+      "preprocessing": "PASS_SHARED_JSON_PROVENANCE",
+      "fixedCLI": "PASS_FIXED6_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_SQL_IDENTITY_NO_SEQUENCE",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "930730831dc62e4b63b9008d03036fdbe7d4ebef",
+      "evidence": "member-of-the-board-relatives-by-blood/physical-projection/completion-receipt.json"
+    },
+    {
+      "report": "school_17",
+      "preprocessing": "PASS_SHARED_JSON_COMPLETE_SOURCE_LEDGER",
+      "fixedCLI": "PASS_FIXED9_REQUIRED_MANIFEST",
+      "originalExcelAcceptance": "PASS_ORIGINAL_EXCEL_JSON_TWO_TABLE_SQL",
+      "migrationStatus": [
+        "DISCOVERED",
+        "CLI_DONE",
+        "MIGRATION_DONE"
+      ],
+      "submissionCommit": "6a293d6f7d2e7c2b59e6c5be3b1aee2e25d967f7",
+      "evidence": "teacher-teaching-ratio/normalization/completion-receipt.json"
+    }
+  ]
+}

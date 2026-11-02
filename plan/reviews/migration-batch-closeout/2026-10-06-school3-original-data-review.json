@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "expectedAuthority": "Original Excel openpyxl plus declared limited G15 display semantics; preread snapshot unchanged; no normalizer or writer oracle imports",
+  "profiles": [
+    {
+      "sourceSha256": "a0dddae33d7a7eb5db2946264afd42249546c981e1dd577d26c148577fb4b447",
+      "sourceRows": 5713,
+      "targetRows": 57130,
+      "areaBudget": 5713,
+      "all16BusinessFieldsAndOrderEqual": true,
+      "areaGroupingAndAllocationEqual": true,
+      "excludedOriginalRows": []
+    },
+    {
+      "sourceSha256": "39723f83ee88e2acb9dfbc8a8b9e229d10ebbb9d5aa1f984b7cac34202e0be0a",
+      "sourceRows": 3104,
+      "targetRows": 31010,
+      "areaBudget": 3104,
+      "all16BusinessFieldsAndOrderEqual": true,
+      "areaGroupingAndAllocationEqual": true,
+      "excludedOriginalRows": [
+        {
+          "sourceRow": 520,
+          "areaOrdinal": 518,
+          "reason": "name contains 中心",
+          "original": {
+            "學年度": "114",
+            "學期": 1,
+            "學校代碼": "0042",
+            "學校名稱": "國立澎湖科技大學",
+            "學院名稱": "博雅教育學院",
+            "學系代碼(新制統計處代碼)": "99999Z01",
+            "學系名稱": "基礎能力教學中心",
+            "學制名稱": "四技進修部",
+            "畢業專業學分數必修": "0.0",
+            "畢業專業學分數選修": "0.0",
+            "畢業通識/共同學分數必修": "6.0",
+            "畢業通識/共同學分數選修": "0.0",
+            "畢業實習學分數校內必修": "0.0",
+            "畢業實習學分數校內選修": "0.0",
+            "畢業實習學分數校外必修": "0.0",
+            "畢業實習學分數校外選修": "0.0",
+            "其他畢業學分數": "0.0",
+            "畢業總學分數": "6.0"
+          }
+        },
+        {
+          "sourceRow": 521,
+          "areaOrdinal": 519,
+          "reason": "name contains 中心",
+          "original": {
+            "學年度": "114",
+            "學期": 1,
+            "學校代碼": "0042",
+            "學校名稱": "國立澎湖科技大學",
+            "學院名稱": "博雅教育學院",
+            "學系代碼(新制統計處代碼)": "99999Z01",
+            "學系名稱": "通識教育中心",
+            "學制名稱": "四技進修部",
+            "畢業專業學分數必修": "0.0",
+            "畢業專業學分數選修": "0.0",
+            "畢業通識/共同學分數必修": "14.0",
+            "畢業通識/共同學分數選修": "0.0",
+            "畢業實習學分數校內必修": "0.0",
+            "畢業實習學分數校內選修": "0.0",
+            "畢業實習學分數校外必修": "0.0",
+            "畢業實習學分數校外選修": "0.0",
+            "其他畢業學分數": "0.0",
+            "畢業總學分數": "14.0"
+          }
+        },
+        {
+          "sourceRow": 1117,
+          "areaOrdinal": 1115,
+          "reason": "name contains 中心",
+          "original": {
+            "學年度": "114",
+            "學期": 1,
+            "學校代碼": "1018",
+            "學校名稱": "朝陽科技大學",
+            "學院名稱": "師資培育中心",
+            "學系代碼(新制統計處代碼)": "99999Z05",
+            "學系名稱": "師資培育中心",
+            "學制名稱": "二技(日)",
+            "畢業專業學分數必修": "14.0",
+            "畢業專業學分數選修": "4.0",
+            "畢業通識/共同學分數必修": "0.0",
+            "畢業通識/共同學分數選修": "0.0",
+            "畢業實習學分數校內必修": "8.0",
+            "畢業實習學分數校內選修": "0.0",
+            "畢業實習學分數校外必修": "0.0",
+            "畢業實習學分數校外選修": "0.0",
+            "其他畢業學分數": "0.0",
+            "畢業總學分數": "26.0"
+          }
+        }
+      ]
+    }
+  ],
+  "initialRows": 264421,
+  "finalRows": 528841,
+  "existingRowsUnchanged": true,
+  "twoFailuresRollback": true,
+  "allArtifactHashesVerified": true,
+  "formalCompatibility": "PENDING_ISSUE_327_YEAR_OVERLAY_ONLY"
+}

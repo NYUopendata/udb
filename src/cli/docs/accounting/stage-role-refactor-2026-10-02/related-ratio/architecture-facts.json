@@ -1,0 +1,205 @@
+{
+  "base": "a01e3800a8057868cd6c34789d9d00c9185ce864",
+  "contract": "2.0.0",
+  "semanticErrors": 0,
+  "bindings": [
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 18
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 19
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioBusinessRulesResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 20
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioBusinessRulesResult",
+      "outputType": "IPWeb.AccountingImport.Cli.Accounting.ShapedRelatedRatioBatch",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 21
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Cli.Accounting.ShapedRelatedRatioBatch",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioWritePlan",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 22
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioCommitResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 23
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition",
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Accounting.RelatedRatioProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioImportOutcome",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 24
+    }
+  ],
+  "executions": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Accounting.ImportRequest)",
+      "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+      "kind": "call",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "line": 30,
+      "deferred": false,
+      "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "stageTraceLabel": null,
+      "definitionArgument": "F:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioSeedPipeline.Definition"
+    }
+  ],
+  "beforeExpansion": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 93,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 94,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 95,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 96,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "afterExpansion": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.RelatedRatioBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 168,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.RelatedRatioBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 169,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.RelatedRatioBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 170,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    },
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioShapeTargetStage.Execute(IPWeb.AccountingImport.Cli.Accounting.RelatedRatioBusinessRulesResult)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 171,
+      "deferred": true,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "businessConstruction": [
+    {
+      "source": "M:IPWeb.AccountingImport.Cli.Accounting.RelatedRatioApplyBusinessRulesStage.Execute(IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioValidatedSourceWorkbook)",
+      "target": "M:IPWeb.AccountingImport.Contracts.Accounting.RelatedRatioBusinessRow.#ctor(System.Int32,System.Int32,System.String,System.String,System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal)",
+      "kind": "construct",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioPipelineStages.cs",
+      "line": 91,
+      "deferred": false,
+      "receiverType": null,
+      "stageTraceLabel": null,
+      "definitionArgument": null
+    }
+  ],
+  "graphHashes": [
+    "98249ccfca313a8358060f43a474aded50c43cc18a5b45049b240e89177a9f04",
+    "51a05e25d64eaceed758f6186fd9815374c69ce8533c0191ea347c0b8c872b3b"
+  ],
+  "limits": [
+    "Semantic call graph is not execution evidence.",
+    "Deferred Shape lambda is materialized by ToArray; tests/replay must verify cardinality.",
+    "SQL projection is materialized by DataTable.Create before BulkInsert.",
+    "Independent review and data acceptance remain separate gates."
+  ]
+}

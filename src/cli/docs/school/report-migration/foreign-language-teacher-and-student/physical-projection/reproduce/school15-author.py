@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,copy,hashlib
+r=Path.cwd();p=r/'src/cli/config/school-normalization.headers.json';j=json.loads(p.read_text());base=copy.deepcopy(next(m for m in j['mappings'] if m['id']=='school-sird-opendata-website-list-hedb-114'));fields=['學年度','學校代碼','學校名稱','新制學系代碼','學系名稱','學制代碼','學制名稱','授課語言','本國學生男','本國學生女','境外學生男','境外學生女','專任師資','兼任師資'];headers=['原始列號','原始列序']+fields+['存在欄位順序'];facts=json.loads((r/'src/cli/docs/school/report-migration/foreign-language-teacher-and-student/source-facts-2026-10-06.json').read_text())
+for item in facts['inventory']:
+ if not item['selected']:continue
+ sector='hedb' if '高教' in item['path'] else 'tvedb';m=copy.deepcopy(base);m['id']='school-foreign-language-teacher-and-student-'+sector+'-113';m['fileNamePattern']='.*'+Path(item['path']).name.replace('.','\\.')+'$';m['sourceHeaders']=[item['headers']];m['headers']=headers;m['target']={'titleZh':'校15開設全外語授課統計-'+sector,'legacyForm':'FrmForeignLanguageTeacherAndStudent.cs','table':'SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC','dataSource':sector.upper()};m['output']['reportName']='校15-'+sector;pol=m['physicalProjection'];pol['columns']=[{'sourceColumn':i+1,'targetHeader':h}for i,h in enumerate(item['headers']) if h in fields];pol['constantColumns']=[];pol['absentColumns']=[h for h in fields if h not in item['headers']];pol['numericFormats']={'0':'finite-int32-integer'}if sector=='hedb' else {};j['mappings'].append(m)
+p.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n')
+p=r/'src/cli/docs/contracts/school-foreign-language-teacher-and-student.contract.yaml';s=p.read_text().replace('version: 0.1.0','version: 0.2.0').replace('status: approved_gate_a_for_expected_lock','status: shared_normalization_approved_for_red');print(s[:1800]);p.write_text(s)
+d=r/'src/cli/docs/school/report-migration/foreign-language-teacher-and-student/physical-projection';d.mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "reader": "root independent openpyxl mapping; no shared oracle imports",
+  "profiles": {
+    "hedb": {
+      "source": 74,
+      "target": 222,
+      "yearCategory": {
+        "114/COURSE": 74,
+        "114/PURCHASE": 74,
+        "114/IR": 74
+      }
+    },
+    "tvedb": {
+      "source": 73,
+      "target": 219,
+      "yearCategory": {
+        "114/COURSE": 73,
+        "114/PURCHASE": 73,
+        "114/IR": 73
+      }
+    }
+  },
+  "sourceByteCopy": "PASS",
+  "json12Fields": "PASS",
+  "sql13Fields": "PASS",
+  "batches": [
+    {
+      "label": "round1-hedb",
+      "rows": 222
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 219
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 222
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 219
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 222
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 219
+    }
+  ],
+  "rollbackSnapshots": "PASS",
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": "PASS",
+  "deferredNetworkDiagnostic": "PASS",
+  "sentinelUnchanged": true,
+  "finalRows": 1324,
+  "finalSequence": 1324,
+  "scope": "114 third-delivery two six-column profiles; nonidentity offline overlay; network checking and problem reports deferred"
+}

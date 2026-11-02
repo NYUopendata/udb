@@ -1,0 +1,81 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14374",
+  "database": "IPWEB_SCHOOL89_20261006",
+  "containerId": "1613916c95d18ccd265d5a8e34137e0e1216f16667f857ef61c7b5a8ac5e47fd",
+  "initialRows": 1317,
+  "initialSequence": 1317,
+  "finalRows": 1815,
+  "finalSequence": 1815,
+  "replays": [
+    {
+      "label": "round1",
+      "rows": 166,
+      "sequenceBefore": 1317,
+      "sequenceAfter": 1483,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 317453.0,
+        "ownersResidenceMale": 117899.0,
+        "ownersResidenceFemale": 142325.0,
+        "rentResidenceMale": 6097.0,
+        "rentResidenceFemale": 7564.0,
+        "outsideResidenceMale": 119875.0,
+        "outsideResidenceFemale": 107558.0,
+        "residencePercent": 11417.16
+      },
+      "countyGradeBuckets": 22
+    },
+    {
+      "label": "round2",
+      "rows": 166,
+      "sequenceBefore": 1483,
+      "sequenceAfter": 1649,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 317453.0,
+        "ownersResidenceMale": 117899.0,
+        "ownersResidenceFemale": 142325.0,
+        "rentResidenceMale": 6097.0,
+        "rentResidenceFemale": 7564.0,
+        "outsideResidenceMale": 119875.0,
+        "outsideResidenceFemale": 107558.0,
+        "residencePercent": 11417.16
+      },
+      "countyGradeBuckets": 22
+    },
+    {
+      "label": "profile0-retry",
+      "rows": 166,
+      "sequenceBefore": 1649,
+      "sequenceAfter": 1815,
+      "all21Columns": true,
+      "existingUnchanged": true,
+      "numericSums": {
+        "numberOfApplicants": 317453.0,
+        "ownersResidenceMale": 117899.0,
+        "ownersResidenceFemale": 142325.0,
+        "rentResidenceMale": 6097.0,
+        "rentResidenceFemale": 7564.0,
+        "outsideResidenceMale": 119875.0,
+        "outsideResidenceFemale": 107558.0,
+        "residencePercent": 11417.16
+      },
+      "countyGradeBuckets": 22
+    }
+  ],
+  "rollbacks": [
+    {
+      "scope": "profile0",
+      "rowsAndSequenceUnchanged": true,
+      "retry": true
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReferences": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "nonidentity": "OFFLINE_OVERLAY"
+}

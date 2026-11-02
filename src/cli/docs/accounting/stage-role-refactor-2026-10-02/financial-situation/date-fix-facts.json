@@ -1,0 +1,845 @@
+{
+  "base": "3369b247e",
+  "scope": "date_projection_only",
+  "fullSopSignoff": false,
+  "remaining": [
+    "schema_enforcement",
+    "MT01"
+  ],
+  "replay": {
+    "phase": "date-fix",
+    "database": "IPWEB_ACCOUNTING_SH01_FINANCIAL_SITUATION",
+    "sourceTier": "A",
+    "runs": [
+      {
+        "configId": "accounting-public-financial-situation-113",
+        "sourceRows": 8,
+        "expandedRows": 22,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "ab95bad178870c3bca41449c1d60363b39706a29c2cc1501a27c3366e1f643b9",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 22,
+        "secondLog": 22,
+        "sequence": 22,
+        "sums": {
+          "RPT_SEQ": 231,
+          "YEAR": 2486,
+          "COUNT": 65
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "secondIssues": [],
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "82219787e91c1c1644a0dbf911716c56bcf04ae81dda15d09a390fb7ae3a8a80",
+          "19e26ca39247e8190b0e052686f9eaa224dee63126deb50540d98758f47e369d"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 22
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 22,
+              "outputCount": 22
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 22,
+              "outputCount": 22
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/date-fix-accounting-public-financial-situation-113-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 22,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 22,
+            "committedRowCount": 22,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 0,
+            "updatedRowCount": 22
+          }
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-public-financial-situation-114",
+        "sourceRows": 8,
+        "expandedRows": 21,
+        "sourceSha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+        "normalizedSha256": "d04850afab1bfd9314f45afe5c6e58608475aa96bc04ef7ce09802e7d5136627",
+        "sourceCodes": 8,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 21,
+        "secondLog": 21,
+        "sequence": 21,
+        "sums": {
+          "RPT_SEQ": 210,
+          "YEAR": 2394,
+          "COUNT": 61
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "secondIssues": [],
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "e3bf5f3d000607232198fb161e63de1b3a8946dd047bda3878a6ad96cb6f32db",
+          "f206097856d2657c77a5e8de84eebd325caf787960e21cbed62f9430e2cb7299"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 8
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 8,
+              "outputCount": 8
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 8,
+              "outputCount": 21
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 21,
+              "outputCount": 21
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 21,
+              "outputCount": 21
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/date-fix-accounting-public-financial-situation-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 21,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 21,
+            "committedRowCount": 21,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 0,
+            "updatedRowCount": 21
+          }
+        ],
+        "jsonArtifactUnchanged": true
+      },
+      {
+        "configId": "accounting-private-cpa-audit-114",
+        "sourceRows": 36,
+        "expandedRows": 100,
+        "sourceSha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+        "normalizedSha256": "d2e858f74476ac002e356d593a37059851dbb0b137811bb57b0e37f3c34b3682",
+        "sourceCodes": 36,
+        "missingReference": [],
+        "excludedCurrent": [],
+        "firstMain": 100,
+        "secondLog": 100,
+        "sequence": 100,
+        "sums": {
+          "RPT_SEQ": 4950,
+          "YEAR": 11400,
+          "COUNT": 191
+        },
+        "orderedValues": true,
+        "logAllColumns": true,
+        "secondSuccess": true,
+        "secondIssues": [],
+        "rollbackStateUnchanged": false,
+        "stateHashes": [
+          "4cda10c3f6bf3901020da441a36f9e254adf9bb26dd3a1c2ac89dc5dd4053a2a",
+          "ff827248eeb02a3732a09251a7b52794c0329e721df9ed4b9c7ec5186c63d4b2"
+        ],
+        "traces": [
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ],
+          [
+            {
+              "stage": "ReadSource",
+              "inputCount": 1,
+              "outputCount": 36
+            },
+            {
+              "stage": "Validate",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ApplyBusinessRules",
+              "inputCount": 36,
+              "outputCount": 36
+            },
+            {
+              "stage": "ShapeTarget",
+              "inputCount": 36,
+              "outputCount": 100
+            },
+            {
+              "stage": "PrepareWrite",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "Commit",
+              "inputCount": 100,
+              "outputCount": 100
+            },
+            {
+              "stage": "ProjectResult",
+              "inputCount": 100,
+              "outputCount": 100
+            }
+          ]
+        ],
+        "summaries": [
+          {
+            "provider": "json",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "artifactPath": "/home/cys/core/projects/udb/src/cli/.local/accounting-sh01-financial-situation/date-fix-accounting-private-cpa-audit-114-artifact.json",
+            "hasDatabaseSideEffects": false,
+            "insertedRowCount": 0,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 100,
+            "updatedRowCount": 0
+          },
+          {
+            "provider": "mssql",
+            "tableName": "ACCOUNTING_FINANCIAL_SITUATION",
+            "preparedRowCount": 100,
+            "committedRowCount": 100,
+            "hasDatabaseSideEffects": true,
+            "insertedRowCount": 0,
+            "updatedRowCount": 100
+          }
+        ],
+        "jsonArtifactUnchanged": true
+      }
+    ],
+    "schema": {
+      "ACCOUNTING_FINANCIAL_SITUATION": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      },
+      "ACCOUNTING_FINANCIAL_SITUATION_LOG": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FINANCIAL_SITUATION_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "YEAR",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "AUDIT_RANGE",
+            "type": "varchar",
+            "max_length": 20,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "SITUATION",
+            "type": "varchar",
+            "max_length": 40,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "FACTOR",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COUNT",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "RESULT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "COMMENT",
+            "type": "varchar",
+            "max_length": 400,
+            "is_nullable": true,
+            "is_identity": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "ACTIVE",
+            "type": "varchar",
+            "max_length": 1,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "type": "varchar",
+            "max_length": 12,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "type": "int",
+            "max_length": 4,
+            "is_nullable": false,
+            "is_identity": false
+          },
+          {
+            "name": "LOG_DATE",
+            "type": "varchar",
+            "max_length": 19,
+            "is_nullable": false,
+            "is_identity": false
+          }
+        ],
+        "documentedErdMatch": true
+      }
+    },
+    "roleParitySuccess": true,
+    "fullAcceptanceSuccess": true
+  },
+  "tests": [
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/date-fix-trx/_cys-dell_2026-10-02_20_14_49.trx",
+      "sha256": "ff799e0a73f17f00ec6ec4649318be26afb9ddcd0c42a340313aa853d0c46f91",
+      "passed": 62,
+      "failed": 0,
+      "skipped": 9,
+      "dateTest": [
+        {
+          "name": "IPWeb.AccountingImport.IntegrationTests.FinancialSituationDateSqlTests.Existing_audit_date_is_returned_verbatim",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/date-fix-trx/_cys-dell_2026-10-02_20_14_52.trx",
+      "sha256": "9aa9adb941afafbcd116b0a270408868a0b02539921578b5f16f0e107ddd2375",
+      "passed": 108,
+      "failed": 0,
+      "skipped": 0,
+      "dateTest": []
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/date-fix-trx/_cys-dell_2026-10-02_20_14_53.trx",
+      "sha256": "9477ff6dfef67560e700e93236de685ac3e9e924620b6500ab5d72ef3fa7a9d4",
+      "passed": 213,
+      "failed": 0,
+      "skipped": 0,
+      "dateTest": []
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/date-fix-trx/_cys-dell_2026-10-02_20_14_53[1].trx",
+      "sha256": "af7b8edfa36e8e3b4e0cae5343a3184492e11d7b80ae152cc03a45be296c59fa",
+      "passed": 1322,
+      "failed": 0,
+      "skipped": 0,
+      "dateTest": []
+    },
+    {
+      "file": "src/cli/.local/accounting-sh01-financial-situation/date-fix-trx/_cys-dell_2026-10-02_20_14_54.trx",
+      "sha256": "28f800c6eb774840ec74dd64d185b5f93caf9f6c23991ac92dd7022590adb63d",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "dateTest": []
+    }
+  ],
+  "pythonPassed": 245,
+  "architecture": {
+    "errors": 0,
+    "callsIdentical": true,
+    "bindingsIdentical": true,
+    "graphHashes": [
+      "f4d9061991f7b248eeb18fa8bfdffbaf240aef8d58211cbbdf91f1146bcb867f",
+      "f4d9061991f7b248eeb18fa8bfdffbaf240aef8d58211cbbdf91f1146bcb867f"
+    ]
+  }
+}

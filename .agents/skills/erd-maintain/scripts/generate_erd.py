@@ -9,6 +9,7 @@
 import argparse
 import json
 import os
+import re
 from datetime import datetime
 
 from jinja2 import Environment, FileSystemLoader
@@ -105,6 +106,26 @@ def sanitize_mermaid_identifier(name: str) -> str:
     return sanitized
 
 
+def identity_clause(col: dict) -> str:
+    """Fail closed on old/incomplete metadata instead of losing DB ownership."""
+    identity = col.get("is_identity")
+    if type(identity) is not bool:
+        raise ValueError(f"Unknown identity metadata; recapture column {col['name']}")
+    if not identity:
+        return ""
+    values = []
+    for field in ("identity_seed", "identity_increment"):
+        value = col.get(field)
+        if isinstance(value, bool) or not re.fullmatch(r"-?[0-9]+", str(value)):
+            raise ValueError(f"Invalid {field} for column {col['name']}")
+        values.append(int(value))
+    replication = col.get("identity_not_for_replication")
+    if values[1] == 0 or col["nullable"] or type(replication) is not bool:
+        raise ValueError(f"Invalid identity metadata for column {col['name']}")
+    clause = f"IDENTITY({values[0]}, {values[1]})"
+    return clause + (" NOT FOR REPLICATION" if replication else "")
+
+
 # ---------------------------------------------------------------------------
 # 產生器：單表 Schema
 # ---------------------------------------------------------------------------
@@ -142,6 +163,10 @@ def _render_schema_file(
         })
 
         parts = [f"    [{col['name']}]", s_type]
+        if info.get("type", "BASE TABLE") != "VIEW":
+            identity = identity_clause(col)
+            if identity:
+                parts.append(identity)
         if not nullable:
             parts.append("NOT NULL")
         sql_col_defs.append(" ".join(parts))

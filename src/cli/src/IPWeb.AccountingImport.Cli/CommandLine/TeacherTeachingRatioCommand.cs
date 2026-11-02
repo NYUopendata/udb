@@ -23,7 +23,7 @@ public static class TeacherTeachingRatioCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import teacher-teaching-ratio import --file <xlsx> [--sheet 校17] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import teacher-teaching-ratio import --file <xlsx> [--sheet 校17] [--manifest <source-manifest.json>] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -75,7 +75,8 @@ public static class TeacherTeachingRatioCommand
             DryRun: target == TeacherTeachingRatioPersistenceTarget.Json,
             OutputFormat: "json",
             Target: target,
-            OutputPath: values.GetValueOrDefault("--output"));
+            OutputPath: values.GetValueOrDefault("--output"),
+            SourceManifestPath: values.GetValueOrDefault("--manifest"));
 
         if (!TryCreateReferenceResolvers(
                 values.GetValueOrDefault("--university-lookup", "legacy"),

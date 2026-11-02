@@ -1,0 +1,51 @@
+{
+  "success": true,
+  "independentOracle": "original XLSX; no worker projector imported",
+  "profiles": [
+    {
+      "profile": "higher-a",
+      "rawRows": 67,
+      "filteredA": 0,
+      "rows": 134,
+      "allJsonFields": true,
+      "all16SqlColumns": true,
+      "sourceShaUnchanged": true
+    },
+    {
+      "profile": "higher-non-a",
+      "rawRows": 374,
+      "filteredA": 0,
+      "rows": 748,
+      "allJsonFields": true,
+      "all16SqlColumns": true,
+      "sourceShaUnchanged": true
+    },
+    {
+      "profile": "technical-a",
+      "rawRows": 73,
+      "filteredA": 0,
+      "rows": 146,
+      "allJsonFields": true,
+      "all16SqlColumns": true,
+      "sourceShaUnchanged": true
+    },
+    {
+      "profile": "technical-non-a",
+      "rawRows": 7329,
+      "filteredA": 1876,
+      "rows": 672,
+      "allJsonFields": true,
+      "all16SqlColumns": true,
+      "sourceShaUnchanged": true
+    }
+  ],
+  "totalSourceRows": 1700,
+  "finalRows": 1701,
+  "finalSequence": 1701,
+  "finalIdentity": 4259,
+  "schemaMatchesFormalReadOnlySnapshot": true,
+  "refsUnchanged": true,
+  "duplicatesAndMixedRejectAtomically": true,
+  "identityGapsPreserved": true,
+  "connectionPinsAllLoopback": true
+}

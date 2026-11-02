@@ -1,0 +1,100 @@
+schema: ipweb.contract.v1
+id: school.graduate_credit_structure.import
+metadata: {version: 0.4.0, status: approved_offline_acceptance_formal_import_retained}
+source:
+  facts_ref: ../school/report-migration/graduate-credit-structure/source-facts.json
+  profiles: [114_HEDB_flat_11410_third, 114_TVEDB_flat_11410_third]
+  worksheet: mapping_sourceSheet_outputSheet_bound_explicit_override_must_match
+  normalization: shared_JSON_physicalProjection_source_config_mapping_output_SHA256_no_symlinks
+  shape: fixed_21_text_columns_contiguous_normalized_rows_no_formula_merge
+  presence: preserve_physical_cells_explicit_blank_absent_distinction
+  numeric_display: Python_JSON_opt_in_binary64_G15_invariant_finite_abs_lt_100000000_decimal_scale_lte_2_only_numeric_cells_format_0_49
+  numeric_scope: selected_profiles_NPOI_2_7_zh_TW_verified_decimal_equivalence_not_general_formatter_support
+  text_credits: preserve_original_text_decimal_parse_without_G15_or_rounding
+pipeline:
+  executor: existing_TrackedPipelineExecutor
+  stages:
+    ReadSource: verify_fixed_format_provenance_inventory_ordinal_extent_then_materialize_university_system_lookup_and_per_credit_cell_clock
+    Validate: fixed_semantic_fields_no_empty_valid_batch_name_Total_presence_checked_in_Rules
+    ApplyBusinessRules: legacy_trim_decimal_mapping_name_filter_defaults_no_dedup
+    ShapeTarget: flatten_each_present_credit_in_physical_order_keep_source_ordinal_no_IO
+    PrepareWrite: pure_plan_rows_target_defaults_placeholder_keys_and_area_ordinals
+    Commit: persistence_port_JSON_or_atomic_SQL_two_sequence_allocations_and_bulk
+    ProjectResult: source_and_prepared_counts_issues_traces
+behavior:
+  authority: FrmSirdGraduateCreditStructure_Processor_delegates_NoCenterSpecification_implementation_over_comment
+  row_end: Python_first_physical_all_blank_row_stops_output_report_stop_and_remaining_physical_rows
+  cell_end: Python_declared_blank_tail_policy_reports_all_omitted_cells
+  year: trimmed_string_not_integer_no_semester_mapping_no_report_master_lookup
+  school: trim_PadLeft_4_zero_shared_university_v3_missing_empty
+  system: semantic_presence_order_name_code_last_wins_SYS_SYSTEM_DET_first_match_no_active_filter_missing_empty
+  fields:
+    學院名稱: COLLAGE_NAME
+    學系代碼(舊制統計處): DEPARTMENT_ID
+    學系代碼(新制統計處代碼): ISCED_ID
+    學系名稱: DEPARTMENT_NAME
+  department_id_missing_or_empty: dash
+  other_text_absent: null_no_school2_dash_defaults
+  credits_mapping_ref: ../school/report-migration/graduate-credit-structure/source-facts.json#/credit_mapping
+  credits: present_cell_decimal_NumberStyles_Number_zh_TW_no_CLI_rounding_SQL_numeric_10_2_conversion
+  credit_absent: no_subject_row
+  explicit_blank_credit: parsing_failure
+  missing_total_or_department_name: structured_failure_before_commit
+  filter: exclude_name_contains_中心_OR_name_contains_不分_AND_Total_equals_zero
+  ordinary_total_zero: retain
+  duplicates: diagnostics_in_legacy_only_retain_all
+  unicode: legacy_Trim_only_preserve_internal_NBSP_and_compatibility_characters
+  data_source: original_path_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_no_MOE
+  repeat: append_no_update_no_dedup
+persistence:
+  table: SIRD_GRADUATE_CREDIT_STRUCTURE
+  schema_authority: formal_RPT_MST_KEY_NVARCHAR_12_NOT_NULL_and_RPT_SEQ_IDENTITY_1_1_confirmed_by_read_only_audit_2026_10_06
+  source_year_mapping: trimmed_source_YEAR_value_direct_to_RPT_MST_KEY_no_SYS_RPT_MST_lookup
+  acceptance_shape: RPT_MST_KEY_NVARCHAR_12_and_IDENTITY_1_1_with_synthetic_references_no_formal_connection
+  columns: [RPT_SEQ, CREDIT_STRUCTURE_KEY, CREDIT_STRUCTURE_SERIAL_KEY, RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, COLLAGE_NAME, ISCED_ID, DEPARTMENT_ID, DEPARTMENT_NAME, SYSTEM_ID, CLASS, SUBJECT_TYPE, CREDITS, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, AREA_ID]
+  nullable: [COLLAGE_NAME, ISCED_ID]
+  sequence: SEQ_RPT_first_allocate_worksheet_LastRowNum_for_AREA_then_allocate_actual_emitted_credit_rows_for_KEYS_atomic_transaction
+  area_ordinal: ordinal_of_enumerated_nonheader_row_before_filter_including_filtered_rows_not_physical_row_number
+  area_format: IPEntities_GetHexKey_uppercase_hex_left_zero_padding_12_no_brackets
+  area_membership: all_credits_from_same_source_row_share_AREA_ID_distinct_source_rows_never_merge
+  unused_area_keys: retained_when_filtered_or_rows_after_first_blank_still_in_LastRowNum_budget
+  defaults: {CREDIT_STRUCTURE_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  clock: per_present_credit_cell_ReadSource_local_yyyy/MM/dd_HH:mm:ss
+  json: deterministic_RptSeq_index_empty_business_key_AREA_ID_source_ordinal_metadata_no_DB_write_or_SEQ_allocation
+  guard: exact_20_columns_types_lengths_nullability_numeric_identity_before_sequence
+  rollback: both_SEQ_allocations_and_rows_revert_identity_gaps_allowed
+acceptance:
+  mode: new_isolated_loopback_container_no_formal_connection_no_existing_reset
+  references: synthetic_source_derived_university_and_system_only
+  required: [both_sources_original_JSON_SQL_every_column_and_class_subject_sums,two_rounds_no_reset,each_source_true_bulk_failure_rollback_retry,source_normalized_hashes_unchanged,schema_PK_identity_collation_refs_before_after]
+approved_mapping_change_by_user_2026_10_07:
+  - Map the trimmed source YEAR string unchanged to formal RPT_MST_KEY; do not resolve a SYS_RPT_MST key.
+approved_by_root_for_this_offline_scope:
+  - Use the ERD formal column name and confirmed identity shape in isolated acceptance; references remain synthetic and no formal database is used.
+  - Move both AREA and target-key allocations into same transaction with bulk; legacy AREA allocation happened before parsing and was non-atomic.
+  - Allocate actual emitted target rows rather than accepted_count multiplied by first_row_subject_count; selected sources all10 preserve same allocation.
+  - Explicit zh-TW decimal culture and per-credit ReadSource clock eliminate host ambiguity without selected-source value change.
+  - Shared university v3 unchanged; strict source/header/manifest errors structured and fail closed; missing Total/name or zero surviving subjects reject before allocation.
+  - Numeric cells use the verified limited General/text-format display profile before decimal parsing; text credits retain unrestricted decimal parsing and SQL numeric conversion.
+  - Fixture DB-owned identity replaces legacy local counter; runtime fails before sequence on mismatched schema.
+exclusions: [other_school_reports, source_edits, formal_database_writes, formal_reference_acceptance, deployment]
+delivery:
+  command: graduate-credit-structure_import
+  normalization_tool: src/cli/tools/excel/normalize_excel.py
+  manifest_schema: ipweb.school.normalized-sheet.v1
+
+normalized_contract:
+  mode: physicalProjection
+  config: src/cli/config/school-normalization.headers.json
+  profiles: [school-graduate-credit-structure-hedb, school-graduate-credit-structure-tvedb]
+  headers: [原始列號, 原始列序, 學年度, 學校代碼, 學院名稱, 學系代碼(舊制統計處), 學系代碼(新制統計處代碼), 學系名稱, 學制名稱, 學制代碼, 畢業專業學分數必修, 畢業專業學分數選修, 畢業通識/共同學分數必修, 畢業通識/共同學分數選修, 畢業實習學分數校內必修, 畢業實習學分數校內選修, 畢業實習學分數校外必修, 畢業實習學分數校外選修, 其他畢業學分數, 畢業總學分數, 存在欄位順序]
+  presence: unique_fixed_semantic_header_JSON_array_same_order_as_original_cells_minus_declared_omissions
+  row_inventory: opt_in_physical_rows_including_empty_row_elements_no_matrix_gap_rows_no_dimension_extent
+  row_ordinal: zero_based_nonheader_physical_row_enumeration_reported_in_ledger_and_fixed_column
+  extent: sourcePhysicalRowNumbers_including_header_and_sourceLastRowNumber_max_physical_row_not_dimension
+  area_binding: CLI_AreaAllocationCount_sourceLastRowNumber_minus_1_AreaOrdinal_fixed_original_row_ordinal
+  ledger: full_original_values_types_formats_numeric_display_separate_all_rows_and_cells_have_disjoint_disposition
+  business_exclusions: NoCenter_stays_CLI_original_Excel_oracle_records_full_rows_reasons_and_AREA_gaps
+  validation: fixed_format_and_source_config_mapping_output_hashes_inventory_count_presence_order_before_reference_queries
+  expected: independent_original_Excel_not_normalized_not_mapping_runtime_every_JSON_SQL_field_and_row_disposition
+  formal_status: OFFLINE_ACCEPTANCE_PASS_RPT_MST_KEY_TWO_ROUNDS_ROLLBACK_RETRY_FORMAL_REFERENCE_SYNTHETIC_LEGACY_IMPORT_RETAINED

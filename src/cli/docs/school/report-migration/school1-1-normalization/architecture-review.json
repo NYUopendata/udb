@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "expectedAuthority": "school-fees-charges-standards.contract.yaml pipeline roles; unchanged pre-fill contract",
+  "expected": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesReadSourceStage",
+      "boundary": "Effect"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesValidateStage",
+      "boundary": "Pure"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesApplyBusinessRulesStage",
+      "boundary": "Pure"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesShapeTargetStage",
+      "boundary": "Pure"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesPrepareWriteStage",
+      "boundary": "Pure"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesCommitStage",
+      "boundary": "Effect"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesProjectResultStage",
+      "boundary": "Pure"
+    }
+  ],
+  "observedBindings": [
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 22
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesValidatedSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 23
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesValidatedSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesRuledBatch",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 24
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesRuledBatch",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesBatch",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 25
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesBatch",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesWritePlan",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 26
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesCommitResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 27
+    },
+    {
+      "pipelineType": "IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline",
+      "definitionSource": "F:IPWeb.AccountingImport.Cli.School.SchoolFeesSeedPipeline.Definition",
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SchoolFeesProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SchoolFeesOutcome",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesImporter.cs",
+      "line": 28
+    }
+  ],
+  "counts": {
+    "types": 2108,
+    "methods": 5526,
+    "calls": 20881,
+    "stageBindings": 357,
+    "diagnostics": 0
+  },
+  "projects": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 581,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 52,
+      "compilationErrors": 0
+    }
+  ],
+  "pureDirectIoViolations": [],
+  "hashes": {
+    "src/cli/.local/school11/final-verification-20261006/observed-graph.json": "764be5ee0cecd040cefa9e69ca05fa776058d769971085dacb545636ac846301",
+    "/home/cys/core/projects/udb-school/src/cli/src/IPWeb.AccountingImport.Cli/School/SchoolFeesPipelineStages.cs": "e68dd688d2a1ff511d5149f1af320842159d1f249437189cfc45c3b0190dfdb7"
+  },
+  "limits": [
+    "Roslyn scanner uses legacy StageAttribute name; Effect/Pure annotations checked directly in hashed source.",
+    "Direct I/O call check is not whole-program effect proof; source review and architecture tests complement it."
+  ]
+}

@@ -1,0 +1,832 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.school.normalized-sheet-manifest.schema.json",
+  "title": "school_normalized_sheet_manifest",
+  "x-documentation": {
+    "version": "1.1.0",
+    "status": "implemented",
+    "lastUpdated": "2026-10-06",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-10-03",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      },
+      {
+        "version": "1.1.0",
+        "date": "2026-10-06",
+        "changeId": "mandatory_mapping_provenance",
+        "changeType": "required-properties"
+      }
+    ]
+  },
+  "type": "object",
+  "required": [
+    "schema",
+    "configId",
+    "generatedUtc",
+    "sourcePath",
+    "sourceSha256",
+    "sourceSheet",
+    "sourceHeaderRows",
+    "sourceDataStartRow",
+    "sourceDataEndRow",
+    "sourceDataChecksum",
+    "outputPath",
+    "outputSha256",
+    "outputFileNamePrefix",
+    "outputReportName",
+    "headers",
+    "dataRowCount",
+    "dataChecksum",
+    "expectedDataChecksum",
+    "allowedDataRowTransforms",
+    "appliedDataRowTransforms",
+    "configPath",
+    "configSha256",
+    "configMapping",
+    "outputSheet"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ipweb.school.normalized-sheet.v1"
+    },
+    "configId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedUtc": {
+      "type": "string"
+    },
+    "sourcePath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceSheet": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceHeaderRows": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1
+    },
+    "sourceDataStartRow": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceDataEndRow": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceDataChecksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "outputPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "outputFileNamePrefix": {
+      "type": "string"
+    },
+    "outputReportName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "dataRowCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dataChecksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expectedDataChecksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "allowedDataRowTransforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "appliedDataRowTransforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "configPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "configSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "configMapping": {
+      "type": "object"
+    },
+    "outputSheet": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalizationMode": {
+      "enum": [
+        "unpivot",
+        "physicalProjection"
+      ]
+    },
+    "sourceRowCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceRowLedger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "derivedColumns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "outputRow",
+                "targetHeader",
+                "value",
+                "reason"
+              ],
+              "properties": {
+                "outputRow": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "targetHeader": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "string"
+                },
+                "reason": {
+                  "const": "profile-metadata"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "missingColumns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "targetHeader",
+                "reason"
+              ],
+              "properties": {
+                "targetHeader": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "const": "source-column-absent"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "excludedRows": {
+      "type": "array"
+    },
+    "sourceRowNumbers": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 2
+      }
+    },
+    "sourcePhysicalRowNumbers": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "prefixItems": [
+        {
+          "const": 1
+        }
+      ],
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "sourceLastRowNumber": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "sourceHeaderLedger": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceRow",
+          "sourceValues",
+          "sourceCells"
+        ],
+        "properties": {
+          "sourceRow": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceCells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "coordinate",
+                "column",
+                "rawValue",
+                "value",
+                "physicalBlank",
+                "numberFormatId",
+                "numberFormatCode",
+                "type"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sourceHeaderMergedRanges": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceWorksheetLedger": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "physicalCellCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "physicalRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceRow": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "coordinate": {
+                      "type": "string",
+                      "pattern": "^[A-Z]+[1-9][0-9]*$"
+                    },
+                    "rawValue": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cachedValue": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "formula": {
+                      "type": "string"
+                    },
+                    "formulaPresent": {
+                      "type": "boolean"
+                    },
+                    "formulaAttributes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "styleIndex": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "numberFormatCode": {
+                      "type": "string"
+                    },
+                    "disposition": {
+                      "enum": [
+                        "header",
+                        "retained-output",
+                        "source-column-not-selected",
+                        "outside-source-range",
+                        "selection",
+                        "approved-problem",
+                        "after-data-boundary"
+                      ]
+                    },
+                    "outputColumn": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "numberFormatId": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "coordinate",
+                    "rawValue",
+                    "type",
+                    "cachedValue",
+                    "formula",
+                    "formulaPresent",
+                    "formulaAttributes",
+                    "styleIndex",
+                    "numberFormatCode",
+                    "disposition",
+                    "numberFormatId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "sourceRow",
+              "cells"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dataRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceRow": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "kind": {
+                "enum": [
+                  "retained",
+                  "excluded"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "outputRow": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "sourceRow",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "merges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "physicalCellCount",
+        "physicalRows",
+        "dataRows",
+        "merges"
+      ],
+      "additionalProperties": false
+    },
+    "scopeExcluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sheetName": {
+            "type": "string"
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reason": {
+            "const": "not-selected-worksheet"
+          }
+        },
+        "required": [
+          "sheetName",
+          "sourceSha256",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "projectionVersion": {
+      "const": 1
+    },
+    "formulaChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "coordinate",
+          "formula",
+          "cachedValue",
+          "sourceRow",
+          "sharedFormulaAnchor"
+        ],
+        "properties": {
+          "coordinate": {
+            "type": "string"
+          },
+          "formula": {
+            "type": "string"
+          },
+          "cachedValue": {
+            "type": "string"
+          },
+          "sourceRow": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sharedFormulaAnchor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "normalizationMode"
+        ]
+      },
+      "then": {
+        "required": [
+          "sourceRowCount",
+          "sourceRowLedger"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "normalizationMode"
+        ],
+        "properties": {
+          "normalizationMode": {
+            "const": "unpivot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceRowLedger": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "sourceRow",
+                "idValues",
+                "sourceValues",
+                "sourceCells",
+                "outputs",
+                "omittedCells"
+              ],
+              "properties": {
+                "sourceRow": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "idValues": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "outputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "sourceColumn",
+                      "sourceHeader",
+                      "value"
+                    ]
+                  }
+                },
+                "omittedCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "derivedColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "targetHeader",
+                      "value",
+                      "reason"
+                    ],
+                    "properties": {
+                      "outputRow": {
+                        "type": "integer",
+                        "minimum": 2
+                      },
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "const": "profile-metadata"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "missingColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "targetHeader",
+                      "reason"
+                    ],
+                    "properties": {
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "const": "source-column-absent"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "normalizationMode"
+        ],
+        "properties": {
+          "normalizationMode": {
+            "const": "physicalProjection"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceRowLedger": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "sourceRow",
+                "sourceValues",
+                "sourceCells",
+                "outputs",
+                "omittedCells"
+              ],
+              "properties": {
+                "sourceRow": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "sourceValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "outputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "targetHeader",
+                      "sourceCoordinate",
+                      "value"
+                    ]
+                  }
+                },
+                "omittedCells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "sourceRowOrdinal": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "derivedColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "outputRow",
+                      "targetHeader",
+                      "value",
+                      "reason"
+                    ],
+                    "properties": {
+                      "outputRow": {
+                        "type": "integer",
+                        "minimum": 2
+                      },
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "const": "profile-metadata"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "missingColumns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "targetHeader",
+                      "reason"
+                    ],
+                    "properties": {
+                      "targetHeader": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "const": "source-column-absent"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "required": [
+            "normalizationMode"
+          ],
+          "properties": {
+            "normalizationMode": {
+              "const": "physicalProjection"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "dataRowCount": {
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "sourcePhysicalRowNumbers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sourceRowLedger": {
+            "items": {
+              "required": [
+                "sourceRowOrdinal"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "dependentRequired": {
+    "sourcePhysicalRowNumbers": [
+      "sourceLastRowNumber"
+    ],
+    "sourceLastRowNumber": [
+      "sourcePhysicalRowNumbers"
+    ],
+    "sourceHeaderLedger": [
+      "sourceHeaderMergedRanges"
+    ],
+    "sourceHeaderMergedRanges": [
+      "sourceHeaderLedger"
+    ]
+  }
+}

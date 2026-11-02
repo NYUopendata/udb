@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "reader": "root independent openpyxl explicit field mapping; no worker oracle imports",
+  "profiles": {
+    "hedb": {
+      "source": 268,
+      "rows": 268,
+      "numericSums": {
+        "DOMESTIC_STUDENT_MALE_COUNT": 2452,
+        "DOMESTIC_STUDENT_FEMALE_COUNT": 2624,
+        "FOREIGN_STUDENT_MALE_COUNT": 3268,
+        "FOREIGN_STUDENT_FEMALE_COUNT": 3271,
+        "FULL_TIME_TEACHER": 1110,
+        "PART_TIME_TEACHER": 807
+      }
+    },
+    "tvedb": {
+      "source": 168,
+      "rows": 168,
+      "numericSums": {
+        "DOMESTIC_STUDENT_MALE_COUNT": 842,
+        "DOMESTIC_STUDENT_FEMALE_COUNT": 976,
+        "FOREIGN_STUDENT_MALE_COUNT": 1486,
+        "FOREIGN_STUDENT_FEMALE_COUNT": 1229,
+        "FULL_TIME_TEACHER": 0,
+        "PART_TIME_TEACHER": 0
+      }
+    }
+  },
+  "sourceByteCopy": "PASS",
+  "json18FieldsRawUnicode": "PASS",
+  "sql19FieldsWithApprovedProjection": "PASS",
+  "irreversibleProjections": [
+    {
+      "profile": "hedb",
+      "sourceRow": 139,
+      "source": "理工學院大數據科學國際學士班",
+      "sql": "理工學院大數據科學國際學士班"
+    }
+  ],
+  "teacherDefaults": "TVEDB two missing fields explicitly zero; not source facts",
+  "batches": [
+    {
+      "label": "round1-hedb",
+      "rows": 268
+    },
+    {
+      "label": "round1-tvedb",
+      "rows": 168
+    },
+    {
+      "label": "round2-hedb",
+      "rows": 268
+    },
+    {
+      "label": "round2-tvedb",
+      "rows": 168
+    },
+    {
+      "label": "hedb-retry",
+      "rows": 268
+    },
+    {
+      "label": "tvedb-retry",
+      "rows": 168
+    }
+  ],
+  "rollbackSnapshots": "PASS",
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": "PASS",
+  "sentinelUnchanged": true,
+  "finalRows": 1309,
+  "finalSequence": 1309,
+  "scope": "113 third-delivery two profiles; nonidentity allocatedRptSeq overlay; one explicit CP950 irreversible field; formalFramework not run"
+}

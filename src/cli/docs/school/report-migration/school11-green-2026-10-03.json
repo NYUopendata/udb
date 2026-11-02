@@ -1,0 +1,74 @@
+{
+  "source": "test skill actual runner stdout receipts; no TRX emitted by these invocations",
+  "suites": [
+    {
+      "suite": "unit",
+      "counts": {
+        "failed": 0,
+        "passed": 1247,
+        "skipped": 0,
+        "total": 1247
+      },
+      "receipt": "/tmp/udb-school11-green-unit/events/root/2026-10-03/events.json",
+      "receiptSha256": "e48187d2bedf5cc32f3103da701e1220466a3d9250c1f1c0768f1fcfeba841b5"
+    },
+    {
+      "suite": "functional",
+      "counts": {
+        "failed": 0,
+        "passed": 225,
+        "skipped": 0,
+        "total": 225
+      },
+      "receipt": "/tmp/udb-school11-green-functional/events/root/2026-10-03/events.json",
+      "receiptSha256": "0fab4aa812ab0ab7e3b7d31f848b04a02d8349184975775309fbd81f100e8aa9"
+    },
+    {
+      "suite": "architecture",
+      "counts": {
+        "failed": 0,
+        "passed": 37,
+        "skipped": 0,
+        "total": 37
+      },
+      "receipt": "/tmp/udb-school11-green-architecture/events/root/2026-10-03/events.json",
+      "receiptSha256": "bb9554af76e540d8809e98dd0a3193a093bea0171d17748fafcf66fe7115abd3"
+    },
+    {
+      "suite": "analyzer",
+      "counts": {
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0,
+        "total": 9
+      },
+      "receipt": "/tmp/udb-school11-green-analyzer/events/root/2026-10-03/events.json",
+      "receiptSha256": "9eeba3e1b2cc3e7945b4cd08ffb5a86da3e08d0353db9889d2a994cf1588170d"
+    },
+    {
+      "suite": "integration",
+      "counts": {
+        "failed": 0,
+        "passed": 61,
+        "skipped": 1,
+        "total": 62
+      },
+      "receipt": "/tmp/udb-school11-green-integration/events/root/2026-10-03/events.json",
+      "receiptSha256": "6ca30df334f98cf98f8a450cc0ba9fce6a93cfa3b1a7c024bb4fc040f988d01f"
+    },
+    {
+      "suite": "python-full2",
+      "counts": {
+        "passed": 220
+      },
+      "receipt": "/tmp/udb-school11-green-python-full2/events/root/2026-10-03/events.json",
+      "receiptSha256": "6cad9db3e13aebc9cdf79a50e4e87c02b939cbd837a5bdd6eb1ca643626209e2"
+    }
+  ],
+  "dotnetTotals": {
+    "failed": 0,
+    "passed": 1579,
+    "skipped": 1,
+    "total": 1580
+  }
+}

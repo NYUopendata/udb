@@ -1,9 +1,9 @@
 # Contract Narrative: SCHOOL_TEACHER_TEACHING_RATIO
 
 Document metadata:
-- Version: 1.4.0
+- Version: 1.7.0
 - Status: implemented
-- Last updated: 2026-05-21
+- Last updated: 2026-10-06
 - Contract binding: `../school-teacher-teaching-ratio.contract.yaml`
 - Changelog:
   - 1.4.0 / 2026-05-21: Recorded production connection split for HEIP target/university lookup versus IP period lookup, plus production `rpt_seq` IDENTITY acceptance.
@@ -11,6 +11,10 @@ Document metadata:
   - 1.2.0 / 2026-05-20: Bound the school17 acceptance DB dependency inventory and evidence tier to the shared acceptance DB bootstrap contract.
   - 1.1.0 / 2026-05-20: Synced the machine-readable command options with `--university-lookup` and bound persistence/schema quality guards required by the shared SOP.
   - 1.0.0 / 2026-05-20: Established 校17 CLI import contract from ImportExcel reverse analysis and 156 source-file evidence.
+
+## Version 1.7.0
+
+目前CLI僅接受shared Python projection的固定9欄及必要manifest；原表格式辨識與byte-copy入口屬歷史行為，已由[固定輸入契約](../../school/report-migration/teacher-teaching-ratio/normalization/contract.md)取代。七profile共746原資料列，596保留、150附原列原因排除；原件selected worksheet全13754實體格對帳，其他工作表明列排除範圍。比例2dp與雙表追加/identity業務保持不變。以下舊版本敘述為歷史證據，不作目前原格式入口授權。
 
 ## Version 1.4.0
 
@@ -85,3 +89,8 @@ Bootstrap contract 是 `shared.acceptance_db.bootstrap`。校17的 `SYS_B_UNIVER
 ## Quality Bindings
 
 最小驗證必須包含單列 header 匯入、課程網多列表頭壓平、缺少必要欄位 fail-stop、invalid `--university-lookup` mode fail-stop、dry-run 與 MSSQL target conflict guard、JSON artifact provider、MSSQL DataTable 欄位順序與 ERD DDL 一致性、雙表 commit 成功與 detail bulk insert fail-stop。
+
+
+## Version 1.5.0
+
+四flat各獨立append，optional manifest原path與bytecopy SHA，ApplyEffect只修角色；保current parser/sharedv3/period語意，明列legacy差異、historical_sequence_gap及隔離remediation。原始course-network row81/formula/cache直接驗收deferred，既有能力保留。

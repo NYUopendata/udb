@@ -1,0 +1,26 @@
+[
+  {
+    "path": "src/cli/docs/research/report-migration/research-migration-checklist.yaml",
+    "beforeSha256": "332b62108bcd6dbe4bf05217d93027f386f1763dbef2564722be70ed6a9d93fa",
+    "afterSha256": "52d03e8ce3aab873617d9b8d6455c1f1b22582f42473059b6127c91a5c0b0970",
+    "headScopedSha256": "d30f2be4c4da24af6b0ef9d8759a177b05a711ae528888ef7afbb08e6ae850e9"
+  },
+  {
+    "path": "src/cli/docs/research/report-migration/research-migration-checklist.md",
+    "beforeSha256": "07fa156083fbe5f16520f2a1689f82ce395f7023fc1d91f0fd4462be65ac318c",
+    "afterSha256": "bca2a5ffc1b0a359654999b47a6b219dacb51a49207fac157342463206ba949f",
+    "headScopedSha256": "d7c329a3dfd02e60faedf7a57d8c545bad96941e3ca0bd230ddcb0d4f45b2ea9"
+  },
+  {
+    "path": "src/cli/docs/research/worklog.md",
+    "beforeSha256": "ce9ba566a0cf2add7470f332f61a0566d27d039e5a0277aa35bb4b22649ef641",
+    "afterSha256": "6504b124415e08903f2d0df31fccba8444a83a11d0db810c75eaa7aa026b7f58",
+    "headScopedSha256": "0f8d3cf942b218edfc5c46fd1f96a9361782606aa2cc63a1ee9d49810ec1df41"
+  },
+  {
+    "path": "src/cli/docs/research/handoff.md",
+    "beforeSha256": "d1048ab83e0a84b166573863177f0248bf8b431667ff9b22acc397fccee4840b",
+    "afterSha256": "909dcf5866b27aef40ff92c5cde7ee696eadb03780ada42a8026587244c3bea5",
+    "headScopedSha256": "b6c507ca861d7efaf2fdd0d18f035e1afff2ecaf307c374cf30ba1aad7d248c9"
+  }
+]

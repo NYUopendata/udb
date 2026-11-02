@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14373",
+  "database": "IPWEB_SCHOOL7_20261005",
+  "containerId": "9cec53ff8afde609b27fdcfe42e98eb384637babd28d26d070a82a1129403603",
+  "profiles": 1,
+  "replays": [
+    {
+      "label": "round1-profile0",
+      "sequenceBefore": 1,
+      "sequenceAfter": 1303,
+      "existingRowsUnchanged": true,
+      "rows": 1302,
+      "all14ColumnsCompared": true,
+      "areaSums": {
+        "A": 27477063.0,
+        "E": 68454362.0,
+        "F": 7014194.0,
+        "G": 5235745.0,
+        "H": 40717968.0,
+        "I": 15486455.0
+      },
+      "auditMin": "2026/10/05 23:52:10",
+      "auditMax": "2026/10/05 23:52:10"
+    },
+    {
+      "label": "round2-profile0",
+      "sequenceBefore": 1303,
+      "sequenceAfter": 2605,
+      "existingRowsUnchanged": true,
+      "rows": 1302,
+      "all14ColumnsCompared": true,
+      "areaSums": {
+        "A": 27477063.0,
+        "E": 68454362.0,
+        "F": 7014194.0,
+        "G": 5235745.0,
+        "H": 40717968.0,
+        "I": 15486455.0
+      },
+      "auditMin": "2026/10/05 23:52:11",
+      "auditMax": "2026/10/05 23:52:11"
+    },
+    {
+      "label": "retry-profile0",
+      "sequenceBefore": 2605,
+      "sequenceAfter": 3907,
+      "existingRowsUnchanged": true,
+      "rows": 1302,
+      "all14ColumnsCompared": true,
+      "areaSums": {
+        "A": 27477063.0,
+        "E": 68454362.0,
+        "F": 7014194.0,
+        "G": 5235745.0,
+        "H": 40717968.0,
+        "I": 15486455.0
+      },
+      "auditMin": "2026/10/05 23:52:13",
+      "auditMax": "2026/10/05 23:52:13"
+    }
+  ],
+  "rollbacks": [
+    {
+      "profile": 0,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 7913,
+      "identityAfterFailure": 7916,
+      "retry": true
+    }
+  ],
+  "finalRows": 3907,
+  "finalSequence": 3907,
+  "sourceAndNormalizedHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED"
+}

@@ -19,7 +19,18 @@ def normalize_with_rule(
     matrix: list[list[str]],
     rule: NormalizationRule,
     merged_ranges: list[MergedCellRange] | None = None,
+    cell_facts: dict | None = None,
+    physical_row_numbers: list[int] | None = None,
 ) -> NormalizedSheet:
+    if rule.physical_projection is not None:
+        from ._physical_projection import normalize_physical_projection
+        return normalize_physical_projection(matrix, rule, cell_facts or {}, merged_ranges or [], physical_row_numbers)
+    if rule.unpivot is not None:
+        from ._unpivot import normalize_unpivot
+        return normalize_unpivot(matrix, rule, cell_facts or {}, merged_ranges or [])
+    if rule.projection is not None:
+        from ._projection import normalize_projection
+        return normalize_projection(matrix, rule, cell_facts or {}, merged_ranges or [], physical_row_numbers)
     header_index = find_header_block(matrix, rule.source_headers)
     header_row_count = len(rule.source_headers)
     data_start_index = header_index + header_row_count
@@ -44,7 +55,10 @@ def normalize_with_rule(
     )
     allows_blank_spacer_skip = DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS in set(rule.allowed_data_row_transforms or [])
     skipped_blank_spacer_rows = False
-    source_width = max(len(header) for header in rule.source_headers)
+    # Explicit projections validate the source width; implicit mappings retain
+    # the established output-width padding for synthetic blanks and paired rows.
+    source_width = (max(len(header) for header in rule.source_headers)
+                    if rule.column_mapping is not None else len(rule.headers))
 
     for row_index in range(data_start_index, len(matrix)):
         row = trim_empty_tail(list(matrix[row_index]))
@@ -115,8 +129,11 @@ def normalize_with_rule(
         expected_rows = [[str(rule.year)] + row for row in expected_rows]
         rows = [[str(rule.year)] + row for row in rows]
     return NormalizedSheet(rule.id, headers, rows, source_rows, expected_rows, source_header_rows,
-                           source_start, source_end, applied_transforms, source_row_numbers, column_mapping,
-                           value_transformations, value_conversion_issues, skipped_source_rows)
+                           source_start, source_end, applied_transforms,
+                           source_row_numbers=source_row_numbers, column_mapping=column_mapping,
+                           value_transformations=value_transformations,
+                           value_conversion_issues=value_conversion_issues,
+                           skipped_source_rows=skipped_source_rows)
 
 
 def scale_decimal(source_value: str, transform: dict) -> tuple[str, str]:

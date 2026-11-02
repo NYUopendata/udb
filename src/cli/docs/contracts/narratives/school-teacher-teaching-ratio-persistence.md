@@ -25,3 +25,8 @@ ERD SSOT 顯示校17匯入會寫入兩張 HEIP 表：`SIRD_REGULAR_ADJUNCT_TEACH
 ## Provider Bindings
 
 JSON provider 只產出 artifact，不造成資料庫 side effect。MSSQL provider 必須在單一 transaction 中 bulk insert 主表與明細表。
+
+
+## Version 1.1.0
+
+雙表exact schema/identity1_1/capacity/CP950/provider guard，兩表先materialize再任一bulk；JSON CreateNew不碰source/manifest。兩identity是synthetic overlay、正式未驗/nonidentity不支援，不消耗SEQ，真rollbackgap不reseed。

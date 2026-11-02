@@ -26,6 +26,44 @@ return args.Length > 0 && args[0] == "teacher-private-university-back-pay"
     ? TeacherNonRegularSalaryCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-private-inside-salary"
     ? TeacherPrivateInsideSalaryCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == StatUniversityAreaOfLandCommand.Name
+    ? StatUniversityAreaOfLandCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == StatUniversityLibearyAvgFeeCommand.Name
+    ? StatUniversityLibearyAvgFeeCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == MemberOfTheBoardRelativesByBloodCommand.Name
+    ? MemberOfTheBoardRelativesByBloodCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == ForeignLanguageTeacherAndStudentCommand.Name
+    ? ForeignLanguageTeacherAndStudentCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == SirdOpenDataWebsiteListCommand.Name
+    ? SirdOpenDataWebsiteListCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == SirdDirectorAndSupervisorListCommand.Name
+    ? SirdDirectorAndSupervisorListCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == MoeTuitionAndMiscellaneousFeesExemptionCommand.Name
+    ? MoeTuitionAndMiscellaneousFeesExemptionCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == StatUniversityLibearyCommand.Name
+    ? StatUniversityLibearyCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == MoeLectureInfoCommand.Name
+    ? MoeLectureInfoCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == GraduateCreditStructureCommand.Name
+    ? GraduateCreditStructureCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == CompulsoryCourseCreditsCommand.Name
+    ? CompulsoryCourseCreditsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == MoeTuitionFeeStandardCommand.Name
+    ? MoeTuitionFeeStandardCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "school-fees-charges-standards"
+    ? SchoolFeesCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == ResearchAuthorizationCommand.Name
+    ? ResearchAuthorizationCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == CooperativeCommand.Name
+    ? CooperativeCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == SpinOutCommand.Name
+    ? SpinOutCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == TeacherResearchSponsorCommand.Name
+    ? TeacherResearchSponsorCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == IntellectualPropertyCommand.Name
+    ? IntellectualPropertyCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "research-industry-cooperative-research-project"
+    ? IndustryResearchCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-employment-counselor"

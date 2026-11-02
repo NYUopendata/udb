@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "contractVersion": "0.1.0",
+  "contractSha256": "caf94bc8ff9adb0077fa53592e2415522ae368851bd609cfe678e07e70170824",
+  "status": "approved_locked",
+  "source": "contract-derived before implementation",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandImporter",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandValidateStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandCommitStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandSource",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandValidated",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandRuled",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandShaped",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandOutcome",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatUniversityAreaOfLandDataModel",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.IStatUniversityAreaOfLandPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.StatUniversityAreaOfLandCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonStatUniversityAreaOfLandPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlStatUniversityAreaOfLandPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatUniversityAreaOfLandDataTable",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandCell",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandItem",
+    "IPWeb.AccountingImport.Cli.Queries.IStatUniversityLibearyQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.IStatAccommodationStatusReferenceQueryService"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandSource",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandSource",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandPrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityAreaOfLandOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IStatUniversityLibearyQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.IStatUniversityAreaOfLandPersistence",
+      "kind": "port-call"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityAreaOfLandReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IStatAccommodationStatusReferenceQueryService",
+      "kind": "reference-read"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

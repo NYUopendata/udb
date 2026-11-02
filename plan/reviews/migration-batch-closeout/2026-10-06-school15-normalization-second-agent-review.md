@@ -1,0 +1,9 @@
+校15本次覆核：PASS。
+
+Root独立openpyxl與OOXML重讀原件，與fill前快照相符；268/168原列、3766/1859原格、source row inventory与selected/notselected/absent分割一致。JSON18欄原Unicode逐列相符，技專teacher缺欄仍CLI預設0，無source0；高教學制班別名稱留原文notselected而不alias。六counts合計相符。SQL19欄全部逐序相符，僅高教Excel139系名F9E4→7406/F969→6578依用戶既有裁定；每列default/projection原因與一筆diagnostic另核，不宣稱Unicode全等價。
+
+六成功SQL批次、兩次真CHECK回滾重試、每列whole-second DATETIME与global RptSeq、所有舊1309資料保留；final2617/SEQ2617。schema/PK及全部references前後相同，root独立核baseline與歷史封存逐位元相同、全部receipt fileSHA一致、runtime/assembly gate驗收後verify-onlyPASS。舊雙driver/shared bulk/SQL CAST相容probe沿用歷史證據，本次實際SQL投影另核；正式Framework runtime未驗。
+
+28新assertion RED先核29source snapshots；兩個fixture協定問題（高教numeric policy、omitted cell欄名與reason）分別修正並對舊readerfreshbuild補兩profile assertion RED，兩補證均root審核且保原失败。最終.NET3371 PASS加1既有NotExecuted、Python665加28subtests PASS，另原件loss控制3通過；freshgraph30/7/592 errors=[]。CP950及SQLwriter未改。
+
+限制：僅指定113第三次兩來源，隔離nonidentity overlay與synthetic references，正式schema/reference未驗、正式DB零連線，無push或部署。

@@ -1,0 +1,118 @@
+{
+  "status": "candidate_for_gate_a",
+  "profile": "STAT_114",
+  "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/校務類/114學年度統計處大專校院校舍及校地面積.xlsx",
+  "sha256": "46671900ee8d655900e45359fe293bc58303ef46526c9b325fdb2dbd5320ae91",
+  "sheets": [
+    "工作表1"
+  ],
+  "worksheet": "工作表1",
+  "headers": [
+    "學年度",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "縣市別",
+    "校舍總樓地板面積",
+    "校地面積總計",
+    "小計",
+    "校舍基地",
+    "露天運動場地",
+    "其他校地",
+    "無法使用校地"
+  ],
+  "row_count": 217,
+  "column_count": 13,
+  "years": {
+    "114": 217
+  },
+  "unique_school_ids": 147,
+  "counties": [
+    "南投縣",
+    "嘉義市",
+    "嘉義縣",
+    "基隆市",
+    "宜蘭縣",
+    "屏東縣",
+    "彰化縣",
+    "新北市",
+    "新竹市",
+    "新竹縣",
+    "桃園市",
+    "澎湖縣",
+    "臺中市",
+    "臺北市",
+    "臺南市",
+    "臺東縣",
+    "花蓮縣",
+    "苗栗縣",
+    "連江縣",
+    "金門縣",
+    "雲林縣",
+    "高雄市"
+  ],
+  "items": [
+    {
+      "column": 6,
+      "header": "校舍總樓地板面積",
+      "architecture_type": "A",
+      "sum": 27477063,
+      "min": 0,
+      "max": 1325268
+    },
+    {
+      "column": 7,
+      "header": "校地面積總計",
+      "architecture_type": "E",
+      "sum": 68454362,
+      "min": 0,
+      "max": 5760622
+    },
+    {
+      "column": 9,
+      "header": "校舍基地",
+      "architecture_type": "F",
+      "sum": 7014194,
+      "min": 0,
+      "max": 472561
+    },
+    {
+      "column": 10,
+      "header": "露天運動場地",
+      "architecture_type": "G",
+      "sum": 5235745,
+      "min": 0,
+      "max": 1223472
+    },
+    {
+      "column": 11,
+      "header": "其他校地",
+      "architecture_type": "H",
+      "sum": 40717968,
+      "min": 0,
+      "max": 2464717
+    },
+    {
+      "column": 12,
+      "header": "無法使用校地",
+      "architecture_type": "I",
+      "sum": 15486455,
+      "min": 0,
+      "max": 5760441
+    }
+  ],
+  "numeric_formats": {
+    "General": 1860
+  },
+  "numeric_cell_count": 1860,
+  "cell_types": {
+    "s": 974,
+    "n": 1860
+  },
+  "merged_ranges": [],
+  "missing_cells": 0,
+  "blank_cells": 0,
+  "formula_count": 0,
+  "excluded": "other annual flat sources and consolidated workbooks not accepted in this slice"
+}

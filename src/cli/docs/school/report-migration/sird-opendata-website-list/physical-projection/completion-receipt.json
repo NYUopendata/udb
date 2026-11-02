@@ -1,0 +1,68 @@
+{
+  "cwd": "/home/cys/core/projects/udb-school",
+  "scope": "school_14",
+  "status": "PASS_APPROVED_114_THIRD_TWO_SIX_COLUMN_AND_CONTROLLED_SEVEN_COLUMN_FIXED10_OFFLINE",
+  "buildExit": 0,
+  "dotnetPassed": 3343,
+  "dotnetNotExecuted": 1,
+  "pythonPassed": 665,
+  "pythonSubtestsPassed": 28,
+  "separateOriginalLossControlsPassed": 3,
+  "validBehaviorRed": 31,
+  "csharpRed": 31,
+  "pythonRed": 0,
+  "existingPythonControlsPassed": 10,
+  "originalRedTestsUnchanged": true,
+  "graph": {
+    "types": 40,
+    "bindings": 7,
+    "calls": 700,
+    "errors": []
+  },
+  "originalRows": 147,
+  "originalPhysicalCellsIncludingHeaders": 894,
+  "profiles": [
+    {
+      "profile": "hedb",
+      "sourceRows": 74,
+      "targetRowsPerRun": 222
+    },
+    {
+      "profile": "tvedb",
+      "sourceRows": 73,
+      "targetRowsPerRun": 219
+    }
+  ],
+  "initialRows": 1324,
+  "finalRows": 2647,
+  "addedRows": 1323,
+  "initialSequence": 1324,
+  "finalSequence": 2647,
+  "repeatPolicy": "APPEND_ALL_EXPANDED_ROWS_TWO_ROUNDS_PLUS_RETRY",
+  "rollbackCases": 2,
+  "successSqlBatches": 6,
+  "originalRawReportColumns": "6_OR_7_NO_TECHNICAL_FIXED_COLUMNS",
+  "original147SchoolHttp": "EXPLICIT_SKIP_NOT_EVALUATED",
+  "controlledHttp": "PASS_LOCALHOST_200_403_404_REDIRECT_TIMEOUT_INVALID_OPTIONALBLANK",
+  "lateReportRace": "PASS_COMMITTED_JSON_SUCCESS_REPORT_FAILURE_KEEP_PRESERVED_NO_REIMPORT",
+  "httpDatabaseBeforeAfter": "ALL_2647_ROWS_AND_SEQUENCE_UNCHANGED",
+  "rptSeq": "GLOBAL_HEXKEY_MINUS_ONE_NONIDENTITY_OFFLINE",
+  "existingRowsUnchanged": true,
+  "referencesSchemaPkUnchanged": true,
+  "acceptanceReceiptSha256": "1d5f14e5a585e8eef3cd3cb43b91ece4aa5104bd4f9a80e09938bdd194354c8c",
+  "httpReceiptSha256": "bea19dc162349f1b6f23f5410906cd4edc704071ead43f11dba82c9a04212111",
+  "httpStateReceiptSha256": "cda22afc612ea80f7ff8992594ca299fa2c36bb89bea600493239969b043a2ba",
+  "rootReviews": {
+    "plan/reviews/migration-batch-closeout/2026-10-06-school14-normalization-red-review.json": "6542e6e7f967cf9f043ce8ace95b6ce15b12f655ed64921ce21beb53064d5612",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school14-normalization-original-excel-review.json": "e84fe58146e9b587b7e1fc87895f75dc72f9019fd3540b8f8cc5305475a9fb16",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school14-normalization-second-agent-review-prompt.md": "245c7a48480b40e3bbf8dbcf47dc74cf8dc7e6a65b9f63cd9caa8b253c001705",
+    "plan/reviews/migration-batch-closeout/2026-10-06-school14-normalization-second-agent-review.md": "5be96337bb88a78617a9b156eabc42f55f77128de64f803a9e5d9f610789c5fc"
+  },
+  "formalSchema": "NOT_VERIFIED_NONIDENTITY_OFFLINE_OVERLAY",
+  "formalReference": "NOT_VERIFIED_SIMULATED_SOURCE_DERIVED",
+  "productionConnections": 0,
+  "productionWrites": 0,
+  "executionDeviation": "No SQL or controlled HTTP acceptance before final architecture/SHA gate. Existing Parent_directory_cannot_classify_original_basename fixture assumed old local path and string-only manifest; corrected setup to actual sourcePath and nested JsonNode. Original failing TRX retained, runtime unaffected; final fullsuite PASS.",
+  "jsonFullStateBeforeAfter": "PASS_INCLUDED_FIRST_RUN",
+  "closeoutStatus": "REVIEWED_PENDING_COMMIT"
+}

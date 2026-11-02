@@ -1,0 +1,23 @@
+{
+  "status": "LIVE_BASELINE_ACCEPTED_SECOND_FULL_READ_EQUAL",
+  "reviewer": "root",
+  "historicalArchiveSha256": "450e0644b5513cd8410059ddec3760dba57e3c9e64aeb918dca9a9f700d3149e",
+  "baselineSha256": "dc067f4f8719840a9d61ec062c32bd54e19709e8e1ca131517e60b08bdc18d3a",
+  "fullHistoricalRowsUnchanged": [
+    1789,
+    7153
+  ],
+  "sequence": 0,
+  "historicalIdentities": [
+    2385,
+    9537
+  ],
+  "liveIdentities": [
+    3312,
+    10245
+  ],
+  "cause": "UNKNOWN",
+  "harnessCorrection": "Historical numeric JSON must parse Decimal on both sides; initial float representation mismatch retained, not actual row mutation",
+  "authorization": "Same container pins and second complete state equality before SQL; no reset/reseed; preserve gaps and fresh gate hashes",
+  "secondFullReadEquals": true
+}

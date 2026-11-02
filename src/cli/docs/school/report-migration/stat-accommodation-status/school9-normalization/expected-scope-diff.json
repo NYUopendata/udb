@@ -1,0 +1,6 @@
+{
+  "previous": "src/cli/docs/school/report-migration/stat-accommodation-status/school8-normalization/expected-graph.json",
+  "previousSHA256": "51eee07a57d0d00290461fbd92b73d7c1b795fcd514c4278c4ff5d50fa1b674e",
+  "removedRequiredCalls": [],
+  "reason": "No generic reader required-call existed in the previous baseline; only contract version/hash changes. Seven bindings, boundaries, types and requiredCalls unchanged. Runtime removes the generic reader invocation as approved."
+}

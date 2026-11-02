@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "11e1c2ce31b94d4051821e0b7293a77bf03bdff1ce37ad753bccc4db3f9d75c8",
+  "status": "approved_locked",
+  "source": "approved Gate A explicit role and type declaration before compiling stub",
+  "pipelineType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodImporter",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodCell",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodSource",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodValidated",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodDiagnostic",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodRuled",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodTargetRow",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodShaped",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.MemberOfTheBoardRelativesByBloodOutcome",
+    "IPWeb.AccountingImport.Contracts.School.IMemberOfTheBoardRelativesByBloodPersistence",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodValidateStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodCommitStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodProjectResultStage",
+    "IPWeb.AccountingImport.Cli.School.MemberOfTheBoardRelativesByBloodImporter",
+    "IPWeb.AccountingImport.Cli.Queries.IMemberOfTheBoardRelativesByBloodQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperMemberOfTheBoardRelativesByBloodQueryService",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MemberOfTheBoardRelativesByBloodDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.MemberOfTheBoardRelativesByBloodDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonMemberOfTheBoardRelativesByBloodPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlMemberOfTheBoardRelativesByBloodPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.MemberOfTheBoardRelativesByBloodCommand",
+    "IPWeb.AccountingImport.Cli.Queries.MemberOfTheBoardRelativesByBloodUniversityRow"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "MemberOfTheBoardRelativesByBloodImporter",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "MemberOfTheBoardRelativesByBloodApplyBusinessRulesStage",
+      "IMemberOfTheBoardRelativesByBloodQueryService.FindUniversity"
+    ],
+    [
+      "MemberOfTheBoardRelativesByBloodCommitStage",
+      "IMemberOfTheBoardRelativesByBloodPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Semantic graph does not establish source SQL parity, generated identity values, formal identity metadata or live reference correctness."
+  ]
+}

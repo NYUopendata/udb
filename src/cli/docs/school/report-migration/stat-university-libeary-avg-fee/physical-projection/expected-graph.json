@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "d08d886a044f3b75c1e295db323d8aa5e535c511639fd8ffd224c4e8206ddb36",
+  "status": "approved_locked",
+  "source": "contract-derived before implementation",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeePrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeImporter",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeValidateStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeePrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeCommitStage",
+    "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeProjectResultStage",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeSource",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeValidated",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeRuled",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeShaped",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeOutcome",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeTargetRow",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatUniversityLibearyAvgFeeDataModel",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeePersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.IStatUniversityLibearyAvgFeePersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.StatUniversityLibearyAvgFeeCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonStatUniversityLibearyAvgFeePersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlStatUniversityLibearyAvgFeePersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.StatUniversityLibearyAvgFeeDataTable",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeCell",
+    "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeePlanRow",
+    "IPWeb.AccountingImport.Cli.Queries.IStatUniversityLibearyQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperStatUniversityLibearyQueryService"
+  ],
+  "edges": [
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeSource",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeSource",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeValidated",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeValidated",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeRuled",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeRuled",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeShaped",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeShaped",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeePrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.School.StatUniversityLibearyAvgFeeOutcome",
+      "via": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeImporter",
+      "target": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeReadSourceStage",
+      "target": "IPWeb.AccountingImport.Cli.Queries.IStatUniversityLibearyQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Cli.School.StatUniversityLibearyAvgFeeCommitStage",
+      "target": "IPWeb.AccountingImport.Contracts.School.IStatUniversityLibearyAvgFeePersistence",
+      "kind": "port-call"
+    }
+  ],
+  "limitations": [
+    "Graph does not prove business equivalence or purity; direct source and SQL tests are required."
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Pure",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  }
+}

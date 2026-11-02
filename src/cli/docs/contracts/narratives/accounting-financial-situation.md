@@ -1,15 +1,25 @@
 # Contract Narrative: ACCOUNTING_FINANCIAL_SITUATION
 
 Document metadata:
-- Version: 1.3.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-02
 - Contract binding: `../accounting-financial-situation.contract.yaml`
 - Changelog:
   - 1.3.0 / 2026-04-29: Replaced financial-situation Seed adapter wrappers with direct Seed stage interfaces.
   - 1.2.0 / 2026-04-27: Adopted `Infrastructure.Seed.DataPipeline` through adapter mode for the shared `financial-situation import` pipeline while preserving the existing CLI outcome shape.
   - 1.1.0 / 2026-04-27: Added the W4 `財2-9/114年全部畫面` private CPA audit source profile under the same `financial-situation import` command and `ACCOUNTING_FINANCIAL_SITUATION` target.
   - 1.0.0 / 2026-04-24: Established and implemented the shared W2 `財1-6-113` plus `財1-6-114` CLI import narrative.
+
+## Version 2.0.0
+
+Rules 保持每來源一筆 typed business record，完成既有解析、readonly 學校查詢及私校件數核對。六個具名 nullable integer 區分未提供與明示零；私校 NONE 永遠有值，其他類別依既有 positive-total 與標籤規則決定，零或負 total 不觸發明細解析。來源重複列及順序保留，錯誤仍依來源列累積，每列第一個例外停止該列。
+
+Shape 依既定七類順序建立目標列並立即 materialize，不查詢、不解析。公立 TRACE存在由追蹤結果文字決定，FACTOR為null、RESULT優先結果欄再fallback追蹤文字；私校TRACE的FACTOR是tracking detail。Prepare與persistence的輸入值不變。
+
+公共trace的Rules output及Shape input改為來源筆數，Shape output與PreparedRowCount維持展開筆數。這是major相容性變更，不保留以展開筆數冒充來源粒度的舊trace。
+
+2026-10-02使用者採認保留現行行為：ACTIVE=N、年度與學校整組upsert，參見persistence2.0。以下舊version描述僅為歷史；2.0與Rule Bindings為現行基準。本批不變更SQL adapter、query predicate或mixed-write materialization；schema enforcement差距及MT01另行追蹤。
 
 ## Version 1.3.0
 
@@ -68,12 +78,14 @@ The import uses the same provider model as the completed accounting migrations: 
 
 ## Rule Bindings
 
-Each source school row expands only for non-empty situation cells. Expansion order follows the normalized header order and remains `NONE`, `IMPROVE`, `REVISE`, `RECOVER`, `INQUIRY`, `OTHER`, then `TRACE`. `TRACE` stores the source text in `FACTOR` and always writes `COUNT = 0`. This report preserves legacy `ACTIVE = T`, unlike the other completed accounting reports.
+Each source school row expands only for non-empty situation cells. Expansion order follows the normalized header order and remains `NONE`, `IMPROVE`, `REVISE`, `RECOVER`, `INQUIRY`, `OTHER`, then `TRACE`. Public `TRACE` uses null `FACTOR` and `COUNT = 0`; `RESULT` uses the explicit result when present, otherwise trace text. Both profiles use `ACTIVE = N` under version 2.0.
 
-For the private CPA audit profile, every logical school row emits a `NONE` row so the private reporting view has a left-side base row. `未發現重大異常情形 = V` maps to `COUNT = 1`; otherwise it maps to `COUNT = 0`. Tracking details are parsed into the same `IMPROVE`, `REVISE`, `RECOVER`, `INQUIRY`, and `OTHER` situation codes. If the detail text has no labeled category but the total count is present, the total is recorded as `IMPROVE` for import continuity and later review. If labeled category counts are present but their sum conflicts with the source total count, the importer must fail with `PrivateCpaAuditCountMismatch`.
+For the private CPA audit profile, every logical school row emits a `NONE` row so the private reporting view has a left-side base row. `未發現重大異常情形 = V` maps to `COUNT = 1`; otherwise it maps to `COUNT = 0`. Tracking details are parsed into the same `IMPROVE`, `REVISE`, `RECOVER`, `INQUIRY`, and `OTHER` situation codes. If the source total is positive and the parsed label sum is zero (including explicit zero-valued labels), the total is recorded as `IMPROVE` for import continuity and later review. If the parsed label sum is nonzero and conflicts with the positive source total, the importer must fail with `PrivateCpaAuditCountMismatch`.
 
 When tracking detail text is present, the profile also emits a `TRACE` row with the original detail text in `FACTOR` and `COUNT = 0`. Result explanation and comment are copied to each expanded row.
 
 ## Quality Bindings
 
 The first implementation pass must include variable-row expansion tests, optional result/comment propagation tests, exact persistence data model shape tests including `RPT_SEQ`, command guard tests, and final normalized-workbook-to-MSSQL acceptance comparing ordered rows plus numeric sums for `RPT_SEQ`, `YEAR`, and `COUNT`.
+
+Nonpositive private totals skip detail parsing. Existing numeric overflow remains an unexpected import error; this role refactor does not add new range validation or rewrite error categories.

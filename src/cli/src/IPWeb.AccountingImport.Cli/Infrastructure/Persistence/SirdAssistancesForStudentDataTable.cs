@@ -1,5 +1,6 @@
 using System.Data;
 namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+
 public static class SirdAssistancesForStudentDataTable
 {
     public const string TableName = "dbo.SIRD_ASSISTANCES_FOR_STUDENT";

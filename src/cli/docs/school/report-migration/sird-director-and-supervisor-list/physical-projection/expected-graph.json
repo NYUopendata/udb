@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "contractVersion": "0.2.0",
+  "contractSha256": "07fa786029a11d03e9230ba5a9bc8dc10cde2ce4cdedd89674d2c6f646920ed1",
+  "status": "approved_locked",
+  "source": "approved Gate A explicit role and type declaration before compiling stub",
+  "pipelineType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListImporter",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListPrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListCell",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListSourceRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListSource",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListValidated",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListDiagnostic",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListBusinessRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListRuled",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListTargetRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListShaped",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListPlanRow",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListWritePlan",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListCommitResult",
+    "IPWeb.AccountingImport.Contracts.School.SirdDirectorAndSupervisorListOutcome",
+    "IPWeb.AccountingImport.Contracts.School.ISirdDirectorAndSupervisorListPersistence",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListReadSourceStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListValidateStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListCommitStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListProjectResultStage",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListImporter",
+    "IPWeb.AccountingImport.Cli.Queries.ISirdDirectorAndSupervisorListQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.DapperSirdDirectorAndSupervisorListQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.SirdDirectorAndSupervisorListUniversityRow",
+    "IPWeb.AccountingImport.Cli.School.SirdDirectorAndSupervisorListLegacyDate",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdDirectorAndSupervisorListDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdDirectorAndSupervisorListDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonSirdDirectorAndSupervisorListPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlSirdDirectorAndSupervisorListPersistence",
+    "IPWeb.AccountingImport.Cli.CommandLine.SirdDirectorAndSupervisorListCommand"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "SirdDirectorAndSupervisorListImporter",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "SirdDirectorAndSupervisorListApplyBusinessRulesStage",
+      "ISirdDirectorAndSupervisorListQueryService.GetUniversityKey"
+    ],
+    [
+      "SirdDirectorAndSupervisorListApplyBusinessRulesStage",
+      "SirdDirectorAndSupervisorListLegacyDate.Convert"
+    ],
+    [
+      "SirdDirectorAndSupervisorListCommitStage",
+      "ISirdDirectorAndSupervisorListPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Semantic graph does not establish source or SQL parity, dynamic dispatch, formal identity or live reference correctness."
+  ]
+}

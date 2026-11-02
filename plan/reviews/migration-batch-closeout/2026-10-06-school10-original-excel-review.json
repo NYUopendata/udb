@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Original Excel reread and prefill snapshot; independent grouping and sex ordering; no normalizer/projector import",
+  "profiles": [
+    {
+      "profile": "higher-a",
+      "sourceRows": 67,
+      "targetRows": 134,
+      "count": 13023,
+      "moeDollar": 244999844,
+      "schoolDollar": 0,
+      "allOriginalHeaderAndDataCellsEqual": true,
+      "derivedAndMissingReasonsVerified": true,
+      "all13BusinessFieldsAndOrderEqual": true,
+      "jsonDatabaseUnchanged": true,
+      "lateCheckAndDuplicateRollback": true
+    },
+    {
+      "profile": "technical-a",
+      "sourceRows": 73,
+      "targetRows": 146,
+      "count": 12493,
+      "moeDollar": 0,
+      "schoolDollar": 0,
+      "allOriginalHeaderAndDataCellsEqual": true,
+      "derivedAndMissingReasonsVerified": true,
+      "all13BusinessFieldsAndOrderEqual": true,
+      "jsonDatabaseUnchanged": true,
+      "lateCheckAndDuplicateRollback": true
+    }
+  ],
+  "formalDatabase": "NOT_CONNECTED",
+  "finalRows": 281,
+  "finalSequence": 281,
+  "identityGapsPreserved": true
+}

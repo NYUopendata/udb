@@ -1,0 +1,90 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14372",
+  "database": "IPWEB_SCHOOL6_20261005",
+  "containerId": "391d87190522a371961ca478333de6f45096dc102c5f844c768efc54296bb285",
+  "profiles": 1,
+  "replays": [
+    {
+      "label": "round1-profile0",
+      "sequenceBefore": 1,
+      "sequenceAfter": 148,
+      "existingRowsUnchanged": true,
+      "rows": 147,
+      "all21ColumnsCompared": true,
+      "countSums": {
+        "CURRENT_BOOK_FEE": 3532721897,
+        "CURRENT_STUDENT_COUNT": 1089622,
+        "CURRENT_STUDENT_AVG_FEE": 518653,
+        "NEARLY_1_BOOK_FEE": 3453369472,
+        "NEARLY_1_STUDENT_COUNT": 1130502,
+        "NEARLY_1_STUDENT_AVG_FEE": 508363,
+        "NEARLY_2_BOOK_FEE": 3377667812,
+        "NEARLY_2_STUDENT_COUNT": 1171500,
+        "NEARLY_2_STUDENT_AVG_FEE": 585353,
+        "NEARLY_3_BOOK_FEE": 3454586390
+      },
+      "auditMin": "2026/10/05 23:33:10",
+      "auditMax": "2026/10/05 23:33:11"
+    },
+    {
+      "label": "round2-profile0",
+      "sequenceBefore": 148,
+      "sequenceAfter": 295,
+      "existingRowsUnchanged": true,
+      "rows": 147,
+      "all21ColumnsCompared": true,
+      "countSums": {
+        "CURRENT_BOOK_FEE": 3532721897,
+        "CURRENT_STUDENT_COUNT": 1089622,
+        "CURRENT_STUDENT_AVG_FEE": 518653,
+        "NEARLY_1_BOOK_FEE": 3453369472,
+        "NEARLY_1_STUDENT_COUNT": 1130502,
+        "NEARLY_1_STUDENT_AVG_FEE": 508363,
+        "NEARLY_2_BOOK_FEE": 3377667812,
+        "NEARLY_2_STUDENT_COUNT": 1171500,
+        "NEARLY_2_STUDENT_AVG_FEE": 585353,
+        "NEARLY_3_BOOK_FEE": 3454586390
+      },
+      "auditMin": "2026/10/05 23:33:11",
+      "auditMax": "2026/10/05 23:33:11"
+    },
+    {
+      "label": "retry-profile0",
+      "sequenceBefore": 295,
+      "sequenceAfter": 442,
+      "existingRowsUnchanged": true,
+      "rows": 147,
+      "all21ColumnsCompared": true,
+      "countSums": {
+        "CURRENT_BOOK_FEE": 3532721897,
+        "CURRENT_STUDENT_COUNT": 1089622,
+        "CURRENT_STUDENT_AVG_FEE": 518653,
+        "NEARLY_1_BOOK_FEE": 3453369472,
+        "NEARLY_1_STUDENT_COUNT": 1130502,
+        "NEARLY_1_STUDENT_AVG_FEE": 508363,
+        "NEARLY_2_BOOK_FEE": 3377667812,
+        "NEARLY_2_STUDENT_COUNT": 1171500,
+        "NEARLY_2_STUDENT_AVG_FEE": 585353,
+        "NEARLY_3_BOOK_FEE": 3454586390
+      },
+      "auditMin": "2026/10/05 23:33:14",
+      "auditMax": "2026/10/05 23:33:14"
+    }
+  ],
+  "rollbacks": [
+    {
+      "profile": 0,
+      "rowsAndSequenceUnchanged": true,
+      "identityBefore": 983,
+      "identityAfterFailure": 986,
+      "retry": true
+    }
+  ],
+  "finalRows": 442,
+  "finalSequence": 442,
+  "sourceAndNormalizedHashesUnchanged": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_RUN",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED"
+}

@@ -14,7 +14,7 @@ from ._artifacts import create_batch_result, failure_item, write_normalized_arti
 from ._config import find_matching_rules, load_config
 from ._models import NormalizationError, NormalizationProfile
 from ._normalization import normalize_with_rule
-from ._openxml import read_merged_cell_ranges, read_sheet_matrix, read_workbook
+from ._openxml import read_cell_facts, read_merged_cell_ranges, read_sheet_matrix, read_workbook
 from ._text import safe_name, sha256_file
 
 
@@ -44,8 +44,24 @@ TEACHER_PROFILE = NormalizationProfile(
 )
 
 
+SCHOOL_PROFILE = NormalizationProfile(
+    parser_description="Normalize school Excel sheets from JSON header mappings.",
+    config_schema="ipweb.school.normalization-config.v1",
+    batch_schema="ipweb.school.normalization-batch-result.v1",
+    manifest_schema="ipweb.school.normalized-sheet.v1",
+    validation_schema="ipweb.school.normalization-validation.v1",
+)
+
+RESEARCH_PROFILE = NormalizationProfile(
+    parser_description="Normalize research Excel sheets from JSON header mappings.",
+    config_schema="ipweb.research.normalization-config.v1",
+    batch_schema="ipweb.research.normalization-batch-result.v1",
+    manifest_schema="ipweb.research.normalized-sheet.v1",
+    validation_schema="ipweb.research.normalization-validation.v1",
+)
+
 PROFILES_BY_SCHEMA = {
-    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE, TEACHER_PROFILE)
+    profile.config_schema: profile for profile in (ACCOUNTING_PROFILE, STUDENT_PROFILE, TEACHER_PROFILE, SCHOOL_PROFILE, RESEARCH_PROFILE)
 }
 
 
@@ -62,6 +78,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--source", required=True, help="Source .xlsx or .xls path.")
     parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
+    parser.add_argument("--mapping-id", help="Optional exact mapping ID; required only when matching mappings are ambiguous.")
     args = parser.parse_args(argv)
 
     source = Path(args.source).expanduser().resolve()
@@ -81,10 +98,15 @@ def main(argv: list[str]) -> int:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 2
 
-    out_dir.mkdir(parents=True, exist_ok=True)
     source_hash_before = sha256_file(source)
     config_hash = sha256_file(config_path)
-    matching_rules = find_matching_rules(config, source.name)
+    try:
+        matching_rules = find_matching_rules(config, source.name, args.mapping_id)
+    except NormalizationError as exc:
+        batch = create_batch_result(source, source_hash_before, [],
+                                    [failure_item(args.mapping_id, None, exc.code, exc.message)], profile)
+        print(json.dumps(batch, ensure_ascii=False))
+        return 2
     if not matching_rules:
         batch = create_batch_result(
             source,
@@ -103,6 +125,7 @@ def main(argv: list[str]) -> int:
         print(json.dumps(batch, ensure_ascii=False))
         return 2
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     succeeded: list[dict] = []
     failed: list[dict] = []
     try:
@@ -117,10 +140,21 @@ def main(argv: list[str]) -> int:
                 try:
                     matrix = read_sheet_matrix(read_source, sheets[rule.sheet_name])
                     merged_ranges = read_merged_cell_ranges(read_source, sheets[rule.sheet_name])
-                    normalized = normalize_with_rule(matrix, rule, merged_ranges)
-                    succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized,
-                                                               source_hash_before, config_hash,
-                                                               source_conversion=source_conversion))
+                    if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None:
+                        for raw_path in [Path(args.source).expanduser().absolute(), Path(args.config).expanduser().absolute(), Path(args.out).expanduser().absolute()]:
+                            if any(part.is_symlink() for part in (raw_path, *raw_path.parents)):
+                                raise NormalizationError("SymlinkNotAllowed", "Projection paths must not use symlinks.")
+                    from ._openxml import read_physical_row_numbers
+                    row_numbers = read_physical_row_numbers(read_source, sheets[rule.sheet_name]) if (rule.physical_projection is not None and rule.physical_projection.get("rowInventoryPolicy") == "physical-rows") or (rule.projection is not None and rule.projection.get("ledgerPolicy") == "all-physical-cells-v1") else None
+                    normalized = normalize_with_rule(matrix, rule, merged_ranges, read_cell_facts(read_source, sheets[rule.sheet_name]) if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None else None, row_numbers)
+                    if rule.projection is not None and rule.projection.get("ledgerPolicy") == "all-physical-cells-v1":
+                        normalized.projection_metadata['scopeExcluded'] = [dict(sheetName=name, sourceSha256=source_hash_before, reason='not-selected-worksheet') for name in sheets if name != rule.sheet_name]
+                    provenance = None
+                    if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None or profile == SCHOOL_PROFILE:
+                        payload = json.loads(config_path.read_text(encoding="utf-8"))
+                        provenance = dict(configPath=str(config_path), configSha256=sha256_file(config_path), configMapping=next(m for m in payload["mappings"] if m["id"] == rule.id))
+                    succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized, source_hash_before, provenance=provenance,
+                                                               config_sha256=config_hash, source_conversion=source_conversion))
                 except NormalizationError as exc:
                     failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
                 except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:

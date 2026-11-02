@@ -1,0 +1,215 @@
+schema: ipweb.contract.v1
+id: research.research_authorization
+metadata:
+  version: 0.3.0
+  status: candidate_pending_decisions
+  date: '2026-10-05'
+  narrative: narrative.md
+  bdd: business.feature.md
+  evidence: review.md
+  source_audit: source-audit.json
+  lock_status: not_locked
+  implementation_authorized: false
+scope:
+  report: research-3
+  worktree: /home/cys/core/projects/udb-research
+  legacy_form: ImportExcel/OpenData/Research/FrmSirdResearchAuthorization.cs
+  legacy_mapping: Service/Research/IP_Web.Domain.Research/FileOperation/SirdResearchAuthorizationItem/ResearchAuthorizationFileMapping.cs
+  legacy_business: Service/Research/IP_Web.Domain.Research/Entities/SirdResearchAuthorization/Domain/ResearchAuthorization.cs
+  target_table: dbo.SIRD_RESEARCH_AUTHORIZATION_STATISTICS
+  command_candidate: research-authorization
+  excluded: [production_database_access, changes_to_other_reports, source_workbook_mutation, shared_executor_changes, push]
+decisions:
+  D01_source_scope:
+    status: user_selected_115_latest_source_pending_identification
+    selected: prioritize_user_designated_115_latest_version
+    user_decision_date: '2026-10-05'
+    year_basis: pending_source_evidence_delivery_year_vs_data_year
+    selected_profiles: []
+    source_location: pending_user_path
+    historical_profiles: audit_evidence_only_not_current_acceptance_scope
+  D02_invalid_count:
+    status: user_approved
+    selected: reject_entire_import_with_located_error_no_zero_fallback
+    user_decision_date: '2026-10-05'
+    legacy_difference: invalid_Int32_previously_silently_zeroed_now_rejects_batch
+  D03_offline_database:
+    status: pending_user
+    recommended: isolated_identity_101_3_codepage_950_source_derived_reference_fixture
+    alternative: defer_database_acceptance_until_authoritative_metadata_available
+source:
+  input: shared_preprocessor_normalized_workbook_with_manifest
+  original_readonly: true
+  audited_workbooks: 17
+  audited_source_rows: 982
+  complete_profile_workbooks: 3
+  incomplete_profile_workbooks: 14
+  audit_reference: source-audit.json
+  historical_complete_profiles:
+    - id: tvedb_113_third
+      sha256: f3bf052342b23e231ed84aaa3de2bd4a9fa4705c7384c6f8286d3586b1e24a04
+      source_rows: 61
+      target_rows: 427
+    - id: hedb_113_third
+      sha256: 5af2f97f03da3adbe77069d6d616e46986d0e0d1f0c98fb8b59bd9563ae2be99
+      source_rows: 62
+      target_rows: 434
+    - id: hedb_113_second
+      sha256: 464bc66af33943d0588cd10109524853d51589a3fcb32031e2be59eb9b8b5cc4
+      source_rows: 62
+      target_rows: 434
+  required_headers: [年度, 學校代碼, 學校名稱, 代表單位]
+  measure_headers: [中華民國有實體審查專利公告數, 中華民國有實體審查新品種數, 美國專利公告數, 其他國家有實體審查專利公告數, 其他國家有實體審查新品種數, 已授權專利公告數, 已授權新品種數]
+  header_selection: exact_unique_header_names_after_trim_no_positional_measure_offset
+  provenance: verify_original_and_normalized_hashes_and_cell_coordinates_before_lookup
+  supported_cells: [shared_string, inline_string, string, numeric]
+  rejected_cells: [formula, boolean, error, date, unreviewed_custom_format]
+  numeric_cell_text: original_numeric_cells_only_binary64_G15_legacy_framework_semantics
+  numeric_business_parse: signed_Int32_CurrentCulture_Integer_no_decimal_rounding
+  text_cells: trim_only_no_float_conversion
+  sparse_cells: preserve_column_positions
+  blank_row: first_physically_blank_row_terminates_like_legacy
+  whitespace_only_row: validate_as_data_not_terminator
+  nonempty_unmapped_columns: reject
+  duplicate_headers: reject
+  merged_cells: reject_pending_profile
+  normalization_data_transforms: []
+architecture:
+  definition: Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition
+  executor: Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor
+  entry: command_to_importer_to_single_definition
+  stages:
+    - role: ReadSource
+      interface: IReadSourceStage
+      input: ImportRequest
+      output: ResearchAuthorizationSource
+      responsibilities: [verify_manifest_and_original_cell_provenance, read_cells_with_coordinates, materialize_readonly_all_school_snapshot]
+      dependencies: [workbook_reader, manifest_reader, IResearchAuthorizationUniversityQueryService]
+    - role: Validate
+      interface: IValidateStage
+      input: ResearchAuthorizationSource
+      output: ResearchAuthorizationValidated
+      responsibilities: [validate_approved_profile_headers_and_width, reject_empty_source]
+      dependencies: []
+    - role: ApplyBusinessRules
+      interface: IApplyBusinessRulesStage
+      input: ResearchAuthorizationValidated
+      output: ResearchAuthorizationRuled
+      responsibilities: [parse_year_and_seven_counts, resolve_school_from_readonly_snapshot, determine_source_token, preserve_source_row_grain, reject_invalid_counts_with_source_location]
+      dependencies: [readonly_school_snapshot]
+    - role: ShapeTarget
+      interface: IShapeTargetStage
+      input: ResearchAuthorizationRuled
+      output: ResearchAuthorizationShaped
+      responsibilities: [expand_each_business_row_into_seven_ordered_facts, preserve_warnings]
+      dependencies: []
+    - role: PrepareWrite
+      interface: IPrepareWriteStage
+      input: ResearchAuthorizationShaped
+      output: ResearchAuthorizationWritePlan
+      responsibilities: [project_exact_database_columns, verify_encoded_text_capacity, stamp_one_batch_time, preserve_warnings]
+      dependencies: [injected_clock, approved_text_encoding]
+    - role: Commit
+      interface: ICommitStage
+      input: ResearchAuthorizationWritePlan
+      output: ResearchAuthorizationCommitResult
+      responsibilities: [submit_plan_to_persistence_port, preserve_warnings]
+      dependencies: [IResearchAuthorizationPersistence]
+    - role: ProjectResult
+      interface: IProjectResultStage
+      input: ResearchAuthorizationCommitResult
+      output: ResearchAuthorizationOutcome
+      responsibilities: [project_counts_warnings_errors_and_trace]
+      dependencies: []
+  boundaries:
+    separate_models: [readonly_source_row, typed_business_row_with_seven_counts, expanded_target_fact, exact_persistence_data_model]
+    business_row_grain: one_source_row_without_grouping_or_deduplication
+    rules_forbidden: [database_access, persistence_field_projection, sequence_allocation, console_output]
+    persistence_adapter_owns: [transaction, live_schema_guard, business_key_allocation, bulk_insert]
+    command_owns: [argument_validation, provider_composition, summary_serialization, exit_code]
+    diagnostic_state: per_import_errors_preserve_source_location_without_cross_import_leakage
+    prohibited_extensions: [eighth_stage, second_executor, new_generic_pipeline_framework]
+business:
+  year: signed_Int32_from_cell_not_filename_invalid_year_is_error
+  count: signed_Int32_preserve_valid_negative_zero_and_positive
+  invalid_count: reject_entire_batch_before_prepare_or_commit_no_zero_fallback
+  count_precision: no_rounding_no_decimal_or_thousands_parsing
+  row_order: source_order_then_measure_contract_order
+  source_row_duplicates: retain_like_legacy_AddDataRowRange
+  measures:
+    - {header: 中華民國有實體審查專利公告數, investigate: ROC, type: PATENT}
+    - {header: 中華民國有實體審查新品種數, investigate: ROC, type: NEW_ITEM}
+    - {header: 美國專利公告數, investigate: US, type: PATENT}
+    - {header: 其他國家有實體審查專利公告數, investigate: OTHER, type: PATENT}
+    - {header: 其他國家有實體審查新品種數, investigate: OTHER, type: NEW_ITEM}
+    - {header: 已授權專利公告數, investigate: AUTHORISED, type: PATENT}
+    - {header: 已授權新品種數, investigate: AUTHORISED, type: NEW_ITEM}
+  totals: no_additional_total_rows
+  data_source: original_path_高教_HEDB_then_技專_TVEDB_then_統計處_STAT_last_match_wins_default_empty
+lookup:
+  legacy: ImportExcel/Public.cs:GetUniversity
+  projection: [UNIVERSITY_ID, UNIVERSITY_KEY, UNIVERSITY_NAME]
+  table: SYS_B_UNIVERSITY
+  filters: []
+  materialization: immutable_snapshot_once_per_import
+  lookup: compare_trimmed_source_id_to_snapshot_id_preserving_leading_zeros_and_alphanumeric_codes
+  comparison: legacy_DataTable_case_insensitive_string_match_no_numeric_padding
+  duplicate_ids: first_snapshot_occurrence_like_legacy_DataRow_Select
+  duplicate_order_limit: legacy_query_has_no_order_by_formal_reference_duplicates_require_separate_evidence
+  unknown_school: persist_dash_key_not_skip_row
+  rejected_reuse: shared_current_active_nonold_query_changes_legacy_predicates
+count_errors:
+  code: InvalidCount
+  fields: [code, message, source_file, source_row, source_column, raw_value]
+  invalid_inputs: [empty_text, noninteger_text, nonnumeric_text, Int32_overflow, fractional_numeric_value]
+  behavior: reject_entire_import_before_any_artifact_write_database_write_or_sequence_allocation
+  exit_code: 2
+  valid_zero: preserve_and_expand_normally
+warnings:
+  invalid_count_fallback: prohibited
+  count_warning_codes: []
+  outcome: retain_standard_warning_field_empty_for_count_validation
+persistence:
+  schema_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_RESEARCH_AUTHORIZATION_STATISTICS.md
+  columns:
+    - {name: RPT_SEQ, sql_type: int, nullable: false}
+    - {name: RESEARCH_AUTH_KEY, sql_type: varchar, length: 12, nullable: false}
+    - {name: RESEARCH_AUTH_SERIAL_KEY, sql_type: int, nullable: false}
+    - {name: DATA_SOURCE, sql_type: varchar, length: 12, nullable: false}
+    - {name: YEAR, sql_type: int, nullable: false}
+    - {name: UNIVERSITY_KEY, sql_type: varchar, length: 12, nullable: false}
+    - {name: INVESTIGATE, sql_type: varchar, length: 12, nullable: false}
+    - {name: TYPE, sql_type: varchar, length: 12, nullable: false}
+    - {name: COUNT, sql_type: int, nullable: false}
+    - {name: HAVE_DATA, sql_type: varchar, length: 1, nullable: false}
+    - {name: ACTIVE, sql_type: varchar, length: 1, nullable: false}
+    - {name: TRX_DATE, sql_type: varchar, length: 19, nullable: false}
+    - {name: TRX_USER_KEY, sql_type: varchar, length: 12, nullable: false}
+    - {name: TRX_USER_SERIAL_KEY, sql_type: int, nullable: false}
+    - {name: REPRESENTATIVE_UNIT, sql_type: varchar, length: 100, nullable: true}
+  fixed_values: {RESEARCH_AUTH_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  audit_date_format: yyyy/MM/dd HH:mm:ss
+  business_key: same_transaction_SEQ_RPT_12_character_uppercase_hex
+  mode: append_no_delete_or_update
+  rpt_seq: pending_D03_never_derive_from_business_sequence
+  proposed_offline_overlay:
+    approved: false
+    identity: [101, 3]
+    collation: Chinese_Taiwan_Stroke_CI_AS
+    reference: explicit_source_derived_simulated_school_fixture
+    formal_schema_verified: false
+    formal_reference_verified: false
+  providers: [json_new_artifact_only, explicitly_selected_mssql]
+  dry_run: no_database_writes_or_sequence_consumption
+  conflict: reject_dry_run_mssql_before_source_or_adapter_construction
+verification:
+  contract_lock: pending_115_source_identification_D03_and_review
+  skeleton: not_started
+  valid_red: not_started
+  expected_graph: not_generated_not_locked
+  implementation: not_started
+  observed_graph: not_generated
+  tests: not_run
+  acceptance: not_run
+  required_acceptance: independent_source_oracle_normalization_full_schema_all_columns_counts_seven_sums_two_no_reset_imports_existing_rows_unchanged_rollback_retry
+  reference_evidence: report_simulated_and_formal_separately

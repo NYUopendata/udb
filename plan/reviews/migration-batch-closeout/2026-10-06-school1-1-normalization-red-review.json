@@ -1,0 +1,23 @@
+{
+  "reviewer": "root",
+  "scope": "school_1_1_latest_sop_behavior_red",
+  "receipt": "src/cli/.local/school11/latest-sop-red-v2/receipt.json",
+  "receiptSha256": "5f7feac2127f3539480f674bc805315fc80cf087be5af82b20bdb1ebd07cb638",
+  "allRecordedHashesVerified": true,
+  "buildCompileDiscovery": "PASS",
+  "validAssertionRed": 24,
+  "controlPassed": 4,
+  "invalidRed": [
+    {
+      "test": "test_generic_mapping_has_verified_provenance[schema-validation]",
+      "reason": "ImportError: Draft202012Validator unavailable in installed jsonschema",
+      "action": "repair dependency and rerun separate schema RED before claiming schema gate"
+    }
+  ],
+  "approvedFill": [
+    "CLI fixed normalized boundary (19 cases)",
+    "generic school manifest provenance (4 cases)",
+    "independent source-row ledger (1 case)"
+  ],
+  "schemaGate": "PENDING_ENVIRONMENT_REPAIR"
+}

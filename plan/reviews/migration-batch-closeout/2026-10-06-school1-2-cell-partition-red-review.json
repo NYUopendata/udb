@@ -1,0 +1,14 @@
+{
+  "reviewer": "root",
+  "status": "PASS_VALID_BEHAVIOR_RED",
+  "receipt": "src/cli/.local/school12-shared-unpivot/partition-red/receipt.json",
+  "receiptSha256": "9ffd278d7cb069f494bd917ebd0a349e1cec3c8cdf067413780a7d16ba68d85b",
+  "actualResult": "Assert.False failed: malformed dropped-fee input succeeded",
+  "exits": {
+    "build": 0,
+    "test": 1,
+    "discovery": 0
+  },
+  "hashesAndSnapshotsVerified": true,
+  "requiredFix": "Every original source cell belongs exactly once to emitted or explicit valid omission inventory; no CLI source geometry reconstruction"
+}

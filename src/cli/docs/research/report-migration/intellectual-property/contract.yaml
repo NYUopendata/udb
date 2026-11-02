@@ -1,0 +1,185 @@
+schema: ipweb.contract.v1
+id: research.intellectual_property
+metadata:
+  version: 1.0.0
+  status: locked_for_implementation_offline_acceptance
+  date: '2026-10-04'
+  narrative: narrative.md
+  bdd: business.feature.md
+  evidence: review.md
+  implementation_authorized: true
+  lock_status: locked
+  approval:
+    date: '2026-10-04'
+    authority: user_confirmation_of_three_review_items
+    locked_decisions: [D01, D02, D04, D03_offline_overlay]
+    excluded_from_approval: [formal_reference_acceptance, formal_identity_and_collation_verification]
+scope:
+  legacy_form: ImportExcel/OpenData/Research/FrmSirdIntellectualProperty.cs
+  target_table: dbo.SIRD_INTELLECTUAL_PROPERTY_STATISTICS
+  registry: research_4
+  worktree: refactor/research
+  approved_decisions:
+    - Reuse the existing seven-stage definition and executor from Infrastructure.Seed 3.2.0.
+    - Preserve business warnings as nonblocking; do not convert them to import errors.
+    - Defer framework extension to https://github.com/NYUopendata/kernal/issues/26.
+    - Pair by year, university, representative unit and organization independently of source row order.
+    - Reject missing or duplicate measure rows and unknown kinds without silent filling or overwriting.
+    - Retain warnings in isolated per-import state and include them in downstream failure results without changing the shared framework.
+  excluded: [kernal_changes, new_builder, new_executor, eighth_stage, production_db_access, commit, push]
+architecture:
+  definition: Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition
+  executor: Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor
+  entry: command_to_importer_to_single_seed_definition
+  stages:
+    - role: ReadSource
+      interface: IReadSourceStage
+      types: [ImportRequest, IntellectualPropertySource]
+      responsibilities: [verify_manifest_and_hashes_before_queries, read_normalized_cells_with_coordinates, materialize_shared_university_lookup]
+      dependencies: [normalized_workbook_reader, manifest_reader, IUniversityQueryService]
+    - role: Validate
+      interface: IValidateStage
+      types: [IntellectualPropertySource, IntellectualPropertyValidated]
+      responsibilities: [validate_reviewed_profile, require_unique_headers_and_nonempty_rows, reject_unmapped_nonempty_columns]
+      dependencies: []
+    - role: ApplyBusinessRules
+      interface: IApplyBusinessRulesStage
+      types: [IntellectualPropertyValidated, IntellectualPropertyRuled]
+      responsibilities: [parse_typed_values, group_and_pair_business_facts, resolve_keys_from_snapshot, collect_nonblocking_warnings]
+      dependencies: [immutable_lookup_snapshot, shared_university_code_semantics]
+    - role: ShapeTarget
+      interface: IShapeTargetStage
+      types: [IntellectualPropertyRuled, IntellectualPropertyShaped]
+      responsibilities: [expand_four_kinds_by_eleven_organizations, validate_target_numeric_representability, preserve_warning_collection]
+      dependencies: [target_schema_contract]
+    - role: PrepareWrite
+      interface: IPrepareWriteStage
+      types: [IntellectualPropertyShaped, IntellectualPropertyWritePlan]
+      responsibilities: [project_exact_persistence_fields, validate_encoded_text_capacity, apply_one_batch_timestamp, preserve_warning_collection]
+      dependencies: [injected_clock]
+    - role: Commit
+      interface: ICommitStage
+      types: [IntellectualPropertyWritePlan, IntellectualPropertyCommitResult]
+      responsibilities: [submit_single_plan_to_selected_persistence_port, preserve_warning_collection]
+      dependencies: [IIntellectualPropertyPersistence]
+    - role: ProjectResult
+      interface: IProjectResultStage
+      types: [IntellectualPropertyCommitResult, IntellectualPropertyOutcome]
+      responsibilities: [project_counts_persistence_trace_and_warnings]
+      dependencies: []
+  boundaries:
+    models: [readonly_source_cells, typed_business_group, shaped_target_facts, exact_persistence_model]
+    rules_forbidden: [database_access, console_output, sequence_allocation, persistence_mapping]
+    commit_owns: [transaction, sequence_allocation, bulk_write]
+    command_owns: [argument_validation, provider_composition, summary_serialization, exit_code]
+    no_generic_extension_framework: true
+warnings:
+  ownership: report_specific_immutable_warning_record
+  fields: [code, message, source_rows, year, university_code, representative_unit, organization]
+  rules:
+    - code: OtherDescriptionMissing
+      when: other_amount_positive_and_comment_null_empty_or_dash
+    - code: SharesWithoutPrice
+      when: shares_positive_and_price_zero
+    - code: PriceWithoutShares
+      when: shares_zero_and_price_positive
+  behavior: continue_without_modifying_business_values
+  success_exit_code: 0
+  storage_failure_exit_code: 2
+  error_channel: existing_ValidationIssue_and_Seed_error_mapping
+  warning_channel: separate_Warnings_in_report_outcome_not_ErrorCollection_errors
+  failure_retention:
+    - Rules returns immutable warnings with business data.
+    - Rules stage wrapper captures the successful warning snapshot in report-local per-import state.
+    - Subsequent successful stages carry the same warnings in typed outputs.
+    - If Seed fails before ProjectResult, importer error projection includes the captured snapshot.
+    - Do not modify the shared accounting context or kernel executor.
+    - A fresh state is created per import; exceptions are errors rather than empty warning results.
+source:
+  original_readonly: true
+  command_input: shared_normalized_workbook_and_manifest
+  header_selection: exact_header_name_not_positional_offset
+  headers: [年度, 學校代碼, 學校名稱, 代表單位, 方式, 科技部, 經濟部, 農委會, 內政部, 衛生福利部, 原子能委員會, 勞動部, 中研院, 故宮博物院, 其他部會, 不須繳交科發基金之金額]
+  profiles:
+    - id: hedb_113_third
+      path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/研究類/高教-111-研4.各種智慧財產權衍生運用總金額表.xlsx
+      sha256: 68dd5e774bfeaad1046b1986eb356c0e9d8767ed16ebe059ecf22722435e5f1c
+      sheet: 工作表2
+      rows: 315
+      groups: 63
+      expected_target_rows: 2772
+    - id: tvedb_113_third
+      path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研4.各種智慧財產權衍生運用總金額表.xlsx
+      sha256: 33639fbfe48b058e6b7d7edbdeed62deb1c4c7a78bd637c4df01f88fcf0b63e0
+      sheet: 工作表1
+      rows: 185
+      groups: 37
+      expected_target_rows: 1628
+  deferred_profiles: [missing_representative_unit, unnamed_header, combined_workbook_with_index_sheet]
+  cell_policy:
+    supported: shared_string_inline_string_plain_string_numeric
+    trim_text: true
+    numeric_text: invariant_XML_numeric_value_preserved_not_display_style
+    formulas_booleans_errors_dates: reject_as_unsupported_profile_before_reference_lookup
+    physical_blank_row: stop_at_first_row_with_no_value_inline_text_or_formula
+    text_only_blank_row: not_a_terminator_validate_as_data
+    sparse_cells: preserve_column_positions_never_shift
+    merged_cells: reject_pending_separate_source_profile
+business:
+  group_key: [year_from_cell, university_code, representative_unit]
+  measures_per_organization: [cash, shares, share_price, other_amount, other_comment]
+  source_coordinates: preserve_each_measure_original_row_and_column
+  aliases:
+    Cash: [現金金額]
+    Shares: [股票股數, 股票-股數]
+    Price_of_shares: [股票股價, 股票-股價]
+    OtherComment: [其他項目說明, 其他-項目說明]
+    OtherAmount: [其他合計金額, 其他-合計金額]
+  group_order: first_source_occurrence
+  kind_order: [Cash, Shares, 'Price of shares', Other]
+  organizations: {科技部: A, 經濟部: B, 農委會: C, 內政部: D, 衛生福利部: E, 原子能委員會: H, 勞動部: I, 中研院: J, 故宮博物院: K, 其他部會: L, 不須繳交科發基金之金額: M}
+  organization_order: [A, B, C, D, E, H, I, J, K, L, M]
+  pairing: independent_of_row_order_and_isolated_by_complete_group_key
+  invalid_group_policy: reject_missing_or_duplicate_measure_rows_without_silent_fill_or_overwrite
+  unknown_kind_policy: reject
+  zeros_and_signed_values: preserve
+  numeric_parse: legacy_decimal_Parse_CurrentCulture_no_custom_silent_zero_fallback
+  year_parse: signed_Int32_from_cell_not_filename
+  comment: trimmed_source_text_null_to_dash_not_numeric_conversion
+  data_source: original_path_高教_HEDB_then_技專_TVEDB_then_統計處_STAT_last_match_wins_default_empty
+  university_lookup: shared_current_nonold_service_snapshot_unknown_key_dash
+persistence:
+  schema_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_INTELLECTUAL_PROPERTY_STATISTICS.md
+  columns: [RPT_SEQ, INTELLECTUAL_KEY, INTELLECTUAL_SERIAL_KEY, DATA_SOURCE, YEAR, UNIVERSITY_KEY, ORGANIZE, DOLLAR, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, KIND, COMMENT, REPRESENTATIVE_UNIT]
+  nullable: [ORGANIZE, COMMENT, REPRESENTATIVE_UNIT]
+  amount_sql_type: numeric(20,2)
+  fixed_values: {INTELLECTUAL_SERIAL_KEY: 1, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  audit_date_format: yyyy/MM/dd HH:mm:ss
+  key: shared_SEQ_RPT_12_uppercase_hex_same_transaction_as_bulk
+  mode: append_no_delete_or_update
+  rpt_seq: server_identity_required_validate_before_sequence_allocation_never_allocate_RPT_SEQ
+  rpt_seq_write_plan: zero_placeholder_not_an_identity_prediction
+  collation: verify_target_text_columns_codepage_950_before_sequence_allocation
+  amount_precision: reject_values_not_exactly_representable_at_scale_2_no_rounding
+  amount_max: '999999999999999999.99'
+  offline_overlay:
+    approved_by_user: true
+    identity: [101, 3]
+    collation: Chinese_Taiwan_Stroke_CI_AS
+    university_reference: simulated_source_derived_explicit_fixture
+    formal_schema_verified: false
+    formal_reference_verified: false
+  providers: [json_new_artifact_only, explicitly_selected_mssql]
+  dry_run: no_database_writes_or_sequence_consumption
+review_gates:
+  D01: approved_complete_key_order_independent_grouping_and_within_group_warning_pairing
+  D02: approved_fail_closed_missing_duplicate_unknown_kind
+  D03: approved_offline_overlay_only_formal_metadata_remains_unverified
+  D04: approved_report_local_warning_snapshot_and_failure_projection_no_shared_framework_changes
+  remaining_precision: resolved_4400_source_numeric_cells_at_most_two_fractional_digits_lossless_scale_2_only
+  source_edge_cases: resolved_flat_16_column_profiles_no_formulas_merged_or_blank_rows
+verification:
+  next: skeleton_and_executable_RED_then_expected_graph_before_fill
+  expected_graph: generate_from_approved_contract_and_reviewed_skeleton_before_fill
+  observed_graph: semantic_Roslyn_scan_after_fill_never_overwrite_expected
+  acceptance: independent_original_workbook_oracle_two_no_reset_runs_full_values_sums_and_transaction_rollback

@@ -1,16 +1,43 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.108.0
+- Version: 1.118.0
 - Status: implemented
-- Last updated: 2026-10-03
+- Last updated: 2026-11-02
 - Changelog:
-  - 1.108.0 / 2026-10-03: Formalize teacher prepared-age derived-report contract 1.0.0; age mapping composes existing rank buckets, retains unknown age0/NULL label and validates all27 view columns without a new importer.
-  - 1.107.0 / 2026-10-03: Formalize teacher prepared-total derived-report contract 1.0.0 from approved candidate 0.0.3; pure 14-field oracle, exact 25-column SQL parity and unchanged importer. No new writer or raw reimport.
-  - 1.106.0 / 2026-10-03: Accounting preprocessor 3.0.1 formally binds teacher metadata-only profile and four JSON schemas; complete manifest schema and validate real products without changing shared mechanics.
-  - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.5 explicitly projects integer YEAR/SEMESTER as varchar(11) for the readonly period string record; preserve order and Rules comparison.
-  - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.4 reuses shared ImportRequest/Seed support; absolute manifest source path, non-truncating normalized row reader and invariant 19-character audit date are required before correction red/fill.
-  - 1.105.0 / 2026-10-03: Add teacher integration 1.0.0 mapping-review contract before red/fill; preserve legacy value/default/query behavior and scope approved canonical ranks to newly imported rows.
+  - 1.118.0 / 2026-11-02: Integrate teacher history and normalization 3.3; preserve all five profiles, teacher provenance and school projection artifact guards.
+  - Teacher branch history (original branch-local versions; retained, not renumbered):
+    - 1.108.0 / 2026-10-03: Formalize teacher prepared-age derived-report contract 1.0.0; age mapping composes existing rank buckets, retains unknown age0/NULL label and validates all27 view columns without a new importer.
+    - 1.107.0 / 2026-10-03: Formalize teacher prepared-total derived-report contract 1.0.0 from approved candidate 0.0.3; pure 14-field oracle, exact 25-column SQL parity and unchanged importer. No new writer or raw reimport.
+    - 1.106.0 / 2026-10-03: Accounting preprocessor 3.0.1 formally binds teacher metadata-only profile and four JSON schemas; complete manifest schema and validate real products without changing shared mechanics.
+    - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.5 explicitly projects integer YEAR/SEMESTER as varchar(11) for the readonly period string record; preserve order and Rules comparison.
+    - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.4 reuses shared ImportRequest/Seed support; absolute manifest source path, non-truncating normalized row reader and invariant 19-character audit date are required before correction red/fill.
+    - 1.105.0 / 2026-10-03: Add teacher integration 1.0.0 mapping-review contract before red/fill; preserve legacy value/default/query behavior and scope approved canonical ranks to newly imported rows.
+  - 1.117.0 / 2026-11-02: Integrate school and master histories; normalization 3.2 preserves school and research dispatch, shared source-oracle corrections, and both branches' acceptance boundaries.
+  - School branch history (original branch-local versions; retained, not renumbered):
+    - 1.105.0 / 2026-10-03: Lock school1-1 fees/charges contract before red and fill; retain text ranges, first-wins grain, shared-current university lookup with empty fallback, ordered school-system lookup, and independent DB identity assumption.
+      - School0.5: acceptance-only independent raw-source oracle; process-bound replay/rollback evidence and guarded readonly local-Docker transport. Runtime behavior unchanged.
+  - 1.116.0 / 2026-10-21: Integrate research and accounting histories; preserve source-oracle normalization, identity acceptance rules and research contracts.
+  - Research branch history (original branch-local versions; retained, not renumbered):
+    - 1.109.0 / 2026-10-05: Research authorization contract 1.0.1 locks two latest 11410 third-delivery profiles (data113), strict exact Int32 counts with structured InvalidCount, all-school snapshot and seven-stage/15-column transaction boundary; one-way original numeric to normalized text retains exact source lexical authority; offline schema/reference limits retained.
+    - 1.108.0 / 2026-10-05: Research cooperative contract 1.0 locks category2, nine-column source profiles and seven Seed roles sharing the existing SpinOut read/query/persistence boundary; formal schema/reference remain unverified.
+    - 1.107.0 / 2026-10-05: shared.university_lookup 3.0 removes presentation CURRENT eligibility for all source imports while retaining active/non-old master, existing four-character matching, DISTINCT candidates and per-report missing behavior. Exact-ID lookup is unchanged. Independent oracles and isolated SQL boundaries updated; historical formal evidence is not upgraded.
+    - 1.106.0 / 2026-10-05: Research teacher-research-sponsor contract 1.1 locks seven stages, exact normalized-ID active/non-old source-school lookup, missing/ambiguous fail-before-write, Int32 warning semantics and nine-sponsor expansion. Historical 1.0 expected remains unchanged. Two real Excel profiles passed isolated twenty-column replay/rollback; formal schema/reference remain NOT_VERIFIED.
+    - 1.105.0 / 2026-10-03: Research first-slice contract 1.2 binds original source identity through hash-verified normalization manifests, new-only JSON output, and provider-independent fifteen-column plans; root-reviewed 1.1 places readonly lookup snapshots in ReadSource. Shared normalization 3.1 adds research profile metadata without algorithm changes. Full green passed; isolated source/SQL acceptance remains pending.
+  - 1.115.1 / 2026-10-03: Financial identity acceptance1.0.1 aligns current-school predicate and DISTINCT key/name ambiguity with runtime; owned SQL fixtures explicitly use Chinese_Taiwan_Stroke_CI_AS.
+  - 1.115.0 / 2026-10-03: Financial identity acceptance1.0 and persistence2.2 define pre-state upsert/LOG validation, dual-mode identity SQL fixtures and readonly verifier v3; runtime unchanged.
+  - 1.114.0 / 2026-10-03: Accounting identity-acceptance1.0 and four persistence3.0 restore database-owned identity, independent source oracles and identity-backed rollback fixtures; formal schema equivalence remains unclaimed.
+  - 1.113.0 / 2026-10-02: Accounting test-delivery1.0 requires case-owned SQL fixtures, durable mixed commit and reusable source oracle without task dependencies.
+  - 1.112.1 / 2026-10-02: Declare shared SYS_SEQ Int32 capacity and financial-situation serial overflow guards before implementation.
+  - 1.112.0 / 2026-10-02: Runtime2.0 removes accounting lookup selector; cash-flow5.0 and tuition2.0 synchronize CLI options, direct Seed and report parser authority.
+  - 1.111.0 / 2026-10-02: Financial-situation persistence2.1 schema constraints and complete mixed insert/log/update materialization.
+  - 1.110.1 / 2026-10-02: Financial-situation persistence 2.0.1 preserves varchar audit date in query and LOG, without expanding schema scope.
+  - 1.110.0 / 2026-10-02: Financial-situation 2.0 source-grain Rules/Shape contract and user-ratified current ACTIVE=N school-group upsert; persistence runtime unchanged.
+  - 1.109.0 / 2026-10-02: Private-capital-expenditure import/persistence 2.0 source-grain Rules, Shape expansion, allocated SQL primary key and schema constraints.
+  - 1.108.0 / 2026-10-02: Private-current-expenditure 2.0 proposed source-grain/Shape, approved ToEven and persistence/schema amendments before red-first.
+  - 1.107.0 / 2026-10-02: Private-all-incomes 2.0 source-grain/Shape roles and persistence allocation/schema amendment before red-first.
+  - 1.106.0 / 2026-10-02: Related-ratio 2.0.0 proposes source-grain Rules and Shape-owned expansion; explicit breaking intermediate trace counts, contract before red/fill.
+  - 1.105.0 / 2026-10-02: Accounting runtime 1.2.2 declares ten readonly-query Rules stages Effect; metadata-only identity gate, no business or query changes.
   - 1.104.0 / 2026-10-02: Integrate master institutional-evaluation commands and history without dropping student migrations; retain separately approved normalized-ID lookup and move its verifier under tools/acceptance.
   - 1.103.0 / 2026-10-02: STUDB suspension0.3 role contract before fill; typed year ownership, true Shape capacity, checked adapter.
   - 1.102.0 / 2026-10-02: STUDB student statistics0.2 role contract before fill; source program payload and Shape fixed-code mapping.
@@ -140,6 +167,19 @@ narrative binding documents.
 1.0.2：JSON output限新路徑、ReadSource preflight與FileMode.CreateNew共同防覆寫來源；兩provider共用Prepare固定欄，JSON明示完整22欄投影，隔離CP950/collation不升格formal。
 
 1.0.3：root核准report-owned OpenXML reader，固定flat首列表頭與實體Blank停止；不沿用shared whitespace/metadata停止，先新增physicalblank／emptystring／formula red。
+## school.fees_charges_standards.import
+
+### 0.1.0 - 2026-10-03
+
+Contract／QA review 後、red 前鎖定校1-1。ReadSource owns readonly source/reference DTO，Rules 純業務、Shape 容量與 VARCHAR YEAR、Prepare technical plan，Commit 單一 JSON/MSSQL port。兩 profile、文字費用、shared-current lookup 差異與 offline identity 假設明列；正式 schema／驗收尚未完成。
+
+0.2.0 provenance amendment（追加 red 前）：既有 --manifest 為校1-1必填，ReadSource先驗原始sourcePath可讀及source/output SHA-256，再lookup；分類以原完整來源路徑而非normalized檔名。Root與research cross-review已核准此protocol。
+
+0.3.0 review amendment（追加 red 前）：ReadSource effect clock沿immutable DTO傳遞；Prepare完整17欄provider-independent plan，SQL只替換實際business key。JSON output強制fresh+CreateNew防source覆寫；CP950離線collation假設與bootstrap核對明列。
+
+Shared preprocessor 3.1.0（追加 red 前）：新增school schema dispatch，沿用同一normalize_excel與engine；不新增專屬腳本或資料轉換。
+
+School0.4.0 clarification（追加red前）：legacy row.Cells physical Blank與顯示空白不同；readonly reader不以空字串／空白文字／formula終止，已觀察兩份來源皆無blank row。
 
 ## shared.acceptance_db.bootstrap
 
@@ -552,6 +592,12 @@ Change type: initial contract baseline.
 
 ## accounting.cli_runtime.environment
 
+### 1.2.2 - 2026-10-02
+
+- 十條會計 Rules stage 的唯讀 QueryService 依賴宣告 Effect，其餘角色不變。
+- 僅 metadata 修正；要求十個 red、六十個 control、full-source identity 與 fresh semantic binding 比對。
+- 不改查詢、展列、Seed 接線、交易與 CLI 選項；Shape／helper 等重整另批，正式來源重播不升格。
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -579,6 +625,11 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-cli-runtime.md`.
 
 ## accounting.private_all_incomes.import
+
+### 2.0.0 / 2026-10-02
+
+- Rules source-grain business records, Shape-owned eight types including source TOTAL; explicit N/N then N/8N trace.
+- Preserve error order and unrounded amount; user approved restoring percent midpoint ToEven to match legacy, with positive/negative midpoint red-first tests.
 
 ### 1.2.0 - 2026-04-29
 
@@ -608,6 +659,16 @@ Change type: initial contract baseline.
 
 ## accounting.private_all_incomes.persistence
 
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+### 2.0.0 / 2026-10-02
+
+- Same-transaction allocated key minus one checked SQL RPT_SEQ, schema-constrained full materialization, two-run source parity and real rollback.
+- Canonical oracle follows nonzero allocation and full SQL numeric scale; JSON indices remain unchanged.
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -618,6 +679,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-all-incomes-persistence.md`.
 
 ## accounting.private_current_expenditure.import
+
+### 2.0.0 - 2026-10-02
+
+Change type: major, proposed before red-first.
+
+來源粒度 Rules、Shape 十類展開與 trace；使用者核准本張恢復 ToEven，TOTAL 原值保留。
 
 ### 1.2.0 - 2026-04-29
 
@@ -647,6 +714,17 @@ Change type: initial contract baseline.
 
 ## accounting.private_current_expenditure.persistence
 
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+### 2.0.0 - 2026-10-02
+
+Change type: major, proposed before red-first.
+
+同交易 allocated key 減一為 RPT_SEQ；完整 materialization、schema 約束、非零 offset 與 NT 五位 oracle。
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -657,6 +735,8 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-current-expenditure-persistence.md`.
 
 ## accounting.private_capital_expenditure.import
+
+- 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
 
 ### 1.2.0 - 2026-04-29
 
@@ -685,6 +765,13 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
 
 ## accounting.private_capital_expenditure.persistence
+
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+- 2.0.0 / 2026-10-02: User-approved source/target stage roles and transaction-allocated RPT_SEQ; fifth-decimal/schema acceptance.
 
 ### 1.0.0 - 2026-04-24
 
@@ -738,6 +825,12 @@ Change type: initial contract baseline.
 
 ## accounting.financial_situation.import
 
+### 2.0.0 / 2026-10-02
+
+- Rules source grain and Shape expansion; intermediate trace cardinality explicitly changes.
+- User ratified current ACTIVE=N, school-group upsert and profile-specific TRACE semantics; no persistence runtime change.
+- Schema enforcement gaps and MT01 remain separate outstanding work.
+
 ### 1.3.0 - 2026-04-29
 
 Change type: minor, backward compatible.
@@ -777,6 +870,19 @@ Change type: initial contract baseline.
 
 ## accounting.financial_situation.persistence
 
+### 2.2.0 / 2026-10-03
+
+- 主表identity與LOG copy/identity分開驗收，before snapshot＋Excel獨立推導mixed insert/update／舊值LOG，替换v2新值比較。
+- case-owned identity fixtures補兩LOG模式成功、晚期update失敗回滾及容許identity gap的retry；日期與serial容量回歸保留。契約／QA先於red，本中央索引於closeout補登。
+
+- 2.0.1 / 2026-10-02: Preserve stored TRX_DATE text exactly in existing-record query and LOG snapshot; fix second-import length overflow.
+
+### 2.0.0 / 2026-10-02
+
+- Rules source grain and Shape expansion; intermediate trace cardinality explicitly changes.
+- User ratified current ACTIVE=N, school-group upsert and profile-specific TRACE semantics; no persistence runtime change.
+- Schema enforcement gaps and MT01 remain separate outstanding work.
+
 ### 1.1.0 - 2026-04-24
 
 Change type: minor, backward compatible.
@@ -796,6 +902,12 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-financial-situation-persistence.md`.
 
 ## accounting.related_ratio.import
+
+### 2.0.0 - 2026-10-02
+
+- Rules 保留 N 個來源粒度 business records，Shape 才展開固定四比率。
+- 明示公開中間 trace counts 變更；來源數值、錯誤／lookup 順序、寫入計畫與持久化保持。
+- 契約先於 red／實作；source replay 不豁免，尚未完成驗收。
 
 ### 1.2.0 - 2026-04-29
 
@@ -826,6 +938,17 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-related-ratio.md`.
 
 ## accounting.related_ratio.persistence
+
+### 3.0.0 / 2026-10-03
+
+- RPT_SEQ 由 destination IDENTITY 產生；移除業務 key 減一推導，保留 placeholder、SYS_SEQ 與 materialization 防護。
+- 2.0 的 collision 歸因僅適用遺漏 identity 的 fixture，已撤回；九個獨立 oracle 及四個 identity rollback fixture 已驗證，正式 schema 不冒稱等價。
+
+### 2.0.0 - 2026-10-02
+
+- 修正已重現的第二輪匯入 RPT_SEQ PK 碰撞：SQL 使用同交易 SEQ_RPT key 減一、checked Int32；JSON batch index 保持。
+- DataTable NOT NULL／字串長度對齊 ERD；增加兩輪不清表與 materialization／bulk failure 真實回滾 gate。
+- Contract amendment 先於 red／fill；尚未完成驗收。
 
 ### 1.0.0 - 2026-04-23
 
@@ -1190,6 +1313,15 @@ Change type: initial contract baseline.
 
 ## accounting.excel_normalization.preprocessor
 
+### 3.3.0 - 2026-11-02
+
+- 整合教師 profile、來源列／欄位追蹤與 XLS 轉檔，保留校務與研究的既有投影、防覆寫及來源契約。
+
+### 3.2.0 - 2026-11-02
+
+- 整合校務與研究分支的 schema dispatch，保留 accounting、student、school、research 四類產物契約及校務 provenance。
+- 兩個分支的 3.1.0 profile 紀錄各自保留；整合不改變來源數值或既有正規化演算法。
+
 ### 3.0.1 - 2026-10-03
 
 Change type: additive metadata and schema documentation completeness.
@@ -1380,3 +1512,7 @@ Source program名稱保留於Rules、fixed-code target對應歸Shape；原numeri
 - [校務評鑑匯入敘事](narratives/institutional-evaluation.md)：驗收條件連結。
 - [校務評鑑測試設計](../evaluation-institutional-evaluation/test-design.md)：驗證範圍與操作程序。
 - [本次技專第二週期 evidence](../../../../core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/README.md)：來源、差異、G1 Docker MSSQL、第一次 G2 安全停止、View 部署及其後 G2 新連線驗收的完整紀錄。
+
+## 2026-10-05 research.spin_out 1.0.0
+
+Root-reviewed contract locks all 17 source profiles, active legacy full-cohort lookup, fixed 113 zero fill, seven Seed stages, main 14 / employee 9 ERD columns with trx_user, atomic parent-child persistence, warnings and explicit simulated-reference/identity overlay. Formal metadata and cohort remain NOT_VERIFIED. See research/report-migration/spin-out/root-contract-review.md.

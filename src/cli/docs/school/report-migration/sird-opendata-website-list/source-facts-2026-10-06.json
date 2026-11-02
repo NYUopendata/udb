@@ -1,0 +1,279 @@
+{
+  "inventory": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+      "sha256": "a323e61dcbac56be827b28ffdb512c7522857eba4783df1a8afed74496e58130",
+      "selected": false,
+      "sheet": "工作表1",
+      "rows": 73,
+      "columns": 6,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第一次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+      "sha256": "9ffff7c0ea6d7558c7499f61ae284b81b890f250879f4e8e6769cb2fc2d32db7",
+      "selected": false,
+      "sheet": "Error Report",
+      "rows": 20,
+      "columns": 7,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "錯誤訊息"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+      "sha256": "6719f4a0db85de6a86cfc2a6f074327718a670a5cfc52b398dd04da88557985c",
+      "selected": true,
+      "sheet": "工作表1",
+      "rows": 73,
+      "columns": 6,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址"
+      ],
+      "merged": [],
+      "years": {
+        "114": 73
+      },
+      "schools": 73,
+      "cellTypes": {
+        "s": 438
+      },
+      "formats": {
+        "@": 438
+      },
+      "emptyByHeader": {
+        "學年度": 0,
+        "學校代碼": 0,
+        "學校名稱": 0,
+        "課程資訊公開網址": 0,
+        "採購案件公告網址": 0,
+        "學校資訊公開網址": 0
+      },
+      "maxLengthByHeader": {
+        "學年度": 3,
+        "學校代碼": 4,
+        "學校名稱": 18,
+        "課程資訊公開網址": 110,
+        "採購案件公告網址": 99,
+        "學校資訊公開網址": 117
+      },
+      "explicitCellCounts": {
+        "6": 73
+      }
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+      "sha256": "0b35e8f60b18b64be4dcff828dbbc8b3614ea283eabf0b1c229b3465e08379f5",
+      "selected": false,
+      "sheet": "Error Report",
+      "rows": 16,
+      "columns": 7,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "錯誤訊息"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址.xlsx",
+      "sha256": "beed132ee5e062078a27db80a11524c966339d5d251fee6ddb945e8a370bea9d",
+      "selected": false,
+      "sheet": "工作表2",
+      "rows": 73,
+      "columns": 6,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第二次/校務類/114-技專校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+      "sha256": "94d2a2db5de271388d7aaa46b03511bdc049fc5425383a019202d485b037ec91",
+      "selected": false,
+      "sheet": "Error Report",
+      "rows": 17,
+      "columns": 7,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "錯誤訊息"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+      "sha256": "6f0ea0011fc06e04fac19809fc22b65925e62776264a342544dc62aa059d0f2a",
+      "selected": false,
+      "sheet": "工作表1",
+      "rows": 74,
+      "columns": 6,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第一次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+      "sha256": "7889d819edb52108d252a6d096d90a85487717fad2a7a61fbf37cb8882049c10",
+      "selected": false,
+      "sheet": "Error Report",
+      "rows": 13,
+      "columns": 7,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "錯誤訊息"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+      "sha256": "589707c4ffa90ff74c95290e6e57f6455942b9eab39f56d6039d2eddb8d53a14",
+      "selected": true,
+      "sheet": "工作表1",
+      "rows": 74,
+      "columns": 6,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址"
+      ],
+      "merged": [],
+      "years": {
+        "114": 74
+      },
+      "schools": 74,
+      "cellTypes": {
+        "s": 444
+      },
+      "formats": {
+        "@": 444
+      },
+      "emptyByHeader": {
+        "學年度": 0,
+        "學校代碼": 0,
+        "學校名稱": 0,
+        "課程資訊公開網址": 0,
+        "採購案件公告網址": 0,
+        "學校資訊公開網址": 0
+      },
+      "maxLengthByHeader": {
+        "學年度": 3,
+        "學校代碼": 4,
+        "學校名稱": 21,
+        "課程資訊公開網址": 161,
+        "採購案件公告網址": 134,
+        "學校資訊公開網址": 123
+      },
+      "explicitCellCounts": {
+        "6": 74
+      }
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+      "sha256": "d344bed3aaa74dfca62a755ef23e05c9110e240c67961703796125bd8597e471",
+      "selected": false,
+      "sheet": "Error Report",
+      "rows": 16,
+      "columns": 7,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "錯誤訊息"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址.xlsx",
+      "sha256": "9d3c6e4bf6997f95034d4e927359e5f0663ca7789bb95ab00a7d42e73a5c6dac",
+      "selected": false,
+      "sheet": "工作表2",
+      "rows": 74,
+      "columns": 6,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址"
+      ],
+      "merged": []
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第二次/校務類/114-高教校14.學校課程、採購及校務資訊公開網址問題..xlsx",
+      "sha256": "cc79fa9e5b9df7476682f2b1441e99a2cc014b04eaba8dadf275dcfe7fd1bf3e",
+      "selected": false,
+      "sheet": "Error Report",
+      "rows": 13,
+      "columns": 7,
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "錯誤訊息"
+      ],
+      "merged": []
+    }
+  ],
+  "formatterParity": {
+    "status": "PASS",
+    "cellsCompared": 894,
+    "numericCells": 0,
+    "unionSchools": 147,
+    "npoi": "NPOI.Core, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1"
+  }
+}

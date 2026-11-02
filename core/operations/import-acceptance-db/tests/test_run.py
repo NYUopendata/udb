@@ -48,6 +48,22 @@ def test_tampered_sql_rejected(tmp_path):
         op.load_plan(tmp_path)
 
 
+def test_snapshot_preserves_lowercase_research_table_names(tmp_path):
+    manifest = snapshot(tmp_path)
+    name = "sird_spin_out_and_cooperative_info"
+    manifest["tables"][name] = {"rows": []}
+    (tmp_path / "snapshot.json").write_text(json.dumps(manifest))
+    plan = op.load_plan(tmp_path)
+    assert f"COUNT_BIG(*) FROM dbo.[{name}]" in plan["verify"]
+    assert f"OBJECT_ID(N'dbo.{name}', N'U')" in plan["verify"]
+
+
+@pytest.mark.parametrize("name", ["x];DROP TABLE SYS_SEQ;--", "dbo.example", "x'y", "x\ny", "1table", "", None])
+def test_invalid_table_identifier_rejected(name):
+    with pytest.raises(op.OperationError):
+        op.table_name(name)
+
+
 @pytest.mark.parametrize("sql", [":connect remote", ":!! touch /tmp/no", "!! echo unsafe"])
 def test_sqlcmd_directives_rejected(tmp_path, sql):
     snapshot(tmp_path, sql)

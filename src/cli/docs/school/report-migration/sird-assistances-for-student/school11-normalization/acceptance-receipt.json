@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "endpoint": "127.0.0.1,14382",
+  "database": "IPWEB_SCHOOL1011_SCHOOL10_FIXED_20261006",
+  "containerId": "9162c26e934a2f34f50a69086be98a8269feb0c116397a05782155ef7ca53e56",
+  "initialRows": 281,
+  "initialSequence": 281,
+  "finalRows": 1701,
+  "finalSequence": 1701,
+  "identity": 4263,
+  "profiles": [
+    {
+      "profile": "higher-non-a",
+      "rows": 748,
+      "lateCheckRollback": true,
+      "retry": true,
+      "duplicateRejected": true,
+      "all16Columns": true
+    },
+    {
+      "profile": "technical-non-a",
+      "rows": 672,
+      "lateCheckRollback": true,
+      "retry": true,
+      "duplicateRejected": true,
+      "all16Columns": true
+    }
+  ],
+  "mixedAtomicRollback": true,
+  "emptySelectionNoop": true,
+  "sourceHashesUnchanged": true,
+  "formalShape": "READONLY_SNAPSHOT_MATCHED",
+  "referenceMode": "SIMULATED_SOURCE_DERIVED",
+  "productionConnections": 0,
+  "productionWrites": 0
+}

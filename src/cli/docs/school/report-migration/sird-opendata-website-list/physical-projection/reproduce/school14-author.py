@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,copy,hashlib
+r=Path.cwd();p=r/'src/cli/config/school-normalization.headers.json';j=json.loads(p.read_text());base=copy.deepcopy(next(m for m in j['mappings'] if m['id']=='school-sird-director-and-supervisor-list-hedb-114'));fields=['學年度','學校代碼','學校名稱','課程資訊公開網址','採購案件公告網址','學校資訊公開網址','採購案件公告網址2'];headers=['原始列號','原始列序']+fields+['存在欄位順序']
+for sector,label in [('hedb','高教'),('tvedb','技專'),('controlled-seven','controlled')]:
+ m=copy.deepcopy(base);m['id']='school-sird-opendata-website-list-'+sector+'-114';m['fileNamePattern']='.*114-'+label+'校14\\.學校課程、採購及校務資訊公開網址\\.xlsx$' if sector!='controlled-seven' else '.*校14-seven-column-controlled\\.xlsx$';m['sheetName']='工作表1';raw=fields[:6] if sector!='controlled-seven' else fields[:4]+[fields[6]]+fields[4:6];m['sourceHeaders']=[raw];m['headers']=headers;m['target']={'titleZh':'校14資訊公開網址-'+sector,'legacyForm':'FrmSirdOpenDataWebSiteList.cs','table':'SIRD_OPENDATA_WEBSITE_LIST','dataSource':sector.upper()};m['output']['reportName']='校14-'+sector;pol=m['physicalProjection'];pol['columns']=[{'sourceColumn':i+1,'targetHeader':h}for i,h in enumerate(raw)];pol['constantColumns']=[];pol['absentColumns']=[fields[6]] if sector!='controlled-seven' else [];j['mappings'].append(m)
+p.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n')
+p=r/'src/cli/docs/contracts/school-sird-opendata-website-list.contract.yaml';s=p.read_text().replace('version: 0.2.0','version: 0.3.0').replace('status: approved_gate_a_for_expected_lock','status: shared_normalization_approved_for_red').replace('new_byte_copy_manifest_original_and_output_SHA_and_exact_bytes','shared_JSON_physicalProjection_fixed10_full_original_config_output_hashes_and_cell_ledger').replace('first_sheet_only: true','worksheet: explicit_mapping_bound_approved_sheet_no_first_sheet_fallback').replace('text_and_numeric_General_no_formula_merged_or_styled_numeric','text_only_no_nonblank_numeric_formula_or_merges').replace('termination: first_all_physical_cells_blank_row_or_legacy_blank_column_exceeds_physical_count_cell_stop','termination: Python_declared_blank_row_and_tail_policy_full_excluded_original_inventory').replace('Effect_manifest_and_first_sheet_physical_cells_original_basename_classification','Effect_fixed10_manifest_and_original_report_passthrough_binding_original_basename_classification').replace('Pure_nonempty_unique_six_or_seven_headers_and_complete_physical_cells','Pure_nonempty_fixed_semantic_fields_complete_profile_presence').replace('original_NPOI_allcells_to_bytecopy_JSON12_SQL13_every_field','independent_original_Excel_allcells_to_JSON12_SQL13_every_field').replace('normalizer: src/cli/tools/excel/normalize_sird_opendata_website_list.py','normalizer: src/cli/tools/excel/normalize_excel.py')
+s+='''
+shared_normalization_amendment:
+  authority: user_Python_JSON_fixed_CLI_and_root_approved_2026_10_06
+  fixed_columns: [原始列號, 原始列序, 學年度, 學校代碼, 學校名稱, 課程資訊公開網址, 採購案件公告網址, 學校資訊公開網址, 採購案件公告網址2, 存在欄位順序]
+  profiles: two_114_original_six_column_and_one_controlled_seven_column_explicit_mappings
+  numericFormats: {}
+  optional_absent: six_column_profiles_declare_PURCHASE2_absent_not_optional_blank_no_fourth_output
+  presence: unique_fixed_semantic_headers_in_original_physical_cell_order_preserved_by_Rules
+  source_count: all_original_inventory_including_structurally_excluded_rows
+  report_passthrough: optional_original_header_and_row_values_bound_to_manifest_original_rows_no_fixed_technical_columns
+  report_text: complete_untrimmed_original_six_or_seven_columns_literal_text
+  ledger: all_original_header_and_data_cells_unique_disposition_plus_explicit_absent_column_reason
+  cli: no_original_geometry_numeric_display_blank_tail_or_bytecopy_fallback
+  business: original_basename_only_classification_reference_before_year_URL_expansion_HTTP_and_report_failure_semantics_unchanged
+  acceptance: original_147_school_URLs_skip_NotEvaluated_no_external_probe_controlled_localhost_HTTP_and_full_report_readback
+  oracle: independent_original_Excel_not_normalized_or_mapping_execution
+''';p.write_text(s)
+p=r/'src/cli/src/IPWeb.AccountingImport.Contracts/School/SirdOpenDataWebsiteListContracts.cs';s=p.read_text();s=s.replace('IReadOnlyList<SirdOpenDataWebsiteListSourceRow> Rows);','IReadOnlyList<SirdOpenDataWebsiteListSourceRow> Rows, IReadOnlyList<string>? OriginalReportHeaders = null, IReadOnlyList<SirdOpenDataWebsiteListOriginalReportRow>? OriginalReportRows = null);',1);s=s.replace('public sealed record SirdOpenDataWebsiteListValidated','public sealed record SirdOpenDataWebsiteListOriginalReportRow(int RowNumber, IReadOnlyList<string> Values);\npublic sealed record SirdOpenDataWebsiteListValidated',1);p.write_text(s)
+d=r/'src/cli/docs/school/report-migration/sird-opendata-website-list/physical-projection';d.mkdir(parents=True,exist_ok=True);e=json.loads((d.parent/'expected-graph.json').read_text());e['contractVersion']='0.3.0';e['contractSha256']=hashlib.sha256((r/'src/cli/docs/contracts/school-sird-opendata-website-list.contract.yaml').read_bytes()).hexdigest();e['types'].append('IPWeb.AccountingImport.Contracts.School.SirdOpenDataWebsiteListOriginalReportRow');(d/'expected-graph.json').write_text(json.dumps(e,ensure_ascii=False,indent=2)+'\n')

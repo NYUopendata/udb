@@ -17,6 +17,8 @@ public sealed class JsonTeacherTeachingRatioPersistence : ITeacherTeachingRatioP
         TeacherTeachingRatioWritePlan writePlan,
         TeacherTeachingRatioImportRequest request)
     {
+        if (request.Target != TeacherTeachingRatioPersistenceTarget.Json || !request.DryRun)
+            throw new SchoolImportException([new("PersistenceTargetMismatch", "JSON requires a request preview target; existing write-plan DryRun is informational.", null, null)]);
         if (string.IsNullOrWhiteSpace(request.OutputPath))
         {
             throw new SchoolImportException(
@@ -26,11 +28,17 @@ public sealed class JsonTeacherTeachingRatioPersistence : ITeacherTeachingRatioP
         }
 
         var outputPath = Path.GetFullPath(request.OutputPath);
-        var directory = Path.GetDirectoryName(outputPath);
-        if (!string.IsNullOrWhiteSpace(directory))
+        var protectedPaths = new List<string?> { request.FilePath, request.SourceManifestPath };
+        if (!string.IsNullOrWhiteSpace(request.SourceManifestPath))
         {
-            Directory.CreateDirectory(directory);
+            using var manifest = JsonDocument.Parse(File.ReadAllText(request.SourceManifestPath));
+            protectedPaths.Add(manifest.RootElement.GetProperty("sourcePath").GetString());
+            protectedPaths.Add(manifest.RootElement.GetProperty("outputPath").GetString());
         }
+        if (protectedPaths.Where(p => !string.IsNullOrWhiteSpace(p)).Any(p => Path.GetFullPath(p!) == outputPath) || File.Exists(outputPath) || Directory.Exists(outputPath) || new FileInfo(outputPath).LinkTarget is not null)
+            throw new SchoolImportException([new("OutputInputCollision", "JSON output must be a new path distinct from all source and manifest paths.", null, null)]);
+        for (var parent = Directory.GetParent(outputPath); parent is not null; parent = parent.Parent)
+            if (parent.LinkTarget is not null) throw new SchoolImportException([new("OutputInputCollision", "Output symlink directories are unsupported.", null, null)]);
 
         var preparedRowCount = writePlan.RatioRows.Count + writePlan.AllocationRows.Count;
         var result = new TeacherTeachingRatioPersistenceResult(
@@ -47,7 +55,10 @@ public sealed class JsonTeacherTeachingRatioPersistence : ITeacherTeachingRatioP
             Persistence: result,
             WritePlan: writePlan);
 
-        File.WriteAllText(outputPath, JsonSerializer.Serialize(artifact, JsonOptions));
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(artifact, JsonOptions);
+        Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+        using var stream = new FileStream(outputPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+        stream.Write(bytes);
         return result;
     }
 }

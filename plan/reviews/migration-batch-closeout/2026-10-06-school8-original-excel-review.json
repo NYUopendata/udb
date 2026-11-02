@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Original openpyxl values plus direct OOXML header/data cell inventory; no normalization/oracle imports",
+  "sourceSHA256": "91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045",
+  "sourceRows": 166,
+  "originalColumns": 17,
+  "headerRows": 5,
+  "headerMerges": 14,
+  "all18BusinessFieldsAndOrderEqual": true,
+  "originalPhysicalCells": 2907,
+  "allPhysicalRawValuesAndTypesEqual": true,
+  "originalSubtotalRetained": true,
+  "jsonSupplementCompleteStateUnchanged": true,
+  "jsonAndTwoSQLRoundsAndRetry": true,
+  "rollbackRowsAndSequenceUnchanged": true,
+  "referencesUnchanged": true,
+  "initialRows": 1317,
+  "finalRows": 1815,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_VERIFIED"
+}

@@ -1,8 +1,191 @@
 schema: ipweb.school.migration-checklist.v1
-version: 1.3.0
+version: 1.40.0
 status: active
-last_updated: 2026-05-21
+last_updated: 2026-10-07
+current_inventory:
+  facts: inventory-2026-10-03.json
+  narrative: inventory-2026-10-03.md
+  ordered_next: null
+  pending_slices: []
+  dispatch_policy: sequential_per_slice_preprocessing_cli_boundary_acceptance_commit_school3_legacy_retained
+  historical_inherited_sop: 1.19.0
+  historical_reviewed_sop: 1.20.0
+  current_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
+  school17_accepted_profile_evidence: PASS_seven_profiles_latest_SOP_original_Excel_13754_cells_746_rows
+  historical_school17_new_sop_acceptance: NOT_RUN_at_historical_TierB_closeout
+  formal_schema_metadata: PARTIAL_school3_and_school1011_readonly_verified_other_slice_limits_unchanged
+  active_slice_review: graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md
+  audit_baseline_commit: 1dd3ce5dd5eaa750329fc5fb23408a3cba50b9d1
+  audit_kind: all_18_approved_offline_migrations_complete_school3_RPT_MST_KEY_SQL_reacceptance_PASS_formal_import_retained
+  migration_complete_count: 18
+  migration_pending_count: 0
+  active_handoff: handoff.md
+  active_worklog: worklog.md
 revision_log:
+  - version: 1.40.0
+    date: 2026-10-07
+    change_set: [school3_source_YEAR_direct_to_RPT_MST_KEY_isolated_SQL_two_rounds_raw_oracle_rollback_retry]
+    status_delta: 18_approved_offline_migrations_done_0_pending_formal_import_retained_issue327_tracks_production_boundary
+  - version: 1.39.0
+    date: 2026-10-06
+    change_set: [school17_required_manifest_fixed9_complete_worksheet_ledger_original_Excel_two_table_SQL]
+    status_delta: historical_17_migration_done_1_pending_before_school3_RPT_MST_KEY_offline_reacceptance
+  - version: 1.38.0
+    date: 2026-10-06
+    change_set: [school16_shared_JSON_fixed6_original_Excel_SQL_identity_gaps_preserved]
+    status_delta: 16_migration_done_2_pending_school3_formal_issue327_pending
+  - version: 1.37.0
+    date: 2026-10-06
+    change_set: [school15_shared_JSON_fixed17_original_Excel_SQL_explicit_CP950_projection]
+    status_delta: 15_migration_done_3_pending_school3_formal_issue327_pending
+  - version: 1.36.0
+    date: 2026-10-06
+    change_set: [school14_shared_JSON_fixed10_original_report_passthrough_original_Excel_SQL_controlled_HTTP]
+    status_delta: 14_migration_done_4_pending_school3_formal_issue327_pending
+  - version: 1.35.0
+    date: 2026-10-06
+    change_set: [school13_shared_JSON_text_only_fixed13_original_Excel_full_role_disposition_noreset_SQL]
+    status_delta: 13_migration_done_5_pending_school3_formal_issue327_pending
+  - version: 1.34.0
+    date: 2026-10-06
+    change_set: [school12_shared_JSON_fixed12_source_inventory_original_Excel_two_rounds_rollback_retry]
+    status_delta: 12_migration_done_6_pending_school3_formal_issue327_pending
+  - version: 1.33.0
+    date: 2026-10-06
+    change_set: [school11_shared_JSON_fixed14_full_detail_ledger_remove_v2_original_aggregation_unique_reject]
+    status_delta: 11_migration_done_7_pending_school3_formal_issue327_pending
+  - version: 1.32.0
+    date: 2026-10-06
+    change_set: [school10_shared_JSON_fixed14_constants_absent_ledger_original_A_profiles_unique_reject]
+    status_delta: 10_migration_done_8_pending_school11_v2_school3_formal_issue327_pending
+  - version: 1.31.0
+    date: 2026-10-06
+    change_set: [school9_shared_JSON_fixed20_required_manifest_remove_last_raw_fallback]
+    status_delta: 9_migration_done_9_pending_school3_formal_issue327_pending
+  - version: 1.30.0
+    date: 2026-10-06
+    change_set: [school8_shared_JSON_header_merges_finite_lexeme_fixed_20_columns_original_acceptance]
+    status_delta: 8_migration_done_10_pending_school9_historical_input_school3_formal_issue327_pending
+  - version: 1.29.0
+    date: 2026-10-06
+    change_set: [school7_shared_JSON_fixed_12_columns_subtotal_ledger_original_acceptance]
+    status_delta: 7_migration_done_11_pending_school3_formal_issue327_pending
+  - version: 1.28.0
+    date: 2026-10-06
+    change_set: [school6_shared_JSON_period_mapping_fixed_15_columns_original_ledger_acceptance]
+    status_delta: 6_migration_done_12_pending_school3_formal_issue327_pending
+  - version: 1.27.0
+    date: 2026-10-06
+    change_set: [school5_shared_physical_projection_fixed_28_columns_original_ledger_acceptance_architecture_scope_remediation]
+    status_delta: 5_migration_done_13_pending_school3_formal_issue327_pending
+  - version: 1.26.0
+    date: 2026-10-06
+    change_set: [school4_shared_physical_projection_Int32_fixed_CLI_original_ledger_four_profile_acceptance]
+    status_delta: 4_migration_done_14_pending_school3_formal_issue327_pending
+  - version: 1.25.0
+    date: 2026-10-06
+    change_set: [school3_shared_physical_projection_inventory_G15_fixed_CLI_original_ledger_offline_acceptance]
+    status_delta: 3_migration_done_15_pending_school3_offline_PASS_formal_issue327_pending
+  - version: 1.24.0
+    date: 2026-10-06
+    change_set: [school2_shared_physical_projection_presence_order_fixed_CLI_original_ledger_acceptance]
+    status_delta: 3_migration_done_15_pending_approved_offline_profiles_only
+  - version: 1.23.0
+    date: 2026-10-06
+    change_set: [school1_2_shared_physical_unpivot_fixed_CLI_original_cell_ledger_acceptance]
+    status_delta: 2_migration_done_16_pending_approved_offline_profiles_only
+  - version: 1.22.0
+    date: 2026-10-06
+    change_set: [school1_1_generic_provenance_fixed_CLI_original_oracle_full_acceptance]
+    status_delta: 1_migration_done_17_pending_approved_offline_profiles_only
+  - version: 1.21.0
+    date: 2026-10-06
+    change_set: [all_18_latest_SOP_layered_reaudit]
+    status_delta: 18_migration_pending_historical_CLI_and_SQL_evidence_preserved
+  - version: 1.20.4
+    date: 2026-10-06
+    change_set: [school15_retain_existing_import_accept_known_CP950_projection]
+    status_delta: school15_known_character_projection_accepted_no_runtime_change_formal_limits_retained
+  - version: 1.20.3
+    date: 2026-10-06
+    change_set: [school14_HTTP_checks_full_raw_row_two_sheet_report_independent_postcommit_report_status]
+    status_delta: school14_HTTP_report_complete_controlled_localhost_acceptance_formal_limits_unchanged_school3_pending
+  - version: 1.20.2
+    date: 2026-10-06
+    change_set: [school1011_four_source_sector_split_department_aggregation_formal_identity_unique_correction]
+    status_delta: school1011_1700_offline_acceptance_school3_pending_unchanged
+  - version: 1.20.1
+    date: 2026-10-06
+    change_set: [school3_formal_schema_readonly_findings_issue327_legacy_import_retained]
+    status_delta: school3_CLI_PENDING_17_other_slices_unchanged_no_runtime_change
+  - version: 1.20.0
+    date: 2026-10-06
+    change_set: [school17_four_flat_dual_identity_current_SOP_acceptance, complete_18_identity_MD_YAML_parity_and_commit_links]
+    status_delta: all_18_approved_offline_scopes_CLI_DONE_no_next_slice_formal_and_deferred_limits_retained
+  - version: 1.19.0
+    date: 2026-10-06
+    change_set: [school16_MOE_filters_identity_overlay_SEQ_unchanged_real_gap_acceptance]
+    status_delta: school16_CLI_DONE_synthetic_identity_nonidentity_unsupported_next_school17_audit
+  - version: 1.18.0
+    date: 2026-10-06
+    change_set: [school15_physical_order_teacher_defaults_mixed_schema_CP950_explicit_projection_acceptance]
+    status_delta: school15_CLI_DONE_with_two_codepoint_SQL_projection_next_school16
+  - version: 1.17.0
+    date: 2026-10-06
+    change_set: [school14_URL_data_import_offline_acceptance_HTTP_sidecar_explicitly_deferred]
+    status_delta: school14_CLI_DONE_data_import_only_next_school15
+  - version: 1.16.0
+    date: 2026-10-06
+    change_set: [school13_current_first_match_legacy_date_four_roles_offline_acceptance]
+    status_delta: school13_CLI_DONE_selected_flat_profiles_next_school14
+  - version: 1.15.0
+    date: 2026-10-06
+    change_set: [school12_five_kinds_multi_period_whole_workbook_transaction_offline_acceptance]
+    status_delta: school12_CLI_DONE_selected_flat_profiles_next_school13
+  - version: 1.14.0
+    date: 2026-10-06
+    change_set: [school1011_three_flat_profiles_MOE_amendment_new_SOP_remediation_SQL_guard]
+    status_delta: school10_school11_CLI_DONE_selected_profiles_next_school12
+  - version: 1.13.0
+    date: 2026-10-06
+    change_set: [school89_existing_shared_boundary_new_SOP_remediation_and_guard_acceptance]
+    status_delta: school8_school9_CLI_DONE_next_school10
+  - version: 1.12.0
+    date: 2026-10-05
+    change_set: [school7_114_six_area_county_offline_acceptance]
+    status_delta: school7_CLI_DONE_next_school8
+  - version: 1.11.0
+    date: 2026-10-05
+    change_set: [school6_114_dynamic_year_decimal_offline_acceptance]
+    status_delta: school6_CLI_DONE_next_school7
+  - version: 1.10.0
+    date: 2026-10-05
+    change_set: [school5_114_23items_offline_acceptance_legacy_unfiltered_lookup]
+    status_delta: school5_CLI_DONE_next_school6
+  - version: 1.9.0
+    date: 2026-10-05
+    change_set: [school4_four_profiles_offline_acceptance_CP950_identity_current_query]
+    status_delta: school4_CLI_DONE_next_school5
+  - version: 1.8.0
+    date: 2026-10-05
+    change_set: [school3_114_HEDB_TVEDB_offline_acceptance_YEAR_overlay_numeric_display]
+    status_delta: school3_CLI_DONE_next_school4
+  - version: 1.7.0
+    date: 2026-10-05
+    change_set: [school2_113_HEDB_TVEDB_offline_acceptance]
+    status_delta: school2_CLI_DONE_next_school3
+  - version: 1.6.0
+    date: 2026-10-05
+    change_set: [school12_relocated_from_research, school12_offline_acceptance_recorded]
+    status_delta: school12_CLI_DONE_next_school2
+  - version: 1.5.0
+    date: 2026-10-05
+    change_set: [school11_nbsp_source_preservation, school11_isolated_replay_rollback_acceptance]
+    status_delta: school11_CLI_DONE_offline_only_no_formal_database_connection
+  - version: 1.4.0
+    date: 2026-10-03
+    change_set: [school_18_report_inventory_and_first_slice_proposal]
+    status_delta: inventory_only_no_new_acceptance
   - version: 1.3.0
     date: 2026-05-21
     change_set:
@@ -31,10 +214,16 @@ scope:
   folder: src/cli/docs/school/report-migration
   shared_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
 status_codes:
+  - MIGRATION_PENDING
+  - MIGRATION_DONE
   - DISCOVERED
   - CLI_PENDING
   - CLI_DONE
 gate_codes:
+  - SHARED_JSON_PYTHON_PREPROCESSING
+  - MAPPING_PROVENANCE
+  - CLI_NORMALIZED_INPUT_CONTRACT
+  - LATEST_SOP_END_TO_END_ACCEPTANCE
   - CONTRACT_ENTRY
   - LEGACY_EQUIVALENCE
   - HEADERS_LOCKED
@@ -50,15 +239,759 @@ gate_codes:
   - EVIDENCE_TIER_RECORDED
   - ROW_AND_NUMERIC_ACCEPTANCE
 slices:
+  - report_code: school_1_1
+    submission_commit: 28a9869690039b02566b3d456dff3712ef1eb8f1
+    historical_submission_commit: 5fda00bd00cf6e5727087c09f71f8654f10147e1
+    sheet: 校1-1
+    title: '校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計'
+    legacy_form: FrmSirdSchoolFeesChargesStandards.cs
+    target_tables: [SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_APPROVED_PROFILES
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PASS
+    cli_input_gap: none_for_approved_profiles
+    completed_gate_scope: approved_114_HEDB_TVEDB_original_profiles_offline_only
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    implementation_state: contract_0_7_shared_mapping_provenance_fixed_CLI_original_oracle_verified
+    historical_sequence_gap: retained_initial_compile_failure_not_behavior_RED
+    remediation_red_green: PASS_root_reviewed_same_original_10_cases
+    new_gate: SOP_1_19_1_review_PASS
+    bootstrap_state: original_isolated_container_no_reset_final_9057_business_rows_sentinel1_SEQ9057
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    closeout_commit: 28a9869690039b02566b3d456dff3712ef1eb8f1
+    latest_acceptance: school1-1-normalization/acceptance-summary.json
+    latest_red_gate: 24_valid_behavior_RED_plus_schema_dependency_remediation_RED
+    latest_offline_rows: {initial: 9058, final: 18115, added: 9057, final_SEQ: 18114}
+    evidence_state: PASS_real_source_to_JSON_and_isolated_MSSQL_two_rounds_both_profiles_rollback_retry
+    approved_decision: school11-source-preservation-decision-2026-10-05.md
+    evidence_refs: [school11-acceptance-2026-10-05.md, school11-acceptance-2026-10-05.json, school11-review-2026-10-03.md, school11-normalization-evidence-2026-10-03.json]
+    completed_gate_limits: offline_isolated_schema_synthetic_references_only_formal_DB_connection_prohibited_historical_sequence_gap_retained
+    inventory_reference: inventory-2026-10-03.json
+  - report_code: school_1_2
+    historical_submission_commit: 1127776564fb6c01cf2f687f1511cdfc29944a08
+    submission_commit: 4ab221a4bd1394e6bc4fc258d9304fd562add61c
+    sheet: 校1-2
+    title: 學費、雜費收費基準-以學院統計
+    legacy_form: FrmMoeTuitionFeeStandard.cs
+    target_tables: [MOE_TUITION_FEE_STANDARD]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_CELL_UNPIVOT
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_two_approved_114_profiles
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: moe-tuition-fee-standard/shared-unpivot/README.md
+    closeout_status: COMMITTED
+    academic_years: [114]
+    profiles:
+      HEDB: {source_rows: 74, target_rows_per_import: 1184}
+      MOE_technical: {source_rows: 73, target_rows_per_import: 285}
+    worktree: /home/cys/core/projects/udb-school
+    branch: refactor/school
+    evidence_state: direct_original_to_json_and_isolated_sql_verified
+    acceptance_evidence:
+      container: udb-acceptance-school12-20261005
+      endpoint: 127.0.0.1:14365
+      database: IPWEB_SCHOOL12_20261005
+      source_facts: moe-tuition-fee-standard/source-facts.json
+      acceptance: moe-tuition-fee-standard/shared-unpivot/README.md
+      archive_manifest: moe-tuition-fee-standard/shared-unpivot/evidence-archive.json
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    submission: local_commit_containing_this_record_no_push
+  - report_code: school_2
+    historical_submission_commit: aad907788e4c903539028af384d90d95a1b21a01
+    submission_commit: ac0a9cdf137ac886920ac47ef246c91dd24781ee
+    sheet: 校2
+    title: '校2.日間學士班以下專業必、選修實際開設學分數-以「系(所)」統計'
+    legacy_form: FrmSirdCompulsoryCourseCredits.cs
+    target_tables: [SIRD_COMPULSORY_COURSE_CREDITS]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_WITH_PRESENCE
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_two_approved_113_profiles
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: compulsory-course-credits/physical-projection/README.md
+    closeout_status: COMMITTED
+    evidence_state: direct_original_JSON_SQL_two_rounds_each_rollback_retry_PASS
+    inventory_reference: inventory-2026-10-03.json
+    academic_years: [113]
+    source_release: 11410_third
+    worktree: /home/cys/core/projects/udb-school
+    branch: refactor/school
+    profiles:
+      HEDB: {source_rows: 11496, target_rows_per_import: 11496}
+      TVEDB: {source_rows: 7061, target_rows_per_import: 7061}
+    acceptance_evidence:
+      container: udb-acceptance-school2-20261005
+      endpoint: 127.0.0.1:14367
+      database: IPWEB_SCHOOL2_20261005
+      source_facts: compulsory-course-credits/source-facts.json
+      acceptance: compulsory-course-credits/physical-projection/README.md
+      archive_manifest: compulsory-course-credits/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 167014
+      final_code_initial_rows: 111343
+      final_code_added_rows: 55671
+      final_sequence: 167014
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: two_113_flat_sources_only_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
+  - report_code: school_3
+    historical_submission_commit: 28f9e9d148d72543e6593f9931c3c551cc1c28a5
+    submission_commit: d6b92af8d69419822c93d7f7dbee133dbf739f2b
+    sheet: 校3
+    title: '校3.日間學士班以下畢業學分結構-以「系(所)」統計'
+    legacy_form: FrmSirdGraduateCreditStructure.cs
+    target_tables: [SIRD_GRADUATE_CREDIT_STRUCTURE]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_PENDING_BEFORE_RPT_MST_KEY_ACCEPTANCE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_INVENTORY_G15
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_two_approved_114_profiles_source_YEAR_direct_to_formal_RPT_MST_KEY_offline_SQL_accepted
+    latest_sop_end_to_end_status: PASS_OFFLINE_ONLY_FORMAL_PENDING
+    reassessment: sop-reaudit-2026-10-06.md
+    historical_offline_completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_OFFLINE_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md
+    closeout_status: REVIEWED_ACCEPTED_OFFLINE_SCOPE
+    evidence_state: current_RPT_MST_KEY_offline_acceptance_pass_formal_import_retained
+    tracking_issue: https://github.com/NYUopendata/udb/issues/327
+    production_import_policy: RETAIN_LEGACY_IMPORTER_UNCHANGED
+    runtime_change: SQL_target_RPT_MST_KEY_maps_source_YEAR_string_directly_no_master_lookup_isolated_acceptance_pass
+    formal_observation:
+      checked_at: '2026-10-06T08:54:30+08:00'
+      schema: RPT_MST_KEY_nvarchar12_NOT_NULL_no_YEAR
+      identity: RPT_SEQ_IDENTITY_1_1_primary_key
+      rows: 792139
+      stored_years: [106, 107, 108, 109, 110, 111, 112, 113, 114]
+      master_key_match_rows: 0
+      writes: 0
+      limitation: current_retained_rows_not_deleted_history
+    implementation_change: user_directed_source_YEAR_string_maps_directly_to_RPT_MST_KEY_without_master_lookup_2026_10_07
+    production_boundary: formal_reference_acceptance_importer_switch_and_deployment_remain_out_of_scope
+    inventory_reference: inventory-2026-10-03.json
+    academic_years: [114]
+    source_release: 11410_third
+    worktree: /home/cys/core/projects/udb-school
+    branch: refactor/school
+    profiles:
+      HEDB: {source_rows: 5713, accepted_rows: 5713, target_rows_per_import: 57130, area_allocation: 5713}
+      TVEDB: {source_rows: 3104, accepted_rows: 3101, target_rows_per_import: 31010, area_allocation: 3104}
+    historical_YEAR_overlay_acceptance_evidence:
+      container: udb-acceptance-school3-20261005
+      endpoint: 127.0.0.1:14369
+      database: IPWEB_SCHOOL3_20261005
+      source_facts: graduate-credit-structure/source-facts.json
+      acceptance: graduate-credit-structure/physical-projection/README.md
+      archive_manifest: graduate-credit-structure/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 528841
+      final_code_initial_rows: 264421
+      final_code_added_rows: 264420
+      final_sequence: 581743
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED_YEAR_vs_RPT_MST_KEY_conflict_unresolved
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    acceptance_evidence:
+      container: udb-acceptance-school3-rptmstkey-20261007
+      endpoint: 127.0.0.1:14385
+      database: IPWEB_SCHOOL3_RPTMSTKEY_20261007
+      source_facts: graduate-credit-structure/source-facts.json
+      acceptance: graduate-credit-structure/acceptance-2026-10-07-rptmstkey.md
+      local_receipt: .local/udb-acceptance-school3-rptmstkey-20261007/acceptance-replay-v2/receipt.json
+      receipt_sha256: 31df73d4a3adbf1713ad52f1a2d93b38a6d21acf4ad033b539db3a8d0abad682
+      final_rows_including_sentinel: 264421
+      final_code_added_rows: 264420
+      final_sequence: 290872
+      source_rows: {HEDB: 5713, TVEDB: 3104}
+      rows_per_round: {HEDB: 57130, TVEDB: 31010}
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: ISOLATED_SCHEMA_MATCHES_PRIOR_READ_ONLY_AUDIT_NO_FORMAL_REPLAY
+      formal_reference: NOT_RUN
+      rollback_retry: PASS_BOTH_PROFILES_IDENTITY_GAPS_RETAINED
+    completed_gate_limits: two_114_sources_RPT_MST_KEY_offline_SQL_only_synthetic_references_no_formal_import_or_deployment
+    submission: scoped_commit_on_refactor_school_pr_delivery
+  - report_code: school_4
+    historical_submission_commit: 03cb6c935456b1ab2623a472557d618f9ec81f80
+    submission_commit: db810fe947a4a565840f81710729da6080231340
+    sheet: 校4
+    title: '校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計'
+    legacy_form: FrmMoeLectureInfo.cs
+    target_tables: [MOE_LECTURE_INFO]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_INT32
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILES
+    completed_gate_scope: latest_SOP_four_approved_11302_11401_profiles
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: moe-lecture-info/physical-projection/README.md
+    closeout_status: COMMITTED
+    evidence_state: original_Excel_JSON_SQL_four_profiles_two_rounds_each_rollback_retry_PASS
+    inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-moe-lecture-info.contract.yaml
+    branch: refactor/school
+    profiles:
+      HEDB_11302: {source_rows: 336, accepted_rows: 317, target_rows_per_import: 317}
+      HEDB_11401: {source_rows: 337, accepted_rows: 317, target_rows_per_import: 317}
+      TVEDB_11302: {source_rows: 513, accepted_rows: 513, target_rows_per_import: 513}
+      TVEDB_11401: {source_rows: 490, accepted_rows: 490, target_rows_per_import: 490}
+    acceptance_evidence:
+      container: udb-acceptance-school4-20261005
+      endpoint: 127.0.0.1:14370
+      database: IPWEB_SCHOOL4_20261005
+      source_facts: moe-lecture-info/source-facts.json
+      acceptance: moe-lecture-info/physical-projection/README.md
+      archive_manifest: moe-lecture-info/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 9823
+      final_code_initial_rows: 4912
+      final_code_added_rows: 4911
+      final_sequence: 9823
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: four_11302_11401_flat_profiles_CP950_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
+  - report_code: school_5
+    submission_commit: 03a7c8f8fe87ed63ba98548c7956909c247742cd
+    historical_submission_commit: c846893270156a9a8484a887d622660207d249ff
+    sheet: 校5
+    title: '校5.圖書館統計-以「校」統計'
+    legacy_form: FrmStatUniversityLibeary.cs
+    target_tables: [STAT_UNIVERSITY_LIBEARY]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILE
+    completed_gate_scope: latest_SOP_approved_114_complete_23item_profile
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: stat-university-libeary/physical-projection/README.md
+    closeout_status: COMMITTED
+    evidence_state: original_XML_and_root_openpyxl_JSON_SQL_two_rounds_rollback_retry_PASS
+    inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-stat-university-libeary.contract.yaml
+    branch: refactor/school
+    academic_years: [114]
+    profiles:
+      STAT_114: {source_rows: 147, items_per_row: 23, target_rows_per_import: 3381}
+    acceptance_evidence:
+      container: udb-acceptance-school5-20261005
+      endpoint: 127.0.0.1:14371
+      database: IPWEB_SCHOOL5_20261005
+      source_facts: stat-university-libeary/source-facts.json
+      acceptance: stat-university-libeary/physical-projection/README.md
+      archive_manifest: stat-university-libeary/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 20287
+      final_code_initial_rows: 10144
+      final_code_added_rows: 10143
+      final_sequence: 20287
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: selected_114_complete_23item_profile_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
+  - report_code: school_6
+    submission_commit: d63f955294ca2cfa21e07a91edb2c05569f4ddc2
+    historical_submission_commit: 48c26c13b8afdbca1e42da224796f553fd3cd2cf
+    sheet: 校6
+    title: '校6.近3學年度學校購買圖書資料費及其每生平均經費-以「校」統計'
+    legacy_form: FrmStatUniversityLibearyAvgFee.cs
+    target_tables: [STAT_UNIVERSITY_LIBEARY_AVG_FEE]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILE
+    completed_gate_scope: latest_SOP_approved_114_three_year_fee_profile
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: stat-university-libeary-avg-fee/physical-projection/README.md
+    closeout_status: COMMITTED
+    evidence_state: original_XML_and_root_openpyxl_21columns_JSON_SQL_two_rounds_rollback_retry_PASS
+    inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-stat-university-libeary-avg-fee.contract.yaml
+    branch: refactor/school
+    academic_years: [114]
+    profiles:
+      STAT_114: {source_rows: 147, target_rows_per_import: 147, current_year: 112, nearly_1_year: 111, nearly_2_year: 110}
+    acceptance_evidence:
+      container: udb-acceptance-school6-20261005
+      endpoint: 127.0.0.1:14372
+      database: IPWEB_SCHOOL6_20261005
+      source_facts: stat-university-libeary-avg-fee/source-facts.json
+      acceptance: stat-university-libeary-avg-fee/physical-projection/README.md
+      archive_manifest: stat-university-libeary-avg-fee/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 883
+      final_code_initial_rows: 442
+      final_code_added_rows: 441
+      final_sequence: 883
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: selected_114_profile_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
+  - report_code: school_7
+    submission_commit: ab8c68ec77523421d0d271873c001a5cd897600e
+    historical_submission_commit: c02c920d7a15a5abef8f609dcf50ab66c01de329
+    sheet: 校7
+    title: '校7.校舍及校地面積-以「校」統計'
+    legacy_form: FrmStatUniversityAreaOfLand.cs
+    target_tables: [STAT_UNIVERSITY_AREA_OF_LAND]
+    status: [DISCOVERED, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS
+    cli_input_gap: NONE_FOR_APPROVED_PROFILE
+    completed_gate_scope: latest_SOP_approved_114_complete_six_item_profile
+    latest_sop_end_to_end_status: PASS
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE, MAPPING_PROVENANCE, SHARED_JSON_PYTHON_PREPROCESSING, CLI_NORMALIZED_INPUT_CONTRACT, LATEST_SOP_END_TO_END_ACCEPTANCE]
+    remaining_gates: []
+    latest_sop_evidence: stat-university-area-of-land/physical-projection/README.md
+    closeout_status: COMMITTED
+    evidence_state: original_XML_and_root_openpyxl_14columns_JSON_SQL_two_rounds_rollback_retry_PASS
+    inventory_reference: inventory-2026-10-03.json
+    contract: ../../contracts/school-stat-university-area-of-land.contract.yaml
+    branch: refactor/school
+    academic_years: [114]
+    profiles:
+      STAT_114: {source_rows: 217, target_rows_per_import: 1302, unique_schools: 147, counties: 22}
+    acceptance_evidence:
+      container: udb-acceptance-school7-20261005
+      endpoint: 127.0.0.1:14373
+      database: IPWEB_SCHOOL7_20261005
+      source_facts: stat-university-area-of-land/source-facts.json
+      acceptance: stat-university-area-of-land/physical-projection/README.md
+      archive_manifest: stat-university-area-of-land/physical-projection/evidence-archive.json
+      final_rows_including_sentinel: 7813
+      final_code_initial_rows: 3907
+      final_code_added_rows: 3906
+      final_sequence: 7813
+      reference_mode: SIMULATED_SOURCE_DERIVED
+      formal_schema: NOT_VERIFIED
+      formal_identity: NOT_VERIFIED
+      formal_reference: NOT_RUN
+    completed_gate_limits: selected_114_complete_6item_profile_identity_overlay_no_formal_DB_or_deployment
+    submission: local_commit_containing_this_record_no_push
+  - report_code: school_8
+    submission_commit: b2c1695ff136f4328bd187f49bdec021258d8753
+    historical_submission_commit: 624c8803fbe0184f25ed195c1c66fc4df52a3678
+    existing_target_command: student-stat-accommodation-status import
+    migration_action: preserve_approved_STAT_override_review_source_profile_not_SIRD_reimplementation
+    sheet: 校8
+    title: '校8.提供學生住宿人數及其比率-以「校」統計'
+    legacy_form: FrmStatAccommodationStatus.cs
+    target_tables: [STAT_ACCOMMODATION_STATUS]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PASS_FIXED_20_COLUMNS_REQUIRED_MANIFEST
+    cli_input_gap: NONE_FOR_GRADE_N_ONLY
+    completed_gate_scope: approved_114_STAT_grade_N_original_166_rows
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: new_SOP_offline_source_acceptance_with_historical_sequence_gap
+    acceptance: stat-accommodation-status/school8-normalization/README.md
+    limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: stat-accommodation-status/school8-normalization/completion-receipt.json
+      original_rows: 166
+      fixed_columns: 20
+      json_two_rounds_rollback_retry: PASS
+      source_loss_controls: PASS_3
+      header_original_raw_and_type: PASS
+      original_cell_ledger: PASS
+      formal_schema: NOT_VERIFIED_OFFLINE_OVERLAY
+      formal_reference: NOT_RUN
+  - report_code: school_9
+    submission_commit: 938b721017f86462a306a480b1baff53aea4b13f
+    historical_submission_commit: 624c8803fbe0184f25ed195c1c66fc4df52a3678
+    existing_target_command: student-stat-accommodation-status import
+    migration_action: review_source_profile_against_existing_importer_do_not_duplicate
+    sheet: 校9
+    title: '校9.提供一年級學生住宿人數及其比率-以「校」統計'
+    legacy_form: FrmStatAccommodationStatus.cs
+    target_tables: [STAT_ACCOMMODATION_STATUS]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PASS_FIXED_20_COLUMNS_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_GRADE1_PROFILE
+    completed_gate_scope: approved_114_STAT_grade1_original_163_rows
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: new_SOP_offline_source_acceptance_with_historical_sequence_gap
+    acceptance: stat-accommodation-status/school9-normalization/README.md
+    limits: selected_114_profiles_nonidentity_overlay_synthetic_references_no_formal_DB
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: stat-accommodation-status/school9-normalization/completion-receipt.json
+      original_rows: 163
+      fixed_columns: 20
+      json_two_rounds_rollback_retry: PASS
+      combined_integration: PASS_single_commit_and_late_source_error_zero_lookup_commit
+      source_loss_controls: PASS_3
+      original_cell_header_ledger: PASS
+      formal_schema: NOT_VERIFIED_OFFLINE_OVERLAY
+      formal_reference: NOT_RUN
+  - report_code: school_10
+    submission_commit: 94815ef544a5d51d880d946a3fb10b5da616e80e
+    preceding_submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
+    historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
+    existing_target_command: student-sird-assistances-for-student import
+    migration_action: review_source_profile_against_existing_importer_do_not_duplicate
+    sheet: 校10
+    title: '校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計'
+    legacy_form: FrmSirdAssistancesForStudent.cs
+    target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION_CONSTANTS_ABSENT
+    cli_input_contract_status: PASS_FIXED14_REQUIRED_PROFILE_MANIFEST
+    cli_input_gap: NONE_APPROVED_A_PROFILES_ONLY
+    completed_gate_scope: approved_113_1_two_A_profiles_140_source_rows_280_targets
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_UNIQUE_REJECT
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: two_A_profiles_original_excel_formal_shape_isolated_unique_reject_PASS
+    acceptance: sird-assistances-for-student/school10-normalization/README.md
+    limits: selected_113_1_two_A_profiles_280_formal_snapshot_shape_synthetic_reference_no_formal_connection
+    excluded: [other_periods_not_validated]
+    repeat_policy: reject_entire_transaction
+    source_profiles: [higher-a, technical-a]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: sird-assistances-for-student/school10-normalization/completion-receipt.json
+      original_rows: 140
+      target_rows: 280
+      fixed_columns: 14
+      json_full_state_before_after: PASS
+      CHECK_rollback_retry_then_duplicate_reject: PASS
+      mixed_existing_new_atomic_rollback: PASS
+      all_original_cells_and_constant_absent_reasons: PASS
+      old_database_unchanged: 1701_rows_SEQ1701_identity4911
+      formal_connection: NONE
+  - report_code: school_11
+    submission_commit: a32c46fe35c1699d58560752e47ee3cee25cb32b
+    preceding_submission_commit: 0ba7341a365480242364a59c9ec68917860e2be0
+    historical_submission_commit: b64461e75b2dfb018e9ae6ff4b319a00c6c2901d
+    existing_target_command: student-sird-assistances-for-student import
+    migration_action: review_source_profile_against_existing_importer_do_not_duplicate
+    sheet: 校11
+    title: '校11.學校以「自籌經費」提供學生之助學金額-以「校」統計'
+    legacy_form: FrmSirdAssistancesForStudent.cs
+    target_tables: [SIRD_ASSISTANCES_FOR_STUDENT]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED14_REQUIRED_PROFILE_MANIFEST
+    cli_input_gap: NONE_APPROVED_FOUR_PROFILES_NO_V2_OR_RAW_READER
+    completed_gate_scope: approved_113_1_two_non_A_profiles_7703_source_rows_1420_targets
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_UNIQUE_REJECT
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: four_profiles_formal_identity_unique_shape_offline_correction
+    acceptance: sird-assistances-for-student/school11-normalization/README.md
+    limits: selected_113_1_two_non_A_profiles_1420_formal_snapshot_shape_synthetic_reference_no_formal_connection
+    excluded: [other_periods_not_validated]
+    repeat_policy: reject_entire_transaction
+    source_profiles: [higher-non-a, technical-non-a]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: sird-assistances-for-student/school11-normalization/completion-receipt.json
+      original_rows: 7703
+      technical_A_excluded: 1876
+      technical_non_A_details: 5453
+      technical_groups: 336
+      target_rows: 1420
+      fixed_columns: 14
+      json_full_state_before_after: PASS
+      CHECK_rollback_retry_then_duplicate_reject: PASS
+      mixed_existing_new_atomic_rollback: PASS
+      excluded_only_noop: PASS
+      all_original_cells_and_group_disposition: PASS
+      preserved_school10_rows: 281
+      formal_connection: NONE
+  - report_code: school_12
+    submission_commit: b4eeb8d126cb63fbc2858f1bd892fd96b7c7dd2d
+    preceding_submission_commit: 282c5f97e5bdb7cc73075c51f37cbc3dcf9b6bb3
+    sheet: 校12
+    title: '校12.學雜費減免人數-以「校」統計'
+    legacy_form: FrmTuitionAndMiscellaneousFeesExemption.cs
+    target_tables: [MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED12_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_TWO_PROFILES
+    completed_gate_scope: approved_113_both_semesters_290_source_rows_1450_targets
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: approved_two_flat_profiles_new_slice_test_first_offline_acceptance
+    acceptance: tuition-and-miscellaneous-fees-exemption/physical-projection/README.md
+    limits: selected_113_both_semesters_HEDB144_TVEDB146_nonidentity_overlay_synthetic_reference_no_formal_DB
+    excluded: [secondary_gender_money_sheet, merged_formula_presentation_workbooks]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: tuition-and-miscellaneous-fees-exemption/physical-projection/completion-receipt.json
+      original_rows: 290
+      original_physical_cells_including_headers: 2922
+      target_rows_per_round: 1450
+      fixed_columns: 12
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      all_original_cells_and_five_target_ordinals: PASS
+      existing_rows_preserved: 4351
+      final_rows_and_sequence: 8701
+      formal_connection: NONE
+  - report_code: school_13
+    submission_commit: 4120740bff7034928efea86b3b6b81d05e3eac0b
+    preceding_submission_commit: 8e948bfb3d72909b62a2467fdf0386b1cb89e4ec
+    sheet: 校13
+    title: '校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計'
+    legacy_form: FrmSirdDirectorAndSupervisorList.cs
+    target_tables: [SIRD_DIRECTOR_AND_SUPERVISOR_LIST]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED13_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_TWO_TEXT_PROFILES
+    completed_gate_scope: approved_114_third_1350_source_rows_1312_retained_38_role_filtered
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: approved_two_flat_profiles_new_slice_test_first_offline_acceptance
+    acceptance: sird-director-and-supervisor-list/physical-projection/README.md
+    limits: selected_114_third_HEDB623_TVEDB727_retained623_689_nonidentity_hexkey_minus1_technical_difference_synthetic_current_references_no_formal_DB
+    excluded: [earlier_deliveries, exception_only_lists]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: sird-director-and-supervisor-list/physical-projection/completion-receipt.json
+      original_rows: 1350
+      original_physical_cells_including_headers: 13520
+      target_rows_per_round: 1312
+      filtered_roles: 38
+      fixed_columns: 13
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      all_original_cells_and_retained_filtered_disposition: PASS
+      all_filtered_noop: PASS
+      existing_rows_preserved: 3937
+      final_rows_and_sequence: 7873
+      formal_connection: NONE
+  - report_code: school_14
+    submission_commit: f8e62362dbbc3ba0f2872d189134f1b7d96a878a
+    preceding_submission_commit: 74a6563f77367c0b23ae0a3d6d72231569c1d325
+    historical_data_import_commit: 98bd8fe7697a23ff45a492277cfdfdddb6208be2
+    sheet: 校14
+    title: '校14.學校課程、採購及校務資訊公開網址-以「校」統計'
+    legacy_form: FrmSirdOpenDataWebSiteList.cs
+    target_tables: [SIRD_OPENDATA_WEBSITE_LIST]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED10_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_TWO_SIX_COLUMN_AND_CONTROLLED_SEVEN_COLUMN_PROFILES
+    completed_gate_scope: approved_114_third_147_original_rows_441_URLs_and_controlled_HTTP_report
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_HTTP_REPORT
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: two_flat_profiles_SQL_regression_and_controlled_HTTP_fullrow_Excel_test_first_acceptance
+    acceptance: sird-opendata-website-list/physical-projection/README.md
+    limits: selected_114_third_HEDB74_TVEDB73_expanded222_219_nonidentity_hexkey_minus1_technical_difference_synthetic_references_no_formal_DB_no_full_UI_equivalence
+    deferred: [live_147_school_website_probe, formal_schema_identity_reference_verification]
+    outcome_notice: independent_import_and_report_status_explicit_skip_is_NotEvaluated
+    excluded: [earlier_deliveries, existing_problem_xlsx]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: sird-opendata-website-list/physical-projection/completion-receipt.json
+      original_rows: 147
+      original_physical_cells_including_headers: 894
+      target_rows_per_round: 441
+      fixed_columns: 10
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      original_full_row_report: PASS
+      controlled_HTTP_and_late_report_race: PASS
+      external_147_school_HTTP: NOT_RUN_EXPLICIT_SKIP
+      existing_rows_preserved: 1324
+      final_rows_and_sequence: 2647
+      formal_connection: NONE
+  - report_code: school_15
+    submission_commit: 65b1b842f27ef6ac1c1575a776d91c17b48d9115
+    preceding_submission_commit: 99d2132f183eda1efdd645415d6bba7ea9f09df8
+    sheet: 校15
+    title: '校15.學校開設全外語授課之院、系所、學位學程-以「系(所)」統計'
+    legacy_form: FrmForeignLanguageTeacherAndStudent.cs
+    target_tables: [SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED17_REQUIRED_MANIFEST
+    cli_input_gap: NONE_APPROVED_TWO_113_THIRD_PROFILES
+    completed_gate_scope: approved_113_third_436_original_rows_5625_original_cells
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_APPROVED_CP950_PROJECTION
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: approved_two_profiles_new_slice_test_first_CP950_projection_explicit_offline_acceptance
+    acceptance: foreign-language-teacher-and-student/physical-projection/README.md
+    limits: HEDB268_TVEDB168_synthetic_refs_no_formal_schema_reference_Framework_runtime
+    technical_difference: nonidentity_global_RPT_SEQ_from_otherwise_unused_allocated_keys_no_businesskey_column
+    irreversible_projection: HEDB_excel_row139_department_F9E4_to7406_F969_to6578_only_SQL_CP950_source_JSON_DataTable_raw_no_Unicode_equivalence_claim
+    compatibility_gate: synthetic_System_Data_SqlClient_and_Microsoft_and_shared_bulk_and_SQL_CAST_PASS_formal_Framework_NOT_RUN
+    current_decision: retain_existing_import_no_source_character_or_schema_change
+    character_projection_disposition: ACCEPTED_LIMITATION_NOT_PENDING_REMEDIATION
+    teacher_defaults: TVEDB_missing_two_headers_legacy_model0_not_source_values
+    excluded: [earlier_deliveries]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: foreign-language-teacher-and-student/physical-projection/completion-receipt.json
+      original_rows: 436
+      original_physical_cells_including_headers: 5625
+      target_rows_per_round: 436
+      fixed_columns: 17
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS
+      existing_rows_preserved: 1309
+      final_rows_and_sequence: 2617
+      formal_connection: NONE
+  - report_code: school_16
+    submission_commit: 930730831dc62e4b63b9008d03036fdbe7d4ebef
+    preceding_submission_commit: 077f39f3cd8969f275196bc0cf7679453b67f4dc
+    sheet: 校16
+    title: '校16.私立學校校長、董事會成員之配偶及三親等任職學校人數-以「校」統計'
+    legacy_form: FrmMemberOfTheBoardRelativeByBlood.cs
+    target_tables: [sird_member_of_the_board_relatives_by_blood]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_PROVENANCE
+    preprocessing_mode: SHARED_JSON_PHYSICAL_PROJECTION
+    cli_input_contract_status: PASS_FIXED6_REQUIRED_MANIFEST
+    cli_input_gap: NONE_TWO_APPROVED_EXPLICIT_CONFIG_PROFILES
+    completed_gate_scope: approved_113_43_and_114mixed_60_original_rows_630cells
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_SQL_IDENTITY_NO_SEQUENCE
+    reassessment: sop-reaudit-2026-10-06.md
+    completed_gates: [CONTRACT_ENTRY, LEGACY_EQUIVALENCE, HEADERS_LOCKED, XLSX_DTO, DOMAIN_MODEL, DATA_MODEL, SCHEMA_TYPE_LENGTH_CONTRACT, WRITER_IMPLEMENTATION, TRANSACTION_BULK_INSERT, DRY_RUN_UNIVERSITY_READ, ACCEPTANCE_DB_DEPENDENCY_INVENTORY, SOURCE_FIXTURE_GOVERNANCE, EVIDENCE_TIER_RECORDED, ROW_AND_NUMERIC_ACCEPTANCE]
+    remaining_gates: []
+    evidence_state: approved_two_latest_flat_profiles_new_assertion_RED_identity_overlay_SQL_acceptance
+    acceptance: member-of-the-board-relatives-by-blood/physical-projection/README.md
+    limits: synthetic_identity1_1_formal_schema_identity_reference_NOT_VERIFIED_nonidentity_target_NOT_SUPPORTED
+    technical_difference: JSON_local_RptSeq_versus_SQL_generated_identity_no_SEQ_consumption
+    rollback: rows_SEQ_unchanged_identity_gaps_preserved_no_reseed
+    excluded: [older_flat_deliveries, multi_sheet_original_forms_title_formula_profiles]
+    submission: local_commit_containing_this_record_no_push
+    inventory_reference: inventory-2026-10-03.json
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: member-of-the-board-relatives-by-blood/physical-projection/completion-receipt.json
+      original_rows: 103
+      original_physical_cells_including_headers: 630
+      target_rows_per_round: 103
+      fixed_columns: 6
+      json_full_state_before_after: PASS
+      two_rounds_rollback_retry: PASS_IDENTITY_GAPS_PRESERVED
+      all_filtered_noop: PASS
+      existing_rows_preserved: 310
+      final_rows: 619
+      sequence: 0
+      live_identity_before: 1353
+      final_identity: 1765
+      historical_identity_413_to_live_1353_cause: UNKNOWN_PRESERVED_GUARD_FAILURE_ROOT_APPROVED
+      formal_connection: NONE
   - report_code: school_17
+    submission_commit: 6a293d6f7d2e7c2b59e6c5be3b1aee2e25d967f7
+    preceding_submission_commit: 7e836ed3a24485d8c3faed3d894d9ab87d6e13ec
     sheet: 校17
     title: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
     legacy_form: FrmStatTeacherTeachingRatio.cs
-    source_file: /home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx
+    historical_source_file: /home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx
     target_tables:
       - SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
       - SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
-    status: [DISCOVERED, CLI_DONE]
+    status: [DISCOVERED, CLI_DONE, MIGRATION_DONE]
+    historical_cli_status: CLI_DONE
+    preprocessing_status: PASS_SHARED_JSON_COMPLETE_SOURCE_LEDGER
+    preprocessing_mode: SHARED_JSON_MAPPING
+    cli_input_contract_status: PASS_FIXED9_REQUIRED_MANIFEST
+    cli_input_gap: NONE_SEVEN_APPROVED_PROFILES
+    completed_gate_scope: seven_profiles_746_original_rows_13754_physical_cells
+    latest_sop_end_to_end_status: PASS_ORIGINAL_EXCEL_JSON_TWO_TABLE_SQL
+    reassessment: sop-reaudit-2026-10-06.md
     completed_gates:
       - CONTRACT_ENTRY
       - LEGACY_EQUIVALENCE
@@ -75,8 +1008,35 @@ slices:
       - EVIDENCE_TIER_RECORDED
       - ROW_AND_NUMERIC_ACCEPTANCE
     remaining_gates: []
-    evidence_state: json_and_container_mssql_acceptance_recorded
-    acceptance_evidence:
+    evidence_state: seven_JSON_mapping_profiles_original_XML_flatten_JSON_SQL_root_independent_PASS
+    acceptance: teacher-teaching-ratio/normalization/README.md
+    python_layer_inventory: python-layer-inventory-2026-10-06.md
+    historical_sequence_gap: retained_prior_compile_failure_not_assertion_RED
+    remediation_red_green: isolated_original13_assertion_RED_then_current13_GREEN_not_original_testfirst
+    previous_flat_guard_RED: 78_dotnet_xUnit_and_11_python_assertions_root_reviewed_before_fill
+    flatten_behavior_RED: 17_dotnet_and_29_python_assertions_46_total_initial39_then_shared4_exclusive1_report1_actualheader1
+    flatten_GREEN_controls: four_existing_config_or_symlink_guards_not_counted_as_RED
+    profiles:
+      technical_raw: {source_rows: 148, accepted_rows: 147, quarantined_rows: 1, data_source: TVEDB}
+      higher_raw_113_2: {source_class_rows: 74, accepted_rows: 74, original_school_code: 1195, data_source: HEDB}
+      higher_raw_114_1: {source_class_rows: 74, accepted_rows: 73, quarantined_rows: 1, original_school_code: 1195, data_source: HEDB}
+      technical_base: {source_rows: 147, data_source: TVEDB}
+      technical_correction: {source_rows: 8, data_source: TVEDB, policy: independent_append_not_merged_latest_dataset}
+      higher_113_2: {source_rows: 74, data_source: HEDB}
+      higher_114_1: {source_rows: 73, data_source: HEDB}
+    limits: both_identity1_1_synthetic_formal_schema_identity_reference_NOT_VERIFIED_nonidentity_targets_NOT_SUPPORTED
+    deferred: [formal_schema_identity_reference]
+    shared_python: JSON_mapping_source_columns_class_selection_exact_quarantine_raw_XML_formula_cache_no_recalculation
+    source_code_policy: raw_1195_preserved_flat_1085_preserved_new_codes_owned_by_presentation
+    normalization_report: complete_original_excluded_rows_source_sheet_row_reason
+    source_scope: seven_profiles_independent_append_not_merged_or_deduplicated
+    classification_correction: original_fullpath_regex_技_any_專_crosses_directory_filename_TVEDB_initial_oracle_MOE_error_retained
+    rollback: both_tables_rows_SEQ_unchanged_both_identity_gaps_preserved_no_reseed
+    historical_final_rows: [1789, 7153]
+    historical_final_identity: [2385, 9537]
+    final_SEQ: 0
+    submission: local_commit_containing_this_record_no_push
+    historical_acceptance_evidence:
       container: accounting-import-mssql
       database: IPWEB_SCHOOL17_ACCEPTANCE_IT
       parity_anchor: /tmp/ipweb-school17-acceptance/school17-artifact.json
@@ -86,3 +1046,20 @@ slices:
       evidence_tier: B
       source_replay_artifact: /tmp/ipweb-school17-evidence-review/source-replay-artifact.json
       direct_mounted_source_compare: unavailable
+    closeout_status: COMMITTED
+    latest_sop_evidence:
+      receipt: teacher-teaching-ratio/normalization/completion-receipt.json
+      original_data_rows: 746
+      original_physical_cells: 13754
+      retained_rows: 596
+      explicit_excluded_rows: 150
+      fixed_columns: 9
+      json_full_before_after: PASS_SEVEN_PROFILES
+      two_rounds_double_table_rollback_retry: PASS_SEVEN_LATE_CHECKS_IDENTITY_GAPS_PRESERVED
+      existing_rows_preserved: [1789, 7153]
+      final_rows: [3577, 14305]
+      live_identity_before: [3312, 10245]
+      final_identity: [5696, 19781]
+      identity_baseline_drift: UNKNOWN_HISTORICAL_ROWS_AND_SEQ_EQUAL_SECOND_LIVE_STATE_EQUAL
+      sequence: 0
+      formal_connection: NONE

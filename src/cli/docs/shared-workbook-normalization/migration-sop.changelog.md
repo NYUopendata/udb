@@ -7,6 +7,11 @@
 - 重複匯入結果依各表契約判定；連續驗收不得清空或重設，identity 空號與業務序號交易規則分開處理。
 - 保留既有架構驗證章節錨點，維持既有文件連結。
 
+## 1.20.0 / 2026-10-03
+
+- 更正 RPT_SEQ 與 SYS_SEQ 職責：IDENTITY 由資料庫產生，不從業務 key 推算。
+- 加入獨立 identity oracle、兩輪舊列保持、回滾容許 identity gap，以及離線 schema 假設不得冒充正式 metadata 的驗收守則。
+
 ## 1.19.1 / 2026-10-03
 
 - 精準附加Behavior RED證據gate：build／discovery成功、指定tests實際執行、完整log／TRX、逐項assertion原因review後才fill；generic失敗不得升格RED。

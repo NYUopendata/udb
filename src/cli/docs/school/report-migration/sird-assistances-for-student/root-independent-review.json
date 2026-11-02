@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "reader": "independent openpyxl; no worker oracle imports",
+  "sourceRows": [
+    67,
+    374,
+    303
+  ],
+  "normalizedAllSourceCells": "PASS",
+  "json15Fields": "PASS",
+  "sql16Fields": "PASS",
+  "numericSums": {
+    "moe-school10": {
+      "COUNT": 13023,
+      "MOE_DOLLAR": 244999844,
+      "SCHOOL_DOLLAR": 0
+    },
+    "hedb-school11": {
+      "COUNT": 266736,
+      "MOE_DOLLAR": 813217123,
+      "SCHOOL_DOLLAR": 3407452065
+    },
+    "tvedb-school11": {
+      "COUNT": 58893,
+      "MOE_DOLLAR": 289970349,
+      "SCHOOL_DOLLAR": 862632203
+    }
+  },
+  "batches": [
+    {
+      "label": "round1-moe-school10",
+      "rows": 134
+    },
+    {
+      "label": "round1-hedb-school11",
+      "rows": 748
+    },
+    {
+      "label": "round1-tvedb-school11",
+      "rows": 606
+    },
+    {
+      "label": "round2-moe-school10",
+      "rows": 134
+    },
+    {
+      "label": "round2-hedb-school11",
+      "rows": 748
+    },
+    {
+      "label": "round2-tvedb-school11",
+      "rows": 606
+    },
+    {
+      "label": "moe-school10-retry",
+      "rows": 134
+    },
+    {
+      "label": "hedb-school11-retry",
+      "rows": 748
+    },
+    {
+      "label": "tvedb-school11-retry",
+      "rows": 606
+    }
+  ],
+  "rollbackSnapshots": "PASS",
+  "schemaPkReferencesUnchanged": true,
+  "connectionPins": "PASS",
+  "sentinelUnchanged": true,
+  "finalRows": 4465,
+  "finalSequence": 4465,
+  "scope": "three approved flat profiles; offline nonidentity synthetic reference only"
+}

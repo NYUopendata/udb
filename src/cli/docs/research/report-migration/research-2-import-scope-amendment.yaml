@@ -1,0 +1,32 @@
+schema: ipweb.research.import-acceptance-amendment.v1
+version: 1.0.0
+date: '2026-10-05'
+authority: user_confirmed_in_session
+supersedes:
+  - research-2.contract.yaml completion.required for import migration only
+  - research-2.contract.yaml profile.metadata_differences as an import completion gate
+  - research-2.contract.yaml profile.historical_105_111 as an import completion gate
+preserve:
+  - Original locked derived-view contract and historical receipts remain unchanged.
+  - No new importer, SQL view change, school renaming, teacher import or presentation change.
+scope:
+  priority: latest_data_year_first
+  unit: one_data_year_and_one_source_profile_per_import
+  comparison: original workbook through declared mapping and conversion to every persisted target column
+  historical_names: retain original source text; cross-year name unification belongs to presentation
+  teacher_denominator_and_derived_average: outside_import_acceptance
+  formal_schema_and_reference: NOT_VERIFIED
+profiles:
+  latest_data_year: 113
+  latest_sources: [hedb-113-third, tvedb-113-third]
+  historical_data_years: [112, 111, 110, 109, 108, 107, 106, 105]
+  historical_source: research-2.contract.yaml inputs.research_raw
+  historical_extraction: read-only original; local annual copies retain all sixteen source columns, exact source row indices and original SHA-256; no value edits or cross-year name replacement
+acceptance:
+  - Original SHA-256 remains unchanged; annual source rows and normalized cells match independently.
+  - JSON all fifteen target columns match original-derived expectations and database remains unchanged.
+  - Each profile imports twice without reset; all fifteen target columns and sequence delta match, existing rows and reference tables remain unchanged.
+  - Real bulk failure rolls back rows and business sequence; retry succeeds.
+  - Preserve existing twelve-bucket transformations, missing-key fallback and generated identity/audit fields; disclose them rather than claim literal spreadsheet storage.
+status: APPROVED_SCOPE_OFFLINE_ACCEPTED
+acceptance_evidence: research-2-annual-import-acceptance.md

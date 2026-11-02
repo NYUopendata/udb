@@ -1,0 +1,109 @@
+{
+  "schema": "ipweb.school.compulsory-course-credits.sources.v1",
+  "selection_status": "accepted_offline_profiles_by_root",
+  "directory_release": "11410/第三次",
+  "data_year": "113",
+  "sources": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/校務類/113-高教-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+      "sha256": "ac2872f51acc55eaf21842f121b4b2b6ff76b9f57989fdc753e2c17105cf6b65",
+      "sheet": "工作表1",
+      "rows": 11496,
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "學院名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制班別",
+        "專業必修學分數",
+        "專業選修學分數"
+      ],
+      "years": [
+        "113"
+      ],
+      "semesters": [
+        "1",
+        "2"
+      ],
+      "credit_facts": {
+        "專業必修學分數": {
+          "scale_distribution": {
+            "0": 11428,
+            "1": 68
+          },
+          "sum": "188487.6",
+          "min": "0",
+          "max": "542"
+        },
+        "專業選修學分數": {
+          "scale_distribution": {
+            "0": 11446,
+            "1": 50
+          },
+          "sum": "243450.1",
+          "min": "0",
+          "max": "324"
+        }
+      },
+      "merged": 0,
+      "formula_count": 0,
+      "formats": {
+        "General": 23003,
+        "@": 103464
+      }
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/校務類/113-技專-校2.日間學士班以下專業必、選修實際開設學分數.xlsx",
+      "sha256": "0460977d6e6c0c1f7741715c57438124a535363d3759a5a300fba00c5f09cb1a",
+      "sheet": "工作表1",
+      "rows": 7061,
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "學院名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "專業必修學分數",
+        "專業選修學分數"
+      ],
+      "years": [
+        "113"
+      ],
+      "semesters": [
+        "上",
+        "下"
+      ],
+      "credit_facts": {
+        "專業必修學分數": {
+          "scale_distribution": {
+            "2": 7061
+          },
+          "sum": "196857.00",
+          "min": "0.00",
+          "max": "832.00"
+        },
+        "專業選修學分數": {
+          "scale_distribution": {
+            "2": 7061
+          },
+          "sum": "156909.49",
+          "min": "0.00",
+          "max": "276.00"
+        }
+      },
+      "merged": 0,
+      "formula_count": 0,
+      "formats": {
+        "General": 10,
+        "@": 70610
+      }
+    }
+  ]
+}

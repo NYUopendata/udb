@@ -1,0 +1,4321 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-fees-charges-standards-hedb",
+      "fileNamePattern": ".*高教.*校1-1.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計",
+        "legacyForm": "FrmSirdSchoolFeesChargesStandards.cs",
+        "table": "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-1-學雜費收費基準-HEDB"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制代碼",
+          "學制班別",
+          "學費收費基準",
+          "雜費收費基準",
+          "備註"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制班別",
+        "學費收費基準",
+        "雜費收費基準",
+        "備註"
+      ],
+      "stopBefore": []
+    },
+    {
+      "id": "school-fees-charges-standards-tvedb",
+      "fileNamePattern": ".*技專.*校1-1.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計",
+        "legacyForm": "FrmSirdSchoolFeesChargesStandards.cs",
+        "table": "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-1-學雜費收費基準-TVEDB"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制名稱",
+          "學費收費基準",
+          "雜費收費基準",
+          "備註"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學費收費基準",
+        "雜費收費基準",
+        "備註"
+      ],
+      "stopBefore": []
+    },
+    {
+      "id": "school17-technical-raw",
+      "fileNamePattern": "^\\(1階\\)校17\\-大專校院\\-專兼任教師授課比率表\\(技職子瑜\\)\\-回填1205修\\.xlsx$",
+      "sheetName": "校17",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-technical_raw"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "專任教師授課數",
+          "專任教師授課數",
+          "兼任教師授課數",
+          "兼任教師授課數",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "必修",
+          "選修",
+          "必修",
+          "選修",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "outputColumns": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ],
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ratioChecks": [
+          {
+            "column": 11,
+            "numeratorColumns": [
+              7,
+              8
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          },
+          {
+            "column": 12,
+            "numeratorColumns": [
+              9,
+              10
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          }
+        ],
+        "rowExclusions": [
+          {
+            "key": {
+              "1": "114",
+              "2": "上",
+              "5": "1148"
+            },
+            "expectedValues": {
+              "1": "114",
+              "2": "上",
+              "3": "私立",
+              "4": "技專校院",
+              "5": "1148",
+              "6": "大漢技術學院(停辦)",
+              "7": "",
+              "8": "",
+              "9": "",
+              "10": "",
+              "11": "#DIV/0!",
+              "12": "#DIV/0!"
+            },
+            "reason": "停辦學校四項授課數空白且兩比例#DIV/0!；依使用者裁定隔離，不補0。"
+          }
+        ],
+        "rowSelection": {
+          "column": 4,
+          "values": [
+            "技專校院"
+          ]
+        },
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school17-higher-raw-113-2",
+      "fileNamePattern": "^\\(1階\\)【校17】113\\-2學年\\-大專校院\\-專兼任教師授課比率表【公告】\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_raw_113_2"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "專任教師授課數",
+          "專任教師授課數",
+          "兼任教師授課數",
+          "兼任教師授課數",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "必修",
+          "選修",
+          "必修",
+          "選修",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "outputColumns": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ratioChecks": [
+          {
+            "column": 11,
+            "numeratorColumns": [
+              7,
+              8
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          },
+          {
+            "column": 12,
+            "numeratorColumns": [
+              9,
+              10
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          }
+        ],
+        "rowExclusions": [],
+        "rowSelection": {
+          "column": 4,
+          "values": [
+            "一般大學",
+            "宗教研修學院"
+          ]
+        },
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school17-higher-raw-114-1",
+      "fileNamePattern": "^\\(1階\\)【校17】114\\-1大專校院\\-專兼任教師授課比率表\\ 【公告】\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_raw_114_1"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數",
+          "全校課程數"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "專任教師授課數",
+          "專任教師授課數",
+          "兼任教師授課數",
+          "兼任教師授課數",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ],
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "必修",
+          "選修",
+          "必修",
+          "選修",
+          "由專任教師授課比率(%)",
+          "由兼任教師授課比率(%)"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "outputColumns": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "expectedPeriods": [
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ratioChecks": [
+          {
+            "column": 11,
+            "numeratorColumns": [
+              7,
+              8
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          },
+          {
+            "column": 12,
+            "numeratorColumns": [
+              9,
+              10
+            ],
+            "denominatorColumns": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "percentageDecimalPlaces": 2
+          }
+        ],
+        "rowExclusions": [
+          {
+            "key": {
+              "1": "114",
+              "2": "上",
+              "5": "1R04"
+            },
+            "expectedValues": {
+              "1": "114",
+              "2": "上",
+              "3": "私立",
+              "4": "宗教研修學院",
+              "5": "1R04",
+              "6": "財團法人一貫道天皇基金會一貫道天皇學院",
+              "7": "0",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "#DIV/0!",
+              "12": "#DIV/0!"
+            },
+            "reason": "四項授課數皆0且兩比例#DIV/0!；依使用者裁定隔離，不補0。"
+          }
+        ],
+        "rowSelection": {
+          "column": 4,
+          "values": [
+            "一般大學",
+            "宗教研修學院"
+          ]
+        },
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school17-technical-base",
+      "fileNamePattern": "^校17\\.專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-technical_base"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ],
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": [],
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school17-technical-correction",
+      "fileNamePattern": "^校17\\.專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)\\ \\-\\ 修正\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-technical_correction"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ],
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": [],
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school17-higher-113-2",
+      "fileNamePattern": "^校17\\.高教\\-專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)113\\-2\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_113_2"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "113",
+            "下"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": [],
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school17-higher-114-1",
+      "fileNamePattern": "^校17\\.高教\\-專兼任教師授課比率\\-以「校」統計\\(每年3月、10月\\)114\\-1\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "校17.學校課程數由專兼任教師授課數及其比率-以「校」統計",
+        "table": "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校17-higher_114_1"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "專任教師授課數必修",
+          "專任教師授課數選修",
+          "兼任教師授課數必修",
+          "兼任教師授課數選修",
+          "專任教師授課比率",
+          "兼任教師授課比率"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "專任教師授課數必修",
+        "專任教師授課數選修",
+        "兼任教師授課數必修",
+        "兼任教師授課數選修",
+        "專任教師授課比率",
+        "兼任教師授課比率"
+      ],
+      "stopBefore": [],
+      "projection": {
+        "sourceColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "outputColumns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expectedPeriods": [
+          [
+            "114",
+            "上"
+          ]
+        ],
+        "formulaPolicy": "cached-value-required",
+        "requiredNumericColumns": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ratioChecks": [],
+        "rowExclusions": [],
+        "ledgerPolicy": "all-physical-cells-v1"
+      }
+    },
+    {
+      "id": "school-moe-tuition-fee-standard-moe-technical",
+      "fileNamePattern": ".*校1-2.*技專.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "日間學制學士班學雜費收費基準醫學系",
+          "日間學制學士班學雜費收費基準工學院",
+          "日間學制學士班學雜費收費基準理農學院",
+          "日間學制學士班學雜費收費基準商學院",
+          "日間學制學士班學雜費收費基準文法學院",
+          "日間學制學士班學雜費收費基準其他",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)護理類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)衛生類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)家事類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)商業類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)工業類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)農業與食品類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)餐旅類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)藝術與設計類"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "學年度",
+        "學校代碼",
+        "來源分類欄名",
+        "費用"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-2-MOE"
+      },
+      "unpivot": {
+        "idColumns": [
+          1,
+          4
+        ],
+        "valueColumns": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "invariant-general",
+          "3": "integer-grouped",
+          "49": "text"
+        }
+      }
+    },
+    {
+      "id": "school-moe-tuition-fee-standard-hedb",
+      "fileNamePattern": ".*校1-2.*高教.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "日間學制學士班學雜費收費基準醫學系",
+          "日間學制學士班學雜費收費基準牙醫學系",
+          "日間學制學士班學雜費收費基準醫學院",
+          "日間學制學士班學雜費收費基準工學院",
+          "日間學制學士班學雜費收費基準理農學院",
+          "日間學制學士班學雜費收費基準商學院",
+          "日間學制學士班學雜費收費基準文法學院",
+          "日間學制學士班學雜費收費基準其他",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)護理類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)衛生類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)家事類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)商業類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)工業類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)農業與食品類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)餐旅類",
+          "日間學制副學士班學雜費收費基準(五專後2年、二專)藝術與設計類"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "學年度",
+        "學校代碼",
+        "來源分類欄名",
+        "費用"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-2-HEDB"
+      },
+      "unpivot": {
+        "idColumns": [
+          1,
+          4
+        ],
+        "valueColumns": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "invariant-general",
+          "3": "integer-grouped",
+          "49": "text"
+        }
+      }
+    },
+    {
+      "id": "school-compulsory-course-credits-hedb",
+      "fileNamePattern": ".*高教.*校2\\..*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "學院名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制代碼",
+          "學制班別",
+          "專業必修學分數",
+          "專業選修學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "專業必修學分數",
+        "專業選修學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校2-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系代碼"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "學制代碼"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "專業必修學分數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "專業選修學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "invariant-general",
+          "49": "text"
+        }
+      }
+    },
+    {
+      "id": "school-compulsory-course-credits-tvedb",
+      "fileNamePattern": ".*技專.*校2\\..*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "學院名稱",
+          "學系代碼",
+          "學系名稱",
+          "學制名稱",
+          "專業必修學分數",
+          "專業選修學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "專業必修學分數",
+        "專業選修學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校2-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系代碼"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "學制名稱"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "專業必修學分數"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "專業選修學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "invariant-general",
+          "49": "text"
+        }
+      }
+    },
+    {
+      "id": "school-graduate-credit-structure-hedb",
+      "fileNamePattern": ".*高教.*校3\\..*\\.xlsx$",
+      "sheetName": "工作表3",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "學院名稱",
+          "學系代碼(新制統計處代碼)",
+          "學系名稱",
+          "學制代碼",
+          "學制班別名稱",
+          "畢業專業學分數必修",
+          "畢業專業學分數選修",
+          "畢業通識/共同學分數必修",
+          "畢業通識/共同學分數選修",
+          "畢業實習學分數校內必修",
+          "畢業實習學分數校內選修",
+          "畢業實習學分數校外必修",
+          "畢業實習學分數校外選修",
+          "其他畢業學分數",
+          "畢業總學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼(新制統計處代碼)",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "畢業專業學分數必修",
+        "畢業專業學分數選修",
+        "畢業通識/共同學分數必修",
+        "畢業通識/共同學分數選修",
+        "畢業實習學分數校內必修",
+        "畢業實習學分數校內選修",
+        "畢業實習學分數校外必修",
+        "畢業實習學分數校外選修",
+        "其他畢業學分數",
+        "畢業總學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校3-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系代碼(新制統計處代碼)"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "學制代碼"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "畢業專業學分數必修"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "畢業專業學分數選修"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "畢業通識/共同學分數必修"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "畢業通識/共同學分數選修"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "畢業實習學分數校內必修"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "畢業實習學分數校內選修"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "畢業實習學分數校外必修"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "畢業實習學分數校外選修"
+          },
+          {
+            "sourceColumn": 18,
+            "targetHeader": "其他畢業學分數"
+          },
+          {
+            "sourceColumn": 19,
+            "targetHeader": "畢業總學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "binary64-g15-finite-abs-lt-1e8-scale-lte-2",
+          "49": "binary64-g15-finite-abs-lt-1e8-scale-lte-2"
+        }
+      }
+    },
+    {
+      "id": "school-graduate-credit-structure-tvedb",
+      "fileNamePattern": ".*技專.*校3\\..*\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "學院名稱",
+          "學系代碼(新制統計處代碼)",
+          "學系名稱",
+          "學制名稱",
+          "畢業專業學分數必修",
+          "畢業專業學分數選修",
+          "畢業通識/共同學分數必修",
+          "畢業通識/共同學分數選修",
+          "畢業實習學分數校內必修",
+          "畢業實習學分數校內選修",
+          "畢業實習學分數校外必修",
+          "畢業實習學分數校外選修",
+          "其他畢業學分數",
+          "畢業總學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼(新制統計處代碼)",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "畢業專業學分數必修",
+        "畢業專業學分數選修",
+        "畢業通識/共同學分數必修",
+        "畢業通識/共同學分數選修",
+        "畢業實習學分數校內必修",
+        "畢業實習學分數校內選修",
+        "畢業實習學分數校外必修",
+        "畢業實習學分數校外選修",
+        "其他畢業學分數",
+        "畢業總學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校3-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系代碼(新制統計處代碼)"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "學制名稱"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "畢業專業學分數必修"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "畢業專業學分數選修"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "畢業通識/共同學分數必修"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "畢業通識/共同學分數選修"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "畢業實習學分數校內必修"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "畢業實習學分數校內選修"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "畢業實習學分數校外必修"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "畢業實習學分數校外選修"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "其他畢業學分數"
+          },
+          {
+            "sourceColumn": 18,
+            "targetHeader": "畢業總學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "binary64-g15-finite-abs-lt-1e8-scale-lte-2",
+          "49": "binary64-g15-finite-abs-lt-1e8-scale-lte-2"
+        }
+      }
+    },
+    {
+      "id": "school-moe-lecture-info-hedb-11302",
+      "fileNamePattern": "^校4\\.高教日間學士班以下學校課程授課人數11302\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "學制班別",
+          "科目類別",
+          "必選修",
+          "每學期課程開課數",
+          "上課人數達100至199人",
+          "上課人數達200人以上"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校4-HEDB_11302"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校統計處代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學制班別"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "科目類別"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "必選修"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "每學期課程開課數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "上課人數達100至199人"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "上課人數達200人以上"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-moe-lecture-info-hedb-11401",
+      "fileNamePattern": "^校4\\.高教日間學士班以下學校課程授課人數11401\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "學制班別",
+          "科目類別",
+          "必選修",
+          "每學期課程開課數",
+          "上課人數達100至199人",
+          "上課人數達200人以上"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校4-HEDB_11401"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校統計處代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學制班別"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "科目類別"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "必選修"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "每學期課程開課數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "上課人數達100至199人"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "上課人數達200人以上"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-moe-lecture-info-tvedb-11302",
+      "fileNamePattern": "^校4\\.技專日間學士班以下學校課程授課人數11302\\.xlsx$",
+      "sheetName": "工作表2",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "學制班別",
+          "科目類別",
+          "必選修",
+          "每學期課程開課數",
+          "上課人數達100至199人",
+          "上課人數達200人以上"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校4-TVEDB_11302"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校統計處代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學制班別"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "科目類別"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "必選修"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "每學期課程開課數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "上課人數達100至199人"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "上課人數達200人以上"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-moe-lecture-info-tvedb-11401",
+      "fileNamePattern": "^校4\\.技專日間學士班以下學校課程授課人數11401\\.xlsx$",
+      "sheetName": "工作表3",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "學校類別",
+          "學校統計處代碼",
+          "學校名稱",
+          "學制班別",
+          "科目類別",
+          "必選修",
+          "每學期課程開課數",
+          "上課人數達100至199人",
+          "上課人數達200人以上"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校統計處代碼",
+        "學校名稱",
+        "學制班別",
+        "科目類別",
+        "必選修",
+        "每學期課程開課數",
+        "上課人數達100至199人",
+        "上課人數達200人以上",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校4-TVEDB_11401"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校統計處代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學制班別"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "科目類別"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "必選修"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "每學期課程開課數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "上課人數達100至199人"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "上課人數達200人以上"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-stat-university-libeary-stat-114",
+      "fileNamePattern": "^114學年度大專校院及宗教研修學院圖書館統計\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "總類",
+          "哲學類",
+          "宗教類",
+          "自然科學類",
+          "應用科學類",
+          "社會科學類",
+          "史地類(含世界史地類)",
+          "語言文學類",
+          "藝術類",
+          "外文圖書",
+          "期刊合訂本(含未以圖書編目/冊數)",
+          "線上資料庫(種)",
+          "光碟及其他類型資料庫(種)",
+          "電子期刊(種)",
+          "電子書(種)",
+          "視聽資料(件)",
+          "報紙(種)",
+          "期刊中日文(種)",
+          "期刊西文(種)",
+          "圖書閱覽座位數",
+          "借書(含視聽資料及其他館藏)人次",
+          "圖書(含視聽資料及其他館藏)借閱冊數",
+          "線上及光碟資料庫(含電子書及電子期刊)人次"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "總類",
+        "哲學類",
+        "宗教類",
+        "自然科學類",
+        "應用科學類",
+        "社會科學類",
+        "史地類(含世界史地類)",
+        "語言文學類",
+        "藝術類",
+        "外文圖書",
+        "期刊合訂本(含未以圖書編目/冊數)",
+        "線上資料庫(種)",
+        "光碟及其他類型資料庫(種)",
+        "電子期刊(種)",
+        "電子書(種)",
+        "視聽資料(件)",
+        "報紙(種)",
+        "期刊中日文(種)",
+        "期刊西文(種)",
+        "圖書閱覽座位數",
+        "借書(含視聽資料及其他館藏)人次",
+        "圖書(含視聽資料及其他館藏)借閱冊數",
+        "線上及光碟資料庫(含電子書及電子期刊)人次",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校5-STAT114"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "總類"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "哲學類"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "宗教類"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "自然科學類"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "應用科學類"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "社會科學類"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "史地類(含世界史地類)"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "語言文學類"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "藝術類"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "外文圖書"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "期刊合訂本(含未以圖書編目/冊數)"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "線上資料庫(種)"
+          },
+          {
+            "sourceColumn": 18,
+            "targetHeader": "光碟及其他類型資料庫(種)"
+          },
+          {
+            "sourceColumn": 19,
+            "targetHeader": "電子期刊(種)"
+          },
+          {
+            "sourceColumn": 20,
+            "targetHeader": "電子書(種)"
+          },
+          {
+            "sourceColumn": 21,
+            "targetHeader": "視聽資料(件)"
+          },
+          {
+            "sourceColumn": 22,
+            "targetHeader": "報紙(種)"
+          },
+          {
+            "sourceColumn": 23,
+            "targetHeader": "期刊中日文(種)"
+          },
+          {
+            "sourceColumn": 24,
+            "targetHeader": "期刊西文(種)"
+          },
+          {
+            "sourceColumn": 25,
+            "targetHeader": "圖書閱覽座位數"
+          },
+          {
+            "sourceColumn": 26,
+            "targetHeader": "借書(含視聽資料及其他館藏)人次"
+          },
+          {
+            "sourceColumn": 27,
+            "targetHeader": "圖書(含視聽資料及其他館藏)借閱冊數"
+          },
+          {
+            "sourceColumn": 28,
+            "targetHeader": "線上及光碟資料庫(含電子書及電子期刊)人次"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-stat-university-libeary-avg-fee-stat-114",
+      "fileNamePattern": "^近三年學校購買圖書資料費及其每生平均經費\\.xlsx$",
+      "sheetName": "工作表4",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "110學年度購買圖書經費",
+          "110學年度學生數",
+          "110學年度每生平均圖書經費",
+          "111學年度購買圖書經費",
+          "111學年度學生數",
+          "111學年度每生平均圖書經費",
+          "112學年度購買圖書經費",
+          "112學年度學生數",
+          "112學年度每生平均圖書經費",
+          "近3學年度圖書經費之平均"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "CURRENT_BOOK_FEE",
+        "CURRENT_STUDENT_COUNT",
+        "CURRENT_STUDENT_AVG_FEE",
+        "NEARLY_1_BOOK_FEE",
+        "NEARLY_1_STUDENT_COUNT",
+        "NEARLY_1_STUDENT_AVG_FEE",
+        "NEARLY_2_BOOK_FEE",
+        "NEARLY_2_STUDENT_COUNT",
+        "NEARLY_2_STUDENT_AVG_FEE",
+        "NEARLY_3_BOOK_FEE",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校6-STAT114"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "NEARLY_2_BOOK_FEE"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "NEARLY_2_STUDENT_COUNT"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "NEARLY_2_STUDENT_AVG_FEE"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "NEARLY_1_BOOK_FEE"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "NEARLY_1_STUDENT_COUNT"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "NEARLY_1_STUDENT_AVG_FEE"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "CURRENT_BOOK_FEE"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "CURRENT_STUDENT_COUNT"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "CURRENT_STUDENT_AVG_FEE"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "NEARLY_3_BOOK_FEE"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-stat-university-area-of-land-stat-114",
+      "fileNamePattern": "^114學年度統計處大專校院校舍及校地面積\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "縣市別",
+          "校舍總樓地板面積",
+          "校地面積總計",
+          "小計",
+          "校舍基地",
+          "露天運動場地",
+          "其他校地",
+          "無法使用校地"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "縣市別",
+        "校舍總樓地板面積",
+        "校地面積總計",
+        "校舍基地",
+        "露天運動場地",
+        "其他校地",
+        "無法使用校地",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校7-STAT114"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "縣市別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "校舍總樓地板面積"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "校地面積總計"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "校舍基地"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "露天運動場地"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "其他校地"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "無法使用校地"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "reject",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        }
+      }
+    },
+    {
+      "id": "school-stat-accommodation-status-all-114",
+      "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+      "sheetName": "校8 ",
+      "target": {
+        "titleZh": "統計處學生住宿-all",
+        "legacyForm": "FrmStatAccommodationStatus.cs",
+        "table": "STAT_ACCOMMODATION_STATUS",
+        "dataSource": "STAT"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校8-STAT114"
+      },
+      "sourceHeaders": [
+        [
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供生住宿人數及其比率"
+        ],
+        [
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "申請學校宿舍人數",
+          "學生實際住宿情形",
+          "學生實際住宿情形",
+          "學生實際住宿情形",
+          "學生實際住宿情形",
+          "學生實際住宿情形",
+          "學生實際住宿情形",
+          "學生校外租屋人數",
+          "學生校外租屋人數",
+          "學生校外租屋人數",
+          "學校提供實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "申請學校宿舍人數",
+          "自有宿舍住宿人數",
+          "自有宿舍住宿人數",
+          "自有宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學生校外租屋人數",
+          "學生校外租屋人數",
+          "學生校外租屋人數",
+          "學校提供實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "申請學校宿舍人數",
+          "小計(A)",
+          "男",
+          "女",
+          "小計(B)",
+          "男",
+          "女",
+          "小計(C )",
+          "男",
+          "女",
+          "學校提供實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校名稱",
+        "縣市名稱",
+        "申請學校宿舍人數",
+        "自有宿舍住宿人數小計",
+        "自有宿舍住宿人數男",
+        "自有宿舍住宿人數女",
+        "學校租賃宿舍住宿人數小計",
+        "學校租賃宿舍住宿人數男",
+        "學校租賃宿舍住宿人數女",
+        "學生校外租屋人數小計",
+        "學生校外租屋人數男",
+        "學生校外租屋人數女",
+        "學校提供住宿之比例",
+        "學校代碼",
+        "存在欄位順序"
+      ],
+      "stopBefore": [
+        "統計說明",
+        "備註",
+        "資料來源"
+      ],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "設立別"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校類別"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "縣市名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "申請學校宿舍人數"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "自有宿舍住宿人數小計"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "自有宿舍住宿人數男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "自有宿舍住宿人數女"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "學校租賃宿舍住宿人數小計"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "學校租賃宿舍住宿人數男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "學校租賃宿舍住宿人數女"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "學生校外租屋人數小計"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "學生校外租屋人數男"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "學生校外租屋人數女"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "學校提供住宿之比例"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "學校代碼"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "headerMergedRanges": [
+          "A1:Q1",
+          "A2:Q2",
+          "A3:A5",
+          "B3:B5",
+          "C3:C5",
+          "D3:D5",
+          "E3:E5",
+          "F3:F5",
+          "G3:L3",
+          "G4:I4",
+          "J4:L4",
+          "M3:O4",
+          "P3:P5",
+          "Q3:Q5"
+        ],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "169": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#####0;\\-####0;\"-\""
+          },
+          "170": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "###,##0.00"
+          }
+        }
+      }
+    },
+    {
+      "id": "school-stat-accommodation-status-freshmen-114",
+      "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+      "sheetName": "校9",
+      "target": {
+        "titleZh": "統計處學生住宿-all",
+        "legacyForm": "FrmStatAccommodationStatus.cs",
+        "table": "STAT_ACCOMMODATION_STATUS",
+        "dataSource": "STAT"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校9-STAT114"
+      },
+      "sourceHeaders": [
+        [
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率",
+          "大專校院及宗教研修學院學校提供一年級學生住宿人數及其比率"
+        ],
+        [
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%",
+          "單位：人、%"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "一年級學生申請學校宿舍人數",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生實際住宿情形",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "學校提供一年級學生實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "一年級學生申請學校宿舍人數",
+          "自有宿舍住宿人數",
+          "自有宿舍住宿人數",
+          "自有宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "學校租賃宿舍住宿人數",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "一年級學生校外租屋人數",
+          "學校提供一年級學生實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "縣市別",
+          "一年級學生申請學校宿舍人數",
+          "小計(A)",
+          "男",
+          "女",
+          "小計(B)",
+          "男",
+          "女",
+          "小計(C )",
+          "男",
+          "女",
+          "學校提供一年級學生實際住宿之比率(%)D\n=(A+B)/(A+B+C)",
+          "學校代號"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校名稱",
+        "縣市名稱",
+        "申請學校宿舍人數",
+        "自有宿舍住宿人數小計",
+        "自有宿舍住宿人數男",
+        "自有宿舍住宿人數女",
+        "學校租賃宿舍住宿人數小計",
+        "學校租賃宿舍住宿人數男",
+        "學校租賃宿舍住宿人數女",
+        "學生校外租屋人數小計",
+        "學生校外租屋人數男",
+        "學生校外租屋人數女",
+        "學校提供住宿之比例",
+        "學校代碼",
+        "存在欄位順序"
+      ],
+      "stopBefore": [
+        "統計說明",
+        "備註",
+        "資料來源"
+      ],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "設立別"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校類別"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "縣市名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "申請學校宿舍人數"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "自有宿舍住宿人數小計"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "自有宿舍住宿人數男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "自有宿舍住宿人數女"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "學校租賃宿舍住宿人數小計"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "學校租賃宿舍住宿人數男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "學校租賃宿舍住宿人數女"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "學生校外租屋人數小計"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "學生校外租屋人數男"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "學生校外租屋人數女"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "學校提供住宿之比例"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "學校代碼"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "headerMergedRanges": [
+          "A1:Q1",
+          "A2:Q2",
+          "A3:A5",
+          "B3:B5",
+          "C3:C5",
+          "D3:D5",
+          "E3:E5",
+          "F3:F5",
+          "G3:L3",
+          "G4:I4",
+          "J4:L4",
+          "M3:O4",
+          "P3:P5",
+          "Q3:Q5"
+        ],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "169": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#####0;\\-####0;\"-\""
+          },
+          "170": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "###,##0.00"
+          }
+        }
+      }
+    },
+    {
+      "id": "school-sird-assistances-higher-a-113-1",
+      "fileNamePattern": ".*校10\\.獲弱勢.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校10弱勢助學-higher-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校10-higher-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)男",
+          "補助人數(次)女",
+          "教育部補助經費(A)男",
+          "教育部補助經費(A)女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "教育部補助經費(A)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [],
+        "absentColumns": [
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女"
+        ]
+      }
+    },
+    {
+      "id": "school-sird-assistances-technical-a-113-1",
+      "fileNamePattern": ".*113-技專校10.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校10弱勢助學-technical-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校10-technical-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)男",
+          "補助人數(次)女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "補助人數(次)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [
+          {
+            "targetHeader": "學期",
+            "value": "1",
+            "reason": "profile-metadata"
+          }
+        ],
+        "absentColumns": [
+          "教育部補助經費(A)男",
+          "教育部補助經費(A)女",
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女"
+        ]
+      },
+      "exclusiveGroup": "school-assistances-technical-113-1"
+    },
+    {
+      "id": "school-tuition-fees-exemption-hedb-113",
+      "fileNamePattern": ".*校12-學雜費減免人數數據\\.xlsx$",
+      "sheetName": "工作表2",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "名稱",
+          "低收入戶學生人數",
+          "中低收入戶學生人數",
+          "身心障礙學生及身心障礙人士子女人數",
+          "特殊境遇家庭之子女人數",
+          "原住民學生人數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "名稱",
+        "低收入戶學生人數",
+        "中低收入戶學生人數",
+        "身心障礙學生及身心障礙人士子女人數",
+        "特殊境遇家庭之子女人數",
+        "原住民學生人數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校12-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "中低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "身心障礙學生及身心障礙人士子女人數"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "特殊境遇家庭之子女人數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "原住民學生人數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校12學雜費減免-hedb",
+        "legacyForm": "FrmTuitionAndMiscellaneousFeesExemption.cs",
+        "table": "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-tuition-fees-exemption-tvedb-113",
+      "fileNamePattern": ".*校12-技專學雜費減免人數數據\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "設立別",
+          "類別",
+          "學校代碼",
+          "名稱",
+          "低收入戶學生人數",
+          "中低收入戶學生人數",
+          "身心障礙學生及身心障礙人士子女人數",
+          "特殊境遇家庭之子女人數",
+          "原住民學生人數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "名稱",
+        "低收入戶學生人數",
+        "中低收入戶學生人數",
+        "身心障礙學生及身心障礙人士子女人數",
+        "特殊境遇家庭之子女人數",
+        "原住民學生人數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校12-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "中低收入戶學生人數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "身心障礙學生及身心障礙人士子女人數"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "特殊境遇家庭之子女人數"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "原住民學生人數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校12學雜費減免-tvedb",
+        "legacyForm": "FrmTuitionAndMiscellaneousFeesExemption.cs",
+        "table": "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
+        "dataSource": "TVEDB"
+      }
+    },
+    {
+      "id": "school-sird-director-and-supervisor-list-hedb-114",
+      "fileNamePattern": ".*114-高教校13\\.私立學校董事、監察人名單及其任期資訊\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學校財團法人名稱",
+          "類別",
+          "性別",
+          "姓名",
+          "本屆屆數",
+          "本屆任期起日",
+          "本屆任期迄日"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學校財團法人名稱",
+        "類別",
+        "性別",
+        "姓名",
+        "本屆屆數",
+        "本屆任期起日",
+        "本屆任期迄日",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校13-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校財團法人名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "性別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "姓名"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "本屆屆數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本屆任期起日"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本屆任期迄日"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校13董事監察人-hedb",
+        "legacyForm": "FrmSirdDirectorAndSupervisorList.cs",
+        "table": "SIRD_DIRECTOR_AND_SUPERVISOR_LIST",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-sird-director-and-supervisor-list-tvedb-114",
+      "fileNamePattern": ".*114-技專校13\\.私立學校董事、監察人名單及其任期資訊\\.xlsx$",
+      "sheetName": "工作表2",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "學校財團法人名稱",
+          "類別",
+          "性別",
+          "姓名",
+          "本屆屆數",
+          "本屆任期起日",
+          "本屆任期迄日"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學校財團法人名稱",
+        "類別",
+        "性別",
+        "姓名",
+        "本屆屆數",
+        "本屆任期起日",
+        "本屆任期迄日",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校13-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校財團法人名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "性別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "姓名"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "本屆屆數"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本屆任期起日"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本屆任期迄日"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "titleZh": "校13董事監察人-tvedb",
+        "legacyForm": "FrmSirdDirectorAndSupervisorList.cs",
+        "table": "SIRD_DIRECTOR_AND_SUPERVISOR_LIST",
+        "dataSource": "TVEDB"
+      }
+    },
+    {
+      "id": "school-sird-opendata-website-list-hedb-114",
+      "fileNamePattern": ".*114-高教校14\\.學校課程、採購及校務資訊公開網址\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "採購案件公告網址2"
+        ]
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-hedb",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-sird-opendata-website-list-tvedb-114",
+      "fileNamePattern": ".*114-技專校14\\.學校課程、採購及校務資訊公開網址\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "採購案件公告網址2"
+        ]
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-tvedb",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "TVEDB"
+      }
+    },
+    {
+      "id": "school-sird-opendata-website-list-controlled-seven-114",
+      "fileNamePattern": ".*校14-seven-column-controlled\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址2",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-controlled-seven"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址2"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": []
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-controlled-seven",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "CONTROLLED-SEVEN"
+      }
+    },
+    {
+      "id": "school-foreign-language-teacher-and-student-tvedb-113",
+      "fileNamePattern": ".*113-技專開設全外語授課之院、系所、學位學程統計表\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "新制學系代碼",
+          "學系名稱",
+          "學制名稱",
+          "授課語言",
+          "本國學生男",
+          "本國學生女",
+          "境外學生男",
+          "境外學生女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "新制學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制名稱",
+        "授課語言",
+        "本國學生男",
+        "本國學生女",
+        "境外學生男",
+        "境外學生女",
+        "專任師資",
+        "兼任師資",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校15-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "新制學系代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學制名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "授課語言"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "本國學生男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本國學生女"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "境外學生男"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "境外學生女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "學制代碼",
+          "專任師資",
+          "兼任師資"
+        ]
+      },
+      "target": {
+        "titleZh": "校15開設全外語授課統計-tvedb",
+        "legacyForm": "FrmForeignLanguageTeacherAndStudent.cs",
+        "table": "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC",
+        "dataSource": "TVEDB"
+      }
+    },
+    {
+      "id": "school-foreign-language-teacher-and-student-hedb-113",
+      "fileNamePattern": ".*113-高教-開設全外語授課之院、系所、學位學程統計表\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "新制學系代碼",
+          "學系名稱",
+          "學制代碼",
+          "學制班別名稱",
+          "授課語言",
+          "本國學生男",
+          "本國學生女",
+          "境外學生男",
+          "境外學生女",
+          "專任師資",
+          "兼任師資"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "新制學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制名稱",
+        "授課語言",
+        "本國學生男",
+        "本國學生女",
+        "境外學生男",
+        "境外學生女",
+        "專任師資",
+        "兼任師資",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校15-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "新制學系代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學制代碼"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "授課語言"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本國學生男"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本國學生女"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "境外學生男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "境外學生女"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "專任師資"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "兼任師資"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": [
+          "學制名稱"
+        ]
+      },
+      "target": {
+        "titleZh": "校15開設全外語授課統計-hedb",
+        "legacyForm": "FrmForeignLanguageTeacherAndStudent.cs",
+        "table": "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC",
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "id": "school-member-of-the-board-relatives-by-blood-hedb-113",
+      "fileNamePattern": ".*校16\\.私立學校董事會成員三親等於學校之任職情形-以「校」統計\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "人數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "人數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校16-113"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "人數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": []
+      },
+      "target": {
+        "titleZh": "校16私校董事三親等-113",
+        "legacyForm": "FrmMemberOfTheBoardRelativeByBlood.cs",
+        "table": "sird_member_of_the_board_relatives_by_blood",
+        "dataSource": "MOE"
+      }
+    },
+    {
+      "id": "school-sird-assistances-higher-non-a-113-1",
+      "fileNamePattern": ".*113-高教校11.*\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "校11自籌助學-higher-non-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校11-higher-non-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)男",
+          "補助人數(次)女",
+          "教育部補助經費(A)男",
+          "教育部補助經費(A)女",
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女",
+          "經費總和(C=A+B)男",
+          "經費總和(C=A+B)女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "教育部補助經費(A)女"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "學校自籌經費(B)男"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "學校自籌經費(B)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [],
+        "absentColumns": []
+      }
+    },
+    {
+      "id": "school-sird-assistances-technical-non-a-113-1",
+      "fileNamePattern": ".*113-技專校10.*\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "校11自籌助學-technical-non-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校11-technical-non-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "系所",
+          "學制",
+          "助學措施類別",
+          "補助人數(次)-男",
+          "補助人數(次)-女",
+          "教育部補助經費-男",
+          "教育部補助經費-女",
+          "學校自籌經費-男",
+          "學校自籌經費-女",
+          "經費總和-男",
+          "經費總和-女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "教育部補助經費(A)女"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "學校自籌經費(B)男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "學校自籌經費(B)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [
+          {
+            "targetHeader": "學期",
+            "value": "1",
+            "reason": "profile-metadata"
+          }
+        ],
+        "absentColumns": []
+      },
+      "exclusiveGroup": "school-assistances-technical-113-1"
+    },
+    {
+      "id": "school-member-of-the-board-relatives-by-blood-mixed-114",
+      "fileNamePattern": ".*校16\\.私立學校董事會成員三親等於學校之任職情形-以「校」統計\\.xlsx$",
+      "sheetName": "工作表1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "人數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "人數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校16-114"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "人數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "finite-int32-integer",
+          "3": "integer-grouped"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "constantColumns": [],
+        "absentColumns": []
+      },
+      "target": {
+        "titleZh": "校16私校董事三親等-114",
+        "legacyForm": "FrmMemberOfTheBoardRelativeByBlood.cs",
+        "table": "sird_member_of_the_board_relatives_by_blood",
+        "dataSource": "MOE"
+      }
+    }
+  ]
+}

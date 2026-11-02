@@ -1,0 +1,22 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/compulsory-course-credits/physical-projection/evidence/school2-final-acceptance.tar.gz",
+      "sha256": "8533b4106276d2dd90181fde5b981780bf61ab081ab6a82917557cf3325068a9",
+      "bytes": 78823200
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/compulsory-course-credits/physical-projection/evidence/school2-red-tests-prior-acceptance.tar.gz",
+      "sha256": "f70f6fb78288876638323b2db22190f54d696a5a30dc224809620afb420a2b3b",
+      "bytes": 58517896
+    }
+  ],
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches",
+    "unreviewed excluded-count authoring draft"
+  ],
+  "source": "src/cli/.local/school2-physical-projection",
+  "status": "PASS"
+}

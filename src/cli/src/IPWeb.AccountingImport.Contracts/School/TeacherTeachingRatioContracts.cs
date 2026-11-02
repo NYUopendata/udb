@@ -9,7 +9,8 @@ public sealed record TeacherTeachingRatioImportRequest(
     bool DryRun,
     string OutputFormat,
     TeacherTeachingRatioPersistenceTarget Target = TeacherTeachingRatioPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("school.teacher_teaching_ratio.persistence_target")]
 public enum TeacherTeachingRatioPersistenceTarget
@@ -24,7 +25,8 @@ public sealed record TeacherTeachingRatioSourceWorkbook(
     string SheetName,
     IReadOnlyList<string> Headers,
     IReadOnlyList<TeacherTeachingRatioWorksheetRow> Rows,
-    string SourceShape);
+    string SourceShape,
+    int? OriginalSourceRowCount = null);
 
 [DataContract("school.teacher_teaching_ratio.worksheet_row")]
 public sealed record TeacherTeachingRatioWorksheetRow(

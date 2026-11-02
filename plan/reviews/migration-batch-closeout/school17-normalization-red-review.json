@@ -1,0 +1,13 @@
+{
+  "status": "VALID_RED_APPROVED_FOR_FILL",
+  "reviewer": "root",
+  "receiptSha256": "49c4b0bd4632bfe5097dd55a1683d14f76c0137d5cd071a4df633af48d730b7a",
+  "sourceSnapshotsVerified": 30,
+  "evidenceFilesVerified": 49,
+  "csharpAssertionFailures": 25,
+  "existingControlPass": 1,
+  "pythonAssertionFailures": 16,
+  "buildDiscoveryErrors": 0,
+  "scope": "fixed9 required complete physical ledger; no raw/bare/bytecopy fallback; generic opt-in ledger",
+  "note": "Python first attempt kept; verified rerun after compilation/discovery is valid gate. Schema assertion after missing ledger must execute on GREEN."
+}

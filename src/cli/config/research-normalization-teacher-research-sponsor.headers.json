@@ -1,0 +1,117 @@
+{
+  "schema": "ipweb.research.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "research-5-hedb",
+      "fileNamePattern": "^高教-113-研5\\.專任教師獲資助「學術研究」計畫經費\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "研5 專任教師學術研究資助",
+        "legacyForm": "FrmSirdTeacherResearchSponsor.cs",
+        "table": "SIRD_TEACHER_RESEARCH_SPONSOR"
+      },
+      "output": {
+        "fileNamePrefix": "研究",
+        "reportName": "研5-教師研究資助"
+      },
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼",
+          "學校名稱",
+          "學系代碼",
+          "學系名稱",
+          "計畫主持人類別",
+          "計畫名稱",
+          "教育部",
+          "科技部",
+          "經濟部",
+          "勞動部",
+          "農委會",
+          "其他政府部門",
+          "企業資助金額(B)",
+          "其他單位資助金額(C)",
+          "學校自籌金額(D)"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "計畫主持人類別",
+        "計畫名稱",
+        "教育部",
+        "科技部",
+        "經濟部",
+        "勞動部",
+        "農委會",
+        "其他政府部門",
+        "企業資助金額(B)",
+        "其他單位資助金額(C)",
+        "學校自籌金額(D)"
+      ],
+      "stopBefore": [],
+      "dataRowPolicy": {
+        "allowedTransforms": []
+      }
+    },
+    {
+      "id": "research-5-tvedb",
+      "fileNamePattern": "^113-技專-研5\\.專任教師獲資助「學術研究」計畫經費\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "研5 專任教師學術研究資助",
+        "legacyForm": "FrmSirdTeacherResearchSponsor.cs",
+        "table": "SIRD_TEACHER_RESEARCH_SPONSOR"
+      },
+      "output": {
+        "fileNamePrefix": "研究",
+        "reportName": "研5-教師研究資助"
+      },
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼",
+          "學校名稱",
+          "學系代碼",
+          "學系名稱",
+          "計畫主持人類別",
+          "計畫名稱",
+          "教育部",
+          "科技部",
+          "經濟部",
+          "勞動部",
+          "農委會",
+          "其他政府部門",
+          "企業資助金額(B)",
+          "其他單位資助金額(C)",
+          "學校自籌金額(D)"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "計畫主持人類別",
+        "計畫名稱",
+        "教育部",
+        "科技部",
+        "經濟部",
+        "勞動部",
+        "農委會",
+        "其他政府部門",
+        "企業資助金額(B)",
+        "其他單位資助金額(C)",
+        "學校自籌金額(D)"
+      ],
+      "stopBefore": [],
+      "dataRowPolicy": {
+        "allowedTransforms": []
+      }
+    }
+  ]
+}

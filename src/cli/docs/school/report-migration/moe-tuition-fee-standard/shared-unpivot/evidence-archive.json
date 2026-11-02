@@ -1,0 +1,12 @@
+{
+  "path": "src/cli/docs/school/report-migration/moe-tuition-fee-standard/shared-unpivot/evidence/school1-2-shared-unpivot-evidence.tar.gz",
+  "sha256": "4c1d9151f1596279ca60c6238648ea5090e4ffabd35da7de95712d608b5a3816",
+  "bytes": 3119114,
+  "excluded": [
+    "all appsettings files",
+    "credentials",
+    "Python caches"
+  ],
+  "source": "src/cli/.local/school12-shared-unpivot",
+  "status": "PASS"
+}

@@ -1,14 +1,20 @@
 # Contract Narrative: ACCOUNTING_TUITIONS_FEES_INCOME
 
 Document metadata:
-- Version: 1.2.0
+- Version: 2.0.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-10-06
 - Contract binding: `../accounting-tuitions-fees-income.contract.yaml`
 - Changelog:
+  - 2026-10-06: 校正現行學校查詢說明，對齊已核准的 shared.university_lookup 3.0.0；不變更 runtime。
+  - 2.0.0 / 2026-10-02: Remove the lookup selector under runtime2.0; shared-university-lookup2.1 remains authoritative.
   - 1.2.0 / 2026-04-29: Replaced tuition-fees-income Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-2`.
   - 1.0.0 / 2026-04-23: Established the W1 `財2-2` CLI import narrative.
+
+## Version 2.0.0
+
+學校查詢依 [shared.university_lookup 3.0.0](../shared-university-lookup.contract.yaml)；只有一個 QueryService 行為。保留既有四字元匹配、ACTIVE=Y、IS_OLD 為 NULL 或非 Y、DISTINCT key/name 與唯一候選拒絕；CURRENT／state 不限制來源 master，Closed、Reorganized 或無 state 的合格來源仍回傳來源 key，各表缺校策略不變。3.0 取代歷史 2.1 的 CURRENT 資格。`--university-lookup` 不再接受，依 runtime2.0 在 IO 前拒絕；既有 artifact 的 Legacy 名稱僅保留相容性。
 
 ## Version 1.2.0
 
@@ -52,7 +58,7 @@ The import uses the same provider model as cash flow: JSON is the default artifa
 
 ## Rule Bindings
 
-`YEAR_TYPE`, `DATA_SOURCE`, school-code normalization, and university-key lookup follow the cash-flow legacy-equivalence rules. Numeric amount parsing accepts legacy accounting tokens. The normalized percent header contains `%`, so percent values are stored without multiplying by 100, matching the legacy `Percent.Parse(value, false)` call.
+`YEAR_TYPE`, `DATA_SOURCE`, and school-code normalization follow the cash-flow legacy-equivalence rules. University-key lookup follows shared.university_lookup 3.0.0 source-master eligibility; it does not retain the legacy CURRENT restriction. Numeric amount parsing accepts legacy accounting tokens. The normalized percent header contains `%`, so percent values are stored without multiplying by 100, matching the legacy `Percent.Parse(value, false)` call.
 
 ## Quality Bindings
 

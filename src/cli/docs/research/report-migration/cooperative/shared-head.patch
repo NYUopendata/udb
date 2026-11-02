@@ -1,0 +1,95 @@
+--- a/src/cli/docs/research/report-migration/research-migration-checklist.yaml
++++ b/src/cli/docs/research/report-migration/research-migration-checklist.yaml
+@@ -1,6 +1,6 @@
+ schema: ipweb.research.migration-board.v1
+-version: 0.6.0
+-status: research_6_all_17_profiles_offline_accepted
++version: 0.7.0
++status: research_7_all_14_profiles_offline_accepted
+ branch: refactor/research
+ base_commit: 00bbda94f3c83bd6f77f4770cbfe08fec296f20f
+ source_root: /home/cys/external/plan-work
+@@ -19,7 +19,7 @@
+   unique_workbook_sha256: 131
+   individual_report_workbooks: 108
+   combined_workbooks: 26
+-  completed_migrations: 4
++  completed_migrations: 5
+ next_slice: research-2
+ gates:
+   inventory: COMPLETE_WITH_PROVISIONAL_BINDINGS
+@@ -173,14 +173,35 @@
+   - id: research-7
+     registry_id: report-6b648622b5cae0bb
+     title: 研7.學校合作企業新事業部門
+-    status: INVENTORIED_CLI_PENDING
++    status: OFFLINE_ACCEPTED_ALL_14_PROFILES
+     source_profiles: [HEDB, TVEDB]
+     workbook_count: 14
+     legacy: ImportExcel/OpenData/Research/FrmSirdSpinOutAndCooperativeInfo.cs
+     target_tables: [sird_spin_out_and_cooperative_info, sird_spin_out_and_cooperative_employees]
+     category: 2
+-    binding: confirmed_sql_legacy_details_pending
+-    cli: NOT_IMPLEMENTED
++    binding: confirmed_legacy_and_offline_erd_with_explicit_identity_overlay
++    cli: cooperative
++    contract: cooperative/contract.yaml
++    expected_graph: cooperative/expected-graph.json
++    observed_graph: cooperative/observed-graph.json
++    contract_review: cooperative/root-contract-review.md
++    expected_review: cooperative/root-expected-review.md
++    architecture_review: cooperative/root-implementation-review.md
++    acceptance_review: cooperative/root-acceptance-review.md
++    acceptance: cooperative/acceptance.md
++    all_profiles: 14
++    source_rows_per_round: 320
++    zero_fill_rows_per_round: 261
++    parent_rows_per_round: 581
++    employee_rows_per_round: 2324
++    final_parent_rows: 1239
++    final_employee_rows: 4953
++    dotnet_passed: 1826
++    formal_reference_skipped: 1
++    python_passed: 406
++    formal_schema: NOT_VERIFIED
++    formal_reference: NOT_RUN
++    commit: pending_root_scoped_closeout
+ constraints:
+   - Sources and historical SQL are read-only; historical SQL contains destructive statements and must not be executed.
+   - One slice must complete independent SOP gates and closeout before starting the next.
+--- a/src/cli/docs/research/report-migration/research-migration-checklist.md
++++ b/src/cli/docs/research/report-migration/research-migration-checklist.md
+@@ -41,3 +41,9 @@
+ ## 最新研6進度（2026-10-05）
+
+ 上表研6的先前CLI_PENDING由本節及YAML研6entry更新：Contract1.0.0完整鎖版、骨架有效RED、Expected/Observed與root架構審查、全17來源596列／輪離線驗收皆完成。模擬完整cohort每輪另補371列，主967／從3868；兩輪不重設、從表真CHECK失敗使兩表rollback、retry通過，最終主2011／從8041。正式schema/reference未驗證；本輪尚待root scoped commit，未push。詳見[研6驗收](spin-out/acceptance.md)、[root獨立複核](spin-out/root-acceptance-review.md)、[交接](spin-out/handoff.md)。其餘表冊原狀態／未決項保留。
++
++## 最新研7進度（2026-10-05）
++
++研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
++
++[研7驗收](cooperative/acceptance.md)、[root獨立複核](cooperative/root-acceptance-review.md)、[交接](cooperative/handoff.md)。先前其他表冊狀態與未決項保持。
+--- a/src/cli/docs/research/worklog.md
++++ b/src/cli/docs/research/worklog.md
+@@ -85,3 +85,9 @@
+ [研6worklog](report-migration/spin-out/worklog.md)、[研6handoff](report-migration/spin-out/handoff.md)、[驗收](report-migration/spin-out/acceptance.md)、[root驗收審查](report-migration/spin-out/root-acceptance-review.md)。以上新增研6狀態；前文研2／研3及研4／研5歷史紀錄與共同lineage保持。
+
+ 研6已提交 `68cd35dfd945574e849fba39d34fd56d8465f0b3`；範圍與保留項目見 `report-migration/spin-out/commit-receipt.md`。
++
++## 最新研7交付（2026-10-05）
++
++研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
++
++[研7worklog](report-migration/cooperative/worklog.md)、[研7handoff](report-migration/cooperative/handoff.md)、[驗收](report-migration/cooperative/acceptance.md)、[root審查](report-migration/cooperative/root-acceptance-review.md)。既有研2、研3候選及其他dirty保持，未開始其他slice。
+--- a/src/cli/docs/research/handoff.md
++++ b/src/cli/docs/research/handoff.md
+@@ -68,3 +68,9 @@
+ [研6worklog](report-migration/spin-out/worklog.md)、[研6handoff](report-migration/spin-out/handoff.md)、[驗收](report-migration/spin-out/acceptance.md)、[root驗收審查](report-migration/spin-out/root-acceptance-review.md)。以上新增研6狀態；前文研2／研3及研4／研5歷史紀錄與共同lineage保持。
+
+ 研6已提交 `68cd35dfd945574e849fba39d34fd56d8465f0b3`；範圍與保留項目見 `report-migration/spin-out/commit-receipt.md`。
++
++## 最新研7交付（2026-10-05）
++
++研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
++
++[研7worklog](report-migration/cooperative/worklog.md)、[研7handoff](report-migration/cooperative/handoff.md)、[驗收](report-migration/cooperative/acceptance.md)、[root審查](report-migration/cooperative/root-acceptance-review.md)。既有研2、研3候選及其他dirty保持，未開始其他slice。

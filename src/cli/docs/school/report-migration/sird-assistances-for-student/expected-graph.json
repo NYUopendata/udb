@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "contractVersion": "0.4.0",
+  "contractSha256": "aad98ffa762024f4b28f3641fd0a98d6fc1154ab7abb47475d05a777970ebf49",
+  "status": "approved_locked",
+  "source": "contract-derived correction: existing 33 types and 7 bindings unchanged; behavior within approved stages",
+  "pipelineType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.SourceWorkbook",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow>"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentShapeTargetStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow>",
+      "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow>"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentPrepareWriteStage",
+      "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow>",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportOutcome"
+    }
+  ],
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.SirdAssistancesForStudentCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonSirdAssistancesForStudentPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlSirdAssistancesForStudentPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdAssistancesForStudentDataModel",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SirdAssistancesForStudentDataTable",
+    "IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentCommitStage",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentImporter",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentPrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedErrorMapper",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipeline",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedPipelineContext",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedStageExecution",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedUnexpectedError",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentSeedValidationError",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Student.SirdAssistancesForStudentValidateStage",
+    "IPWeb.AccountingImport.Contracts.Student.ISirdAssistancesForStudentPersistence",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentCommitResult",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportOutcome",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentImportRequest",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRow",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentRuledRow",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValidatedSource",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentValues",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWritePlan",
+    "IPWeb.AccountingImport.Contracts.Student.SirdAssistancesForStudentWriteRow",
+    "IPWeb.AccountingImport.Cli.Queries.ISirdAssistancesForStudentReportMasterQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.SirdAssistancesForStudentReportMasterKeyDto"
+  ],
+  "boundaries": {
+    "ReadSource": "Effect",
+    "Validate": "Pure",
+    "ApplyBusinessRules": "Effect",
+    "ShapeTarget": "Pure",
+    "PrepareWrite": "Pure",
+    "Commit": "Effect",
+    "ProjectResult": "Pure"
+  },
+  "requiredCalls": [
+    [
+      "SirdAssistancesForStudentImporter",
+      "SirdAssistancesForStudentSeedPipeline.Import"
+    ],
+    [
+      "SirdAssistancesForStudentSeedPipeline",
+      "TrackedPipelineExecutor.Execute"
+    ],
+    [
+      "SirdAssistancesForStudentApplyBusinessRulesStage",
+      "ISirdAssistancesForStudentReportMasterQueryService.GetKey"
+    ],
+    [
+      "SirdAssistancesForStudentApplyBusinessRulesStage",
+      "IUniversityKeyResolver.Resolve"
+    ],
+    [
+      "SirdAssistancesForStudentCommitStage",
+      "ISirdAssistancesForStudentPersistence.Commit"
+    ]
+  ],
+  "limitations": [
+    "Observed graph does not prove data equivalence or interface dynamic dispatch; source tests and DB replay remain required."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "success": true,
+  "rootIndependentSourceXmlOracle": true,
+  "profiles": [
+    {
+      "profile": "technical_raw",
+      "sourceRows": 147,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    },
+    {
+      "profile": "higher_raw_113_2",
+      "sourceRows": 74,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    },
+    {
+      "profile": "higher_raw_114_1",
+      "sourceRows": 73,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    },
+    {
+      "profile": "technical_base",
+      "sourceRows": 147,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    },
+    {
+      "profile": "technical_correction",
+      "sourceRows": 8,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    },
+    {
+      "profile": "higher_113_2",
+      "sourceRows": 74,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    },
+    {
+      "profile": "higher_114_1",
+      "sourceRows": 73,
+      "jsonFields": true,
+      "sqlAll12And10Fields": true,
+      "roundsAndRetry": 3,
+      "rollbackBothTablesAndSequence": true,
+      "identityGapsPreserved": true
+    }
+  ],
+  "finalRows": [
+    3577,
+    14305
+  ],
+  "finalIdentities": [
+    5696,
+    19781
+  ],
+  "sentinelAndReferencesUnchanged": true,
+  "sourceHashesUnchanged": true,
+  "scope": "isolated synthetic references and identities, not formal DB acceptance",
+  "physicalLedgerReview": {
+    "status": "PASS",
+    "reviewer": "root",
+    "authority": "independent original OOXML+openpyxl with literal contract source ranges, no mapper imports",
+    "profiles": [
+      {
+        "profile": "technical_raw",
+        "originalDataRows": 148,
+        "retained": 147,
+        "excluded": 1,
+        "physicalCells": 1813
+      },
+      {
+        "profile": "higher_raw_113_2",
+        "originalDataRows": 148,
+        "retained": 74,
+        "excluded": 74,
+        "physicalCells": 4593
+      },
+      {
+        "profile": "higher_raw_114_1",
+        "originalDataRows": 148,
+        "retained": 73,
+        "excluded": 75,
+        "physicalCells": 4594
+      },
+      {
+        "profile": "technical_base",
+        "originalDataRows": 147,
+        "retained": 147,
+        "excluded": 0,
+        "physicalCells": 1332
+      },
+      {
+        "profile": "technical_correction",
+        "originalDataRows": 8,
+        "retained": 8,
+        "excluded": 0,
+        "physicalCells": 81
+      },
+      {
+        "profile": "higher_113_2",
+        "originalDataRows": 74,
+        "retained": 74,
+        "excluded": 0,
+        "physicalCells": 675
+      },
+      {
+        "profile": "higher_114_1",
+        "originalDataRows": 73,
+        "retained": 73,
+        "excluded": 0,
+        "physicalCells": 666
+      }
+    ],
+    "allPhysicalCells13754": true,
+    "originalTypeAndCacheAbsentDistinction": true,
+    "allCellDispositions": true,
+    "originalToFlat9Values": true
+  },
+  "jsonFullStateBeforeAfter": true,
+  "allAcceptanceFileHashesVerified": true,
+  "runtimeAssemblyGate": "PASS",
+  "reviewHarnessNotes": [
+    "Root merge comparison sorted openpyxl unordered ranges; exact cell formats independently read XML styles, avoiding merged-cell style projection.",
+    "Root sourceValues trailing omitted blanks compared as blank while physical cells remain complete.",
+    "Root gate first used absent observed-graph.json path then corrected to actual observed.json; verify-only never invoked SQL.",
+    "Root historical sql-review baseline filename sentinel.json corrected to current initial-state.json; no runtime or evidence changes."
+  ]
+}

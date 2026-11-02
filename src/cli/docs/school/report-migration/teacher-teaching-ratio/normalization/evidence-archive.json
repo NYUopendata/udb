@@ -1,0 +1,26 @@
+{
+  "archives": [
+    {
+      "path": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/evidence/school17-final-acceptance.tar.gz",
+      "sha256": "20004454fb1dbb903f534baccc47179ddb023ff12274293558847956b8ed6f54",
+      "bytes": 24376261,
+      "files": 2132,
+      "members": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/evidence/school17-final-acceptance.tar.gz.members.json",
+      "membersSha256": "c7be1160d5dfebf4d3fbf4c1270e94eb6e68942fa40db7b1bfd9fa0e7f0191ea"
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/evidence/school17-red-tests-reproduce.tar.gz",
+      "sha256": "a77df432d121c068f65f2993d78042013b41c95e44d38064d0a9a65b291df865",
+      "bytes": 3750544,
+      "files": 216,
+      "members": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/evidence/school17-red-tests-reproduce.tar.gz.members.json",
+      "membersSha256": "844f5f86673570b300102d91e781f7f8dcab63ccebfb83662fc28abb40e99b42"
+    }
+  ],
+  "excluded": [
+    "appsettings and credentials",
+    "Python caches",
+    "bin/obj"
+  ],
+  "status": "PASS_MEMBER_SHA_VERIFIED"
+}

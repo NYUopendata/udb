@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "authority": "Independent original Excel openpyxl reread and preread values; no normalization/oracle imported",
+  "sourceSha256": "46671900ee8d655900e45359fe293bc58303ef46526c9b325fdb2dbd5320ae91",
+  "sourceRows": 217,
+  "targetRows": 1302,
+  "all11BusinessFieldsAndOrderEqual": true,
+  "itemSums": {
+    "A": 27477063,
+    "E": 68454362,
+    "F": 7014194,
+    "G": 5235745,
+    "H": 40717968,
+    "I": 15486455
+  },
+  "twoSQLRoundsAndRetry": true,
+  "trueFailureRollback": true,
+  "initialRows": 3907,
+  "finalRows": 7813,
+  "existingRowsUnchanged": true,
+  "allArtifactHashesVerified": true,
+  "formalSchema": "NOT_VERIFIED",
+  "formalReference": "NOT_VERIFIED"
+}

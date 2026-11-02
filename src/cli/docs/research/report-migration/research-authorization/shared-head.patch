@@ -1,0 +1,127 @@
+--- a/src/cli/docs/research/report-migration/research-migration-checklist.yaml
++++ b/src/cli/docs/research/report-migration/research-migration-checklist.yaml
+@@ -78,13 +78,30 @@
+   - id: research-3
+     registry_id: report-dc79638c742f6ea8
+     title: 研3.學校申請專利新品種及授權件數
+-    status: INVENTORIED_CLI_PENDING
++    status: TWO_SELECTED_PROFILES_OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED
+     source_profiles: [HEDB, TVEDB]
+     workbook_count: 17
+     legacy: ImportExcel/OpenData/Research/FrmSirdResearchAuthorization.cs
+     target_tables: [SIRD_RESEARCH_AUTHORIZATION_STATISTICS]
+-    binding: confirmed_legacy_and_sql
+-    cli: NOT_IMPLEMENTED
++    binding: confirmed_legacy_and_offline_erd_with_explicit_identity_overlay
++    cli: research-authorization
++    contract: research-authorization/contract.yaml
++    contract_version: 1.0.1
++    expected_graph: research-authorization/expected-graph.json
++    observed_graph: research-authorization/observed-graph-amended2.json
++    amendment_review: research-authorization/root-amendment-review.md
++    acceptance: research-authorization/acceptance.md
++    accepted_profiles: [tvedb_114_third, hedb_114_third]
++    source_rows_per_round: 123
++    target_rows_per_round: 861
++    final_rows: 2150
++    final_sequence: 2150
++    all_17_workbooks_accepted: false
++    dotnet_passed: 1918
++    python_passed: 435
++    formal_reference_skipped: 1
++    formal_schema: NOT_VERIFIED
++    formal_reference: NOT_RUN
+   - id: research-4
+     registry_id: report-594f8d6fdfeccc0c
+     title: 研4.學校各種智慧財產權衍生運用總金額
+--- a/src/cli/docs/research/report-migration/research-migration-checklist.md
++++ b/src/cli/docs/research/report-migration/research-migration-checklist.md
+@@ -10,7 +10,7 @@
+ | --- | --- | ---: | --- | --- |
+ | 1 | 研1 各類計畫經費 | 20 | FrmSirdIndustryCooperativeResearchProject / SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT | v1.2 實作／green／三来源離線SQL驗收通過；最終review通過，本地已commit |
+ | 2 | 研2 產學合作計畫經費 | 1 | 同表 derived view 候選 | 唯一具名檔標示已刪除；不可直接獨立建 importer |
+-| 3 | 研3 專利、新品種、授權 | 17 | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | CLI_PENDING |
++| 3 | 研3 專利、新品種、授權 | 17（選定2） | FrmSirdResearchAuthorization / SIRD_RESEARCH_AUTHORIZATION_STATISTICS | OFFLINE_ACCEPTED_FORMAL_NOT_VERIFIED |
+ | 4 | 研4 智慧財產權運用金額 | 18 | FrmSirdIntellectualProperty / SIRD_INTELLECTUAL_PROPERTY_STATISTICS | v1.1兩份契約來源離線驗收通過；七階段／警告／雙輪／rollback完成，本批提交，正式參照未驗證，非18份全覆蓋 |
+ | 5 | 研5 教師學術研究資助 | 21（18 raw＋3輔助） | FrmSirdTeacherResearchSponsor / SIRD_TEACHER_RESEARCH_SPONSOR | v1.1兩份113第三次來源離線驗收完成；七階段、20欄雙輪、rollback/retry通過，未commit；正式schema/reference未驗證 |
+ | 6 | 研6 衍生企業 | 17 | FrmSirdSpinOutAndCooperativeInfo / info + employees，category 1 | CLI_PENDING |
+@@ -47,3 +47,11 @@
+ 研7全部14來源離線migration完成，root四gate獨立PASS；新cooperative command、共用同表persistence、category2/investment0，.NET1826PASS/1formalSKIP、Python406PASS。每輪320来源+261模擬補零＝581主/2324從，兩輪不reset及child真rollback/retry通過，最終1239/4953。正式schema/reference未驗；待root scoped commit，禁止push。
+
+ [研7驗收](cooperative/acceptance.md)、[root獨立複核](cooperative/root-acceptance-review.md)、[交接](cooperative/handoff.md)。先前其他表冊狀態與未決項保持。
++
++## 最新研3進度（2026-10-05）
++
++研3選定11410最新第三次兩來源，資料年度113，離線migration完成。Contract1.0.1／七階段／新research-authorization CLI；InvalidCount整批拒絕且公開原file/row/column/raw，原numeric精度不round。最新Observed為research-authorization/observed-graph-amended2.json，原numeric→normalizedtext僅同raw承載，其他歷史/failed圖保留。
++
++.NET1918PASS／1既有formal SKIP、Python435PASS；每輪123來源→861列，兩輪不reset、五schema／三sequence／十InvalidCount真CLI負向與bulk rollback/retry通過，最終2150列/SEQ2150。正式schema NOT_VERIFIED、reference NOT_RUN，113 SIM校與identity(101,3)/CP950僅offline。root獨立原XML／live SQL／negative／rollback／20lock審查PASS，待scoped commit，不push。
++
++[研3驗收](research-authorization/acceptance.md)、[交接](research-authorization/handoff.md)、[修訂](research-authorization/amendment.md)。研2及其他既有dirty保持；研7已提交不改。
+--- a/src/cli/docs/research/worklog.md
++++ b/src/cli/docs/research/worklog.md
+@@ -93,3 +93,11 @@
+ [研7worklog](report-migration/cooperative/worklog.md)、[研7handoff](report-migration/cooperative/handoff.md)、[驗收](report-migration/cooperative/acceptance.md)、[root審查](report-migration/cooperative/root-acceptance-review.md)。既有研2、研3候選及其他dirty保持，未開始其他slice。
+
+ 研7已提交 `6eddc39a8fc4f97c1ae3b3b98acd5c50198fdd2e`；[提交紀錄](report-migration/cooperative/commit-receipt.md)。未push。
++
++## 最新研3進度（2026-10-05）
++
++研3選定11410最新第三次兩來源，資料年度113，離線migration完成。Contract1.0.1／七階段／新research-authorization CLI；InvalidCount整批拒絕且公開原file/row/column/raw，原numeric精度不round。最新Observed為research-authorization/observed-graph-amended2.json，原numeric→normalizedtext僅同raw承載，其他歷史/failed圖保留。
++
++.NET1918PASS／1既有formal SKIP、Python435PASS；每輪123來源→861列，兩輪不reset、五schema／三sequence／十InvalidCount真CLI負向與bulk rollback/retry通過，最終2150列/SEQ2150。正式schema NOT_VERIFIED、reference NOT_RUN，113 SIM校與identity(101,3)/CP950僅offline。root獨立原XML／live SQL／negative／rollback／20lock審查PASS，待scoped commit，不push。
++
++[研3驗收](report-migration/research-authorization/acceptance.md)、[交接](report-migration/research-authorization/handoff.md)、[修訂](report-migration/research-authorization/amendment.md)。研2及其他既有dirty保持；研7已提交不改。
+--- a/src/cli/docs/research/handoff.md
++++ b/src/cli/docs/research/handoff.md
+@@ -76,3 +76,11 @@
+ [研7worklog](report-migration/cooperative/worklog.md)、[研7handoff](report-migration/cooperative/handoff.md)、[驗收](report-migration/cooperative/acceptance.md)、[root審查](report-migration/cooperative/root-acceptance-review.md)。既有研2、研3候選及其他dirty保持，未開始其他slice。
+
+ 研7已提交 `6eddc39a8fc4f97c1ae3b3b98acd5c50198fdd2e`；[提交紀錄](report-migration/cooperative/commit-receipt.md)。未push。
++
++## 最新研3進度（2026-10-05）
++
++研3選定11410最新第三次兩來源，資料年度113，離線migration完成。Contract1.0.1／七階段／新research-authorization CLI；InvalidCount整批拒絕且公開原file/row/column/raw，原numeric精度不round。最新Observed為research-authorization/observed-graph-amended2.json，原numeric→normalizedtext僅同raw承載，其他歷史/failed圖保留。
++
++.NET1918PASS／1既有formal SKIP、Python435PASS；每輪123來源→861列，兩輪不reset、五schema／三sequence／十InvalidCount真CLI負向與bulk rollback/retry通過，最終2150列/SEQ2150。正式schema NOT_VERIFIED、reference NOT_RUN，113 SIM校與identity(101,3)/CP950僅offline。root獨立原XML／live SQL／negative／rollback／20lock審查PASS，待scoped commit，不push。
++
++[研3驗收](report-migration/research-authorization/acceptance.md)、[交接](report-migration/research-authorization/handoff.md)、[修訂](report-migration/research-authorization/amendment.md)。研2及其他既有dirty保持；研7已提交不改。
+--- a/src/cli/docs/research/report-migration/source-inventory.json
++++ b/src/cli/docs/research/report-migration/source-inventory.json
+@@ -4902,7 +4902,7 @@
+       "path": "匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研3.專利、新品種、授權件數表.xlsx",
+       "report_number": 3,
+       "sha256": "f3bf052342b23e231ed84aaa3de2bd4a9fa4705c7384c6f8286d3586b1e24a04",
+-      "selection": "candidate_not_approved",
++      "selection": "research3_11410_third_offline_accepted_formal_not_verified",
+       "sheets": [
+         {
+           "name": "工作表1",
+@@ -4923,7 +4923,8 @@
+           ]
+         }
+       ],
+-      "read_status": "readable"
++      "read_status": "readable",
++      "acceptance_evidence": "research-authorization/acceptance.md"
+     },
+     {
+       "path": "匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研4.各種智慧財產權衍生運用總金額表.xlsx",
+@@ -6119,7 +6120,7 @@
+       "path": "匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研3.專利、新品種、授權件數表.xlsx",
+       "report_number": 3,
+       "sha256": "5af2f97f03da3adbe77069d6d616e46986d0e0d1f0c98fb8b59bd9563ae2be99",
+-      "selection": "candidate_not_approved",
++      "selection": "research3_11410_third_offline_accepted_formal_not_verified",
+       "sheets": [
+         {
+           "name": "工作表1",
+@@ -6140,7 +6141,8 @@
+           ]
+         }
+       ],
+-      "read_status": "readable"
++      "read_status": "readable",
++      "acceptance_evidence": "research-authorization/acceptance.md"
+     },
+     {
+       "path": "匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研5.專任教師獲資助「學術研究」計畫經費.xlsx",

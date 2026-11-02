@@ -1,0 +1,1 @@
+校15本次覆核：直接原Excel獨立expected、固定17共享前處理、JSON18／SQL19逐欄、5625原格與436原列對帳、缺師資default與唯一CP950投影明示；原件/JSON/DataTable不可改字。檢查append雙輪／真CHECKrollbackretry／既存rows與refs/schema保全。
