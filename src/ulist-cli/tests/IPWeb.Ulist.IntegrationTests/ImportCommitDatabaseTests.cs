@@ -145,14 +145,23 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
     public async Task BusinessOrReportFailureRollsBackAllRowsLedgerAndSequence(bool failReport)
     {
         var p=Prepared();
-        var store=new SqlImportBatchStore(connectionString, (table,_)=>table=="SYS_B_TEACHER"?Task.FromException(new IOException("InjectedWriteFailure")):Task.CompletedTask);
-        await Assert.ThrowsAsync<IOException>(()=>store.CommitAsync(p,Request(p),failReport ? (_,_,_)=>throw new IOException("InjectedReportFailure") : Report(p)));
+        var reportReached=false;
+        var store=failReport ? new SqlImportBatchStore(connectionString)
+            : new SqlImportBatchStore(connectionString, (table,_)=>table=="SYS_B_TEACHER"?Task.FromException(new IOException("InjectedWriteFailure")):Task.CompletedTask);
+        var failure=await Assert.ThrowsAsync<IOException>(()=>store.CommitAsync(p,Request(p),failReport
+            ? (_,_,_)=> { reportReached=true; throw new IOException("InjectedReportFailure"); } : Report(p)));
+        Assert.Equal(failReport,reportReached);
+        Assert.Equal(failReport ? "InjectedReportFailure" : "InjectedWriteFailure",failure.Message);
         Assert.Equal(1000,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
         Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
         Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY"));
         Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER"));
         Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SELECTION"));
         Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SOURCE_RESULT"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ISSUE"));
+        foreach(var table in p.Plan.Candidates.Select(c=>c.Table).Distinct())
+            Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.["+table+"]"));
     }
     [Fact]
     public async Task ReplayIsIdempotent_ChangedContentConflicts_ReplacementPreservesPreviousAndPublishedRows()

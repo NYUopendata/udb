@@ -1,0 +1,156 @@
+{
+  "boundary": "I16 acceptance case audit and targeted regression gaps",
+  "status": "PartialOverallAcceptance",
+  "base_commit": "9966ea3fcb773abd7549d4745662535b62105acf",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "python_tests": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "general_xunit": {
+    "passed": 322,
+    "failed": 0,
+    "skipped": 0
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "container_xunit": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0
+  },
+  "container_report": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 42,
+      "部分": 21,
+      "未證": 1
+    },
+    "not_fully_proved": [
+      "N09",
+      "R03",
+      "R07",
+      "R09",
+      "R10",
+      "R11",
+      "R14",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "M02",
+      "M05",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ],
+    "authority": "../qa-case-evidence.md"
+  },
+  "qa_findings": {
+    "design_gap_resolved": [
+      "QA-02",
+      "QA-03"
+    ],
+    "partially_resolved": [
+      "QA-01",
+      "QA-04",
+      "QA-05",
+      "QA-06"
+    ]
+  },
+  "prior_evidence_hash_recheck": {
+    "implementation-command-sequence": {
+      "checked": 16,
+      "matched": 16,
+      "exceptions": []
+    },
+    "implementation-import-quality": {
+      "checked": 14,
+      "matched": 14,
+      "exceptions": []
+    },
+    "implementation-independent-build": {
+      "checked": 9,
+      "matched": 9,
+      "exceptions": []
+    }
+  },
+  "iteration_evidence": [
+    "Initial N12 fixture reader used zip on a sparse XLSX row and omitted empty trailing fields; corrected test reader to explicit contract width. Product and expected values unchanged.",
+    "Prior failReport theory branch always threw during teacher write before reaching the report callback. Corrected branch-specific injection, asserted actual callback and exception, and verified every candidate table and all five ledgers empty after rollback.",
+    "No full source replay or full DOCX rendering rerun in I16; I14/I15 evidence retained within stated scope."
+  ],
+  "source_hashes": {
+    "tools/ulist-normalize/tests/test_normalize.py": "c434299f0aa551a8c57fbe8546cb84c1f82043df8a59496b1993d2c92cd9f90f",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ManagerMultiplicityTests.cs": "457e9d3525c8b6b098b7c1e0481e6b792a1d5c0dd9762b618579f8ea66c164f1",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "0a2ec822ffe7db79e61575613d38d95ce7d96bf5061df4314b5e7e014e29af1a",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "d8fab9f3238d791c7956da54ef8db60f0cbe72c5c8d0f74f1b172faafb6c5b51",
+    "docker/ulist-import-mssql/test-full-schema.py": "315e153c0264d0c939f308b2723b2d4512481f16814cba15fb1fb149e3ed0d16"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i16-python.log": "45802937de0ffdf7fbf0f4dbee54dd0c81f9a49351cb2aed611f3f39af88bc11",
+    "/tmp/ulist-i16-python-final.log": "13a0867f03ad0d7f27740877c84d6d27fab867dc4f5fe79950b446bd1ad2716a",
+    "/tmp/ulist-i16-managers.log": "efe3ae91dfa0181995ada5be50aae3810b0af329e601d71c21eac7cc7cc53f1a",
+    "/tmp/ulist-i16-verify.log": "e4f2c3024899fb9409e0636656e4bea3413d35c93a569ad802bf15a36b6c35b8",
+    "/tmp/ulist-i16-container.log": "3ed95633224753dfd061b6902747aeef34ee1bb84d4c5b3b8347522691415870",
+    "/tmp/ulist-i16-prior-evidence-check.json": "33acac1c3a87749a28ab992036c801d68088d6d9b81333dff046f13f00824bdd",
+    "/tmp/ulist-acceptance-i2/container-qa-i16-first.json": "51c9ab75eb3b1ea96e8cd29c0dad1fb859a2dfa839208435760d90b7dfd1c137",
+    "/tmp/ulist-acceptance-i2/container-qa-i16-first-trx/container.trx": "e609c22c676d2986f277b6843a0b3741d90b1f175670ad0f4c534bfab2b85267",
+    "/tmp/ulist-i16-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "document_checks": {
+    "case_ids_exactly_match_plan": true,
+    "case_count": 64,
+    "reference_links_checked": 31,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

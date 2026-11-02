@@ -134,11 +134,127 @@ class NormalizeTests(unittest.TestCase):
                 self.assertFalse((self.root/name/'standard.xlsx').exists())
                 path.write_bytes(original);item['sha256']=n.sha(path);self.save_manifest()
 
-    def test_missing_file_and_hash_drift_are_rejected(self):
+    def test_hash_drift_is_rejected(self):
         self.manifest['sources'][0]['sha256']='0'*64;self.save_manifest()
         with self.assertRaises(n.NormalizationError) as error:self.run_normalizer()
         self.assertEqual('SourceHashMismatch',error.exception.detail['code'])
         self.assertFalse((self.root/'out').exists())
+
+    def test_N08_missing_physical_source_fails_before_publishing(self):
+        # A complete manifest does not make an absent workbook a legitimate empty table.
+        Path(self.manifest['sources'][0]['path']).unlink()
+        with self.assertRaises(n.NormalizationError) as error:
+            self.run_normalizer()
+        self.assertEqual('SourceHashMismatch', error.exception.detail['code'])
+        self.assertFalse((self.root/'out').exists())
+
+    def test_N08_header_only_source_is_explicitly_empty_with_header_provenance(self):
+        self.change('沿革', lambda sheet, spec: sheet.delete_rows(2, sheet.max_row))
+        result = self.run_normalizer()
+        self.assertEqual('completed', result['status'])
+        self.assertEqual(dict(scanned=1, declared_header_or_note=1, blank=0,
+                              explicitly_excluded=0, emitted=0, rejected=0), result['counts']['沿革'])
+        manifest = json.loads((self.root/'out/manifest.json').read_text())
+        self.assertEqual(dict(name='沿革', rows=0, declared_empty=True),
+                         next(s for s in manifest['sheets'] if s['name']=='沿革'))
+        book = openpyxl.load_workbook(self.root/'out/standard.xlsx', read_only=True)
+        self.assertEqual([tuple(self.schemas['沿革']['headers'])], list(book['沿革'].values))
+        book.close()
+        records = [json.loads(line) for line in (self.root/'out/provenance.jsonl').read_text().splitlines()]
+        history = [r for r in records if r['standard_sheet']=='沿革']
+        self.assertEqual(1, len(history))
+        self.assertEqual((1, 'declared_header_or_note'), (history[0]['source_row'], history[0]['disposition']))
+
+    def test_N04_duplicate_alias_header_is_rejected_without_partial_workbook(self):
+        # The fixed TVEDB profile has one 姓名 column; a second cannot replace 性別.
+        self.change('學院主管', lambda sheet, spec: sheet.cell(1, 6, '姓名'))
+        with self.assertRaises(n.NormalizationError) as error:
+            self.run_normalizer()
+        self.assertEqual('HeaderMismatch', error.exception.detail['code'])
+        self.assertFalse((self.root/'out').exists())
+        diagnostics = Path(error.exception.detail['diagnostic_directory'])
+        self.assertFalse((diagnostics/'standard.xlsx').exists())
+        self.assertFalse((diagnostics/'manifest.json').exists())
+
+    def test_N05_sparse_cells_and_formatted_tail_keep_absolute_columns_and_zero(self):
+        def change(sheet, spec):
+            sheet.cell(2, 2).value = None
+            sheet.cell(2, 3, '中間空格後的校名')
+            sheet.cell(2, 4, '0')
+            sheet.cell(8, 4).number_format = '@'
+        self.change('學校', change)
+        result = self.run_normalizer()
+        self.assertEqual(1, result['counts']['學校']['emitted'])
+        self.assertEqual(6, result['counts']['學校']['blank'])
+        book = openpyxl.load_workbook(self.root/'out/standard.xlsx', read_only=True)
+        values = dict(zip(self.schemas['學校']['headers'], list(book['學校'].values)[1]))
+        book.close()
+        self.assertEqual('0001', values['校庫學校唯一識別碼'])
+        self.assertIsNone(values['學校代碼'])
+        self.assertEqual('中間空格後的校名', values['學校中文名稱'])
+        self.assertEqual('0', values['學校英文名稱'])
+        records = [json.loads(line) for line in (self.root/'out/provenance.jsonl').read_text().splitlines()]
+        self.assertEqual(list(range(3, 9)), [r['source_row'] for r in records
+                                           if r['standard_sheet']=='學校' and r['disposition']=='blank'])
+
+    def test_N06_unknown_subtotal_is_preserved_for_cli_instead_of_silently_skipped(self):
+        self.change('學校', lambda sheet, spec: sheet.append(['小計']))
+        result = self.run_normalizer()
+        self.assertEqual(2, result['counts']['學校']['emitted'])
+        self.assertEqual(0, result['counts']['學校']['explicitly_excluded'])
+        records = [json.loads(line) for line in (self.root/'out/provenance.jsonl').read_text().splitlines()]
+        row = next(r for r in records if r['standard_sheet']=='學校' and r['source_row']==3)
+        self.assertEqual('emitted', row['disposition'])
+        self.assertEqual('小計', row['raw_values'][0])
+        book = openpyxl.load_workbook(self.root/'out/standard.xlsx', read_only=True)
+        self.assertEqual('小計', list(book['學校'].values)[2][6])
+        book.close()
+
+    def test_N09_special_text_roundtrips_without_sql_escaping_or_formula_execution(self):
+        expected = ["O'Brien", '<b>系所 & 研究</b>', 'ＡＢＣ１２３', '研究😀', '=1+1']
+        def change(sheet, spec):
+            template = [c.value for c in sheet[2]]
+            column = next(c['column'] for c in spec['columns'] if c['target']=='教師姓名')
+            sheet.delete_rows(2, sheet.max_row)
+            for value in expected:
+                row = template.copy(); row[column-1] = value
+                sheet.append(row)
+                sheet.cell(sheet.max_row, column).data_type = 's'
+        self.change('系聘教師', change)
+        result = self.run_normalizer()
+        self.assertEqual(5, result['counts']['系聘教師']['emitted'])
+        book = openpyxl.load_workbook(self.root/'out/standard.xlsx', data_only=False)
+        column = self.schemas['系聘教師']['headers'].index('教師姓名')+1
+        cells = [book['系聘教師'].cell(row, column) for row in range(2, 7)]
+        self.assertEqual(expected, [cell.value for cell in cells])
+        self.assertEqual(['s']*5, [cell.data_type for cell in cells])
+        book.close()
+        records = [json.loads(line) for line in (self.root/'out/provenance.jsonl').read_text().splitlines()]
+        rows = [r for r in records if r['standard_sheet']=='系聘教師' and r['disposition']=='emitted']
+        self.assertEqual(expected, [r['raw_values'][7] for r in rows])
+        self.assertEqual(5, len({r['source_row_id'] for r in rows}))
+
+    def test_N11_N12_aliases_missing_fields_and_manifest_period_are_explicit(self):
+        self.change('學院主管', lambda sheet, spec: [sheet.cell(2, 4, '工程學院'),
+                                                   sheet.cell(2, 5, '測試院長'), sheet.cell(2, 9, '02')])
+        self.change('系聘教師', lambda sheet, spec: [sheet.cell(2, 4, '工程學院'), sheet.cell(2, 6, '資訊學系')])
+        self.run_normalizer()
+        book = openpyxl.load_workbook(self.root/'out/standard.xlsx', read_only=True)
+        def row(table):
+            headers = self.schemas[table]['headers']
+            values = next(book[table].iter_rows(min_row=2, max_row=2, max_col=len(headers), values_only=True))
+            return dict(zip(headers, values))
+        manager, teacher, department = row('學院主管'), row('系聘教師'), row('學系')
+        self.assertEqual(('工程學院', '測試院長', '02', None),
+                         tuple(manager[h] for h in ['學院名稱', '教師姓名', '電話區碼', '校庫人員唯一識別碼']))
+        self.assertEqual(('工程學院', '資訊學系'), (teacher['學院名稱'], teacher['學系名稱']))
+        self.assertEqual((114, 1, 'third'), tuple(department[h] for h in ['學年度', '學期', '匯入版本']))
+        self.assertIsNone(department['單位類別'])
+        book.close()
+        records = [json.loads(line) for line in (self.root/'out/provenance.jsonl').read_text().splitlines()]
+        for table, field in [('學院主管', '校庫人員唯一識別碼'), ('學系', '單位類別')]:
+            record = next(r for r in records if r['standard_sheet']==table and r['disposition']=='emitted')
+            self.assertIn(field, record['not_supplied'])
 
     def test_missing_table_is_not_declared_empty(self):
         self.manifest['sources'].pop();self.save_manifest()

@@ -7,7 +7,7 @@
 
 **先達成邏輯與功能等價；規則以程式碼為主，文件僅參考，已明確指定的調整另列例外。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
-**QA結論（P6）：有條件可開始WI00與WI01的明確範圍；四命令全面實作仍有6項準備度缺口。** 見[QA審查](qa-readiness-review.md)，不能以文件完成取代實作準備度通過。
+**目前QA（I16）：64個案例已逐項對照，42項已證、21項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於I16。
 
 ## 使用者已指定的範圍
 
@@ -37,6 +37,7 @@
 | [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
 | [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |
 | [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
+| [qa-case-evidence.md](qa-case-evidence.md) | 64案例實際斷言、執行證據、22項尚未完整證明的情境及六項QA處置 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
@@ -97,7 +98,9 @@ P1～P7規劃完成。I1～I13完成三個寫入命令、書冊查詢／內容�
 
 I15新增原Form品質迴圈對照：正常集合106,954物件，原碼69筆問題＋核定差異112筆＝181筆，候選及新容器逐項一致；319項一般測試、build／publish通過。此證據的輸入集合來自候選選入結果，不反過來證明全部來源資格。
 
-完整DOCX與逐頁渲染、64案例及6項發現的最終QA仍未完成。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新見[handoff.md](handoff.md)、[品質原碼對照](import-quality-equivalence.md)及[I15證據](evidence/implementation-import-quality.json)。
+I16補7項Python情境、三路各13位主管，以及確實命中報告生成階段的交易故障測試；27項Python、322項一般xUnit、52項全新容器測試通過，build／publish通過。64案例對照為42已證／21部分／1未證；QA-02及QA-03原設計缺口解除，其餘四項仍有明列未結事項。詳[案例對照](qa-case-evidence.md)與[I16證據](evidence/implementation-qa-cases.json)。
+
+完整DOCX與逐頁渲染、22項未完整證明的案例仍須繼續，不以本輪測試通過宣稱完成。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新交接見[handoff.md](handoff.md)。
 
 ## 重現本輪文件檢查
 

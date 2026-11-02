@@ -248,3 +248,16 @@ I14已提交`824ae5e52`。本批以test-document-writing檢查剩餘證據，優
 新loopback容器重新匯入107,074來源、200,963記錄，181筆錯誤的內容、來源、學校及DataKey均與原碼期望一致；正常／WRONG仍有3,271,139欄值及16項儲存精度調整核對通過。重送無新增或配號，容器已確認移除。本批正式庫未存取；52項容器xUnit沿用I11，不冒稱重跑。
 
 最新私有產物為projection-quality-i15-first及import-quality-i15-first.json，均通過；詳[品質對照](import-quality-equivalence.md)及[I15證據](evidence/implementation-import-quality.json)。整體目標active；下一步64個CaseId／6項QA發現逐項映射、完整DOCX與版面驗收。worklog／handoff與本批測試原子提交，不push，其他工作檔保持原狀。
+
+
+## I16：64案例對照、來源邊界及真正命中報告故障
+
+I15已提交`9966ea3fc`。依test-document-writing逐項核對64個CaseId的斷言與證據；結果42已證、21部分、1未證，不以測試總數代替四命令驗收。QA-02／03原設計缺口解除，QA-01／04／05／06仍部分解除，具體缺口見[案例對照](qa-case-evidence.md)。
+
+新增7項Python測試：實體來源遺失、只有表頭的合法空表、重複姓名alias、稀疏欄位與格式尾列、未知小計不漏列、五種特殊字串完整raw／Excel往返、主管別名與manifest／not_supplied。初次N12測試以zip讀稀疏Excel列，漏掉尾端空欄；改以契約完整寬度讀取，產品及期望不變，原失敗log保留。三路各13筆同名同ID主管仍各有獨立教師鍵與關係、來源全部Accepted；沒有新增12位上限。
+
+審查發現原BusinessOrReportFailureRollsBackAllRowsLedgerAndSequence兩種輸入皆先在教師寫入拋錯，failReport未走到報告。改為依分支注入，斷言callback是否實際執行及錯誤訊息，並核對全部候選表、五張ledger與配號共同回滾。這是修正測試證據，不是產品交易缺陷。
+
+27項Python、322項一般xUnit及Release build／publish通過；全新loopback容器52項xUnit及26表415欄metadata回讀通過，容器移除已確認。沒有正式庫存取，沒有重跑完整原始資料／DOCX。I12／I14／I15共39份歷史私有產物hash重核一致；完整來源證據仍引用原批次，不冒稱本輪執行。
+
+最新[摘要](evidence/implementation-qa-cases.json)保留程式／測試hash、失敗與成功log、容器TRX。未完整證明的22項案例明列於對照；下一步補可獨立執行的輸入順序、角色、特殊字串鏈路與SQL故障反例，再處理完整書冊資源與渲染。整體目標active，不push；元培只跳過公函補值、其他資料照常。

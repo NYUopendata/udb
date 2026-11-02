@@ -1,0 +1,161 @@
+# 驗收案例與實際證據對照
+
+受審基準為 `9966ea3fc` 加 I16 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+
+「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I16沒有正式庫存取，所有資料庫測試均在全新loopback容器。
+
+## 執行與證據邊界
+
+- T0：Python真實openpyxl／profiles與合成XLSX；I16有27項通過。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
+- T1／T2：.NET 10、xUnit＋NSubstitute；I16有322項通過，Release build／publish零警告零錯誤。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
+- T3：I16全新SQL Server容器52項通過，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
+- T4：I14原始13檔→標準→同容器三個寫入命令→BookModel；I15原Form正常物件品質與存庫核對。本輪重算兩批30份私有產物hash全部一致，沒有把歷史全量回放宣稱為本輪重跑。
+- T5：只有小型合成DOCX結構與完整BookModel；完整149校DOCX、實際字型渲染與逐頁視覺驗收未完成。
+- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I16另重跑新CLI建置。舊CLI未在本輪重跑。
+
+重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物與hash見[證據摘要](evidence/implementation-qa-cases.json)。
+
+## 64個案例
+
+### 標準化與讀取
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| N01 | 已證 | [I14](command-sequence-acceptance.md)原始高教BIFF及12表逐格、原始座標、單列表頭核對；13來源hash未改。 |
+| N02 | 已證 | [Python測試][py]反轉12檔manifest順序後semantic SHA相同；[I14](command-sequence-acceptance.md)重新封裝後semantic與fingerprint不變。沒有依輸入檔順序接關聯。 |
+| N03 | 已證 | I14兩profile逐格核對涵蓋原始換行表頭；[Python測試][py]以姓名／公務電話與固定標準名稱對應，標準表全部表頭逐一相等。 |
+| N04 | 已證 | [Python測試][py]未知／缺標題、重複姓名alias替換性別欄、未知非空資料欄皆結構拒絕；I16重複alias案另檢查診斷目錄沒有standard.xlsx與manifest。固定profile不做模糊alias猜測。 |
+| N05 | 已證 | [Python測試][py]中段空列後仍讀第4列；稀疏第2欄不使第3欄錯位；第8列只有格式時第3～8列記blank；文字0與0001均保留。 |
+| N06 | 已證 | [Python測試][py]未知「小計」保留輸出與來源，交CLI判定；合併資料／公式拒絕且不發布套件。I14的39列說明／標題依profile保留disposition；未新增小計刪除規則。 |
+| N07 | 已證 | [來源關聯][relations]以相同校／院／系ID的HEDB、TVEDB資料直接斷言分別接hd、td；缺TVEDB學校不可借HEDB學校。I14完整兩來源合併回放。 |
+| N08 | 已證 | I16[Python測試][py]只有標題的沿革→宣告空表及1筆標題provenance；manifest仍列來源但實體檔刪除→SourceHashMismatch且無輸出目錄。缺整張來源表另拒絕。 |
+| N09 | 部分 | I16[Python測試][py]單引號／HTML／全形／emoji／等號字串逐字輸出與raw一致、5筆獨立來源、Excel型別皆文字；[投影測試][projection]及I13驗證單引號不SQL escape。完整五種字串穿過.NET reader→候選→容器→結果Excel的單一案例尚未補齊。 |
+| N10 | 已證 | [套件讀取][package]改XLSX但不改manifest時ArtifactHash拒絕；reader沒有DB依賴，錯scope的CLI亦在查詢前拒絕。 |
+| N11 | 已證 | I16[Python測試][py]學院主管「單位名稱／姓名」→「學院名稱／教師姓名」；系聘「單位名稱」→學系名稱且工程學院不被覆蓋；原碼欄位對照另見I13。 |
+| N12 | 已證 | I16[Python測試][py]從manifest補114／1／third，主管外部人員ID及系所單位類別維持空值與not_supplied；[候選測試][candidate]不同教師來源保留獨立鍵；I13驗證211筆空外部ID沒有虛造GUID。 |
+
+### 領域規則及來源關聯
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| R01 | 已證 | [BusinessRuleTests][business]主管存在／缺失、Y／N、一般／院設班別／空類別／NULL明列四種結果；違反只對應ERROR_DEP_M。[邊界測試][rule-boundary]另保留Any遇NULL的順序。 |
+| R02 | 已證 | [來源關聯][relations]三路教師／主管重複來源均保留；[候選][candidate]相同人員ID兩筆不同鍵；I16[13主管案例][managers]三路各13筆同名同ID仍有13教師及13關係。不主張人員主檔去重。 |
+| R03 | 部分 | [來源關聯][relations]母資料缺失／被拒及跨校跨院不誤接；[投影][projection]父候選儲存失敗傳遞、無孤兒。尚缺把同一有效套件的母子表及列順序打亂後逐欄比較的直接案例。 |
+| R04 | 已證 | [原碼品質測試][quality]空子集合產8筆原問題，含兩筆不同缺校區訊息；不新增Where==null永遠不成立的「無校本部」。I15原Form迴圈執行，正常物件品質與181筆存庫錯誤一致。 |
+| R05 | 已證 | [聯絡primitive][contacts]空／無／合法／非法；[代理規則][business]本列姓名與另一姓名空／不同值；[候選][candidate]IS_AGENT=Y且AGENT_NAME取TEACHER_NAME。 |
+| R06 | 已證 | [專長primitive][contacts]空／問號與當量分開，251及emoji的UTF-16容量；[教師產製][material-plan]250／251；[真實SQL容量][storage]450／451及250／251，不截斷。 |
+| R07 | 部分 | [年限規則][business]Y／N、0及不分時6／5／2／1筆issue；[邊界][rule-boundary]NULL保留較早issue；[primitive][primitive]3.5；[投影][projection]不分系輸出資格。未知招生狀態與非零小數在同一候選及錯誤輸出流程尚缺直接案例。 |
+| R08 | 已證 | [投影][projection]缺字典、重複字典首筆與診斷；[主管邊界][rule-boundary]院旗標反例；[原碼品質][quality]副校長／Y／N／不分院各自預期，不把院主管旗標自行修正。 |
+| R09 | 部分 | [候選][candidate]副校長先分類、WRONG保留原Manager；[投影][projection]各路角色品質差異。一般主管、教師及副校長有直接證據；同一決策表明列校長President且驗證唯一角色尚待補齊。 |
+| R10 | 部分 | I14保留所有107,074來源disposition，I15品質問題不自動拒絕正常列；尚未選定一筆「文件要求排除而原碼不排除」來源，連結文件條文與其CLI候選結果，不能僅以總數關閉。 |
+| R11 | 部分 | [書冊SQL][book-db]STATUS=N排除學院但保留學校；匯入Y／N依原碼。特殊專班／對內招生的具體來源及兩階段條件對照尚未獨立列案。 |
+| R12 | 已證 | I16[ManagerMultiplicityTests][managers]行政／學院／系所主管各13筆；每筆Accepted、獨立TeacherKey、對應關係及來源守恆。未加文件12位上限。 |
+| R13 | 已證 | [加權專長][contacts]35中、70英、69英＋標點、34中＋2英分別35／35／35.5／35，只有35.5超限，raw不截斷。 |
+| R14 | 部分 | 180模板欄位[格式對照](format-reference.md)與I13全量原碼投影；缺ID、分類、傳真分機有映射。全量原始值未必涵蓋各欄非空反例，尚需固定新增分類及行政傳真分機的非空端到端測例。 |
+| R15 | 已證 | [PostalCode測試][primitive]012345通過；5／7碼、全形、字母及尾換行不通過，raw保留。 |
+| R16 | 已證 | [代理規則][business]另一姓名空與不同值均取本列；[候選][candidate]AGENT_NAME與TEACHER_NAME相等。I13原碼輸入明示使用已核定代理例外。 |
+| R17 | 已證 | [PrimitiveTests][primitive]連結原Shared類別對照，系碼6～8、講師Instructor、YesOrNo、學年／學期各有literal expected；不照矛盾Spec改寫。 |
+| R18 | 已證 | [聯絡／專長][contacts]同值格式一致且反覆讀取不變；[投影][projection]院教師與系教師相同值仍依各路必填分支給不同issue；無法解析保留raw。 |
+| R19 | 已證 | [PrimitiveTests][primitive]兩個class實例相等、hash一致、型別敏感；[架構][architecture-test]所有具體primitive sealed且無setter；R02／R12證明值相同不合併教師來源。 |
+
+### 資料庫與結果產物
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| D01 | 已證 | I16[test-full-schema.py][schema-runner]全新容器、26表415欄、identity／PK／unique等metadata對照；只排除歷史column_id缺號，DDL由固定metadata再生一致。 |
+| D02 | 已證 | [ImportCommitDatabaseTests][import-db]合成完整12表逐欄／關係／ledger、新連線可見；I14／I15完整兩來源補足HEDB範圍，原碼欄位期望與存庫核對。 |
+| D03 | 已證 | [候選][projection]品質錯誤、缺父及WRONG；[匯入容器][import-db]正常不留孤兒、四WRONG；I15錯誤內容與重複基數。品質oracle輸入正常集合來自候選，不能單靠它證明所有來源選入資格。 |
+| D04 | 部分 | I16修正[交易故障測試][import-db]：教師寫入故障與報告生成故障實際走不同路徑，全部候選表、五ledger與配號回滾；[容量測試][storage]SQL超長拒絕。匯入整批在既有業務鍵碰撞時的回滾仍缺直接測例。 |
+| D05 | 已證 | [匯入容器][import-db]三個並行同批操作僅一個新增、配號一次；I14同命令重送資料與報告hash不變，帶issue仍exit2。 |
+| D06 | 部分 | [匯入容器][import-db]內容變更衝突、明示替換保留舊公開資料、first／second／third各自selection；測試工具有隔離marker。尚缺產品CLI對錯schema及非測試DB拒絕的完整驗證，不能把測試工具marker當產品保護。 |
+| D07 | 部分 | I14各階段凍結當批全部目標與五ledger；[產製容器][material-db]其他section及人工列保留。年度／provider／批次三種範圍外資料同時預置，並對全部表做前後語意hash的獨立測例仍缺。 |
+| D08 | 已證 | I6[validate runner][validate-runner]全量CLI使用SELECT-only帳號、明確拒DML、26表及配號不變；[協調測試][validation-test]兩QueryService各一次且報告來源守恆。 |
+| D09 | 部分 | [匯入容器][import-db]提交後目的地故障→保留archive→恢復不prepare／insert／取號；[協調][commit-workflow]ReportPublished=false。CLI import實際進程故障的exit5尚缺直接斷言，不用service結果代替。 |
+| D10 | 部分 | I16三store×三種真實TCP中斷：送出前回滾、回應丟失查receipt、查證連線仍斷時Unknown；恢復無重寫。store到CLI進程的完整exit／預檢故障仍未串成同案。 |
+| D11 | 已證 | [報告][committed-report]OpenXML驗證、實際鍵row-map、重送archive位元組相同；I14／I15新連線核對來源處置、問題與資料庫／ledger、原碼品質七欄及重複基數。 |
+
+### 專長差異
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| X01 | 已證 | [ExpertiseDatabaseTests][expertise-db]本期third／歷史second三路，未建立TeacherQuery亦可比較；I14全量原SQL選入與排除一致。 |
+| X02 | 已證 | [真值表][expertise-truth]七組literal expected涵蓋無歷史／兩側NULL／單側NULL；[SQL][expertise-db]實際collation及NULL比較。 |
+| X03 | 已證 | [差異候選][expertise-plan]兩來源×兩歷史=4筆；[SQL][expertise-db]相同TeacherKey的不同serial歷史仍產8組候選，不取第一筆。 |
+| X04 | 已證 | [SQL][expertise-db]三路與WRONG按row-map批次、部門歷史接線；I14獨立SQL全量比較組合及選入值，無TRX_DATE推估。 |
+| X05 | 已證 | [SQL][expertise-db]並行只寫6筆、自訂人工QC的狀態及文字不變；I14重送報告與配號不變。 |
+| X06 | 已證 | [候選][expertise-plan]歷史251字無候選且明示HIS_EXPERTISE拒絕；[SQL][expertise-db]無對照年度／section及未選定revision拒絕。 |
+| X07 | 已證 | [SQL][expertise-db]基準更改衝突、QC中途故障無QC／ledger／配號殘留；I16亦重跑真實TCP故障。 |
+
+### 教師產製
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| M01 | 已證 | [MaterialDatabaseTests][material-db]三路28欄、增加學制仍4筆、增加一個兼任關係變5筆；新連線逐欄存庫，I14全量補足原SQL期望。 |
+| M02 | 部分 | [SQL][material-db]Full／Part中文、RANKNO、ISCED前4碼、NULL空字串；[容量][material-plan]Unicode與varchar bytes；I14全量逐欄一致。中文排序同值時的可觀察順序尚無獨立情境，不能只由候選欄位證排序。 |
+| M03 | 已證 | [Eligibility][material-eligibility]系聘缺rank保留、院／行政排除；[SQL][material-db]相同字典副本不增列、不同標籤4→8且保留診斷。 |
+| M04 | 已證 | [SQL][material-db]並行重送一次，修改後需明示替換operation、原人工／已公開列保留；另一section有獨立selection。I14命令重送不增列。 |
+| M05 | 部分 | [SQL][material-db]注入寫入失敗、snapshot變更及空集合都不能取代原selection；目前沒有明確「第3筆失敗」案例，且兩個不同替換版本同時競爭舊selection未測。 |
+| M06 | 已證 | I9／I14[產製runner][material-runner]preview用唯讀帳號、新連線配號與資料不變；同snapshot再commit與恢復報告。 |
+
+### 書冊
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| B01 | 已證 | [BookAssemblyTests][book-assembly]0／1／10／11校→0／1／1／2檔；非連續ROWID命名1-19及21-21，來源均有Selected結果。 |
+| B02 | 部分 | I14完整BookModel149校與原SQL／模型一致；[顯示測試][book-display]校區電話／傳真格式。多校區／沿革的完整DOCX欄位尚未實際產生驗證。 |
+| B03 | 部分 | [SQL][book-db]代理主管與原章節、其他學術單位不跨章去重；I14模型逐值對照。完整DOCX跨學校、跨頁章節不漏列尚未證明。 |
+| B04 | 部分 | [SQL][book-db]停招、不分院按真實CollegeKey順序；I14全量模型相等。中文同序值與長名稱在實際文件的排序／顯示尚未獨立固定。 |
+| B05 | 部分 | [SQL][book-db]明示third及錯section學校被排除；I14 first全量。另年度與first／second／third同時存在的完整選校反例尚未執行。 |
+| B06 | 部分 | [CLI][cli-test]缺license於連線前拒絕；[DOCX測試][book-document]缺font拒絕；[SQL][book-db]保留原字典ACTIVE與multiplicity。缺排序字典／表／錯schema的完整CLI反例仍缺；固定View已改為參數化SQL，不再把既有View誤列缺件。 |
+| B07 | 未證 | [小型DOCX][book-document]只驗A4、repeat header、cantSplit及page break等OOXML。長名稱／多頁／真實字型渲染與逐頁無截字尚未執行，XML屬性不能替代視覺驗收。 |
+| B08 | 部分 | [BookArtifactWriter測試][book-document]第2檔故障後無成品目錄與暫存殘留；使用合成renderer。尚未串接實際DOCX renderer故障後重試及DB前後不變的完整命令。 |
+| B09 | 部分 | [顯示][book-display]電話、代理標題原替換順序；[小型DOCX][book-document]字型名稱／灰底／章節。未完成舊版與新版逐頁比較、頁尾孤章、標號與聯絡欄版面驗收。 |
+
+## 六項準備度發現的目前處置
+
+| 發現 | 目前判定 | 依據與未結事項 |
+|---|---|---|
+| QA-01 | 部分解除 | 純規則決策、各路rank、無校本部舊缺陷與正常／WRONG／品質分流均有實作及原碼對照。R03／R07／R09～11／R14仍有具體變體缺口；I15正常集合由候選提供，不宣稱已獨立證明全部選入資格。 |
+| QA-02 | 此項設計缺口已解除 | 固定兩來源profile、manifest／provenance、SourceRowId與非循環fingerprint；Python→.NET實際消費、重封裝／重排／改值／重複列／空表／not_supplied皆有證據。N09完整鏈路保留為驗收缺口，未因此更改資料身份規則。 |
+| QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞及D06錯目標仍列加強驗收，不把模型庫等同正式實寫。 |
+| QA-04 | 部分解除 | 未知提交狀態有獨立例外／回傳契約，三store真實TCP查證與重送、archive恢復、帶issue重送exit2已有證據。D09／D10完整CLI故障出口與M05兩種替換競爭尚未證明。 |
+| QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05期間矩陣、有效授權／PMingLiU及完整渲染仍未解除。 |
+| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；本輪補7項Python案例、三路13主管與原本未命中的報告故障。表中「部分／未證」不得視為測試已完成。 |
+
+## 下一輪順序與停止條件
+
+先補可在現有環境執行的輸入順序／角色／分類／特殊文字鏈路與SQL故障反例；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
+
+書冊資源問題只阻止依賴有效授權／字型的完整文件及渲染；不停止獨立QA。若可用資源仍缺，維持B07未證，不使用替代字型或免費模式切碎文件冒充完成。元培僅略過4筆校區公函補值，其他資料照常；馬偕未核定跳過。任何正式庫寫入都不在允許範圍。
+
+[py]: ../../../tools/ulist-normalize/tests/test_normalize.py
+[relations]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportSourceRelationTests.cs
+[package]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/StandardImportPackageTests.cs
+[candidate]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportCandidateTests.cs
+[projection]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportProjectionTests.cs
+[quality]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyQualityTests.cs
+[managers]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ManagerMultiplicityTests.cs
+[business]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BusinessRuleTests.cs
+[rule-boundary]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/RuleBoundaryTests.cs
+[contacts]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ContactAndExpertiseTests.cs
+[primitive]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/PrimitiveTests.cs
+[architecture-test]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ArchitectureTests.cs
+[storage]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerDatabaseTests.cs
+[import-db]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs
+[schema-runner]: ../../../docker/ulist-import-mssql/test-full-schema.py
+[validate-runner]: ../../../docker/ulist-import-mssql/test-import-validation.py
+[validation-test]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportValidationWorkflowTests.cs
+[commit-workflow]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportCommitWorkflowTests.cs
+[committed-report]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CommittedImportReportTests.cs
+[expertise-db]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ExpertiseDatabaseTests.cs
+[expertise-plan]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertisePlannerTests.cs
+[expertise-truth]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseDifferenceTests.cs
+[material-db]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialDatabaseTests.cs
+[material-plan]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/TeacherMaterialPlannerTests.cs
+[material-eligibility]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/TeacherMaterialEligibilityTests.cs
+[material-runner]: ../../../docker/ulist-import-mssql/test-teacher-material.py
+[book-db]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookDatabaseTests.cs
+[book-assembly]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookAssemblyTests.cs
+[book-display]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDisplayTests.cs
+[book-document]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDocumentTests.cs
+[cli-test]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs
