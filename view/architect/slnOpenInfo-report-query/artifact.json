@@ -1,0 +1,214 @@
+{
+  "artifact_template": {
+    "id": "slnopeninfo-report-query-analysis",
+    "name": "slnOpenInfo Report Query Analysis Artifact",
+    "description": "分析 slnOpenInfo/Controllers/Report 與 Controllers/ReportBase 的報表查詢子系統，包含共通框架、例外路線、完整 inventory 與跨專案相依鏈。",
+    "artifact_type": "feature-analysis",
+    "output_mode": "multi",
+    "audience": [
+      "developer",
+      "architect",
+      "maintainer",
+      "reviewer"
+    ],
+    "goal": "讓讀者理解報表分類入口、標準報表查詢框架、舊式例外 controller、匯出流程，以及 controller 往 IP_Web.Service.* / IP_Web.Domain.* / IP_Web.DataAccess.* 的整條依賴關係。",
+    "scope": "以 slnOpenInfo/Controllers/Report 與 slnOpenInfo/Controllers/ReportBase 為入口，分析 controller、抽象基底、共通查詢/匯出 service 與可見 project reference 相依。",
+    "constraints": [
+      "內容僅基於目前 repo 中可讀原始碼與 csproj reference",
+      "FilterBaseController 基底源碼不可見，僅能描述可見邊界",
+      "不逐一展開每支報表底層 SQL 或所有 view 檔",
+      "複雜內容拆成多檔而非集中於單一摘要"
+    ],
+    "root_sections": [
+      {
+        "id": "index",
+        "title": "Index",
+        "description": "總覽、檔案導引與閱讀順序。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "index.md",
+        "content_contract": {
+          "summary": "整份 artifact 的入口頁。",
+          "includes": [
+            "範圍",
+            "模式",
+            "檔案導引",
+            "閱讀順序"
+          ],
+          "excludes": [
+            "過度細節的底層程式碼展開"
+          ],
+          "evidence_sources": [
+            "controller",
+            "document-layout"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "context",
+        "title": "Context",
+        "description": "子系統定位、責任、邊界、成果與約束。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "context.md",
+        "content_contract": {
+          "summary": "界定報表查詢子系統的分析邊界。",
+          "includes": [
+            "context",
+            "responsibility",
+            "boundary",
+            "outcome",
+            "constraints"
+          ],
+          "excludes": [
+            "逐支 controller 細部 SQL"
+          ],
+          "evidence_sources": [
+            "controller",
+            "base-controller",
+            "csproj"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "flows",
+        "title": "Flows",
+        "description": "報表目錄、標準查詢、匯出、舊式查詢流程。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "flows.md",
+        "content_contract": {
+          "summary": "整理主要查詢與匯出控制流。",
+          "includes": [
+            "mermaid",
+            "功能分流",
+            "節點卡"
+          ],
+          "excludes": [
+            "與控制流無關的欄位總表"
+          ],
+          "evidence_sources": [
+            "controller-actions",
+            "base-controller"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "structure",
+        "title": "Structure",
+        "description": "controller 家族、抽象基底、共通契約與分類規模。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "structure.md",
+        "content_contract": {
+          "summary": "說明系統結構與對外契約。",
+          "includes": [
+            "controller family",
+            "base classes",
+            "interfaces",
+            "category counts"
+          ],
+          "excludes": [
+            "純局部變數細節"
+          ],
+          "evidence_sources": [
+            "controller",
+            "interfaces",
+            "service abstractions"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "rules",
+        "title": "Rules",
+        "description": "查詢、分頁、匯出、安全驗證、例外與限制。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "rules.md",
+        "content_contract": {
+          "summary": "描述影響行為的規則與邊界。",
+          "includes": [
+            "business rules",
+            "preconditions",
+            "forbidden actions",
+            "notable exceptions"
+          ],
+          "excludes": [
+            "未驗證推論"
+          ],
+          "evidence_sources": [
+            "controller-logic",
+            "validators",
+            "config usage"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies",
+        "description": "controller 到 service、domain、repository、資料來源與外部套件的完整依賴鏈。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "dependencies.md",
+        "content_contract": {
+          "summary": "補足 template 原本未明列、但此案例高度重要的依賴鏈分析。",
+          "includes": [
+            "project references",
+            "inheritance chain",
+            "service chain",
+            "external packages",
+            "missing-source boundaries"
+          ],
+          "excludes": [
+            "無法證實的隱含依賴"
+          ],
+          "evidence_sources": [
+            "csproj",
+            "controller",
+            "service",
+            "domain",
+            "package references"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "inventory",
+        "title": "Inventory",
+        "description": "所有報表 controller、分類數量與基底清單。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "inventory.md",
+        "content_contract": {
+          "summary": "提供完整入口盤點，支撐後續逐支深入。",
+          "includes": [
+            "summary counts",
+            "category counts",
+            "base controllers",
+            "all report controllers"
+          ],
+          "excludes": [
+            "逐支 controller 行為細節"
+          ],
+          "evidence_sources": [
+            "filesystem",
+            "controller file list"
+          ]
+        },
+        "children": []
+      }
+    ]
+  }
+}

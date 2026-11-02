@@ -1,0 +1,194 @@
+# Report Query Inventory
+
+## Summary
+
+| 範圍 | 數量 | 說明 |
+|---|---:|---|
+| `Controllers/Report` 根層 controller | 2 | `ReportController`、`StatStudentStatisticsController` |
+| `Controllers/Report/*/*Controller.cs` 分類報表 controller | 148 | 六大類別 + `Tour` 例外 |
+| `Controllers/ReportBase` 基底 controller | 7 | 共通查詢 / CRUD / form 抽象 |
+
+## Category Counts
+
+| 分類 | controller 數量 |
+|---|---:|
+| `Student` | 53 |
+| `Teahcer` | 39 |
+| `Finance` | 19 |
+| `School` | 19 |
+| `Research` | 13 |
+| `Evaluation` | 5 |
+
+## Root Controllers
+
+| controller | 角色 |
+|---|---|
+| `ReportController` | 報表分類與報表清單入口 |
+| `StatStudentStatisticsController` | 舊式學生統計入口 |
+
+## ReportBase Controllers
+
+| controller | 角色 |
+|---|---|
+| `DetailBaseController` | detail CRUD 抽象 |
+| `EditBaseController` | modal CRUD 抽象 |
+| `EditFormBaseController` | 完整頁表單 CRUD 抽象 |
+| `FilterFormBaseController` | filter + paging 抽象 |
+| `MasterBaseController` | master/detail 抽象 |
+| `MasterFormBaseController` | master form 抽象 |
+| `ReportBaseController` | 報表查詢、Tour、Export 抽象 |
+
+## All Report Controllers
+
+```text
+Evaluation/InstitutionalEvaluationCycle1Controller.cs
+Evaluation/InstitutionalEvaluationCycle2Controller.cs
+Evaluation/InstitutionalEvaluationCycle3Controller.cs
+Evaluation/InstitutionalEvaluationCycleTech1Controller.cs
+Evaluation/InstitutionalEvaluationCycleTech2Controller.cs
+Finance/AccountingBalanceSheetController.cs
+Finance/AccountingCashFlowsStatementController.cs
+Finance/AccountingFinanceUrlController.cs
+Finance/AccountingPrivateBalanceOfPaymentsController.cs
+Finance/AccountingPrivateBalanceSheetController.cs
+Finance/AccountingPrivateCapitalExpendituresController.cs
+Finance/AccountingPrivateCashFlowsStatementController.cs
+Finance/AccountingPrivateCurrentExpenditureController.cs
+Finance/AccountingPrivateFinanceRatioAndMonitoringIndicatorController.cs
+Finance/AccountingPrivateFinanceRatioController.cs
+Finance/AccountingPrivateFinanceUrlController.cs
+Finance/AccountingPrivateFinancialStatusController.cs
+Finance/AccountingPrivateFinancialStatusFollowUpController.cs
+Finance/AccountingPrivateIncomeController.cs
+Finance/AccountingPrivateTuitionsFeesIncomeController.cs
+Finance/AccountingPublicFinanceRatioController.cs
+Finance/AccountingPublicFinancialStatusController.cs
+Finance/AccountingPublicFinancialStatusFollowUpController.cs
+Finance/AccountingTuitionsFeesIncomeController.cs
+Research/SirdDerivativesController.cs
+Research/SirdFullTeacherAndForeignExpertAcadExchangeController.cs
+Research/SirdIndustryCooperativeResearchProjectCaseController.cs
+Research/SirdIndustryCooperativeResearchProjectController.cs
+Research/SirdIndustryCooperativeResearchProjectRatioController.cs
+Research/SirdIntellectualPropertyUseController.cs
+Research/SirdInternationalAndCorssStraitSeminarController.cs
+Research/SirdPatentAndAuthorizedCountRatioController.cs
+Research/SirdRegularTeacherActivitiesController.cs
+Research/SirdRegularTeacherSurveyProjectFundsController.cs
+Research/SirdSpinOutAndCooperativeEmployeesController.cs
+Research/SirdUniversityFullTeacherAndForeignExpertAcadExchangeController.cs
+Research/SirdUniversityRegularTeacherActivitiesController.cs
+School/MoeTuitionsFeesWavierController.cs
+School/SirdAssistancesForStudentController.cs
+School/SirdAssistancesForStudentResourceController.cs
+School/SirdCoursesAndRatioController.cs
+School/SirdDirectorAndSupervisorListController.cs
+School/SirdGraduateEarnController.cs
+School/SirdIRWebsiteListController.cs
+School/SirdMemberOfTheBoardRelativesByBloodController.cs
+School/SirdRegularAdjunctTeacherRatioController.cs
+School/SirdRequiredElectiveSubjectEarnController.cs
+School/SirdSchoolEstablishForeighnLanguageTeachingController.cs
+School/SirdSchoolFeesChargesStandardsController.cs
+School/SirdTuitionTollCollegeController.cs
+School/SirdTuitionTollCollege_NewController.cs
+School/StatAccommodationStatusController.cs
+School/StatLibaryBookInforMationFundingController.cs
+School/StatLibaryController.cs
+School/StatSchoolBuildingsAndAreaController.cs
+School/StatStudentDormitoryController.cs
+Student/SirdCollegeGrandPeopleController.cs
+Student/SirdContinuingEducationAndExchangeStudent108Controller.cs
+Student/SirdContinuingEducationAndExchangeStudentController.cs
+Student/SirdFreshmanSourceController.cs
+Student/SirdGraudatedMasterAndDoctorateThesisController.cs
+Student/SirdInternshipRightsProtectionController.cs
+Student/SirdInternshipSituationController.cs
+Student/SirdJointDualDegreeCase108Controller.cs
+Student/SirdJointDualDegreeCaseController.cs
+Student/SirdJointDualDegreeStudent108Controller.cs
+Student/SirdJointDualDegreeStudentController.cs
+Student/SirdJointDualTransnationalDegree108Controller.cs
+Student/SirdJointDualTransnationalDegreeController.cs
+Student/SirdParticipationController.cs
+Student/SirdProlongedStudyStudentController.cs
+Student/SirdStudentOutsideSchoolTrainingController.cs
+Student/SirdStudySituationDoubleMajorController.cs
+Student/SirdStudySituationInterscholasticController.cs
+Student/SirdStudySituationMinorController.cs
+Student/SirdUniversityAdjunctAssistantController.cs
+Student/SirdUniversityAdjunctAssistantPaymentAmountController.cs
+Student/SirdUniversityGraudatedMasterAndDoctorateThesisController.cs
+Student/SirdUniversityPartTimeStipendSituationController.cs
+Student/SirdUniversityParticipationController.cs
+Student/SirdUniversityStudentOutsideSchoolTrainingController.cs
+Student/StatDepartmentRegistrationRateController.cs
+Student/StatDropOutStudentController.cs
+Student/StatDropOutStudent_NewController.cs
+Student/StatForeignGraduateStudent108Controller.cs
+Student/StatForeignGraduateStudentController.cs
+Student/StatForeignStudentController.cs
+Student/StatForeignStudentGroupByIdentityController.cs
+Student/StatGraduateStudentController.cs
+Student/StatOutlandStudentController.cs
+Student/StatStudentChinaController.cs
+Student/StatStudentController.cs
+Student/StatStudentOverseasHKController.cs
+Student/StatSuspendStudentController.cs
+Student/StatSuspendStudent_NewController.cs
+Student/StatSystemRegistrationRateController.cs
+Student/StatUniversityDropOutStudentController.cs
+Student/StatUniversityDropOutStudent_NewController.cs
+Student/StatUniversityForeignGraduateStudent108Controller.cs
+Student/StatUniversityForeignGraduateStudentController.cs
+Student/StatUniversityGraduateStudentController.cs
+Student/StatUniversityRegistrationRateController.cs
+Student/StatUniversityStudentController.cs
+Student/StatUniversitySuspendStudentController.cs
+Student/StatUniversitySuspendStudent_NewController.cs
+Student/StudbChineseDegreeDropOutStatusController.cs
+Student/StudbChineseDegreeSuspensionStatusController.cs
+Student/StudbUniversityStudentSchoolAttendanceRateController.cs
+Student/TourStatStudentStatisticsController.cs
+Teahcer/MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs
+Teahcer/MoeUniversityOutsideRegularTeacherPayAndRateController.cs
+Teahcer/SirdActualTeachingMoreThanBasicTeachHoursController.cs
+Teahcer/SirdEmplotmentCounselorController.cs
+Teahcer/SirdFullTeacherArrearsController.cs
+Teahcer/SirdPrivateUniversityBackPayController.cs
+Teahcer/SirdReduceTeachingHoursController.cs
+Teahcer/SirdRegularResearchersController.cs
+Teahcer/SirdRegularTeacherClassHourController.cs
+Teahcer/SirdUniversityActualTeachingMoreThanBasicTeachHoursController.cs
+Teahcer/SirdUniversityAdjunctTeacherAppointedReasonsController.cs
+Teahcer/SirdUniversityAdjunctTeacherNotRenewingReasonsController.cs
+Teahcer/SirdUniversityBasicTeachHoursController.cs
+Teahcer/SirdUniversityFullTeacherLvUpAndRateController.cs
+Teahcer/SirdUniversityNonRegularOutsideTeacherAndRateController.cs
+Teahcer/SirdUniversityNotReEmploymentReasonController.cs
+Teahcer/SirdUniversityOutsideTeacherAndRateController.cs
+Teahcer/SirdUniversityOutsideTeacherAndRate_NewController.cs
+Teahcer/SirdUniversityPartTimeTeacherEmploymentSituationController.cs
+Teahcer/SirdUniversityPartTimeTeacherNotRehireReasonsController.cs
+Teahcer/SirdUniversityPaymentOfAcademicController.cs
+Teahcer/SirdUniversityReduceTeachingHoursController.cs
+Teahcer/SirdUniversityRegularResearchersController.cs
+Teahcer/SirdUniversityRegularTeacherClassHourController.cs
+Teahcer/SirdUniversityResearchBonusesAndTeacherSalariesController.cs
+Teahcer/SirdUniversityRetirePrivateSchoolController.cs
+Teahcer/SirdUniversityUnqualifiedAcadDirectorController.cs
+Teahcer/StatForeignTeacherController.cs
+Teahcer/StatForeignTeacherUniversityController.cs
+Teahcer/StatPartTimeTeacherController.cs
+Teahcer/StatRegularTeacherController.cs
+Teahcer/StatUniversityPartTimeTeacherController.cs
+Teahcer/StatUniversityPartTimeTeacherHourlyFeeController.cs
+Teahcer/StatUniversityRegularTeacherController.cs
+Teahcer/StatUniversityRegularTeacherPreparedByAgeController.cs
+Teahcer/StatUniversityRegularTeacherPreparedByDegreeController.cs
+Teahcer/StatUniversityRegularTeacherPreparedByTotalController.cs
+Teahcer/StatUniversityRegularTeacherYearRatioController.cs
+Teahcer/StatUniversityTeacherStudentRatioController.cs
+```
+
+*最後更新：2026-07-09*

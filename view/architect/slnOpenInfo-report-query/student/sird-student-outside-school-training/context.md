@@ -1,0 +1,24 @@
+# SirdStudentOutsideSchoolTrainingController Context
+
+## Context
+
+- 所在類別：`學生類`
+- 所在檔案：`slnOpenInfo/Controllers/Report/Student/SirdStudentOutsideSchoolTrainingController.cs`
+- 繼承基底：`ReportBaseController<SirdStudentOutsideSchoolTrainingViewModel>`
+- domain project：`IP_Web.Domain.Student`
+
+## Responsibility
+
+- 把 `SirdStudentOutsideSchoolTrainingViewModel` 掛到共通報表查詢框架。
+- 設定 `FormModel` 顯示設定，並在 `Initial()` 準備篩選下拉與初始 entity。
+
+## Initial 摘要
+
+`Result InitialResult = new Result(); //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST") // .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList(); var PeriodList = ReadOnlyAppReportService...`
+
+## Outcome
+
+- 正常情況下由基底提供 Index / Filter / Read / Export / Download 等查詢流程。
+- 若此 controller 有額外 action，詳見 [flows.md](./flows.md)。
+
+*最後更新：2026-07-09*

@@ -1,0 +1,19 @@
+{
+  "artifact_template": {
+    "id": "root-report-query",
+    "name": "Root Report Query",
+    "description": "Report 根層 controller artifact。",
+    "artifact_type": "feature-analysis",
+    "output_mode": "multi",
+    "audience": [
+      "developer",
+      "architect"
+    ],
+    "goal": "補足 root controllers 入口分析",
+    "scope": "slnOpenInfo/Controllers/Report root",
+    "constraints": [
+      "只含根層 controllers"
+    ],
+    "root_sections": []
+  }
+}

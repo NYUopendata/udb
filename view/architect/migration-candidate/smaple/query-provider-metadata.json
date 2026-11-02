@@ -1,0 +1,26 @@
+{
+  "sample": "query-provider",
+  "purpose": "示範如何把舊 IReadOnlyAppService<TViewModel> / ReadOnlyAppReportService<T> 查詢鏈封裝進 IReportQueryProvider。",
+  "references": [
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/composition-based-report-architecture.md",
+      "description": "composition-based 草案，定義 IReportQueryProvider。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/IP_Web.Service.Report/ReadOnlyAppReportService.cs",
+      "description": "舊 IReadOnlyAppService facade，提供 GetAll(string Parameter)。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/slnOpenInfo/Controllers/Report/Student/StatStudentController.cs",
+      "description": "舊 StatStudent controller，對應單張報表查詢入口。"
+    },
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/slnOpenInfo-report-query/dependencies.md",
+      "description": "舊報表查詢相依鏈，說明 controller -> service -> repository 結構。"
+    }
+  ]
+}

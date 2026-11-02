@@ -1,0 +1,36 @@
+{
+  "sample": "stat-student-end-to-end",
+  "purpose": "串起 registry、composition、metadata、filters、headers、definitions、query，示範單張報表在新架構下的完整運作。",
+  "references": [
+    {
+      "type": "sample",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/smaple/stat-student-composition.md",
+      "description": "StatStudent 的 composition sample。"
+    },
+    {
+      "type": "sample",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/smaple/report-registry-sample.md",
+      "description": "registry sample。"
+    },
+    {
+      "type": "sample",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/smaple/query-provider-sample.md",
+      "description": "query provider sample。"
+    },
+    {
+      "type": "sample",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/smaple/filter-provider-sample.md",
+      "description": "filter provider sample。"
+    },
+    {
+      "type": "sample",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/smaple/header-provider-sample.md",
+      "description": "header provider sample。"
+    },
+    {
+      "type": "sample",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/smaple/definition-provider-sample.md",
+      "description": "definition provider sample。"
+    }
+  ]
+}
