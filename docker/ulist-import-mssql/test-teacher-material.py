@@ -19,7 +19,7 @@ import_acceptance=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(import_acceptance)
 
 
-def derived_acceptance(reference_path,output):
+def derived_acceptance(reference_path,output,*,seed_references=True):
     references=json.loads(reference_path.read_text())['rows']
     schema=json.loads((HERE/'full-schema-source.json').read_text())['tables']['SYS_RPT_TEACHER_QUERY']['columns']
     generated={'TEACHER_QUERY_KEY','TEACHER_QUERY_SERIAL_KEY','CHECK_STATUS','ACTIVE','TRX_DATE','TRX_USER_KEY','TRX_USER_SERIAL_KEY'}
@@ -32,9 +32,10 @@ def derived_acceptance(reference_path,output):
         with connect('sa',password) as c:
             with c.cursor(as_dict=True) as q:
                 q.execute((HERE/'04-material-ledger.sql').read_text())
-                for row in references:
-                    q.execute('''INSERT dbo.SSYS_COMBOBOX_LIST(COMBOBOX_KEY,COMBOBOX_SERIAL_KEY,DATA_TYPE,DATA_ID,DATA_NAME,ACTIVE,SORTING_CODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-                        VALUES(%s,%s,%s,%s,%s,%s,1,'2026/11/03 00:00:00','fixture',1)''',tuple(row[k] for k in ('COMBOBOX_KEY','COMBOBOX_SERIAL_KEY','DATA_TYPE','DATA_ID','DATA_NAME','ACTIVE')))
+                if seed_references:
+                    for row in references:
+                        q.execute('''INSERT dbo.SSYS_COMBOBOX_LIST(COMBOBOX_KEY,COMBOBOX_SERIAL_KEY,DATA_TYPE,DATA_ID,DATA_NAME,ACTIVE,SORTING_CODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+                            VALUES(%s,%s,%s,%s,%s,%s,1,'2026/11/03 00:00:00','fixture',1)''',tuple(row[k] for k in ('COMBOBOX_KEY','COMBOBOX_SERIAL_KEY','DATA_TYPE','DATA_ID','DATA_NAME','ACTIVE')))
                 q.execute("SELECT COMBOBOX_KEY,COMBOBOX_SERIAL_KEY,DATA_TYPE,DATA_ID,CONVERT(nvarchar(800),DATA_NAME) AS DATA_NAME,ACTIVE FROM dbo.SSYS_COMBOBOX_LIST WHERE DATA_TYPE IN ('BUILD_TYPE','UNIVERSITY_TYPE','RANK')")
                 actual_references=q.fetchall()
                 if Counter(tuple(sorted(r.items())) for r in actual_references)!=Counter(tuple(sorted(r.items())) for r in references):

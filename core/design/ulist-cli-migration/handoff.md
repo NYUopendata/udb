@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。I1～I9已完成import、expertise-diff、create-material-view的提交與恢復。I10接通creat-book，149校原SQL及BookModel內容驗收通過；完整DOCX、實際渲染與最終QA尚未完成。I11另完成三個寫入store的9項真實TCP故障驗收，總計52項容器測試通過，詳[提交網路故障驗收](commit-network-acceptance.md)。最新見[書冊設計](book.md)與[I10證據](evidence/implementation-book-query.json)。前一commit為`cde4f8f0f`，本批SHA由git log取得。
+整體目標active。最新I14從重新清洗的13份原始檔，在同一新容器完成import、expertise-diff、create-material-view及BookModel連續驗收，並確認跨命令重送不改資料／配號／報告。元培4筆只略過公函補值。完整DOCX、實際渲染、原Form完整品質處置對照與最終QA仍未完成。詳[連續驗收](command-sequence-acceptance.md)與[I14證據](evidence/implementation-command-sequence.json)。前一commit為`048a36c9d`，本批SHA由git log取得；下文I1～I13保留各階段歷史限制，以本節及I14最新交接為目前進度。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，20項Python測試；.NET312項一般測試使用xUnit＋NSubstitute，另有43項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，I14重跑20項Python測試；.NET一般測試最新為I13的314項，容器xUnit最新為I11的52項，本批未重跑這兩組。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -152,3 +152,12 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 相容差異嚴格明列：N09單引號39格；空外部教師ID211筆；元培已核定skip且delivery=null時1筆DB候選保持NULL。公函expected來自campus-comparison而非candidate欄位，不能改回循環期望。第一次全量1個差異是NULL/empty測試轉接差異，未因此改產品。
 - 原碼投影不判來源資格／父關聯，generated鍵也不作字面相等；仍依I5／I7既有證據。181 issue僅報告對DB，父report的original_issue_rows_verified_by_parent_runner指這項，不是原Form完整quality oracle；總report仍明示all_fields_vs_legacy_verified=false避免擴張。
 - 下一步可作同一容器的import→expertise-diff→create-material-view→book查詢整合與QA適用案例盤點。完整DOCX／渲染仍缺授權與PMingLiU資源，問題先前已問、無回覆；不要反覆重問或把Noto當已核准替代。
+
+## I14最新交接
+
+- I13 commit `048a36c9d`。同容器三個寫入命令與BookModel串接已通過；不是完整creat-book驗收。最新`/tmp/ulist-acceptance-i2/sequence-i14-final.json`、同名前綴-results／-expertise／-material／-book，log `/tmp/ulist-i14-sequence-final.log`；容器已移除。first使用舊package，且尚未凍結issue ledger；不要以first宣稱五表完整不變。
+- 本輪從`input.json`重新轉換至`normalized-i14-replay`，不使用舊input-with-campus。20項Python測試在`/tmp/ulist-i14-python-tests.log`；獨立回放`normalization-i14-independent.json`、產品接收`package-i14-replay.json`皆通過。新舊manifest只有artifacts hash不同，semantic SHA為`41bf9c4d23e89523a45e8b1fadeae8aee9b2f6a7e880d3216978a635e986ac6f`。後續優先使用新套件。
+- runner先凍結當批所有有row map的目標表與五張ledger，包括1,253筆ULIST_IMPORT_ISSUE；每階段及跨命令重送後核對。歷史fixture不在本期row map，不誤判為本期資料變動。SSYS14／ORAGAN79／EDU35一次初始化，material／book helper新增seed_references=False僅給共享fixture使用，獨立runner預設True保留。
+- 同批200,963匯入、18,317QC、69,778教師產製；final sequence100289058。QC18318與TeacherQuery69779各包含一筆人工fixture，不是重複寫入。跨命令重送仍2／0／2，報告與資料不改。元培4來源skip理由保留，馬偕2筆仍拒絕；沒有新增學校skip。
+- 本批沒有產品業務變更；314一般／52容器xUnit沿用I13／I11，不冒稱重跑。原碼投影I13期望集由hash鎖定，3,271,139存庫欄值再次核對；仍不證明全部原Form品質判斷。
+- 下一步可先作64個CaseId與6個QA發現的具體證據映射，補真正未覆蓋的行為；原有case名稱多未帶CaseId，不能僅以測試總數結案。書冊授權／字型問題已問未答，不重問；另外唯讀檢查plan-work的49份DOCX皆沒有word/fonts內嵌字型。舊GemBox可在.NET10存301段的私人探測仍只是研究；可評估避免強制新版授權的等價產出路徑，但不得把現有證據當完整書冊驗收。

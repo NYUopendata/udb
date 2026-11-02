@@ -58,7 +58,7 @@ def table_expected(rows,headers,columns,alignments,fax_break):
         result.append(cells)
     return dict(Headers=headers,Rows=result)
 
-def derived_acceptance(reference_path,output):
+def derived_acceptance(reference_path,output,*,seed_references=True):
     references=json.loads(reference_path.read_text())['tables']
     schema=json.loads((HERE/'full-schema-source.json').read_text())
     def run(port,password,reader_password,child_env,manifest,import_results):
@@ -70,9 +70,10 @@ def derived_acceptance(reference_path,output):
             with c.cursor(as_dict=True) as q:
                 q.execute("EXEC sys.sp_addextendedproperty @name=N'UlistAcceptancePurpose',@value=N'book-query'")
                 for table,rows in references.items():
-                    for row in rows:
-                        values=dict(row,TRX_DATE='2026/11/03 00:00:00',TRX_USER_KEY='fixture',TRX_USER_SERIAL_KEY=1)
-                        q.execute('INSERT dbo.['+table+'] ('+','.join('['+k+']' for k in values)+') VALUES ('+','.join('%s' for _ in values)+')',tuple(values.values()))
+                    if seed_references:
+                        for row in rows:
+                            values=dict(row,TRX_DATE='2026/11/03 00:00:00',TRX_USER_KEY='fixture',TRX_USER_SERIAL_KEY=1)
+                            q.execute('INSERT dbo.['+table+'] ('+','.join('['+k+']' for k in values)+') VALUES ('+','.join('%s' for _ in values)+')',tuple(values.values()))
                     q.execute(QUERIES[table]);assert multiset(q.fetchall())==multiset(rows),'BookReferenceRoundTripMismatch'
         before={}
         with connect() as c:

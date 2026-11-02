@@ -47,6 +47,7 @@
 | [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
 | [commit-network-acceptance.md](commit-network-acceptance.md) | 三個寫入store在COMMIT真實TCP斷線下的恢復與未知狀態驗收 |
 | [import-field-equivalence.md](import-field-equivalence.md) | 原Reader／AppService／DataTable欄位對照與全量容器逐值驗收 |
+| [command-sequence-acceptance.md](command-sequence-acceptance.md) | 原始檔重新清洗、同容器三個寫入命令、書冊內容及跨命令重送驗收 |
 | [import-commit.md](import-commit.md) | 匯入交易、五表ledger、重送／替換及結果恢復 |
 | [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
 | [teacher-material.md](teacher-material.md) | 教師查詢三路資格、產製交易、21欄原SQL對照與恢復 |
@@ -91,7 +92,9 @@
 
 ## 7. Current progress
 
-P1～P7規劃完成；I1～I9完成import、expertise-diff及create-material-view。I10完成creat-book查詢及內容：149校、規劃15檔，原SQL與BookModel欄位一致；312項一般測試、43項容器測試通過。完整DOCX與逐頁渲染仍待授權／字型資源及驗證，其他全欄位等價與最終QA也尚未完成。元培4筆校區補值例外保留，正式庫維持唯讀。最新見[handoff.md](handoff.md)、[實作進度](implementation-progress.md)及[I10證據](evidence/implementation-book-query.json)。
+P1～P7規劃完成。I1～I13完成三個寫入命令、書冊查詢／內容、提交斷線恢復、獨立建置與正常／WRONG欄位原碼對照。I14重新清洗13份原始檔，在同一新容器依序匯入、比較專長、產製教師資料及查核149校BookModel；最後三命令重送，原匯入資料、五表ledger及報告保持不變，容器已移除。20項Python測試為I14實跑；314項一般測試與52項容器xUnit分別沿用I13及I11證據，未冒稱本輪重測。
+
+完整DOCX與逐頁渲染、完整原Form品質判斷對照及最終QA仍未完成。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新見[handoff.md](handoff.md)、[連續驗收](command-sequence-acceptance.md)及[I14證據](evidence/implementation-command-sequence.json)。
 
 ## 重現本輪文件檢查
 

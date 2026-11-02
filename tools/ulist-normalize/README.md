@@ -1,6 +1,6 @@
 # 一覽表來源清洗與標準化
 
-將114年高教的一份多工作表XLS及技專的12份單工作表XLSX整合為12張單列表頭的標準Excel。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；CLI的完整資料庫匯入與業務驗證尚未完成。公函發送地由CLI的QueryService載入清單後比對，Python不連線查詢或補值。
+將114年高教的一份多工作表XLS及技專的12份單工作表XLSX整合為12張單列表頭的標準Excel。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；獨立CLI已實作匯入、錯誤Excel、教師差異與教師資料產製，整體驗收進度見[規劃導覽](../../core/design/ulist-cli-migration/index.md)。公函發送地由CLI的QueryService載入清單後比對，Python不連線查詢或補值。
 
 ## 操作
 

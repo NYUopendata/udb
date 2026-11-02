@@ -109,11 +109,11 @@
 ## 下一個完整功能邊界
 
 1. WI08：查詢／內容已驗收；取得或解決GemBox授權與PMingLiU資源，再完成完整DOCX及逐頁渲染。舊套件私有探測可供版型對照研究，不能直接當產品驗收。
-2. WI09：四命令完整原始回放、其餘業務欄位等價證據、兩套CLI獨立建置及交付。保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
+2. WI09：在I14已完成的同容器回放上接完整creat-book、原Form品質處置對照及最終QA交付。兩套CLI獨立建置已於I12完成，正常／WRONG欄位對照已於I13完成；保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
 
 ## 目前不可宣稱已完成的項目
 
-creat-book書冊、全部QA關閉、原WinForms全欄位等價及提交瞬間網路故障驗收。import、expertise-diff及create-material-view的提交與結果恢復已完成容器驗收。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。
+完整creat-book DOCX／渲染、全部QA關閉及原Form完整品質處置對照仍未完成。三個寫入store的提交瞬間網路故障已於I11驗收；正常／WRONG欄位已於I13逐值核對，不能把這些已完成項目繼續列為缺件。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。
 
 ## I11：三種提交網路故障，三個寫入store通過
 
@@ -142,3 +142,17 @@ I12已提交`6c5bd7aa6`。直接擷取舊FrmRptQueryImport／AppService方法本
 既定差異分開計數：39欄單引號不加倍、211筆空外部教師ID不虛造GUID、元培1筆實際校區候選保留NULL；來源4列略過原因仍完整保留。原代理姓名／人工校區補值在oracle輸入前明示套用。詳[匯入欄位對照](import-field-equivalence.md)與[I13證據](evidence/implementation-import-projection.json)。
 
 全量有14張正常／WRONG表，另外2張WRONG由合成案例覆蓋。此oracle不驗證候選資格或生成鍵；181 issue是報告對存庫，不能擴張成原Form完整品質判斷。完整WinForms未執行。下一步是書冊授權／字型及完整渲染、四命令同批回放與最終QA，不再將正常／WRONG欄位逐值核對列為缺件。
+
+## I14：原始檔重播與同容器連續驗收
+
+I13已提交`048a36c9d`。新增test-command-sequence.py，把既有完整import、原碼欄位oracle、專長差異、教師產製及BookReplay接在同一個新loopback容器。共用字典只初始化一次，仍各自回讀核對；沒有產品業務程式變更或正式資料庫存取。
+
+13份原始檔重新清洗，107,074來源、107,032標準列、39說明列、3表示錯誤；375格去空白、534格NULL替換。獨立回放逐格核對2,441,092格及原始hash，Python20項測試通過，CLI PackageReplay再次驗證套件。新舊manifest僅產物位元組hash不同，語意與批次fingerprint相同。
+
+同容器匯入200,963記錄，正常／WRONG的3,271,139存庫欄值對原碼期望一致。接續18,317筆專長QC、69,778筆教師產製與149校書冊內容，原SQL／BookModel逐值與重複基數通過。元培4來源只略過公函補值；馬偕2筆校區問題與原始3筆表示錯誤維持報告。
+
+各階段後以新唯讀連線核對當批目標資料及全部五張import ledger有序hash，其中issue ledger為1,253筆。最後三個原命令重送，分別回AlreadyImported／AlreadyCompared／AlreadyMaterialized，exit2／0／2；資料、配號、報告hash均不變。最終測試配號100289058；QC18318與TeacherQuery69779各包含一筆保留的人工fixture。
+
+最終私人證據`sequence-i14-final.json`，容器移除已驗證；first是使用舊套件且只凍結四表ledger的先前通過紀錄，保留其限制。完整DOCX未產生，full_four_command_acceptance及document_rendered明示false。一般314項與容器xUnit52項分別沿用I13／I11，本批未重跑，不混稱為本輪結果。
+
+詳[連續驗收](command-sequence-acceptance.md)及[I14摘要](evidence/implementation-command-sequence.json)。更新worklog／handoff與目前進度，選擇性atomic coding commit、不push。下一步仍是完整書冊／渲染、原Form品質處置對照及64案例／6項QA發現逐項結案；整體目標active。

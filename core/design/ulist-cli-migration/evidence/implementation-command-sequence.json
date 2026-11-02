@@ -1,0 +1,450 @@
+{
+  "boundary": "I14 raw source replay through same-container BookModel",
+  "status": "PassedWithinStatedBoundary",
+  "base_commit": "048a36c9d47c94a1a8ebcf512e117728090405f7",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "normalization": {
+    "scope": "raw_to_standard_values_and_provenance_only",
+    "status": "pass",
+    "source_hashes_verified_before_and_after": 13,
+    "source_rows_accounted": 107074,
+    "standard_cells_compared": 2441092,
+    "null_tokens_replaced": 534,
+    "outer_whitespace_trimmed": 375,
+    "counts": {
+      "學校": {
+        "scanned": 152,
+        "declared_header_or_note": 3,
+        "emitted": 149
+      },
+      "沿革": {
+        "scanned": 473,
+        "declared_header_or_note": 3,
+        "emitted": 470
+      },
+      "校區": {
+        "scanned": 238,
+        "declared_header_or_note": 3,
+        "emitted": 235
+      },
+      "學系": {
+        "scanned": 4071,
+        "declared_header_or_note": 3,
+        "emitted": 4068
+      },
+      "學制": {
+        "scanned": 9811,
+        "declared_header_or_note": 3,
+        "emitted": 9808
+      },
+      "行政單位": {
+        "scanned": 3031,
+        "declared_header_or_note": 3,
+        "emitted": 3028
+      },
+      "行政主管": {
+        "scanned": 2744,
+        "declared_header_or_note": 3,
+        "emitted": 2741
+      },
+      "學院主管": {
+        "scanned": 672,
+        "declared_header_or_note": 4,
+        "emitted": 668
+      },
+      "系所主管": {
+        "scanned": 4090,
+        "declared_header_or_note": 4,
+        "emitted": 4086
+      },
+      "行政教師": {
+        "scanned": 10714,
+        "declared_header_or_note": 3,
+        "emitted": 10711
+      },
+      "院聘教師": {
+        "scanned": 1165,
+        "declared_header_or_note": 4,
+        "emitted": 1161
+      },
+      "系聘教師": {
+        "scanned": 69913,
+        "declared_header_or_note": 3,
+        "emitted": 69907,
+        "rejected": 3
+      }
+    },
+    "converter_imported_as_oracle": false,
+    "db_acceptance_executed": false
+  },
+  "package_replay": {
+    "Status": "PackageVerified",
+    "Committed": false,
+    "DatabaseAccessed": false,
+    "SourceRows": 107074,
+    "EmittedRows": 107032,
+    "Cells": 2441092,
+    "SemanticSha256": "41bf9c4d23e89523a45e8b1fadeae8aee9b2f6a7e880d3216978a635e986ac6f",
+    "ContentFingerprint": "b7ddea282c10d3d74729394311709cd653b90e07a12c66a1eca110b6144868f0"
+  },
+  "normalized_manifests_differ_only_in_artifact_byte_hashes": true,
+  "python_unit_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "full_import": {
+    "status": "Passed",
+    "source_rows": 107074,
+    "exit_code": 2,
+    "container_only": true,
+    "container_removed_verified": true,
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "input_hashes_unchanged": true,
+    "source_ids_independently_conserved": true,
+    "read_only_account_write_denial_verified": true,
+    "issues_all_fields_verified": true
+  },
+  "sequence": {
+    "status": "VerifiedThroughBookModel",
+    "same_container": true,
+    "full_four_command_acceptance": false,
+    "document_rendered": false,
+    "source_batch": "114-first-acceptance-001",
+    "scope": {
+      "year": 114,
+      "semester": 1,
+      "section": "first"
+    },
+    "import_fields": {
+      "status": "Passed",
+      "original_datatable_business_columns_verified": true,
+      "verified_rows": 200782,
+      "verified_cells": 3271139,
+      "tables": {
+        "SYS_B_COLLEGE": 706,
+        "SYS_B_UNIVERSITY": 149,
+        "SYS_B_UNIVERSITY_DETAIL": 470,
+        "SYS_B_UNIVERSITY_AREA": 223,
+        "SYS_B_DEPARTMENT": 4063,
+        "SYS_B_COLLEGE_GROUP": 4063,
+        "SYS_B_DEP_DET": 9256,
+        "SYS_B_UNIT": 3028,
+        "SYS_B_TEACHER": 89059,
+        "SYS_B_UNI_TEA": 13452,
+        "SYS_B_COL_TEA": 1684,
+        "SYS_B_DEP_TEA": 73923,
+        "SYS_B_DEP_DET_WRONG": 491,
+        "SYS_B_TEACHER_WRONG": 215
+      },
+      "numeric_storage_adjustments": 16,
+      "timestamp_format_and_single_batch_value_verified": true,
+      "reference_and_campus_snapshot_hashes_matched": true,
+      "original_issue_rows_verified_by_parent_runner": true,
+      "relational_keys_verified_by_parent_runner": true,
+      "compatibility_differences": {
+        "SqlLiteralEscapingRemoved:ENGLISH_NAME": 2,
+        "SqlLiteralEscapingRemoved:COMMENT": 1,
+        "ApprovedCampusSkipKeepsNull:COL_OF_LEETER": 1,
+        "ExternalIdNotInvented:CUSTOMIEZ_TEACHER_ID": 211,
+        "SqlLiteralEscapingRemoved:EDUCATION_SCHOOL": 27,
+        "SqlLiteralEscapingRemoved:EDUCATION_DEPARTMENT": 5,
+        "SqlLiteralEscapingRemoved:EXPERTISE": 4
+      },
+      "oracle_sha256": "a07a5bdc412d8c930f7f62247df93a58ca3de1d6569d803765c30ef9edcbae4d",
+      "expected_rows_sha256": "cc013779d507851b6964b870451eafb6b15cf086498f7b83197d21e4c96063e9"
+    },
+    "expertise": {
+      "status": "Passed",
+      "database_acceptance": "isolated_container_only",
+      "source_rows": 89274,
+      "current_projections": 89274,
+      "historical_rows": 83011,
+      "comparison_pairs": 89313,
+      "qc_rows": 18317,
+      "storage_rejected_pairs": 0,
+      "dispositions": {
+        "Excluded": 70996,
+        "Selected": 18317
+      },
+      "baseline_sha256": "654a68458bc05c807f7869ea88e57d4d2e90c836df716d943ad49399d90c099d",
+      "current_hash": "727e7ec80a0a925e63e778591c6d898af85b391557a1b4fc145888f16a2ca510",
+      "baseline_hash": "546a7db449290b2db783e56b50a962475fb6f8f99d81e9a70c1c5667488eb596",
+      "operation_id": "358ad14c36b218adf779b4b4da51c12040394daa6d2ae697556723f9fa411c17",
+      "baseline_source_fields_round_trip_verified": true,
+      "independent_sql_multiset_equal": true,
+      "manual_qc_preserved": true,
+      "report_read_only_verified": true,
+      "committed_report_pending_recovered": true,
+      "replay_no_additional_write": true,
+      "teacher_query_not_required": true,
+      "elapsed_seconds": 85.23,
+      "original_legacy_application_executed": false,
+      "output_sha256": {
+        "expertise-diff.xlsx": "00a44e605e9fef20ef260b977a825a79ea4ac466ca9a3184b6718fbfc5885feb",
+        "qc-row-map.jsonl": "e0bf924d83486d41ef630008f18b3607bf166dc665c416d33d1d3ffdfeafaad4",
+        "qc-receipt.json": "d690ee4d5d1921fed7d282bb18466deff9556d46abe6630651eb38b44ff8521b",
+        "expertise-diff.xlsx.sha256": "25b9ce981b5b09f3aa66445b87366805e61332f9398fa83d4c9911f54b851e95",
+        "run-result.json": "c0c688536af70ff8fe7a774759e84676f743f6d27aae01b381a245c9c7b9c6f6",
+        "snapshot.json": "5edd381a8aff5df1d990f79ba732ca41dafcc7a881dec8f40ff787553f50fa24"
+      }
+    },
+    "material": {
+      "status": "Passed",
+      "database_acceptance": "isolated_container_only",
+      "source_rows": 89274,
+      "projections": 89274,
+      "query_rows": 69778,
+      "storage_rejected": 81,
+      "dispositions": {
+        "Excluded": 19415,
+        "Selected": 69778,
+        "Rejected": 81
+      },
+      "business_columns_compared": [
+        "YEAR",
+        "UKIND",
+        "UTYPE",
+        "UNIVERSITY_ID",
+        "UNIVERSITY_KIND",
+        "UNIVERSITY_TYPE",
+        "UNIVERSITY_NAME",
+        "DEPARTMENT_ID",
+        "DEPARTMENT_NAME",
+        "TEACHER_KEY",
+        "TEACHER_NAME",
+        "REGULAR",
+        "POSITION",
+        "TRANSFER",
+        "RANKNO",
+        "RANK",
+        "EXPERTISE",
+        "WEB_ADDRESS",
+        "IMPORT_TYPE",
+        "isced_id",
+        "university_key"
+      ],
+      "references_sha256": "ed9d00a6b9895cc1de5456da2796477fc5ba67fded0783f67f1ce47bf272aa78",
+      "content_hash": "7710267a2cf1de94eb1138f32578f13cf89d60cbc0d3da14f153a2a53c06c4fa",
+      "operation_id": "77341fa1dec56cd500e3479cac0f958caedb976471b0a419c7fd4a4267d31e11",
+      "reference_round_trip_verified": true,
+      "original_query_sql_multiset_equal": true,
+      "legacy_business_order_verified": true,
+      "original_winforms_executed": false,
+      "source_ids_independently_conserved": true,
+      "preview_read_only_verified": true,
+      "committed_report_pending_recovered": true,
+      "replay_no_additional_write": true,
+      "manual_other_section_preserved": true,
+      "elapsed_seconds": 93.981,
+      "output_sha256": {
+        "material-receipt.json": "4db8a22773f880badad1e325b175c4d50f5d27e0a5f79fd6526da771f93c3891",
+        "material-row-map.jsonl": "489f69b9e58f28b858037041cefe8b626f70207e2323eb67be16a9da147058ad",
+        "teacher-material.xlsx.sha256": "eaa5659f15d069122b9d364cb103f15cd1a0e8a83fc492341c417377e8659b4b",
+        "run-result.json": "49f3ec5055fc5991a25d67cb393216b2d4b76a585b8de04e27135b9d3df96e53",
+        "teacher-material.xlsx": "29db6a0c4de2136ce141fdb7c57175dc3407747f80291c335e4590114061d8ab",
+        "snapshot.json": "8c68867ba9d7fabead877fa3262a25725dd9a0d2cf5a17e6247a26afeeb5a398"
+      }
+    },
+    "book_model": {
+      "status": "Passed",
+      "database_acceptance": "isolated_container_only",
+      "source_schools": 149,
+      "school_instances": 149,
+      "files_planned": 15,
+      "selected_table_rows": {
+        "Universities": 149,
+        "History": 469,
+        "Campuses": 223,
+        "Administrators": 2479,
+        "Colleges": 465,
+        "AcademicManagers": 3255,
+        "OtherUnits": 264
+      },
+      "original_sql_all_values_and_multiplicity_equal": true,
+      "book_model_all_display_values_verified": true,
+      "school_college_admin_order_verified": true,
+      "source_school_dispositions_conserved": true,
+      "read_only_verified": true,
+      "reference_round_trip_verified": true,
+      "references_sha256": "082a6a56dfeab01f2c31db8cd70c834483801a0c4154bdc104bb575340a1ab28",
+      "query_seconds": 47.707,
+      "document_rendered": false,
+      "full_book_command_acceptance": false,
+      "snapshot_sha256": "4464ae46aa8aec6b1dee82ee1f2566322e05797194d26be0ba3a5d700a6fe156",
+      "model_sha256": "8c3131b3d2099bc8ecc83b8bdad4ad94ef2c4187ca070013740845ec970605e4"
+    },
+    "shared_reference_counts": {
+      "SSYS_COMBOBOX_LIST": 14,
+      "ORAGAN_RELATION": 79,
+      "SYS_QUERY_EDU_SYSTEM": 35
+    },
+    "import_rows_and_ledgers_unchanged_after_each_stage": true,
+    "import_state_hashes": {
+      "SYS_B_UNIT": {
+        "count": 3028,
+        "sha256": "ff2d4eec7b8cf70e39b8420823364297b4d582309aee3dc794a1b3bab80e8b9f"
+      },
+      "SYS_B_UNIVERSITY_AREA": {
+        "count": 223,
+        "sha256": "1158190c944adbe1e0ce3ca7b94f779cffeb50d88734f97e6942172df265e3d9"
+      },
+      "SYS_B_TEACHER_WRONG": {
+        "count": 215,
+        "sha256": "4e567832ac510460a1bff86c138789ae926158a9f989aee111d4d7588b4574f9"
+      },
+      "SYS_B_DEP_DET_WRONG": {
+        "count": 491,
+        "sha256": "977f569d04d93cf81e4871b6f01434337d1993d79f2447137fcf2342cb137c8c"
+      },
+      "SYS_B_COL_TEA": {
+        "count": 1684,
+        "sha256": "244466427791798f37df94180b8495ccc1215c54cdaa179a6db4680fd0ab94a5"
+      },
+      "SYS_B_UNIVERSITY_DETAIL": {
+        "count": 470,
+        "sha256": "cb98d8c9da46ed904392689940b3a3f08e5d99f850ed14eae7e8aebf3b964648"
+      },
+      "SYS_B_DEPARTMENT": {
+        "count": 4063,
+        "sha256": "8bfed06dab0b49f93301521f89e5147045c777df3e578022d007d68c7cdb4420"
+      },
+      "SYS_B_UNI_TEA": {
+        "count": 13452,
+        "sha256": "7272d536a16ab555e9a56e62946f44b94de003179102b35e1a51d589de2d2b53"
+      },
+      "SYS_B_COLLEGE": {
+        "count": 706,
+        "sha256": "8bde0b45bbe18d7743d436ad3adb0914aa391b9d4a1c2747e761580c8f311414"
+      },
+      "SYS_B_COLLEGE_GROUP": {
+        "count": 4063,
+        "sha256": "fff38599e0662ff347ca74c25db0e32404dfc419f50a418d8d5e8c85fc2dff69"
+      },
+      "SYS_B_DEP_DET": {
+        "count": 9256,
+        "sha256": "b4128ab73a6be95e75e2bb8e3e438051131ca60a8b81ce93517b546ef233256f"
+      },
+      "SBR_IMPORT_ERROR": {
+        "count": 181,
+        "sha256": "917c75adce3d481889ab7650825672b0440cce8686643633c66c7bd707f6628e"
+      },
+      "SYS_B_TEACHER": {
+        "count": 89059,
+        "sha256": "340823e31ffca100a5a60e635e978229e48a2d6d6995e00117f2b5a61b039053"
+      },
+      "SYS_B_DEP_TEA": {
+        "count": 73923,
+        "sha256": "06f4ddd17c3b7a903e17138df1e0ae530042050d1036b39563c4ffaca31ce863"
+      },
+      "SYS_B_UNIVERSITY": {
+        "count": 149,
+        "sha256": "403d9c7ca4774f1c2d28d635903eb529ba8058bf19848e923d3b8f98847b3926"
+      },
+      "ULIST_IMPORT_BATCH": {
+        "count": 1,
+        "sha256": "3a5138f5f50a3f31a07ac08aa583ab7e92620df41c802c6f5a3ae6361cd8af26"
+      },
+      "ULIST_IMPORT_SELECTION": {
+        "count": 2,
+        "sha256": "2da8c7e3ea071d666ceed74ddac61cb5dc8d52817fa6803ef715c565f4fa0192"
+      },
+      "ULIST_IMPORT_SOURCE_RESULT": {
+        "count": 107074,
+        "sha256": "db98a71cf3d9a020341693b350824bafb6084f8631ebb0120f28ce0dcc1d6a2c"
+      },
+      "ULIST_IMPORT_ISSUE": {
+        "count": 1253,
+        "sha256": "d01ef04f85f20795421e7115115e17308e1e6b644f7533d5595e95a9ab7bb867"
+      },
+      "ULIST_IMPORT_ROW_MAP": {
+        "count": 200963,
+        "sha256": "2e73c42912b19504a8f2a3963f4d1ab8a290e0e54906d57f11e992f3608810cd"
+      }
+    },
+    "cross_command_replays": [
+      {
+        "command": "import",
+        "exit_code": 2,
+        "status": "AlreadyImported"
+      },
+      {
+        "command": "expertise-diff",
+        "exit_code": 0,
+        "status": "AlreadyCompared"
+      },
+      {
+        "command": "create-material-view",
+        "exit_code": 2,
+        "status": "AlreadyMaterialized"
+      }
+    ],
+    "cross_command_replay_reports_unchanged": true,
+    "final_database_state": {
+      "sequence": 100289058,
+      "QC_TEACHER_EXPERTISE": 18318,
+      "SYS_RPT_TEACHER_QUERY": 69779,
+      "ULIST_EXPERTISE_OPERATION": 1,
+      "ULIST_MATERIAL_OPERATION": 1
+    },
+    "full_docx_and_render_pending": true
+  },
+  "approved_campus_skip": {
+    "provider": "TVEDB",
+    "school_id": "5009",
+    "source_rows": 4,
+    "scope": "campus delivery enrichment only"
+  },
+  "reused_test_evidence": {
+    "general_xunit": {
+      "boundary": "I13",
+      "passed": 314,
+      "rerun_in_I14": false
+    },
+    "container_xunit": {
+      "boundary": "I11",
+      "passed": 52,
+      "rerun_in_I14": false
+    },
+    "release_build_publish": {
+      "boundary": "I13",
+      "rerun_in_I14": false
+    }
+  },
+  "limitations": [
+    "BookReplay is not the full creat-book command; no full DOCX or page rendering executed",
+    "original Form quality decisions are not fully run by the I13 field oracle",
+    "first sequence used the earlier normalized package and froze four import ledgers; final uses freshly normalized raw data and freezes all five",
+    "global QA closure and complete four-command acceptance remain pending"
+  ],
+  "source_hashes": {
+    "docker/ulist-import-mssql/test-command-sequence.py": "830b9e931d75defb6df1a5c6336959c9b57c0c2538dee31e224be52bc1fee843",
+    "docker/ulist-import-mssql/test-import-commit.py": "6faee2bc0d2e12849876c169ca8d5761419651c4e1b73bda40c3744acae9ddbf",
+    "docker/ulist-import-mssql/test-import-projection.py": "c7fa0397edfea9ff95f36c7c6561a926cfc19d9de763e4cf194a178f7e95c626",
+    "docker/ulist-import-mssql/test-expertise-diff.py": "58a49dbd2cadce6be52d598288384b4aafba2db20cce3e70a783e4a17543963e",
+    "docker/ulist-import-mssql/test-teacher-material.py": "b3998ef91eb4210c8105f1b113f58ae43f69534a46e83293aa19c7d01e6db707",
+    "docker/ulist-import-mssql/test-book-query.py": "a95a64584ca58a5b3d93bcb3843aeef1027db78d4f95bc2c4ba145d31ebcfdd0",
+    "docker/ulist-import-mssql/02-import-ledger.sql": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "tools/ulist-normalize/normalize_ulist.py": "5029216a472e7b8c8d203de896097b3df24bcbc9de3ee2b4e4b9a4043dd426d3",
+    "tools/ulist-normalize/requirements.txt": "756ab5e261eb096e978ba601622ed5b8a8e3b1aece2d4b59f51ee95fd507ffaa",
+    "tools/ulist-normalize/tests/verify_source_replay.py": "ad061a6389bf1a595f0f0a6c4439f5a2d8d3a48502530ceaa1f086024e3664bd"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-acceptance-i2/input.json": "9cdbb7a2b9d4a785e5b8bfea42cafbc78f19e937bc617d001eba0de2cea1f2be",
+    "/tmp/ulist-acceptance-i2/sequence-i14-first.json": "ca4db98c6935931fb05a45583d1252cd0ad4d59c422d3c4b7d3be1c0bdc449d9",
+    "/tmp/ulist-acceptance-i2/sequence-i14-final.json": "df18d7a6f3bc468f984a8a86ec849644cff565b69536006c76687311551a79a0",
+    "/tmp/ulist-acceptance-i2/normalization-i14-independent.json": "d3c965c9a8de816dd5d7c7542e7f58063d3755f4b04afe921f826fa9e6333937",
+    "/tmp/ulist-acceptance-i2/package-i14-replay.json": "0cb6649bb5cd23092a52519e3414cd87e26ad2ca2fe9e171556dec7ec87ec52f",
+    "/tmp/ulist-acceptance-i2/normalized-i14-replay/manifest.json": "6df49df88b50bc021c16ccc25c71f9fb04e0409ed63c96e74579a01f9b39ce42",
+    "/tmp/ulist-acceptance-i2/normalized-i14-replay/normalization-result.json": "b5e13f95fc786eee8dfd32de0245d4f2b927ebeed3ef9253fe9e8a092c108fbe",
+    "/tmp/ulist-acceptance-i2/projection-i13-final/verification.json": "a07a5bdc412d8c930f7f62247df93a58ca3de1d6569d803765c30ef9edcbae4d",
+    "/tmp/ulist-i14-python-tests.log": "cf966eb01115b7d276add20f063b0980e0199c2d3949d31a97ff5ffa8c31cc0a",
+    "/tmp/ulist-i14-normalize.log": "6b50c9533a28adbc9f830002bc9996cb5bbb53884395f20cd6f4e428ae23a469",
+    "/tmp/ulist-i14-normalize-independent.log": "b98f4d28736b46b5155336614dad260299b2264c480ce72140f2ce83b960dffe",
+    "/tmp/ulist-i14-package-replay.log": "b97f016e0735be5157d56804438ccd7a802c2d52bdb58c8005cc1a19bcb83f67",
+    "/tmp/ulist-i14-sequence-first.log": "6af6300b6a2aec34efddcfa44c5b78d4a7b711a8f8205f5dabb0937314184065",
+    "/tmp/ulist-i14-sequence-final.log": "7a2af0b6fbec331f59aa99d49fe421dba2bbe879ac1b1ee8ed64fc80c6947da4",
+    "/tmp/ulist-i14-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815",
+    "/tmp/ulist-i14-doc-final.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  }
+}

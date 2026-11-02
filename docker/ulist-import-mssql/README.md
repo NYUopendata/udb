@@ -151,3 +151,9 @@ BookReplay不是產品命令；只接受loopback的UlistImportCommit及book-quer
 I10內容驗收通過，規劃15份書冊，但沒有完成完整DOCX與實際渲染；report明示document_rendered=false、full_book_command_acceptance=false。新版GemBox授權／PMingLiU資源與版型研究限制見[書冊設計](../../core/design/ulist-cli-migration/book.md)。test-full-schema.py最新另含6項書冊情境，總計43項容器測試。
 
 `test-import-projection.py`在新容器匯入後，依test-only ProjectionReplay從舊Reader／AppService／DataTable產生的期望逐欄核對。正常／WRONG全量與相容差異範圍見[匯入欄位對照](../../core/design/ulist-cli-migration/import-field-equivalence.md)。不接受正式連線參數，保留NULL及numeric儲存精度調整的明確證據。
+
+## 同容器連續驗收
+
+[test-command-sequence.py](test-command-sequence.py)在同一個新容器連續執行import、expertise-diff、create-material-view及BookReplay，最後再次執行三個原寫入命令。共用字典只初始化一次，各階段核對當批目標資料及全部五張import ledger的有序hash；重送後配號、資料筆數與報告hash不得變更。元培例外仍限公函補值。
+
+必要輸入、重現命令及證據邊界見[連續驗收說明](../../core/design/ulist-cli-migration/command-sequence-acceptance.md)。最後一段只驗證書冊查詢與內容，沒有產出完整DOCX；成功狀態為VerifiedThroughBookModel，full_four_command_acceptance及document_rendered仍為false。
