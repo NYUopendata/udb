@@ -119,3 +119,14 @@
 - 驗證8個並行交易配置800個無重複鍵、配號與學院列一同回滾、缺列拒絕路徑、容量、空批及負數；實測SqlBulkCopy的numeric(18,0)為1.25→1、1.50→2、-1.50→-2，450／250字專長邊界成功、超過拒絕。所有fixture為合成值。
 - 正常solution locked restore／Release build／179個測試／publish通過；獨立整合專案使用相同.NET10及xUnit，在容器runner中執行。缺隔離設定失敗、不skip；測完移除容器，不掛載共用volume。
 - 本批不代表完整import已驗收。下一步字典快照、ledger、全表reader、匯入協調與結果Excel；後續結果須揭露實際儲存精度變化。更新schema文件、索引、worklog／handoff及證據，選擇性atomic commit，不push、不碰其他未追蹤檔。
+
+## I5：全表package與legacy來源關聯回放
+
+- 前一commit：`4dda66c2f`。完成StandardImportPackageReader、串流12表讀取、內嵌契約、manifest／四產物hash、來源座標／disposition守恆、semantic hash與content fingerprint跨語言核對。清洗拒絕列保留Origins；缺值`-`及29位十進位文字不改成0或Excel近似數。
+- 完成ImportSourceRelationService：來源隔離、從學系衍生學院、學制及三路教師掛接。最初將重複父ID視為整組拒絕，經原碼及legacy實跑確認與等價要求不同後修正；兩個有效RED→GREEN保留首筆父物件，所有來源列記錄代表參照。5筆真實學系列屬父參照重用。
+- 擴充test-only LegacyOracle為26份未修改的純類別；全量回放器執行原Organization／College／Department關聯方法及學制／教師掛接，107,032列父參照逐筆一致。學校首筆容器依原UlistAppService邏輯在harness重建，未執行原Form或全部AppService。
+- 真實資料：107,074來源紀錄、107,032標準列、2,441,092格；與Pythonsemantic hash及fingerprint一致。706學院，106,310列關聯成立，系440／院281／校1共722列缺父資料，保留列與原因。58筆舊教師ID去重拒絕屬使用者已取消的行為，全部獨立保留。
+- 新增29個xUnit案例：20個package／9個關聯。重新hash後仍拒絕公式、缺表、欄名漂移、重複cell／SourceRowId、合併儲存格、scope／provenance不符；空表須宣告，前處理拒絕不能漏計。缺產物分類有有效RED→GREEN。
+- 注入教師ID去重的暫時mutation使3個關聯案例失敗，還原後全部通過；沒有提交mutation。最終208個一般測試、locked restore、Release build／publish、實際package／legacy回放通過。
+- 合成fixture經真實Python normalizer產生，含12表、空表、重複教師、數值缺值及1筆超長拒絕；沒有正式資料進Git。本批不存取DB，也不把I4容器結果當本輪重測。
+- 尚未完成typed欄位／業務規則整合、字典、WRONG映射、ledger、結果Excel及完整交易。下一輪直接沿用本批輸入／關聯服務接完整import。保留外部新出現的scripts/expertise*與既有未追蹤檔；原子提交且不push。

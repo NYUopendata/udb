@@ -1,0 +1,386 @@
+{
+  "scope": "I5_verified_standard_package_and_source_relations_not_complete_import",
+  "recorded_at_utc": "2026-11-02T14:39:36.783202+00:00",
+  "parent_commit": "4dda66c2f",
+  "database_access": {
+    "production": false,
+    "container": false,
+    "writes": false,
+    "previous_I4_container_tests_rerun": false
+  },
+  "verification": {
+    "dotnet_unit_tests": {
+      "passed": 208,
+      "failed": 0,
+      "skipped": 0,
+      "new_package_cases": 20,
+      "new_relation_cases": 9
+    },
+    "locked_restore_release_build_publish": true,
+    "effective_red": [
+      {
+        "scenario": "legacy_first_parent_for_duplicate_school_and_department",
+        "failed": 2,
+        "passed": 6
+      },
+      {
+        "scenario": "missing_artifact_is_structural_package_error",
+        "failed": 1,
+        "passed": 0
+      }
+    ],
+    "mutation": {
+      "change": "teacher_external_ID_deduplication",
+      "failed": 3,
+      "passed": 4,
+      "reverted": true,
+      "initial_test_first_evidence": false
+    },
+    "full_source_replay": {
+      "Status": "PackageVerified",
+      "Committed": false,
+      "DatabaseAccessed": false,
+      "ManifestSha256": "89a212b1afff0e1ef2536d328ae8716b08bd3fbfffb839d35d0e277c1baa473e",
+      "SemanticSha256": "41bf9c4d23e89523a45e8b1fadeae8aee9b2f6a7e880d3216978a635e986ac6f",
+      "ContentFingerprint": "b7ddea282c10d3d74729394311709cd653b90e07a12c66a1eca110b6144868f0",
+      "Sheets": [
+        {
+          "Name": "學校",
+          "Rows": 149
+        },
+        {
+          "Name": "沿革",
+          "Rows": 470
+        },
+        {
+          "Name": "校區",
+          "Rows": 235
+        },
+        {
+          "Name": "學系",
+          "Rows": 4068
+        },
+        {
+          "Name": "學制",
+          "Rows": 9808
+        },
+        {
+          "Name": "行政單位",
+          "Rows": 3028
+        },
+        {
+          "Name": "行政主管",
+          "Rows": 2741
+        },
+        {
+          "Name": "學院主管",
+          "Rows": 668
+        },
+        {
+          "Name": "系所主管",
+          "Rows": 4086
+        },
+        {
+          "Name": "行政教師",
+          "Rows": 10711
+        },
+        {
+          "Name": "院聘教師",
+          "Rows": 1161
+        },
+        {
+          "Name": "系聘教師",
+          "Rows": 69907
+        }
+      ],
+      "SourceRows": 107074,
+      "EmittedRows": 107032,
+      "Cells": 2441092,
+      "Dispositions": {
+        "declared_header_or_note": 39,
+        "emitted": 107032,
+        "rejected": 3
+      },
+      "DistinctSourceRowIds": 107032,
+      "LegacyRelationComparison": {
+        "RowsCompared": 107032,
+        "ParentReferencesMatched": true,
+        "LegacyTeacherIdDedupExceptions": 58,
+        "SourceProviderIsolationIsExplicit": true,
+        "LegacyWinFormsExecuted": false,
+        "FieldAndBusinessValidationExecuted": false
+      },
+      "Relations": {
+        "Colleges": 706,
+        "Resolved": 106310,
+        "ParentReferenceReuses": 5,
+        "Issues": {
+          "DepartmentNotFound": 440,
+          "CollegeNotFound": 281,
+          "SchoolNotFound": 1
+        },
+        "FieldAndBusinessValidationExecuted": false
+      }
+    },
+    "legacy_oracle": {
+      "unchanged_linked_files": 26,
+      "school_first_parent_container": "reconstructed from static UlistAppService logic; original AppService not executed",
+      "original_methods_executed": [
+        "Organization.AddCollege",
+        "Organization.AddDepartment",
+        "Organization.AddEduSustem",
+        "Organization.AddTeacher",
+        "College.AddDepartment",
+        "Department.AddTeacher"
+      ],
+      "personal_fields_in_relation_oracle": "synthetic except source external teacher ID",
+      "winforms_executed": false
+    }
+  },
+  "approved_campus_exception": {
+    "school": "TVEDB:5009",
+    "rows": 4,
+    "scope": "skip automatic campus delivery enrichment only",
+    "source_rows_retained": true,
+    "already_implemented_in": "3b7202f0f",
+    "other_school_data_skipped": false
+  },
+  "fixture": {
+    "origin": "synthetic data through production Python normalizer",
+    "raw_personal_data_committed": false,
+    "emitted_rows": 12,
+    "rejected_rows": 1,
+    "empty_sheet": "沿革"
+  },
+  "limitations": [
+    "Package consistency hashes do not prove authenticity.",
+    "Relation missing-parent count 722 is not the final import rejection count.",
+    "Field/business validation, dictionary snapshot, WRONG mapping, ledger, result Excel and database transaction remain unconnected.",
+    "Original teacher ID deduplication is intentionally removed per user decision.",
+    "The other three CLI commands and full Docker end-to-end acceptance remain incomplete."
+  ],
+  "private_evidence": [
+    {
+      "path": "/tmp/ulist-acceptance-i2/cli-package-legacy-relations.json",
+      "sha256": "2006bac86d641eda7ad82c118c5f78de6f275f7f2dedfd3658ed6e7bcef265c1"
+    },
+    {
+      "path": "/tmp/ulist-i5-dotnet.log",
+      "sha256": "3e4c315cf96689bbc1a7791ff7dc524b9940fec05d0a303eaf9e687440248999"
+    },
+    {
+      "path": "/tmp/ulist-parent-equivalence-red.log",
+      "sha256": "0ccfb64e3c8fad05085025c9da70b0baf3f1086c14a14f1ac7a74b9be1d7d061"
+    },
+    {
+      "path": "/tmp/ulist-package-missing-red.log",
+      "sha256": "354eb4c3a2de9cf3d3ec7bf7d25b54b2a05716e8bf739dae89eb7a75c31d6558"
+    },
+    {
+      "path": "/tmp/ulist-source-relations-mutation.log",
+      "sha256": "11bb46cef1b66d83a2ee450601bc10e913969ad72039d09baa41c174a804c59b"
+    }
+  ],
+  "files": [
+    {
+      "path": "ImportExcel/Kernal/Error/ErrorResult.cs",
+      "sha256": "ac54cac4da8e03fb3c707a7fb890979dde35a708e2b1138388b2cf4ed2c53c21"
+    },
+    {
+      "path": "ImportExcel/Kernal/Seed/ValueObject.cs",
+      "sha256": "da7afd5f5cdd406bec7ad93808bc3b288be053b35e67aad41998c4283768c68d"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/AcademicYear.cs",
+      "sha256": "0b7f4089963582e88f5690e54b95f532724f372991239d3511690ab737496264"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/BuildType.cs",
+      "sha256": "8931b27a3d3a56fdff9dbe50f06f740f9f5ebf28329ac1fa666e1e61474e0a2a"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/ContractRank.cs",
+      "sha256": "3c910247068d3f2e606a26b33d763626a52ca571fa8df434e6451205f38f1a27"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/EmploymentType.cs",
+      "sha256": "47e8c3b20ba8b3e9ea77be94bfd1c45edceb591d44f9883c199af4d353200a2c"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/ErrorRow.cs",
+      "sha256": "de81f76aadd9e82d9123a61de9dc4670999e970e3cbb677236331a19b39b48c9"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/Gender.cs",
+      "sha256": "56c7f1c260034760436c02be3868b3c01c4a79e354e1418b300aed7e6ad2d64a"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/StatId.cs",
+      "sha256": "406baeb929f82d3b5556c4c4f41f99244cbefd557b6ac7b7367c18819b5bcf54"
+    },
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/YesOrNo.cs",
+      "sha256": "b38ceed7f7fb0fb681607c94ed7fda617c3e1d569ed49a92821e72dcc5332db6"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+      "sha256": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/AppService/UlistAppService.cs",
+      "sha256": "c220d4fee5a33ef8166068f4d9dc58d0c94084a19fcd8dd2e15d9da8835b2ea3"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Address.cs",
+      "sha256": "3afc6e55e41ea7133b361524d63bab158733efae557ca001c9a8e04dd1cd5722"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Agent.cs",
+      "sha256": "7b87373a1ce16c177846b60309e175dc84e92325dd9d4328d242846bf5a10a75"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/AreaType.cs",
+      "sha256": "e39d0f59b2a5659559b7a3436e2db62d0763b44244bb7bb7596a8982d5bfd0f0"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Contact.cs",
+      "sha256": "2a538280df1d8a9f7bc9956c8436367e101353b3d1a461e008dc0dacd06ea684"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Entities/Location.cs",
+      "sha256": "1fe4ed756fd2fe6969a61546522fa56b52709883aa301d3c7a9fd8a9ad84d8ad"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Entities/Organization.cs",
+      "sha256": "54f078195fab078d762e340128eda4cd6b5230e5acc817d8c7cf6d3de646113a"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Entities/Teacher.cs",
+      "sha256": "297bf508af23b7908d22fc9ad7b07aab0a6a60c1653f849d3c4f84d5223fe5e4"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Expertise.cs",
+      "sha256": "368759641d389fe996def2209ae9f75313ac30840a6edcc1d6c4db75c47bd057"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/HighestEducation.cs",
+      "sha256": "5340c0b1c5bf5b9a41676983ee66487e882de041b2b44bfb1db6212690dec866"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/History.cs",
+      "sha256": "f57018a45337e8f0e6e18d8153c6bdbe4f53760126621ccf5bff1411507e41e9"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/MileStone.cs",
+      "sha256": "53dce49aae776d4ccc85b410a6a6fb2b55ff070d3c2dc5eebd83da7136b23258"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/PersonalInformation.cs",
+      "sha256": "7fbf3c4308bc33040f1b680308866b1c96e2881c285b3ba56cf05c6fdb92eeec"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/SchoolSystem.cs",
+      "sha256": "93a2df7619dcb7b56defaddbe89447c9fb45804364680d24babe9fd6e00e3039"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Telecom.cs",
+      "sha256": "1df0598981a301a92b102aa652409af41750f988b4263267a8d2b9216c71d605"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/UnitType.cs",
+      "sha256": "8771771107aa9b21bbd94d4d5634fd0e03d0df442e1f3cb5025d820048a45ff1"
+    },
+    {
+      "path": "ImportExcel/Univerty.cs",
+      "sha256": "08e43331b40b707e2fa42054c8410c416cf4db5ec4874bf03f0efa76a793c0ef"
+    },
+    {
+      "path": "core/design/ulist-cli-migration/contracts/standard-workbook.v1.json",
+      "sha256": "36ed529643ec5835923318a5a1797fc94f05dafec27e233dd0c1ba8a03078351"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportPackage.cs",
+      "sha256": "b583367614792239a8be317f7acecedd294bd171145efa99bf71b8e5d64ee8f5"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportSourceRelations.cs",
+      "sha256": "a75b84e622a46efc6179ddf388955104cfa0a5a44cc20c65039a7d5badc70850"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj",
+      "sha256": "09dad68be5a527b1cbdc78bb038caa1c6e2a9bb136e0b548c15e43b6048c94b6"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/PackageIntegrity.cs",
+      "sha256": "c99fc4cfbe3dfd669e48238f023cb7f1ed521d5380a56ef3446bc4670e8643c8"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/StandardImportPackageReader.cs",
+      "sha256": "fd725bf58067c9e239656acba6d3480b42a7fcfda9464eeb1d06a4c4e84b8b28"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/StandardWorkbookContract.cs",
+      "sha256": "92a0eb1ebb2154b5f3697e1b1542a2ad552d326b998901da5b1cbaa544bd380b"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/StandardWorkbookDataReader.cs",
+      "sha256": "2c815670510cca0988c02d68293560cd73f1aa3780ae4788d94b2ac0aced2ef3"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/IPWeb.Ulist.LegacyOracle.csproj",
+      "sha256": "7f74b6bc1e43db0928d801849fa33b83d8ec10a5f8845f7ae304f92e7acbc170"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.PackageReplay/IPWeb.Ulist.PackageReplay.csproj",
+      "sha256": "eaeecd7301b7343342c10eda9f25ee3f0a672b251c18221f24020a10a44cf2e8"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.PackageReplay/LegacyRelationOracle.cs",
+      "sha256": "c75f579f58651579c375d485201f54b404433ead532b5fd91c50e3f603a764c9"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.PackageReplay/Program.cs",
+      "sha256": "c0ed4746d37e08a4d4679abe4f86d8b25d9afeb9d4182cd4dafb9933c74ccca9"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.PackageReplay/packages.lock.json",
+      "sha256": "7dbf432af8b61cfae1772d6d772aef49abb8fa1601cc86f5337248b48a93ae9a"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/standard-package/manifest.json",
+      "sha256": "0f5106628fee884cdc8bbef8cf62722fcca63d40ca96b21706c48584109785b8"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/standard-package/normalization-errors.xlsx",
+      "sha256": "b3c4e49207620b0a83424d3eb112260cc4a7b362b4eccc887fbab48bf10f830a"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/standard-package/normalization-result.json",
+      "sha256": "180f631bab3d7a303df0d454ba979c1d44981144c011b85de71780a33fbe8181"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/standard-package/provenance.jsonl",
+      "sha256": "7cc031997bd80a761defdef19c0aa1adfe81c6cc25b4478b3c1620b4bccb3ef9"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/standard-package/standard.xlsx",
+      "sha256": "3efb05a24d8c73d84b584a6d0e95c88ffeb1907bee41ae4d0c637f6ce7e7dedc"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj",
+      "sha256": "26b8011d4a0a4dfcfd3c8184b693dcdcaf94298bb5893494c3b57986a98692d1"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportSourceRelationTests.cs",
+      "sha256": "5f66475153d1433f596f8bfbbaf5912fe1437cf4ca34c9dcbfa940b27eaeb0ff"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/StandardImportPackageTests.cs",
+      "sha256": "f79f170bc04f54932a71f2ca8cc8ea923eca8a4349cd1c3dfbf7dced4f5ddd9f"
+    },
+    {
+      "path": "tools/ulist-normalize/tests/build_cli_package_fixture.py",
+      "sha256": "d6ebb92ad9319f6eb1006a67114374681b59d2140fb5584296c84a565d20314c"
+    }
+  ]
+}

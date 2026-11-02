@@ -39,9 +39,18 @@
 - 真實numeric(18,0)批次寫入1.25→1、1.50→2、-1.50→-2；教師450字／查詢250字可完整保存，超長明確拒絕。未將格式文件的小數規格覆蓋現行DB；後續匯入結果須揭露儲存精度變化。
 - [本批證據](evidence/implementation-schema-key-allocation.json)及[容器重現步驟](../../../docker/ulist-import-mssql/README.md)。只完成schema與配號底層，未完成字典、ledger、全表匯入或其餘命令，整體目標仍active。
 
+## I5：全表package接收與來源關聯回放
+
+- 前一commit為`4dda66c2f`。完成.NET串流12表reader、內嵌既有契約、manifest／四產物hash、來源座標及disposition守恆、跨語言semantic hash與fingerprint核對；不把十進位缺值`-`轉0。
+- 建立來源隔離的學校、衍生學院、學系、學制及三路教師關聯。原先暫以重複父ID為拒絕，對照原碼與legacy實跑後撤回：父物件依首筆建立、每筆來源仍保留參照；不將此去重套用到教師。兩個有效RED→GREEN固定此行為。
+- 29項新測試含20項package及9項關聯；暫時注入教師ID去重後3項測試失敗，還原後全部通過。缺產物分類另有有效RED→GREEN。最終208項一般測試、Release build／publish通過。
+- 全量讀107,074來源紀錄、107,032標準列、2,441,092格，與Python hash／fingerprint一致；3筆前處理拒絕仍在Origins。以未修改的legacy模型關聯方法核對每筆父參照：706學院，106,310列關聯成立、722列缺父資料，5筆重用父參照；58筆舊教師ID去重拒絕為使用者已確認例外。
+- [本批證據](evidence/implementation-package-relations.json)及[重現命令](../../../src/ulist-cli/README.md)。新增LegacyOracle引用只存在測試，未將legacy編進產品；原始資料沒有加入Git。本批沒有DB操作，不重跑未變更的SQL容器測試。
+- 這是輸入與關聯接線，不是完整import驗收。欄位型別／品質規則、字典、WRONG映射、ledger、結果Excel及單一交易仍待串接。
+
 ## 下一個完整功能邊界
 
-1. WI03／WI04：schema與配號底層已完成；繼續字典、批次ledger、標準Excel全表reader、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
+1. WI03／WI04：schema、配號、全表reader及來源關聯已完成；繼續字典、typed欄位與業務規則、批次ledger、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
 2. 處理3筆來源表示錯誤，並將元培已核定跳過範圍納入最終結果守恆；保留在結果集，不虛構有效資料或漏列。
 3. WI05：全量、重送／替換、故障回滾、報告恢復，關閉相依QA發現。
 4. WI06～WI08：差異、查詢資料、書冊逐一接線，保持四命令獨立。

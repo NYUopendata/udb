@@ -4,7 +4,7 @@
 
 ## 固定輸出契約
 
-唯一欄位權威是 [contracts/standard-workbook.v1.json](contracts/standard-workbook.v1.json)，可讀清單為 [standard-columns.md](standard-columns.md)。這是本輪候選設計，尚未實作 converter。
+唯一欄位權威是 [contracts/standard-workbook.v1.json](contracts/standard-workbook.v1.json)，可讀清單為 [standard-columns.md](standard-columns.md)。Python converter及.NET全表package reader已實作；契約JSON保留原版本與hash，狀態以[實作進度](implementation-progress.md)為準。
 
 - 輸出 `standard.xlsx`，12 張固定名稱工作表；第 1 列只有一行標題，第 2 列起全部是資料。
 - 不放標題說明列、合併表頭、小計列、隱藏資料列、公式、額外 metadata sheet。說明與 provenance 放 sidecar，不影響單列表頭。
@@ -101,3 +101,11 @@
 重跑的語意資料 checksum 應相同；xlsx ZIP 時間戳可能不同，檔案 SHA 與語意 checksum 各自記錄。所有來源檔處理前後 SHA 相同。結果／錯誤 Excel 一律明確文字儲存外部字串，避免以 `= + - @` 開頭的值被當公式；不能在原始資料加前綴而改變業務值。
 
 手工修改標準 Excel 後原 manifest hash 失效；應修正來源或建立明示修訂版與新 provenance，不可讓 CLI 忽略 hash 漂移。
+
+## I5已實作的接收與關聯邊界
+
+CLI底層接收器串流讀12表並核對manifest與四項產物hash，重算相同token格式的語意hash／fingerprint。每個來源座標重算SourceRowId、核對標準列與provenance、每表disposition守恆及空表宣告；清洗拒絕列同樣保留。原始檔路徑只作追溯，不要求CLI重新開啟原始高教／技專檔案。這些hash提供產物一致性，不是來源身分簽章。
+
+UlistAppService.AddUniversity、Organization.AddCollege及College.AddDepartment會以識別碼保留第一個父物件。新關聯服務保留此行為；後續重複父列仍有來源記錄，明示連到既有父參照，不把它們無聲刪掉，也不自行新增整組拒絕條件。不同provider分開。教師各列獨立是使用者已確認例外，不能沿用Organization／College／Department內的教師ID去重。
+
+完整來源的107,032標準列已核對legacy父參照；58筆教師去重差異有明示例外，5筆重用學系父參照。722筆父資料缺漏尚須在完整import中產WRONG／結果，3筆前處理拒絕也必須納入總結果。I5沒有宣稱已完成欄位／業務驗證或資料庫匯入。

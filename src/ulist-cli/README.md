@@ -28,7 +28,7 @@ IP_Conn設定格式與slnOpenInfo/Web.config相同；本命令只SELECT，先取
 
 ## 等價證據與限制
 
-UnitTests中的LegacyOracle直接連結repository既有的13份純legacy原始碼，在.NET 10執行。IValidate僅補同簽名介面，使測試不必載入UI／DB相關ReportRow；沒有替換欄位的轉換或判斷。此oracle只用於測試，不會隨CLI發佈。
+UnitTests中的LegacyOracle直接連結repository既有的26份純legacy原始碼，在.NET 10執行，包含原13份欄位類別及I5新增的學校／院系／教師關聯模型。IValidate僅補同簽名介面，使測試不必載入UI／DB相關ReportRow；沒有替換欄位的轉換或判斷。此oracle只用於測試，不會隨CLI發佈。
 
 字面expected與新舊實跑涵蓋Shared代碼／格式、姓名、電話與專長可讀性。年限及院系主管規則依FrmRptQueryImport分支作靜態查核及獨立手寫expected，未執行舊WinForms。舊NULL例外改回可定位解析失敗，不能視為合法資料；35中文字當量、六碼郵遞區號、代理姓名依使用者明確調整，另有案例，不宣稱舊碼相同。
 
@@ -38,6 +38,23 @@ I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表�
 
 ## 本批測試證據
 
-179個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0，驗證235列只查QueryService一次。真實SQL與Excel讀取在獨立容器驗證，包含最新公開期、明示舊年度、唯讀權限、每校一Y及原始235筆校區逐值對帳。完整import交易、教師差異、查詢投影及書冊不在這批已完成範圍。
+208個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0；其中29個涵蓋全表package與關聯。既有測試驗證235列只查QueryService一次；I3／I4真實SQL在獨立容器驗證，完整import交易、教師差異、查詢投影及書冊仍未完成。
 
 本次元培校區資料依使用者決定跳過自動補值：在比較命令增加`--skip-campus-schools TVEDB:5009`。只影響指定來源／校庫學校碼的校區補值；原列仍輸出SkippedDataIssue與原因。沒有未處理錯誤時回ComparedWithSkips／exit0，不能把Skipped列計為已填值或已通過每校唯一Y。
+
+## 全表輸入及關聯回放
+
+`StandardImportPackageReader`串流讀12表，核對內嵌契約、表頭／欄序、四項產物hash、每列scope、來源座標、列數守恆、語意hash及content fingerprint。前導零及29位十進位文字保留；`-`仍是缺值標記，不能當合法數字。重複來源識別碼、公式、缺表、合併儲存格、缺產物及對帳不符明確失敗。清洗拒絕列保留在Origins，不會因未出現在標準Excel而消失。
+
+`ImportSourceRelationService`先依來源隔離學校，再從學系建立學院及父參照。學校／學系重複父識別碼依原碼保留第一個父物件，全部來源列仍留在Rows並標記ReusesExistingParent；每筆教師列獨立，不套用此合併。行政人員依舊版掛學校，不新增行政單位存在的必要條件。關聯成功不等於欄位／業務驗證已通過。
+
+下列是測試用回放器，不是額外產品命令；不接DB。於`src/ulist-cli`執行：
+
+```sh
+dotnet restore tests/IPWeb.Ulist.PackageReplay/IPWeb.Ulist.PackageReplay.csproj --locked-mode
+dotnet run --project tests/IPWeb.Ulist.PackageReplay/IPWeb.Ulist.PackageReplay.csproj --no-restore -c Release -- /private/normalized-package /private/new-replay-report.json
+```
+
+I5實測107,074來源紀錄、107,032標準列、2,441,092格；與Python語意hash及fingerprint一致。以未修改的legacy關聯方法核對全部父參照，706個學院、5筆重用父參照；722筆父資料缺漏保留原因。58筆教師不再因舊ID去重被拒屬使用者明示例外。沒有執行WinForms、完整欄位／業務規則或DB寫入。
+
+單元測試fixture全為合成資料，經真實Python normalizer產生；可用`tools/ulist-normalize/tests/build_cli_package_fixture.py --output <new-directory>`重建，不能放入正式來源或教師個資。CLI完整import仍待接線，不將此回放器的成功當作匯入成功。

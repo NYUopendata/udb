@@ -2,15 +2,19 @@
 
 ## 當前邊界
 
-整體目標active。I1～I4已完成：獨立.NET10、primitive／純規則、Python兩來源標準化與NULL清洗、CLI唯讀公函發送地比對、26表schema與交易配號底層。最新證據見[實作進度](implementation-progress.md)及[I4摘要](evidence/implementation-schema-key-allocation.json)。完整import寫入／錯誤Excel與另外三命令尚未完成，不可標整體完成。前一commit為`3b7202f0f`，本批SHA由git log取得。
+整體目標active。I1～I5已完成：獨立.NET10、primitive／純規則、Python兩來源標準化、CLI校區比對、26表schema／配號、全表package接收及來源關聯。最新證據見[實作進度](implementation-progress.md)及[I5摘要](evidence/implementation-package-relations.json)。完整import寫入／錯誤Excel與另外三命令尚未完成，不可標整體完成。前一commit為`4dda66c2f`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，20項Python測試；.NET179項測試使用xUnit＋NSubstitute。校區容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，20項Python測試；.NET208項測試使用xUnit＋NSubstitute。校區容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
-I4已取得26表415欄實體metadata、重建容器並回讀驗證。11項容器xUnit涵蓋配號並行／回滾／容量及精度／專長長度；不含完整import交易。numeric(18,0)實際SqlBulkCopy為1.25→1、1.50→2、-1.50→-2，後續結果必須保留原值及精度變化。SYS_SEQ配號保留Int32／12碼hex，需同連線外部交易；不是SQL SEQUENCE，沒有正式配號值快照。最新私有證據為`schema-write-final.json`及同名前綴TRX目錄；正常solution仍179個無DB測試，另11個容器測試不可相互替代。
+I4已取得26表415欄實體metadata、重建容器並回讀驗證。11項容器xUnit涵蓋配號並行／回滾／容量及精度／專長長度；不含完整import交易。numeric(18,0)實際SqlBulkCopy為1.25→1、1.50→2、-1.50→-2，後續結果必須保留原值及精度變化。SYS_SEQ配號保留Int32／12碼hex，需同連線外部交易；不是SQL SEQUENCE，沒有正式配號值快照。私有證據為`schema-write-final.json`及同名前綴TRX目錄；此11個容器測試未在I5重跑，不能當本輪新DB驗收。
+
+I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-relations.json`。107,074來源紀錄、107,032標準列、2,441,092格hash及fingerprint一致，所有父參照與未修改的legacy關聯方法一致。706學院、106,310列關聯成立，722列父資料缺漏（系440、院281、校1）。5筆重用學系父參照；58筆舊教師ID去重拒絕為使用者已取消的行為，全部獨立保留。沒有跑完整欄位／業務規則、WRONG寫入或DB；722不是最終匯入拒絕總數。
+
+新增來源接收及關聯服務已可直接作後續import輸入，不重建另一套reader。StandardImportPackageReader已核對4產物hash、scope、source coordinates、disposition守恆與semantic／batch hash，保留前處理拒絕Origins。測試用LegacyOracle擴為26份純類別；PackageReplay只在tests、不屬第五個產品命令。
 
 ## P6 QA審查結果
 
@@ -25,12 +29,20 @@ I4已取得26表415欄實體metadata、重建容器並回讀驗證。11項容器
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
-2. WI00／WI02的Python與追溯已完成，不重建。I4已補齊19目標表及7參照表schema／配號；繼續字典快照、批次ledger、全表reader／Application匯入流程與容器單一交易；將已完成公函QueryService結果接入候選資料，不能逐列存取DB。
+2. WI00／WI02的Python與追溯已完成，不重建。I4／I5已補齊schema／配號／全表reader／來源關聯；下一批直接接typed欄位、逐路業務規則、字典快照、WRONG／issue映射、批次ledger、結果Excel及容器單一交易。將已完成公函QueryService結果接入候選資料，不能逐列存取DB。
 3. Python標準化、Docker schema及兩來源各一校的WI04端到端完成後，再作WI05全量；先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
 6. 不分系0年限保留匯入issue；對外錯誤查詢另按Additional／系名／Comment篩選。不能改寫為匯入一律允許0。
 7. 每批更新worklog／handoff、selective stage與atomic coding commit，不使用plan skill。
+
+### I5續作需保留的原碼細節
+
+- `UlistAppService.AddUniversity`及`College.AddDepartment`對重複父ID保留首筆；來源Rows仍全部留存，ReusesExistingParent明示後續列所指的代表列。不能把規劃中的泛稱「身份歧義」擴大成與原碼相反的整組拒絕。
+- `FrmRptQueryImport.AddTeacherRow`會依JobTitle將Type改成President／V_President，後面主管檢查使用改過的Type；不要在遷移時無意修正這個順序。
+- 原Form的學院教師品質檢查寫在`if Type==Manager`內的`if Type==Teacher`，實際不會進入；學院主管姓名錯誤會重複產兩筆。共用primitive的quality不能不分角色全部轉成SBR_IMPORT_ERROR。
+- 目前Application關聯只判父參照；typed欄位拒絕可先傳入rejectedBeforeRelations，使子列不能借用已拒絕的父列。行政教師只掛學校，原碼不要求行政單位先存在。
+- 全量三筆前處理拒絕及元培四筆核定補值跳過都要進最後結果；不能用是否出現在正常候選表推算來源總筆數。
 
 ## 可重現的本輪檢查
 
@@ -54,7 +66,7 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 ## 保留與限制
 
 - 實作已獲使用者「完成」指示；可修改規劃所列新CLI、Python、隔離Docker及必要獨立建置／測試。本批含上述範圍，未推送。正式DB僅可唯讀取schema與基準；功能驗收全部用容器。
-- 保留既有`stash@{0}`、其他未追蹤測試、三份規格及`external/import/`。
+- 保留既有`stash@{0}`、其他未追蹤測試、三份規格、`external/import/`及本輪外部出現的`scripts/expertise*`；後者不是本批檔案，不stage或修改。
 - 下載原檔與連結在[format-reference.md](format-reference.md)，hash在`evidence/format-definition.json`；網路來源不修改。
 - `/home/cys/external/plan-work`唯讀；不將教師資料列或憑證加入Git。
 - 來源collector需要openpyxl／xlrd；盤點使用的xlrd在`/tmp/ulist-planning-python`。正式converter用明確profile，不沿用header heuristic。
