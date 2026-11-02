@@ -2,14 +2,14 @@
 
 ## 當前邊界
 
-P1 調查完成，P2 設計尚未完成；產品程式、DDL、Docker 回放尚未實作或驗收。從 [index.md](index.md) 開始。
+P1 調查與P2設計完成，P3驗收及執行計畫尚待完成；產品程式、DDL、Docker 回放尚未實作或驗收。P1 commit為`4bd52f98f`。從 [index.md](index.md) 開始。
 
 ## 下一步
 
-1. 固定一列中文標準欄名、工作表名稱、來源 mapping、可追溯 sidecar。
-2. 規劃獨立 `src/ulist-cli/` solution 與 Python 轉換器；不依賴資訊公開 CLI。
-3. 定義四命令邊界與具名規則；將舊版可疑行為列成決策，不照抄。
-4. 規劃隔離 SQL Server、完整來源回放及逐值驗證，最後完成執行計畫。
+1. 補齊四命令BDD及標準Excel逐格驗證矩陣。
+2. 規劃獨立oracle、Docker故障／回滾／重跑與書冊視覺驗收。
+3. 將規則疑義、字典、schema精度／長度與出版View缺口列入明確工作項目。
+4. 完成文件一致性檢查、更新最終handoff並原子提交。
 
 ## 保留與限制
 

@@ -1,0 +1,62 @@
+{
+  "scope": "availability and package structure only; not semantic or visual acceptance",
+  "files": [
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/一覽表/高教/第二次/2025.12.01_114學年度大專校院一覽表.xls",
+      "sha256": "8dc97c4be1486e949f7877b8aa50dabb6a3f725b43ce46ce8146c9828feb6c47",
+      "bytes": 23069184,
+      "role": "historical_reference_not_approved_oracle"
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/一覽表/高教/第一次/113.11.04-(113.10期)-113學年度大專校院一覽表.xls",
+      "sha256": "d9ea059e138b2e5fbda89209ee7c50d9559dcea7169bfdc1d9614719d5de1d28",
+      "bytes": 23140352,
+      "role": "historical_reference_not_approved_oracle"
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/一覽表/高教/第一次/113年第一次高教.xls",
+      "sha256": "73cc4341a8f745d15a536956dcb29232b7ff9f4368b34d75aaeea2f2344f86ed",
+      "bytes": 24270336,
+      "role": "historical_reference_not_approved_oracle"
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11310/一覽表/高教/第二次/113.12.02-(113.10期)-113學年度大專校院一覽表.xls",
+      "sha256": "9b50cde41b1a1a87d93589c4f867bc418d599087ea3232a05d4fb56424e70c5c",
+      "bytes": 23133696,
+      "role": "historical_reference_not_approved_oracle"
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/一覽表/紙本/1-10.docx",
+      "sha256": "7c07788b779a2f6b4cfcf2525e25d4f20063812c489997be6a6495722dfdb9b6",
+      "bytes": 93405,
+      "role": "historical_reference_not_approved_oracle",
+      "structure": {
+        "tables": 133,
+        "sections": 10,
+        "paragraphs": 10623
+      }
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/一覽表/紙本/11-20.docx",
+      "sha256": "5586ab60cfe02203b86de67226c4a268016aa0e57db3449bf6e1db04ebff346b",
+      "bytes": 56901,
+      "role": "historical_reference_not_approved_oracle",
+      "structure": {
+        "tables": 85,
+        "sections": 10,
+        "paragraphs": 5488
+      }
+    },
+    {
+      "path": "/home/cys/external/plan-work/匯入資料/11410/一覽表/紙本/141-149.docx",
+      "sha256": "baf23bb9dcfc69277fb1488b65ab30a701786deb9cbd22c78d300f86c4118281",
+      "bytes": 27555,
+      "role": "historical_reference_not_approved_oracle",
+      "structure": {
+        "tables": 23,
+        "sections": 9,
+        "paragraphs": 1425
+      }
+    }
+  ]
+}

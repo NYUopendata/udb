@@ -19,10 +19,16 @@
 | 文件 | 用途 |
 |---|---|
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
+| [source-standard.md](source-standard.md) | 兩來源轉換規則、單列表頭與來源對帳 |
+| [standard-columns.md](standard-columns.md) | 12 張標準工作表完整欄名順序 |
+| [schema-and-database.md](schema-and-database.md) | 19 表schema差異、關聯與Docker建置設計 |
+| [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
+| [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [evidence/source-workbooks.json](evidence/source-workbooks.json) | 原始檔及舊整理檔雜湊、工作表、表頭與尺寸 |
 | [evidence/legacy-header-map.json](evidence/legacy-header-map.json) | 舊程式實際讀取的欄名 |
 | [evidence/datatable-schema.json](evidence/datatable-schema.json) | 19 個 DataTable 與 EDMX 儲存模型逐欄資料 |
 | [evidence/sql-reference-inventory.json](evidence/sql-reference-inventory.json) | 32 份外部 SQL 的來源與靜態參照，未執行 |
+| [evidence/reference-artifacts.json](evidence/reference-artifacts.json) | 歷史來源、第二次高教來源與書冊參考的可用性 |
 | [worklog.md](worklog.md) | 各次完成邊界與驗證紀錄 |
 | [handoff.md](handoff.md) | 當前進度、下一步與未解事項 |
 
