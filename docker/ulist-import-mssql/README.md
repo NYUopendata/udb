@@ -17,3 +17,29 @@ python3 docker/ulist-import-mssql/test-campus-query.py --report /private/campus-
 若要回放原始標準化結果，增加`--baseline-snapshot /private/latest-campus-baseline.json --standard-workbook /private/standard.xlsx`。snapshot是校區唯讀匯出，包含ReadCampusBaseline.sql欄名的rows陣列。資料只複製到新容器；查詢未使用的必要欄位以明示測試值初始化，因此此驗收不能延伸成所有legacy欄位等價。腳本逐筆獨立算預期值，另產生受限權限的comparison.json；不要將原始校區或教師資料加入Git。
 
 重現本次核定跳過時，增加`--skip-campus-schools TVEDB:5009`；驗證器會逐列核對Skipped狀態與原值，跳過校不計入唯一Y已通過校數。
+
+## 完整目標表與配號驗收
+
+[full-schema-source.json](full-schema-source.json)為正式庫唯讀metadata，包含19張目標表及7張參照表、415欄、20個IDENTITY；[01-legacy-schema.sql](01-legacy-schema.sql)由此產生。保留順序、型別、長度、nullable、collation、identity、default及PK／unique／索引欄位。本次26表沒有CHECK、FK或trigger；若日後出現這些額外行為，產生器會拒絕略過，要求先補相容處理。正式庫教師表有歷史刪欄留下的column_id缺號，容器不仿造內部編號，仍逐一比對有序欄名及其餘已擷取屬性。不複製實體filegroup、統計資料、壓縮及伺服器設定。
+
+唯讀collector與離線DDL產生器分離，collector只含固定SELECT，不執行產生的SQL；所有命令拒絕覆寫已有輸出：
+
+```sh
+python3 docker/ulist-import-mssql/schema_metadata.py --config /private/Web.config --output /private/new-schema.json
+python3 docker/ulist-import-mssql/generate_schema.py --metadata /private/new-schema.json --output /private/new-schema.sql
+```
+
+容器整合測試是獨立xUnit專案，沒有正式連線設定參數；只有下列runner會建立臨時連線檔並傳給測試。須在`src/ulist-cli`執行locked restore，再回repository根目錄啟動：
+
+```sh
+cd src/ulist-cli
+dotnet restore tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj --locked-mode
+cd ../..
+python3 docker/ulist-import-mssql/test-full-schema.py --output /private/new-schema-verification.json
+```
+
+runner建立全新loopback容器、固定測試DB及用途標記，重建26表後從catalog逐欄回讀比對；測試程式再次檢查loopback、測試DB名與用途標記，缺設定直接失敗。11項xUnit涵蓋：12碼十六進位配號、8個並行交易共800鍵不重複、配號與業務列共同rollback、Int32容量、空批／負數／缺SEQ_RPT、跨連線交易拒絕，以及實際SqlBulkCopy小數儲存與教師450／查詢250字上限。
+
+舊版IPEntities.GetsysKey是SYS_SEQ.NOW_VALUE的Int32計數，不是SQL SEQUENCE；新SqlReportKeyAllocator以UPDLOCK／HOLDLOCK參與呼叫端交易，不自行commit，不代填缺少的SEQ_RPT。其格式與容量依原碼，START_VAL／MAX_VAL／ID_LEN也不自行解讀成新規則。驗收計數由合成fixture起算，沒有讀取或使用正式配號值。
+
+numeric(18,0)實測SqlBulkCopy把1.25→1、1.50→2、-1.50→-2。這是相容行為證據，完整匯入尚須將原值與實際儲存值差異列入結果，不能無聲捨入。書冊View只封存在metadata、未部署或驗收；字典種子、批次ledger、全表匯入及其他三命令仍待完成。

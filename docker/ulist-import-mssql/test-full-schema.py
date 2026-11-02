@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Build a fresh loopback-only SQL container and execute schema/write tests."""
+import argparse
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import tempfile
+import time
+
+import pymssql
+from schema_metadata import collect
+from generate_schema import generate
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+
+def docker(*args):
+    return subprocess.check_output(['docker', *args], text=True).strip()
+
+
+def logical_tables(snapshot):
+    tables = copy.deepcopy(snapshot['tables'])
+    for table in tables.values():
+        for column in table['columns']:
+            # Dropped historical columns leave internal catalog ID gaps. Keep
+            # ordered names/types/nullability, not physical IDs, as the contract.
+            del column['column_id']
+    return tables
+
+
+def run(output):
+    if output.exists():
+        raise ValueError('OutputAlreadyExists')
+    snapshot = json.loads((HERE/'full-schema-source.json').read_text())
+    ddl = (HERE/'01-legacy-schema.sql').read_text()
+    assert ddl == generate(snapshot), 'CommittedDDLNotReproducible'
+    name = 'ulist-schema-acceptance-' + secrets.token_hex(4)
+    password = 'UlistA9!' + secrets.token_hex(24)
+    image = docker('image', 'inspect', 'mcr.microsoft.com/mssql/server:2022-latest', '--format', '{{.Id}}')
+    with tempfile.TemporaryDirectory(prefix='ulist-schema-') as folder:
+        private = Path(folder)
+        env = private/'container.env'
+        env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD=' + password + '\nMSSQL_PID=Developer\n')
+        env.chmod(0o600)
+        docker('run', '--detach', '--rm', '--name', name, '--label', 'udb-purpose=ulist-schema-acceptance',
+               '--publish', '127.0.0.1::1433', '--env-file', str(env), image)
+        try:
+            info = json.loads(docker('inspect', name))[0]
+            assert info['Config']['Labels']['udb-purpose'] == 'ulist-schema-acceptance'
+            assert not info['Mounts'], 'FreshContainerWithoutSharedVolumeRequired'
+            mapping = info['NetworkSettings']['Ports']['1433/tcp'][0]
+            assert mapping['HostIp'] == '127.0.0.1'
+            port = int(mapping['HostPort'])
+            connection = None
+            for _ in range(60):
+                try:
+                    connection = pymssql.connect('127.0.0.1', 'sa', password, port=port,
+                        encryption='require', login_timeout=2, timeout=30, autocommit=True)
+                    break
+                except pymssql.Error:
+                    time.sleep(1)
+            if connection is None:
+                raise RuntimeError('ContainerStartTimeout')
+            with connection:
+                with connection.cursor() as cursor:
+                    # Fixed test database name, never accepted from config or user input.
+                    cursor.execute('CREATE DATABASE UlistSchemaAcceptance COLLATE Chinese_Taiwan_Stroke_CI_AS')
+                    cursor.execute('USE UlistSchemaAcceptance')
+                    cursor.execute("EXEC sys.sp_addextendedproperty @name=N'UlistAcceptancePurpose', @value=N'schema-write'")
+                    cursor.execute(ddl)
+                actual = collect(connection)
+                expected_tables, actual_tables = logical_tables(snapshot), logical_tables(actual)
+                if actual_tables != expected_tables:
+                    differences = {name: {kind: {'expected': expected_tables[name][kind], 'actual': values}
+                                          for kind, values in table.items() if values != expected_tables[name][kind]}
+                                   for name, table in actual_tables.items() if table != expected_tables[name]}
+                    output.with_suffix('.difference.json').write_text(json.dumps(differences, indent=2))
+                    raise AssertionError('CatalogRoundTripMismatch')
+                assert actual['database']['collation_name'] == snapshot['database']['collation_name']
+            config = private/'connection.txt'
+            config.write_text(f'Server=127.0.0.1,{port};Database=UlistSchemaAcceptance;User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True')
+            config.chmod(0o600)
+            process_env = dict(os.environ, ULIST_CONTAINER_CONNECTION_FILE=str(config))
+            project = 'tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj'
+            result_dir = output.parent/(output.stem + '-trx')
+            result_dir.mkdir(mode=0o700, exist_ok=False)
+            tests = subprocess.run(['dotnet', 'test', project, '--no-restore', '-c', 'Release',
+                                    '--logger', 'trx;LogFileName=container.trx', '--results-directory', str(result_dir)],
+                                   cwd=ROOT/'src/ulist-cli', env=process_env, capture_output=True, text=True)
+            # SQL test assertions only use synthetic data. Never print connection config.
+            print(tests.stdout)
+            print(tests.stderr)
+            report = dict(status='Passed' if tests.returncode == 0 else 'Failed', schema_round_trip=True,
+                          internal_column_id_gaps_excluded=True,
+                          target_tables=len(snapshot['target_tables']), reference_tables=len(snapshot['reference_tables']),
+                          columns=sum(len(t['columns']) for t in snapshot['tables'].values()),
+                          metadata_sha256=hashlib.sha256((HERE/'full-schema-source.json').read_bytes()).hexdigest(),
+                          ddl_sha256=hashlib.sha256(ddl.encode()).hexdigest(), image_id=image,
+                          database_acceptance_target='isolated_container_only', dotnet_test_exit_code=tests.returncode,
+                          complete_import_tested=False)
+            with output.open('x') as stream:
+                json.dump(report, stream, indent=2); stream.write('\n')
+            if tests.returncode:
+                raise RuntimeError('ContainerIntegrationTestsFailed')
+            return report
+        finally:
+            docker('rm', '--force', name)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(run(args.output.resolve())))

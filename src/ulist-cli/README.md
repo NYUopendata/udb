@@ -32,7 +32,9 @@ UnitTests中的LegacyOracle直接連結repository既有的13份純legacy原始�
 
 字面expected與新舊實跑涵蓋Shared代碼／格式、姓名、電話與專長可讀性。年限及院系主管規則依FrmRptQueryImport分支作靜態查核及獨立手寫expected，未執行舊WinForms。舊NULL例外改回可定位解析失敗，不能視為合法資料；35中文字當量、六碼郵遞區號、代理姓名依使用者明確調整，另有案例，不宣稱舊碼相同。
 
-尚未驗證.NET Framework與.NET 10的所有正規表示式／MailAddress／URI差異、SQL collation、全量來源、資料庫交易、四命令端到端或書冊渲染；目前測試不能代替這些驗收。
+尚未驗證.NET Framework與.NET 10的所有正規表示式／MailAddress／URI差異、SQL collation的完整文字比較、全量匯入、完整批次交易、四命令端到端或書冊渲染；目前測試不能代替這些驗收。
+
+I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表＋7參照表，驗證12碼十六進位、並行配號、與業務列共同回滾、容量及小數／文字儲存邊界。這不是完整import交易驗收；字典、批次ledger及寫入協調尚未接線。整合測試不放進一般無DB的solution驗證，使用[容器runner](../../docker/ulist-import-mssql/README.md)執行；缺容器設定直接失敗、不skip。
 
 ## 本批測試證據
 

@@ -31,9 +31,17 @@
 - 最新容器結果：148校231列通過唯一Y規則；元培1校4列SkippedDataIssue；未核定Unresolved為0。全部資料庫驗收仍只在容器，未變更正式庫。
 - Python20測試、.NET179測試、Release build／publish及容器全量比對通過。最新證據：[implementation-trim-latest-year.json](evidence/implementation-trim-latest-year.json)。I2證據保留為歷史基準，不作最新行為結論。
 
+## I4：完整目標schema與交易配號
+
+- 前一commit為`3b7202f0f`。正式庫唯讀取得19目標表＋7參照表、415欄、20個IDENTITY及PK／unique；26表沒有CHECK／FK／trigger。產生可重現的容器DDL並回讀比對，教師表歷史column_id缺號明示排除，保留有序欄名及其餘擷取屬性。
+- 查明IPEntities.GetsysKey使用SYS_SEQ計數表，Int32遞增後轉12碼大寫十六進位。新SqlReportKeyAllocator參與呼叫端交易，UPDLOCK／HOLDLOCK避免並行重號；不讀或使用正式配號值，不自建缺少的計數列。
+- 11項獨立xUnit容器測試通過：格式、並行800鍵、資料與計數共同回滾、容量、空批／負數／缺列／跨連線交易，以及SqlBulkCopy精度與專長長度。配號實作前5項失敗、3項精度探測通過；完成後補長度及連線邊界，11項全通過。
+- 真實numeric(18,0)批次寫入1.25→1、1.50→2、-1.50→-2；教師450字／查詢250字可完整保存，超長明確拒絕。未將格式文件的小數規格覆蓋現行DB；後續匯入結果須揭露儲存精度變化。
+- [本批證據](evidence/implementation-schema-key-allocation.json)及[容器重現步驟](../../../docker/ulist-import-mssql/README.md)。只完成schema與配號底層，未完成字典、ledger、全表匯入或其餘命令，整體目標仍active。
+
 ## 下一個完整功能邊界
 
-1. WI03／WI04：其餘17張DataTable目標表schema（已完成三表含額外的SYS_B_PERIOD）、字典及配號；標準Excel全表reader、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
+1. WI03／WI04：schema與配號底層已完成；繼續字典、批次ledger、標準Excel全表reader、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
 2. 處理3筆來源表示錯誤，並將元培已核定跳過範圍納入最終結果守恆；保留在結果集，不虛構有效資料或漏列。
 3. WI05：全量、重送／替換、故障回滾、報告恢復，關閉相依QA發現。
 4. WI06～WI08：差異、查詢資料、書冊逐一接線，保持四命令獨立。

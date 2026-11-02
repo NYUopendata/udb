@@ -2,7 +2,9 @@
 
 ## Schema 權威分層
 
-[datatable-schema.json](evidence/datatable-schema.json) 已擷取全部 19 個 factory 的欄位順序、CLR 型別、MaxLength，以及 EDMX SSDL 的 SQL 型別、長度、nullable、identity、entity key。正式庫未連線；實體 PK／FK、unique indexes、default、trigger、sequence 與 collation 仍須由受控 DDL 補足，不能把 EDMX entity key 直接宣稱為已驗證的實體 PK。
+[datatable-schema.json](evidence/datatable-schema.json) 已擷取全部19個factory的欄位順序、CLR型別、MaxLength及EDMX SSDL。I4已由正式庫唯讀取得[26表實體metadata](../../../docker/ulist-import-mssql/full-schema-source.json)，包含19目標表及7參照表、415欄、20個IDENTITY；PK／unique、default、CHECK／FK／trigger、collation均列入查詢範圍。本次26表沒有CHECK、FK或trigger，不能將邏輯關聯誤當成資料庫會自動保護的FK。
+
+[容器DDL](../../../docker/ulist-import-mssql/01-legacy-schema.sql)已重建並逐欄回讀驗證所擷取屬性；教師表歷史刪欄的內部column_id缺號不仿造，欄名順序保留並要求明示ColumnMappings。未複製filegroup、統計資料、壓縮或伺服器設定，不宣稱整個正式環境已複製。正式庫只SELECT，建庫及寫入測試全部在獨立容器。
 
 | 類別 | 表 | DataTable 欄位數 | 用途 |
 |---|---|---:|---|
@@ -33,7 +35,7 @@
 | 項目 | 觀察 | 實作／驗收要求 |
 |---|---|---|
 | 教師專長長度 | SYS_B_TEACHER.EXPERTISE=nvarchar(450)，QC.HIS_EXPERTISE=nvarchar(250)，查詢表.EXPERTISE=nvarchar(250) | 分別測250／251／450／451；不得在差異或查詢產製時無聲截斷；schema調整另列變更 |
-| 學分／年限 | DataTable decimal，EDMX numeric(18,0) | 程式decimal.Parse接受小數，但SSDL為scale=0；格式僅參考。先取得實體DDL及寫入行為證據，不自行捨入或宣稱已支援兩位小數；變更schema另提差異 |
+| 學分／年限 | DataTable decimal，實體numeric(18,0) | I4容器SqlBulkCopy實測1.25→1、1.50→2、-1.50→-2；保留舊型別，完整匯入須回報原值及儲存精度變化，不無聲捨入或宣稱原值已完整保存。未變更schema |
 | 交易時間 | 多表 TRX_DATE 為 nvarchar(19) | 使用鎖定格式，不假設 datetime；新版 ledger 可用 datetime2但不改legacy欄位 |
 | ACTIVE | 不同表長度不同，SYS_B_DEP_DET 可達100 | 語意仍依明示候選／發布政策，不以 SQL 長度推導 enum |
 | RPT_SEQ | 多數 SSDL 標 Identity；DataTable 設 AutoIncrement | 不預估 identity值，不以本地列號當實際鍵；明確 ColumnMappings 排除 DB-generated 欄 |
@@ -78,17 +80,23 @@ QC.TEACHER_KEY 也可能指向 SYS_B_TEACHER_WRONG，必須合併 DATA_SOURCE �
 | 縣市／行政區／郵遞區號對照 | 校區 | 追查Public.GetCountID與相關查詢；需鎖定版本 |
 | ORAGAN_RELATION | 書冊 | SSDL存在；名稱拼字照舊，需排序／對照值 |
 | SYS_QUERY_EDU_SYSTEM | 書冊 | SSDL存在；QUERY_EDU_SYSTEM、SORING_CODE等 |
-| ULISTBOOK_UNIVERSITY_LIST | 書冊 | 原碼有查詢，EDMX無定義；需取得DDL或核定替代查詢 |
-| SEQ_RPT 配號機制 | 寫入命令 | 須確認現有實作、容量與鎖定；不能假設是原生SQL SEQUENCE |
+| ULISTBOOK_UNIVERSITY_LIST | 書冊 | 既有ERD封存及I4實體定義均已取得；metadata保留原文，尚未參數化或部署驗收 |
+| SEQ_RPT 配號機制 | 寫入命令 | IPEntities.GetsysKey讀寫SYS_SEQ.NOW_VALUE，Convert.ToInt32後遞增、轉12碼大寫十六進位；不是SQL SEQUENCE。I4容器已驗證呼叫端交易與並行配號 |
+
+### I4配號等價及交易邊界
+
+`SqlReportKeyAllocator`以一次批次SQL及UPDLOCK／HOLDLOCK配置範圍；只接受開啟的同連線交易，不自行commit。保留舊版12碼大寫十六進位與Int32容量；超出容量拒絕，不沿用溢位產生重複鍵的缺陷。原碼未使用START_VAL／MAX_VAL／ID_LEN，本批也未擅自重新詮釋。零筆不消耗鍵，缺失或NULL計數不自建；來源未讀取正式配號值，容器全部合成起始計數。
+
+11項xUnit容器案例包含8個並行交易的800鍵無重複、配號與學院資料共同回滾、容量、跨連線拒絕及真實欄位精度／專長長度。完整import／ledger尚未整合，不能把此結果當整批19表寫入已驗收。基準字典仍需凍結快照；現有metadata不包含業務資料或字典種子。
 
 ## Docker 建置計畫
 
 獨立 `docker/ulist-import-mssql/`，使用已確認可供應的 SQL Server image digest、獨立 project name／網路／隨機 loopback port／fresh volume，資料庫名 `UlistAcceptance_<runid>`。測試前驗證 container ID、DB name、測試標記與空基準；secret 從環境或repo外檔案供應，不寫receipt。
 
-| 建置資產（待實作） | 責任 | 門檻 |
+| 建置資產 | 責任 | 目前狀態／門檻 |
 |---|---|---|
 | 00-create-database.sql | 建隔離DB與必要collation | 不包含正式DB名稱／USE正式庫 |
-| 01-legacy-schema.sql | 19表＋參照表的 CREATE TABLE | 對照SSDL及受控DDL，型別／nullable／identity均可回查 |
+| 01-legacy-schema.sql | 19表＋參照表的 CREATE TABLE | I4已完成26表容器重建及實體metadata回讀比對 |
 | 02-reference-seed.sql | 固定年度學期與代碼／字典 | 每組查找0／1／多筆案例；字典具來源與hash |
 | 03-operational-ledger.sql | 本CLI的run／row-map／artifact receipt | 唯一batch identity，保留SourceRowId→DB鍵 |
 | 04-book-views.sql | 出版View及必要排序 | 定義未取得前不能宣稱書冊等價 |

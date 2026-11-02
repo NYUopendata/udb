@@ -2,13 +2,15 @@
 
 ## 當前邊界
 
-整體目標active。I1～I3已完成：獨立.NET10、primitive／純規則、Python兩來源標準化與NULL清洗、CLI唯讀公函發送地比對。最新證據見[實作進度](implementation-progress.md)及[evidence摘要](evidence/implementation-trim-latest-year.json)。完整import寫入／錯誤Excel與另外三命令尚未完成，不可標整體完成。前一commit為`1d889e774`，本批SHA由git log取得。
+整體目標active。I1～I4已完成：獨立.NET10、primitive／純規則、Python兩來源標準化與NULL清洗、CLI唯讀公函發送地比對、26表schema與交易配號底層。最新證據見[實作進度](implementation-progress.md)及[I4摘要](evidence/implementation-schema-key-allocation.json)。完整import寫入／錯誤Excel與另外三命令尚未完成，不可標整體完成。前一commit為`3b7202f0f`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
 原始資料13檔、12表的Python回放已通過，20項Python測試；.NET179項測試使用xUnit＋NSubstitute。校區容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
+
+I4已取得26表415欄實體metadata、重建容器並回讀驗證。11項容器xUnit涵蓋配號並行／回滾／容量及精度／專長長度；不含完整import交易。numeric(18,0)實際SqlBulkCopy為1.25→1、1.50→2、-1.50→-2，後續結果必須保留原值及精度變化。SYS_SEQ配號保留Int32／12碼hex，需同連線外部交易；不是SQL SEQUENCE，沒有正式配號值快照。最新私有證據為`schema-write-final.json`及同名前綴TRX目錄；正常solution仍179個無DB測試，另11個容器測試不可相互替代。
 
 ## P6 QA審查結果
 
@@ -23,7 +25,7 @@
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
-2. WI00／WI02的Python與追溯已完成本批範圍，不重建。繼續剩餘17張DataTable目標表schema（三張已做DDL含額外的SYS_B_PERIOD）、全表reader／Application匯入流程與容器單一交易；將已完成公函QueryService結果接入候選資料，不能逐列存取DB。
+2. WI00／WI02的Python與追溯已完成，不重建。I4已補齊19目標表及7參照表schema／配號；繼續字典快照、批次ledger、全表reader／Application匯入流程與容器單一交易；將已完成公函QueryService結果接入候選資料，不能逐列存取DB。
 3. Python標準化、Docker schema及兩來源各一校的WI04端到端完成後，再作WI05全量；先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
@@ -41,7 +43,7 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 
 ## 優先補足的資源
 
-- 受控實體DDL與reference seeds；學制小數precision、專長450→250欄位差異。
+- 受控DDL已完成26表；reference seeds與完整匯入結果仍待接線。小數及專長長度已有實體／容器證據，不能無聲捨入或截字。
 - 技專單位類別缺值的實際reader行為；不得依格式猜類別或新增人員ID必填。
 - 上一期公開baseline的實際年度、section與hash；WRONG期間映射。
 - 已有[ULISTBOOK_UNIVERSITY_LIST封存](../../../Docs/ERD/IP_114_PRODUCTION/views/ULISTBOOK_UNIVERSITY_LIST.md)，待核對年度／section參數化及校序字典；GemBox版本／授權及中文字型環境另查。
@@ -56,4 +58,4 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 下載原檔與連結在[format-reference.md](format-reference.md)，hash在`evidence/format-definition.json`；網路來源不修改。
 - `/home/cys/external/plan-work`唯讀；不將教師資料列或憑證加入Git。
 - 來源collector需要openpyxl／xlrd；盤點使用的xlrd在`/tmp/ulist-planning-python`。正式converter用明確profile，不沿用header heuristic。
-- EDMX不是正式庫schema；已唯讀查過三表metadata及校區基準，未查未封存排程；已有書冊View封存須按QA-05查核，不以Teacher Query公開View替代。
+- EDMX不是正式庫schema；已唯讀查過26表metadata、書冊View定義及校區基準，未查未封存排程；書冊仍須按QA-05參數化及驗收，不以Teacher Query公開View替代。

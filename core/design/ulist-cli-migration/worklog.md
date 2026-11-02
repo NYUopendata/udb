@@ -109,3 +109,13 @@
 - 元培明示--skip-campus-schools TVEDB:5009，4列記SkippedDataIssue及原因，不任選Y，不刪原列，不擴及其他資料。空大已可匹配Y。最新結果148校231列通過，4列核定跳過，未核定Unresolved為0。
 - .NET179項測試、build／publish通過；容器涵蓋最新年度無SECOND、明示歷史期間、唯讀拒寫、skip不刪列及235列獨立逐值核對，測畢移除容器。沒有正式庫寫入或在正式庫驗收。
 - 更正待辦數量：三表DDL包含SYS_B_PERIOD，與19張DataTable目標重疊兩張，尚有17張目標表需補schema；不以原16張計數繼續規劃。完整四命令與交易仍待實作，目標保持active。
+
+## I4：完整目標schema、實際儲存邊界與交易配號
+
+- 前一commit：`3b7202f0f`。延續元培4筆校區核定跳過及最新年度＋SECOND條件；本批沒有改動清洗或校區比對結果。
+- 正式庫只SELECT取得19目標表＋7參照表metadata，415欄、20個IDENTITY、46個PK／unique索引，沒有CHECK／FK／trigger；同時封存書冊View定義，不讀教師資料或正式配號計數。已保存唯讀collector、離線產生器及容器DDL。
+- 初次容器發現COLLATE名稱不能用方括號，修正產生器；其次逐欄比對揭露兩張教師表歷史刪欄的column_id缺號。排除內部ID缺號的實體差異，保留有序欄名與其餘擷取屬性完全比對，未修改來源schema。這兩項不是有效業務RED。
+- 配號原碼為IPEntities.GetsysKey的SYS_SEQ／Int32／12碼大寫hex。有效RED為配號尚未實作時5項失敗、3項儲存精度探測通過；完成同連線交易及UPDLOCK／HOLDLOCK後通過，另補專長邊界與跨連線防護，最終11項xUnit容器測試通過。
+- 驗證8個並行交易配置800個無重複鍵、配號與學院列一同回滾、缺列拒絕路徑、容量、空批及負數；實測SqlBulkCopy的numeric(18,0)為1.25→1、1.50→2、-1.50→-2，450／250字專長邊界成功、超過拒絕。所有fixture為合成值。
+- 正常solution locked restore／Release build／179個測試／publish通過；獨立整合專案使用相同.NET10及xUnit，在容器runner中執行。缺隔離設定失敗、不skip；測完移除容器，不掛載共用volume。
+- 本批不代表完整import已驗收。下一步字典快照、ledger、全表reader、匯入協調與結果Excel；後續結果須揭露實際儲存精度變化。更新schema文件、索引、worklog／handoff及證據，選擇性atomic commit，不push、不碰其他未追蹤檔。
