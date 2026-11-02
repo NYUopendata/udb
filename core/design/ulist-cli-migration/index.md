@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：調查與設計中。本文規劃新版功能，不表示 CLI 或 Docker 驗收已完成。
+狀態：本輪遷移規劃、架構、驗收及執行計畫已完成；候選設計待逐批鎖定後實作。本文不表示 CLI 或 Docker 驗收已完成。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -24,11 +24,15 @@
 | [schema-and-database.md](schema-and-database.md) | 19 表schema差異、關聯與Docker建置設計 |
 | [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
+| [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |
+| [execution-plan.md](execution-plan.md) | WI00～WI09，每批七要素與提交邊界 |
+| [decisions.md](decisions.md) | 已指定、設計建議、待確認與阻塞範圍 |
 | [evidence/source-workbooks.json](evidence/source-workbooks.json) | 原始檔及舊整理檔雜湊、工作表、表頭與尺寸 |
 | [evidence/legacy-header-map.json](evidence/legacy-header-map.json) | 舊程式實際讀取的欄名 |
 | [evidence/datatable-schema.json](evidence/datatable-schema.json) | 19 個 DataTable 與 EDMX 儲存模型逐欄資料 |
 | [evidence/sql-reference-inventory.json](evidence/sql-reference-inventory.json) | 32 份外部 SQL 的來源與靜態參照，未執行 |
 | [evidence/reference-artifacts.json](evidence/reference-artifacts.json) | 歷史來源、第二次高教來源與書冊參考的可用性 |
+| [evidence/document-validation.json](evidence/document-validation.json) | 本輪文件與來源雜湊驗證結果；不代表產品驗收 |
 | [worklog.md](worklog.md) | 各次完成邊界與驗證紀錄 |
 | [handoff.md](handoff.md) | 當前進度、下一步與未解事項 |
 
@@ -58,4 +62,14 @@
 
 ## 7. Current progress
 
-調查已取得 15 份候選／參考活頁簿的中繼資料、19 個 DataTable schema 與 32 份 SQL 靜態索引。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
+調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00～WI09產品工作尚未執行。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
+
+## 重現本輪文件檢查
+
+在repository根目錄執行：
+
+```sh
+python3 core/design/ulist-cli-migration/scripts/validate_documents.py --repo . --verify-input-hashes
+```
+
+重新盤點使用 `scripts/collect_inventory.py --repo . --source-root /home/cys/external/plan-work --output <新的輸出目錄>`，需要openpyxl與xlrd。原始盤點保留，不在未審查前覆寫已簽入證據。

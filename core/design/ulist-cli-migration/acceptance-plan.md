@@ -1,0 +1,173 @@
+# 測試與驗收計畫
+
+## 驗收主張
+
+本頁定義後續驗收，所有案例目前均為 **PLANNED**。本輪只完成來源盤點與設計檢查，沒有新版CLI、轉換器或Docker實寫通過的證據。
+
+完成必須同時證明：兩來源原文可追溯地轉成標準欄位；所有資料列有結果；有效／錯誤／關聯資料符合規則與範圍；四命令副作用相互獨立；重跑與失敗不污染資料；書冊內容及版面可用。build、測試總數、DB count、Graph相符各自只能支援局部結論。
+
+## 驗證層次與獨立判準
+
+| 層次 | 測試對象 | 期望來源 | 不可取代的驗證 |
+|---|---|---|---|
+| T0 來源／轉換 | Python readers／profiles | 原始儲存格、核定欄位映射與排除規則 | 不能以舊整理Excel當唯一oracle |
+| T1 純領域 | 具名Apply、身份、決策表 | 手寫Given／When／Then與決策真值表 | 不能從實作重算expected |
+| T2 協調／介面 | 四use case、必要IO、結果 | ports contract與故障情境 | mock只證呼叫順序，不證DB transaction |
+| T3 Docker整合 | schema、bulk、rollback、冪等、scope | 獨立SQL expectation tables／queries | 不能只看程序回傳0 |
+| T4 原始來源端到端 | 原始→標準→CLI→DB→結果／衍生物 | 鎖定manifest＋獨立expectation set | 合成fixture不能取代完整來源 |
+| T5 書冊結構／視覺 | BookModel→DOCX→render | 經確認的內容清單與版面baseline | XML文字正確不等於沒有截字／缺頁 |
+| T6 架構／建置 | dependency、兩套solution | 鎖定依賴邊界 | 編譯通過不等於業務完成 |
+
+期望資料設計者不得直接呼叫被測converter／Importer／Apply產expected。允許共用欄位名稱與資料型別契約，但期望轉換、規則計算與SQL查核必須獨立；重要原始案例先人工核對，再擴大到全量。修正expected要保留原失敗與需求依據，不能因actual不符就更新golden。
+
+## 來源包與資料完整性
+
+初始完整回放使用 [source-workbooks.json](evidence/source-workbooks.json) 中的13份raw_candidate：一份高教xls＋12份技專xlsx。兩份legacy_prepared_reference僅比對，不取代raw；[reference-artifacts.json](evidence/reference-artifacts.json) 的歷史／第二次來源與DOCX只能在各自批次條件確認後作參考。
+
+來源包先明確列檔、hash、provider、year=114、semester候選1、stage=FIRST、profile版本及所有sheet。學期1源自舊碼行為，正式驗收須鎖定此選擇。後續SECOND／113歷史另建manifest，不把不同階段混成一份來源。
+
+每個來源列都有唯一SourceRowId與處置。必要守恆：
+
+- normalization：scanned = declared_header_or_note + blank + explicitly_excluded + emitted + rejected。
+- CLI：emitted = accepted_without_issue + accepted_with_issue + rejected，集合互斥且聯集完整。
+- issue是1:N，不能把issue數當rejected列數；一列產多張關係表，要由RowMap／實際基數核對，不把總表列數等同Excel列數。
+- 每個學院衍生自已接受學系集合，學院數等於去重後的上層身份數；CollegeGroup數等於實際關係邊，不是學院數乘系所數。
+- 所有原始檔處理前後SHA一致；再次執行語意checksum一致；header單列與順序完全一致。
+
+## BDD情境矩陣
+
+所有Then都須驗證必要副作用／禁止副作用。CaseId寫入測試名稱、結果與執行工作項目。
+
+### 標準化與Reader
+
+| ID | Given／When | Then |
+|---|---|---|
+| N01 | 高教BIFF12表，header分別在2／3列；執行normalize | 正確12標準sheet、每表header=1、資料=2起；raw座標完整 |
+| N02 | 技專12單表檔，打亂檔案輸入順序 | 標準語意結果不變；不靠GetSheetAt順序掛關聯 |
+| N03 | 換行校庫ID、姓名／教師姓名、公務電話等alias | 全部轉成精確契約名稱；無原始別名殘留 |
+| N04 | 缺必要header／兩alias映射同欄／未知非空欄 | 結構失敗，沒有成功standard.xlsx可匯入 |
+| N05 | 中段空列、稀疏cell、尾端格式、文字前導零 | 後續列仍處理；絕對欄位不錯位；0不變空值 |
+| N06 | 原始有非標準說明／小計／合併資料／公式無快取 | 按profile明示處置；未知不跳過、不假定cached值有效 |
+| N07 | HEDB與TVEDB相同外部校碼同批合併 | 來源身份分開，無跨來源誤接 |
+| N08 | 某sheet合法空表與來源檔缺失各一組 | 前者依manifest可接受，後者失敗，不能共用結果 |
+| N09 | 原始字串含單引號、HTML、全形、emoji、=開頭 | 原值可回復；Excel不執行公式、不加SQL escape污染 |
+| N10 | 手工修改standard.xlsx但不更新manifest | CLI拒絕hash不符，零DB寫入 |
+| N11 | 學院主管舊別名、系聘單位名稱／學院名稱 | 主管不消失；系所名稱不錯塞學院欄 |
+| N12 | 原始缺學年、技專主管ID或單位類別 | manifest／not_supplied／DerivedIdentity政策逐一套用，不猜值 |
+
+### 領域規則與關聯
+
+| ID | Given／When | Then |
+|---|---|---|
+| R01 | DepartmentManagerCanNotBeEmpty決策表四列 | 各唯一命中Passed／Violated／NotApplicable／Indeterminate，ERROR_DEP_M對應正確 |
+| R02 | 同教師跨系兼任、同系重複ID、同名不同人 | 保留合法多重聘任；重複依契約拒絕；不得按姓名合併 |
+| R03 | 子資料先出現／母資料缺失／母列被拒絕 | 合法順序打亂不影響結果；缺母與ParentRejected可追溯，無孤兒 |
+| R04 | 無沿革／無Build／無校區／無校本部 | 各別規則捕捉；空集合不被Where==null錯誤放過 |
+| R05 | 聯絡值為空、無、合法、不合法，代理Y但無名 | 每欄規則及代理規則各出結果；不改輸入 |
+| R06 | 專長空／問號／250／251／450／451與UTF-16邊界 | 內容與長度分開；不得拿空值驗證當長度驗證 |
+| R07 | 招生狀態Y／N／未知，年限0／3.5，備註含不分 | 依裁定決策表產唯一issue；無重複錯誤、無無聲捨入 |
+| R08 | 字典查找0／1／2筆，院主管／系主管旗標反例 | 零／多筆不取第一筆；學院規則不能依錯誤旗標漏報 |
+| R09 | 校長、副校長、一般主管、教師 | 唯一角色；分類不在DB寫入時偷偷變更 |
+
+UL-R01～17每個Apply至少有正向、合法反向、無效前提與多重命中（適用時）案例；上述矩陣是必測情境，不是單純方法呼叫覆蓋率。
+
+### SQL與結果產物
+
+| ID | Given／When | Then |
+|---|---|---|
+| D01 | fresh volume＋CREATE SQL＋seed | sys.columns等與schema-manifest逐欄一致，必要索引／constraint可驗證 |
+| D02 | 一校完整12表的小型兩來源fixture，commit | 實體、關係、錯誤表、ledger逐值相符；新連線可見 |
+| D03 | 有合法列、品質issue、無效子列 | 三種disposition對帳，正常資料不含孤兒，issue不漏不重 |
+| D04 | 第k張表bulk故障／長度超限／鍵碰撞 | 所有本批表及ledger零殘留；不假稱identity值回復 |
+| D05 | 相同batch連跑兩次／兩程序同時commit | 僅一批資料；另一AlreadyImported或Conflict，無重複QC |
+| D06 | 同scope不同內容、混年度、錯schema或非測試DB | 預檢拒絕，既有資料與序列安全性可查核 |
+| D07 | 不同年度／來源／批次已存在 | 本批寫入前後範圍外語意摘要完全一致 |
+| D08 | validate模式執行全量資料 | 無DML與取號；產驗證Excel／JSON |
+| D09 | DB提交後報告磁碟故障 | exit5、CommittedReportPending；恢復只補報告不再insert |
+| D10 | 寫報告預檢失敗或交易中斷線 | 非零exit；未提交者回滾；結果如實區分不確定commit結果並查證 |
+| D11 | import-result.xlsx與ledger／DB | row disposition、issue RuleId與TargetKey一致；Excel開啟／重讀正常 |
+
+網路在COMMIT確認前斷線時可能不知道是否已提交；以BatchId新連線查ledger解析，不得一律標Rollback再重跑插入。
+
+### expertise-diff
+
+| ID | Given／When | Then |
+|---|---|---|
+| X01 | 本次與歷史唯一配對、相同／改變專長 | 分Unchanged／Changed，report不寫QC |
+| X02 | 新教師、歷史NULL、本次NULL、兩側NULL、空字串 | 分開分類，null-safe；不重現SQL三值邏輯漏列 |
+| X03 | 同名多筆、單位改名、來源ID不穩定 | Ambiguous，不選第一人、不join放大 |
+| X04 | 行政／院聘／系聘與WRONG四路 | 各路都有獨立期望；WRONG以ledger精確批次，不用TRX_DATE猜 |
+| X05 | 已有QC不同ACTIVE／CHECK_STATUS；重跑commit | 依鎖定政策不重複、不重設人工狀態 |
+| X06 | 歷史專長251字／無對照期間 | 明報儲存／期間限制，禁止截斷或用錯誤年度 |
+| X07 | commit中途故障／本次snapshot被更動 | 交易回滾或版本衝突；不得產半份QC |
+
+### create-material-view
+
+| ID | Given／When | Then |
+|---|---|---|
+| M01 | 三路教師、多學制一系、合法多重聘任 | 28欄逐值正確，避免join擴張且不刪合法聘任 |
+| M02 | Full／Part、職級排序、ISCED前4碼 | 正確投影、固定排序；Unicode/空值有明確結果 |
+| M03 | 職級／字典缺失或多筆 | 可追溯拒絕／阻擋，不經WHERE靜默消失 |
+| M04 | 同scope執行兩次 | 範圍內結果語意不變、不append；範圍外保持原樣 |
+| M05 | 替換途中失敗、意外0列、已發布資料 | 舊投影完整保留；0列／發布衝突不能自動刪除 |
+| M06 | preview模式 | 產preview與receipt，零寫入 |
+
+### creat-book
+
+| ID | Given／When | Then |
+|---|---|---|
+| B01 | 0／1／10／11校與不連續校序 | 0明報EmptyScope；其餘檔數、範圍與manifest一致 |
+| B02 | 學校有多校區、沿革、無分機／傳真為無 | BookModel與DOCX內容逐欄一致 |
+| B03 | 代理校長、副校長、院系與其他單位主管 | 代理標示與章節不漏、不重、不串校 |
+| B04 | 多學制、停止招生、不分院、中文排序相同 | 依版型／業務契約去重、排序及篩選 |
+| B05 | SECOND與FIRST、其他年度同時存在 | 僅輸出scope；不沿用硬編碼SECOND |
+| B06 | 缺ULISTBOOK View／排序／字典、授權或字型 | 明報阻塞，沒有假成功／截斷書冊 |
+| B07 | DOCX長姓名、長簡史、多頁表格、中文字型 | A4、表頭重複、行不跨頁、章節分頁、無缺字截字；渲染逐頁檢查 |
+| B08 | 第2檔寫入失敗 | 不發布半套成功目錄；重跑能完整產出且不寫DB |
+
+## 全量回放流程
+
+1. **Freeze**：鎖定raw manifest、欄位與規則版本、schema／字典、對照表、程式SHA及工具版本；先記錄源檔hash。
+2. **Normalize**：全13原始候選檔逐列掃描；未知資料形狀停止，合法排除有清單。重新讀standard.xlsx確認單列表頭與每欄型別／值。
+3. **Independent expectation**：由獨立reader／人工確認的映射產expected business keys、values、relationships及issues；先核對包括舊漏院主管的代表列，再建立全量期待集合。
+4. **Provision**：fresh Docker DB、完整DDL／seed、測試目標識別。這時才允許自動化寫入；不使用正式連線設定。
+5. **Validate＋Import**：先validate確認零寫入，再commit；用新連線讀出所有本批表與ledger。
+6. **Compare**：每表business-key集合雙向anti-join、每鍵multiplicity、全欄null-safe比對、relation集合、拒絕／issue集合及範圍外摘要。任何差異輸出可定位的diff，不只總數。
+7. **Replay＋Failure**：同批重跑、修訂內容衝突、故障注入與恢復；另一fresh DB重播，排除內部生成鍵後業務語意一致。
+8. **Derived commands**：明確準備歷史snapshot後跑expertise-diff report／commit；跑create-material-view preview／commit；讀相同選定snapshot產書冊。
+9. **Book verification**：對BookModel與DOCX的章節／表格／文字核對，再在具備核定字型的renderer輸出驗收影像，確認長內容邊界。歷史DOCX不同批次不能要求逐字相等。
+10. **Close**：原始hash再次比對；輸出驗收summary與不足項；清除本run容器與volume，記錄清場receipt，不能清其他資料庫。
+
+第一次全量回放後才有可信effective row counts；目前盤點只有worksheet dimensions，不預寫假筆數或把錯誤率預設為0。若來源本身有錯誤，驗收目標是正確分類與報告，不能要求原始資料全通過。
+
+## 高效率且可信的驗證
+
+將expected載入獨立驗收schema／暫存表，使用set-based FULL OUTER JOIN／雙向EXCEPT比較，而非每列往返查詢。先比較鍵集合及重複基數，再逐欄差異；count與hash是快速定位用，最後失敗要能回到來源列。
+
+生成鍵／時間等非業務欄不能完全忽略：業務比對先用RowMap轉回SourceRowId，另驗證鍵唯一、長度、關係有效、交易時間與操作者符合契約。NULL與空字串用明示比較，不依預設collation忽略差異。跨來源、期間、狀態隔離都有反例fixture。
+
+性能量測同一來源與硬體，記錄全量時間、最大記憶體、SQL round-trip數及DB實際列數。先建立baseline後定門檻；功能／完整性未通過時不因速度提升而驗收。
+
+## 驗收證據包
+
+每次run在repo外受保護目錄保存，Git只保留不含個資的索引與摘要。
+
+```text
+<run-id>/
+  input-manifest.json
+  environment.json
+  schema-manifest.json
+  reference-snapshot.json
+  normalization/{standard.xlsx,manifest.json,provenance.jsonl,result.json,errors.xlsx}
+  expected/{row-dispositions.jsonl,table-values/,relationships.jsonl,issues.jsonl}
+  import/{run-result.json,import-result.xlsx,db-receipt.json}
+  verification/{schema-diff.json,value-diff.json,relation-diff.json,scope-diff.json}
+  expertise/{expertise-diff.xlsx,run-result.json,qc-receipt.json}
+  material/{material-preview.xlsx,run-result.json,replace-receipt.json}
+  book/{book-model.json,book-manifest.json,*.docx,rendered-pages/}
+  recovery/{rollback.json,replay.json,report-recovery.json}
+  acceptance-summary.json
+  teardown.json
+```
+
+summary逐列標Pass／Fail／Blocked／NotRun／NotApplicable及理由。缺書冊View時書冊驗收為Blocked，其餘功能可以獨立驗證；整體狀態不得標Complete。CLI部署或正式資料替換不在Docker驗收完成的授權範圍內。

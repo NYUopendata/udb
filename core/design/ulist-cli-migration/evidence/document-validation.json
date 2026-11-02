@@ -1,0 +1,17 @@
+{
+  "scope": "planning_documents_only",
+  "status": "pass",
+  "checks": [
+    "JSON parsing",
+    "local Markdown link destinations",
+    "single-row standard workbook design and column projection",
+    "19 DataTable factories have EDMX counterparts (not live schema validation)",
+    "four command contracts and unique acceptance case IDs",
+    "source, SQL, legacy and knowledge input hashes"
+  ],
+  "acceptance_cases_planned": 53,
+  "input_hashes_verified": 73,
+  "errors": [],
+  "product_implementation_tested": false,
+  "docker_acceptance_executed": false
+}
