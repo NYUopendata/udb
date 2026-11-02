@@ -1,0 +1,55 @@
+# 一覽表獨立 CLI 遷移規劃
+
+狀態：調查與設計中。本文規劃新版功能，不表示 CLI 或 Docker 驗收已完成。
+分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
+
+將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
+
+## 使用者已指定的範圍
+
+- Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
+- CLI 與目前資訊公開 `src/cli/` 分開 solution、建置、測試與發佈。
+- 四個命令：`import`、`expertise-diff`、`create-material-view`、`creat-book`。保留使用者指定的 `creat-book` 拼字。
+- 重要業務判斷具名且可獨立測試，例如 `DepartmentManagerCanNotBeEmpty.Apply`。
+- 從 `plan-work` 原始資料走完整驗收；以受控 CREATE TABLE／參照資料建立可拋棄 Docker SQL Server。
+- 每個完成邊界更新 worklog、handoff 並作原子提交。不使用 plan skill 或其狀態管理。
+
+## 導覽
+
+| 文件 | 用途 |
+|---|---|
+| [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
+| [evidence/source-workbooks.json](evidence/source-workbooks.json) | 原始檔及舊整理檔雜湊、工作表、表頭與尺寸 |
+| [evidence/legacy-header-map.json](evidence/legacy-header-map.json) | 舊程式實際讀取的欄名 |
+| [evidence/datatable-schema.json](evidence/datatable-schema.json) | 19 個 DataTable 與 EDMX 儲存模型逐欄資料 |
+| [evidence/sql-reference-inventory.json](evidence/sql-reference-inventory.json) | 32 份外部 SQL 的來源與靜態參照，未執行 |
+| [worklog.md](worklog.md) | 各次完成邊界與驗證紀錄 |
+| [handoff.md](handoff.md) | 當前進度、下一步與未解事項 |
+
+## 1. Outcome
+
+本輪交付可執行的遷移規劃、架構、資料契約、驗收與分批執行計畫，並可從來源證據追溯設計。後續產品完成條件是：兩來源轉換可回放；CLI 對每筆資料給出明確結果；關聯與錯誤資料一致寫入；三個後續命令可獨立重跑；資訊公開 CLI 不受影響。
+
+## 2. Verification Surface
+
+本輪以來源雜湊、表頭盤點、DataTable／EDMX 對照及文件檢查證明規劃有依據。產品階段以獨立期望集、規則測試、完整原始檔回放、Docker 新連線逐值比對、錯誤 Excel、差異報告、查詢資料與 DOCX 證明完成，不能只用 build 或列數宣稱驗收。
+
+## 3. Constraints
+
+原始資料唯讀；保留來源單位、年度、批次、來源座標與代碼前導零；不能默默刪列或猜測關聯；不能將例外視為成功；不能因匯入自動發布資料；不讀取或提交憑證。舊正式資料庫與目前資訊公開 CLI 不在本輪修改範圍。
+
+## 4. Boundaries
+
+本輪只讀 UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；寫入限本文件目錄。後續產品建議放 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
+
+## 5. Iteration Policy
+
+每批先固定情境、預期結果與邊界，建立可抓到缺陷的失敗案例，再實作、重跑受影響案例及回歸。失敗保留原輸入與 receipt，分類為資料、規則、環境或程式問題；不能藉修改期望資料讓測試轉綠。
+
+## 6. Blocked Stop Condition
+
+來源無法辨識、同欄映射多重命中、關聯身份有歧義、實體 schema／View 定義缺失、必要字典或字型／授權不具備、資料庫不是隔離測試目標，均停止受影響階段並列出缺少的證據。其餘獨立工作可繼續；不將「文件完成」標成「功能驗收完成」。
+
+## 7. Current progress
+
+調查已取得 15 份候選／參考活頁簿的中繼資料、19 個 DataTable schema 與 32 份 SQL 靜態索引。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。

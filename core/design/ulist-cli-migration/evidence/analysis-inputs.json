@@ -1,0 +1,78 @@
+{
+  "baseline_commit": "1bc147c40bdca78a874a33e7fa8a5774d968eec1",
+  "date": "2026-11-02",
+  "files": [
+    {
+      "path": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+      "sha256": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+      "sha256": "5759020ce61868c70cd7350a39ee7af58fa9b9c16b55f558047591098697fdca"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+      "sha256": "c2925c14f4ea67d01ba96ba28a3f32040023a722bb53347a9568745a5af5a6cd"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmQueryBookByGemBox.cs",
+      "sha256": "609b8b6490d1150aa6c17559a4b1a6ce2c134c7db694eef34e34c2ef29ab75c1"
+    },
+    {
+      "path": "ImportExcel/Ulist/ExportDoc.cs",
+      "sha256": "97366735b2918bc2940abf1985f3e0d7e25f74e331ed4832b0d25041d5a9f33e"
+    },
+    {
+      "path": "ImportExcel/Ulist/UlistDataTable.cs",
+      "sha256": "6842ee85039527f7ddf8eb79a04b3158a0117795babd31a279235dc4697daadb"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/AppService/UlistAppService.cs",
+      "sha256": "c220d4fee5a33ef8166068f4d9dc58d0c94084a19fcd8dd2e15d9da8835b2ea3"
+    },
+    {
+      "path": "ImportExcel/Agent_Conn.cs",
+      "sha256": "d9c0ad0bddb5fa5daf58de937217454aecdcd73388b508ba81cf47fbf9b66c18"
+    },
+    {
+      "path": "ImportExcel/Public.cs",
+      "sha256": "ffa4c058ef27cda23a7ee142e7a0d2657b2380d8049822ab220648d7ff753d9c"
+    },
+    {
+      "path": "/home/cys/core/research/core/knowledge/設計契約與驗證的收斂模型.md",
+      "sha256": "36d04b01ae9dac90cd9d91b65e2de1eb84e5e28021427e02361662571b1daa5f"
+    },
+    {
+      "path": "/home/cys/core/research/core/knowledge/軟體開發品質與設計原則.md",
+      "sha256": "66a4637d0e0b50c3750137a791868034d08e2354d15567ea39ee53b4dce93f87"
+    },
+    {
+      "path": "/home/cys/core/research/core/knowledge/架構師系統設計與QA角色偏好.md",
+      "sha256": "9777cbd51bd32b53f5dbd10788b2f0d271c87a24fb76cb9e5229c4add30f30a3"
+    },
+    {
+      "path": "/home/cys/core/research/core/knowledge/investigation-analysis-work-planning/README.md",
+      "sha256": "f0d73c2e688c7f96010094a2a5ff4934a6ac4d0db5e9618bade8aa55eb946833"
+    },
+    {
+      "path": "/home/cys/core/projects/kernal/Infrastructure.Seed/Infrastructure.Seed.csproj",
+      "sha256": "b5543a7d901b22131f6a71846e33e1c24cdc60db6e5335ded391ecd9295c7a36"
+    },
+    {
+      "path": "/home/cys/core/projects/kernal/Infrastructure.Seed/Validator/IValidationRule.cs",
+      "sha256": "8c4c6808c6fec73a1838a9ad0a8475465f3368c361b25996bd4a8e116a8ed597"
+    },
+    {
+      "path": "/home/cys/core/projects/kernal/Infrastructure.Seed/Validator/AbstractBusinessRuleBase.cs",
+      "sha256": "5742a117fc9345792e17777784d196af858e650add286a7e4146e50b7aab0962"
+    },
+    {
+      "path": "/home/cys/core/projects/kernal/Infrastructure.Seed/Repository/IUnitOfWork.cs",
+      "sha256": "5577703b1d82213ef7f61a9c56ca30a451d0d0b1be966352accbc0ed6c1fa210"
+    },
+    {
+      "path": "/home/cys/core/projects/kernal/Infrastructure.Seed/Seed/ValueObject.cs",
+      "sha256": "17ab318850527e3dd2e11cb091ef55d2cce4aee3adbcbfb12f3d450d1cb7d1d9"
+    }
+  ]
+}
