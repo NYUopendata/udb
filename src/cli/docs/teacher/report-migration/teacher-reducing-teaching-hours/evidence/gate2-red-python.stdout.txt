@@ -1,0 +1,19 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_T21_PY_RED_01_tvedb_original_projects_15_columns_and_4208_rows ______
+
+tmp_path = PosixPath('/tmp/pytest-of-cys/pytest-222/test_T21_PY_RED_01_tvedb_origi0')
+
+    def test_T21_PY_RED_01_tvedb_original_projects_15_columns_and_4208_rows(tmp_path):
+        source = SOURCE / '技職司/原始資料/(1階)教19~教21(技職悅音)-回填.xlsx'
+        process, result = run(tmp_path, source, 'normalization-tvedb.json')
+>       assert process.returncode == 0, result
+E       AssertionError: {'failed': [{'code': 'ColumnCountMismatch', 'id': 'teacher-reducing-teaching-hours-114-tvedb', 'message': "Sheet '教21-...資料/(1階)教19~教21(技職悅音)-回填.xlsx', 'sourceSha256': '5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd4fb90d9e23b1ec', ...}
+E       assert 3 == 0
+E        +  where 3 = CompletedProcess(args=['/home/cys/core/projects/AssistiveDevice-Management-System/.venv/bin/python', '/home/cys/core/p...lumnCountMismatch", "message": "Sheet \'教21-1\' row 8 column count mismatch: expected 15, actual 18."}]}\n', stderr='').returncode
+
+src/cli/tests/python/test_teacher21_normalization.py:28: AssertionError
+- generated xml file: /home/cys/core/projects/udb-teacher21/src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/evidence/teacher21-gate2-python.xml -
+=========================== short test summary info ============================
+FAILED src/cli/tests/python/test_teacher21_normalization.py::test_T21_PY_RED_01_tvedb_original_projects_15_columns_and_4208_rows
+1 failed, 1 passed in 2.99s

@@ -1,0 +1,21 @@
+Test run for /home/cys/core/projects/udb-teacher21/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_01_approved_flat_source_contract_accepts(sha: "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd"···, id: "teacher-reducing-teaching-hours-114-tvedb", sheet: "教21-1", first: 8, count: 4208)
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_01_approved_flat_source_contract_accepts(sha: "fe51bae69b850832f1e7c19c1825c530aba3d5e56b7da3fb6b"···, id: "teacher-reducing-teaching-hours-114-moe", sheet: "Sheet1", first: 2, count: 7404)
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_02_wrong_source_or_sheet_rejects(sha: "wrong-sha", id: "teacher-reducing-teaching-hours-114-moe", sheet: "Sheet1", first: 2, count: 7404)
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_02_wrong_source_or_sheet_rejects(sha: "fe51bae69b850832f1e7c19c1825c530aba3d5e56b7da3fb6b"···, id: "teacher-reducing-teaching-hours-114-moe", sheet: "Wrong", first: 2, count: 7404)
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_03_manifest_hashes_and_full_row_lineage_accept
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_04_one_source_row_shapes_eight_reasons_and_rank(source: "TVEDB", year: "113", semester: "下", school: "0022", rank: "副教授", expectedClass: "Associate Prof")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_04_one_source_row_shapes_eight_reasons_and_rank(source: "MOE", year: "113", semester: "2", school: "1085", rank: "講師", expectedClass: "lecturer")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_05_float_representation_only_canonicalizes_to_two_decimals
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_06_true_excess_precision_blank_negative_and_text_reject_with_row(bad: "4.221")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_06_true_excess_precision_blank_negative_and_text_reject_with_row(bad: "")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_06_true_excess_precision_blank_negative_and_text_reject_with_row(bad: "-1")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_06_true_excess_precision_blank_negative_and_text_reject_with_row(bad: "NaN")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_07_missing_school_reference_rejects_entire_batch
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_08_duplicate_source_department_rank_rejects
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_09_existing_complete_group_policy(state: "same", expected: "ignored")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_09_existing_complete_group_policy(state: "different", expected: "rejected")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_09_existing_complete_group_policy(state: "missing_reason", expected: "rejected")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_09_existing_complete_group_policy(state: "both_keys", expected: "rejected")
+    IPWeb.AccountingImport.UnitTests.TeacherReducingTeachingHoursContractTests.T21_RED_10_issue_csv_retains_every_original_cell

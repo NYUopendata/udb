@@ -44,6 +44,7 @@ def normalize_with_rule(
     )
     allows_blank_spacer_skip = DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS in set(rule.allowed_data_row_transforms or [])
     skipped_blank_spacer_rows = False
+    source_width = max(len(header) for header in rule.source_headers)
 
     for row_index in range(data_start_index, len(matrix)):
         row = trim_empty_tail(list(matrix[row_index]))
@@ -54,12 +55,12 @@ def normalize_with_rule(
                 skipped_blank_spacer_rows = True
                 continue
             break
-        if len(row) > len(rule.headers) and not allows_paired_result_merge:
+        if len(row) > source_width and not allows_paired_result_merge:
             raise NormalizationError(
                 "ColumnCountMismatch",
-                f"Sheet '{rule.sheet_name}' row {row_index + 1} column count mismatch: expected {len(rule.headers)}, actual {len(row)}.",
+                f"Sheet '{rule.sheet_name}' row {row_index + 1} column count mismatch: expected {source_width}, actual {len(row)}.",
             )
-        data_rows.append(pad_row(row, len(rule.headers)))
+        data_rows.append(pad_row(row, source_width))
         source_row_numbers.append([row_index + 1])
         source_end = row_index + 1
 

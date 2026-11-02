@@ -119,6 +119,18 @@
       },
       "additionalProperties": false
     },
+    "sourceDataRows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceRowNumber", "sourceValues"],
+        "properties": {
+          "sourceRowNumber": {"type": "integer", "minimum": 1},
+          "sourceValues": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
     "columnMappings": {
       "type": "array",
       "items": {

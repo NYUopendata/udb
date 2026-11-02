@@ -75,6 +75,12 @@ def write_normalized_artifacts(
         report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
                       configSha256=config_sha256, sourceRowMapping=source_row_mapping,
                       columnMappings=column_mapping, isolatedRows=[])
+        if (len(normalized.source_data_rows) == len(normalized.source_row_numbers or [])
+                and all(len(rows) == 1 for rows in normalized.source_row_numbers or [])):
+            report["sourceDataRows"] = [
+                {"sourceRowNumber": rows[0], "sourceValues": values}
+                for rows, values in zip(normalized.source_row_numbers, normalized.source_data_rows)
+            ]
         if rule.skip_leading_source_rows:
             report["skippedRows"] = normalized.skipped_source_rows or []
         if source_conversion is not None:

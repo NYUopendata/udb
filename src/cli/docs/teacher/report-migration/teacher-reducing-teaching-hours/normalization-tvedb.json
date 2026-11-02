@@ -1,0 +1,32 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-reducing-teaching-hours-114-tvedb",
+      "fileNamePattern": "^\\(1階\\)教19~教21\\(技職悅音\\)-回填\\.xlsx$",
+      "sheetName": "教21-1",
+      "target": {
+        "titleZh": "教21-1 專任教師減授授課時數 raw",
+        "legacyForm": "FrmRegularTeacherReducingTeachingHours",
+        "table": "sird_regular_teacher_reducing_teaching_hours",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-reducing-teaching-hours-114-tvedb",
+        "reportName": "teacher-reducing-teaching-hours-raw"
+      },
+      "sourceHeaders": [
+        ["學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "系所代碼", "系所名稱", "教師聘書職級", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數", "專任教師減授授課原因之時數"],
+        ["學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "系所代碼", "系所名稱", "教師聘書職級", "小計", "兼任行政職或執行專案計畫", "論文指導教授", "教學、研究、服務績效卓著者", "新進或擔任客、講座", "課程安排因素", "申請休假、進修或研究等", "借調或合聘教師", "其他"]
+      ],
+      "headers": ["學年度", "學期", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "聘書職級", "兼任行政職或執行專案計畫", "論文指導教授", "教學、研究、服務績效卓著者", "新進或擔任客、講座", "課程安排因素", "申請休假、進修或研究等", "借調或合聘教師", "其他"],
+      "stopBefore": ["統計說明", "資料來源"],
+      "columnMapping": [1, 2, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18],
+      "dataRowPolicy": {
+        "allowedTransforms": ["skipLeadingSourceRows"],
+        "skipLeadingRows": 4,
+        "range": "row_after_header_and_declared_skip_through_first_physical_blank"
+      }
+    }
+  ]
+}
