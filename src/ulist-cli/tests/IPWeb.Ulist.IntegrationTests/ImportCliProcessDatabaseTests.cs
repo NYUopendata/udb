@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
+using IPWeb.Ulist.Application;
 using IPWeb.Ulist.Infrastructure;
 using Microsoft.Data.SqlClient;
 
@@ -36,7 +37,7 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
     }
 
     private sealed record CliResult(int ExitCode,JsonElement Output);
-    private async Task<CliResult> RunAsync(string target,string? temporary=null,string mode="commit")
+    private async Task<CliResult> RunAsync(string target,string? temporary=null,string mode="commit",string? replace=null)
     {
         // Published afresh by the container runner, never a stale working-tree artifact.
         var dll=Environment.GetEnvironmentVariable("ULIST_CONTAINER_CLI_DLL") ?? throw new InvalidOperationException("FreshCliRequired");
@@ -46,6 +47,7 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
         foreach(var argument in new[]{dll,"import","--input",Path.Combine(fixture,"standard.xlsx"),"--manifest",Path.Combine(fixture,"manifest.json"),
             "--year","114","--semester","1","--section","third","--source","TVEDB","--mode",mode,
             "--connection-env","ULIST_PROCESS_TEST_CONNECTION","--result-dir",Output})start.ArgumentList.Add(argument);
+        if(replace is not null){start.ArgumentList.Add("--replace-batch");start.ArgumentList.Add(replace);}
         start.Environment["ULIST_PROCESS_TEST_CONNECTION"]=target;
         start.Environment["DOTNET_EnableDiagnostics"]="0";
         if(temporary is not null)start.Environment["TMPDIR"]=temporary;
@@ -69,12 +71,16 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
     {await using var c=await ContainerDatabaseTests.OpenAsync();await using var q=new SqlCommand(sql,c);return Convert.ToInt64(await q.ExecuteScalarAsync(),CultureInfo.InvariantCulture);}
 
     private static async Task<IReadOnlyDictionary<string,string>> Snapshot()
+        => (await CaptureRows()).ToDictionary(t=>t.Key,t=>Convert.ToHexStringLower(
+            SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(t.Value)))));
+
+    private static async Task<IReadOnlyDictionary<string,string[]>> CaptureRows()
     {
         await using var c=await ContainerDatabaseTests.OpenAsync();
         var tables=new List<string>();
         await using(var names=new SqlCommand("SELECT name FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') ORDER BY name",c))
         await using(var reader=await names.ExecuteReaderAsync())while(await reader.ReadAsync())tables.Add(reader.GetString(0));
-        var result=new SortedDictionary<string,string>(StringComparer.Ordinal);
+        var result=new SortedDictionary<string,string[]>(StringComparer.Ordinal);
         foreach(var table in tables)
         {
             await using var q=new SqlCommand("SELECT * FROM dbo.["+table.Replace("]","]]",StringComparison.Ordinal)+"]",c);
@@ -85,7 +91,7 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
                 rows.Add(JsonSerializer.Serialize(values));
             }
             rows.Sort(StringComparer.Ordinal);
-            result.Add(table,Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(rows)))));
+            result.Add(table,rows.ToArray());
         }
         return result;
     }
@@ -101,6 +107,99 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
         var mappings=await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP");Assert.True(mappings>5);
         Assert.Equal(1000+mappings,await Number("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
     }
+
+    [Fact]
+    [Trait("CaseId","D07")]
+    public async Task RealCliReplacementPreservesAllExistingRowsAcrossYearProviderSemesterSectionAndBatch()
+    {
+        await using(var c=await ContainerDatabaseTests.OpenAsync())
+        await using(var seed=new SqlCommand("""
+            INSERT dbo.SYS_B_PERIOD(PERIOD_KEY,PERIOD_SERIAL_KEY,YEAR,SEMESTER,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+            VALUES('000000000003',1,113,1,'Y','2026/11/03 00:00:00','fixture',1),
+                  ('000000000004',1,114,2,'Y','2026/11/03 00:00:00','fixture',1);
+            INSERT dbo.SYS_SEQ(ID,DESCRIPTION,NOW_VALUE,START_VAL,MAX_VAL,ID_LEN)
+            VALUES('OTHER_RPT','preserve other sequence',123,10,99999,8);
+            UPDATE dbo.SYS_SEQ SET DESCRIPTION='preserve import settings',START_VAL=1,MAX_VAL=2147483647,ID_LEN=12 WHERE ID='SEQ_RPT';
+            """,c))await seed.ExecuteNonQueryAsync();
+        var scopes=new[]{
+            (Batch:"outside-year",Year:113,Semester:1,Section:"third",Provider:"TVEDB",Reject:false),
+            (Batch:"outside-provider",Year:114,Semester:1,Section:"third",Provider:"HEDB",Reject:false),
+            (Batch:"outside-section",Year:114,Semester:1,Section:"first",Provider:"TVEDB",Reject:false),
+            (Batch:"outside-semester",Year:114,Semester:2,Section:"third",Provider:"TVEDB",Reject:false),
+            (Batch:"old-selected",Year:114,Semester:1,Section:"third",Provider:"TVEDB",Reject:false),
+            (Batch:"outside-rejected",Year:113,Semester:1,Section:"first",Provider:"HEDB",Reject:true)
+        };
+        var store=new SqlImportBatchStore(connection);
+        foreach(var scope in scopes)
+        {
+            // Synthetic arranged history: rebuild candidates for its actual period/provider.
+            // These modified in-memory packages are not claimed to be reader-verified external workbooks.
+            var original=ImportCommitDatabaseTests.Prepared(scope.Batch,scope.Section,scope.Reject);
+            var package=original.Package with {
+                Scope=new(scope.Year,scope.Semester,scope.Section,scope.Batch),
+                Origins=original.Package.Origins.ToDictionary(o=>o.Key,o=>o.Value with {Provider=scope.Provider}),
+                Tables=original.Package.Tables.Select(t=>new StandardSourceTable(t.Schema,t.Rows.Select(r=>new StandardSourceRow(r.Schema,r.RowNumber,
+                    r.Schema.Headers.Select((h,i)=>h=="來源單位"?scope.Provider:h=="縣市別名稱"?"臺北市":r.Values[i]))).ToArray())).ToArray()
+            };
+            var references=new ImportReferenceSnapshot(scope.Year==113?"000000000003":scope.Semester==2?"000000000004":"000000000001",
+                original.References.Systems,original.References.Cities);
+            var campuses=original.Campuses with {Rows=original.Campuses.Rows.Select(r=>r with {Input=r.Input with {Provider=scope.Provider}}).ToArray()};
+            var prepared=new PreparedImport(package,references,campuses,new ImportCandidatePlanner(new ImportStorageContract()).Build(package,references,campuses,DateTimeOffset.UnixEpoch));
+            var request=ImportCommitIdentity.Create(package,new(),[],null);
+            await store.CommitAsync(prepared,request,(receipt,map,ct)=>new CommittedImportReport().BuildAsync(prepared,receipt,map,ct));
+        }
+        Assert.Equal(6,await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+        Assert.Equal(6,await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SELECTION"));
+        var before=await CaptureRows();var sequence=await Number("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'");
+        // Existing histories must exercise normal, rejected and diagnostic rows, not just empty tables.
+        foreach(var table in new[]{"SYS_B_UNIVERSITY","SYS_B_TEACHER","SYS_B_COLLEGE_WRONG","SYS_B_DEPARTMENT_WRONG",
+            "SYS_B_DEP_DET_WRONG","SYS_B_TEACHER_WRONG","SBR_IMPORT_ERROR","ULIST_IMPORT_ISSUE"})Assert.NotEmpty(before[table]);
+        AssertOutcome(await RunAsync(connection),6,"ExplicitBatchReplacementRequired",false);
+        AssertRowsEqual(before,await CaptureRows());Assert.False(Directory.Exists(Output));
+
+        var result=await RunAsync(connection,replace:"old-selected");
+        AssertOutcome(result,2,"CommittedWithIssues",true);
+        var batch=result.Output.GetProperty("Scope").GetProperty("BatchId").GetString()!;
+        Assert.Equal("synthetic-special-text",batch);
+        ImportCommitReceipt receipt;
+        await using(var c=await ContainerDatabaseTests.OpenAsync())
+        await using(var q=new SqlCommand("SELECT RECEIPT_JSON FROM dbo.ULIST_IMPORT_BATCH WHERE BATCH_ID=@batch",c))
+        {q.Parameters.AddWithValue("@batch",batch);receipt=JsonSerializer.Deserialize<ImportCommitReceipt>((string)(await q.ExecuteScalarAsync())!)!;}
+        // Seven data rows plus twelve provenance header rows; source conservation includes both.
+        Assert.Equal(19,receipt.SourceRows);Assert.Equal(result.Output.GetProperty("Issues").GetInt32(),receipt.IssueCount);
+        var added=receipt.CandidateTables.ToDictionary(t=>t.Key,t=>t.Value,StringComparer.Ordinal);
+        added.Add("ULIST_IMPORT_BATCH",1);added.Add("ULIST_IMPORT_ROW_MAP",receipt.CandidateTables.Values.Sum());
+        added.Add("ULIST_IMPORT_SOURCE_RESULT",receipt.SourceRows);added.Add("ULIST_IMPORT_ISSUE",receipt.IssueCount);
+        var after=await CaptureRows();Assert.Equal(before.Keys,after.Keys);
+        foreach(var table in before.Keys.Except(new[]{"SYS_SEQ","ULIST_IMPORT_SELECTION"}))
+        {
+            // All columns, including binary report archives, timestamps and NULLs; preserve duplicate counts.
+            var actual=after[table].GroupBy(r=>r,StringComparer.Ordinal).ToDictionary(g=>g.Key,g=>g.Count());
+            foreach(var old in before[table].GroupBy(r=>r,StringComparer.Ordinal))
+                Assert.True(actual.GetValueOrDefault(old.Key)>=old.Count(),"ChangedOrMissingExistingRow:"+table);
+            Assert.Equal(before[table].Length+added.GetValueOrDefault(table),after[table].Length);
+        }
+        // Selection replacement is the single authorized existing-row change; all five other scopes stay selected.
+        var selections=before["ULIST_IMPORT_SELECTION"].Select(row=>{
+            var values=JsonSerializer.Deserialize<JsonElement[]>(row)!;
+            return values[4].GetString()=="old-selected" ? JsonSerializer.Serialize(new object[]{114,1,"third","TVEDB",batch}) : row;
+        }).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(selections,after["ULIST_IMPORT_SELECTION"]);
+        Assert.Equal(2,before["SYS_SEQ"].Length);
+        var next=sequence+receipt.CandidateTables.Values.Sum();
+        var sequences=before["SYS_SEQ"].Select(row=>{
+            var values=JsonSerializer.Deserialize<object?[]>(row)!;
+            if(((JsonElement)values[0]!).GetString()=="SEQ_RPT")values[2]=next;
+            return JsonSerializer.Serialize(values);
+        }).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(sequences,after["SYS_SEQ"]);
+        Assert.Equal(next,await Number("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        var reports=ReportFiles(Output);Assert.Equal(7,reports.Length);
+        AssertOutcome(await RunAsync(connection,replace:"old-selected"),2,"AlreadyImported",true);
+        AssertRowsEqual(after,await CaptureRows());Assert.Equal(reports,ReportFiles(Output));
+    }
+    private static void AssertRowsEqual(IReadOnlyDictionary<string,string[]> before,IReadOnlyDictionary<string,string[]> after)
+    {Assert.Equal(before.Keys,after.Keys);foreach(var table in before.Keys)Assert.Equal(before[table],after[table]);}
 
     [Fact]
     [Trait("CaseId","D06")]

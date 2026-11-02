@@ -326,3 +326,12 @@ M02直接執行FrmTeacherQuery獨立SQL，比較原九欄排序序列及同序�
 第一輪69通過、1新增缺表案例誤預期exit4；查原CLI分類並新增底層例外型別／SQL 208斷言後，改固定exit3，第二輪70項全通過。兩輪容器均清除。344一般xUnit、Release build／publish及整合專案建置通過，零警告零錯誤；Python沿用I19，沒有正式庫存取、全量真實來源或DOCX重播。
 
 D06／M02補足後64案例為56已證、7部分、1未證，剩D07與7項書冊案例。詳[I21證據](evidence/implementation-qa-target-order.json)。目標active，元培只跳過公函補值；worklog／handoff與測試證據atomic commit、不push。
+
+## I22：跨年度、來源、學期、section與批次的完整既有資料保留
+
+- 前一commit為`c38174de9`。D07補足，64案例為57已證／6部分／1未證；7個剩餘案例皆為書冊。只有測試與文件變更，正式庫未存取。
+- 在全新容器先放入6批合成歷史，涵蓋不同年度、來源、學期、section、同範圍舊批及拒絕批；確保正常資料、四種WRONG、品質錯誤及ledger不是空集合。真正CLI不帶replace回exit6且所有表不變；帶明示替換才成功。
+- 核對所有dbo表的既有完整資料列多重集合，包含報告archive、NULL、timestamp與trace；新增筆數核對新收據。只允許指定selection切換及SEQ_RPT合法增加，其他5個selection、另一計數列與配號設定均相同。再次同命令回AlreadyImported，全表與7檔報告hash完全不變。
+- 歷史資料為記憶體修改合成fixture後重建候選，無宣稱所有歷史來自重新驗證的標準Excel；新批由真正CLI讀固定套件。來源共19列（12標題／7資料），不可只用輸出資料列當來源守恆總數。
+- 71項容器xUnit通過，26表415欄DDL回讀一致，fresh publish成功、容器移除已驗證。首次70通過1失敗是上述來源數誤假設，修正後通過；保留失敗紀錄。一般344項沿用I21，Python27項沿用I19，未重跑全量或DOCX。
+- [本批證據](evidence/implementation-qa-scope-preservation.json)含來源與私人產物hash。下一輪從剩餘書冊依賴、實際文件與渲染驗收繼續；授權／字型問題已問未答，不重複詢問。

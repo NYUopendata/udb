@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I21補足D06／M02；64案例為56已證、7部分、1未證。詳[案例對照](qa-case-evidence.md)及[I21證據](evidence/implementation-qa-target-order.json)。344項一般xUnit及70項新容器xUnit通過，Python27項沿用I19。本批沒有產品業務程式變更或正式庫存取。元培只跳過公函補值。前一commit為`0d68ec2cf`，本批SHA由git log取得；以本節及I21交接為準，歷史限制與更正仍保留。
+整體目標active。最新I22補足D07；64案例為57已證、6部分、1未證。詳[案例對照](qa-case-evidence.md)及[I22證據](evidence/implementation-qa-scope-preservation.json)。71項新容器xUnit通過；一般344項沿用I21、Python27項沿用I19。本批沒有產品程式變更或正式庫存取。元培只跳過公函補值。前一commit為`c38174de9`，本批SHA由git log取得；以本節及I22交接為準，歷史限制與更正仍保留。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I21實跑344項一般xUnit與70項新容器xUnit，全部通過且容器移除已驗證；Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I22實跑71項新容器xUnit，全部通過且容器移除已驗證；一般344項沿用I21、Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -232,3 +232,12 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 最新/tmp/ulist-acceptance-i2/container-qa-i21-second.json及同名前綴TRX為70通過、cleanup verified；first是69通過1錯預期，亦已清除。一般/tmp/ulist-i21-verify.log為344項與build／publish；沒有Python／全量／DOCX重跑。
 - 下一步D07應在同容器預置不同年度、不同provider與舊批，核對全部既有目標／ledger列逐欄或語意多重集合仍在；新批會新增列，不能拿全表前後hash必須完全相同作錯誤判準。若替換同scope舊批，只允許該selection切換，舊業務列／archive不改；SYS_SEQ依法增加另核對。
 - 書冊授權／字型已問未答，勿重問相同問題；依I10私有legacy GemBox探測可繼續評估相容路徑，但不抑制產品NU1701、不用替代字型冒稱渲染完成。正式庫未存取、不push、其他工作檔與stash保留。
+
+## I22最新交接
+
+- I21 commit為`c38174de9`（上輪commentary曾誤植，已更正）。D07已補足，剩7項全為書冊：B02／B03／B04／B06／B07／B08／B09；完整DOCX與渲染仍未驗收，不宣稱整體完成。
+- ImportCliProcessDatabaseTests新增6批合成歷史：113 third TVEDB、114 third HEDB、114 first TVEDB、114學期2 third TVEDB、114學期1 third TVEDB舊選定批，以及113 first HEDB拒絕批。由既有Prepared fixture改scope／來源並重建候選與相符period，不宣稱這些安排資料全部經Excel reader；真正CLI新批仍讀固定special-text-package。
+- Snapshot抽出CaptureRows，舊hash案例沿用完全相同的全列序列化。新案比較每張dbo表全部舊列及重複基數、封存binary、NULL與timestamp；增量依新收據核對。只有指定selection改批次，SEQ_RPT增加合法候選數；其餘5個selection、另一計數列與配號設定全欄不變。拒絕替換、成功、重送及七報告hash都有真進程／DB斷言。
+- 最終/tmp/ulist-acceptance-i2/container-qa-i22-second.json及同名前綴TRX為71通過、cleanup verified。first為70通過1失敗：誤把7資料列當全部來源，實際provenance有12標題＋7資料共19列；已修正並保留失敗證據。兩次容器皆已移除。一般344項／Python27項未重跑，分別沿用I21／I19；整合build及runner重新publish成功。
+- 下一步查書冊剩餘情境與既有授權／字型相容方案。I10舊GemBox在.NET10存301段只是私人研究，不能當完整四命令驗收；不抑制產品NU1701、不用替代字型或免費拆檔冒充完成。資源問題已問未答，不重問相同問題。
+- 沒有正式DB存取、真實資料未入Git、沒有全量原始資料或DOCX重播。只提交本批測試及證據／進度／交接文件，不push，其他未追蹤檔與stash保留。

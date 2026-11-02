@@ -7,7 +7,7 @@
 
 **先達成邏輯與功能等價；規則以程式碼為主，文件僅參考，已明確指定的調整另列例外。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
-**目前QA（I21）：64個案例已逐項對照，56項已證、7項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
+**目前QA（I22）：64個案例已逐項對照，57項已證、6項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
 
 ## 使用者已指定的範圍
 
@@ -37,7 +37,7 @@
 | [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
 | [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |
 | [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
-| [qa-case-evidence.md](qa-case-evidence.md) | 64案例實際斷言、執行證據、8項尚未完整證明的情境及六項QA處置 |
+| [qa-case-evidence.md](qa-case-evidence.md) | 64案例實際斷言、執行證據、7項尚未完整證明的情境及六項QA處置 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |

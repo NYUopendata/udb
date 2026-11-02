@@ -1,19 +1,19 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `0d68ec2cf` 加 I21 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `c38174de9` 加 I22 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
-「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I21沒有正式庫存取，所有資料庫測試均在全新loopback容器。
+「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I22沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 ## 執行與證據邊界
 
-- T0：Python真實openpyxl／profiles與合成XLSX；I19重跑27項通過，另由合成高教BIFF產生器固定非空欄位；I21未修改或重跑Python。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
-- T1／T2：.NET 10、xUnit＋NSubstitute；I21有344項通過，Release build／publish零警告零錯誤。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
-- T3：I21全新SQL Server容器70項通過，包含既有5項真正import進程故障／恢復及本批6項邊界，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
+- T0：Python真實openpyxl／profiles與合成XLSX；I19重跑27項通過，另由合成高教BIFF產生器固定非空欄位；I22未修改或重跑Python。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
+- T1／T2：.NET 10、xUnit＋NSubstitute；I21有344項通過，Release build／publish零警告零錯誤；I22未改一般測試或產品，沿用此證據。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
+- T3：I22全新SQL Server容器71項通過，包含既有目標／進程故障及本批跨年度／來源／學期／section／批次保留案例，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
 - T4：I14原始13檔→標準→同容器三個寫入命令→BookModel；I15原Form正常物件品質與存庫核對。I16重算兩批30份私有產物hash全部一致，沒有把歷史全量回放宣稱為本輪重跑。
 - T5：只有小型合成DOCX結構與完整BookModel；完整149校DOCX、實際字型渲染與逐頁視覺驗收未完成。
-- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I21另重跑新CLI建置。舊CLI未在本輪重跑。
+- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I22的容器runner重新publish新CLI並建置整合測試。舊CLI未在本輪重跑。
 
-重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20執行見[進程摘要](evidence/implementation-qa-cli-process.json)，I21最新執行見[本批摘要](evidence/implementation-qa-target-order.json)。
+重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20執行見[進程摘要](evidence/implementation-qa-cli-process.json)，I21執行見[目標與排序摘要](evidence/implementation-qa-target-order.json)，I22最新執行見[跨範圍保留摘要](evidence/implementation-qa-scope-preservation.json)。
 
 ## 64個案例
 
@@ -68,7 +68,7 @@
 | D04 | 已證 | I16明確化[交易故障斷言][import-db]及全表／五ledger回滾；I17同檔加入實際UK校區鍵碰撞（2601／2627），先確認學校bulk已完成，再核對本批目標及ledger零殘留、SYS_SEQ回1000、原校區逐值保留。[SQL容量][storage]超長拒絕。沒有宣稱IDENTITY消耗值回復。 |
 | D05 | 已證 | [匯入容器][import-db]三個並行同批操作僅一個新增、配號一次；I14同命令重送資料與報告hash不變，帶issue仍exit2。 |
 | D06 | 已證 | [匯入容器][import-db]修訂明示replace、保留舊批及first／second／third獨立selection。I21[工具邊界][target-boundary]三種錯server／catalog於連線前拒絕，允許目標但缺marker亦拒絕並恢復；[真正CLI][cli-process]必要教師表缺失回exit3／ImportRejected，還原表後全部dbo資料列／ledger／配號不變，重送正常。非測試目標限制屬驗收工具；不宣稱產品只能連容器或已預檢所有schema差異。 |
-| D07 | 部分 | I14各階段凍結當批全部目標與五ledger；[產製容器][material-db]其他section及人工列保留。年度／provider／批次三種範圍外資料同時預置，並對全部表做前後語意hash的獨立測例仍缺。 |
+| D07 | 已證 | I22[實際CLI][cli-process]先放入不同年度／provider／學期／section及同範圍舊批，共6批，包含正常、四種WRONG、品質與來源ledger。未明示替換回exit6且全表不變；明示替換成功後所有既有dbo列逐欄多重集合保留，新增數符合收據，原6份archive不改。只切換指定selection及增加SEQ_RPT；其他5個selection、另一配號與全部配號設定不變。七檔報告與全部表在重送後完全相同。歷史由合成fixture在記憶體改scope後重建候選，不宣稱六批都經Excel reader驗證；新批由真正CLI讀標準套件。 |
 | D08 | 已證 | I6[validate runner][validate-runner]全量CLI使用SELECT-only帳號、明確拒DML、26表及配號不變；[協調測試][validation-test]兩QueryService各一次且報告來源守恆。 |
 | D09 | 已證 | I20[真正CLI進程][cli-process]目的地被檔案占用→exit5／CommittedReportPending／Committed=true；唯一receipt與archive存在。刪期間基準使prepare不可用後原命令仍恢復七報告檔、exit2／AlreadyImported；再重送全部dbo表逐列hash（含五ledger與SYS_SEQ）、archive及報告位元hash不變。未用service回傳代替進程退出碼。 |
 | D10 | 已證 | I20[進程案例][cli-process]報告TMPDIR為檔案→exit4／ImportFailed／false、所有dbo資料列及配號不變。三種真實TCP故障：COMMIT前中斷→exit4／false且回滾；回應遺失但可查證→exit2／AlreadyImported／true；查證也斷→exit4／CommitOutcomeUnknown／null，直連新連線證實已提交。各案恢復／再重送不重寫，逐表與報告hash不變。此新增證據限import進程；另兩命令維持三store×三故障原證據，不擴張成全量命令故障驗收。 |
@@ -120,17 +120,17 @@
 | QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06工具目標與缺表回滾由I21補足，不把模型庫等同正式實寫。 |
 | QA-04 | 列明契約缺口已解除 | 狀態／提交／issue／exit對照與恢復介面已固定。I20實際import進程補足有issue重送、查證連線仍失敗時null、報告補齊再重送及基準不可用仍恢復；全部表／配號及報告不重寫。I18 M05已有不同operation競爭同一舊selection；三store TCP原證據仍保留界限。此結論不代表其他書冊或scope案例完成。 |
 | QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；有效授權／PMingLiU及完整渲染仍未解除。 |
-| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02。表中「部分／未證」不得視為測試已完成。 |
+| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07。表中「部分／未證」不得視為測試已完成。 |
 
 ## I17更正與剩餘工作
 
 I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
 
-目前56項已證、7項部分、1項未證。剩餘案例為D07及B02／B03／B04／B06／B07／B08／B09。
+目前57項已證、6項部分、1項未證。剩餘案例為B02／B03／B04／B06／B07／B08／B09。
 
 ## 下一輪順序與停止條件
 
-先補跨年度／provider／批次的範圍外資料不變，再完成書冊資源與渲染驗收；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
+D07跨範圍保留已補足；接續書冊依賴失敗、實際文件產出與渲染驗收，並評估原有GemBox資源的相容路徑；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
 
 書冊資源問題只阻止依賴有效授權／字型的完整文件及渲染；不停止獨立QA。若可用資源仍缺，維持B07未證，不使用替代字型或免費模式切碎文件冒充完成。元培僅略過4筆校區公函補值，其他資料照常；馬偕未核定跳過。任何正式庫寫入都不在允許範圍。
 

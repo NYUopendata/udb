@@ -175,3 +175,6 @@ I20起`test-full-schema.py`在私人目錄重新publish CLI，透過`ULIST_CONTA
 [ContainerTargetBoundaryTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerTargetBoundaryTests.cs)固定三個非允許的server／database組合，確認在連線前回IsolatedContainerRequired；在已驗證容器暫移用途marker，則回ContainerMarkerMissing，finally恢復後可重連。這是驗收工具的操作限制，不新增「產品只能連容器」條件，也不授權正式寫入。
 
 I21的[真正CLI測試](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs)暫時改名必要教師表，實際SqlBulkCopy以InvalidOperationException包住SQL 208，現有CLI因此回exit3／ImportRejected／Committed=false。還原表名後核對所有dbo資料列、ledger與SYS_SEQ保持原狀，重送才正常提交。本案證明必要表缺失時拒絕與交易回滾；不是宣稱產品在所有DML前已掃描所有schema差異。完整415欄metadata另由runner初始化時核對。
+
+
+I22另在相同真正CLI測試類加入跨年度／來源／學期／section／批次保留案例：6批合成歷史含正常、四種WRONG與品質錯誤。明示替換只改對應selection與SEQ_RPT增量，全部舊資料／封存、多重集合、其他配號與設定保持；重送後全表及七檔報告完全不變。最新71項容器測試通過，詳[跨範圍證據](../../core/design/ulist-cli-migration/evidence/implementation-qa-scope-preservation.json)。
