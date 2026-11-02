@@ -22,13 +22,13 @@ def docker(*args):
     return subprocess.check_output(['docker', *args], text=True).strip()
 
 
-def run(package, reference_path, campus_path, output, skips):
+def run(package, reference_path, campus_path, output, skips, after_import=None):
     if output.exists(): raise ValueError('OutputAlreadyExists')
     references = json.loads(reference_path.read_text())
     campus = json.loads(campus_path.read_text())['rows']
     schema = json.loads((HERE/'full-schema-source.json').read_text())
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in package.iterdir() if p.is_file()}
-    name = 'ulist-import-commit-' + secrets.token_hex(4)
+    container_name = 'ulist-import-commit-' + secrets.token_hex(4)
     password = 'UlistA9!' + secrets.token_hex(24)
     reader_password = 'UlistR9!' + secrets.token_hex(24)
     image = docker('image', 'inspect', 'mcr.microsoft.com/mssql/server:2022-latest', '--format', '{{.Id}}')
@@ -37,12 +37,12 @@ def run(package, reference_path, campus_path, output, skips):
     with tempfile.TemporaryDirectory(prefix='ulist-import-commit-') as directory:
         private = Path(directory)
         env = private/'container.env'
-        env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD=' + password + '\nMSSQL_PID=Developer\n')
+        env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD=' + password + '\nMSSQL_PID=Developer\nMSSQL_MEMORY_LIMIT_MB=1536\n')
         env.chmod(0o600)
-        docker('run', '--detach', '--rm', '--name', name, '--label', 'udb-purpose=ulist-import-commit',
-               '--publish', '127.0.0.1::1433', '--env-file', str(env), image)
+        docker('run', '--detach', '--rm', '--name', container_name, '--label', 'udb-purpose=ulist-import-commit',
+               '--publish', '127.0.0.1::1433', '--memory', '3g', '--env-file', str(env), image)
         try:
-            info = json.loads(docker('inspect', name))[0]
+            info = json.loads(docker('inspect', container_name))[0]
             assert info['Config']['Labels']['udb-purpose'] == 'ulist-import-commit' and not info['Mounts']
             binding = info['NetworkSettings']['Ports']['1433/tcp'][0]
             assert binding['HostIp'] == '127.0.0.1'
@@ -176,10 +176,10 @@ def run(package, reference_path, campus_path, output, skips):
                             row = dict(zip(headers,values)); source_id = row['來源列識別碼']
                             if source_id in teachers:
                                 manager = sheet.title.endswith('主管')
-                                name,external,expertise,agency,agent_name = teachers[source_id]
-                                assert name==(row['教師姓名'] or '') and external==(row['校庫人員唯一識別碼'] or '')
+                                teacher_name,external,expertise,agency,agent_name = teachers[source_id]
+                                assert teacher_name==(row['教師姓名'] or '') and external==(row['校庫人員唯一識別碼'] or '')
                                 assert expertise==('-' if manager else row['學術專長'] or '')
-                                if agency=='Y': assert agent_name==name
+                                if agency=='Y': assert agent_name==teacher_name
                                 checked_teachers+=1
                             if source_id in programs:
                                 assert programs[source_id]==tuple(Decimal(row[key]).quantize(Decimal(1),rounding=ROUND_HALF_UP) for key in ('畢業學分','一般修業年限','最高修業年限'))
@@ -195,7 +195,8 @@ def run(package, reference_path, campus_path, output, skips):
                     else: denied=False
                     assert denied
             assert hashes=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in package.iterdir() if p.is_file()}
-            report = dict(status='Passed', mode='commit', container_only=True, production_used_for_acceptance=False,
+            derived = after_import(port,password,reader_password,child_env,manifest,results) if after_import else None
+            report = dict(derived_acceptance=derived,status='Passed', mode='commit', container_only=True, production_used_for_acceptance=False,
                 only_candidate_rows_added=True, replay_does_not_allocate_or_write=True,
                 source_row_map_verified=True, issues_all_fields_verified=True,
                 teacher_source_fields_verified=checked_teachers, program_decimals_verified=checked_programs, published_schools_preserved=True, read_only_account_write_denial_verified=True, input_hashes_unchanged=True,
@@ -203,10 +204,14 @@ def run(package, reference_path, campus_path, output, skips):
                 exit_code=process.returncode, image_id=image, result=result,
                 reference_sha256=hashlib.sha256(reference_path.read_bytes()).hexdigest(), campus_sha256=hashlib.sha256(campus_path.read_bytes()).hexdigest(),
                 complete_import_commit_tested=True, all_fields_vs_legacy_verified=False)
-            with output.open('x') as stream: json.dump(report,stream,ensure_ascii=False,indent=2);stream.write('\n')
-            output.chmod(0o600)
-            print(json.dumps({k:v for k,v in report.items() if k!='result'},ensure_ascii=False))
-        finally: docker('rm','--force',name)
+
+        finally:
+            docker('rm','--force',container_name)
+            assert container_name not in docker('ps','--all','--format','{{.Names}}').splitlines(), 'ContainerCleanupFailed'
+        report['container_removed_verified']=True
+        with output.open('x') as stream: json.dump(report,stream,ensure_ascii=False,indent=2);stream.write('\n')
+        output.chmod(0o600)
+        print(json.dumps({k:v for k,v in report.items() if k!='result'},ensure_ascii=False))
 
 
 if __name__=='__main__':

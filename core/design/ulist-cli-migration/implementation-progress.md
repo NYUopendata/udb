@@ -68,16 +68,27 @@
 - 3個協調測試有效RED→GREEN，新增6個一般測試；最終246項xUnit／NSubstitute、Release build／publish通過。容器19項包括原11項＋8項完整交易／恢復；合成正常候選全部欄位及參照逐值核對，四種WRONG皆實寫。
 - 全量兩來源107,074列：200,963筆業務／關聯／錯誤列寫入，89,059正常教師、491學制WRONG、215教師WRONG及181個legacy issue；所有來源處置與1,253個issue保留。元培4筆skip原因、馬偕2筆校區拒絕及3筆前處理拒絕未遺失。
 - 新連線核對DB增量、全部row map與原公開學校；重送原命令沒有新增或配號。Python直接讀標準Excel核對89,059教師的姓名／ID／專長／代理姓名、9,256學制三個decimal，另對全部issue欄位與Excel逐值比對。
-- 全量CLI exit2／Committed=true；22.633秒是該次量測，不作SLA。容器測畢移除，來源hash不變；本批未連線正式DB。私有最新產物import-commit-i7-final.json及其-results/，合成交易證據commit-synthetic-i7-archive.json。
+- 全量CLI exit2／Committed=true；22.633秒是該次量測，不作SLA。來源hash不變；本批未連線正式DB。I8更正：I7的runner清理失效，殘留容器於I8才確認移除，原清理宣稱撤回。私有最新產物import-commit-i7-final.json及其-results/，合成交易證據commit-synthetic-i7-archive.json。
 - [證據摘要](evidence/implementation-import-commit.json)。沒有原WinForms全欄位oracle、SQL提交瞬間斷線注入或其他三命令驗收，不能標整體完成。
+
+## I8：教師專長差異、QC交易與可恢復報告
+
+- 前一commit為`52a7903cd`。expertise-diff完成report／commit，正常教師三路與WRONG直接比較，不需要Teacher Query。QueryService一批載入SQL collation下的配對及相等事實，純Domain `ExpertiseDifference.Apply`保留NULL真值表。
+- 本期依selection／row map指定批次，歷史明示公開年度／學期／section；不加入當期發布gate或教師去重。多筆歷史保留全部組合，投影身份含參與join的RPT_SEQ，避免同TeacherKey多版本被合併。
+- QC、SYS_SEQ、操作收據、pair row map及報告archive同交易；fresh snapshot衝突拒絕、失敗回滾。既有人工QC不改動，同次操作不重送；報告發布失敗exit5，以OperationId恢復原報告。
+- 正式來源只SELECT擷取113學期1 SECOND公開基準必要欄位，包含151校及83,011教師；未變更正式DB。九表快照存私人目錄，容器初始化後逐欄及重複次數回讀核對。與校區最新114 SECOND的用途分開。
+- 全量容器：107,074原始來源先完成import，再比較89,274教師／主管來源與83,011歷史投影；89,313比較組合中18,317 Selected、70,996 Excluded、0儲存拒絕。獨立SQL對五個QC業務欄位及重複次數完全一致；唯讀報告、人工QC保留、報告恢復及重送均通過。
+- 一般測試259、容器27全部通過，Release build／publish零警告零錯誤。差異規則初始7項有效RED；同TeacherKey實體版本案例先失敗，再補RPT_SEQ身份通過。含跨來源同名同校碼隔離、SQL大小寫／尾端空白、NULL、WRONG、快照衝突與QC回滾。
+- 全量SQL曾因錯估基數採Nested Loops造成重複掃描；觀察實際request／plan後加入RECOMPILE、HASH JOIN、MAXDOP 2，沒有更改比較語意。最終比較／提交／恢復回放85.495秒是一次量測，不作SLA。
+- 更正I7清理宣稱：runner教師姓名覆蓋容器名稱，造成殘留；I8核對用途／loopback／無mount後補移除。改用container_name，兩個runner均確認移除後才產Passed報告；本批全量與27項容器測試皆確認清理完成。
+- [設計](expertise-diff.md)及[證據](evidence/implementation-expertise-diff.json)。沒有執行原WinForms整支程式或COMMIT瞬間網路故障注入；不把獨立SQL比對擴張為所有legacy功能等價。
 
 ## 下一個完整功能邊界
 
-1. WI06：expertise-diff，依原Form三路正常＋WRONG與明示上一期公開baseline比較，選差異寫QC；以selection／row map隔離本期修訂，不直接掃同section全部歷史列。
-2. WI07：create-material-view，保留每個教師來源身份、處理學制join展開及250字儲存邊界；獨立preview／commit與receipt。
-3. WI08：creat-book，核對年度／section參數化、字典／校序、GemBox與中文字型，再作DOCX內容及渲染驗收。
-4. WI09：四命令完整原始回放、其餘業務欄位等價證據、兩套CLI獨立建置及交付。保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
+1. WI07：create-material-view，保留每個教師來源身份、處理學制join展開及250字儲存邊界；獨立preview／commit與receipt。
+2. WI08：creat-book，核對年度／section參數化、字典／校序、GemBox與中文字型，再作DOCX內容及渲染驗收。
+3. WI09：四命令完整原始回放、其餘業務欄位等價證據、兩套CLI獨立建置及交付。保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
 
 ## 目前不可宣稱已完成的項目
 
-其他三命令及2張後續目標表、書冊、全部QA關閉、原WinForms全欄位等價及提交瞬間網路故障驗收。import檢查／提交／重送／結果恢復已完成本批容器驗收。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。
+create-material-view及SYS_RPT_TEACHER_QUERY、creat-book書冊、全部QA關閉、原WinForms全欄位等價及提交瞬間網路故障驗收。import檢查／提交／重送及expertise-diff比較／QC提交／結果恢復已完成容器驗收。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。

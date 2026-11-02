@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。另三命令尚未完成。
+狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view及creat-book尚未完成。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -45,6 +45,7 @@
 | [primitive-design.md](primitive-design.md) | 參考型別primitive、Shared／legacy對照、共用欄位驗證與測試 |
 | [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
 | [import-commit.md](import-commit.md) | 匯入交易、五表ledger、重送／替換及結果恢復 |
+| [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |
 | [execution-plan.md](execution-plan.md) | WI00～WI09，每批七要素與提交邊界 |
@@ -84,7 +85,7 @@
 
 ## 7. Current progress
 
-P1～P7規劃完成；I1～I7已完成完整import檢查／提交／重送／報告恢復。246項一般測試、19項容器測試及107,074來源完整提交通過；200,963筆目標記錄，Committed=true／exit2，來源問題與元培核定skip保留。其他三命令及原WinForms全欄位等價仍未完成。最新以[handoff.md](handoff.md)、[實作進度](implementation-progress.md)及[交易證據](evidence/implementation-import-commit.json)為準。
+P1～P7規劃完成；I1～I8已完成import及expertise-diff。259項一般測試、27項容器測試通過；完整原始來源匯入後，89,274筆教師／主管來源對83,011筆歷史投影產生18,317筆QC差異，與獨立SQL逐值及重複基數一致。查詢資料與書冊、原WinForms全欄位等價及最終QA仍未完成。最新見[handoff.md](handoff.md)、[實作進度](implementation-progress.md)及[I8證據](evidence/implementation-expertise-diff.json)。I7容器清理失效的原宣稱已更正，I8補清理並驗證移除。
 
 ## 重現本輪文件檢查
 

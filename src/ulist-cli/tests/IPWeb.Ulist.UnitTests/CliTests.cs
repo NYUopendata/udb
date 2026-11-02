@@ -5,7 +5,7 @@ namespace IPWeb.Ulist.UnitTests;
 public sealed class CliTests
 {
     [Theory]
-    [InlineData("import")] [InlineData("expertise-diff")]
+    [InlineData("import")]
     [InlineData("create-material-view")] [InlineData("creat-book")]
     public void UnimplementedCommand_NeverClaimsSuccess(string command)
     {
@@ -13,6 +13,15 @@ public sealed class CliTests
         Assert.Equal(4, CliHost.Run([command], output, TextWriter.Null));
         using var json = JsonDocument.Parse(output.ToString());
         Assert.Equal("NotImplemented", json.RootElement.GetProperty("Status").GetString());
+        Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
+    }
+    [Fact]
+    public void ExpertiseMissingArgumentsIsRejectedWithoutDatabaseAccess()
+    {
+        using var output = new StringWriter();
+        Assert.Equal(3, CliHost.Run(["expertise-diff"], output, TextWriter.Null));
+        using var json = JsonDocument.Parse(output.ToString());
+        Assert.Equal("ExpertiseRejected", json.RootElement.GetProperty("Status").GetString());
         Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
     }
     [Fact]

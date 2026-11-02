@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；其他三命令仍回`NotImplemented`／exit 4。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。create-material-view與creat-book仍回`NotImplemented`／exit 4。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -38,7 +38,7 @@ I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表�
 
 ## 本批測試證據
 
-246個一般.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0；I7新增6項協調與報告恢復測試。既有測試驗證235列只查QueryService一次；I3／I4真實SQL在獨立容器驗證，I7另有19項容器測試；教師差異、查詢投影及書冊仍未完成。
+259個一般.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0。既有測試驗證235列只查校區QueryService一次；I8另有27項容器測試，含差異SQL collation／NULL、多歷史版本、來源隔離、並行重送及QC回滾。查詢投影與書冊仍未完成。
 
 本次元培校區資料依使用者決定跳過自動補值：在比較命令增加`--skip-campus-schools TVEDB:5009`。只影響指定來源／校庫學校碼的校區補值；原列仍輸出SkippedDataIssue與原因。沒有未處理錯誤時回ComparedWithSkips／exit0，不能把Skipped列計為已填值或已通過每校唯一Y。
 
@@ -86,3 +86,18 @@ src/ulist-cli/artifacts/publish/ulist import --mode validate \
 提交後報告寫不出時回exit5及Committed=true，以同一命令及可用目錄重送即可恢復。已存在且完全相同的報告不重寫；不同內容不覆蓋。有issue的原批重送仍回exit2；提交狀態不能確認時回exit4及Committed=null。原五sheet報告另附receipt.json、row-map.jsonl。完整語意與限制見[交易設計](../../core/design/ulist-cli-migration/import-commit.md)。
 
 I7實際全量容器提交200,963筆業務／關聯／錯誤記錄，107,074來源全部可追蹤；重送未重配號或新增。Python獨立核對教師來源欄位、學制小數及issue欄位；未執行原WinForms全欄位oracle，不將部分逐值比對稱為全部業務等價。
+
+## 教師專長差異
+
+```sh
+src/ulist-cli/artifacts/publish/ulist expertise-diff --mode report \
+  --year 114 --semester 1 --section first --source all --batch <import-batch-id> \
+  --baseline-year 113 --baseline-semester 1 --baseline-section second \
+  --connection-env ULIST_TEST_CONNECTION --result-dir /private/new-expertise-report
+```
+
+本期使用選定的匯入批次；公開歷史以明示年度／學期／section讀取。QueryService一次批次SQL完成正常三路及WRONG配對，純規則保留SQL NULL語意，沒有教師去重、不需先執行create-material-view。report不配號不寫QC，輸出Selected／Excluded／Rejected及Issues Excel、比較快照與hash。
+
+改為`--mode commit`將差異寫QC，配號、操作收據、pair row map及報告archive同交易。可加`--baseline-snapshot <report輸出的BaselineHash>`鎖定已檢閱基準。提交後發布失敗回exit5／Committed=true，以同scope加`--operation <OperationId>`恢復原報告；一般重送辨識相同快照不新增QC。既有人工QC保持原狀，不處理審核／發布生命週期。
+
+I8全量容器比較89,274本期教師／主管來源與83,011歷史投影，18,317個差異組合寫QC，與獨立SQL五欄逐值及重複基數完全一致。完整行為、使用者例外及限制見[教師專長差異](../../core/design/ulist-cli-migration/expertise-diff.md)。

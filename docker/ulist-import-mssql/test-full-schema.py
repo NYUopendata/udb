@@ -45,10 +45,10 @@ def run(output):
     with tempfile.TemporaryDirectory(prefix='ulist-schema-') as folder:
         private = Path(folder)
         env = private/'container.env'
-        env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD=' + password + '\nMSSQL_PID=Developer\n')
+        env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD=' + password + '\nMSSQL_PID=Developer\nMSSQL_MEMORY_LIMIT_MB=1536\n')
         env.chmod(0o600)
         docker('run', '--detach', '--rm', '--name', name, '--label', 'udb-purpose=ulist-schema-acceptance',
-               '--publish', '127.0.0.1::1433', '--env-file', str(env), image)
+               '--publish', '127.0.0.1::1433', '--memory', '3g', '--env-file', str(env), image)
         try:
             info = json.loads(docker('inspect', name))[0]
             assert info['Config']['Labels']['udb-purpose'] == 'ulist-schema-acceptance'
@@ -84,6 +84,7 @@ def run(output):
                 assert actual['database']['collation_name'] == snapshot['database']['collation_name']
                 with connection.cursor() as cursor:
                     cursor.execute((HERE/'02-import-ledger.sql').read_text())
+                    cursor.execute((HERE/'03-expertise-ledger.sql').read_text())
             config = private/'connection.txt'
             config.write_text(f'Server=127.0.0.1,{port};Database=UlistSchemaAcceptance;User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True')
             config.chmod(0o600)
@@ -105,14 +106,17 @@ def run(output):
                           ddl_sha256=hashlib.sha256(ddl.encode()).hexdigest(), image_id=image,
                           database_acceptance_target='isolated_container_only', dotnet_test_exit_code=tests.returncode,
                           synthetic_import_commit_tested=tests.returncode == 0, complete_import_tested=False,
-                          ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest())
-            with output.open('x') as stream:
-                json.dump(report, stream, indent=2); stream.write('\n')
+                          ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest(),
+                          expertise_ledger_ddl_sha256=hashlib.sha256((HERE/'03-expertise-ledger.sql').read_bytes()).hexdigest())
             if tests.returncode:
                 raise RuntimeError('ContainerIntegrationTestsFailed')
-            return report
         finally:
             docker('rm', '--force', name)
+            assert name not in docker('ps','--all','--format','{{.Names}}').splitlines(), 'ContainerCleanupFailed'
+        report['container_removed_verified'] = True
+        with output.open('x') as stream:
+            json.dump(report, stream, indent=2); stream.write('\n')
+        return report
 
 
 if __name__ == '__main__':

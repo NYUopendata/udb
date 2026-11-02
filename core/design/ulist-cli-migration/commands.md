@@ -1,6 +1,6 @@
 # 四個命令的行為契約
 
-本頁是四命令完整契約；I7已實作import validate／commit、錯誤Excel、重送與結果恢復，其餘三命令尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
+本頁是四命令完整契約；I8已實作import validate／commit及expertise-diff report／commit、結果Excel、重送與恢復；create-material-view及creat-book尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
@@ -42,7 +42,8 @@ ulist import --input standard.xlsx --manifest manifest.json
 
 ```text
 ulist expertise-diff --year 114 --source TVEDB --section third --batch <current-id>
-  --baseline-year 113 --baseline-section second --baseline-snapshot <published-id>
+  --baseline-year 113 --baseline-section second
+  [--baseline-snapshot <expected-baseline-sha256>]
   --mode report|commit --connection-env ULIST_TEST_CONNECTION
   --result-dir <new-run-directory>
 ```
@@ -56,6 +57,8 @@ ulist expertise-diff --year 114 --source TVEDB --section third --batch <current-
 `report`輸出比較結果，不寫QC；`commit`將選中差異寫`QC_TEACHER_EXPERTISE`，欄位映射沿用SqlExecute（HIS_EXPERTISE、TEACHER_KEY、DATA_SOURCE等），與receipt同一交易。每個被選中的本期列／歷史列組合有可追溯結果，報表分開列來源筆數、比較組合數及QC寫入筆數。
 
 不管理既有QC的重新審核、停用、重新啟用或人工狀態；不以既有QC狀態決定新的業務流程。只對同次比較操作以current hash＋baseline hash＋rules hash及receipt防止重送。超出DB長度時報錯，不截字；技術冪等不代表教師去重。
+
+詳細實作與證據見[教師專長差異](expertise-diff.md)。`--baseline-snapshot`是可選的實際比較快照SHA-256 pin，不是任意版本名稱或匯出檔hash。提交後報告無法發布時，以相同scope加`--operation <OperationId>`恢復已提交報告，不重讀現在的歷史基準。
 
 ## create-material-view
 

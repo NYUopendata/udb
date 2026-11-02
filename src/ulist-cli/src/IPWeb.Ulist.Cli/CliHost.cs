@@ -10,7 +10,7 @@ public static class CliHost
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
             output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book> [options]");
-            output.WriteLine("一覽表獨立CLI。import支援validate／commit；其餘命令建置中。");
+            output.WriteLine("一覽表獨立CLI。import與expertise-diff已接通；其餘命令建置中。");
             return 0;
         }
         if (!Commands.Contains(args[0], StringComparer.Ordinal))
@@ -28,6 +28,12 @@ public static class CliHost
                 output.WriteLine("唯讀比對公函發送地；取最新年度的SECOND，缺少時不退回舊年度，沒有資料庫寫入。");
                 return 0;
             }
+            if (args[0] == "expertise-diff")
+            {
+                output.WriteLine("ulist expertise-diff --mode <report|commit> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --baseline-year <year> --baseline-semester <1|2> --baseline-section <first|second|third> --connection-env <name> --result-dir <directory> [--baseline-snapshot <sha256>] [--operation <committed-id>]");
+                output.WriteLine("三路及WRONG獨立比較；不需Teacher Query。--operation恢復已提交報告，不重查基準或重寫QC。");
+                return 0;
+            }
             output.WriteLine($"ulist {args[0]} --year <year> --source <HEDB|TVEDB|all> --section <first|second|third>");
             output.WriteLine("此命令尚未實作。");
             return 0;
@@ -36,6 +42,7 @@ public static class CliHost
             return CampusComparisonCommand.RunAsync(args[2..], output).GetAwaiter().GetResult();
         if (args[0] == "import" && args.Contains("--mode", StringComparer.Ordinal))
             return ImportValidationCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
+        if (args[0] == "expertise-diff") return ExpertiseCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         output.WriteLine(JsonSerializer.Serialize(new CommandResult("NotImplemented", args[0], "此命令尚未實作，未執行任何資料寫入", false)));
         return 4;
     }

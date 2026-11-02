@@ -150,6 +150,20 @@
 - 3個協調情境先得到有效RED再實作；新增6個一般測試，246項通過，Release build／publish零警告零錯誤。新增8項容器測試（含兩種失敗theory），連同原11項共19項通過；涵蓋正常欄位逐值、四種WRONG、並行、重送、替換、section並存及報告恢復／損壞。
 - 初次容器測試誤用開啟後ConnectionString（密碼已被SqlClient移除），改從私人連線檔讀取；另一教師數量assertion範圍誤含校／院教師，改查明確系教師關聯。兩者為測試fixture修正，不當作業務有效RED。
 - 全量最新import-commit-i7-final.json：107,074來源全部追蹤，200,963筆業務／關聯／錯誤列寫入，89,059正常教師、491學制WRONG、215教師WRONG、181舊issue；總診斷1,253，exit2／Committed=true。來源處置與I6一致，保留元培4筆skip、馬偕2筆校區拒絕及3筆前處理拒絕。
-- Python新連線核對各表增量、所有row map、原公開學校及重送無配號／新增；直接讀標準Excel逐值核對89,059教師姓名／ID／專長／代理姓名、9,256學制三個decimal，所有issue欄位與報表一致。輸入hash未變、只讀帳號拒寫、容器測完移除。本批完全沒有連線正式庫。
+- Python新連線核對各表增量、所有row map、原公開學校及重送無配號／新增；直接讀標準Excel逐值核對89,059教師姓名／ID／專長／代理姓名、9,256學制三個decimal，所有issue欄位與報表一致。輸入hash未變、只讀帳號拒寫。I8更正：I7的容器清理宣稱不成立，runner變數覆蓋造成殘留，已於I8補清理並驗證。本批完全沒有連線正式庫。
 - 報告／原始資料僅存私人目錄；Git只收程式、合成fixture、DDL與摘要hash。全量時間22.633秒只是一筆量測；沒有原WinForms全欄位oracle或COMMIT瞬間斷線注入驗收。
 - 下一步WI06差異選取寫QC，接WI07教師查詢與WI08書冊；後續必須用selection／row map隔離歷史修訂。整體目標仍active。更新worklog／handoff及交易說明，selective atomic commit，不push，保留既有未追蹤檔與stash。
+
+## I8：教師專長差異、QC交易與可恢復報告（2026-11-03）
+
+- 前一commit為`52a7903cd`。expertise-diff完成report／commit，正常教師三路與WRONG直接比較，不需要Teacher Query。QueryService一批載入SQL collation下的配對及相等事實，純Domain `ExpertiseDifference.Apply`保留NULL真值表。
+- 本期依selection／row map指定批次，歷史明示公開年度／學期／section；不加入當期發布gate或教師去重。多筆歷史保留全部組合，投影身份含參與join的RPT_SEQ，避免同TeacherKey多版本被合併。
+- QC、SYS_SEQ、操作收據、pair row map及報告archive同交易；fresh snapshot衝突拒絕、失敗回滾。既有人工QC不改動，同次操作不重送；報告發布失敗exit5，以OperationId恢復原報告。
+- 正式來源只SELECT擷取113學期1 SECOND公開基準必要欄位，包含151校及83,011教師；未變更正式DB。九表快照存私人目錄，容器初始化後逐欄及重複次數回讀核對。與校區最新114 SECOND的用途分開。
+- 全量容器：107,074原始來源先完成import，再比較89,274教師／主管來源與83,011歷史投影；89,313比較組合中18,317 Selected、70,996 Excluded、0儲存拒絕。獨立SQL對五個QC業務欄位及重複次數完全一致；唯讀報告、人工QC保留、報告恢復及重送均通過。
+- 一般測試259、容器27全部通過，Release build／publish零警告零錯誤。差異規則初始7項有效RED；同TeacherKey實體版本案例先失敗，再補RPT_SEQ身份通過。含跨來源同名同校碼隔離、SQL大小寫／尾端空白、NULL、WRONG、快照衝突與QC回滾。
+- 全量SQL曾因錯估基數採Nested Loops造成重複掃描；觀察實際request／plan後加入RECOMPILE、HASH JOIN、MAXDOP 2，沒有更改比較語意。最終比較／提交／恢復回放85.495秒是一次量測，不作SLA。
+- 更正I7清理宣稱：runner教師姓名覆蓋容器名稱，造成殘留；I8核對用途／loopback／無mount後補移除。改用container_name，兩個runner均確認移除後才產Passed報告；本批全量與27項容器測試皆確認清理完成。
+- [設計](expertise-diff.md)及[證據](evidence/implementation-expertise-diff.json)。沒有執行原WinForms整支程式或COMMIT瞬間網路故障注入；不把獨立SQL比對擴張為所有legacy功能等價。
+
+- 下一步WI07 create-material-view，再接WI08 creat-book及WI09總驗收；整體目標仍active。更新worklog／handoff與證據，使用coding selective atomic commit，不push，保留其他工作檔。

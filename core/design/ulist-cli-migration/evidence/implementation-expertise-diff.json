@@ -1,0 +1,227 @@
+{
+  "boundary": "I8",
+  "date": "2026-11-03",
+  "base_commit": "52a7903cd",
+  "scope": "expertise-diff report/commit/recovery and acceptance runner cleanup correction",
+  "source_hashes": {
+    "docker/ulist-import-mssql/03-expertise-ledger.sql": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "docker/ulist-import-mssql/expected/expertise-diff.sql": "5af13044a3521594aa12a2daa99ac6f067558f89c2ccd1281a756dd70d04d10a",
+    "docker/ulist-import-mssql/expertise_baseline_snapshot.py": "937fb4fedcda5aaf82dffdbd06fb40628317e56a6b2fd54acc03bc40c944b7ea",
+    "docker/ulist-import-mssql/test-expertise-diff.py": "58a49dbd2cadce6be52d598288384b4aafba2db20cce3e70a783e4a17543963e",
+    "docker/ulist-import-mssql/test-full-schema.py": "62c6f318f379e8de0a2a210510288bf55c1ee7ce707f5d766d2d21705b415231",
+    "docker/ulist-import-mssql/test-import-commit.py": "2fa9d70b8f28e3b3c6ab642a8be6dff45196910a7673787b332932f84afadd5d",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseComparison.cs": "99a57f921560ef1845993b5a7445f854ad71be187150ea9e37d920059f18b93f",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs": "5a3d4584eebec0f88cda27881311a1c0595dd0fbc0964bf1001092fc9ca28643",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseCommand.cs": "b2b53c3369b3ede3307c45299d1f8a4d15ad7014b4a17c57d34f14d7ac6c5f97",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/ExpertiseDifference.cs": "2d0a3503640a7801b3e522882b4850d0aee3030bed213db3a9f3503c892b9233",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/CommittedImportReport.cs": "adc260d9bf7e0aa0738fa00048f696c4d4fef40543b93f35a86b66a6d947811c",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReport.cs": "c9807fe77640a301e0c03857c5140e447aac68ed297e0a7c9fc9e26210cd26e0",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj": "484185a69c9c3042c4f685d1e76d1c7239510f296a0374dd65c5d521419cfd36",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ResultArchivePublisher.cs": "92e1225da9112ff50bf4619c29164fbbd81ac2d5399f561fa532c93e77a92510",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/ReadExpertiseComparison.sql": "4ddcb8c559352c27ab7f4a3e3eb3290c9ba59ccd53c982ed99e96c9aba590e7a",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlExpertiseQueryService.cs": "d2204153b03e3c150b4b3b0601f636070141962ad931556a25bb89d41fd8b3c8",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlExpertiseStore.cs": "3738ff67112b6236ee4240131512e4faf891979122e65133a7f20f403995017b",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ExpertiseDatabaseTests.cs": "0b137dd6286652df4c7853deebf5e3ce207c023fed036fa81ec98a36b88772e4",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "ba546457f2209f29dda88983a3ec94a7d8c9e7e9356c5f77ba553af3d1e5dfbd",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs": "49fe228cbb6f23a571d4fab2bc915d2ae32e0c5a693b14245f85edeaed9a956c",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseDifferenceTests.cs": "3be6a537a7f6cc91bdfc4f3fddb466b1b0a6c69a601d966afff0c2f434793799",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertisePlannerTests.cs": "b7aca56b91a78b9c8d7abd73b7cf88f8f433ce77e5b792fb5f86a3c8a6f052c6",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseReportTests.cs": "ef47618ac607d215d8693f21a0b279737df0da42686637dac3a60ca114b3d3eb"
+  },
+  "private_evidence": [
+    {
+      "path": "/tmp/ulist-i8-verify-v4.log",
+      "sha256": "55ad61c19b8b0232e1fb653c35519bbb45433063f29ee27506b74a26a3b8d98d",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i8-red.log",
+      "sha256": "c25a62c4ba9e3657a15dc352864207ecba9f098309b037638e3ac44ca7f52e0b",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i8-versions-red.log",
+      "sha256": "98ed95bfa6b4fe307ebc6587d4617404efd0cf9225964f0a1ffda05c61cbdb20",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4.json",
+      "sha256": "9ff88703ee4c36c96671c7fa18424c82b8eb79691b0ffb11411eefc2ff9c3849",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/verification.json",
+      "sha256": "7cdcf3c75e11f32a9d8875ea760c2800d1f84c023b933394a29c7c3d95a861c9",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-synthetic-i8-final.json",
+      "sha256": "66fedb61f7961d08ed2d564f4342776e74fd0688dfdfefd257d0cab95bef4988",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-synthetic-i8-final-trx/container.trx",
+      "sha256": "eb6cc381361fd5e28c310aa5fcba4abf5bf428122c8af09a0638699973eca885",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-baseline-113-second.json",
+      "sha256": "654a68458bc05c807f7869ea88e57d4d2e90c836df716d943ad49399d90c099d",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/container-cleanup-i8.json",
+      "sha256": "da4b8c545226b92d46671671f2d9b73040187e80fc3fff655517b226b1bc4479",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/committed/expertise-diff.xlsx",
+      "sha256": "a8b1764f11eb8f42306f091a2ee771be6f9bf111f035c656689ea88b3c045809",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/committed/qc-row-map.jsonl",
+      "sha256": "e0bf924d83486d41ef630008f18b3607bf166dc665c416d33d1d3ffdfeafaad4",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/committed/qc-receipt.json",
+      "sha256": "70bb79634c18d16c9b639a3d5cbc757c3d42691553de902510486c20789cbdea",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/committed/expertise-diff.xlsx.sha256",
+      "sha256": "1c26818621e6b5d12c8af0067ca490a8aa34a5b877db591483f9629f661ac009",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/committed/run-result.json",
+      "sha256": "87c6a0caee6292dbfda71b46c98668d35bb2f1892fd905ec0a981c6c0015c3e2",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/expertise-full-i8-v4-expertise/committed/snapshot.json",
+      "sha256": "5edd381a8aff5df1d990f79ba732ca41dafcc7a881dec8f40ff787553f50fa24",
+      "committed_to_git": false
+    }
+  ],
+  "tests": {
+    "general_passed": 259,
+    "container_passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "build_warnings": 0,
+    "build_errors": 0,
+    "release_publish": true,
+    "effective_red": [
+      "7 pure SQL-null decision cases failed before implementation",
+      "same TeacherKey physical history versions initially collapsed pair identities; failed before RPT_SEQ identity correction"
+    ]
+  },
+  "full_package": {
+    "status": "Passed",
+    "mode": "commit",
+    "container_only": true,
+    "production_used_for_acceptance": false,
+    "only_candidate_rows_added": true,
+    "replay_does_not_allocate_or_write": true,
+    "source_row_map_verified": true,
+    "issues_all_fields_verified": true,
+    "teacher_source_fields_verified": 89059,
+    "program_decimals_verified": 9256,
+    "published_schools_preserved": true,
+    "read_only_account_write_denial_verified": true,
+    "input_hashes_unchanged": true,
+    "source_ids_independently_conserved": true,
+    "source_rows": 107074,
+    "elapsed_seconds": 21.536,
+    "exit_code": 2,
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "reference_sha256": "6f935befc66cb940f07fab35298271b0d35723a3495bc91288b2b5623c2da773",
+    "campus_sha256": "458c0538edc26df6a671c7aabdff7d10660f44429a3d4d89f99d0acdd00d83f6",
+    "complete_import_commit_tested": true,
+    "all_fields_vs_legacy_verified": false,
+    "container_removed_verified": true
+  },
+  "expertise": {
+    "status": "Passed",
+    "database_acceptance": "isolated_container_only",
+    "source_rows": 89274,
+    "current_projections": 89274,
+    "historical_rows": 83011,
+    "comparison_pairs": 89313,
+    "qc_rows": 18317,
+    "storage_rejected_pairs": 0,
+    "dispositions": {
+      "Excluded": 70996,
+      "Selected": 18317
+    },
+    "baseline_sha256": "654a68458bc05c807f7869ea88e57d4d2e90c836df716d943ad49399d90c099d",
+    "current_hash": "727e7ec80a0a925e63e778591c6d898af85b391557a1b4fc145888f16a2ca510",
+    "baseline_hash": "546a7db449290b2db783e56b50a962475fb6f8f99d81e9a70c1c5667488eb596",
+    "operation_id": "56adab692aa943b8fda88013f08989fb756d32160e8e29afa13d90e86fbfc034",
+    "baseline_source_fields_round_trip_verified": true,
+    "independent_sql_multiset_equal": true,
+    "manual_qc_preserved": true,
+    "report_read_only_verified": true,
+    "committed_report_pending_recovered": true,
+    "replay_no_additional_write": true,
+    "teacher_query_not_required": true,
+    "elapsed_seconds": 85.495,
+    "original_legacy_application_executed": false,
+    "output_sha256": {
+      "expertise-diff.xlsx": "a8b1764f11eb8f42306f091a2ee771be6f9bf111f035c656689ea88b3c045809",
+      "qc-row-map.jsonl": "e0bf924d83486d41ef630008f18b3607bf166dc665c416d33d1d3ffdfeafaad4",
+      "qc-receipt.json": "70bb79634c18d16c9b639a3d5cbc757c3d42691553de902510486c20789cbdea",
+      "expertise-diff.xlsx.sha256": "1c26818621e6b5d12c8af0067ca490a8aa34a5b877db591483f9629f661ac009",
+      "run-result.json": "87c6a0caee6292dbfda71b46c98668d35bb2f1892fd905ec0a981c6c0015c3e2",
+      "snapshot.json": "5edd381a8aff5df1d990f79ba732ca41dafcc7a881dec8f40ff787553f50fa24"
+    }
+  },
+  "baseline": {
+    "year": 113,
+    "semester": 1,
+    "section": "second",
+    "source_access": "fixed SELECT only; production never mutated or used for functional acceptance",
+    "table_counts": {
+      "SYS_B_PERIOD": 1,
+      "SYS_B_UNIVERSITY": 151,
+      "SYS_B_COLLEGE": 712,
+      "SYS_B_DEPARTMENT": 4105,
+      "SYS_B_COLLEGE_GROUP": 4105,
+      "SYS_B_TEACHER": 83011,
+      "SYS_B_UNI_TEA": 10871,
+      "SYS_B_COL_TEA": 1036,
+      "SYS_B_DEP_TEA": 71104
+    },
+    "uncaptured_required_columns": "synthetic container-only values and serial identities",
+    "source_atomic_snapshot_claimed": false
+  },
+  "cleanup_correction": {
+    "status": "RemovedAndVerified",
+    "captured_at_utc": "2026-11-02T16:47:19.222778+00:00",
+    "containers": [
+      "ulist-import-commit-87e5b0de",
+      "ulist-import-commit-30913cfc",
+      "ulist-import-commit-34ee7ead",
+      "ulist-import-commit-7c067f8d"
+    ],
+    "cause": "test-import-commit.py reused container name variable for a teacher name; cleanup did not target the created container",
+    "previous_claim_corrected": "I7 field/full acceptance teardown was not verified; containers remained until this correction"
+  },
+  "restrictions": {
+    "production_modified": false,
+    "database_acceptance": "isolated_container_only",
+    "containers_removed_verified": true,
+    "teacher_rows_committed_to_git": false,
+    "pushed": false
+  },
+  "remaining": [
+    "create-material-view",
+    "creat-book",
+    "all-field legacy equivalence evidence",
+    "SQL COMMIT acknowledgment network-fault injection",
+    "QA findings closeout and full four-command acceptance"
+  ],
+  "overall_goal_complete": false
+}

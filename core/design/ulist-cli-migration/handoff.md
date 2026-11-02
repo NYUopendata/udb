@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。I1～I7已完成完整import validate／commit、五表ledger、重送／替換及結果恢復。另三命令尚未完成，不能標整體完成。最新見[實作進度](implementation-progress.md)、[交易設計](import-commit.md)及[I7證據](evidence/implementation-import-commit.json)。前一commit為`000c85022`，本批SHA由git log取得。
+整體目標active。I1～I8已完成import validate／commit及expertise-diff report／commit、重送與報告恢復。create-material-view與creat-book尚未完成，不能標整體完成。最新見[實作進度](implementation-progress.md)、[差異設計](expertise-diff.md)及[I8證據](evidence/implementation-expertise-diff.json)。前一commit為`52a7903cd`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，20項Python測試；.NET246項一般測試使用xUnit＋NSubstitute，另有19項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，20項Python測試；.NET259項一般測試使用xUnit＋NSubstitute，另有27項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -37,6 +37,18 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 - 後續命令應用ULIST_IMPORT_SELECTION＋ULIST_IMPORT_ROW_MAP挑本期資料；替換保留舊資料，不能只依年度／section掃全部修訂。teacher key仍是每列獨立，不新增跨期主檔。
 - 已驗收正常候選逐欄寫入及四種WRONG實寫；全量只對上述教師／學制／issue做直接來源逐值核對，不把它擴張成原WinForms全欄位oracle。其餘業務等價證據與QA總結仍待補。
 
+## I8最新交接
+
+- 最新完整回放：`/tmp/ulist-acceptance-i2/expertise-full-i8-v4.json`及其`-expertise/`；27項容器測試：`expertise-synthetic-i8-final.json`及同名前綴TRX；一般259項測試／build／publish：`/tmp/ulist-i8-verify-v4.log`。v1／v2為fixture／資源失敗，v3為診斷慢查詢後刻意停止，不作最終驗收。
+- 全量89,274教師／主管來源、83,011歷史投影，89,313配對中18,317差異寫QC，五個業務欄位及重複基數與獨立SQL一致；70,996排除保留原因，沒有儲存拒絕。保留人工QC、report唯讀、pending報告恢復及重送不增列／配號皆已驗證。
+- 產品QueryService批次SQL依native collation配對；Domain只接受相等事實並套NULL真值。SQL不要求先有Teacher Query；當期只用選定批次，不能重新加入ACTIVE=N gate。歷史以公開學校period＋Teacher IMPORT_TYPE判定，不新增teacher ACTIVE gate。
+- 投影身份含參與join的RPT_SEQ，不能退回只用TeacherKey。多版本／多歷史全部保留；WRONG不DISTINCT，不用無用的跨校院系join擴張。HIS_EXPERTISE／UNIT超容量拒絕該pair，不截字。
+- 操作身份含request／兩側hash／rules；commit fresh snapshot再次核對，同import共用交易鎖。`--operation`直接恢復原receipt，不重讀現在基準；`--baseline-snapshot`可選pin是CLI實際BaselineHash，不是快照檔hash或自訂名稱。
+- 公開基準`expertise-baseline-113-second.json`由正式來源九個固定SELECT取得，只含比較必要欄位；無寫入或正式功能驗收。容器補合成必要欄位及serial，回讀所有擷取欄位及重複次數。這不是正式RPT_SEQ／serial完整備份，也不宣稱來源九結果集為原子快照。
+- 查詢錯估基數的實際plan證據後加入RECOMPILE／HASH JOIN／MAXDOP 2；全量驗收85.495秒，不承諾SLA。避免同時啟動大量SQL測試容器；runner限制3g容器／1536MB SQL記憶體。
+- I7更正：test-import-commit.py的name被教師姓名覆蓋，原容器移除宣稱無效。I8已依用途核對後清理，證據`container-cleanup-i8.json`；既有I7資料核對不受影響，歷史source hash不重寫。現兩個runner確認容器消失後才寫Passed報告，本批皆成功清理。
+- 完整legacy WinForms、COMMIT瞬間斷線及全部QA結案仍未完成；下一步WI07／WI08，不能宣稱四命令已完成。
+
 ## P6 QA審查結果
 
 受審基準`c8bcbd6d5`。最新判定見[QA審查](qa-readiness-review.md)：有條件開始WI00及WI01明確的建置／primitive範圍；P6當時6項發現尚未關閉；I1～I7已按相依工作實作及補證，後續需作逐項QA結案。先處理當批會用到的規則處置、sidecar／身份契約、提交狀態與具體案例，再進入對應寫入工作。
@@ -45,12 +57,12 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 
 ## P7 最新執行方向
 
-使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；P7當時只更新方向與驗收基準；產品最新狀態見I7。
+使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；P7當時只更新方向與驗收基準；產品最新狀態見I8。
 
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
-2. 開始WI06 expertise-diff：逐路讀原Form／SqlExecute，固定NULL真值、多筆歷史配對與QC欄位expected；以當期selection／row map選批次，公開baseline明示並保存hash。
+2. WI06 expertise-diff已完成本批驗收；維持上述SQL／NULL／pair身份與恢復契約。不要因後續投影而改變教師比較基準。
 3. 接WI07 create-material-view與WI08 creat-book；import交易已可直接復用其批次／來源映射。先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected，不拿計數代替逐值或渲染驗收。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
@@ -78,7 +90,7 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 
 - 受控DDL已完成26表；參照快照與容器seed已完成，I7完整commit與receipt已接線。小數及專長長度已有實體／容器證據，不能無聲捨入或截字。
 - 技專單位類別缺值的實際reader行為；不得依格式猜類別或新增人員ID必填。
-- 上一期公開baseline的實際年度、section與hash；WRONG期間映射。
+- I8已封存113學期1 SECOND比較基準；後續重新驗收需明示scope並保留hash，WRONG使用同一公開基準，不沿用硬編碼日期。
 - 已有[ULISTBOOK_UNIVERSITY_LIST封存](../../../Docs/ERD/IP_114_PRODUCTION/views/ULISTBOOK_UNIVERSITY_LIST.md)，待核對年度／section參數化及校序字典；GemBox版本／授權及中文字型環境另查。
 - 115檔名格式仍是114.09.24內容，不能當作115學校清單已更新的證據。
 

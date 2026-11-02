@@ -26,7 +26,7 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
     private static async Task ClearAsync(SqlConnection c)
     {
         // Only the isolated marker-checked container reaches this test helper.
-        await using var query = new SqlCommand("SELECT name FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') ORDER BY CASE WHEN name='ULIST_IMPORT_BATCH' THEN 1 ELSE 0 END",c);
+        await using var query = new SqlCommand("SELECT name FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') ORDER BY CASE WHEN name IN ('ULIST_IMPORT_BATCH','ULIST_EXPERTISE_OPERATION') THEN 1 ELSE 0 END",c);
         var names = new List<string>(); await using (var r = await query.ExecuteReaderAsync()) while(await r.ReadAsync()) names.Add(r.GetString(0));
         foreach(var name in names)
         {
@@ -34,7 +34,7 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
             await clear.ExecuteNonQueryAsync();
         }
     }
-    private static PreparedImport Prepared(string batch = "batch-a", string section = "third", bool rejectSchool = false)
+    internal static PreparedImport Prepared(string batch = "batch-a", string section = "third", bool rejectSchool = false)
     {
         var root = Path.Combine(AppContext.BaseDirectory,"Fixtures","standard-package");
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"manifest.json")));

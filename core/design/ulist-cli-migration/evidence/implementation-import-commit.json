@@ -160,7 +160,7 @@
     "production_accessed_this_boundary": false,
     "production_modified": false,
     "database_acceptance": "isolated_container_only",
-    "containers_removed": true,
+    "containers_removed": false,
     "raw_teacher_data_committed": false,
     "pushed": false
   },
@@ -172,5 +172,15 @@
     "real SQL COMMIT acknowledgment network-fault injection",
     "QA findings closeout"
   ],
-  "overall_goal_complete": false
+  "overall_goal_complete": false,
+  "corrections": [
+    {
+      "boundary": "I8",
+      "date": "2026-11-03",
+      "issue": "I7欄位回放runner以教師姓名覆蓋容器名稱，原容器清理宣稱不成立",
+      "correction": "I8已依標籤、啟動時間及loopback／無mount確認，移除殘留容器並回查Docker驗證；runner改用獨立container_name，清理確認後才發布Passed證據",
+      "verification": "/tmp/ulist-acceptance-i2/container-cleanup-i8.json",
+      "import_data_verification_affected": false
+    }
+  ]
 }

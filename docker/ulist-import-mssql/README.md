@@ -42,7 +42,7 @@ runner建立全新loopback容器、固定測試DB及用途標記，重建26表�
 
 舊版IPEntities.GetsysKey是SYS_SEQ.NOW_VALUE的Int32計數，不是SQL SEQUENCE；新SqlReportKeyAllocator以UPDLOCK／HOLDLOCK參與呼叫端交易，不自行commit，不代填缺少的SEQ_RPT。其格式與容量依原碼，START_VAL／MAX_VAL／ID_LEN也不自行解讀成新規則。驗收計數由合成fixture起算，沒有讀取或使用正式配號值。
 
-numeric(18,0)實測SqlBulkCopy把1.25→1、1.50→2、-1.50→-2。這是相容行為證據，完整匯入尚須將原值與實際儲存值差異列入結果，不能無聲捨入。書冊View只封存在metadata、未部署或驗收；字典種子及完整匯入已於I6／I7接線，其他三命令仍待完成。
+numeric(18,0)實測SqlBulkCopy把1.25→1、1.50→2、-1.50→-2。這是相容行為證據，完整匯入尚須將原值與實際儲存值差異列入結果，不能無聲捨入。書冊View只封存在metadata、未部署或驗收；字典種子及完整匯入已於I6／I7接線，教師差異於I8完成，查詢投影與書冊仍待完成。
 
 ## 完整import validate容器回放
 
@@ -66,7 +66,7 @@ runner實際呼叫已publish的CLI，逐一核對107,074來源身份在Accepted�
 
 ## 完整import commit、重送與恢復
 
-[02-import-ledger.sql](02-import-ledger.sql)是CLI新增五表，不屬正式庫metadata。test-full-schema.py先驗證26表metadata，再初始化ledger並執行19項容器xUnit；新增8項涵蓋完整候選逐欄寫入、四種WRONG、兩種中途失敗回滾、同批重送／並行、明示替換、section並存及報告發布／損壞狀態。缺隔離標記時拒絕測試。
+[02-import-ledger.sql](02-import-ledger.sql)是CLI新增五表，不屬正式庫metadata。test-full-schema.py先驗證26表metadata，再初始化ledger；I7的19項容器xUnit中新增8項涵蓋完整候選逐欄寫入、四種WRONG、兩種中途失敗回滾、同批重送／並行、明示替換、section並存及報告發布／損壞狀態。缺隔離標記時拒絕測試。
 
 [全量commit runner](test-import-commit.py)同樣不接受正式連線，建立新的loopback容器，CLI使用該容器限定的讀寫帳號：
 
@@ -81,3 +81,30 @@ python3 docker/ulist-import-mssql/test-import-commit.py \
 驗收107,074來源身份、200,963筆候選記錄、row map、issue與報告封存hash，重送原命令確認無重插或配號；原公開學校保留。獨立Python逐筆核對89,059教師姓名／外部ID／專長／代理姓名、9,256學制的三個decimal及所有issue欄位。報告依輸入資料可能exit2／Committed=true，代表成功提交但仍有資料問題。
 
 與validate runner不同，這裡的容器本來就預期增加候選與ledger；另保留只讀帳號並確認拒寫。測完移除容器。未執行原WinForms全欄位oracle；數量、鍵及上述欄位核對不能代替全部業務等價。
+
+## 教師專長差異驗收
+
+[03-expertise-ledger.sql](03-expertise-ledger.sql)新增QC操作收據與pair row map兩表。`test-full-schema.py`目前會初始化02／03兩份ledger，執行27項容器測試；新增8項差異情境包含三路／WRONG、SQL collation及NULL、同TeacherKey不同實體版本、跨來源隔離、缺基準／未選定批次、並行冪等、快照衝突與QC失敗回滾。
+
+[公開基準collector](expertise_baseline_snapshot.py)只執行九個固定SELECT，只取比較必要欄位，不取QC狀態、配號值或聯絡資訊。下列唯讀匯出不是正式DB功能驗收；原始資料不得加入Git：
+
+```sh
+python3 docker/ulist-import-mssql/expertise_baseline_snapshot.py \
+  --config /private/Web.config --year 113 --semester 1 --section second \
+  --output /private/new-expertise-baseline.json
+```
+
+[完整差異runner](test-expertise-diff.py)先在新容器跑完整import，再初始化該基準；未擷取的必要欄位與serial以明示合成值建立，不宣稱完整實體備份。初始化後逐欄回讀全部擷取值與重複次數：
+
+```sh
+python3 docker/ulist-import-mssql/test-expertise-diff.py \
+  --package /private/normalized-package \
+  --references /private/new-reference-snapshot.json \
+  --campuses /private/latest-campus-baseline.json \
+  --baseline /private/new-expertise-baseline.json \
+  --output /private/new-expertise-verification.json --skip-campus-schools TVEDB:5009
+```
+
+runner不接受正式連線；比較expected由[獨立SQL](expected/expertise-diff.sql)產生，核對QC五個業務欄位及重複基數，另驗證唯讀report、人工QC保留、提交後報告恢復、重送不重插及Excel配對守恆。實際114 FIRST兩來源對113 SECOND基準：89,274本期來源、83,011歷史投影、89,313配對、18,317筆QC，沒有儲存拒絕。這是依原碼另寫SQL oracle，不是原WinForms實跑。
+
+I8修正I7全量runner的容器名稱被教師姓名覆蓋問題；舊殘留已核對用途後移除，I7「測完移除」原宣稱更正。現在完整import／差異與schema runner均在移除容器並確認不存在後，才產生含`container_removed_verified=true`的Passed報告。容器限制3GiB、SQL記憶體1536MB，不同時堆疊多個驗收容器。
