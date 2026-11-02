@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book已實際產出完整DOCX並核對內容，實際字型與逐頁渲染尚未驗收。
+狀態：規劃交付完成；產品已驗至DOCX內容，整體驗收受字型資源阻塞。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book已實際產出完整DOCX並核對內容，實際字型與逐頁渲染尚未驗收。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。

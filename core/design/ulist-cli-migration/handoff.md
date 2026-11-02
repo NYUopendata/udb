@@ -2,9 +2,9 @@
 
 ## 當前邊界
 
-最新I26已核對I25證據未變；剩餘B07／B09缺實際PMingLiU，沒有執行中的工作可等待。外部資源阻塞稽核第1次，目標尚未完成；見末段及[資源查核](evidence/completion-resource-audit-i26.json)。
+最新I28已連續三個goal turn確認B07／B09缺實際PMingLiU，沒有可等待的驗收程序或可自主解除的資源。整體未完成，依goal規則標記blocked；取得可用字型位置／渲染環境後才恢復逐頁驗收。見末段及[阻塞稽核](evidence/completion-resource-blocked-i28.json)。
 
-整體目標active。I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
+最近產品變更I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
@@ -285,3 +285,11 @@ I25交接檔：`/tmp/ulist-acceptance-i2/sequence-i25-third.json`與`sequence-i2
 - 本機LibreOffice 7.3.7.2可用，實際fc-list仍無PMingLiU／新細明體。剩B07／B09需要實際字型與舊／新版逐頁比較；不可用替代字型或XML宣告結案。原字型位置問題已提出，本輪不重問；GemBox授權已不需要。
 - 沒有活躍驗收程序可等待，也沒有可在缺字型時完成剩餘視覺判準的安全操作。整體目標仍未完成。為避免將歷史commit誤認成goal turn邊界，本輪從首次有明確紀錄的資源阻塞稽核開始計數（1）；若同一外部缺口連續三個goal turn仍成立且無法推進，依goal規則標記blocked。
 - [本輪查核](evidence/completion-resource-audit-i26.json)保存範圍。下一輪只確認是否有新字型位置／可存取渲染環境；若沒有，不重跑全量DB、不新增無關功能、不重問相同問題。不push，不動其他工作檔或stash。
+
+## I27／I28：外部資源阻塞確認與交接
+
+I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMingLiU，未收到新的字型位置或可存取渲染環境；tracked工作樹沒有其他變更。連同I26已連續三個goal turn確認同一外部缺口，符合blocked門檻，不能以狀態文件更新算成產品進展。
+
+剩B07／B09必須使用實際字型進行舊／新版逐頁比較。現有348一般、77容器測試、149校15份DOCX及62已證案例保持；本輪不重跑、不存取資料庫、不改產品。目標未完成，依規則標記blocked，停止無意義的重複確認。字型問題已提出，不重問；GemBox授權不再需要。
+
+恢復條件是取得先前詢問的可用字型位置或具備該字型的可存取渲染環境，再執行長姓名／簡史／多頁表格、缺字截字、聯絡欄及孤章檢查。不可改用其他字型或縮小完成定義。[阻塞稽核證據](evidence/completion-resource-blocked-i28.json)保留I27／I28觀察；無正式庫寫入、不push，其他工作檔與stash保留。
