@@ -89,7 +89,16 @@ def run(output):
             config = private/'connection.txt'
             config.write_text(f'Server=127.0.0.1,{port};Database=UlistSchemaAcceptance;User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True')
             config.chmod(0o600)
-            process_env = dict(os.environ, ULIST_CONTAINER_CONNECTION_FILE=str(config))
+            cli_dir = private/'cli'
+            publish = subprocess.run(['dotnet', 'publish', 'src/IPWeb.Ulist.Cli/IPWeb.Ulist.Cli.csproj',
+                                      '--no-restore', '-c', 'Release', '--output', str(cli_dir)],
+                                     cwd=ROOT/'src/ulist-cli', capture_output=True, text=True)
+            if publish.returncode:
+                print(publish.stdout); print(publish.stderr)
+                raise RuntimeError('ContainerCliPublishFailed')
+            cli_dll = cli_dir/'ulist.dll'
+            process_env = dict(os.environ, ULIST_CONTAINER_CONNECTION_FILE=str(config),
+                               ULIST_CONTAINER_CLI_DLL=str(cli_dll))
             project = 'tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj'
             result_dir = output.parent/(output.stem + '-trx')
             result_dir.mkdir(mode=0o700, exist_ok=False)
@@ -106,6 +115,7 @@ def run(output):
                           metadata_sha256=hashlib.sha256((HERE/'full-schema-source.json').read_bytes()).hexdigest(),
                           ddl_sha256=hashlib.sha256(ddl.encode()).hexdigest(), image_id=image,
                           database_acceptance_target='isolated_container_only', dotnet_test_exit_code=tests.returncode,
+                          cli_publish_exit_code=publish.returncode, cli_sha256=hashlib.sha256(cli_dll.read_bytes()).hexdigest(),
                           synthetic_import_commit_tested=tests.returncode == 0, complete_import_tested=False,
                           ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest(),
                           expertise_ledger_ddl_sha256=hashlib.sha256((HERE/'03-expertise-ledger.sql').read_bytes()).hexdigest(),

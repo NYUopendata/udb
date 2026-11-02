@@ -1,0 +1,187 @@
+{
+  "boundary": "I20 actual import CLI process report and COMMIT failures",
+  "status": "PartialOverallAcceptance",
+  "base_commit": "dca054f48384398784ae598d8f957901b96b5925",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "general_xunit": {
+    "passed": 344,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "rerun_this_boundary": false,
+    "previous_boundary": "I19",
+    "passed": 27
+  },
+  "container_xunit": {
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0,
+    "new_process_cases": 5
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "integration_project_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 54,
+      "部分": 9,
+      "未證": 1
+    },
+    "newly_proved": [
+      "D09",
+      "D10"
+    ],
+    "readiness_finding_closed": "QA-04 listed state/recovery contract gaps",
+    "not_fully_proved": [
+      "D06",
+      "D07",
+      "M02",
+      "B02",
+      "B03",
+      "B04",
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ]
+  },
+  "container_report": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "eda1c03ffddfd0f2773ee50bea78be1d5c9c551b3ca62e852bc9de885a8f0686",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "process_scenarios": [
+    {
+      "condition": "Publication destination is an occupied file",
+      "exit": 5,
+      "status": "CommittedReportPending",
+      "committed": true,
+      "recovery": "After deleting reference period fixture, original CLI still restores archive; seven report files, all dbo rows, SYS_SEQ and archive unchanged on replay."
+    },
+    {
+      "condition": "TMPDIR points to a file",
+      "exit": 4,
+      "status": "ImportFailed",
+      "committed": false,
+      "recovery": "All dbo rows and SYS_SEQ unchanged; fixing path permits one commit."
+    },
+    {
+      "condition": "COMMIT request not forwarded",
+      "exit": 4,
+      "status": "ImportFailed",
+      "committed": false,
+      "recovery": "New connection proves all dbo rows and SYS_SEQ unchanged; retry commits once."
+    },
+    {
+      "condition": "COMMIT response lost, receipt lookup available",
+      "exit": 2,
+      "status": "AlreadyImported",
+      "committed": true,
+      "recovery": "One import receipt; no duplicate keys/rows; full table and report hashes unchanged on replay."
+    },
+    {
+      "condition": "COMMIT response lost and receipt lookup unavailable",
+      "exit": 4,
+      "status": "CommitOutcomeUnknown",
+      "committed": null,
+      "recovery": "Direct new connection proves durable receipt; restored connection replays exit2 without changes."
+    }
+  ],
+  "process_isolation": {
+    "entrypoint": "dotnet freshly-published/ulist.dll import",
+    "connection_supplied": "child environment only",
+    "credentials_in_arguments": false,
+    "direct_handler_or_repository_substitutes": false,
+    "timeouts_seconds": 60,
+    "source_fixture": "synthetic special-text package"
+  },
+  "iterations": [
+    "First run: 59 passed, 5 new tests failed during baseline initialization due to missing required UNIVERSITY_KIND/UNIVERSITY_SORT; CLI cases did not execute.",
+    "Second run after adding required synthetic values: all 64 passed.",
+    "Added explicit unavailable-period reference during report recovery to prove it does not re-prepare; third run all 64 passed. All containers cleaned."
+  ],
+  "limitations": [
+    "10 planned case outlines remain not fully proved.",
+    "Only import CLI process has new network-fault execution evidence; other two commands retain existing store-level evidence.",
+    "All dbo data rows are hashed; SQL IDENTITY consumption is not claimed to roll back.",
+    "Reference-period removal is an explicit synthetic test action, not a product side effect.",
+    "No Python rerun, full real-source replay or full DOCX rendering in I20."
+  ],
+  "source_hashes": {
+    "docker/ulist-import-mssql/test-full-schema.py": "e5d0f71cb1d658e0cf38993d98587f3406ea02e801f1cb66cdd9955544afaf3a",
+    "docker/ulist-import-mssql/README.md": "5cc07a6d8cb81303eb85fbb7241611cf6428402953b83fb2d9768fe08610afa0",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs": "7b226639ac1e52796368427d85b88ece595c04845d4027f7329149acd044406c",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/CommitFaultProxy.cs": "f0beca603fb6d0350e909a5c3e81cdfd65b3e9e4c27ceee6abe6868af2b91333",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerDatabaseTests.cs": "ea2d18ff3e08cdf7f765ec7182e5aeab77487e4d218cfd0feed7193b98321759",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ImportValidationCommand.cs": "67a9bae96ec61a83fe3e595f036e72ef305ad65e4852c1734942cce7e4657573",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/CommitImportService.cs": "667f0d510bba2641443e0b0461157a55374896046aa0ccff8358f75e04e04579",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlImportBatchStore.cs": "cac05c5f895f6aafe4dbf7f234cccfda2bdbbae53c1b01a8424a74be33ba0976",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/CommittedImportReport.cs": "adc260d9bf7e0aa0738fa00048f696c4d4fef40543b93f35a86b66a6d947811c",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "db98dc4403d853807b62c84961c25fe71a5d3ec7dd4dc89e42c1f0aabcf25f5c",
+    "core/design/ulist-cli-migration/commit-network-acceptance.md": "88da3eed0aeaf5c4dc660951db6d6bfdf5e41d7eb4730f26529187bd33ed8871"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i20-integration-build.log": "e78c19f09ba323e8f229d72eb27694559be3dfe47beadff6f3534c3aa239a414",
+    "/tmp/ulist-i20-verify.log": "844d9661a7465b863f99a61b150482afafa95c0617be475dc8eed042130b07fb",
+    "/tmp/ulist-i20-container-first.log": "9d5ce995534d27e5a10e7027f2d1c0064bc9a8c75376b75e8bce3539999180bc",
+    "/tmp/ulist-i20-container-second.log": "55f892a3004c5b687e84405465c0382fb1e6af37e19355a9cd92608c9def4940",
+    "/tmp/ulist-i20-container-third.log": "a2360edb392406914dc80f3a50136c08df87e0a7c6e8b12e0779386e5d946e0e",
+    "/tmp/ulist-acceptance-i2/container-qa-i20-first-trx/container.trx": "a56ba89ad9e3a3365c8f0e1f01125d7e59e669fa02049016c334bbd96e4801db",
+    "/tmp/ulist-acceptance-i2/container-qa-i20-second-trx/container.trx": "b81c5610446c770e5d7d6619bcfa08c42c43b27c2ee2622264b9c019472c3cd6",
+    "/tmp/ulist-acceptance-i2/container-qa-i20-third-trx/container.trx": "b98f7e965062eecec4d5a4fa91c85d66d641ba62f32e2c2823ea350593cfb125",
+    "/tmp/ulist-acceptance-i2/container-qa-i20-second.json": "965257039db6bc455201d1f6a0fbfeab542fde5c39154a10fbcc12ede46af4a6",
+    "/tmp/ulist-acceptance-i2/container-qa-i20-third.json": "965257039db6bc455201d1f6a0fbfeab542fde5c39154a10fbcc12ede46af4a6",
+    "/tmp/ulist-i20-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "document_checks": {
+    "case_ids_exactly_match_plan": true,
+    "case_count": 64,
+    "reference_links_checked": 37,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

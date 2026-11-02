@@ -1,19 +1,19 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `79497eca8` 加 I19 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `dca054f48` 加 I20 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
-「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I19沒有正式庫存取，所有資料庫測試均在全新loopback容器。
+「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I20沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 ## 執行與證據邊界
 
-- T0：Python真實openpyxl／profiles與合成XLSX；I19重跑27項通過，另由合成高教BIFF產生器固定非空欄位。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
-- T1／T2：.NET 10、xUnit＋NSubstitute；I19有344項通過，Release build／publish零警告零錯誤。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
-- T3：I19全新SQL Server容器59項通過，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
+- T0：Python真實openpyxl／profiles與合成XLSX；I19重跑27項通過，另由合成高教BIFF產生器固定非空欄位；I20未修改或重跑Python。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
+- T1／T2：.NET 10、xUnit＋NSubstitute；I20有344項通過，Release build／publish零警告零錯誤。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
+- T3：I20全新SQL Server容器64項通過，包含5項真正import進程故障／恢復，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
 - T4：I14原始13檔→標準→同容器三個寫入命令→BookModel；I15原Form正常物件品質與存庫核對。I16重算兩批30份私有產物hash全部一致，沒有把歷史全量回放宣稱為本輪重跑。
 - T5：只有小型合成DOCX結構與完整BookModel；完整149校DOCX、實際字型渲染與逐頁視覺驗收未完成。
-- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I19另重跑新CLI建置。舊CLI未在本輪重跑。
+- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I20另重跑新CLI建置。舊CLI未在本輪重跑。
 
-重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19最新執行見[本批摘要](evidence/implementation-qa-fields-scope.json)。
+重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20最新執行見[本批摘要](evidence/implementation-qa-cli-process.json)。
 
 ## 64個案例
 
@@ -70,8 +70,8 @@
 | D06 | 部分 | [匯入容器][import-db]內容變更衝突、明示替換保留舊公開資料、first／second／third各自selection；測試工具有隔離marker。尚缺產品CLI對錯schema及非測試DB拒絕的完整驗證，不能把測試工具marker當產品保護。 |
 | D07 | 部分 | I14各階段凍結當批全部目標與五ledger；[產製容器][material-db]其他section及人工列保留。年度／provider／批次三種範圍外資料同時預置，並對全部表做前後語意hash的獨立測例仍缺。 |
 | D08 | 已證 | I6[validate runner][validate-runner]全量CLI使用SELECT-only帳號、明確拒DML、26表及配號不變；[協調測試][validation-test]兩QueryService各一次且報告來源守恆。 |
-| D09 | 部分 | [匯入容器][import-db]提交後目的地故障→保留archive→恢復不prepare／insert／取號；[協調][commit-workflow]ReportPublished=false。CLI import實際進程故障的exit5尚缺直接斷言，不用service結果代替。 |
-| D10 | 部分 | I16三store×三種真實TCP中斷：送出前回滾、回應丟失查receipt、查證連線仍斷時Unknown；恢復無重寫。store到CLI進程的完整exit／預檢故障仍未串成同案。 |
+| D09 | 已證 | I20[真正CLI進程][cli-process]目的地被檔案占用→exit5／CommittedReportPending／Committed=true；唯一receipt與archive存在。刪期間基準使prepare不可用後原命令仍恢復七報告檔、exit2／AlreadyImported；再重送全部dbo表逐列hash（含五ledger與SYS_SEQ）、archive及報告位元hash不變。未用service回傳代替進程退出碼。 |
+| D10 | 已證 | I20[進程案例][cli-process]報告TMPDIR為檔案→exit4／ImportFailed／false、所有dbo資料列及配號不變。三種真實TCP故障：COMMIT前中斷→exit4／false且回滾；回應遺失但可查證→exit2／AlreadyImported／true；查證也斷→exit4／CommitOutcomeUnknown／null，直連新連線證實已提交。各案恢復／再重送不重寫，逐表與報告hash不變。此新增證據限import進程；另兩命令維持三store×三故障原證據，不擴張成全量命令故障驗收。 |
 | D11 | 已證 | [報告][committed-report]OpenXML驗證、實際鍵row-map、重送archive位元組相同；I14／I15新連線核對來源處置、問題與資料庫／ledger、原碼品質七欄及重複基數。 |
 
 ### 專長差異
@@ -118,19 +118,19 @@
 | QA-01 | 部分解除 | 純規則決策、各路rank、無校本部舊缺陷與正常／WRONG／品質分流均有實作及原碼對照。R10／R11已由I18補足；R14由I19補足非空欄位鏈路；I15正常集合由候選提供，不宣稱已獨立證明全部選入資格。 |
 | QA-02 | 此項設計缺口已解除 | 固定兩來源profile、manifest／provenance、SourceRowId與非循環fingerprint；Python→.NET實際消費、重封裝／重排／改值／重複列／空表／not_supplied皆有證據。I17另補N09完整文字鏈路，未更改資料身份規則。 |
 | QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06錯目標仍列加強驗收，不把模型庫等同正式實寫。 |
-| QA-04 | 部分解除 | 未知提交狀態有獨立例外／回傳契約，三store真實TCP查證與重送、archive恢復、帶issue重送exit2已有證據。M05已補鍵碰撞與不同operation替換競爭；D09／D10完整CLI故障出口尚未證明。 |
+| QA-04 | 列明契約缺口已解除 | 狀態／提交／issue／exit對照與恢復介面已固定。I20實際import進程補足有issue重送、查證連線仍失敗時null、報告補齊再重送及基準不可用仍恢復；全部表／配號及報告不重寫。I18 M05已有不同operation競爭同一舊selection；三store TCP原證據仍保留界限。此結論不代表其他書冊或scope案例完成。 |
 | QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；有效授權／PMingLiU及完整渲染仍未解除。 |
-| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05。表中「部分／未證」不得視為測試已完成。 |
+| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10。表中「部分／未證」不得視為測試已完成。 |
 
 ## I17更正與剩餘工作
 
 I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
 
-目前52項已證、11項部分、1項未證。剩餘案例為D06／D07／D09／D10、M02、B02／B03／B04／B06／B07／B08／B09。
+目前54項已證、9項部分、1項未證。剩餘案例為D06／D07、M02、B02／B03／B04／B06／B07／B08／B09。
 
 ## 下一輪順序與停止條件
 
-先核對CLI錯目標／故障出口、範圍外資料不變及教師排序反例；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
+先核對驗收錯目標限制、範圍外資料不變及教師排序反例；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
 
 書冊資源問題只阻止依賴有效授權／字型的完整文件及渲染；不停止獨立QA。若可用資源仍缺，維持B07未證，不使用替代字型或免費模式切碎文件冒充完成。元培僅略過4筆校區公函補值，其他資料照常；馬偕未核定跳過。任何正式庫寫入都不在允許範圍。
 
@@ -173,3 +173,5 @@ I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImpor
 
 [fields-generator]: ../../../tools/ulist-normalize/tests/build_nonempty_fields_fixture.py
 [fields-db]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportNonemptyFieldsDatabaseTests.cs
+
+[cli-process]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs

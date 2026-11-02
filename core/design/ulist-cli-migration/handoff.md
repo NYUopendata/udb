@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I19補足R14／B05，64案例為52已證、11部分、1未證，詳[案例對照](qa-case-evidence.md)及[I19證據](evidence/implementation-qa-fields-scope.json)。344項一般xUnit、27項Python及59項新容器xUnit通過，沒有產品業務程式變更或正式庫存取。元培只跳過公函補值。前一commit為`79497eca8`，本批SHA由git log取得；以本節及I19最新交接為準，歷史限制與更正仍保留。
+整體目標active。最新I20補足D09／D10，QA-04列明契約缺口解除；64案例為54已證、9部分、1未證。詳[案例對照](qa-case-evidence.md)及[I20證據](evidence/implementation-qa-cli-process.json)。344項一般xUnit及64項新容器xUnit通過，Python27項沿用I19。本批沒有產品業務程式變更或正式庫存取。元培只跳過公函補值。前一commit為`dca054f48`，本批SHA由git log取得；以本節及I20交接為準，歷史限制與更正仍保留。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I19實跑344項一般xUnit、27項Python、59項新容器xUnit，全部通過且容器移除已驗證。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I20實跑344項一般xUnit與64項新容器xUnit，全部通過且容器移除已驗證；Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -211,3 +211,13 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 最終私有/tmp/ulist-acceptance-i2/container-qa-i19-third.json及同名前綴TRX為59項全通過、cleanup verified；first／second各58通過1失敗，已清理，僅留失敗證據。一般/tmp/ulist-i19-verify-first.log為344項與build／publish通過；Python27項，fixture二次重建三個比對均true。
 - 下一輪核對D06是驗收工具隔離限制或產品契約，勿自行把未來產品限制為只能連容器；D07需要跨年／provider／批次範圍外前後資料核對；D09／D10需要CLI進程出口；M02先查原ORDER BY的同值契約，不憑記憶加排序。書冊資源已問未答，不重問；仍可獨立做QA。
 - 選擇性提交本批測試、合成fixture及文件；正式庫未存取、真實資料未入Git、未重跑全量或DOCX。其他未追蹤工作與stash保持原狀，不push。
+
+
+## I20最新交接
+
+- 剩10項：D06／D07、M02、B02／B03／B04／B06／B07／B08／B09。D09／D10已由import真實進程的磁碟及COMMIT網路故障補足，QA-04列明契約缺口解除。不要把此結論擴張成另外兩命令的全量CLI故障驗收；它們原有三store×三故障證據仍有效。
+- ImportCliProcessDatabaseTests啟動本輪publish的CLI，runner私有目錄及ULIST_CONTAINER_CLI_DLL讓測試不使用舊artifact；連線只由child env提供。新版test-full-schema.py報告多cli_publish_exit_code及cli_sha256，仍不接受正式連線，只建立自身loopback容器。
+- D09移除SYS_B_PERIOD後仍能從收據恢復，明確排除重新prepare。恢復前後的全dbo列hash以移除後狀態比較；不把這個fixture操作誤稱產品刪基準。D10 TMPDIR檔案故障不留下資料；真TCP三模式均有實際退出碼／Committed狀態及新連線查核。
+- 最新/tmp/ulist-acceptance-i2/container-qa-i20-third.json及同名前綴TRX為64項全通過、cleanup verified。second同為64通過但尚無刪基準斷言；first新增5案在fixture初始化因缺必填欄失敗，59既有案通過、容器已清除。一般/tmp/ulist-i20-verify.log為344項及build／publish。
+- 下一步D06先分辨操作限制與產品契約：使用者限定本次資料庫驗收只在容器，並未要求未來產品只能連容器，不自行加這種產品限制。仍需證明錯schema拒絕及測試工具錯目標保護。D07需預置跨年／provider／批次範圍外資料前後核對。M02查原ORDER BY同值契約再補順序測試。
+- 書冊授權／字型已問未答，不重問相同問題；先完成獨立QA。正式庫未存取、真實資料未加入Git，沒有全量／DOCX重播。選擇性提交本批runner、進程測試及證據文件，不push，其他工作檔與stash維持原狀。

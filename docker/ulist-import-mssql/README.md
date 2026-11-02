@@ -29,7 +29,7 @@ python3 docker/ulist-import-mssql/schema_metadata.py --config /private/Web.confi
 python3 docker/ulist-import-mssql/generate_schema.py --metadata /private/new-schema.json --output /private/new-schema.sql
 ```
 
-容器整合測試是獨立xUnit專案，沒有正式連線設定參數；只有下列runner會建立臨時連線檔並傳給測試。須在`src/ulist-cli`執行locked restore，再回repository根目錄啟動：
+容器整合測試是獨立xUnit專案，沒有正式連線設定參數；只有下列runner會建立臨時連線檔並傳給測試。先完成`src/ulist-cli/scripts/verify.sh`以還原並驗證CLI相依，再於`src/ulist-cli`還原整合測試專案；runner會重新publish本輪CLI：
 
 ```sh
 cd src/ulist-cli
@@ -159,3 +159,12 @@ I15的新oracle另含Quality，直接執行舊Form逐校品質迴圈及明訂格
 [test-command-sequence.py](test-command-sequence.py)在同一個新容器連續執行import、expertise-diff、create-material-view及BookReplay，最後再次執行三個原寫入命令。共用字典只初始化一次，各階段核對當批目標資料及全部五張import ledger的有序hash；重送後配號、資料筆數與報告hash不得變更。元培例外仍限公函補值。
 
 必要輸入、重現命令及證據邊界見[連續驗收說明](../../core/design/ulist-cli-migration/command-sequence-acceptance.md)。最後一段只驗證書冊查詢與內容，沒有產出完整DOCX；成功狀態為VerifiedThroughBookModel，full_four_command_acceptance及document_rendered仍為false。
+
+
+## CLI進程的報告與提交故障驗收
+
+I20起`test-full-schema.py`在私人目錄重新publish CLI，透過`ULIST_CONTAINER_CLI_DLL`交給測試，不使用可能過期的工作目錄artifact；收據記錄publish狀態及CLI assembly hash。子進程連線只由其環境變數注入，不放參數或stdout。
+
+[ImportCliProcessDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs)實際啟動`dotnet ulist.dll import`，使用合成特殊文字套件及容器基準。驗證目的地被檔案占用時exit5／CommittedReportPending，移除期間基準後仍可從receipt恢復七個報告檔；再重送時所有dbo表逐列語意hash、配號及報告hash不變。暫存路徑是檔案時回exit4，資料與配號不變，恢復路徑後正常提交。
+
+另用既有loopback TCP代理在COMMIT前、回應遺失、回應及查證連線均失敗三處注入；實際進程退出碼與Committed=false／true／null分別斷言，再以新連線核對及原命令重送。只將import進程列為本批新增證據；另外兩個命令的store級網路測試仍保留原邊界，不宣稱完成所有CLI全量故障回放。詳[網路驗收](../../core/design/ulist-cli-migration/commit-network-acceptance.md)。

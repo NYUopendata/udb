@@ -300,3 +300,16 @@ I18已提交`79497eca8`。新增合成高教BIFF產生器，用固定hedb-114-v1
 最終344項一般xUnit、27項Python及59項全新容器xUnit通過，build／publish及整合專案建置零警告零錯誤。26表415欄metadata回讀與容器移除通過；正式庫未存取，全量真實資料與完整DOCX本批未重跑。[I19證據](evidence/implementation-qa-fields-scope.json)保留成功／失敗hash與合成來源生成步驟。
 
 R14／B05補足後，64案例目前52已證、11部分、1未證；12項仍待完整證明。下一步錯目標與CLI故障出口、範圍外不變、教師排序及完整書冊；目標active，元培仍只跳過公函補值。更新worklog／handoff並atomic commit、不push。
+
+
+## I20：真正CLI進程的報告與提交故障恢復
+
+I19已提交`dca054f48`。新增5項容器測試直接啟動本輪publish的`dotnet ulist.dll import`，沒有以handler或store替身代替退出碼。runner在私人目錄publish並記assembly hash，連線只注入子進程環境，不放參數或輸出。合成特殊文字套件及公開SECOND基準只存在測試容器。
+
+報告目的地被檔案占用時，CLI回exit5／CommittedReportPending／Committed=true。刪除期間基準後原命令仍可從receipt恢復七個檔案，exit2／AlreadyImported；再重送後全部dbo資料列（含archive與SYS_SEQ）及報告hash不變。報告TMPDIR為檔案時回exit4／ImportFailed／false，全部資料列與配號保持操作前狀態、無結果目錄，修正路徑後正常提交。
+
+COMMIT前斷線回exit4／false並回滾；完整回應被截斷且可查證時回exit2／AlreadyImported／true；查證連線也中斷時回exit4／CommitOutcomeUnknown／null。每案直連新連線查核，恢復後只提交一次，後續重送逐表資料／配號及報告hash不變。成功仍有品質issue，因此提交與重送均回2。沒有宣稱IDENTITY消耗回復，也沒有把import進程證據延伸成另兩命令全量故障驗收。
+
+首輪5個新案例漏填合成基準校UNIVERSITY_KIND／UNIVERSITY_SORT，停於初始化而非CLI；59既有案例通過。補齊後second的64項通過，再加刪基準恢復斷言後third的64項通過。全部容器已清除；失敗／成功log與TRX保留於[I20證據](evidence/implementation-qa-cli-process.json)。344一般xUnit及Release build／publish通過，零警告零錯誤；Python沿用I19的27項，本批未重跑。
+
+D09／D10補足，QA-04列明契約缺口解除。64案例目前54已證、9部分、1未證；剩D06／D07、M02與7項書冊案例，整體目標active。產品程式未改、正式庫未存取，未重跑完整真實來源或DOCX。元培仍只跳過公函補值；更新worklog／handoff後atomic commit、不push。
