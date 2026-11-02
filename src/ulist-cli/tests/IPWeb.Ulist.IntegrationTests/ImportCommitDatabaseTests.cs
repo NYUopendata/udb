@@ -164,6 +164,46 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
             Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.["+table+"]"));
     }
     [Fact]
+    [Trait("CaseId", "D04")]
+    public async Task AllocatedCampusKeyCollisionRollsBackWholeBatchAndPreservesExistingCampus()
+    {
+        var p=Prepared();
+        var campus=Assert.Single(p.Plan.Candidates,c=>c.Table=="SYS_B_UNIVERSITY_AREA");
+        var index=p.Plan.Candidates.ToList().IndexOf(campus);
+        // 依已固定的legacy計數規則，1000之後第index+1個鍵為12碼大寫hex。
+        var collisionKey=(1001+index).ToString("X12",CultureInfo.InvariantCulture);
+        await using(var c=await ContainerDatabaseTests.OpenAsync())
+        await using(var q=new SqlCommand("""
+            INSERT dbo.SYS_B_UNIVERSITY_AREA
+            (UNIVERSITY_AREA_KEY,UNIVERSITY_AREA_SERIAL_KEY,UNIVERSITY_KEY,AREA_NAME,UNIVERSITY_TYPE,ADDRESS_NUMBER,COUNTY_ID,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+            VALUES(@key,1,'existing',N'保留原校區','1','001234','01','Y','2026/11/03 00:00:00','fixture',1)
+            """,c))
+        {
+            q.Parameters.Add("@key",SqlDbType.NVarChar,12).Value=collisionKey;
+            await q.ExecuteNonQueryAsync();
+        }
+        var completedTables=new List<string>();
+        var store=new SqlImportBatchStore(connectionString,(table,_)=>{completedTables.Add(table);return Task.CompletedTask;});
+
+        var error=await Assert.ThrowsAsync<SqlException>(()=>store.CommitAsync(p,Request(p),Report(p)));
+
+        Assert.Contains(error.Number,new[]{2601,2627});
+        Assert.Contains("SYS_B_UNIVERSITY",completedTables);
+        Assert.DoesNotContain("SYS_B_UNIVERSITY_AREA",completedTables);
+        Assert.Equal(1000,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        foreach(var table in p.Plan.Candidates.Select(c=>c.Table).Distinct())
+            Assert.Equal(table=="SYS_B_UNIVERSITY_AREA"?1:0,await ScalarAsync("SELECT COUNT(*) FROM dbo.["+table+"]"));
+        foreach(var table in new[]{"ULIST_IMPORT_BATCH","ULIST_IMPORT_SELECTION","ULIST_IMPORT_SOURCE_RESULT","ULIST_IMPORT_ISSUE","ULIST_IMPORT_ROW_MAP"})
+            Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.["+table+"]"));
+        await using var verify=await ContainerDatabaseTests.OpenAsync();
+        await using var query=new SqlCommand("SELECT UNIVERSITY_AREA_KEY,AREA_NAME,ACTIVE FROM dbo.SYS_B_UNIVERSITY_AREA",verify);
+        await using var reader=await query.ExecuteReaderAsync();
+        Assert.True(await reader.ReadAsync());
+        Assert.Equal(collisionKey,reader.GetString(0));Assert.Equal("保留原校區",reader.GetString(1));Assert.Equal("Y",reader.GetString(2));
+        Assert.False(await reader.ReadAsync());
+        // SQL IDENTITY可能已消耗號碼；不把它列為應回復的狀態。
+    }
+    [Fact]
     public async Task ReplayIsIdempotent_ChangedContentConflicts_ReplacementPreservesPreviousAndPublishedRows()
     {
         var a=Prepared(); var store=new SqlImportBatchStore(connectionString);

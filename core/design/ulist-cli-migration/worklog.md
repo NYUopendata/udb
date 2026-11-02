@@ -250,14 +250,29 @@ I14已提交`824ae5e52`。本批以test-document-writing檢查剩餘證據，優
 最新私有產物為projection-quality-i15-first及import-quality-i15-first.json，均通過；詳[品質對照](import-quality-equivalence.md)及[I15證據](evidence/implementation-import-quality.json)。整體目標active；下一步64個CaseId／6項QA發現逐項映射、完整DOCX與版面驗收。worklog／handoff與本批測試原子提交，不push，其他工作檔保持原狀。
 
 
-## I16：64案例對照、來源邊界及真正命中報告故障
+## I16：64案例對照、來源邊界及報告故障斷言
 
 I15已提交`9966ea3fc`。依test-document-writing逐項核對64個CaseId的斷言與證據；結果42已證、21部分、1未證，不以測試總數代替四命令驗收。QA-02／03原設計缺口解除，QA-01／04／05／06仍部分解除，具體缺口見[案例對照](qa-case-evidence.md)。
 
 新增7項Python測試：實體來源遺失、只有表頭的合法空表、重複姓名alias、稀疏欄位與格式尾列、未知小計不漏列、五種特殊字串完整raw／Excel往返、主管別名與manifest／not_supplied。初次N12測試以zip讀稀疏Excel列，漏掉尾端空欄；改以契約完整寬度讀取，產品及期望不變，原失敗log保留。三路各13筆同名同ID主管仍各有獨立教師鍵與關係、來源全部Accepted；沒有新增12位上限。
 
-審查發現原BusinessOrReportFailureRollsBackAllRowsLedgerAndSequence兩種輸入皆先在教師寫入拋錯，failReport未走到報告。改為依分支注入，斷言callback是否實際執行及錯誤訊息，並核對全部候選表、五張ledger與配號共同回滾。這是修正測試證據，不是產品交易缺陷。
+I16增加BusinessOrReportFailureRollsBackAllRowsLedgerAndSequence的分支callback及錯誤訊息斷言，並核對全部候選表、五張ledger與配號共同回滾。I17更正：I16曾誤判原報告故障被教師寫入故障遮蔽；實際SqlImportBatchStore先建立archive再執行bulk，原failReport=true已能觸發報告失敗。I16變更屬明確化測試斷言，不是補回原本未執行的分支，也不是產品缺陷。
 
 27項Python、322項一般xUnit及Release build／publish通過；全新loopback容器52項xUnit及26表415欄metadata回讀通過，容器移除已確認。沒有正式庫存取，沒有重跑完整原始資料／DOCX。I12／I14／I15共39份歷史私有產物hash重核一致；完整來源證據仍引用原批次，不冒稱本輪執行。
 
 最新[摘要](evidence/implementation-qa-cases.json)保留程式／測試hash、失敗與成功log、容器TRX。未完整證明的22項案例明列於對照；下一步補可獨立執行的輸入順序、角色、特殊字串鏈路與SQL故障反例，再處理完整書冊資源與渲染。整體目標active，不push；元培只跳過公函補值、其他資料照常。
+
+
+## I17：補足五個驗收情境並更正報告執行順序判讀
+
+I16已提交`55497aa6d`。本批補足N09、R03、R07、R09及D04；64案例目前47已證、16部分、1未證，剩17項未完整證明，並未宣稱四命令完成。
+
+N09由新合成來源產生器建立12張原始XLSX，實際呼叫Python normalizer產生標準套件；五個教師姓名分別含單引號、HTML、全形、emoji、等號開頭，同外部ID仍各自獨立。.NET reader、候選及新容器逐字相等；結果Excel可依五個來源ID追溯、沒有公式。原文在provenance，不假稱結果Excel另複製姓名。再生成一次套件，semantic／fingerprint／provenance均相同，無真實教師資料加入Git。
+
+新增12個一般案例：父ID唯一時反轉表及列順序仍有相同業務值、關聯、處置與問題重複基數；校長／副校長／混合職稱／主管／三路教師各唯一角色；Y／N／未知招生狀態與3.5年、0學分保留原碼issue及不分系輸出資格。角色及年限另對照原Form品質oracle。資料鍵碰撞案例先證明學校bulk已執行，再讓既有校區UK衝突，全部本批表／五ledger與配號回滾，原有校區不變；不宣稱IDENTITY回復。
+
+更正I16：原SqlImportBatchStore先buildReport，再InsertBatch與bulk，原failReport=true已能走到報告故障。I16稱「被教師寫入故障遮蔽」是審查誤判，已於歷史摘要、worklog、進度、handoff及案例對照修正並保留更正說明；新增明確分支與全表斷言仍有價值，但不當作補回未執行分支。
+
+27項Python、334項一般xUnit、54項新容器xUnit通過，Release build／publish及整合測試專案建置零警告零錯誤。第一次容器runner因新增測試的OpenXML nullable編譯錯誤停止，測試未執行且容器已清除；補齊已驗證節點的nullability後，second完整通過並確認移除。沒有改產品業務程式、沒有存取正式庫或重跑全量資料／DOCX。
+
+詳[最新案例對照](qa-case-evidence.md)及[I17證據](evidence/implementation-qa-boundaries.json)。剩餘優先處理文件排除差異、分類／傳真分機、CLI故障出口、替換競爭與書冊完整渲染；整體目標active。更新本批交接及atomic commit，不push，其他工作檔保持原狀。

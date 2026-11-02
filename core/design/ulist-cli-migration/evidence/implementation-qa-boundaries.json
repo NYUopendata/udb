@@ -1,0 +1,179 @@
+{
+  "boundary": "I17 five acceptance gaps and correction of I16 report-order judgment",
+  "status": "PartialOverallAcceptance",
+  "base_commit": "55497aa6dc300d559c23a0d349f84e5df1f634e4",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "general_xunit": {
+    "passed": 334,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "container_xunit": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "integration_project_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 47,
+      "部分": 16,
+      "未證": 1
+    },
+    "newly_proved": [
+      "N09",
+      "R03",
+      "R07",
+      "R09",
+      "D04"
+    ],
+    "not_fully_proved": [
+      "R10",
+      "R11",
+      "R14",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "M02",
+      "M05",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ]
+  },
+  "container_report": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "synthetic_text_fixture": {
+    "source": "generated synthetic workbooks, no private source data",
+    "teacher_rows": 5,
+    "emitted_rows": 7,
+    "replay": {
+      "semantic_sha256": true,
+      "content_fingerprint": true,
+      "provenance_bytes_equal": true
+    },
+    "verified_boundaries": [
+      "Python provenance",
+      "standard package reader",
+      "candidate values",
+      "SQL Server values via new connection",
+      "result Excel source identities and formula absence"
+    ],
+    "result_workbook_contains_original_names": false
+  },
+  "correction": {
+    "affected_boundary": "I16",
+    "incorrect_claim": "The original failReport=true test was masked by teacher bulk failure.",
+    "verified_execution_order": [
+      "buildReport",
+      "InsertBatch",
+      "business bulk writes",
+      "trace and selection",
+      "COMMIT"
+    ],
+    "corrected_conclusion": "The original report failure was reachable; I16 added explicit branch/message assertions and broader rollback assertions.",
+    "historical_execution_results_unchanged": true
+  },
+  "iterations": [
+    "First integration runner failed compilation of new OpenXML nullable references; tests did not run. Runner removed container; absence of purpose-labelled container checked.",
+    "Corrected test nullability after OpenXML validation; separate integration build passed, second runner passed all 54 tests and verified cleanup."
+  ],
+  "limitations": [
+    "No product business changes or production database access.",
+    "Full raw source replay retained from I14/I15, not rerun.",
+    "17 case outlines still not fully proved; full DOCX rendering remains pending.",
+    "R03 order invariance assumes unique parent IDs, preserving legacy first-parent behavior for duplicates.",
+    "Identity consumption is not claimed to roll back."
+  ],
+  "source_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportAcceptanceBoundaryTests.cs": "6aff36d9640fa887cc9c83b7f1633dbf663ddc9efac2c4f04b66b590451e333f",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportTextRoundTripDatabaseTests.cs": "f5497fd3d60ba1c972558ea9ad1154000f96476ff6d2862a9f20739f9df8d6cd",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "6bcf0c38b756975d90155718b2c541a13f565b29335d60ff85810ca3f53ec387",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj": "d1185d98405d627822e9d2fe855a45b5a3ef0c9fc64b8cc25b14f21799afdc6b",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlImportBatchStore.cs": "cac05c5f895f6aafe4dbf7f234cccfda2bdbbae53c1b01a8424a74be33ba0976",
+    "tools/ulist-normalize/tests/build_special_text_fixture.py": "bec289ce4291c919b4664b960a6e8d7ff0e0ea07f1a87f2a87f911aad2a01d1f",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "4e4b6d20d5031ae4abc13c3fd4050de26152e9148374ac7bc7b20000735ce8e2",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/special-text-package/provenance.jsonl": "d02d42987678d6d49a5fa08d32fe52f4e2f64313137cd69dae66066441975007",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/special-text-package/normalization-errors.xlsx": "8396c9c3194cc38f64273fa41e4e7c55e2618e0e5d6bd82fd954c0f7d1bb019d",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/special-text-package/normalization-result.json": "7da91668d90f7f30001b623678448da535b9184eeefc98b3fcf448367135271d",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/special-text-package/manifest.json": "be4ea31a29b3303ba2bc2aed0abb190542a17021578d3b992427120e6c7f7cd3",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/special-text-package/standard.xlsx": "856e742ef76fc5f56757f7dc9abb541ddc82e5437928c14ffc52558749449319"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i17-boundaries-first.log": "cc3da7c405bcfecbe111b0fbbeb8e647c38ec5d76732c12e4183cb403be02da6",
+    "/tmp/ulist-i17-container-first.log": "f9a43d7a98cf97e3e3ba77d9a6e5eb8d6e68d4ff6d1f98f3311a0351b557ed74",
+    "/tmp/ulist-i17-container-build.log": "914f86155c6c5aa33fc95001a847ede6b8c9c063192fc469d60be754f1cd04b9",
+    "/tmp/ulist-i17-container-second.log": "89ca6a09f696d13377038ee58c6f478ac1bd0bbb22d51c9dd1cb5506b450a66a",
+    "/tmp/ulist-i17-verify.log": "b7d4628411552b81398c9c2524afa77ce256d6c2fb33f1bbbd8a39c577bdb776",
+    "/tmp/ulist-i17-python.log": "e8113dfe756f724a20db7da1f933ac611cd9a220e68353c3eb3c85d944fa79a8",
+    "/tmp/ulist-i17-text-fixture.log": "19309c1685b8585a828e499e0e67117037d0c504f4280686682878086e6131f6",
+    "/tmp/ulist-i17-text-fixture-replay.json": "1af910f69915b323f5c2f9e69bec4a512f265efd7e57e4c9065402e76b98dafb",
+    "/tmp/ulist-acceptance-i2/container-qa-i17-second.json": "51c9ab75eb3b1ea96e8cd29c0dad1fb859a2dfa839208435760d90b7dfd1c137",
+    "/tmp/ulist-acceptance-i2/container-qa-i17-second-trx/container.trx": "7d8754748840d1df74b143a9ededd0b154cf9da85a8dc0ebb453e5077a4cacba",
+    "/tmp/ulist-i17-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "document_checks": {
+    "case_ids_exactly_match_plan": true,
+    "case_count": 64,
+    "reference_links_checked": 33,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

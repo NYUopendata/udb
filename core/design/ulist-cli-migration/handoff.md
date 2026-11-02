@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I16完成64個CaseId逐項審查：42已證、21部分、1未證，詳[案例對照](qa-case-evidence.md)及[I16證據](evidence/implementation-qa-cases.json)。補7項Python、三路13主管與修正未命中報告階段的交易測試，沒有改產品業務規則。QA-02／03原設計缺口解除，其餘四項部分解除；不是完整驗收完成。I14同容器回放與I15原Form品質證據仍有效，39份歷史私有產物hash重核一致。元培4筆僅跳過公函補值。前一commit為`9966ea3fc`，本批SHA由git log取得；下文保留歷史限制，以本節及I16最新交接為準。
+整體目標active。最新I17補足N09／R03／R07／R09／D04，64案例為47已證、16部分、1未證，詳[案例對照](qa-case-evidence.md)及[I17證據](evidence/implementation-qa-boundaries.json)。334項一般xUnit及54項新容器xUnit通過，沒有產品業務程式變更。更正I16誤判：原store先建報告才bulk，原報告故障測例已可觸發；I16新增斷言仍有效。元培只跳過公函補值。前一commit為`55497aa6d`，本批SHA由git log取得；歷史限制仍保留，以本節及I17最新交接為準。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I16實跑27項Python、322項一般xUnit、52項新容器xUnit，全部通過且容器移除已驗證。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I17實跑27項Python、334項一般xUnit、54項新容器xUnit，全部通過且容器移除已驗證。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -176,8 +176,18 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 ## I16最新交接
 
 - 對照表`qa-case-evidence.md`是64案例的最新審查，42已證／21部分／1未證。不得把22項剩餘案例重寫成已完成。下一步優先N09、R03／R07／R09／R14、D04；再核對D06的產品目標限制與測試工具marker差異，不能直接改正式資料庫或靠runner保護宣稱產品保護。
-- 報告故障測試原本被教師寫入故障遮蔽，I16已修正並在新容器通過；現在能證明report callback實際執行，全部目標表及五ledger回滾。I11／I15的舊測試數不代表當時已測到此分支。
+- I17更正I16的報告故障判讀：原store先建archive才bulk，原failReport=true已觸發報告故障，沒有被教師寫入遮蔽。I16新增callback／訊息及全部目標與ledger斷言仍有效，但不能宣稱原分支未被執行。
 - 最新執行：`/tmp/ulist-i16-python-final.log`27項、`/tmp/ulist-i16-verify.log`322項及build／publish；`/tmp/ulist-acceptance-i2/container-qa-i16-first.json`與同名前綴TRX為52項整合測試，cleanup verified。首份Python log為測試reader漏尾端空欄的失敗，已保留並修正；沒有產品變更。
 - I14完整原始重播／I15品質對照／I12獨立建置共39份私有產物hash本輪重核一致，明細在`/tmp/ulist-i16-prior-evidence-check.json`。未重新執行全量或DOCX，不因此擴張結論。
 - QA-02／03原設計缺口解除；QA-01／04／05／06保留具體未結事項。書冊字型／授權仍只阻止依賴它們的完整DOCX及渲染，獨立QA可繼續；不要重複詢問已問未答的同一資源問題。
 - 選擇性提交本批3個測試檔與規劃目錄的審查／進度／證據，不納入其他未追蹤檔、不push。下一輪從git log讀本批SHA。
+
+
+## I17最新交接
+
+- 17項仍未完整證明：R10／R11／R14、D06／D07／D09／D10、M02／M05、B02～B09。先核對實際原碼與需求再補反例，勿將測試工具的隔離marker誤當產品guard；使用者只授權正式SELECT、驗收只可容器，這個操作限制不自動代表未來產品CLI只能連容器。
+- N09合成套件在IntegrationTests/Fixtures/special-text-package，由tools/ulist-normalize/tests/build_special_text_fixture.py實際生成，含五種特殊姓名、七筆資料，非真實來源。結果Excel只放來源追溯，不複製姓名；此設計已明確測試。
+- R03順序不變前提是父ID唯一；原碼重複父ID仍首筆代表。產生鍵與錯誤流水token無固定順序契約，比對全部其餘業務值及關係、處置與問題重複基數。
+- I16「報告失敗被教師寫入遮蔽」已更正：buildReport先於bulk，原測試可觸發。I16測試改善仍保留，但別再引用舊錯誤結論。
+- 新增一般測試12項，總334；容器新增鍵碰撞與特殊文字2項，總54。最新私有證據container-qa-i17-second.json／同名前綴TRX；first只有nullable編譯失敗、沒有執行測試，已清除容器。一般verify與Python log均為/tmp/ulist-i17-*。
+- 本批產品無變更、未存取正式庫、未重跑完整資料或DOCX。全量仍以I14／I15為準；元培不擴張成整校跳過。不得重問已問未答的相同書冊資源問題，尚有獨立QA可完成。

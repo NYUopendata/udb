@@ -1,19 +1,19 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `9966ea3fc` 加 I16 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `55497aa6d` 加 I17 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
-「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I16沒有正式庫存取，所有資料庫測試均在全新loopback容器。
+「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I17沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 ## 執行與證據邊界
 
-- T0：Python真實openpyxl／profiles與合成XLSX；I16有27項通過。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
-- T1／T2：.NET 10、xUnit＋NSubstitute；I16有322項通過，Release build／publish零警告零錯誤。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
-- T3：I16全新SQL Server容器52項通過，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
-- T4：I14原始13檔→標準→同容器三個寫入命令→BookModel；I15原Form正常物件品質與存庫核對。本輪重算兩批30份私有產物hash全部一致，沒有把歷史全量回放宣稱為本輪重跑。
+- T0：Python真實openpyxl／profiles與合成XLSX；I17重跑27項通過。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
+- T1／T2：.NET 10、xUnit＋NSubstitute；I17有334項通過，Release build／publish零警告零錯誤。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
+- T3：I17全新SQL Server容器54項通過，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
+- T4：I14原始13檔→標準→同容器三個寫入命令→BookModel；I15原Form正常物件品質與存庫核對。I16重算兩批30份私有產物hash全部一致，沒有把歷史全量回放宣稱為本輪重跑。
 - T5：只有小型合成DOCX結構與完整BookModel；完整149校DOCX、實際字型渲染與逐頁視覺驗收未完成。
-- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I16另重跑新CLI建置。舊CLI未在本輪重跑。
+- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I17另重跑新CLI建置。舊CLI未在本輪重跑。
 
-重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物與hash見[證據摘要](evidence/implementation-qa-cases.json)。
+重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17最新執行與更正見[本批摘要](evidence/implementation-qa-boundaries.json)。
 
 ## 64個案例
 
@@ -29,7 +29,7 @@
 | N06 | 已證 | [Python測試][py]未知「小計」保留輸出與來源，交CLI判定；合併資料／公式拒絕且不發布套件。I14的39列說明／標題依profile保留disposition；未新增小計刪除規則。 |
 | N07 | 已證 | [來源關聯][relations]以相同校／院／系ID的HEDB、TVEDB資料直接斷言分別接hd、td；缺TVEDB學校不可借HEDB學校。I14完整兩來源合併回放。 |
 | N08 | 已證 | I16[Python測試][py]只有標題的沿革→宣告空表及1筆標題provenance；manifest仍列來源但實體檔刪除→SourceHashMismatch且無輸出目錄。缺整張來源表另拒絕。 |
-| N09 | 部分 | I16[Python測試][py]單引號／HTML／全形／emoji／等號字串逐字輸出與raw一致、5筆獨立來源、Excel型別皆文字；[投影測試][projection]及I13驗證單引號不SQL escape。完整五種字串穿過.NET reader→候選→容器→結果Excel的單一案例尚未補齊。 |
+| N09 | 已證 | I16[Python測試][py]五種字串原文及Excel文字型別；I17[完整文字往返][text-db]消費真正Python套件，逐字核對reader、候選與容器姓名，結果Excel依五個獨立SourceRowId對帳且無公式。結果表不複製姓名，原文仍由provenance回復；合成套件重建semantic／fingerprint／provenance均相同。 |
 | N10 | 已證 | [套件讀取][package]改XLSX但不改manifest時ArtifactHash拒絕；reader沒有DB依賴，錯scope的CLI亦在查詢前拒絕。 |
 | N11 | 已證 | I16[Python測試][py]學院主管「單位名稱／姓名」→「學院名稱／教師姓名」；系聘「單位名稱」→學系名稱且工程學院不被覆蓋；原碼欄位對照另見I13。 |
 | N12 | 已證 | I16[Python測試][py]從manifest補114／1／third，主管外部人員ID及系所單位類別維持空值與not_supplied；[候選測試][candidate]不同教師來源保留獨立鍵；I13驗證211筆空外部ID沒有虛造GUID。 |
@@ -40,13 +40,13 @@
 |---|---|---|
 | R01 | 已證 | [BusinessRuleTests][business]主管存在／缺失、Y／N、一般／院設班別／空類別／NULL明列四種結果；違反只對應ERROR_DEP_M。[邊界測試][rule-boundary]另保留Any遇NULL的順序。 |
 | R02 | 已證 | [來源關聯][relations]三路教師／主管重複來源均保留；[候選][candidate]相同人員ID兩筆不同鍵；I16[13主管案例][managers]三路各13筆同名同ID仍有13教師及13關係。不主張人員主檔去重。 |
-| R03 | 部分 | [來源關聯][relations]母資料缺失／被拒及跨校跨院不誤接；[投影][projection]父候選儲存失敗傳遞、無孤兒。尚缺把同一有效套件的母子表及列順序打亂後逐欄比較的直接案例。 |
+| R03 | 已證 | [來源關聯][relations]母資料缺失／被拒、跨校跨院不誤接及[投影][projection]無孤兒；I17[順序案例][boundaries]反轉母子表及列，逐欄業務值／來源處置／問題重複基數不變，兩筆教師均接指定系鍵。前提為父ID唯一；重複父ID仍依原碼取首筆，不擴張為任意重排不變。 |
 | R04 | 已證 | [原碼品質測試][quality]空子集合產8筆原問題，含兩筆不同缺校區訊息；不新增Where==null永遠不成立的「無校本部」。I15原Form迴圈執行，正常物件品質與181筆存庫錯誤一致。 |
 | R05 | 已證 | [聯絡primitive][contacts]空／無／合法／非法；[代理規則][business]本列姓名與另一姓名空／不同值；[候選][candidate]IS_AGENT=Y且AGENT_NAME取TEACHER_NAME。 |
 | R06 | 已證 | [專長primitive][contacts]空／問號與當量分開，251及emoji的UTF-16容量；[教師產製][material-plan]250／251；[真實SQL容量][storage]450／451及250／251，不截斷。 |
-| R07 | 部分 | [年限規則][business]Y／N、0及不分時6／5／2／1筆issue；[邊界][rule-boundary]NULL保留較早issue；[primitive][primitive]3.5；[投影][projection]不分系輸出資格。未知招生狀態與非零小數在同一候選及錯誤輸出流程尚缺直接案例。 |
+| R07 | 已證 | [原年限測試][business]Y／N、零值、不分及NULL區分；I17[候選案例][boundaries]Y／N／未知問號、3.5年及0學分，保留小數與精度調整診斷，Y有2筆issue、N／未知無issue；Additional含不分系只影響輸出資格。原Form品質oracle逐項一致。 |
 | R08 | 已證 | [投影][projection]缺字典、重複字典首筆與診斷；[主管邊界][rule-boundary]院旗標反例；[原碼品質][quality]副校長／Y／N／不分院各自預期，不把院主管旗標自行修正。 |
-| R09 | 部分 | [候選][candidate]副校長先分類、WRONG保留原Manager；[投影][projection]各路角色品質差異。一般主管、教師及副校長有直接證據；同一決策表明列校長President且驗證唯一角色尚待補齊。 |
+| R09 | 已證 | I17[角色案例][boundaries]校長President、副校長V_President、兩詞並存仍先副校長、主任Manager、三路教師Teacher；每來源只有一筆正常教師候選，原Form品質結果一致。[WRONG投影][projection]仍保留原始角色。 |
 | R10 | 部分 | I14保留所有107,074來源disposition，I15品質問題不自動拒絕正常列；尚未選定一筆「文件要求排除而原碼不排除」來源，連結文件條文與其CLI候選結果，不能僅以總數關閉。 |
 | R11 | 部分 | [書冊SQL][book-db]STATUS=N排除學院但保留學校；匯入Y／N依原碼。特殊專班／對內招生的具體來源及兩階段條件對照尚未獨立列案。 |
 | R12 | 已證 | I16[ManagerMultiplicityTests][managers]行政／學院／系所主管各13筆；每筆Accepted、獨立TeacherKey、對應關係及來源守恆。未加文件12位上限。 |
@@ -65,7 +65,7 @@
 | D01 | 已證 | I16[test-full-schema.py][schema-runner]全新容器、26表415欄、identity／PK／unique等metadata對照；只排除歷史column_id缺號，DDL由固定metadata再生一致。 |
 | D02 | 已證 | [ImportCommitDatabaseTests][import-db]合成完整12表逐欄／關係／ledger、新連線可見；I14／I15完整兩來源補足HEDB範圍，原碼欄位期望與存庫核對。 |
 | D03 | 已證 | [候選][projection]品質錯誤、缺父及WRONG；[匯入容器][import-db]正常不留孤兒、四WRONG；I15錯誤內容與重複基數。品質oracle輸入正常集合來自候選，不能單靠它證明所有來源選入資格。 |
-| D04 | 部分 | I16修正[交易故障測試][import-db]：教師寫入故障與報告生成故障實際走不同路徑，全部候選表、五ledger與配號回滾；[容量測試][storage]SQL超長拒絕。匯入整批在既有業務鍵碰撞時的回滾仍缺直接測例。 |
+| D04 | 已證 | I16明確化[交易故障斷言][import-db]及全表／五ledger回滾；I17同檔加入實際UK校區鍵碰撞（2601／2627），先確認學校bulk已完成，再核對本批目標及ledger零殘留、SYS_SEQ回1000、原校區逐值保留。[SQL容量][storage]超長拒絕。沒有宣稱IDENTITY消耗值回復。 |
 | D05 | 已證 | [匯入容器][import-db]三個並行同批操作僅一個新增、配號一次；I14同命令重送資料與報告hash不變，帶issue仍exit2。 |
 | D06 | 部分 | [匯入容器][import-db]內容變更衝突、明示替換保留舊公開資料、first／second／third各自selection；測試工具有隔離marker。尚缺產品CLI對錯schema及非測試DB拒絕的完整驗證，不能把測試工具marker當產品保護。 |
 | D07 | 部分 | I14各階段凍結當批全部目標與五ledger；[產製容器][material-db]其他section及人工列保留。年度／provider／批次三種範圍外資料同時預置，並對全部表做前後語意hash的獨立測例仍缺。 |
@@ -115,16 +115,22 @@
 
 | 發現 | 目前判定 | 依據與未結事項 |
 |---|---|---|
-| QA-01 | 部分解除 | 純規則決策、各路rank、無校本部舊缺陷與正常／WRONG／品質分流均有實作及原碼對照。R03／R07／R09～11／R14仍有具體變體缺口；I15正常集合由候選提供，不宣稱已獨立證明全部選入資格。 |
-| QA-02 | 此項設計缺口已解除 | 固定兩來源profile、manifest／provenance、SourceRowId與非循環fingerprint；Python→.NET實際消費、重封裝／重排／改值／重複列／空表／not_supplied皆有證據。N09完整鏈路保留為驗收缺口，未因此更改資料身份規則。 |
-| QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞及D06錯目標仍列加強驗收，不把模型庫等同正式實寫。 |
+| QA-01 | 部分解除 | 純規則決策、各路rank、無校本部舊缺陷與正常／WRONG／品質分流均有實作及原碼對照。R10／R11／R14仍有具體變體缺口；I15正常集合由候選提供，不宣稱已獨立證明全部選入資格。 |
+| QA-02 | 此項設計缺口已解除 | 固定兩來源profile、manifest／provenance、SourceRowId與非循環fingerprint；Python→.NET實際消費、重封裝／重排／改值／重複列／空表／not_supplied皆有證據。I17另補N09完整文字鏈路，未更改資料身份規則。 |
+| QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06錯目標仍列加強驗收，不把模型庫等同正式實寫。 |
 | QA-04 | 部分解除 | 未知提交狀態有獨立例外／回傳契約，三store真實TCP查證與重送、archive恢復、帶issue重送exit2已有證據。D09／D10完整CLI故障出口與M05兩種替換競爭尚未證明。 |
 | QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05期間矩陣、有效授權／PMingLiU及完整渲染仍未解除。 |
-| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；本輪補7項Python案例、三路13主管與原本未命中的報告故障。表中「部分／未證」不得視為測試已完成。 |
+| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。表中「部分／未證」不得視為測試已完成。 |
+
+## I17更正與剩餘工作
+
+I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
+
+目前47項已證、16項部分、1項未證。剩餘案例為R10／R11／R14、D06／D07／D09／D10、M02／M05、B02～B09。
 
 ## 下一輪順序與停止條件
 
-先補可在現有環境執行的輸入順序／角色／分類／特殊文字鏈路與SQL故障反例；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
+先補文件與原碼排除差異、分類／傳真分機、CLI故障出口與替換競爭反例；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
 
 書冊資源問題只阻止依賴有效授權／字型的完整文件及渲染；不停止獨立QA。若可用資源仍缺，維持B07未證，不使用替代字型或免費模式切碎文件冒充完成。元培僅略過4筆校區公函補值，其他資料照常；馬偕未核定跳過。任何正式庫寫入都不在允許範圍。
 
@@ -159,3 +165,6 @@
 [book-display]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDisplayTests.cs
 [book-document]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDocumentTests.cs
 [cli-test]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs
+
+[boundaries]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportAcceptanceBoundaryTests.cs
+[text-db]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportTextRoundTripDatabaseTests.cs

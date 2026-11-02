@@ -6,6 +6,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <Using Include="Xunit" />
     <None Include="../IPWeb.Ulist.UnitTests/Fixtures/standard-package/**" Link="Fixtures/standard-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/special-text-package/**" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

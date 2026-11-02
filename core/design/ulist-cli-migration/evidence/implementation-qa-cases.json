@@ -107,7 +107,7 @@
   },
   "iteration_evidence": [
     "Initial N12 fixture reader used zip on a sparse XLSX row and omitted empty trailing fields; corrected test reader to explicit contract width. Product and expected values unchanged.",
-    "Prior failReport theory branch always threw during teacher write before reaching the report callback. Corrected branch-specific injection, asserted actual callback and exception, and verified every candidate table and all five ledgers empty after rollback.",
+    "I17 correction: SqlImportBatchStore builds the report archive before bulk writes, so the original failReport=true case already reached report failure. I16 added explicit callback/message assertions and checked every candidate table and five ledgers; its claim that the old report branch was masked was incorrect.",
     "No full source replay or full DOCX rendering rerun in I16; I14/I15 evidence retained within stated scope."
   ],
   "source_hashes": {
@@ -152,5 +152,11 @@
       "product_implementation_tested": false,
       "docker_acceptance_executed": false
     }
+  },
+  "correction_in_I17": {
+    "reason": "Re-read actual store execution order: buildReport precedes InsertBatch and all bulk writes.",
+    "original_test_branch_was_reachable": true,
+    "I16_assertion_improvements_remain_valid": true,
+    "test_execution_results_unchanged": true
   }
 }
