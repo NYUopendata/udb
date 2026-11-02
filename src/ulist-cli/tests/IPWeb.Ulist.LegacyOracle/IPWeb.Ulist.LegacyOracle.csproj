@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../../ImportExcel/Kernal/Seed/ValueObject.cs" Link="Legacy/Kernal/Seed/ValueObject.cs" />
+    <Compile Include="../../../../ImportExcel/Kernal/Error/ErrorResult.cs" Link="Legacy/Kernal/Error/ErrorResult.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/AcademicYear.cs" Link="Legacy/OpenDataInputModel/Shared/AcademicYear.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/StatId.cs" Link="Legacy/OpenDataInputModel/Shared/StatId.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/YesOrNo.cs" Link="Legacy/OpenDataInputModel/Shared/YesOrNo.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/Gender.cs" Link="Legacy/OpenDataInputModel/Shared/Gender.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/ContractRank.cs" Link="Legacy/OpenDataInputModel/Shared/ContractRank.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/EmploymentType.cs" Link="Legacy/OpenDataInputModel/Shared/EmploymentType.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Telecom.cs" Link="Legacy/UlistInputModel/Domain/Telecom.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Contact.cs" Link="Legacy/UlistInputModel/Domain/Contact.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Expertise.cs" Link="Legacy/UlistInputModel/Domain/Expertise.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/PersonalInformation.cs" Link="Legacy/UlistInputModel/Domain/PersonalInformation.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Agent.cs" Link="Legacy/UlistInputModel/Domain/Agent.cs" />
+  </ItemGroup>
+</Project>

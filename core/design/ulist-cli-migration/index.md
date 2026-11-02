@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：本輪遷移規劃、架構、驗收及執行計畫已完成；候選設計待逐批鎖定後實作。本文不表示 CLI 或 Docker 驗收已完成。
+狀態：規劃交付完成，產品實作進行中。已完成獨立CLI骨架、17個primitive及5個純規則；四命令業務與Docker驗收尚未完成。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -32,6 +32,7 @@
 
 | 文件 | 用途 |
 |---|---|
+| [implementation-progress.md](implementation-progress.md) | 實作批次、實測範圍、剩餘工作及重現命令 |
 | [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
@@ -68,7 +69,7 @@
 
 ## 4. Boundaries
 
-本輪只讀 OpenInfo 一覽表格式與說明、UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；寫入限本文件目錄。後續產品建議放 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
+規劃階段只讀 OpenInfo 一覽表格式與說明、UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；規劃寫入限本文件目錄。使用者指定完成後，產品實作範圍為 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
 
 ## 5. Iteration Policy
 
@@ -80,7 +81,7 @@
 
 ## 7. Current progress
 
-調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00～WI09產品工作尚未執行。P4已下載4份OpenInfo規格／說明。P5依使用者要求改為程式碼優先、明訂section與教師不去重；撤回文件覆蓋程式的推論，補足Shared／legacy共用primitive參考型別設計，產品仍未實作。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
+調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00與WI01已開始，WI02～WI09尚未完成。P4已下載4份OpenInfo規格／說明。P5依使用者要求改為程式碼優先、明訂section與教師不去重；撤回文件覆蓋程式的推論，補足Shared／legacy共用primitive參考型別設計，產品仍未實作。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
 
 ## 重現本輪文件檢查
 

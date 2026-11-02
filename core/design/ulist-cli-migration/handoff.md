@@ -2,7 +2,7 @@
 
 ## 當前邊界
 
-P1～P5規劃交付完成；產品WI00～WI09仍PLANNED，沒有新CLI、DDL或Docker回放驗收。P4 commit為`75123d22a`；P5與本文件一同原子提交，最新SHA查`git log -1 -- core/design/ulist-cli-migration`。從[index.md](index.md)開始。
+規劃P1～P7完成。使用者要求完成整體功能，產品WI01第一批已實作：獨立solution、17個primitive及5個純規則、160個Release測試通過。四命令仍回NotImplemented，未實作Excel／SQL／書冊業務，不可當成可用匯入版本。詳[實作進度](implementation-progress.md)。前一commit為`a70867a8a`；本批SHA由git log取得。
 
 ## P6 QA審查結果
 
@@ -17,7 +17,7 @@ P1～P5規劃交付完成；產品WI00～WI09仍PLANNED，沒有新CLI、DDL或D
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
-2. 依[execution-plan.md](execution-plan.md)建立獨立solution；WI01先建不可變class primitive及factory result，參考Shared／Kernal Seed。Shared測試不一定與程式一致，例如講師對應Instructor，不能盲搬舊expected。
+2. 繼續WI00／WI02：固定兩來源完整profile、manifest／provenance、來源列與批次身份；實作Python標準化。獨立solution及首批primitive已完成，不重新建立。後續Application ports隨實際use case接入，避免空介面。
 3. Python標準化、Docker schema及兩來源各一校的WI04端到端完成後，再作WI05全量；先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
@@ -45,7 +45,7 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 
 ## 保留與限制
 
-- 只提交`core/design/ulist-cli-migration/`；此規劃分支尚未推送。
+- 實作已獲使用者「完成」指示；可修改規劃所列新CLI、Python、隔離Docker及必要獨立建置／測試。第一批只新增`src/ulist-cli/`與更新本設計目錄，未推送。
 - 保留既有`stash@{0}`、其他未追蹤測試、三份規格及`external/import/`。
 - 下載原檔與連結在[format-reference.md](format-reference.md)，hash在`evidence/format-definition.json`；網路來源不修改。
 - `/home/cys/external/plan-work`唯讀；不將教師資料列或憑證加入Git。

@@ -76,3 +76,14 @@
 - 執行方式：逐批固定legacy行為與具體expected後實作，QA技術查證隨相依功能處理，不等待全部後續設計完成；保留參數化SQL、交易與錯誤可追溯要求。
 - 證據限制：靜態查核／手寫expected與legacy實跑證據分開；不把舊失敗情境猜成成功，也不以新實作反推expected。
 - 驗證：文件validator及git diff --check通過；本批僅文件，未執行產品或Docker驗收。更新index／驗收／執行計畫／決定與handoff，atomic commit，不push。
+
+## I1：獨立建置、共用primitive與首批等價規則
+
+- 前一commit：`a70867a8a`。使用者要求完成整體工作，開始產品實作；目標仍包含Python、四命令、Docker及原始來源完整驗收，未縮小為本批基礎類別。
+- 完成：src/ulist-cli獨立solution，SDK 10.0.402／NuGet lock／verify腳本；17個不可變class primitive、FieldResult及5個具名純規則。四命令已辨識但仍明報NotImplemented／exit4，沒有假成功。
+- Seed採固定commit ce040564的ValueObject來源快照，僅改namespace；hash與git show核對。產品沒有legacy／資訊公開CLI／開發者絕對路徑依賴。
+- 測試：13份legacy純類別直接連結至test-only oracle；Shared轉換／格式、電話、姓名與專長可讀性有字面expected及新舊實跑比對。Form業務分支用靜態查核＋手寫expected，未執行WinForms。
+- 有效RED：年限規則尚未實作時145通過、5失敗，失敗對應issue數量／結果；完成後保留6／5／2／1筆等舊重複issue。初始建置的params型別錯誤已修正，不算有效RED。
+- GREEN：src/ulist-cli/scripts/verify.sh執行locked restore、Release build（0警告0錯誤）、160通過0失敗0跳過、獨立publish；發佈檔help及四命令exit／Committed=false另實測。文件validator與git diff --check通過。
+- 邊界：建置與純欄位／規則可用，不代表WI01所有ports或四命令完成；沒有Excel全量、DB、正式庫或書冊驗收。Docker僅確認daemon版本可讀，沒有建立容器。
+- 下一步：兩來源profile與sidecar精確契約、Python轉換及實際來源回放；沿用既有primitive，不盲搬Shared錯誤Spec。工作目錄中他人未追蹤檔與stash保持原狀。本批atomic commit，不push。
