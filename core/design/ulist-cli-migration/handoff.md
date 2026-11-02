@@ -2,6 +2,8 @@
 
 ## 當前邊界
 
+最新I26已核對I25證據未變；剩餘B07／B09缺實際PMingLiU，沒有執行中的工作可等待。外部資源阻塞稽核第1次，目標尚未完成；見末段及[資源查核](evidence/completion-resource-audit-i26.json)。
+
 整體目標active。I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
@@ -275,3 +277,11 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 I25交接檔：`/tmp/ulist-acceptance-i2/sequence-i25-third.json`與`sequence-i25-third-book/docx/`為成功完整命令／書冊；first、second為失敗，不作成功驗收。second的`-book/snapshot-diagnostic/`保存兩次快照的安全摘要與跨校分組比較。`container-qa-i25-second.json`及同名前綴TRX為最新77項；`/tmp/ulist-i25-verify-third.log`為348項。合成基準可從UnitTests/Fixtures/book-legacy-layout的README／provenance追溯；`/tmp/ulist-i25-template-path`與`/tmp/ulist-i25-offline-path`指向私人研究程式，不作產品命令。原授權暫存已刪除，禁止打印ExportDoc的SetLicense值。
 
 下一輪不必重做已通過的內容及交易驗收。先核對是否取得實際PMingLiU與預定文字處理器，再完成B07／B09舊／新版逐頁比較、長姓名／簡史／多頁表格、聯絡欄與孤章。沒有資源時保留未完成狀態；不以XML設定或未核定字型替代視覺證據。不得重新要求新版GemBox授權，也不得在正式DB作功能測試。仍不push、不使用plan skill或subagent。
+
+## I26：完成狀態與外部資源查核
+
+- 上一goal turn的I25屬實質進展，commit為`ecac05582`。本輪沒有新增功能或驗收通過項目，不把狀態重述算成進展。
+- 核對I25的46份來源、8個發佈組件、44份私人證據hash，全部一致；四命令報告Passed、容器清除及DOCX內容核對仍有效。沒有重跑已通過測試、沒有資料庫存取或產品變更。
+- 本機LibreOffice 7.3.7.2可用，實際fc-list仍無PMingLiU／新細明體。剩B07／B09需要實際字型與舊／新版逐頁比較；不可用替代字型或XML宣告結案。原字型位置問題已提出，本輪不重問；GemBox授權已不需要。
+- 沒有活躍驗收程序可等待，也沒有可在缺字型時完成剩餘視覺判準的安全操作。整體目標仍未完成。為避免將歷史commit誤認成goal turn邊界，本輪從首次有明確紀錄的資源阻塞稽核開始計數（1）；若同一外部缺口連續三個goal turn仍成立且無法推進，依goal規則標記blocked。
+- [本輪查核](evidence/completion-resource-audit-i26.json)保存範圍。下一輪只確認是否有新字型位置／可存取渲染環境；若沒有，不重跑全量DB、不新增無關功能、不重問相同問題。不push，不動其他工作檔或stash。
