@@ -65,3 +65,10 @@ Documents專案與SQL infrastructure分開，只接受BookFilePlan。沿用A4、
 [BookCliDependencyDatabaseTests](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs)以新容器與fresh publish CLI驗六種反例。缺UNIVERSITY_TYPE或BUILD_TYPE選校字典時，依原INNER JOIN回EmptyScope／exit3，來源校仍保留1筆；缺必要校區表回SQL208、缺組織SEQ欄回SQL207，均BookDatabaseFailed／exit4；缺授權或字型各回明確資源錯誤／exit3。所有dbo列、ledger及配號前後相同，未留下DOCX、成品或暫存目錄。
 
 為使SQL反例通過前置字型檢查，測試明示使用現有開放字型DejaVu Sans及免費測試key；全部在Render之前結束，不代表PMingLiU／完整授權／渲染已驗收。產品預設版型沒有變更，未分拆大型文件規避免費限制。[I23證據](evidence/implementation-qa-book-dependencies.json)補足B06，其他完整書冊案例仍保留未完成狀態。
+
+
+## I24：完整舊元件相容性調查
+
+[調查](book-renderer-compatibility.md)已用舊有效授權、原樣擷取的文件建立邏輯及I14完整BookModel，實際產出15份／149校DOCX，714表／48,076格及文字順序比較通過。它是私人探測，排除了新版FontFile檢查，不能當目前CLI或字型渲染驗收。舊版直接套用目前adapter仍有CS0246與NU1701，產品沒有降版或抑制警告。
+
+下一步可用既有OpenXML套件保留同版型，消除新增商業授權相依；必須同步核對內容、資源／CLI契約及錯誤恢復。PMingLiU宣告與真正渲染應分開，不將字型名稱存在於XML當成可視輸出已驗證。

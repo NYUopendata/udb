@@ -7,7 +7,7 @@
 
 **先達成邏輯與功能等價；規則以程式碼為主，文件僅參考，已明確指定的調整另列例外。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
-**目前QA（I23）：64個案例已逐項對照，58項已證、5項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
+**目前QA（I24；案例判定沿用I23）：64個案例已逐項對照，58項已證、5項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
 
 ## 使用者已指定的範圍
 
@@ -54,6 +54,7 @@
 | [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
 | [teacher-material.md](teacher-material.md) | 教師查詢三路資格、產製交易、21欄原SQL對照與恢復 |
 | [reference-unicode-correction.md](reference-unicode-correction.md) | Big5參照匯出修正與歷史容器fixture限制 |
+| [書冊元件相容性](book-renderer-compatibility.md) | 舊授權完整存檔、API差異與OpenXML後續實作邊界 |
 | [book.md](book.md) | 書冊原SQL／內容等價、DOCX介面及授權／字型待驗收範圍 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |

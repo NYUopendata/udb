@@ -2,7 +2,7 @@
 
 ## 當前邊界
 
-整體目標active。最新I23補足B06；64案例為58已證、5部分、1未證。詳[案例對照](qa-case-evidence.md)及[I23證據](evidence/implementation-qa-book-dependencies.json)。77項新容器xUnit通過；一般344項沿用I21、Python27項沿用I19。本批沒有產品程式變更或正式庫存取。元培只跳過公函補值。前一commit為`842155ea8`，本批SHA由git log取得；以本節及I23交接為準，歷史限制與更正仍保留。
+整體目標active。最新I24完成舊授權／完整DOCX的私人相容性探測，尚未變更產品renderer；64案例仍58已證、5部分、1未證。詳[相容性調查](book-renderer-compatibility.md)及[I24證據](evidence/implementation-book-renderer-compatibility.json)。77容器項沿用I23、一般344項沿用I21、Python27項沿用I19。本批無資料庫存取。元培只跳過公函補值。前一commit為`27d8c2c32`，本批SHA由git log取得；以本節及I24交接為準。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
@@ -250,3 +250,13 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 最新/tmp/ulist-acceptance-i2/container-qa-i23-first.json與同名前綴TRX為77通過、cleanup verified。整合build零警告錯誤、runner重新publish成功；一般344項沿用I21、Python27項沿用I19。沒有失敗迭代、全量或DOCX重播。
 - ImportCliProcessDatabaseTests只把Snapshot改internal供新測試重用，其他行為不改。acceptance-plan將B06原固定View條件釐清為已實作參數化SQL所需表／欄位與字典，依原碼保持EmptyScope語意，沒有新增View部署。
 - 仍缺完整書冊有效授權與PMingLiU資源，先前已詢問，不重問。I10舊GemBox特定API探測可以供後續相容研究，但不能直接宣布整套產品已可用或任意壓掉NU1701。未存取正式庫、不push，其他工作檔與stash維持原狀。
+
+## I24最新交接
+
+- 本輪是實際相容性研究進度，非等待。HEAD起點`27d8c2c32`；6個書冊案例仍未完成，不因私人產出而調整58／5／1。
+- `/tmp/ulist-i24-compat-path`指向700私人目錄。原樣編譯目前GemBoxBookRenderer對舊版：NU1701＋CS0246 FontFile；記錄在/tmp/ulist-i24-original-adapter-build.log。改為只擷取ValidateLayout、CreateDocument、CollegeNumber原樣內容後可編譯，仍保留NU1701警告，沒有產品NoWarn。
+- 私人Probe.csproj用GemBox.Document25.3.30.1365＋System.IO.Packaging10.0.2，參照當時Application／Domain Release DLL。Program.cs讀原授權暫存檔與I14完整BookModel，15份／149校存檔成功。原授權0600暫存檔已刪除，不得輸出原ExportDoc.cs SetLicense literal。
+- books/是真實內容，700目錄／600檔案，不加入Git。verify.py對比模型完整文字與表格、欄序及換行；verification.json為ResearchOnlyContentVerified：714表、48076格、466300文字字元。15檔都指定PMingLiU、無嵌入字型，沒有實際渲染。完整來源是/tmp/ulist-acceptance-i2/sequence-i14-final-book/model/book-model.json，hash與implementation-command-sequence.json一致。
+- 下一步應消除新商業授權這個自行加入的相依：現有DocumentFormat.OpenXml3.5.1已可用，可實作OpenXmlBookRenderer並以原格式／本輪DOCX作內容及OOXML對照，保留既有BookModel與分檔／原子發布。不得將舊net30套件直接放產品或掩蓋NU1701。可先用合成完整版型生成不含個資的樣式／範本資產，再以OpenXML產生同內容；不要從真實書冊複製資料到Git。
+- 原使用者沒有指定商業license-env參數；它是目前實作選擇。若移除GemBox依賴，應同步釐清資源／CLI參數與B06測例，不能保留不再生效的授權要求。指定PMingLiU的DOCX產檔與實際渲染分開；不替換字型或以XML宣告冒充B07／B09完成。需實際字型才能作最終視覺驗收，已問未答不重問。
+- 產品程式未改、無DB存取；沒有重跑77容器／344一般／27Python。只提交研究摘要與導航／交接，不push，其他工作檔與stash保留。

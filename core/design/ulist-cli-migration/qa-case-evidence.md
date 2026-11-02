@@ -15,6 +15,8 @@
 
 重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20執行見[進程摘要](evidence/implementation-qa-cli-process.json)，I21執行見[目標與排序摘要](evidence/implementation-qa-target-order.json)，I22執行見[跨範圍保留摘要](evidence/implementation-qa-scope-preservation.json)，I23最新執行見[書冊依賴摘要](evidence/implementation-qa-book-dependencies.json)。
 
+I24另完成[完整舊元件私人探測](book-renderer-compatibility.md)：15份／149校DOCX內容與模型相符，但未執行目前產品renderer或實際渲染，因此不改動下列58／5／1判定。
+
 ## 64個案例
 
 ### 標準化與讀取

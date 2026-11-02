@@ -343,3 +343,11 @@ D06／M02補足後64案例為56已證、7部分、1未證，剩D07與7項書冊�
 - 為走到SQL錯誤分支，測試明示使用既有DejaVu Sans及免費key；所有反例都在Render前結束，沒有分拆文件或把此字型當正式PMingLiU替代品。原View已轉參數化SQL，B06不再誤列固定View為必要部署。
 - 全新容器77項xUnit通過，26表415欄DDL回讀一致、fresh publish成功且容器移除已驗證。整合build零警告錯誤；一般344項沿用I21、Python27項沿用I19。沒有完整原始資料／DOCX重播。
 - [證據摘要](evidence/implementation-qa-book-dependencies.json)含來源、測試字型與私人產物hash。完整文件與版面仍需有效資源；先前授權／字型問題已問未答，不重複詢問。
+
+## I24：舊授權的完整DOCX私人相容性探測
+
+- 前一commit為`27d8c2c32`。目前產品adapter直接改用舊25.3.30.1365時建置失敗：NU1701警告與FontFile缺少的CS0246。未壓警告、未修改產品套件。
+- 原樣擷取CreateDocument及其兩個helper，排除新版字型檢查後，舊組件搭配System.IO.Packaging 10.0.2可在.NET10存出完整149校／15份DOCX。I14 BookModel雜湊與封存一致；714表、48,076格與466,300個非CR／LF／TAB文字字元順序比較全部相符。原10校分檔且使用有效舊授權，沒有免費切碎。
+- 私人探測不等於目前CLI：沒有呼叫產品Render、沒有字型／版面渲染，沒有完整故障重試。64案例仍58已證／5部分／1未證，6個書冊案例仍未結。
+- 原授權暫存0600檔已刪除，真實DOCX維持私人700目錄／600檔案，Git只存摘要及hash。無資料庫存取；77容器、344一般、27Python皆沿用既有通過證據，沒有重跑。
+- [相容性調查](book-renderer-compatibility.md)及[證據](evidence/implementation-book-renderer-compatibility.json)保留成功與失敗邊界。下一步利用既有OpenXML套件實作同版型的DOCX adapter，以消除自行增加的新版商業授權相依；不能把本輪探測當完整驗收。PMingLiU實際渲染仍缺資源，先前問題不重問。
