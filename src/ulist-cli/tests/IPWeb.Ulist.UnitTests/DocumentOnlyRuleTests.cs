@@ -59,6 +59,38 @@ public sealed class DocumentOnlyRuleTests
         AssertOriginalColumns(source,candidate,package.Scope.Section);
     }
 
+    [Theory]
+    [Trait("CaseId", "R14")]
+    [InlineData("行政單位", "SYS_B_UNIT")]
+    [InlineData("學系", "SYS_B_DEPARTMENT")]
+    [InlineData("學制", "SYS_B_DEP_DET")]
+    public void NonemptyFieldsFromPythonHedbPackageKeepOriginalProjection(string sheet,string table)
+    {
+        var root=Path.Combine(AppContext.BaseDirectory,"Fixtures","nonempty-fields-package");
+        var package=new IPWeb.Ulist.Infrastructure.StandardImportPackageReader().Read(Path.Combine(root,"standard.xlsx"),
+            Path.Combine(root,"manifest.json"),new(114,1,"third","synthetic-nonempty-fields"));
+        var refs=ImportCandidateTests.References();
+        var plan=new ImportCandidatePlanner(new IPWeb.Ulist.Infrastructure.ImportStorageContract()).Build(package,refs,
+            new(new(114,1,"second",refs.PeriodKey,[]),[],[]),DateTimeOffset.UnixEpoch);
+        var row=Assert.Single(package.Tables.Single(t=>t.Schema.Name==sheet).Rows);
+        Assert.Equal("Accepted",Assert.Single(plan.Dispositions,d=>d.SourceRowId==row.SourceRowId).Status);
+        var candidate=Assert.Single(plan.Candidates,c=>c.SourceRowId==row.SourceRowId && c.Table==table);
+        AssertOriginalColumns(row,candidate,"third");
+        if(sheet=="學制")
+        {Assert.Equal("不分系",candidate.Values["Additional"]);Assert.Equal("院設班別",candidate.Values["SchoolSystemType"]);}
+        else
+        {
+            Assert.Equal(sheet=="行政單位"?"991":"992",row.Text("傳真分機"));
+            Assert.Equal(sheet=="行政單位"?"011":"012",candidate.Values["EXTENSION"]);
+            Assert.DoesNotContain(candidate.Values.Values,v=>Equals(v,"991") || Equals(v,"992"));
+            if(sheet=="學系")
+            {
+                Assert.Equal("對內招生",row.Text("系統補充"));Assert.Equal("特殊專班",row.Text("單位類別"));
+                Assert.False(candidate.Values.ContainsKey("Additional"));Assert.False(candidate.Values.ContainsKey("SchoolSystemType"));
+            }
+        }
+    }
+
     internal static void AssertOriginalColumns(StandardSourceRow source,DatabaseCandidate candidate,string section)
     {
         var refs=ImportCandidateTests.References();

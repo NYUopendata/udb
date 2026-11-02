@@ -1,0 +1,204 @@
+{
+  "boundary": "I19 nonempty HEDB fields and book year/section/revision selection",
+  "status": "PartialOverallAcceptance",
+  "base_commit": "79497eca844c7b31fabc495817466eda4f5ecbff",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "general_xunit": {
+    "passed": 344,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "container_xunit": {
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "integration_project_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 52,
+      "部分": 11,
+      "未證": 1
+    },
+    "newly_proved": [
+      "R14",
+      "B05"
+    ],
+    "not_fully_proved": [
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "M02",
+      "B02",
+      "B03",
+      "B04",
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ]
+  },
+  "container_report": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "synthetic_fixture": {
+    "provider": "HEDB",
+    "source_format": "BIFF",
+    "source_files": 1,
+    "sheets": 12,
+    "data_rows": 4,
+    "nonempty_fields_checked": 6,
+    "raw_preserved": true,
+    "test_only_dependency": "xlwt==1.3.0",
+    "runtime_requirements_changed": false,
+    "replay": {
+      "semantic_sha256": true,
+      "content_fingerprint": true,
+      "provenance_bytes_equal": true
+    },
+    "assertions": [
+      "Raw whitespace survives in provenance while reader sees trimmed values.",
+      "Administrative and department fax extensions are not substituted for telephone extensions or invented as database fields.",
+      "Department classifications remain source data; program classifications are stored according to legacy code.",
+      "Actual legacy Reader/AppService/DataTable business projections equal candidates for all three paths.",
+      "New SQL connection verifies stored values; accepted result Excel traces all four sources."
+    ]
+  },
+  "book_scope_matrix": {
+    "existing_school_rows": 5,
+    "selected_requests": [
+      [
+        114,
+        "first",
+        "book-first"
+      ],
+      [
+        114,
+        "second",
+        "book-second"
+      ],
+      [
+        113,
+        "third",
+        "book-prior"
+      ],
+      [
+        114,
+        "third",
+        "book-revised"
+      ]
+    ],
+    "old_revision_rejected": "ImportBatchNotSelected",
+    "wrong_year_rejected": "ImportBatchNotFoundForScope",
+    "original_dictionary_placeholders": "All fields empty, not included as school managers; actual fallback manager remains exactly once.",
+    "docx_rendered": false
+  },
+  "iterations": [
+    "First container run: 58 passed, 1 failed. New scope test incorrectly required an institution key on original unmatched ORAGAN_RELATION LEFT JOIN placeholder rows. No product defect.",
+    "Second container run: 58 passed, 1 failed. Test incorrectly expected an empty manager list, overlooking original fallback branch retaining real manager. No product defect.",
+    "After inspecting original SQL and fixture source, test checks all-empty dictionary placeholders plus exactly one literal expected real manager. Third run 59 passed; containers removed after every attempt."
+  ],
+  "limitations": [
+    "12 planned case outlines remain not fully proved.",
+    "Full real-source replay and complete DOCX rendering were not rerun.",
+    "Book matrix verifies SQL and BookModel, not document pagination or font rendering.",
+    "No production database access or product business changes."
+  ],
+  "source_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/DocumentOnlyRuleTests.cs": "e914267d0a8dba955e395f269dd3928103d0c659345946dac480879850dba01b",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "8f95d5ccc565f8b8159c51de7006251236061cb798cf419af2682213095fd969",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookDatabaseTests.cs": "aaae78f2e13459bf7bacfc94c476149fd762a1bcb96a4460442071e57bf9982a",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportNonemptyFieldsDatabaseTests.cs": "cd012ae62940a1e4767f39f35af8141b8a73bc83eaa257c82425d6885d4d03af",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj": "34afb75b3d1678b01551f18eca0aab8ff9b1ea64ce3217c1511c432cc9087a54",
+    "tools/ulist-normalize/tests/build_nonempty_fields_fixture.py": "796364e5f7b4ad04f72eeff8db81664675c6d50b765f345b8cc54aeced8c5100",
+    "tools/ulist-normalize/README.md": "58def6b86d57b7c5f32ba0f076309c8be55620ee4d81a9239804d202913625e3",
+    "tools/ulist-normalize/profiles/hedb-114-v1.json": "df7ada1ae47e3bb015bb14fdfbf428ccbac0227587bbbd01bbd97fde952dd09c",
+    "tools/ulist-normalize/normalize_ulist.py": "5029216a472e7b8c8d203de896097b3df24bcbc9de3ee2b4e4b9a4043dd426d3",
+    "ImportExcel/Ulist/FrmRptQueryImport.cs": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac",
+    "ImportExcel/UlistInputModel/AppService/UlistAppService.cs": "c220d4fee5a33ef8166068f4d9dc58d0c94084a19fcd8dd2e15d9da8835b2ea3",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlBookQueryService.cs": "516cde273a81ae379d8bb44e2debddf9b8294d000b051622ffd0c639564a24da",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Scope.sql": "30f1f5c80e25b7a3142ee5313c2a4e736ebbed265e3201659564ffd527b35f33",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Administrators.sql": "bf4e3e1eb81bb00c7417ac4f331c690d050e9ce60d9ca8d26f0767fd25fec767",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "6e576d930a6f826229500c483ededd160b057301eb46c7ae9e7e0939ad05fe3e",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/provenance.jsonl": "8d4e530329f8d71cb935145f6c4c595338442a12ce17a34d147a899683088aec",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/normalization-errors.xlsx": "c45d4da5160a71a384b4a315c25d47cbb13aa473702f5b57a29fba7da3f45909",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/normalization-result.json": "558852b8308ce7d33e3c6a84cbe3faea743220170e1a641c64cf19ceb1b5346c",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/manifest.json": "ce423c6a6992969f530fb2eb7217c234392e002654ab4651faa3c27b2f74cd8e",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/standard.xlsx": "91e83ab34bce8590a08629ebb647fe7ba74de362c9c684e0d31d15d979548683"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i19-fixture-dependency.log": "b63ced700830c4472a80a6fb8283b2ea4b05a6485ea4efb80e2944ee0b6aed5f",
+    "/tmp/ulist-i19-fixture.log": "cf156da3d9ac7324843056ccf88875791096fe82c2f4a19fe495ef10289da50b",
+    "/tmp/ulist-i19-fixture-replay.log": "cf156da3d9ac7324843056ccf88875791096fe82c2f4a19fe495ef10289da50b",
+    "/tmp/ulist-i19-verify-first.log": "97f635dd3c3d5c65c0437eed877b224e087d19230e0254bc1450f8dc06390a2b",
+    "/tmp/ulist-i19-integration-build.log": "3201ac487f65ff3fc44ef97c1169f46bd8a6e409a6baecc6c7fc5635f959ace8",
+    "/tmp/ulist-i19-python.log": "127558e8ef9c2b061735e041b5873e33d7a7769ae40ca992d3ed47b7701cfeed",
+    "/tmp/ulist-i19-container-first.log": "17a07ff9184a649b19360f81efb9c26f93936f2e6254e47d59fdc9d05ff5c245",
+    "/tmp/ulist-i19-container-second.log": "2fa070d11ba9abc2ea3c1ee6e40f20bef909282d9d227f37f21fdf08d73b261f",
+    "/tmp/ulist-i19-container-third.log": "4af45cae5ce81736620ad40047cee27f7937a16c9c7b22ef93a18078657441c7",
+    "/tmp/ulist-i19-fixture-replay-check.json": "1af910f69915b323f5c2f9e69bec4a512f265efd7e57e4c9065402e76b98dafb",
+    "/tmp/ulist-acceptance-i2/container-qa-i19-third.json": "51c9ab75eb3b1ea96e8cd29c0dad1fb859a2dfa839208435760d90b7dfd1c137",
+    "/tmp/ulist-acceptance-i2/container-qa-i19-first-trx/container.trx": "6b37bd0d5201470febe247e8a90265d20d17a260dc9e8ea4f388bdd0df202ec0",
+    "/tmp/ulist-acceptance-i2/container-qa-i19-second-trx/container.trx": "30a2efd138139310aa570c87c62bdb70abc9634256b8174b74d9225efc1e4691",
+    "/tmp/ulist-acceptance-i2/container-qa-i19-third-trx/container.trx": "b93f7dff5f373b90c04451bb7247f21fac21c75518cd7ebba07208581cc16af6",
+    "/tmp/ulist-i19-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "document_checks": {
+    "case_ids_exactly_match_plan": true,
+    "case_count": 64,
+    "reference_links_checked": 36,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

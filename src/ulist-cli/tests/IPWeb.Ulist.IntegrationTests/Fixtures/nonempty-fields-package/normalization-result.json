@@ -1,0 +1,111 @@
+{
+  "schema_version": "ulist.normalization-result.v1",
+  "status": "completed",
+  "cleaning": {
+    "policy": "trim-whitespace-null-to-dash-v2",
+    "replacements": 6,
+    "by_rule": {
+      "TrimWhitespace": 6,
+      "NullTokenToDash": 0
+    }
+  },
+  "counts": {
+    "學校": {
+      "scanned": 3,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 1,
+      "rejected": 0
+    },
+    "沿革": {
+      "scanned": 2,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "校區": {
+      "scanned": 2,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "學系": {
+      "scanned": 3,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 1,
+      "rejected": 0
+    },
+    "學制": {
+      "scanned": 3,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 1,
+      "rejected": 0
+    },
+    "行政單位": {
+      "scanned": 3,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 1,
+      "rejected": 0
+    },
+    "行政主管": {
+      "scanned": 2,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "學院主管": {
+      "scanned": 3,
+      "declared_header_or_note": 3,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "系所主管": {
+      "scanned": 3,
+      "declared_header_or_note": 3,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "行政教師": {
+      "scanned": 2,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "院聘教師": {
+      "scanned": 3,
+      "declared_header_or_note": 3,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    },
+    "系聘教師": {
+      "scanned": 2,
+      "declared_header_or_note": 2,
+      "blank": 0,
+      "explicitly_excluded": 0,
+      "emitted": 0,
+      "rejected": 0
+    }
+  },
+  "semantic_sha256": "bc9675cd22b98dacd44365972e28c82f273d48163e61802ab8edd9694e02e97c"
+}

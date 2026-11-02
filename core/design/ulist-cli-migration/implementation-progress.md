@@ -207,3 +207,16 @@ I17已提交`699629081`。新增7個一般測試固定文件與程式的差異�
 341項一般xUnit、57項全新容器xUnit通過；Release build／publish及整合專案建置零警告零錯誤。第一次同時啟動兩個build造成共用deps.json檔案占用，MSB4018；待一般測試結束後循序重建通過，屬建置排程問題，沒有改產品程式。容器26表415欄metadata回讀通過並確認移除；正式庫沒有存取。Python與全量原始資料本批未重跑，分別沿用I17及I14／I15證據。
 
 本批補足R10／R11／M05，64案例為50已證、13部分、1未證；14項尚未完整證明，完整DOCX與渲染仍未完成。詳[I18證據](evidence/implementation-qa-exclusions.json)。下一步分類／傳真分機、CLI故障出口、年度／section矩陣及完整書冊；整體目標active。元培只跳過公函補值，其他資料照常；本批atomic commit、不push。
+
+
+## I19：非空欄位完整鏈路與書冊年度／版本矩陣
+
+I18已提交`79497eca8`。新增合成高教BIFF產生器，用固定hedb-114-v1 profile走真正Python normalizer；一檔12表、4筆資料，行政／學系傳真分機及學系／學制分類共6個非空值，前後空白去除、raw保留。重建套件semantic／fingerprint／provenance相同；xlwt 1.3.0僅用於重建測試BIFF，沒有加入產品執行依賴。
+
+三個一般案例逐欄執行原Reader／AppService／DataTable：行政傳真分機原本不讀，學系FaxExtension讀取但未存入物件，學系兩分類未讀；學制Additional／SchoolSystemType才有映射。新容器由.NET reader讀套件、建立候選、提交並發布結果Excel；電話分機011／012及原傳真格式不變，991／992及學系分類不誤入DB，學制不分系／院設班別實寫，4來源可追溯。沒有為文件欄位新增業務映射。
+
+書冊案例同容器有114 first／second／third、113 third及114 third舊批；4個選定批次逐一核對學校名稱、子資料鍵、校區及學院，舊批／錯年度各明確拒絕，5校資料保留。首次測試誤把原ORAGAN_RELATION LEFT JOIN空列當作學校資料；第二次又誤預期名單全空，實際後備查詢仍選入主管。讀取完整原SQL後固定：空字典列所有顯示欄為空且不列書冊，實際主管仍恰1筆。兩次失敗均為新增測試假設錯誤，產品未改；失敗TRX／log保留，容器均清理。
+
+最終344項一般xUnit、27項Python及59項全新容器xUnit通過，build／publish及整合專案建置零警告零錯誤。26表415欄metadata回讀與容器移除通過；正式庫未存取，全量真實資料與完整DOCX本批未重跑。[I19證據](evidence/implementation-qa-fields-scope.json)保留成功／失敗hash與合成來源生成步驟。
+
+R14／B05補足後，64案例目前52已證、11部分、1未證；12項仍待完整證明。下一步錯目標與CLI故障出口、範圍外不變、教師排序及完整書冊；目標active，元培仍只跳過公函補值。更新worklog／handoff並atomic commit、不push。

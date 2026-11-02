@@ -8,6 +8,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <Using Include="Xunit" />
     <None Update="Fixtures/standard-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/**" Link="Fixtures/nonempty-fields-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Domain/IPWeb.Ulist.Domain.csproj" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Cli/IPWeb.Ulist.Cli.csproj" />

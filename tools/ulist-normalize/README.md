@@ -37,3 +37,16 @@ SourceRowId為provider、source id、原始sheet、1-based列號的UTF-8 compact
 語意hash以`ulist-semantic-v1\n`起始，依工作表順序和列序加入表名及除匯入批次外全部欄值。每個token依序為一個ASCII型別碼（s／i／d；null用n）、4-byte big-endian UTF-8長度、UTF-8值。decimal標記`-`仍使用欄位宣告型別d。批次hash以`ulist-batch-v1\n`起始，以相同token編碼依序加入year、semester、section、清洗版本、契約hash、語意hash、provenance hash，再按provider／source id排序加入各來源provider、id、profile、profile hash及標準表順序的表名。下游需遵循相同演算法，不能對Excel ZIP位元組當作語意相等。
 
 獨立回放驗證器直接讀原始檔，另行算預期欄值、清洗結果、來源列身份與守恆，逐格比對標準檔及provenance；不載入converter作oracle。它驗證轉換，不驗證DB、業務規則、profile映射本身或書冊。
+
+## 合成驗收資料重建
+
+測試目錄中的兩個產生器只建立虛構資料，再執行正式normalizer，產物可用於.NET reader及容器測試；不讀取真實教師資料。
+
+```sh
+python3 tools/ulist-normalize/tests/build_special_text_fixture.py --output /private/new-special-text-package
+# 僅重建BIFF測試資料需要；不是正式轉換器的執行依賴。
+python3 -m pip install xlwt==1.3.0
+python3 tools/ulist-normalize/tests/build_nonempty_fields_fixture.py --output /private/new-nonempty-fields-package
+```
+
+前者驗證五種特殊文字與獨立教師來源；後者用一份12表的高教BIFF檔，固定非空傳真分機、學系及學制分類。重建時核對semantic hash、content fingerprint與provenance，不要求Excel ZIP時間戳一致。Git內的`IntegrationTests/Fixtures`僅包含這些合成產物；真實來源及其轉換產物仍不得加入Git。

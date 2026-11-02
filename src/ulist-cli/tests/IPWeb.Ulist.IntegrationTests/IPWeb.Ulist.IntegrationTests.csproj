@@ -7,6 +7,7 @@
     <Using Include="Xunit" />
     <None Include="../IPWeb.Ulist.UnitTests/Fixtures/standard-package/**" Link="Fixtures/standard-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/special-text-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/nonempty-fields-package/**" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

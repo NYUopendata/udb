@@ -71,6 +71,68 @@ public sealed class BookDatabaseTests : IAsyncLifetime
     }
 
     [Fact]
+    [Trait("CaseId", "B05")]
+    public async Task YearsSectionsAndRevisionsCoexistButBookUsesOnlySelectedRequestedBatch()
+    {
+        await Execute("""
+            INSERT dbo.SYS_B_PERIOD(PERIOD_KEY,PERIOD_SERIAL_KEY,YEAR,SEMESTER,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+            VALUES('000000000113',1,113,1,'Y','2026/11/03 00:00:00','fixture',1);
+            UPDATE dbo.SYS_B_UNIVERSITY SET UNIVERSITY_NAME=N'114-third-old';
+            """);
+        async Task Seed(int year,string section,string batch,string? replace=null)
+        {
+            var initial=ImportCommitDatabaseTests.Prepared(batch,section);
+            var package=initial.Package with { Scope=initial.Package.Scope with { Year=year } };
+            package=package with { Tables=package.Tables.Select(t=>new StandardSourceTable(t.Schema,t.Rows.Select(r=>
+                new StandardSourceRow(r.Schema,r.RowNumber,r.Schema.Headers.Select((h,i)=>h=="學年度"?year.ToString(System.Globalization.CultureInfo.InvariantCulture):r.Values[i]))).ToArray())).ToArray() };
+            var refs=new ImportReferenceSnapshot(year==113?"000000000113":"000000000001",initial.References.Systems,initial.References.Cities);
+            var prepared=new PreparedImport(package,refs,initial.Campuses,
+                new ImportCandidatePlanner(new ImportStorageContract()).Build(package,refs,initial.Campuses,DateTimeOffset.UnixEpoch));
+            await new SqlImportBatchStore(connection).CommitAsync(prepared,ImportCommitIdentity.Create(package,new(),[],replace),
+                (r,m,ct)=>new CommittedImportReport().BuildAsync(prepared,r,m,ct));
+            await using var c=await ContainerDatabaseTests.OpenAsync();
+            await using var q=new SqlCommand("""
+                UPDATE u SET UNIVERSITY_NAME=@label,UNIVERSITY_TYPE='Tech',UNIVERSITY_KIND='Public'
+                FROM dbo.SYS_B_UNIVERSITY u JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_TABLE='SYS_B_UNIVERSITY' AND m.TARGET_KEY=u.UNIVERSITY_KEY WHERE m.BATCH_ID=@batch;
+                UPDATE p SET STATUS='Y' FROM dbo.SYS_B_DEP_DET p JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_TABLE='SYS_B_DEP_DET' AND m.TARGET_KEY=p.DEP_DET_KEY WHERE m.BATCH_ID=@batch;
+                """,c);
+            q.Parameters.Add("@batch",SqlDbType.NVarChar,128).Value=batch;
+            q.Parameters.Add("@label",SqlDbType.NVarChar,80).Value=$"{year}-{section}-{batch}";
+            await q.ExecuteNonQueryAsync();
+        }
+        await Seed(114,"first","book-first");await Seed(114,"second","book-second");
+        await Seed(113,"third","book-prior");await Seed(114,"third","book-revised","batch-a");
+        foreach(var scope in new[]{new ImportScope(114,1,"first","book-first"),new(114,1,"second","book-second"),
+            new(113,1,"third","book-prior"),new(114,1,"third","book-revised")})
+        {
+            var snapshot=await new SqlBookQueryService(connection).ReadAsync(new(scope,"TVEDB"));
+            var source=Assert.Single(snapshot.SourceSchools);
+            var school=Assert.Single(Assert.Single(new BookAssemblyService().Build(snapshot).Files).Schools);
+            Assert.Equal($"{scope.Year}-{scope.Section}-{scope.BatchId}",school.Name);
+            Assert.Equal(source["UNIVERSITY_KEY"],school.Key);
+            Assert.Single(school.Colleges);Assert.Single(school.Campuses);
+            foreach(var (name,table) in snapshot.Tables)
+                Assert.All(table,r=>
+                {
+                    // Original ORAGAN_RELATION LEFT JOIN emits an all-NULL placeholder for unmatched dictionary rows.
+                    if(name=="Administrators" && r["UNIVERSITY_KEY"]=="")
+                        Assert.All(r.Values.Values,value=>Assert.Equal("",value));
+                    else Assert.Equal(school.Key,r["UNIVERSITY_KEY"]);
+                });
+            // The original fallback branch still includes the real manager; the dictionary placeholder adds no row.
+            var administrator=Assert.Single(school.Administrators.Rows);
+            Assert.Equal("測試值測試值",administrator[0].Text);Assert.Equal("測試人員",administrator[1].Text);
+        }
+        var stale=await Assert.ThrowsAsync<ImportConflictException>(()=>new SqlBookQueryService(connection).ReadAsync(Request));
+        Assert.Equal("ImportBatchNotSelected",stale.Message);
+        var wrongScope=await Assert.ThrowsAsync<ArgumentException>(()=>new SqlBookQueryService(connection).ReadAsync(new(new(113,1,"third","book-revised"),"TVEDB")));
+        Assert.Equal("ImportBatchNotFoundForScope",wrongScope.Message);
+        await using var verify=await ContainerDatabaseTests.OpenAsync();
+        await using var count=new SqlCommand("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY",verify);
+        Assert.Equal(5,Convert.ToInt32(await count.ExecuteScalarAsync()));
+    }
+
+    [Fact]
     public async Task OriginalViewDoesNotFilterDictionaryActiveAndRetainsLookupMultiplicity()
     {
         await Execute("UPDATE dbo.SSYS_COMBOBOX_LIST SET ACTIVE='N' WHERE DATA_TYPE IN ('BUILD_TYPE','UNIVERSITY_TYPE')");
