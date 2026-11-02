@@ -10,13 +10,15 @@ public interface ICampusQueryService
     Task<CampusSnapshot> ReadPublishedSecondAsync(CampusQueryScope scope, CancellationToken cancellationToken);
 }
 
-public sealed record CampusComparison(CampusSnapshot Baseline, IReadOnlyList<CampusDeliveryResult> Rows);
+public sealed record CampusSchoolKey(string Provider, string SchoolId);
+public sealed record CampusComparison(CampusSnapshot Baseline, IReadOnlyList<CampusDeliveryResult> Rows,
+    IReadOnlyList<CampusSchoolKey> SkippedSchools);
 
 /// <summary>整批只查詢一次基準清單，再於記憶體套用每筆來源校區的補值規則。</summary>
 public sealed class CompareCampusDeliveryService(ICampusQueryService query)
 {
     public async Task<CampusComparison> ExecuteAsync(IEnumerable<CampusInput> inputs, CampusQueryScope scope,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, IReadOnlyCollection<CampusSchoolKey>? skippedSchools = null)
     {
         var rows = inputs.ToArray();
         if (rows.Select(r => r.SourceRowId).Distinct(StringComparer.Ordinal).Count() != rows.Length)
@@ -26,7 +28,13 @@ public sealed class CompareCampusDeliveryService(ICampusQueryService query)
             (scope.Semester is { } semester && snapshot.Semester != semester))
             throw new InvalidOperationException("CampusBaselineScopeMismatch");
         var lookup = new CampusDeliveryLookup(snapshot.Rows);
-        var results = rows.Select(lookup.Apply).ToArray();
-        return new(snapshot, new SchoolMustHaveSingleDeliveryCampus().Apply(results));
+        var skips = (skippedSchools ?? []).ToHashSet();
+        var results = rows.Select(row => skips.Contains(new(row.Provider, row.SchoolId))
+            ? new CampusDeliveryResult(row, "SkippedDataIssue", row.DeliveryFlag, "UserApprovedCampusDataIssue")
+            : lookup.Apply(row)).ToArray();
+        var validated = new SchoolMustHaveSingleDeliveryCampus().Apply(results.Where(r => r.Status != "SkippedDataIssue").ToArray())
+            .ToDictionary(r => r.Input.SourceRowId, StringComparer.Ordinal);
+        var final = results.Select(row => validated.GetValueOrDefault(row.Input.SourceRowId, row)).ToArray();
+        return new(snapshot, Array.AsReadOnly(final), Array.AsReadOnly(skips.OrderBy(s => s.Provider).ThenBy(s => s.SchoolId).ToArray()));
     }
 }

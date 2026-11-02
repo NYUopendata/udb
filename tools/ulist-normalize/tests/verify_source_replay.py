@@ -25,6 +25,7 @@ def file_hash(path):
 
 
 def expected_value(raw, kind, fmt):
+    if isinstance(raw,str):raw=raw.strip()
     if raw is None or raw=='':return None
     if isinstance(raw,str) and (raw.strip().casefold()=='null' or raw=='-'):return '-'
     if isinstance(raw,str) and any(ord(c) in range(0,9) or ord(c) in (11,12) or 14<=ord(c)<=31 or 0xd800<=ord(c)<=0xdfff for c in raw):
@@ -53,7 +54,7 @@ def verify(request_path, output, report):
     request=json.loads(request_path.read_text());manifest=json.loads((output/'manifest.json').read_text())
     contract=json.loads(CONTRACT.read_text());schemas={s['name']:s for s in contract['sheets']}
     source_by_id={s['id']:s for s in request['sources']}
-    counts={name:Counter() for name in schemas};compared=0;source_hashes=0;cleaned=0
+    counts={name:Counter() for name in schemas};compared=0;source_hashes=0;cleaned=0;cleaning_rules=Counter()
     standard=openpyxl.load_workbook(output/'standard.xlsx',read_only=True,data_only=False)
     # Trailing blank cells are absent in XLSX XML, but present in the declared logical row.
     streams={name:iter(standard[name].iter_rows(max_col=len(schemas[name]['headers']))) for name in schemas}
@@ -92,13 +93,21 @@ def verify(request_path, output, report):
                             for column in spec['columns']:
                                 target=column['target']
                                 i=column['column']-1
-                                if i<len(raw) and isinstance(raw[i],str) and raw[i].strip().casefold()=='null':
-                                    expected_cleanings.append(dict(column=i+1,target=target,rule='NullTokenToDash',replacement='-'))
+                                if i<len(raw) and isinstance(raw[i],str):
+                                    value=raw[i].strip()
+                                    changed=value!=raw[i]
+                                    if changed:
+                                        expected_cleanings.append(dict(column=i+1,target=target,rule='TrimWhitespace',replacement=value))
+                                        cleaning_rules['TrimWhitespace']+=1
+                                    if value.casefold()=='null':
+                                        expected_cleanings.append(dict(column=i+1,target=target,rule='NullTokenToDash',replacement='-'))
+                                        cleaning_rules['NullTokenToDash']+=1
+                                        changed=True
+                                    cleaned+=int(changed)
                                 if target is None:continue
                                 try:values[target]=expected_value(raw[i] if i<len(raw) else None,schema['cell_types'][target],formats[i] if i<len(formats) else 'General')
                                 except (ValueError,InvalidOperation):invalid.append(column['column'])
                             assert row['cleanings']==expected_cleanings
-                            cleaned+=len(expected_cleanings)
                             disposition='rejected' if invalid else 'emitted'
                         assert row['disposition']==disposition
                         if disposition=='rejected':assert [i['column'] for i in row['issues']]==invalid
@@ -121,13 +130,15 @@ def verify(request_path, output, report):
     for stream in streams.values():assert next(stream,None) is None
     standard.close()
     result=json.loads((output/'normalization-result.json').read_text())
-    assert result['cleaning']==dict(policy='null-token-to-dash-v1',replacements=cleaned)
-    assert manifest['cleaning_policy']=='null-token-to-dash-v1' and manifest['missing_value_marker']=='-'
+    assert result['cleaning']==dict(policy='trim-whitespace-null-to-dash-v2',replacements=cleaned,
+                                   by_rule={k:cleaning_rules[k] for k in ['TrimWhitespace','NullTokenToDash']})
+    assert manifest['cleaning_policy']=='trim-whitespace-null-to-dash-v2' and manifest['missing_value_marker']=='-'
     for name,count in counts.items():
         for key,value in result['counts'][name].items():assert count[key]==value
     for name,digest in manifest['artifacts'].items():assert file_hash(output/name)==digest
     summary={'scope':'raw_to_standard_values_and_provenance_only','status':'pass','source_hashes_verified_before_and_after':source_hashes,
-             'source_rows_accounted':len(row_ids),'standard_cells_compared':compared,'null_tokens_replaced':cleaned,'counts':{k:dict(v) for k,v in counts.items()},
+             'source_rows_accounted':len(row_ids),'standard_cells_compared':compared,'null_tokens_replaced':cleaning_rules['NullTokenToDash'],
+             'outer_whitespace_trimmed':cleaning_rules['TrimWhitespace'],'counts':{k:dict(v) for k,v in counts.items()},
              'converter_imported_as_oracle':False,'db_acceptance_executed':False}
     report.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(summary,ensure_ascii=False))

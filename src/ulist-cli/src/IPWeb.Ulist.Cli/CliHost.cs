@@ -22,8 +22,8 @@ public static class CliHost
         {
             if (args[0] == "import")
             {
-                output.WriteLine("ulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>]");
-                output.WriteLine("唯讀比對公函發送地；預設最新已公開SECOND，沒有資料庫寫入。");
+                output.WriteLine("ulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>] [--skip-campus-schools TVEDB:5009]");
+                output.WriteLine("唯讀比對公函發送地；取最新年度的SECOND，缺少時不退回舊年度，沒有資料庫寫入。");
                 return 0;
             }
             output.WriteLine($"ulist {args[0]} --year <year> --source <HEDB|TVEDB|all> --section <first|second|third>");

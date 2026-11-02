@@ -12,6 +12,8 @@ python3 docker/ulist-import-mssql/test-campus-query.py --report /private/campus-
 
 需要Docker、Python openpyxl及pymssql，以及本機已有的SQL Server 2022 image。腳本解析該image的實際digest後啟動獨立容器，名稱含隨機尾碼、動態port只綁127.0.0.1、不掛載其他資料庫volume。帳密隨機產生於受限暫存目錄，測完移除容器。CLI使用db_datareader帳號，額外DENY資料寫入與EXECUTE；初始化由同一容器的獨立管理連線完成。
 
-驗收涵蓋最新公開SECOND、忽略較新未公開FIRST／THIRD、明示舊年度、Y／N、重複舊列、無匹配、無效旗標、來源值不覆蓋及兩個相同來源值仍各自保留。加入每校恰好一Y／其餘N規則，缺Y整校待處理。核對7筆逐值結果、來源活頁簿hash、DB筆數及寫入拒絕；同批一次查詢由xUnit＋NSubstitute另驗證。
+驗收涵蓋最新年度＋SECOND、最新年度缺SECOND不得退回前一年、同年THIRD不納入、明示舊年度、Y／N、重複舊列、無匹配、無效旗標、來源值不覆蓋及兩個相同來源值仍各自保留。加入每校恰好一Y／其餘N規則，缺Y整校待處理。核對7筆逐值結果、來源活頁簿hash、DB筆數及寫入拒絕；同批一次查詢由xUnit＋NSubstitute另驗證。
 
 若要回放原始標準化結果，增加`--baseline-snapshot /private/latest-campus-baseline.json --standard-workbook /private/standard.xlsx`。snapshot是校區唯讀匯出，包含ReadCampusBaseline.sql欄名的rows陣列。資料只複製到新容器；查詢未使用的必要欄位以明示測試值初始化，因此此驗收不能延伸成所有legacy欄位等價。腳本逐筆獨立算預期值，另產生受限權限的comparison.json；不要將原始校區或教師資料加入Git。
+
+重現本次核定跳過時，增加`--skip-campus-schools TVEDB:5009`；驗證器會逐列核對Skipped狀態與原值，跳過校不計入唯一Y已通過校數。

@@ -114,4 +114,25 @@ public sealed class CampusDeliveryTests
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             new CompareCampusDeliveryService(query).ExecuteAsync([Input], new CampusQueryScope(113)));
     }
+
+    [Fact]
+    public async Task ApprovedDataIssue_SkipsOnlySpecifiedSchoolsCampusRowsAndPreservesThem()
+    {
+        var query = Substitute.For<ICampusQueryService>();
+        query.ReadPublishedSecondAsync(Arg.Any<CampusQueryScope>(), Arg.Any<CancellationToken>())
+            .Returns(new CampusSnapshot(114, 1, "second", "period", [Previous]));
+        var badRows = Enumerable.Range(1, 4).Select(i => Input with { SourceRowId = $"bad-{i}", Provider = "TVEDB", SchoolId = "5009" });
+        var result = await new CompareCampusDeliveryService(query).ExecuteAsync(new[] { Input }.Concat(badRows), new(),
+            skippedSchools: [new("TVEDB", "5009")]);
+        Assert.Equal(5, result.Rows.Count);
+        Assert.Equal("Y", result.Rows[0].DeliveryFlag);
+        Assert.All(result.Rows.Skip(1), row =>
+        {
+            Assert.Equal("SkippedDataIssue", row.Status);
+            Assert.Equal("UserApprovedCampusDataIssue", row.IssueCode);
+            Assert.Null(row.DeliveryFlag);
+        });
+        Assert.Single(result.SkippedSchools);
+        await query.Received(1).ReadPublishedSecondAsync(Arg.Any<CampusQueryScope>(), Arg.Any<CancellationToken>());
+    }
 }

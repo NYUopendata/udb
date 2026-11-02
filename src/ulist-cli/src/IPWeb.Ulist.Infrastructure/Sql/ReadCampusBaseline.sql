@@ -1,9 +1,14 @@
-WITH CandidatePeriods AS (
+WITH TargetYear AS (
+    SELECT COALESCE(@Year, MAX(P.YEAR)) AS YEAR
+    FROM dbo.SYS_B_PERIOD AS P
+    INNER JOIN dbo.SYS_B_UNIVERSITY AS U ON U.RPT_MST_KEY = P.PERIOD_KEY
+    WHERE U.UNIVERSITY_TYPE IN ('reg', 'rel', 'air', 'tech')
+), CandidatePeriods AS (
     SELECT DISTINCT P.PERIOD_KEY, P.YEAR, P.SEMESTER
     FROM dbo.SYS_B_PERIOD AS P
     INNER JOIN dbo.SYS_B_UNIVERSITY AS U ON U.RPT_MST_KEY = P.PERIOD_KEY
     WHERE U.IMPORT_TYPE = @Section AND U.ACTIVE = 'Y'
-      AND (@Year IS NULL OR P.YEAR = @Year)
+      AND P.YEAR = (SELECT YEAR FROM TargetYear)
       AND (@Semester IS NULL OR P.SEMESTER = @Semester)
       AND U.UNIVERSITY_TYPE IN ('reg', 'rel', 'air', 'tech')
 ), RankedPeriods AS (

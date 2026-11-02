@@ -21,7 +21,7 @@ def docker(*args):
     return subprocess.check_output(['docker', *args], text=True).strip()
 
 
-def run(report, baseline_snapshot=None, standard_workbook=None):
+def run(report, baseline_snapshot=None, standard_workbook=None, skip_campus_schools=None):
     if (baseline_snapshot is None) != (standard_workbook is None):
         raise ValueError('BothBaselineAndWorkbookRequired')
     name = 'ulist-campus-acceptance-' + secrets.token_hex(4)
@@ -88,6 +88,13 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
             cli=ROOT/'src/ulist-cli/artifacts/publish/ulist'
             output=private/'comparison.json'
             command=[str(cli),'import','--compare-campuses-only','--input',str(workbook),'--config',str(config),'--report',str(output)]
+            missing_latest=subprocess.run(command,capture_output=True,text=True)
+            assert missing_latest.returncode==3 and not output.exists(), 'Latest year without SECOND must not fall back to an older year'
+            # Remove only this container's newer draft fixture; latest populated year becomes 114.
+            with pymssql.connect('127.0.0.1','sa',password,database='UlistCampusAcceptance',port=port,encryption='require',autocommit=True) as admin:
+                with admin.cursor() as cursor:
+                    cursor.execute("DELETE dbo.SYS_B_UNIVERSITY_AREA WHERE UNIVERSITY_KEY='u-new'")
+                    cursor.execute("DELETE dbo.SYS_B_UNIVERSITY WHERE UNIVERSITY_KEY='u-new'")
             proc=subprocess.run(command,capture_output=True,text=True)
             assert proc.returncode==2, proc.stdout
             result=json.loads(output.read_text())
@@ -105,9 +112,16 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
             old_command=command[:-1]+[str(old_output),'--baseline-year','113']
             old=subprocess.run(old_command,capture_output=True,text=True)
             assert old.returncode==2 and json.loads(old_output.read_text())['Baseline']['Year']==113
+            skip_output=private/'skipped.json'
+            skip_command=command[:-1]+[str(skip_output),'--skip-campus-schools','TVEDB:0002']
+            skipped_proc=subprocess.run(skip_command,capture_output=True,text=True)
+            skipped_result=json.loads(skip_output.read_text())
+            assert skipped_proc.returncode==0 and skipped_result['Status']=='ComparedWithSkips'
+            assert skipped_result['Skipped']==1 and len(skipped_result['Rows'])==7
+            assert skipped_result['Rows'][1]['Status']=='SkippedDataIssue' and skipped_result['Rows'][1]['DeliveryFlag'] is None
             with pymssql.connect('127.0.0.1','campus_reader',reader_password,database='UlistCampusAcceptance',port=port,encryption='require') as reader:
                 with reader.cursor() as cursor:
-                    cursor.execute('SELECT COUNT_BIG(*) FROM dbo.SYS_B_UNIVERSITY_AREA');assert cursor.fetchone()[0]==8
+                    cursor.execute('SELECT COUNT_BIG(*) FROM dbo.SYS_B_UNIVERSITY_AREA');assert cursor.fetchone()[0]==7
                     try:
                         cursor.execute("UPDATE dbo.SYS_B_UNIVERSITY_AREA SET COL_OF_LEETER='N' WHERE 1=0")
                     except pymssql.Error:denied=True
@@ -115,9 +129,9 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
                     assert denied
             evidence=dict(status='pass',environment='isolated_container_only',image=image,query_account='db_datareader_with_explicit_write_denial',
                 schema_sha256=hashlib.sha256(SCHEMA.read_bytes()).hexdigest(),latest_published_second_verified=True,
-                newer_unpublished_period_ignored=True,older_explicit_period_verified=True,rows_checked=7,
+                latest_year_without_second_rejected=True,older_explicit_period_verified=True,rows_checked=7,
                 source_workbook_unchanged=True,write_denial_verified=True,production_used_for_acceptance=False,
-                single_y_per_school_verified=True)
+                single_y_per_school_verified=True,explicit_school_skip_preserves_rows=True)
             if baseline_snapshot is not None:
                 snapshot=json.loads(baseline_snapshot.read_text());raw=snapshot['rows']
                 periods={(r['PERIOD_KEY'],r['YEAR'],r['SEMESTER']) for r in raw};assert len(periods)==1
@@ -133,7 +147,10 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
                             cursor.execute("INSERT dbo.SYS_B_UNIVERSITY_AREA(UNIVERSITY_AREA_KEY,UNIVERSITY_AREA_SERIAL_KEY,UNIVERSITY_KEY,AREA_NAME,UNIVERSITY_TYPE,ADDRESS_NUMBER,ADDRESS,COUNTY_ID,COL_OF_LEETER,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,1,%s,%s,'0','000001',%s,'1',%s,'N','2026-11-02','fixture',1)",(r['UNIVERSITY_AREA_KEY'],r['UNIVERSITY_KEY'],r['AREA_NAME'],r['ADDRESS'],r['COL_OF_LEETER']))
                 original_hash=hashlib.sha256(standard_workbook.read_bytes()).hexdigest()
                 real_output=private/'real.json'
-                real_proc=subprocess.run([str(cli),'import','--compare-campuses-only','--input',str(standard_workbook),'--config',str(config),'--report',str(real_output)],capture_output=True,text=True)
+                real_command=[str(cli),'import','--compare-campuses-only','--input',str(standard_workbook),'--config',str(config),'--report',str(real_output)]
+                if skip_campus_schools:real_command+=['--skip-campus-schools',skip_campus_schools]
+                skip_keys={tuple(s.split(':')) for s in skip_campus_schools.split(',')} if skip_campus_schools else set()
+                real_proc=subprocess.run(real_command,capture_output=True,text=True)
                 assert real_proc.returncode in (0,2),real_proc.stdout
                 actual=json.loads(real_output.read_text());assert actual['Baseline']['Year']==year
                 book=openpyxl.load_workbook(standard_workbook,read_only=True);sheet=book['校區'];stream=iter(sheet.values);headers=next(stream)
@@ -154,6 +171,9 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
                 valid_schools=0
                 for provider,school in schools:
                     indexes=[i for i,r in enumerate(current) if (r['來源單位'],r['校庫學校唯一識別碼'])==(provider,school)]
+                    if (provider,school) in skip_keys:
+                        for i in indexes:expectations[i]=('SkippedDataIssue',current[i].get('公函發送地'),'UserApprovedCampusDataIssue')
+                        continue
                     marked=[i for i in indexes if expectations[i][1]=='Y']
                     if len(marked)!=1:
                         issue='SchoolDeliveryCampusMissing' if not marked else 'SchoolDeliveryCampusMultiple'
@@ -174,6 +194,7 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
                     baseline_sha256=hashlib.sha256(baseline_snapshot.read_bytes()).hexdigest(),standard_sha256=original_hash,
                     rows=len(current),filled=actual['Filled'],derived_non_delivery=actual['DerivedNonDelivery'],unresolved=actual['Unresolved'],
                     schools=len(schools),valid_single_y_schools=valid_schools,all_results_independently_compared=True,
+                    skipped=actual['Skipped'],skipped_schools=actual['SkippedSchools'],
                     other_legacy_columns_seeded_with_synthetic_values=True)
             report.write_text(json.dumps(evidence,indent=2)+'\n')
             print(json.dumps(evidence))
@@ -184,4 +205,5 @@ def run(report, baseline_snapshot=None, standard_workbook=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--report',type=Path,required=True)
     parser.add_argument('--baseline-snapshot',type=Path);parser.add_argument('--standard-workbook',type=Path)
-    args=parser.parse_args();run(args.report,args.baseline_snapshot,args.standard_workbook)
+    parser.add_argument('--skip-campus-schools')
+    args=parser.parse_args();run(args.report,args.baseline_snapshot,args.standard_workbook,args.skip_campus_schools)

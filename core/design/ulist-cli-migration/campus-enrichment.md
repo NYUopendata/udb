@@ -15,7 +15,7 @@
 
 [SqlCampusQueryService](../../../src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlCampusQueryService.cs)以一個連線、一個參數化SELECT載入清單；沒有逐校或逐列DB查詢。關聯為SYS_B_UNIVERSITY.UNIVERSITY_KEY = SYS_B_UNIVERSITY_AREA.UNIVERSITY_KEY，期間經RPT_MST_KEY關聯SYS_B_PERIOD。
 
-固定SECOND及學校ACTIVE=Y，預設選最新公開年度／學期；可明示baseline年度／學期重現歷史結果。若同年度學期有多個period key，拒絕模糊基準，不取第一筆。新年度只有未公開資料時不覆蓋目前公開基準。既有校區資料ACTIVE沒有另加過濾，以免把歷史人工維護的值自行排除。
+先從學校資料的期間找最大年度，再限定SECOND及學校ACTIVE=Y；該最新年度缺SECOND即回報基準不存在，禁止退回前一年。可明示baseline年度／學期作歷史回放，不影響預設最新年度規則。若同年度學期有多個period key，拒絕模糊基準，不取第一筆。既有校區資料ACTIVE沒有另加過濾，以免把歷史人工維護的值自行排除。
 
 [CampusDeliveryLookup.Apply](../../../src/ulist-cli/src/IPWeb.Ulist.Domain/Campuses/CampusDeliveryLookup.cs)使用來源單位＋校庫學校碼＋校區名稱＋地址精確匹配，唯讀字典建置一次。跨期內部鍵不當成校庫校區識別碼；前導零、地址與名稱不模糊改寫。
 
@@ -28,7 +28,9 @@
 
 使用者最後補充「一間學校只有一筆是Y，其它一定是N」。[SchoolMustHaveSingleDeliveryCampus.Apply](../../../src/ulist-cli/src/IPWeb.Ulist.Domain/Campuses/SchoolMustHaveSingleDeliveryCampus.cs)按來源單位＋校庫學校碼分組：唯一確認一筆Y後，其他校區全部N；無Y或多Y時整校列Unresolved，不自選第一筆。推導N仍保留原始lookup問題及確認Y的SourceRowId；不因衍生值而丟棄原始來源列。
 
-最終容器回放149校235列：147校符合唯一Y；226列精確補值、4列依同校唯一Y衍生N；2校5列仍無法確認。兩校為國立空中大學（1列；地址尾端全形空白與基準不同）、元培醫事科技大學（4列；地址行政區文字與基準不同，且本次4列校區名稱／地址相同）。目前未偷偷移除空白、改地址、去重或指定其中一列Y。這些是待處理資料／比對政策，不能把已知原因當成已修正。
+I2曾有空大及元培2校5筆無法匹配。依後續指示，Python先清除前後空白，空大已精確匹配Y；元培4列由使用者指定跳過公函自動補值，採`--skip-campus-schools TVEDB:5009`明示範圍，結果記SkippedDataIssue／UserApprovedCampusDataIssue，保留原值與四個來源身份。不猜Y、不刪來源列、不擴張成跳過整校教師或其他匯入資料。
+
+最新容器結果：149校235列，148校231列精確補值且符合每校一Y其餘N；元培4列已核定跳過，未核定的Unresolved為0。略過學校不計入「已通過唯一Y」校數；比對回ComparedWithSkips，報告明列跳過範圍與原因。
 
 ## 可執行邊界
 

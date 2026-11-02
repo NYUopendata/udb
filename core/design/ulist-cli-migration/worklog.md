@@ -99,3 +99,13 @@
 - 最終測試：Python18通過、.NET178通過／0失敗／0跳過、Release build／publish成功。NSubstitute已實際驗證235列只有一次QueryService呼叫；SQL邊界以真實容器驗證，不以mock取代。
 - 容器驗收：只綁loopback、不共用volume；管理帳號初始化，CLI帳號只有read權限且實測寫入拒絕。7筆固定案例與235筆實際校區逐值獨立比對；測畢移除容器。未使用正式DB作功能驗收。三表未使用欄位以明示fixture值填入，不稱全schema遷移等價。
 - 狀態：本批只完成原始轉換＋校區查詢補值子流程；四命令完整功能仍未完成。更新worklog／handoff與索引，選擇性atomic commit，不push、不碰其他未追蹤檔與stash。
+
+## I3：前後空白清洗、最新年度條件與元培核定跳過
+
+- 前一commit：`1d889e774`。使用者補充Python去除前後空白、查詢最新年度＋SECOND，並核定元培疑義資料跳過。
+- 完成：清洗先TrimWhitespace再NullTokenToDash，保留內部空白、原值、逐步變更與規則計數；policy版本及fingerprint同步更新。20項Python測試通過；新增trim案例修正前有6個assertion失敗，修正後全部通過。
+- 全量：13檔107,074列守恆，2,441,092格獨立比較通過；375格去空白、534格NULL替換，3列表示錯誤未隱藏。原檔hash不變。
+- SQL：最新年度先於SECOND條件決定，缺SECOND不退回去年；容器先證實舊碼失敗再修正，新碼通過。仍為一次參數化SELECT。
+- 元培明示--skip-campus-schools TVEDB:5009，4列記SkippedDataIssue及原因，不任選Y，不刪原列，不擴及其他資料。空大已可匹配Y。最新結果148校231列通過，4列核定跳過，未核定Unresolved為0。
+- .NET179項測試、build／publish通過；容器涵蓋最新年度無SECOND、明示歷史期間、唯讀拒寫、skip不刪列及235列獨立逐值核對，測畢移除容器。沒有正式庫寫入或在正式庫驗收。
+- 更正待辦數量：三表DDL包含SYS_B_PERIOD，與19張DataTable目標重疊兩張，尚有17張目標表需補schema；不以原16張計數繼續規劃。完整四命令與交易仍待實作，目標保持active。

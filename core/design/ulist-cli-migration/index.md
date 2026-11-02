@@ -83,7 +83,7 @@
 
 ## 7. Current progress
 
-P1～P7規劃完成，I1獨立CLI／primitive與I2來源清洗／校區唯讀比對完成本批邊界。Python18個測試及全量逐格回放通過，.NET178個測試與校區容器驗收通過；完整四命令遷移仍進行中。最新狀態以 [handoff.md](handoff.md) 與 [實作進度](implementation-progress.md) 為準；格式轉換及校區比較成功不等於資料已成功匯入。
+P1～P7規劃完成，I1獨立CLI／primitive、I2來源清洗／校區唯讀比對、I3前後空白／最新年度條件／核定跳過完成本批邊界。Python20個測試及全量逐格回放通過，.NET179個測試與校區容器驗收通過；完整四命令遷移仍進行中。最新狀態以 [handoff.md](handoff.md) 與 [實作進度](implementation-progress.md) 為準；格式轉換及校區比較成功不等於資料已成功匯入。
 
 ## 重現本輪文件檢查
 

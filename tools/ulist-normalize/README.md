@@ -16,9 +16,9 @@ python3 tools/ulist-normalize/tests/verify_source_replay.py --manifest /private/
 
 輸出目錄不可已存在。結構不符不發布標準檔，暫存目錄只供診斷。exit 0表示轉換完成，2表示存在無法表示的資料列，3表示結構／來源錯誤，4表示技術失敗；exit 0不代表資料可成功入庫。
 
-## NULL清洗規則
+## 前後空白及NULL清洗規則
 
-依使用者指定，資料整格為文字NULL（忽略大小寫、前後空白）時替換為`-`。空儲存格、空字串及「NULL研究室」等非完整token不變。規則為`null-token-to-dash-v1`，適用所有來源資料欄位，不改標題。原始值、型別、Excel格式仍保留於provenance；每筆替換另記來源欄號、目標欄名、規則及替換值。
+依使用者指定，先去除文字資料前後Unicode空白（含一般空白、全形空白、Tab與換行），保留中間空白；再將整格文字NULL（忽略大小寫）替換成`-`。純空白欄位清洗為空值，不變成0；非文字數值及空儲存格保留型別。「NULL研究室」不作子字串替換。清洗版本為`trim-whitespace-null-to-dash-v2`，適用所有來源資料欄位，不改標題或猜測欄名。原始值、型別、Excel格式仍保留於provenance；TrimWhitespace及NullTokenToDash按實際執行順序記錄，replacements計算異動儲存格數，by_rule分別計算各規則次數。
 
 `-`是文字缺值標記，數值欄也保留它，讓整列可以交由CLI檢查。不得轉成0、不得視為合法學分／年限；CLI後續須使用原有數值primitive產生可定位錯誤。其餘無法解析的數值、XML非法控制字元及超過Excel容量的文字拒絕該列並保留原文，沒有截字。這項清洗是使用者明確要求的等價例外，SQL NULL比較規則維持原判準。
 

@@ -22,7 +22,7 @@ CONTRACT_PATH = ROOT / 'core/design/ulist-cli-migration/contracts/standard-workb
 PROFILE_ROOT = Path(__file__).resolve().parent / 'profiles'
 BAD_XML = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]')
 ID_PATTERN = re.compile(r'\A[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z')
-CLEANING_POLICY = 'null-token-to-dash-v1'
+CLEANING_POLICY = 'trim-whitespace-null-to-dash-v2'
 
 
 class NormalizationError(Exception):
@@ -81,8 +81,21 @@ def decimal_text(raw) -> str:
 
 
 def clean_source_value(value):
-    """User-approved missing token cleanup; never replace substrings or mutate the source."""
-    return '-' if isinstance(value, str) and value.strip().upper() == 'NULL' else value
+    """Trim only outer whitespace, then replace a whole NULL token; preserve source separately."""
+    return clean_source_steps(value)[0]
+
+
+def clean_source_steps(value):
+    steps = []
+    if isinstance(value, str):
+        trimmed = value.strip()
+        if trimmed != value:
+            steps.append(('TrimWhitespace', trimmed))
+        value = trimmed
+        if value.upper() == 'NULL':
+            value = '-'
+            steps.append(('NullTokenToDash', value))
+    return value, steps
 
 
 def standard_value(value, kind: str):
@@ -249,6 +262,7 @@ def normalize(manifest_path: Path, output: Path, contract_path=CONTRACT_PATH, pr
     counts = {name: Counter() for name in sheets}
     rows_written = Counter()
     cleaning_count = 0
+    cleaning_rules = Counter()
     digest = hashlib.sha256(b'ulist-semantic-v1\n')
     try:
         for name, sheet in sheets.items():
@@ -285,10 +299,12 @@ def normalize(manifest_path: Path, output: Path, contract_path=CONTRACT_PATH, pr
                                 record['cleanings'] = []
                                 for column in spec['columns']:
                                     raw = values[column['column']-1] if len(values) >= column['column'] else None
-                                    cleaned = clean_source_value(raw)
+                                    cleaned, steps = clean_source_steps(raw)
                                     if cleaned != raw:
-                                        record['cleanings'].append(dict(column=column['column'], target=column['target'], rule='NullTokenToDash', replacement='-'))
                                         cleaning_count += 1
+                                    for rule, replacement in steps:
+                                        record['cleanings'].append(dict(column=column['column'], target=column['target'], rule=rule, replacement=replacement))
+                                        cleaning_rules[rule] += 1
                                     if column['target'] is None:
                                         continue
                                     raw = cleaned
@@ -348,7 +364,8 @@ def normalize(manifest_path: Path, output: Path, contract_path=CONTRACT_PATH, pr
         sources = [dict(id=e['id'], provider=e['provider'], path=str(p), sha256=e['sha256'], profile=e['profile'], profile_sha256=ph, tables=names) for e, p, _, ph, names in tasks]
         status = 'completed_with_rejections' if any(c['rejected'] for c in counts.values()) else 'completed'
         result = dict(schema_version='ulist.normalization-result.v1', status=status,
-            cleaning=dict(policy=CLEANING_POLICY, replacements=cleaning_count),
+            cleaning=dict(policy=CLEANING_POLICY, replacements=cleaning_count,
+                          by_rule={rule:cleaning_rules[rule] for rule in ['TrimWhitespace','NullTokenToDash']}),
             counts={name:{k:count[k] for k in ['scanned','declared_header_or_note','blank','explicitly_excluded','emitted','rejected']} for name,count in counts.items()}, semantic_sha256=digest.hexdigest())
         dump(staging / 'normalization-result.json', result)
         fingerprint = hashlib.sha256(b'ulist-batch-v1\n')

@@ -204,11 +204,31 @@ class NormalizeTests(unittest.TestCase):
     def test_null_cleaning_is_exact_token_only_and_idempotent(self):
         for raw in ('NULL','null',' Null\t','\nNULL '):
             self.assertEqual('-',n.clean_source_value(raw))
-        for raw in (None,'',' ','NULL研究室','ANNULLED','(NULL)','0',0,'-'):
+        for raw in (None,'','NULL研究室','ANNULLED','(NULL)','0',0,'-'):
             self.assertEqual(raw,n.clean_source_value(raw))
         for kind in ('text','decimal','integer'):
             self.assertEqual('-',n.standard_value(n.clean_source_value('NULL'),kind))
         with self.assertRaises(ValueError):n.decimal_text('-')
+
+    def test_trim_outer_whitespace_preserves_inner_spaces_and_numeric_values(self):
+        for raw, expected in [('　 0001\t', '0001'), ('\r\n中正路 172 號　', '中正路 172 號'),
+                              ('\u00a0姓名\u00a0', '姓名'), ('　 \t', ''), ('  NULL研究室  ', 'NULL研究室'),
+                              (' \t null　', '-'), (None, None), (12, 12)]:
+            with self.subTest(raw=raw):
+                self.assertEqual(expected, n.clean_source_value(raw))
+                self.assertEqual(expected, n.clean_source_value(n.clean_source_value(raw)))
+
+    def test_trim_is_written_to_workbook_and_raw_value_remains_traceable(self):
+        raw='　新北市蘆洲區中正路 172 號　\t'
+        self.change('校區',lambda sheet,spec:sheet.cell(2,next(c['column'] for c in spec['columns'] if c['target']=='地址'),raw))
+        result=self.run_normalizer()
+        book=openpyxl.load_workbook(self.root/'out/standard.xlsx',read_only=True)
+        self.assertEqual('新北市蘆洲區中正路 172 號',list(book['校區'].values)[1][self.schemas['校區']['headers'].index('地址')]);book.close()
+        records=[json.loads(line) for line in (self.root/'out/provenance.jsonl').read_text().splitlines()]
+        row=next(r for r in records if r['standard_sheet']=='校區' and r['disposition']=='emitted')
+        self.assertIn(raw,row['raw_values'])
+        self.assertEqual('TrimWhitespace',row['cleanings'][0]['rule'])
+        self.assertEqual(1,result['cleaning']['by_rule']['TrimWhitespace'])
 
     def test_rejected_value_changes_batch_fingerprint_even_when_valid_rows_match(self):
         def replace_credit(value):

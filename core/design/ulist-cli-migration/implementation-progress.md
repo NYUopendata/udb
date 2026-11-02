@@ -23,10 +23,18 @@
 - 測試：Python18通過；.NET178通過、0失敗0跳過，xUnit2.9.3＋NSubstitute6.2.0已實際使用。175前的測試數及9筆待處理屬單校唯一Y規則之前，不作最後結論。
 - [本批證據](evidence/implementation-normalization-campus.json)只存摘要及hash，不含教師原文、校區列或憑證。全量產物保留在受限暫存目錄，未加入Git。
 
+## I3：前後空白、最新年度SECOND及核定跳過
+
+- 前一commit為`1d889e774`。Python清洗版本升為trim-whitespace-null-to-dash-v2，375格去前後空白、534格NULL→「-」，共909格；原始值與分步紀錄保留。全量13檔、107,074列及2,441,092格獨立回放通過，3列原有表示錯誤仍保留。
+- 校區QueryService先找最新年度，再篩SECOND；最新年度只有FIRST時明確回報缺基準，不回退前一年。容器先驗證舊行為RED再修正GREEN。
+- 空大校區已匹配Y。使用者核定元培4筆校區跳過自動補值，CLI明示skip scope並保留全部來源列與原因，不擴張到該校其他資料。
+- 最新容器結果：148校231列通過唯一Y規則；元培1校4列SkippedDataIssue；未核定Unresolved為0。全部資料庫驗收仍只在容器，未變更正式庫。
+- Python20測試、.NET179測試、Release build／publish及容器全量比對通過。最新證據：[implementation-trim-latest-year.json](evidence/implementation-trim-latest-year.json)。I2證據保留為歷史基準，不作最新行為結論。
+
 ## 下一個完整功能邊界
 
-1. WI03／WI04：其餘16表schema、字典及配號；標準Excel全表reader、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
-2. 處理3筆來源表示錯誤與2校無確認Y的資料問題；保留在結果集，不虛構有效資料或漏列。
+1. WI03／WI04：其餘17張DataTable目標表schema（已完成三表含額外的SYS_B_PERIOD）、字典及配號；標準Excel全表reader、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
+2. 處理3筆來源表示錯誤，並將元培已核定跳過範圍納入最終結果守恆；保留在結果集，不虛構有效資料或漏列。
 3. WI05：全量、重送／替換、故障回滾、報告恢復，關閉相依QA發現。
 4. WI06～WI08：差異、查詢資料、書冊逐一接線，保持四命令獨立。
 5. WI09：完整原始回放、逐值DB對帳、書冊渲染、兩套CLI獨立建置及交付。

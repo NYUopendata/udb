@@ -15,7 +15,7 @@ src/ulist-cli/artifacts/publish/ulist --help
 src/ulist-cli/artifacts/publish/ulist import --compare-campuses-only --input /private/standard.xlsx --config /private/Web.config --report /private/new-campus-comparison.json
 ```
 
-IP_Conn設定格式與slnOpenInfo/Web.config相同；本命令只SELECT，預設最新公開SECOND，可加--baseline-year及--baseline-semester重現指定範圍。QueryService一次載入清單，Domain依來源單位／校庫學校碼／校區名稱／地址精確比對，再套用每校恰好一Y其餘N規則。無Y或多Y整校待處理。JSON保留原始值、基準鍵及補值依據，報告不覆寫既有檔案。exit0表示比較完成且無問題、exit2表示有待處理列、exit3表示參數或執行失敗；Committed永遠false。
+IP_Conn設定格式與slnOpenInfo/Web.config相同；本命令只SELECT，先取最新年度，再篩SECOND；若最新年度缺SECOND則失敗，不退回前一年，可加--baseline-year及--baseline-semester重現指定範圍。QueryService一次載入清單，Domain依來源單位／校庫學校碼／校區名稱／地址精確比對，再套用每校恰好一Y其餘N規則。無Y或多Y整校待處理。JSON保留原始值、基準鍵及補值依據，報告不覆寫既有檔案。exit0表示比較完成且無問題、exit2表示有待處理列、exit3表示參數或執行失敗；Committed永遠false。
 
 資料庫功能驗收只能使用[獨立容器](../../docker/ulist-import-mssql/README.md)。正式庫只允許唯讀取schema及所需基準，不得初始化或寫入。
 
@@ -36,4 +36,6 @@ UnitTests中的LegacyOracle直接連結repository既有的13份純legacy原始�
 
 ## 本批測試證據
 
-178個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0，驗證235列只查QueryService一次。真實SQL與Excel讀取在獨立容器驗證，包含最新公開期、明示舊年度、唯讀權限、每校一Y及原始235筆校區逐值對帳。完整import交易、教師差異、查詢投影及書冊不在這批已完成範圍。
+179個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0，驗證235列只查QueryService一次。真實SQL與Excel讀取在獨立容器驗證，包含最新公開期、明示舊年度、唯讀權限、每校一Y及原始235筆校區逐值對帳。完整import交易、教師差異、查詢投影及書冊不在這批已完成範圍。
+
+本次元培校區資料依使用者決定跳過自動補值：在比較命令增加`--skip-campus-schools TVEDB:5009`。只影響指定來源／校庫學校碼的校區補值；原列仍輸出SkippedDataIssue與原因。沒有未處理錯誤時回ComparedWithSkips／exit0，不能把Skipped列計為已填值或已通過每校唯一Y。
