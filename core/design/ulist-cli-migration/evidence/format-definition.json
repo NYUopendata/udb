@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "path": "core/design/ulist-cli-migration/references/openinfo/114學年度大專校院一覽表匯入格式.xls",
+      "source_path": "/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/一覽表/114年度/匯入格式/114學年度大專校院一覽表匯入格式.xls",
+      "sha256": "99494ccf420300b457db81f4dd4b3f1a4735b8beb899f80a28360c3530fd7d29",
+      "bytes": 220672,
+      "source_modified_at": "2025-10-15T03:30:41.418438+00:00",
+      "copied_on": "2026-11-02",
+      "source_unchanged_verified": true
+    },
+    {
+      "path": "core/design/ulist-cli-migration/references/openinfo/115學年度大專校院一覽表匯入格式.xls",
+      "source_path": "/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/一覽表/115年度/匯入格式/115學年度大專校院一覽表匯入格式.xls",
+      "sha256": "99494ccf420300b457db81f4dd4b3f1a4735b8beb899f80a28360c3530fd7d29",
+      "bytes": 220672,
+      "source_modified_at": "2025-10-15T03:30:41.418438+00:00",
+      "copied_on": "2026-11-02",
+      "source_unchanged_verified": true
+    },
+    {
+      "path": "core/design/ulist-cli-migration/references/openinfo/一覽表書冊產出注意事項.docx",
+      "source_path": "/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/一覽表/一覽表書冊產出注意事項.docx",
+      "sha256": "15f7854c6c8ba3f9ac970463a2985bb6ee69257694cfce164e86e4ce6b7e1c61",
+      "bytes": 15632,
+      "source_modified_at": "2019-02-11T03:10:11.675634+00:00",
+      "copied_on": "2026-11-02",
+      "source_unchanged_verified": true
+    },
+    {
+      "path": "core/design/ulist-cli-migration/references/openinfo/一覽表書面格式調整.docx",
+      "source_path": "/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/一覽表/一覽表書面格式調整.docx",
+      "sha256": "277cfa391edeba3bed07719da3fff13f7abd064e017a63e7914793e41dd67027",
+      "bytes": 210159,
+      "source_modified_at": "2023-12-15T04:01:56.906606+00:00",
+      "copied_on": "2026-11-02",
+      "source_unchanged_verified": true
+    }
+  ],
+  "latest_directory_year": 115,
+  "embedded_format_year": 114,
+  "embedded_format_date": "114.09.24",
+  "114_and_115_byte_identical": true,
+  "network_source_read_only": true,
+  "scope": "import-format-and-book-instructions; no teacher data or mail attachments"
+}

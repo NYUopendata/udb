@@ -1,0 +1,1158 @@
+{
+  "source_sha256": "99494ccf420300b457db81f4dd4b3f1a4735b8beb899f80a28360c3530fd7d29",
+  "scope": "format template headers, not observed provider profiles",
+  "sheets": [
+    {
+      "source_sheet": "表1、基本資料(1)",
+      "standard_sheet": "學校",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校代碼\n(統計處代碼)",
+          "standard_header": "學校代碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "學校中文名稱",
+          "standard_header": "學校中文名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "學校英文名稱",
+          "standard_header": "學校英文名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "設立別",
+          "standard_header": "國私立"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "學校類別",
+          "standard_header": "學校類別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "學校網址",
+          "standard_header": "學校網址"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "學校簡史",
+          "standard_header": "學校簡史"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表2、基本資料(2)",
+      "standard_sheet": "沿革",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校代碼\n(統計處代碼)",
+          "standard_header": "學校代碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "學校沿革",
+          "standard_header": "學校沿革"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "年月",
+          "standard_header": "年月"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "備註",
+          "standard_header": "備註"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表3、校區資料",
+      "standard_sheet": "校區",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫校區\n唯一識別碼",
+          "standard_header": "校庫校區唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "校區分類",
+          "standard_header": "校區分類"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校區名稱",
+          "standard_header": "校區名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "縣市別",
+          "standard_header": "縣市別名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "郵遞\n區號",
+          "standard_header": "郵遞區號"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "鄉、鎮、市、區",
+          "standard_header": "第三級行政區"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "地址",
+          "standard_header": "地址"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "電話區碼",
+          "standard_header": "電話區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "電話號碼",
+          "standard_header": "電話號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "電話分機",
+          "standard_header": "分機號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "傳真區碼",
+          "standard_header": "傳真區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "傳真號碼",
+          "standard_header": "傳真號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "傳真分機",
+          "standard_header": "傳真分機"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表4、學系資料",
+      "standard_sheet": "學系",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫學院\n唯一識別碼",
+          "standard_header": "校庫學院唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "學院名稱",
+          "standard_header": "學院名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫學系唯一識別碼",
+          "standard_header": "校庫學系唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "學系代碼\n(統計處代碼)",
+          "standard_header": "學系代碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "單位名稱",
+          "standard_header": "學系名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "電子郵件",
+          "standard_header": "電子郵件"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "電話區碼",
+          "standard_header": "電話區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "電話號碼",
+          "standard_header": "電話號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "電話分機",
+          "standard_header": "分機號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "傳真區碼",
+          "standard_header": "傳真區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "傳真號碼",
+          "standard_header": "傳真號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "傳真分機",
+          "standard_header": "傳真分機"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "學系所網址",
+          "standard_header": "學系網址"
+        },
+        {
+          "source_row": 2,
+          "source_column": 16,
+          "source_header": "系統補充",
+          "standard_header": "系統補充"
+        },
+        {
+          "source_row": 2,
+          "source_column": 17,
+          "source_header": "單位類別",
+          "standard_header": "單位類別"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表5、學制資料",
+      "standard_sheet": "學制",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫學院\n唯一識別碼",
+          "standard_header": "校庫學院唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "學院名稱",
+          "standard_header": "學院名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫學系\n唯一識別碼",
+          "standard_header": "校庫學系唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "學系代碼\n(統計處代碼)",
+          "standard_header": "學系代碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "學系名稱",
+          "standard_header": "學系名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "學制代碼",
+          "standard_header": "學制代碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "學制名稱",
+          "standard_header": "學制名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "畢業學分",
+          "standard_header": "畢業學分"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "一般修業年限",
+          "standard_header": "一般修業年限"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "最高修業年限",
+          "standard_header": "最高修業年限"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "學制狀態",
+          "standard_header": "學制狀態"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "備註",
+          "standard_header": "備註"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "系統補充",
+          "standard_header": "系統補充"
+        },
+        {
+          "source_row": 2,
+          "source_column": 16,
+          "source_header": "單位類別",
+          "standard_header": "單位類別"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表6、校長、一級主管明細",
+      "standard_sheet": "行政主管",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫行政主管唯一識別碼",
+          "standard_header": "校庫人員唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "姓名",
+          "standard_header": "教師姓名"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "性別",
+          "standard_header": "性別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "校庫單位唯一識別碼",
+          "standard_header": "校庫單位唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "單位名稱",
+          "standard_header": "單位名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "職稱",
+          "standard_header": "職稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "聘書職級",
+          "standard_header": "聘書職級"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "電話區碼",
+          "standard_header": "電話區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "電話號碼",
+          "standard_header": "電話號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "電話分機",
+          "standard_header": "分機號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "傳真區碼",
+          "standard_header": "傳真區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "傳真號碼",
+          "standard_header": "傳真號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "傳真分機",
+          "standard_header": "傳真分機"
+        },
+        {
+          "source_row": 2,
+          "source_column": 16,
+          "source_header": "電子郵件",
+          "standard_header": "電子郵件"
+        },
+        {
+          "source_row": 2,
+          "source_column": 17,
+          "source_header": "是否代理",
+          "standard_header": "是否代理"
+        },
+        {
+          "source_row": 2,
+          "source_column": 18,
+          "source_header": "代理人姓名",
+          "standard_header": "代理人姓名"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表7、學院主管明細",
+      "standard_sheet": "學院主管",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫學院\n唯一識別碼",
+          "standard_header": "校庫學院唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "單位名稱",
+          "standard_header": "學院名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫學術主管唯一識別碼",
+          "standard_header": "校庫人員唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "姓名",
+          "standard_header": "教師姓名"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "性別",
+          "standard_header": "性別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "職稱",
+          "standard_header": "職稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "聘書職級",
+          "standard_header": "聘書職級"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "電話區碼",
+          "standard_header": "電話區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "電話號碼",
+          "standard_header": "電話號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "電話分機",
+          "standard_header": "分機號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "傳真區碼",
+          "standard_header": "傳真區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "傳真號碼",
+          "standard_header": "傳真號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "傳真分機",
+          "standard_header": "傳真分機"
+        },
+        {
+          "source_row": 2,
+          "source_column": 16,
+          "source_header": "電子郵件",
+          "standard_header": "電子郵件"
+        },
+        {
+          "source_row": 2,
+          "source_column": 17,
+          "source_header": "是否代理",
+          "standard_header": "是否代理"
+        },
+        {
+          "source_row": 2,
+          "source_column": 18,
+          "source_header": "代理人姓名",
+          "standard_header": "代理人姓名"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表8、系所主管明細",
+      "standard_sheet": "系所主管",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫學院\n唯一識別碼",
+          "standard_header": "校庫學院唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "學院名稱",
+          "standard_header": "學院名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫學系\n唯一識別碼",
+          "standard_header": "校庫學系唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "單位名稱",
+          "standard_header": "學系名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "校庫學術主管唯一識別碼",
+          "standard_header": "校庫人員唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "姓名",
+          "standard_header": "教師姓名"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "性別",
+          "standard_header": "性別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "職稱",
+          "standard_header": "職稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "聘書職級",
+          "standard_header": "聘書職級"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "電話區碼",
+          "standard_header": "電話區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "電話號碼",
+          "standard_header": "電話號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "電話分機",
+          "standard_header": "分機號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "傳真區碼",
+          "standard_header": "傳真區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 16,
+          "source_header": "傳真號碼",
+          "standard_header": "傳真號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 17,
+          "source_header": "傳真分機",
+          "standard_header": "傳真分機"
+        },
+        {
+          "source_row": 2,
+          "source_column": 18,
+          "source_header": "電子郵件",
+          "standard_header": "電子郵件"
+        },
+        {
+          "source_row": 2,
+          "source_column": 19,
+          "source_header": "是否代理",
+          "standard_header": "是否代理"
+        },
+        {
+          "source_row": 2,
+          "source_column": 20,
+          "source_header": "代理人姓名",
+          "standard_header": "代理人姓名"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表9、一級單位教師",
+      "standard_sheet": "行政教師",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫單位\n唯一識別碼",
+          "standard_header": "校庫單位唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "單位名稱",
+          "standard_header": "單位名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫教師\n唯一識別碼",
+          "standard_header": "校庫人員唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "姓名",
+          "standard_header": "教師姓名"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "性別",
+          "standard_header": "性別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "聘書職級",
+          "standard_header": "聘書職級"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "專兼任",
+          "standard_header": "專兼任"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "借調",
+          "standard_header": "借調"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "任職狀態",
+          "standard_header": "任職狀態"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "最高學歷(學校)",
+          "standard_header": "最高學歷學校"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "最高學歷(系所)",
+          "standard_header": "最高學歷學系"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "最高學歷(學位)",
+          "standard_header": "最高學歷學位"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "學術專長及研究",
+          "standard_header": "學術專長"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表10、學院教師",
+      "standard_sheet": "院聘教師",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫學院\n唯一識別碼",
+          "standard_header": "校庫學院唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "單位名稱",
+          "standard_header": "學院名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫教師唯一識別碼",
+          "standard_header": "校庫人員唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "姓名",
+          "standard_header": "教師姓名"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "性別",
+          "standard_header": "性別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "聘書職級",
+          "standard_header": "聘書職級"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "專兼任",
+          "standard_header": "專兼任"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "借調",
+          "standard_header": "借調"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "任職狀態",
+          "standard_header": "任職狀態"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "最高學歷(學校)",
+          "standard_header": "最高學歷學校"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "最高學歷(系所)",
+          "standard_header": "最高學歷學系"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "最高學歷(學位)",
+          "standard_header": "最高學歷學位"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "學術專長及研究",
+          "standard_header": "學術專長"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表11、系所教師",
+      "standard_sheet": "系聘教師",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫學院\n唯一識別碼",
+          "standard_header": "校庫學院唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "學院名稱",
+          "standard_header": "學院名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "校庫學系唯一識別碼",
+          "standard_header": "校庫學系唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "單位名稱",
+          "standard_header": "學系名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "校庫教師\n唯一識別碼",
+          "standard_header": "校庫人員唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "姓名",
+          "standard_header": "教師姓名"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "性別",
+          "standard_header": "性別"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "聘書職級",
+          "standard_header": "聘書職級"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "專兼任",
+          "standard_header": "專兼任"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "借調",
+          "standard_header": "借調"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "任職狀態",
+          "standard_header": "任職狀態"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "最高學歷(學校)",
+          "standard_header": "最高學歷學校"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "最高學歷(系所)",
+          "standard_header": "最高學歷學系"
+        },
+        {
+          "source_row": 2,
+          "source_column": 16,
+          "source_header": "最高學歷(學位)",
+          "standard_header": "最高學歷學位"
+        },
+        {
+          "source_row": 2,
+          "source_column": 17,
+          "source_header": "學術專長及研究",
+          "standard_header": "學術專長"
+        }
+      ]
+    },
+    {
+      "source_sheet": "表12、一級單位",
+      "standard_sheet": "行政單位",
+      "columns": [
+        {
+          "source_row": 2,
+          "source_column": 1,
+          "source_header": "校庫學校\n唯一識別碼",
+          "standard_header": "校庫學校唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 2,
+          "source_header": "學校名稱",
+          "standard_header": "學校名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 3,
+          "source_header": "校庫單位\n唯一識別碼",
+          "standard_header": "校庫單位唯一識別碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 4,
+          "source_header": "單位名稱",
+          "standard_header": "單位名稱"
+        },
+        {
+          "source_row": 2,
+          "source_column": 5,
+          "source_header": "單位類型",
+          "standard_header": "單位類型"
+        },
+        {
+          "source_row": 2,
+          "source_column": 6,
+          "source_header": "電話區碼",
+          "standard_header": "電話區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 7,
+          "source_header": "電話號碼",
+          "standard_header": "電話號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 8,
+          "source_header": "電話分機",
+          "standard_header": "分機號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 9,
+          "source_header": "傳真區碼",
+          "standard_header": "傳真區碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 10,
+          "source_header": "傳真號碼",
+          "standard_header": "傳真號碼"
+        },
+        {
+          "source_row": 2,
+          "source_column": 11,
+          "source_header": "傳真分機",
+          "standard_header": "傳真分機"
+        },
+        {
+          "source_row": 2,
+          "source_column": 12,
+          "source_header": "電子郵件",
+          "standard_header": "電子郵件"
+        },
+        {
+          "source_row": 2,
+          "source_column": 13,
+          "source_header": "單位網址",
+          "standard_header": "網址"
+        },
+        {
+          "source_row": 2,
+          "source_column": 14,
+          "source_header": "是否獨立聘任教師",
+          "standard_header": "是否獨立聘任教師"
+        },
+        {
+          "source_row": 2,
+          "source_column": 15,
+          "source_header": "是否有獨立研究成效者",
+          "standard_header": "是否有獨立研究成效者"
+        }
+      ]
+    }
+  ]
+}

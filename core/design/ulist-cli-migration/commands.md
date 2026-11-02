@@ -27,8 +27,8 @@ ulist import --input standard.xlsx --manifest manifest.json
 
 - `validate` 可以讀參照資料，但不得取號或寫DB；`commit` 寫已驗證的候選資料、錯誤資料與receipt。
 - 僅讀標準12表及sidecar；不支援直接猜原始高教／技專格式。
-- 所有列先完成結構、型別、關聯、規則判斷；問題可為拒絕列或候選品質問題，結果數量可對帳。
-- `import-result.xlsx` 具有 Summary、Accepted、Rejected、Issues；每表單列表頭，附原始座標、來源列ID、規則ID、原因、處置與已提交鍵。成功沒有錯誤也必須輸出空Issues表。
+- 所有列先完成結構、型別、關聯、規則判斷；結果分接受、明訂來源排除、拒絕列或候選品質問題，數量可對帳。明訂排除不是品質錯誤，本身不使exit變2。
+- `import-result.xlsx` 具有 Summary、Accepted、Excluded、Rejected、Issues；每表單列表頭，附原始座標、來源列ID、規則ID、原因、處置與已提交鍵。成功沒有錯誤也必須輸出空Issues表。
 - 關聯缺失的子列明示ParentRejected，不能被忽略。傳統WRONG表未涵蓋的錯誤保留Excel與ledger。
 - 以完整batch為SQL交易邊界。`ACTIVE=N` 不發布；不呼叫 expertise-diff、create-material-view 或 creat-book。
 - 重跑同一batch回既有receipt並補產必要產物；內容漂移回Conflict。
@@ -43,6 +43,8 @@ ulist expertise-diff --current current-scope.json --baseline baseline-scope.json
 ```
 
 使用者已指定此功能獨立命令。current與baseline各包含來源、年度、學期、批次、active條件和snapshot／batch ID；不保留硬編碼年份或TRX_DATE門檻。正常教師與錯誤教師分別取資料，不跨來源／期間誤配。預設report；commit只寫可唯一判定且符合政策的QC記錄。
+
+依格式主要業務邏輯B13，無法匯入教師須視新資料、一律列入檢核報表，不因匹配不到前期而省略。正常教師才走下列歷史配對流程；WRONG教師有可追溯持久鍵時建立新資料QC候選，無安全鍵者仍列報表並回待補狀態，不能假稱QC已寫入。`--include-rejected-teachers`為預設啟用的契約，省略選項不代表排除WRONG路徑。
 
 ### 配對與結果決策
 

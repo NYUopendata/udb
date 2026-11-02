@@ -34,3 +34,15 @@
 - 限制：沒有新版normalize／四命令／DDL／Docker實寫或書冊渲染驗收；不能以既有CLI回歸替代本案產品驗收。
 - 下一輪：從WI00鎖定來源profile及規則，再進WI01～WI03；缺書冊View只阻塞書冊相依工作。
 - P3 commit與本段一起簽入；最新SHA由 `git log -1 -- core/design/ulist-cli-migration` 查詢。
+
+## P4：OpenInfo格式補證與原檔下載
+
+- P3 commit：`31f048b1e`。使用者指定OpenInfo網路硬碟最新格式，並要求下載及在規劃書附連結。
+- 完成：唯讀搜尋一覽表年度目錄，下載114／115匯入格式及兩份書冊說明至references/openinfo；下載前後與來源hash一致。index及format-reference提供本機連結。
+- 發現：115檔名內容仍標114學年度、114.09.24，與114檔案逐位元相同；不能用檔名證明115學校清單已更新。
+- 規則修正：主管必要性、特定不分系0畢業學分、兩位小數、技專來源排除及專長35中文字已有規格；保留Null／regex／郵遞區號／混合文字計數等真實矛盾。
+- 契約修正：revision 2補學校名稱、學系分類、學制學系碼及行政傳真分機，180個格式表頭逐一對應標準欄；來源排除由CLI分類Excluded並納入守恆。
+- 驗證：文件validator包含4份本機下載檔hash與格式映射，77筆來源hash、12表180欄、59個planned CaseId；JSON／本機連結／欄位投影／Python語法與git diff --check。
+- 範圍：本次只有文件、候選契約、唯讀檢查工具及下載參考檔。沿用P3記錄的同產品基準build/test，不重跑無關產品測試；未執行新CLI、Docker或書冊渲染。
+- 下一步：WI00核對格式衝突及逐欄條件必填；WI03解決兩位小數與DB scale=0差異；WI08核對下載DOCX的圖像與當期書冊。全部產品WI仍PLANNED。
+- P4與本段一同原子提交，SHA由git log查詢，不推送分支。

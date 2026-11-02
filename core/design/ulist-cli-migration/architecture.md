@@ -65,7 +65,7 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 ## 身份與狀態
 
 - 學校身份：來源＋學年度＋學期＋批次＋校庫學校ID；學院／系／單位依上層身份加自身外部ID。
-- 聘任身份：學校身份＋聘任層級＋所屬單位ID＋角色＋人員外部ID或明示來源列身份。不能全庫按姓名或教師ID去重。
+- 聘任身份：學校身份＋聘任層級＋所屬單位ID＋角色＋人員外部ID；來源列身份只供追蹤，替代人員ID須另外核定例外。不能全庫按姓名或教師ID去重。
 - `ImportPlan` 負責預期的業務結果；persisted BatchReceipt 記錄已提交事實。Trace 不能代替兩者。
 - 本輪建議的 batch identity 包含 workbook 語意 hash、來源清單、契約／字典／規則版本。相同 batch 重跑回 AlreadyImported；同業務範圍但不同內容預設衝突，不能偷偷 append 或覆蓋。
 - 新增批次先為候選 `ACTIVE=N`，不自動改正式資料或通過檢核。現有學校／教師的發布另行處理。
@@ -81,8 +81,8 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R02 | AppointmentIdentityMustBeUnique | 聘任身份；區分合法跨單位兼任與重複列 |
 | UL-R03 | UniversityMustHaveFoundingHistory | 沿革集合；至少一創校事件 |
 | UL-R04 | UniversityMustHaveMainCampus | 校區集合；空集合與缺校本部分開 |
-| UL-R05 | DepartmentManagerCanNotBeEmpty | 系所主管、學制狀態、單位類別 |
-| UL-R06 | CollegeManagerCanNotBeEmpty | 學院主管、招生系所、不分院；舊旗標語意待裁定 |
+| UL-R05 | DepartmentManagerCanNotBeEmpty | 系所主管及已確認的一般／不分系分類；依格式B11 |
+| UL-R06 | CollegeManagerCanNotBeEmpty | 學院主管及不分院分類；依格式B10，不依系主管錯誤旗標 |
 | UL-R07 | ContactFormatMustBeValid | Phone／Fax／Email 各自結果及 sentinel |
 | UL-R08 | PersonNameMustBeReadable | 姓名空值／問號／HTML實體依明訂政策 |
 | UL-R09 | ExpertiseMustBeReadable | 專長空值、未知值、疑似亂碼，不等同長度 |
@@ -94,23 +94,31 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R15 | ExpertiseIdentityMustMatchUniquely | 本次／歷史配對的 0、1、多筆 |
 | UL-R16 | MaterialRowMustBelongToScope | 查詢資料期間／批次／來源及候選／發布條件 |
 | UL-R17 | BookUniversityOrderMustBeComplete | 校序完整、無重複、範圍一致 |
+| UL-R18 | SourceRowEligibility | 技專離職教師、校區／系所類別來源限定排除，回Excluded及原因 |
+| UL-R19 | UniversityCollectionMustBeComplete | 收集清單、招生學系、各系學制、學院及至少一師資 |
+| UL-R20 | AdministrativeManagerCountMustBeSufficient | 12位或不足12但不少於去年；無歷史則Indeterminate |
+| UL-R21 | ExpertiseMustMeetReportingLength | 35中文字的填報規則，與儲存容量分離；計數政策待鎖定 |
+| UL-R22 | PublicationEligibility | 對內招生、停招與單位類別的呈現範圍；不刪原始資料 |
 
 ### DepartmentManagerCanNotBeEmpty 決策表
 
-| 先決條件 | 已有系所主管 | 已確認符合 STATUS=Y 且單位類別在規則集合的學制 | 結果 |
-|---|---|---|---|
-| 系所／學制必要資料缺失或無法解析 | 任意 | 未知 | Indeterminate，回報資料缺口 |
-| 必要資料完整 | 是 | 任意已知 | Passed |
-| 必要資料完整 | 否 | 是 | Violated，ERROR_DEP_M／具名RuleId |
-| 必要資料完整 | 否 | 否 | NotApplicable |
+依 [格式分析](format-reference.md) 的主要業務邏輯B11及表8 G15修正舊候選決策表。表8收集範圍與不分系身份須先確定，不能靠名稱含「不分」猜測。
 
-規則集合保留舊字面值「一般系所」「院設班別/學位學程」，確認字典後才擴充。技專沒有單位類別時不能自動當不適用，須依資料 owner 決定的替代條件／字典處理。此規則只回業務 issue，是否阻擋候選匯入由分離的 IssueDispositionPolicy 決定。
+| 先決條件 | 已有系所主管 | 系所分類 | 結果 |
+|---|---|---|---|
+| 關聯或分類無法確認 | 任意 | 未知 | Indeterminate，回報資料缺口 |
+| 資料完整且在主管表收集範圍 | 是 | 已知 | Passed |
+| 資料完整且在主管表收集範圍 | 否 | 一般系所／學位學程 | Violated，ERROR_DEP_M／具名RuleId |
+| 資料完整 | 否 | 已確認不分系 | NotApplicable於強制規則，另回建議填報提醒 |
+
+不再把舊STATUS=Y當缺主管檢核的唯一先決條件。停招不呈現是另一條規則，不能以此掩蓋收集資料缺主管。學院主管同理依B10檢查，不依系主管旗標。技專分類缺失須由受控對照補足或回Indeterminate。是否阻擋候選匯入仍由IssueDispositionPolicy決定。
 
 ## 錯誤與交易
 
 | 類別 | 處理 | DB結果 |
 |---|---|---|
 | workbook／批次結構錯誤 | 整批拒絕，產結果 | 零寫入、零取號 |
+| 明訂來源排除 | Excluded＋原因與來源座標 | 不寫一般候選資料，結果／ledger保留處置 |
 | 列型別／身份／關聯錯誤 | 該列拒絕；其依賴子列明示 ParentRejected | 合法可投影者進 WRONG／issue；不能造正常孤兒 |
 | 業務品質 issue | 依鎖定政策保存候選＋SBR_IMPORT_ERROR | ACTIVE=N，不宣稱可發布 |
 | 非預期 SQL／磁碟錯誤 | 非零 exit、技術錯誤 receipt | SQL 未提交則 rollback；已提交則明示 committed/report_pending |

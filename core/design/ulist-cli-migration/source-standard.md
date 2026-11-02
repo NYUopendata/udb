@@ -1,5 +1,7 @@
 # 原始 Excel 到標準匯入 Excel
 
+來源格式依 [OpenInfo格式分析與下載](format-reference.md)；115目錄檔案內容仍是114.09.24，兩者hash相同。來源180個表頭欄位均在 [對照表](evidence/format-header-map.json) 明列，不把格式定義表下方說明列當輸入資料。
+
 ## 固定輸出契約
 
 唯一欄位權威是 [contracts/standard-workbook.v1.json](contracts/standard-workbook.v1.json)，可讀清單為 [standard-columns.md](standard-columns.md)。這是本輪候選設計，尚未實作 converter。
@@ -59,13 +61,15 @@
 
 技專表7目前沒有主管唯一 ID；技專校區缺傳真分機／公函發送地，高教校區缺公函發送地，技專學制缺班別／系統補充／單位類別等。標準欄位仍存在，無來源的值留空並標示 `not_supplied`，不能虛構成「無」「一般系所」或 0。
 
-人員無來源 ID 時，建議允許「來源列身份」作本批匯入識別：由固定來源檔 SHA256＋sheet＋原始列號取得 `來源列識別碼`，並在 CLI 建立具 `row-v1` 前綴的可追溯替代識別，產出 `DerivedIdentity` 提醒。它只保證同來源重跑，不代表跨年度同一個人；專長差異不得用它自動做跨批次身份配對。是否允許該角色替代識別需在實作批次的規則契約鎖定，不能由 converter 隨機產 GUID。
+格式已明訂人員ID不可空；以下僅為缺值例外的設計備案，尚未採用。人員無來源 ID 時，曾建議允許「來源列身份」作本批匯入識別：由固定來源檔 SHA256＋sheet＋原始列號取得 `來源列識別碼`，並在 CLI 建立具 `row-v1` 前綴的可追溯替代識別，產出 `DerivedIdentity` 提醒。它只保證同來源重跑，不代表跨年度同一個人；專長差異不得用它自動做跨批次身份配對。是否允許該角色替代識別需在實作批次的規則契約鎖定，不能由 converter 隨機產 GUID。
+
+新版不以來源列hash填入必填人員ID；缺ID應回報違規並保留SourceRowId供修正，若要接受替代身份須另定例外。
 
 縣市名稱／代碼對照可用版本化參照檔；學制原始代碼在標準檔保留，CLI 依來源對 `SYS_SYSTEM_DET.SCHOOL_SYSTEM`（高教）或 `DATABASE_DATA_CODE`（技專）作唯一查找。零筆或多筆均明確拒絕，不取第一筆。
 
 ## Python 的處理責任
 
-一個入口 `tools/ulist-normalize/normalize_ulist.py`，內部可分模組與 profiles；不做資料庫寫入、不執行正式業務規則。將來源解碼、表頭位置、欄名對照、文字／數值表示與檔案整合完成，再交 CLI。
+一個入口 `tools/ulist-normalize/normalize_ulist.py`，內部可分模組與 profiles；不做資料庫寫入、不執行正式業務規則。技專離職、校外教學及系所類別排除交CLI判斷，Python保留原始列與分類欄；Excluded不等於轉換失敗。將來源解碼、表頭位置、欄名對照、文字／數值表示與檔案整合完成，再交 CLI。
 
 處理順序：驗證 manifest → 檔案 hash／格式 → sheet 完整性 → 精確表頭 → 絕對儲存格位置取值 → 分類來源列 → 欄名與型別投影 → 產出候選 workbook 與 sidecar → 重讀驗證 → 原子完成產物目錄。
 

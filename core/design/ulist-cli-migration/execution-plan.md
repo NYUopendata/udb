@@ -2,7 +2,7 @@
 
 ## 當前與最終成果的區別
 
-本輪工作是分析及產生可交接設計文件，並非立即實作四命令。規劃分支 `docs/ulist-cli-migration-plan` 已用P1／P2保存調查與設計；P3交付本計畫及驗收矩陣。下列WI均未實作。
+本輪工作是分析及產生可交接設計文件，並非立即實作四命令。規劃分支 `docs/ulist-cli-migration-plan` 已用P1／P2保存調查與設計；P3交付本計畫及驗收矩陣。P4補足OpenInfo規格下載、規則依據與欄位對照。下列WI均未實作。
 
 最終產品：Python將高教與技專原始檔轉成一致的12表Excel；獨立一覽表CLI提供import、expertise-diff、create-material-view、creat-book，且通過原始來源→標準表→隔離DB→錯誤結果與衍生產物的回放。
 
@@ -44,7 +44,7 @@ flowchart TD
 ## WI00：來源與規則鎖定
 
 - **Outcome**：本次raw清單、12表欄位、兩來源profile、IssueDispositionPolicy、身份及特殊規則有一致版本；依[decisions.md](decisions.md)逐項保留／修正／暫停。
-- **Verification Surface**：15檔盤點重驗；缺值欄清單、表頭映射逐欄審查、N01–N12與R01–R09的具體期望資料草案。
+- **Verification Surface**：15檔盤點重驗；缺值欄清單、表頭映射逐欄審查、N01–N12與R01–R14的具體期望資料草案；已下載的OpenInfo格式180欄對照及規格矛盾清單。
 - **Constraints**：不把舊程式bug、舊人工整理或樣本尺寸當業務事實；不能把資料owner決策寫成agent已批准。
 - **Boundaries**：本設計、contracts、profile草案及外部資料唯讀；無DB寫入。
 - **Iteration Policy**：有歧義先以原始列與舊邏輯定位；增加可反駁案例後再收斂契約。
@@ -84,7 +84,7 @@ flowchart TD
 ## WI04：一校完整匯入垂直流程
 
 - **Outcome**：兩來源各一所學校的12表由Python經CLI寫入隔離DB，含正常／拒絕／品質issue與Excel回報。
-- **Verification Surface**：R01–R09、D02–D04、D08、D11；SourceRowId→實際DB鍵、關聯與錯誤逐值一致。
+- **Verification Surface**：R01–R14、D02–D04、D08、D11；SourceRowId→實際DB鍵、關聯與錯誤逐值一致。
 - **Constraints**：Domain Apply獨立可測；協調者不塞規則；同一SQL交易；不得先上全量才補錯誤報表。
 - **Boundaries**：新CLI Domain／Application／Excel／SQL adapters及測試；不動legacy程式。
 - **Iteration Policy**：針對交易失敗、缺母資料、系主管缺失先RED；每一則必要規則確認反例抓得到bug。
@@ -124,7 +124,7 @@ flowchart TD
 ## WI08：creat-book
 
 - **Outcome**：明確scope經BookModel產出10校一檔DOCX及manifest，可在預定執行環境正確渲染。
-- **Verification Surface**：B01–B08；原始資料→DB→BookModel→OOXML→渲染頁面；歷史DOCX只在等scope下比較。
+- **Verification Surface**：B01–B09；原始資料→DB→BookModel→OOXML→渲染頁面；歷史DOCX只在等scope下比較。
 - **Constraints**：只讀DB，無Windows對話框；授權不得hardcode；缺字／截頁不是可接受成功。
 - **Boundaries**：BookAssemblyService、GemBox adapter、字型／版型部署資產、外部輸出目錄；不改網站。
 - **Iteration Policy**：先BookModel內容測試，再小fixture版面，最後完整scope；版面baseline變更要附原因及前後對照。

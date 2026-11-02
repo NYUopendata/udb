@@ -41,6 +41,27 @@ def main():
         if " → ".join(headers) not in columns_doc:
             errors.append("column documentation drift: " + sheet["name"])
     checks.append("single-row standard workbook design and column projection")
+    format_cells = json.loads((root / "evidence/format-cells.json").read_text())
+    format_map = json.loads((root / "evidence/format-header-map.json").read_text())
+    source_sheets = {s["name"]: s for s in format_cells["sheets"] if s["name"].startswith("表")}
+    standard_sheets = {s["name"]: s for s in contract["sheets"]}
+    if len(format_map["sheets"]) != 12 or {s["source_sheet"] for s in format_map["sheets"]} != set(source_sheets):
+        errors.append("format sheet coverage incomplete")
+    mapped_columns = 0
+    for sheet in format_map["sheets"]:
+        source = source_sheets[sheet["source_sheet"]]
+        header = next(row for row in source["rows"] if row["row"] == 2)
+        expected = {(2, cell["column"], cell["value"]) for cell in header["cells"]}
+        actual = {(col["source_row"], col["source_column"], col["source_header"]) for col in sheet["columns"]}
+        targets = [col["standard_header"] for col in sheet["columns"]]
+        if actual != expected or len(actual) != len(sheet["columns"]) or len(set(targets)) != len(targets):
+            errors.append("format header mapping incomplete or ambiguous: " + sheet["source_sheet"])
+        if not set(targets) <= set(standard_sheets[sheet["standard_sheet"]]["headers"]):
+            errors.append("format mapping targets missing: " + sheet["standard_sheet"])
+        mapped_columns += len(actual)
+    if format_map["source_sha256"] != format_cells["sha256"]:
+        errors.append("format extraction source mismatch")
+    checks.append("OpenInfo format header coverage against canonical workbook")
     schema = json.loads((root / "evidence/datatable-schema.json").read_text())
     if len(schema["tables"]) != 19 or any(not t["edmx_present"] for t in schema["tables"]):
         errors.append("DataTable inventory incomplete")
@@ -63,7 +84,7 @@ def main():
             errors.append("EDMX source hash drift")
         else:
             verified += 1
-        for filename in ["source-workbooks.json", "reference-artifacts.json", "sql-reference-inventory.json", "analysis-inputs.json"]:
+        for filename in ["source-workbooks.json", "reference-artifacts.json", "sql-reference-inventory.json", "analysis-inputs.json", "format-definition.json"]:
             inventory = json.loads((root / "evidence" / filename).read_text())
             for item in inventory["files"]:
                 path = Path(item["path"])
@@ -73,10 +94,11 @@ def main():
                     errors.append("source hash drift: " + item["path"])
                 else:
                     verified += 1
-        checks.append("source, SQL, legacy and knowledge input hashes")
+        checks.append("source, SQL, legacy, knowledge and downloaded OpenInfo input hashes")
     result = {"scope": "planning_documents_only", "status": "pass" if not errors else "fail",
               "checks": checks, "acceptance_cases_planned": len(case_ids),
               "input_hashes_verified": verified, "errors": errors,
+              "format_columns_mapped": mapped_columns,
               "product_implementation_tested": False, "docker_acceptance_executed": False}
     if args.output:
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

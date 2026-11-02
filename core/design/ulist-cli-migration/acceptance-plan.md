@@ -29,7 +29,7 @@
 每個來源列都有唯一SourceRowId與處置。必要守恆：
 
 - normalization：scanned = declared_header_or_note + blank + explicitly_excluded + emitted + rejected。
-- CLI：emitted = accepted_without_issue + accepted_with_issue + rejected，集合互斥且聯集完整。
+- CLI：emitted = accepted_without_issue + accepted_with_issue + excluded_by_source_rule + rejected，集合互斥且聯集完整；業務排除也必須有來源及RuleId。
 - issue是1:N，不能把issue數當rejected列數；一列產多張關係表，要由RowMap／實際基數核對，不把總表列數等同Excel列數。
 - 每個學院衍生自已接受學系集合，學院數等於去重後的上層身份數；CollegeGroup數等於實際關係邊，不是學院數乘系所數。
 - 所有原始檔處理前後SHA一致；再次執行語意checksum一致；header單列與順序完全一致。
@@ -53,23 +53,33 @@
 | N09 | 原始字串含單引號、HTML、全形、emoji、=開頭 | 原值可回復；Excel不執行公式、不加SQL escape污染 |
 | N10 | 手工修改standard.xlsx但不更新manifest | CLI拒絕hash不符，零DB寫入 |
 | N11 | 學院主管舊別名、系聘單位名稱／學院名稱 | 主管不消失；系所名稱不錯塞學院欄 |
-| N12 | 原始缺學年、技專主管ID或單位類別 | manifest／not_supplied／DerivedIdentity政策逐一套用，不猜值 |
+| N12 | 原始缺學年、技專主管ID或單位類別 | manifest／not_supplied逐一套用；必填人員ID缺失回違規，不以row hash補成合法ID |
 
 ### 領域規則與關聯
 
 | ID | Given／When | Then |
 |---|---|---|
-| R01 | DepartmentManagerCanNotBeEmpty決策表四列 | 各唯一命中Passed／Violated／NotApplicable／Indeterminate，ERROR_DEP_M對應正確 |
+| R01 | DepartmentManagerCanNotBeEmpty依OpenInfo修正的決策表四列 | 各唯一命中Passed／Violated／NotApplicable／Indeterminate，ERROR_DEP_M對應正確 |
 | R02 | 同教師跨系兼任、同系重複ID、同名不同人 | 保留合法多重聘任；重複依契約拒絕；不得按姓名合併 |
 | R03 | 子資料先出現／母資料缺失／母列被拒絕 | 合法順序打亂不影響結果；缺母與ParentRejected可追溯，無孤兒 |
 | R04 | 無沿革／無Build／無校區／無校本部 | 各別規則捕捉；空集合不被Where==null錯誤放過 |
 | R05 | 聯絡值為空、無、合法、不合法，代理Y但無名 | 每欄規則及代理規則各出結果；不改輸入 |
 | R06 | 專長空／問號／250／251／450／451與UTF-16邊界 | 內容與長度分開；不得拿空值驗證當長度驗證 |
-| R07 | 招生狀態Y／N／未知，年限0／3.5，備註含不分 | 依裁定決策表產唯一issue；無重複錯誤、無無聲捨入 |
+| R07 | 招生狀態Y／N／未知，年限0／3.5，備註含不分 | 不分系招生且指定備註時0學分合法；不能套用至0年限；3.5保留；無重複issue或捨入 |
 | R08 | 字典查找0／1／2筆，院主管／系主管旗標反例 | 零／多筆不取第一筆；學院規則不能依錯誤旗標漏報 |
 | R09 | 校長、副校長、一般主管、教師 | 唯一角色；分類不在DB寫入時偷偷變更 |
 
-UL-R01～17每個Apply至少有正向、合法反向、無效前提與多重命中（適用時）案例；上述矩陣是必測情境，不是單純方法呼叫覆蓋率。
+UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命中（適用時）案例；上述矩陣是必測情境，不是單純方法呼叫覆蓋率。
+
+補充格式規則情境：
+
+| ID | Given／When | Then |
+|---|---|---|
+| R10 | 技專三路離職教師、校外教學、排除系所類別及高教對照 | 來源限定Excluded及原因可查；高教不套技專限定規則；Python不刪資料 |
+| R11 | 對內招生／停招／特殊專班來源列 | 匯入與呈現分離；不呈現不等於來源列消失，分類與狀態可回溯 |
+| R12 | 本年主管12／11位、去年10／12位或缺快照 | 按B9檢核；不足12且缺去年時Indeterminate，不能當通過 |
+| R13 | 專長35／36中文字及混合英文、HTML／電話區碼規格衝突 | 35字填報與DB容量分開；未裁定的混合計數／矛盾regex不得假稱驗收 |
+| R14 | 模板180欄、主管來源ID缺值、表4新增分類與行政傳真分機 | 欄位逐一對應；缺ID回違規，不靠來源row hash冒稱符合Null=N |
 
 ### SQL與結果產物
 
@@ -124,6 +134,7 @@ UL-R01～17每個Apply至少有正向、合法反向、無效前提與多重命�
 | B06 | 缺ULISTBOOK View／排序／字典、授權或字型 | 明報阻塞，沒有假成功／截斷書冊 |
 | B07 | DOCX長姓名、長簡史、多頁表格、中文字型 | A4、表頭重複、行不跨頁、章節分頁、無缺字截字；渲染逐頁檢查 |
 | B08 | 第2檔寫入失敗 | 不發布半套成功目錄；重跑能完整產出且不寫DB |
+| B09 | 已下載書冊說明的單行mail、連號、灰底表頭、孤立章節及代理標示 | 核對DOCX文字與圖像後固定baseline，逐頁渲染；歷史矛盾先記錄，不直接當115規則 |
 
 ## 全量回放流程
 

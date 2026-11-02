@@ -5,13 +5,15 @@
     "JSON parsing",
     "local Markdown link destinations",
     "single-row standard workbook design and column projection",
+    "OpenInfo format header coverage against canonical workbook",
     "19 DataTable factories have EDMX counterparts (not live schema validation)",
     "four command contracts and unique acceptance case IDs",
-    "source, SQL, legacy and knowledge input hashes"
+    "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
   ],
-  "acceptance_cases_planned": 53,
-  "input_hashes_verified": 73,
+  "acceptance_cases_planned": 59,
+  "input_hashes_verified": 77,
   "errors": [],
+  "format_columns_mapped": 180,
   "product_implementation_tested": false,
   "docker_acceptance_executed": false
 }

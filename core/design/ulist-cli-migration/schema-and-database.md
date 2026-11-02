@@ -33,7 +33,7 @@
 | 項目 | 觀察 | 實作／驗收要求 |
 |---|---|---|
 | 教師專長長度 | SYS_B_TEACHER.EXPERTISE=nvarchar(450)，QC.HIS_EXPERTISE=nvarchar(250)，查詢表.EXPERTISE=nvarchar(250) | 分別測250／251／450／451；不得在差異或查詢產製時無聲截斷；schema調整另列變更 |
-| 學分／年限 | DataTable decimal，EDMX numeric(18,0) | 原始小數如3.5不可悄悄四捨五入；先裁定目標精度，再建 DDL／測試 |
+| 學分／年限 | DataTable decimal，EDMX numeric(18,0) | OpenInfo表5明訂兩位小數，3.5為來源合法值；先取得實體DDL，若仍scale=0需獨立schema調整；相容模式只能明報拒絕，不能宣稱完整支援來源格式 |
 | 交易時間 | 多表 TRX_DATE 為 nvarchar(19) | 使用鎖定格式，不假設 datetime；新版 ledger 可用 datetime2但不改legacy欄位 |
 | ACTIVE | 不同表長度不同，SYS_B_DEP_DET 可達100 | 語意仍依明示候選／發布政策，不以 SQL 長度推導 enum |
 | RPT_SEQ | 多數 SSDL 標 Identity；DataTable 設 AutoIncrement | 不預估 identity值，不以本地列號當實際鍵；明確 ColumnMappings 排除 DB-generated 欄 |
@@ -74,6 +74,7 @@ QC.TEACHER_KEY 也可能指向 SYS_B_TEACHER_WRONG，必須合併 DATA_SOURCE �
 | SYS_RPT_MST | 舊錯誤教師歷史比較 | SSDL存在；不能與PERIOD_KEY混為同一種鍵 |
 | SYS_SYSTEM_DET | 匯入、查詢、書冊 | 高教與技專兩種代碼欄；需要完整字典快照 |
 | SSYS_COMBOBOX_LIST | 查詢資料、舊錯誤報表 | BUILD_TYPE、UNIVERSITY_TYPE、RANK、ERROR_DATA_KIND等 |
+| 格式附錄縣市／職級 | 匯入 | 已下載格式含名稱及職級清單；不等於SQL內部代碼字典 |
 | 縣市／行政區／郵遞區號對照 | 校區 | 追查Public.GetCountID與相關查詢；需鎖定版本 |
 | ORAGAN_RELATION | 書冊 | SSDL存在；名稱拼字照舊，需排序／對照值 |
 | SYS_QUERY_EDU_SYSTEM | 書冊 | SSDL存在；QUERY_EDU_SYSTEM、SORING_CODE等 |

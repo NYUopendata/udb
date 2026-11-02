@@ -14,10 +14,20 @@
 - 從 `plan-work` 原始資料走完整驗收；以受控 CREATE TABLE／參照資料建立可拋棄 Docker SQL Server。
 - 每個完成邊界更新 worklog、handoff 並作原子提交。不使用 plan skill 或其狀態管理。
 
+## 下載的格式與說明
+
+- [115學年度匯入格式.xls](references/openinfo/115學年度大專校院一覽表匯入格式.xls)
+- [114學年度匯入格式.xls](references/openinfo/114學年度大專校院一覽表匯入格式.xls)
+- [書冊產出注意事項.docx](references/openinfo/一覽表書冊產出注意事項.docx)
+- [書面格式調整.docx](references/openinfo/一覽表書面格式調整.docx)
+
+115檔名的內容仍為114.09.24版，與114檔案SHA-256相同；版本判讀、已確定規則及規格衝突見 [格式分析](format-reference.md)。
+
 ## 導覽
 
 | 文件 | 用途 |
 |---|---|
+| [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
 | [source-standard.md](source-standard.md) | 兩來源轉換規則、單列表頭與來源對帳 |
 | [standard-columns.md](standard-columns.md) | 12 張標準工作表完整欄名順序 |
@@ -50,7 +60,7 @@
 
 ## 4. Boundaries
 
-本輪只讀 UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；寫入限本文件目錄。後續產品建議放 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
+本輪只讀 OpenInfo 一覽表格式與說明、UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；寫入限本文件目錄。後續產品建議放 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
 
 ## 5. Iteration Policy
 
@@ -62,7 +72,7 @@
 
 ## 7. Current progress
 
-調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00～WI09產品工作尚未執行。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
+調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00～WI09產品工作尚未執行。P4已下載4份OpenInfo規格／說明並修正契約與規則，產品仍未實作。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
 
 ## 重現本輪文件檢查
 
