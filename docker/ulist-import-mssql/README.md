@@ -152,6 +152,8 @@ I10內容驗收通過，規劃15份書冊，但沒有完成完整DOCX與實際�
 
 `test-import-projection.py`在新容器匯入後，依test-only ProjectionReplay從舊Reader／AppService／DataTable產生的期望逐欄核對。正常／WRONG全量與相容差異範圍見[匯入欄位對照](../../core/design/ulist-cli-migration/import-field-equivalence.md)。不接受正式連線參數，保留NULL及numeric儲存精度調整的明確證據。
 
+I15的新oracle另含Quality，直接執行舊Form逐校品質迴圈及明訂格式例外。相同runner會額外核對SBR_IMPORT_ERROR的來源、學校與DataKey映射、四個訊息欄位及重複次數；收到舊I13 oracle時明示original_quality=null。邊界與原碼期望見[品質對照](../../core/design/ulist-cli-migration/import-quality-equivalence.md)，不把正常候選的品質一致推論為全部來源資格已獨立證明。
+
 ## 同容器連續驗收
 
 [test-command-sequence.py](test-command-sequence.py)在同一個新容器連續執行import、expertise-diff、create-material-view及BookReplay，最後再次執行三個原寫入命令。共用字典只初始化一次，各階段核對當批目標資料及全部五張import ledger的有序hash；重送後配號、資料筆數與報告hash不得變更。元培例外仍限公函補值。

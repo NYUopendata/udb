@@ -109,11 +109,11 @@
 ## 下一個完整功能邊界
 
 1. WI08：查詢／內容已驗收；取得或解決GemBox授權與PMingLiU資源，再完成完整DOCX及逐頁渲染。舊套件私有探測可供版型對照研究，不能直接當產品驗收。
-2. WI09：在I14已完成的同容器回放上接完整creat-book、原Form品質處置對照及最終QA交付。兩套CLI獨立建置已於I12完成，正常／WRONG欄位對照已於I13完成；保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
+2. WI09：在I14已完成的同容器回放上接完整creat-book及最終QA交付。兩套CLI獨立建置已於I12完成，正常／WRONG欄位對照已於I13完成，正常集合的原Form品質迴圈已於I15對照；保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
 
 ## 目前不可宣稱已完成的項目
 
-完整creat-book DOCX／渲染、全部QA關閉及原Form完整品質處置對照仍未完成。三個寫入store的提交瞬間網路故障已於I11驗收；正常／WRONG欄位已於I13逐值核對，不能把這些已完成項目繼續列為缺件。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。
+完整creat-book DOCX／渲染及全部QA關閉仍未完成。三個寫入store的提交瞬間網路故障已於I11驗收；正常／WRONG欄位已於I13逐值核對，正常集合的品質錯誤已於I15對照原迴圈；這些證據不能反證所有來源選入資格或原WinForms UI執行結果。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。
 
 ## I11：三種提交網路故障，三個寫入store通過
 
@@ -156,3 +156,15 @@ I13已提交`048a36c9d`。新增test-command-sequence.py，把既有完整import
 最終私人證據`sequence-i14-final.json`，容器移除已驗證；first是使用舊套件且只凍結四表ledger的先前通過紀錄，保留其限制。完整DOCX未產生，full_four_command_acceptance及document_rendered明示false。一般314項與容器xUnit52項分別沿用I13／I11，本批未重跑，不混稱為本輪結果。
 
 詳[連續驗收](command-sequence-acceptance.md)及[I14摘要](evidence/implementation-command-sequence.json)。更新worklog／handoff與目前進度，選擇性atomic coding commit、不push。下一步仍是完整書冊／渲染、原Form品質處置對照及64案例／6項QA發現逐項結案；整體目標active。
+
+## I15：原Form品質迴圈與181筆錯誤的獨立對照
+
+I14已提交`824ae5e52`。本批以test-document-writing檢查剩餘證據，優先補足181筆SBR_IMPORT_ERROR先前只有報告對DB的缺口。原樣擷取FrmRptQueryImport逐校迴圈、CheckUniversityComment、AddErrorMessageRow及郵件／網址檢查；原Reader／AppService／DataTable照常執行，DB配號／查詢以離線測試轉接替代，不執行原UI或bulk寫入。
+
+106,954個正常物件的原迴圈產生69筆問題；依已核定六碼郵遞區號增加2筆、35中文字當量增加110筆，期望181筆，與新版候選七項組合及重複基數完全一致。58筆舊教師ID去重拒絕以明示測試轉接獨立保留。輸入集合由正常候選提供，因此此證據不獨立證明來源選入／拒絕資格，沒有改產品業務規則。
+
+新增五個合成案例，驗證空子集合八筆問題、角色改寫後主管資格、學院主管雙姓名錯誤、Y／N與不分院、六筆零年限錯誤及核定例外。暫移除第二筆姓名錯誤後有效失敗，expected2／actual1；還原後319項一般測試與Release build／publish通過，零警告零錯誤。初次代理旗標fixture超容量及簡史欄名錯誤已修正，失敗紀錄保留，不列產品缺陷。
+
+新loopback容器重新匯入107,074來源、200,963記錄，181筆錯誤的內容、來源、學校及DataKey均與原碼期望一致；正常／WRONG仍有3,271,139欄值及16項儲存精度調整核對通過。重送無新增或配號，容器已確認移除。本批正式庫未存取；52項容器xUnit沿用I11，不冒稱重跑。
+
+最新私有產物為projection-quality-i15-first及import-quality-i15-first.json，均通過；詳[品質對照](import-quality-equivalence.md)及[I15證據](evidence/implementation-import-quality.json)。整體目標active；下一步64個CaseId／6項QA發現逐項映射、完整DOCX與版面驗收。worklog／handoff與本批測試原子提交，不push，其他工作檔保持原狀。

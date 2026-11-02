@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify original DataTable business columns after a fresh isolated CLI import. No production connection option."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import importlib.util
@@ -15,6 +15,35 @@ HERE = Path(__file__).resolve().parent
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_quality(cursor, oracle, verification):
+    quality=verification.get('Quality')
+    if quality is None:return None  # Older I13 oracle records only business-field projections.
+    assert quality['MismatchCount']==0 and quality['OriginalLoopExecuted']
+    path=oracle/'expected-quality-issues.jsonl'
+    assert digest(path)==quality['ExpectedIssuesSha256']
+    columns=('SourceRowId','UniversitySourceRowId','DataKeyToken','Table','Form','Kind','Message')
+    expected=Counter(tuple(row[k] for k in columns) for row in (json.loads(line) for line in path.read_text().splitlines()))
+    cursor.execute('''SELECT m.SOURCE_ROW_ID,u.SOURCE_ROW_ID,d.TOKEN,t.TABLE_NAME,t.ERROR_DATA_FORM,t.ERROR_DATA_KIND,
+        CONVERT(nvarchar(max),t.COMMENT),t.DATA_KEY
+        FROM dbo.SBR_IMPORT_ERROR t
+        JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_KEY=t.IMPORT_ERROR_KEY AND m.TARGET_TABLE='SBR_IMPORT_ERROR'
+        LEFT JOIN dbo.ULIST_IMPORT_ROW_MAP u ON u.BATCH_ID=m.BATCH_ID AND u.TARGET_KEY=t.UNIVERSITY_KEY AND u.TARGET_TABLE='SYS_B_UNIVERSITY'
+        LEFT JOIN dbo.ULIST_IMPORT_ROW_MAP d ON d.BATCH_ID=m.BATCH_ID AND d.TARGET_KEY=t.DATA_KEY
+        WHERE m.BATCH_ID=%s''',(verification['Scope']['BatchId'],))
+    actual=Counter()
+    for row in cursor.fetchall():
+        assert row[1] is not None,'QualityUniversityReferenceMissing'
+        if row[7]=='':assert row[2] is None
+        else:assert row[2] is not None,'QualityDataReferenceMissing'
+        actual[(row[0],row[1],row[2] or '',*row[3:7])]+=1
+    assert actual==expected,'OriginalQualityIssueMismatch'
+    assert sum(actual.values())==quality['ExpectedIssueCount']==quality['ActualIssueCount']
+    return dict(original_loop_executed=True,normal_membership_supplied_by_candidate_plan=True,
+                original_issues=quality['OriginalIssueCount'],verified_issues=sum(actual.values()),
+                fields_compared=list(columns),all_values_references_and_multiplicity_equal=True,
+                approved_differences=quality['ApprovedDifferences'],expected_sha256=quality['ExpectedIssuesSha256'])
 
 
 def verify(port, reader_password, results, oracle):
@@ -73,6 +102,7 @@ def verify(port, reader_password, results, oracle):
                 assert seen==set(rows), 'StoredProjectionCoverageMismatch'
                 assert len(seen)==verification['Tables'][table]==imported['CandidateTables'][table]
                 counts[table]=len(seen)
+            quality=verify_quality(cursor,oracle,verification)
     assert len(dates)==1, 'ImportTransactionTimestampMismatch'
     assert sum(counts.values())==verification['CheckedRows']
     return dict(status='Passed',original_datatable_business_columns_verified=True,verified_rows=sum(counts.values()),
@@ -80,6 +110,7 @@ def verify(port, reader_password, results, oracle):
                 timestamp_format_and_single_batch_value_verified=True,reference_and_campus_snapshot_hashes_matched=True,
                 original_issue_rows_verified_by_parent_runner=True,relational_keys_verified_by_parent_runner=True,
                 compatibility_differences=verification['CompatibilityDifferences'],
+                original_quality=quality,
                 oracle_sha256=digest(oracle/'verification.json'),expected_rows_sha256=verification['ExpectedBusinessRowsSha256'])
 
 

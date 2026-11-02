@@ -61,7 +61,7 @@ namespace IPWeb.Ulist.LegacyOracle
             finally { Public.References.Value = previous; }
         }
 
-        private IReadOnlyDictionary<string, object> Run(string sheet, string table, IReadOnlyDictionary<string,string> standard, string delivery)
+        private static (IRow Headers, IRow Row) PrepareCells(string sheet, IReadOnlyDictionary<string,string> standard, string delivery)
         {
             var fields = new Dictionary<string,string>(standard);
             string Raw(string key) => fields.TryGetValue(key,out var value) ? value : "";
@@ -75,7 +75,12 @@ namespace IPWeb.Ulist.LegacyOracle
             if (sheet == "校區") fields["公函發送地"] = delivery ?? "";
             if (sheet.EndsWith("主管",StringComparison.Ordinal) && new[] { "Y", "y", "是" }.Contains(Raw("是否代理").Trim()))
                 fields["代理人姓名"] = Raw("教師姓名");
-            var headers = new IRow(fields.Keys); var row = new IRow(fields.Values);
+            return (new IRow(fields.Keys),new IRow(fields.Values));
+        }
+
+        private IReadOnlyDictionary<string, object> Run(string sheet, string table, IReadOnlyDictionary<string,string> standard, string delivery)
+        {
+            var (headers,row) = PrepareCells(sheet,standard,delivery);
             string Text(string key) => GetCellValue(row,headers,key);
             var period = Public.References.Value.PeriodKey;
             if (sheet == "學校")

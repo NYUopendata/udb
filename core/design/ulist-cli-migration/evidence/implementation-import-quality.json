@@ -1,0 +1,126 @@
+{
+  "boundary": "I15 original Form quality loop on selected normal objects",
+  "status": "PassedWithinStatedBoundary",
+  "base_commit": "824ae5e52275db6b402693984596dd3527d32ae1",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "general_tests": {
+    "passed": 319,
+    "failed": 0,
+    "skipped": 0
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "mutation": {
+    "removed": "second college-manager unreadable-name issue",
+    "expected_multiplicity": 2,
+    "mutated_multiplicity": 1,
+    "test_failed": true,
+    "product_source_restored": true
+  },
+  "full_quality": {
+    "NormalObjects": 106954,
+    "OriginalIssueCount": 69,
+    "ExpectedIssueCount": 181,
+    "ActualIssueCount": 181,
+    "IndependentTeacherDuplicates": 58,
+    "ApprovedDifferences": {
+      "ApprovedSixDigitPostalCode": 2,
+      "Approved35ChineseEquivalent": 110
+    },
+    "MismatchCount": 0,
+    "NormalMembershipSuppliedByCandidatePlan": true,
+    "OriginalLoopExecuted": true,
+    "OriginalDatabaseOrUiExecuted": false,
+    "ExpectedIssuesSha256": "a0000755b896b77a6257cb6d10e185deb7e666d86e87417161d166024f721c50",
+    "MismatchFileSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "full_projection": {
+    "CheckedRows": 200782,
+    "CheckedBusinessCells": 3471921,
+    "MismatchCount": 0,
+    "OracleErrors": 0
+  },
+  "container_quality": {
+    "original_loop_executed": true,
+    "normal_membership_supplied_by_candidate_plan": true,
+    "original_issues": 69,
+    "verified_issues": 181,
+    "fields_compared": [
+      "SourceRowId",
+      "UniversitySourceRowId",
+      "DataKeyToken",
+      "Table",
+      "Form",
+      "Kind",
+      "Message"
+    ],
+    "all_values_references_and_multiplicity_equal": true,
+    "approved_differences": {
+      "ApprovedSixDigitPostalCode": 2,
+      "Approved35ChineseEquivalent": 110
+    },
+    "expected_sha256": "a0000755b896b77a6257cb6d10e185deb7e666d86e87417161d166024f721c50"
+  },
+  "container_projection": {
+    "verified_rows": 200782,
+    "verified_cells": 3271139,
+    "numeric_storage_adjustments": 16
+  },
+  "container_import": {
+    "source_rows": 107074,
+    "exit_code": 2,
+    "container_removed_verified": true,
+    "source_ids_independently_conserved": true,
+    "replay_does_not_allocate_or_write": true,
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905"
+  },
+  "limitations": [
+    "normal membership is supplied by candidate plan; source acceptance/rejection eligibility is not independently proved by this quality oracle",
+    "original allocation, bulk writes, catch wrapper and WinForms UI are not executed",
+    "52 synthetic container xUnit cases remain I11 evidence; not rerun in I15",
+    "full DOCX rendering and final 64-case/6-finding QA audit remain pending"
+  ],
+  "iteration_evidence": [
+    "initial synthetic fixture kept a three-character agency flag exceeding IS_AGENT capacity; supplied valid flag and contact values and asserted all seven teacher candidates exist",
+    "removed second college-manager name issue temporarily; new oracle detected expected 2 versus actual 1, then restored source",
+    "empty-child fixture first used nonexistent short history header; corrected to canonical school-history header without changing expected eight issues",
+    "full source oracle and first isolated DB replay both passed"
+  ],
+  "source_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/generate_projection_oracle.py": "4bba373694f4658ea6e646b1b217c1c87bf6e0c405c7d1374017c3fdfdf77e1e",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyProjection.Generated.cs": "52d1448f21d9c79b9113d36678800f7d21f674895fbbe2780b12921ae102f9fd",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyProjection.Adapter.cs": "087f603ddfe27f87a097679d43a115d1233938f8980da5b2d879610b3f6ba04a",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyQuality.Adapter.cs": "0ad10b01a57c5c94fd3dc0e3dbeb5c7e459f2da17229f87a8102a70593fdd91a",
+    "src/ulist-cli/tests/Shared/QualityComparison.cs": "54efadf4c51c3b43abd0b366be0091577018a7dc338217475c7c44771ad040ee",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyQualityTests.cs": "ab9cac28902a894afce68247fea9126c2c4d9f4cb126cd1593d0852d54d67ac3",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "08b9c5fe73c81fc38647bbf9f2c6dd438f1bd5ce8cc1beacd87c0d36b976087d",
+    "src/ulist-cli/tests/IPWeb.Ulist.ProjectionReplay/Program.cs": "1c356345237eead68224d891b974e46b69757508dce937a9ad7d98334d86cbff",
+    "src/ulist-cli/tests/IPWeb.Ulist.ProjectionReplay/IPWeb.Ulist.ProjectionReplay.csproj": "e179a3b6c496a6cb7737a5d7da9e1e8ed9f7aa194145fee9ce96c03fa76da26b",
+    "docker/ulist-import-mssql/test-import-projection.py": "08cc953deb15679f185496aa26fb30b3f392d3364f4e263a1f3e41ab8fe9fbb8",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs": "20fe92e058e8016618c82e09d8abcb213dccc61e01a45c3523b931029d3efd3a",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/TeacherImportQuality.cs": "87e73acab4a7040d7c6182f9e3b1e090f9286dd9264576560bed9ffaf6d7b02d",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/OrganizationImportQuality.cs": "24f1a778701226ce0d6fdfa54fb6f72a2841a9c64ed4c2c76f54c86055510488",
+    "ImportExcel/Ulist/FrmRptQueryImport.cs": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac",
+    "ImportExcel/UlistInputModel/AppService/UlistAppService.cs": "c220d4fee5a33ef8166068f4d9dc58d0c94084a19fcd8dd2e15d9da8835b2ea3"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-acceptance-i2/projection-quality-i15-first/verification.json": "062ef796db769abaacd871e177f1c2c0888179ffa0bc094467733d8f7095c380",
+    "/tmp/ulist-acceptance-i2/projection-quality-i15-first/expected-quality-issues.jsonl": "a0000755b896b77a6257cb6d10e185deb7e666d86e87417161d166024f721c50",
+    "/tmp/ulist-acceptance-i2/projection-quality-i15-first/quality-mismatches.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "/tmp/ulist-acceptance-i2/projection-quality-i15-first/expected-business-rows.jsonl": "cc013779d507851b6964b870451eafb6b15cf086498f7b83197d21e4c96063e9",
+    "/tmp/ulist-acceptance-i2/import-quality-i15-first.json": "c14d7eb290fbbc026354e1e3955a2d684f943721db324d7f98e6df8ac03fab7e",
+    "/tmp/ulist-i15-quality-initial.log": "85553c5a7a9f47be0010270fbd3560a8aba8ac6edc1f4c3941137b61fa858c3a",
+    "/tmp/ulist-i15-quality-fixture.log": "363a76bac7ad852bacc16d0aa7f661f89409c06f60ac2846e2933ffeebab2745",
+    "/tmp/ulist-i15-quality-mutation.log": "43bc413bb8ad09f7f1aaddf7e2419064fdf1ea101d67ca5d058859c1af0d3437",
+    "/tmp/ulist-i15-quality-full-first.log": "08c46524c452c93dfef3f330d392862aaf6d9bd3fcb3c05fd11803033fd271f9",
+    "/tmp/ulist-i15-quality-container-first.log": "6236a1bd7b1e6cbdc83516438e9107bf567d240efc4045d1c996c1f900048999",
+    "/tmp/ulist-i15-verify.log": "5b281fb5893aa71b4b47fdb67041d1863e5d3b34ac03245543e5584b973fa96a",
+    "/tmp/ulist-i15-verify-final.log": "8b07417a501b63beebce65e3e356a7d27596e544e92aa7fff2e60904bc39f52a",
+    "/tmp/ulist-i15-verify-accepted.log": "6acc08d1000b184df8f4012117df4fb48e888e72b8939bf28c95b080d0d3b332",
+    "/tmp/ulist-i15-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  }
+}

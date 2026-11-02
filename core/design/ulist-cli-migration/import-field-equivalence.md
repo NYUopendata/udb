@@ -51,4 +51,4 @@ python3 docker/ulist-import-mssql/test-import-projection.py \
   --output <new-private-report.json> --skip-campus-schools TVEDB:5009
 ```
 
-這是tests中的驗收程式，不是第五個CLI命令。最新產物及限制見[I13證據](evidence/implementation-import-projection.json)與[handoff](handoff.md)。完整書冊與四命令同批回放仍待完成。
+這是tests中的驗收程式，不是第五個CLI命令。I13產物及限制見[I13證據](evidence/implementation-import-projection.json)。I14已串接三個寫入命令與BookModel；I15另補[原Form品質迴圈](import-quality-equivalence.md)及181筆錯誤的獨立核對。完整書冊DOCX及最終QA仍待完成，最新見[handoff](handoff.md)。

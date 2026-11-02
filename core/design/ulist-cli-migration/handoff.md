@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I14從重新清洗的13份原始檔，在同一新容器完成import、expertise-diff、create-material-view及BookModel連續驗收，並確認跨命令重送不改資料／配號／報告。元培4筆只略過公函補值。完整DOCX、實際渲染、原Form完整品質處置對照與最終QA仍未完成。詳[連續驗收](command-sequence-acceptance.md)與[I14證據](evidence/implementation-command-sequence.json)。前一commit為`048a36c9d`，本批SHA由git log取得；下文I1～I13保留各階段歷史限制，以本節及I14最新交接為目前進度。
+整體目標active。I14已完成同容器三命令／BookModel與重送驗收；最新I15直接執行原Form逐校品質迴圈，對正常集合產生69筆原問題＋112筆核定差異，181筆候選及新容器逐項一致。這是品質判斷證據，不反證候選選入資格；WinForms UI未啟動。元培4筆只略過公函補值。完整DOCX／實際渲染及64案例／6項發現最終QA仍未完成。詳[品質原碼對照](import-quality-equivalence.md)與[I15證據](evidence/implementation-import-quality.json)。前一commit為`824ae5e52`，本批SHA由git log取得；下文保留各階段歷史限制，以本節及I15最新交接為目前進度。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，I14重跑20項Python測試；.NET一般測試最新為I13的314項，容器xUnit最新為I11的52項，本批未重跑這兩組。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，I14重跑20項Python測試；.NET一般測試最新為I15的319項，容器xUnit最新為I11的52項，後者本批未重跑。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -161,3 +161,13 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 同批200,963匯入、18,317QC、69,778教師產製；final sequence100289058。QC18318與TeacherQuery69779各包含一筆人工fixture，不是重複寫入。跨命令重送仍2／0／2，報告與資料不改。元培4來源skip理由保留，馬偕2筆仍拒絕；沒有新增學校skip。
 - 本批沒有產品業務變更；314一般／52容器xUnit沿用I13／I11，不冒稱重跑。原碼投影I13期望集由hash鎖定，3,271,139存庫欄值再次核對；仍不證明全部原Form品質判斷。
 - 下一步可先作64個CaseId與6個QA發現的具體證據映射，補真正未覆蓋的行為；原有case名稱多未帶CaseId，不能僅以測試總數結案。書冊授權／字型問題已問未答，不重問；另外唯讀檢查plan-work的49份DOCX皆沒有word/fonts內嵌字型。舊GemBox可在.NET10存301段的私人探測仍只是研究；可評估避免強制新版授權的等價產出路徑，但不得把現有證據當完整書冊驗收。
+
+## I15最新交接
+
+- I14 commit `824ae5e52`。本輪只改tests與驗收runner，產品程式無差異。319一般測試、build／publish最新為`/tmp/ulist-i15-verify-accepted.log`；verify-final是測試使用錯誤簡史欄名導致的失敗，不當最終通過。初次quality-initial的代理旗標「測試值」超過nvarchar(1)也保留。mutation log證明少一筆學院主管姓名錯誤會被新測試抓到，產品已還原。
+- 全量期望`/tmp/ulist-acceptance-i2/projection-quality-i15-first/`，Quality為106954正常物件／69原錯誤／2郵遞＋110專長例外／181期望／0差異，另有58教師獨立列例外。一般欄位仍200782列／3471921格通過；expected-business-rows hash與I13相同。新增expected-quality-issues.jsonl及quality-mismatches.json（空陣列）。
+- 完整新容器`/tmp/ulist-acceptance-i2/import-quality-i15-first.json`及-results/，log `/tmp/ulist-i15-quality-container-first.log`。181筆錯誤七項組合、來源與DataKey完整多重集合相等；原正常／WRONG3271139存庫欄值也通過，容器已移除。沒有正式DB存取。52合成容器xUnit未重跑。
+- generator原樣擷取整個逐校迴圈，先AddTeacherRow改Role再品質檢查。只執行該迴圈，不執行原allocator、GetPeriod SQL、bulk、外層catch或UI。LegacyQuality.Adapter建立舊物件、將生成鍵映回來源；針對真正相同TeacherId的舊拒絕補回獨立教師，其他舊拒絕仍失敗。
+- QualityComparison只提供已選定正常物件的來源欄位，不能把這份品質oracle拿來反證來源資格。tests/Shared/QualityComparison.cs由UnitTests與ProjectionReplay連結，不進產品。六碼及35字期望獨立計算，原語意錯誤與核定差異分別計數。現可關閉「181 issue只有報告對DB」的缺口，不能要求下輪再重做。
+- test-import-projection.py對含Quality的新oracle額外核對存庫錯誤；舊I13 oracle相容但original_quality=null。後續連續驗收應使用新oracle目錄；I14歷史證據本來未包含這段，不能回寫其hash。
+- 尚未完成64個CaseId／6項QA發現的總映射。下一輪先辨別已覆蓋、部分、缺證據；補真正缺少的反例，不依綠燈總數結案。完整DOCX與渲染仍未驗收；授權／字型問題此前已問，保留I10舊GemBox可存301段探測與I14的49份DOCX未內嵌字型查核，不反覆索取同資料。

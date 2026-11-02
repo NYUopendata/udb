@@ -4,6 +4,7 @@ using System.Text.Json;
 using IPWeb.Ulist.Application;
 using IPWeb.Ulist.Infrastructure;
 using IPWeb.Ulist.LegacyOracle;
+using IPWeb.Ulist.TestSupport;
 
 // Test-only acceptance harness. No connection arguments, no database IO, no source values on stdout.
 if (OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("PrivateUnixAcceptanceRequired");
@@ -65,17 +66,28 @@ foreach (var candidate in plan.Candidates.Where(c=>c.Table!="SBR_IMPORT_ERROR"))
     }
 }
 expectedWriter.Flush();mismatchWriter.Flush();
-var summary = new { Status=mismatchCount==0&&oracleErrors==0 ? "Passed" : "Failed",DatabaseAccessed=false,
+var quality=QualityComparison.Compare(package,plan,references,campuses);
+var qualityExpectedPath=Path.Combine(output,"expected-quality-issues.jsonl");
+var qualityMismatchPath=Path.Combine(output,"quality-mismatches.json");
+File.WriteAllLines(qualityExpectedPath,quality.ExpectedIssues.Select(i=>JsonSerializer.Serialize(i)));
+File.WriteAllText(qualityMismatchPath,JsonSerializer.Serialize(quality.Mismatches,new JsonSerializerOptions{WriteIndented=true}));
+File.SetUnixFileMode(qualityExpectedPath,UnixFileMode.UserRead|UnixFileMode.UserWrite);
+File.SetUnixFileMode(qualityMismatchPath,UnixFileMode.UserRead|UnixFileMode.UserWrite);
+var summary = new { Status=mismatchCount==0&&oracleErrors==0&&quality.Mismatches.Count==0 ? "Passed" : "Failed",DatabaseAccessed=false,
     Scope=scope,package.ContentFingerprint,SourceRows=package.Origins.Count,CheckedRows=checkedRows,CheckedBusinessCells=checkedCells,Tables=counts,
     MismatchCount=mismatchCount,OracleErrors=oracleErrors,CompatibilityDifferences=differences,
     ExcludedIssueRows=plan.Candidates.Count(c=>c.Table=="SBR_IMPORT_ERROR"),
+    Quality=new { quality.NormalObjects,quality.OriginalIssueCount,quality.ExpectedIssueCount,quality.ActualIssueCount,
+        quality.IndependentTeacherDuplicates,quality.ApprovedDifferences,MismatchCount=quality.Mismatches.Count,
+        NormalMembershipSuppliedByCandidatePlan=true,OriginalLoopExecuted=true,OriginalDatabaseOrUiExecuted=false,
+        ExpectedIssuesSha256=Hash(qualityExpectedPath),MismatchFileSha256=Hash(qualityMismatchPath) },
     GeneratedAndRelationalKeysCompared=false,RowEligibilityCompared=false,
     ManualCampusValueAndActingNameApplied=true,ExpectedBusinessRowsSha256=Hash(expectedPath),
     ReferenceSha256=Hash(args[1]),CampusSha256=Hash(args[2]),MismatchFileSha256=Hash(mismatchPath) };
 var summaryPath=Path.Combine(output,"verification.json");
 File.WriteAllText(summaryPath,JsonSerializer.Serialize(summary,new JsonSerializerOptions{WriteIndented=true}));
 File.SetUnixFileMode(summaryPath,UnixFileMode.UserRead|UnixFileMode.UserWrite);
-Console.WriteLine(JsonSerializer.Serialize(new{summary.Status,summary.CheckedRows,summary.CheckedBusinessCells,summary.MismatchCount,summary.OracleErrors}));
+Console.WriteLine(JsonSerializer.Serialize(new{summary.Status,summary.CheckedRows,summary.CheckedBusinessCells,summary.MismatchCount,summary.OracleErrors,summary.Quality}));
 return summary.Status=="Passed" ? 0 : 1;
 static string? Value(object? value)=>value is null ? null : Convert.ToString(value,CultureInfo.InvariantCulture);
 static string Hash(string path)=>Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));

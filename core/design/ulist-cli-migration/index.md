@@ -47,6 +47,7 @@
 | [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
 | [commit-network-acceptance.md](commit-network-acceptance.md) | 三個寫入store在COMMIT真實TCP斷線下的恢復與未知狀態驗收 |
 | [import-field-equivalence.md](import-field-equivalence.md) | 原Reader／AppService／DataTable欄位對照與全量容器逐值驗收 |
+| [import-quality-equivalence.md](import-quality-equivalence.md) | 原Form逐校品質迴圈、核定格式差異與181筆錯誤的獨立容器核對 |
 | [command-sequence-acceptance.md](command-sequence-acceptance.md) | 原始檔重新清洗、同容器三個寫入命令、書冊內容及跨命令重送驗收 |
 | [import-commit.md](import-commit.md) | 匯入交易、五表ledger、重送／替換及結果恢復 |
 | [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
@@ -94,7 +95,9 @@
 
 P1～P7規劃完成。I1～I13完成三個寫入命令、書冊查詢／內容、提交斷線恢復、獨立建置與正常／WRONG欄位原碼對照。I14重新清洗13份原始檔，在同一新容器依序匯入、比較專長、產製教師資料及查核149校BookModel；最後三命令重送，原匯入資料、五表ledger及報告保持不變，容器已移除。20項Python測試為I14實跑；314項一般測試與52項容器xUnit分別沿用I13及I11證據，未冒稱本輪重測。
 
-完整DOCX與逐頁渲染、完整原Form品質判斷對照及最終QA仍未完成。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新見[handoff.md](handoff.md)、[連續驗收](command-sequence-acceptance.md)及[I14證據](evidence/implementation-command-sequence.json)。
+I15新增原Form品質迴圈對照：正常集合106,954物件，原碼69筆問題＋核定差異112筆＝181筆，候選及新容器逐項一致；319項一般測試、build／publish通過。此證據的輸入集合來自候選選入結果，不反過來證明全部來源資格。
+
+完整DOCX與逐頁渲染、64案例及6項發現的最終QA仍未完成。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新見[handoff.md](handoff.md)、[品質原碼對照](import-quality-equivalence.md)及[I15證據](evidence/implementation-import-quality.json)。
 
 ## 重現本輪文件檢查
 
