@@ -62,7 +62,7 @@ flowchart TD
 - **Constraints**：不得只在既有資訊公開Program.cs加四個子命令；不得依賴開發者絕對路徑。
 - **Boundaries**：`src/ulist-cli/`、獨立CI／建置入口；Kernal來源唯讀，套件版本固定。
 - **Iteration Policy**：先建最小ports及共用primitive（見primitive-design），以R17–R19驗證參考型別、不可變、共用格式與不去重；不為空抽象建多餘adapter。
-- **Blocked Stop Condition**：Seed／GemBox版本或依賴供應無法重現時，停止該adapter交付並記錄替代方案需求。
+- **Blocked Stop Condition**：Seed／OpenXML版本或依賴供應無法重現時，停止該adapter交付並記錄替代方案需求。
 - **Current progress／commit**：PLANNED；提交「建立獨立一覽表CLI建置與介面」。
 
 ## WI02：兩來源Python標準化
@@ -129,10 +129,10 @@ flowchart TD
 
 - **Outcome**：明確scope經BookModel產出10校一檔DOCX及manifest，可在預定執行環境正確渲染。
 - **Verification Surface**：B01–B09；原始資料→DB→BookModel→OOXML→渲染頁面；歷史DOCX只在等scope下比較。
-- **Constraints**：只讀DB，無Windows對話框；授權不得hardcode；缺字／截頁不是可接受成功。
-- **Boundaries**：BookAssemblyService、GemBox adapter、字型／版型部署資產、外部輸出目錄；不改網站。
+- **Constraints**：只讀DB，無Windows對話框；產檔不代換字型，明示未驗證渲染；缺字／截頁不得通過完整驗收。
+- **Boundaries**：BookAssemblyService、OpenXML adapter、字型／版型部署資產、外部輸出目錄；不改網站。
 - **Iteration Policy**：先BookModel內容測試，再小fixture版面，最後完整scope；版面baseline變更要附原因及前後對照。
-- **Blocked Stop Condition**：出版View／校序定義缺失、字型／license不可用、跨平台renderer不支援既定版型。
+- **Blocked Stop Condition**：原出版SQL／校序定義缺失則停止相關查詢；實際字型不可用或跨平台renderer不支援版型則停止視覺驗收，不用替代字型結案。
 - **Current progress／commit**：PLANNED；提交「新增一覽表書冊產製命令」。
 
 ## WI09：整合驗收與獨立發佈產物

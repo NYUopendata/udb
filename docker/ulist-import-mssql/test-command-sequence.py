@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Run full import, expertise, material and BookModel acceptance in ONE fresh loopback container.
+"""Run four real CLI commands through verified DOCX content in ONE fresh loopback container.
 
-BookModel verification is explicitly not full creat-book/DOCX acceptance.
+Visual page/font acceptance remains separate and is not claimed by OOXML checks.
 """
 import argparse
 import hashlib
@@ -116,11 +116,11 @@ def sequence(args):
         assert freeze_import(port,reader_password,manifest['batch_id'])==initial,'CrossCommandReplayChangedImport'
         expected_sequence=100000000+sum(json.loads((results/'import-result.json').read_text())['CandidateTables'].values())+compared['qc_rows']+projected['query_rows']
         assert before['sequence']==expected_sequence
-        return dict(status='VerifiedThroughBookModel',same_container=True,full_four_command_acceptance=False,document_rendered=False,
+        return dict(status='VerifiedThroughDocxContent',same_container=True,four_cli_commands_executed=True,full_four_command_acceptance=False,document_rendered=False,
                     source_batch=manifest['batch_id'],scope={key:manifest[key] for key in ('year','semester','section')},
                     import_fields=field_result,expertise=compared,material=projected,book_model=assembled,shared_reference_counts=common,
                     import_rows_and_ledgers_unchanged_after_each_stage=True,import_state_hashes=initial,cross_command_replays=replayed,
-                    cross_command_replay_reports_unchanged=True,final_database_state=before,full_docx_and_render_pending=True)
+                    cross_command_replay_reports_unchanged=True,final_database_state=before,full_docx_pending=False,docx_content_verified=True,visual_acceptance_pending=True)
     parent.run(args.package,args.references,args.campuses,args.output,args.skip_campus_schools,after_import)
 
 

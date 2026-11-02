@@ -48,9 +48,9 @@ public sealed class SqlBookQueryService(string connectionString) : IBookQuerySer
             foreach(var table in TableNames)
             {
                 if(!await reader.NextResultAsync(cancellationToken))throw new InvalidOperationException("IncompleteBookSnapshot");
-                tables.Add(table,await Rows(reader,cancellationToken));
+                tables.Add(table,BookSnapshotTableOrder.Apply(table,await Rows(reader,cancellationToken)));
             }
-            var rules=ExpertisePlanner.Hash(Sql);
+            var rules=ExpertisePlanner.Hash(new {Sql,SnapshotOrder=BookSnapshotTableOrder.Version});
             var hash=ExpertisePlanner.Hash(new {request,ImportFingerprint=fingerprint,Collation=collation,Providers=providers,SourceSchools=schools,Tables=tables,QueryRulesHash=rules});
             snapshot=new(request,fingerprint,collation,providers,schools,tables,hash,rules);
         }

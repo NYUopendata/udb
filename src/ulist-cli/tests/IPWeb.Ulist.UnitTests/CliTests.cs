@@ -32,7 +32,7 @@ public sealed class CliTests
         Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
     }
     [Fact]
-    public void BookMissingArgumentsIsRejectedWithoutDatabaseOrLicenseAccess()
+    public void BookMissingArgumentsIsRejectedWithoutDatabaseAccess()
     {
         using var output=new StringWriter();
         Assert.Equal(3,CliHost.Run(["creat-book"],output,TextWriter.Null));
@@ -41,7 +41,7 @@ public sealed class CliTests
         Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
     }
     [Fact]
-    public void BookMissingExternalLicenseIsExplicitAndNeverConnectsOrPublishes()
+    public void ObsoleteLicenseOptionIsRejectedBeforeConnectingOrPublishing()
     {
         var connectionName="ULIST_BOOK_TEST_CONNECTION_"+Guid.NewGuid().ToString("N");
         var licenseName="ULIST_BOOK_TEST_LICENSE_"+Guid.NewGuid().ToString("N");
@@ -52,7 +52,7 @@ public sealed class CliTests
             using var output=new StringWriter();
             Assert.Equal(3,CliHost.Run(["creat-book","--year","114","--section","third","--source","all","--batch","fixture",
                 "--connection-env",connectionName,"--license-env",licenseName,"--output-dir",destination],output,TextWriter.Null));
-            Assert.Contains("BookLicenseMissing",output.ToString());Assert.DoesNotContain("do-not-echo",output.ToString());Assert.False(Directory.Exists(destination));
+            Assert.Contains("BookRejected",output.ToString());Assert.DoesNotContain("do-not-echo",output.ToString());Assert.False(Directory.Exists(destination));
         }
         finally{Environment.SetEnvironmentVariable(connectionName,null);}
     }

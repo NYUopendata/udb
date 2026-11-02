@@ -1,21 +1,21 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `842155ea8` 加 I23 測試補強；產品業務程式未變更。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
-「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I23沒有正式庫存取，所有資料庫測試均在全新loopback容器。
+「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I25沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 ## 執行與證據邊界
 
-- T0：Python真實openpyxl／profiles與合成XLSX；I19重跑27項通過，另由合成高教BIFF產生器固定非空欄位；I23未修改或重跑Python。高教BIFF與兩來源完整原始資料另由I14逐格回放支持，不能由合成XLSX代替。
-- T1／T2：.NET 10、xUnit＋NSubstitute；I21有344項通過，Release build／publish零警告零錯誤；I23未改一般測試或產品，沿用此證據。領域規則、候選及報告使用實際程式；只在協調測試替換查詢／store ports。
-- T3：I23全新SQL Server容器77項通過，包含既有跨範圍／目標／進程故障及本批6項書冊依賴反例，26表415欄metadata與DDL回讀一致，容器移除已確認。包含真實SqlBulkCopy、配號、交易與TCP故障；不是正式DB功能驗收。
-- T4：I14原始13檔→標準→同容器三個寫入命令→BookModel；I15原Form正常物件品質與存庫核對。I16重算兩批30份私有產物hash全部一致，沒有把歷史全量回放宣稱為本輪重跑。
-- T5：只有小型合成DOCX結構與完整BookModel；完整149校DOCX、實際字型渲染與逐頁視覺驗收未完成。
-- T6：I12兩套CLI隔離建置證據9份私有產物hash仍一致；I23的容器runner重新publish新CLI並建置整合測試。舊CLI未在本輪重跑。
+- T0：Python最新一般測試為I19的27項；I25未修改或重跑轉換器，重用I14由13份原始檔重新清洗並獨立逐格核對的完整標準套件，驗證輸入hash未變。
+- T1／T2：.NET10、xUnit＋NSubstitute；I25最新348項通過，Release build／publish零警告零錯誤。包含11校／2檔舊元件合成XML基準、長名稱／同名學院／十一標號與跨校交錯快照回歸。一般協調測試才替換ports。
+- T3：I25最新全新SQL Server容器77項通過，26表415欄metadata與DDL回讀一致，容器移除已確認。六項書冊拒絕案例改為目前實際契約，不再需要測試字型或免費key；真實交易、TCP故障及範圍保留案例皆重跑。
+- T4：I25重用I14標準套件，在同一新容器真正執行四個CLI命令。200,782正常／WRONG記錄、3,271,139存庫值與原碼期望一致；181品質錯誤對原Form及核定差異，正常輸入集合仍由候選提供。三個寫入命令跨階段重送及全部匯入目標／五ledger保持。不是本輪重新執行Python清洗。
+- T5：I25真正creat-book產15份／149校DOCX，714表／48,076格／466,300個非CR／LF／TAB文字字元、欄序、對齊及分節設定核對。第2檔真實EIO後清理、相同命令重試、既有結果拒絕不變皆通過。實際PMingLiU與逐頁視覺驗收仍未完成。
+- T6：I25新CLI獨立建置／publish及容器runner fresh publish通過；舊資訊公開CLI未改且未重跑，I12的隔離建置證據保留。
 
-重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20執行見[進程摘要](evidence/implementation-qa-cli-process.json)，I21執行見[目標與排序摘要](evidence/implementation-qa-target-order.json)，I22執行見[跨範圍保留摘要](evidence/implementation-qa-scope-preservation.json)，I23最新執行見[書冊依賴摘要](evidence/implementation-qa-book-dependencies.json)。
+重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20執行見[進程摘要](evidence/implementation-qa-cli-process.json)，I21執行見[目標與排序摘要](evidence/implementation-qa-target-order.json)，I22執行見[跨範圍保留摘要](evidence/implementation-qa-scope-preservation.json)，I23執行見[書冊依賴摘要](evidence/implementation-qa-book-dependencies.json)。
 
-I24另完成[完整舊元件私人探測](book-renderer-compatibility.md)：15份／149校DOCX內容與模型相符，但未執行目前產品renderer或實際渲染，因此不改動下列58／5／1判定。
+I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I25已改用產品OpenXML adapter並執行實際CLI。[I25最新證據](evidence/implementation-book-docx.json)包含兩次失敗、快照根因、有效RED→GREEN與最終全量通過。64案例目前62已證／1部分／1未證。
 
 ## 64個案例
 
@@ -104,14 +104,14 @@ I24另完成[完整舊元件私人探測](book-renderer-compatibility.md)：15�
 | ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
 |---|---|---|
 | B01 | 已證 | [BookAssemblyTests][book-assembly]0／1／10／11校→0／1／1／2檔；非連續ROWID命名1-19及21-21，來源均有Selected結果。 |
-| B02 | 部分 | I14完整BookModel149校與原SQL／模型一致；[顯示測試][book-display]校區電話／傳真格式。多校區／沿革的完整DOCX欄位尚未實際產生驗證。 |
-| B03 | 部分 | [SQL][book-db]代理主管與原章節、其他學術單位不跨章去重；I14模型逐值對照。完整DOCX跨學校、跨頁章節不漏列尚未證明。 |
-| B04 | 部分 | [SQL][book-db]停招、不分院按真實CollegeKey順序；I14全量模型相等。中文同序值與長名稱在實際文件的排序／顯示尚未獨立固定。 |
-| B05 | 已證 | I19[書冊SQL][book-db]容器同時保留114 first／second／third、113 third及114 third舊批，逐一指定4個選定批次，只列該校及其校區／學院，各查詢實際資料鍵均屬指定校。舊批回ImportBatchNotSelected、錯年度回ImportBatchNotFoundForScope，5校資料均保留。原行政字典LEFT JOIN空列各欄為空、不列主管，原後備查詢的實際主管仍只列1筆。此案驗BookModel及SQL，完整DOCX另列B07。 |
-| B06 | 已證 | I23[真正書冊CLI][book-cli-dependencies]移除UNIVERSITY_TYPE或BUILD_TYPE兩種必要選校字典，依原INNER JOIN回EmptyScope／exit3且SourceSchools=1；缺校區表回SQL208、缺組織SEQ欄回SQL207，均BookDatabaseFailed／exit4。缺license／font回明確錯誤／exit3。六案所有dbo資料、配號及ledger保持，無DOCX、成品／暫存目錄。反例採明示DejaVu Sans測試版型與免費測試key，只走Render之前路徑，不宣稱PMingLiU或完整授權已可用；原View已參數化，不要求固定View。 |
-| B07 | 未證 | [小型DOCX][book-document]只驗A4、repeat header、cantSplit及page break等OOXML。長名稱／多頁／真實字型渲染與逐頁無截字尚未執行，XML屬性不能替代視覺驗收。 |
-| B08 | 部分 | [BookArtifactWriter測試][book-document]第2檔故障後無成品目錄與暫存殘留；使用合成renderer。尚未串接實際DOCX renderer故障後重試及DB前後不變的完整命令。 |
-| B09 | 部分 | [顯示][book-display]電話、代理標題原替換順序；[小型DOCX][book-document]字型名稱／灰底／章節。未完成舊版與新版逐頁比較、頁尾孤章、標號與聯絡欄版面驗收。 |
+| B02 | 已證 | I25[完整命令][book-runner]以原SQL逐值核對149校BookModel，再讀15份實際DOCX核對全部文字及714表48,076格；469沿革、223校區與電話／傳真特殊顯示均在鏈路內。[合成原版型][book-document]另含多校區、空欄及換行。字型呈現另屬B07。 |
+| B03 | 已證 | [SQL][book-db]代理主管及其他單位保留原規則、不跨章去重；I25完整DOCX逐校、逐章及表格內容與原SQL核對過的模型一致。[11校舊版XML][book-document]固定章節分節、學校頁面分隔與第二檔，不將分隔屬性當逐頁無截字證據。 |
+| B04 | 已證 | [SQL][book-db]停招、多學制、不分院依原CollegeKey順序；I25完整模型與DOCX逐欄及順序核對。[合成原版型][book-document]同名學院仍按輸入順序保留，長校院系名稱與中文標號至十一均與舊元件XML相等。長名稱的實際排版屬B07。 |
+| B05 | 已證 | I19[書冊SQL][book-db]容器同時保留114 first／second／third、113 third及114 third舊批，逐一指定4個選定批次，只列該校及其校區／學院，各查詢實際資料鍵均屬指定校。舊批回ImportBatchNotSelected、錯年度回ImportBatchNotFoundForScope，5校資料均保留。原行政字典LEFT JOIN空列各欄為空、不列主管，原後備查詢的實際主管仍只列1筆。此案驗BookModel及SQL；I25的完整DOCX內容見B02／B03，實際版面另列B07。 |
+| B06 | 已證 | I25重跑[真正書冊CLI][book-cli-dependencies]六案：缺UNIVERSITY_TYPE／BUILD_TYPE依原INNER JOIN回EmptyScope／exit3，缺表／欄位回BookDatabaseFailed／exit4與SQL208／207；無效版型及已移除license-env參數回exit3。所有dbo資料列、配號／ledger與輸出不變。I23的字型／授權前置條件已隨OpenXML替換移除，不再將它們當DOCX產檔要求。 |
+| B07 | 未證 | [完整及合成DOCX][book-document]與I25內容驗證已固定A4、字型宣告、repeat header、cantSplit及分節；但實際PMingLiU、長名稱／多頁表格與逐頁無截字仍未驗收，XML屬性不能替代視覺證據。 |
+| B08 | 已證 | I25[完整命令][book-runner]以測試用[原生攔截器][book-fault]僅對第2份DOCX注入EIO，記錄第1份已存在；真正CLI回exit4／BookFailed／false，成品與暫存全清除。移除攔截器後原命令回exit0，完整15份內容及manifest hash通過。已存在目錄回exit3且全部產物hash不變；子程序只持有容器唯讀帳號，表筆數／配號及跨階段全部匯入列／ledger保持。[小型案例][book-document]另以真正renderer故障後重試兩檔。 |
+| B09 | 部分 | [顯示][book-display]及[舊元件合成XML][book-document]固定電話、代理替換、標號、灰底與原版型；I25完整DOCX內容已核對。仍缺實際PMingLiU及舊／新逐頁比較、頁尾孤章與聯絡欄版面驗收。 |
 
 ## 六項準備度發現的目前處置
 
@@ -121,20 +121,20 @@ I24另完成[完整舊元件私人探測](book-renderer-compatibility.md)：15�
 | QA-02 | 此項設計缺口已解除 | 固定兩來源profile、manifest／provenance、SourceRowId與非循環fingerprint；Python→.NET實際消費、重封裝／重排／改值／重複列／空表／not_supplied皆有證據。I17另補N09完整文字鏈路，未更改資料身份規則。 |
 | QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06工具目標與缺表回滾由I21補足，不把模型庫等同正式實寫。 |
 | QA-04 | 列明契約缺口已解除 | 狀態／提交／issue／exit對照與恢復介面已固定。I20實際import進程補足有issue重送、查證連線仍失敗時null、報告補齊再重送及基準不可用仍恢復；全部表／配號及報告不重寫。I18 M05已有不同operation競爭同一舊selection；三store TCP原證據仍保留界限。此結論不代表其他書冊或scope案例完成。 |
-| QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；有效授權／PMingLiU及完整渲染仍未解除。 |
-| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06。表中「部分／未證」不得視為測試已完成。 |
+| QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；I25已解除新版商業授權相依並驗完整DOCX內容；PMingLiU實際渲染仍待驗收。 |
+| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
 
 ## I17更正與剩餘工作
 
 I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
 
-目前58項已證、5項部分、1項未證。剩餘案例為B02／B03／B04／B07／B08／B09。
+目前62項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
 
 ## 下一輪順序與停止條件
 
-D07跨範圍保留與B06依賴拒絕已補足；接續實際文件產出與渲染驗收，並評估原有GemBox資源的相容路徑；每次只固定該情境的獨立期望，不由產品輸出改寫golden。案例失敗先辨識fixture錯誤、測試未達目標分支、實作偏差，保留失敗紀錄再修正。
+四命令已實際執行至DOCX內容核對。後續使用實際PMingLiU及預定文字處理器，比較舊／新版完整頁面與長內容邊界；不得由新版輸出反推golden。案例失敗保留原輸入、產物及分類原因，再修正重跑。
 
-書冊資源問題只阻止依賴有效授權／字型的完整文件及渲染；不停止獨立QA。若可用資源仍缺，維持B07未證，不使用替代字型或免費模式切碎文件冒充完成。元培僅略過4筆校區公函補值，其他資料照常；馬偕未核定跳過。任何正式庫寫入都不在允許範圍。
+字型問題只阻止B07／B09視覺驗收，不影響已驗DOCX內容；新版GemBox授權問題已取消，不再要求使用者提供。先前字型問題已問未答，不重複詢問，也不用替代字型或免費切碎文件冒充完成。元培僅略過4筆校區公函補值，其他資料照常；馬偕未核定跳過。正式庫禁止寫入，所有DB驗收限容器。
 
 [py]: ../../../tools/ulist-normalize/tests/test_normalize.py
 [relations]: ../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportSourceRelationTests.cs
@@ -182,3 +182,6 @@ D07跨範圍保留與B06依賴拒絕已補足；接續實際文件產出與渲�
 [material-order]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialOrderingDatabaseTests.cs
 
 [book-cli-dependencies]: ../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs
+
+[book-runner]: ../../../docker/ulist-import-mssql/test-book-query.py
+[book-fault]: ../../../docker/ulist-import-mssql/book_write_fault.c

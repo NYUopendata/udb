@@ -1,13 +1,13 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book查詢與內容已驗收，完整DOCX與渲染尚未完成。
+狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book已實際產出完整DOCX並核對內容，實際字型與逐頁渲染尚未驗收。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
 
 **先達成邏輯與功能等價；規則以程式碼為主，文件僅參考，已明確指定的調整另列例外。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
-**目前QA（I24；案例判定沿用I23）：64個案例已逐項對照，58項已證、5項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
+**目前QA（I25）：64個案例已逐項對照，62項已證、1項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
 
 ## 使用者已指定的範圍
 
@@ -37,7 +37,7 @@
 | [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
 | [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |
 | [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
-| [qa-case-evidence.md](qa-case-evidence.md) | 64案例實際斷言、執行證據、6項尚未完整證明的情境及六項QA處置 |
+| [qa-case-evidence.md](qa-case-evidence.md) | 64案例實際斷言、執行證據、2項尚未完整證明的情境及六項QA處置 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
@@ -49,13 +49,13 @@
 | [commit-network-acceptance.md](commit-network-acceptance.md) | 三個寫入store在COMMIT真實TCP斷線下的恢復與未知狀態驗收 |
 | [import-field-equivalence.md](import-field-equivalence.md) | 原Reader／AppService／DataTable欄位對照與全量容器逐值驗收 |
 | [import-quality-equivalence.md](import-quality-equivalence.md) | 原Form逐校品質迴圈、核定格式差異與181筆錯誤的獨立容器核對 |
-| [command-sequence-acceptance.md](command-sequence-acceptance.md) | 原始檔重新清洗、同容器三個寫入命令、書冊內容及跨命令重送驗收 |
+| [command-sequence-acceptance.md](command-sequence-acceptance.md) | 原始清洗套件、同容器四命令至完整DOCX內容、故障重試及跨命令重送驗收 |
 | [import-commit.md](import-commit.md) | 匯入交易、五表ledger、重送／替換及結果恢復 |
 | [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
 | [teacher-material.md](teacher-material.md) | 教師查詢三路資格、產製交易、21欄原SQL對照與恢復 |
 | [reference-unicode-correction.md](reference-unicode-correction.md) | Big5參照匯出修正與歷史容器fixture限制 |
-| [書冊元件相容性](book-renderer-compatibility.md) | 舊授權完整存檔、API差異與OpenXML後續實作邊界 |
-| [book.md](book.md) | 書冊原SQL／內容等價、DOCX介面及授權／字型待驗收範圍 |
+| [書冊元件相容性](book-renderer-compatibility.md) | 舊元件私人研究及OpenXML替換依據 |
+| [book.md](book.md) | 書冊原SQL／完整DOCX等價、快照修正與字型／版面待驗收範圍 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |
 | [execution-plan.md](execution-plan.md) | WI00～WI09，每批七要素與提交邊界 |
@@ -91,7 +91,7 @@
 
 ## 6. Blocked Stop Condition
 
-來源無法辨識、同欄映射多重命中、關聯身份有歧義、實體 schema／View 定義缺失、必要字典或字型／授權不具備、資料庫不是隔離測試目標，均停止受影響階段並列出缺少的證據。其餘獨立工作可繼續；不將「文件完成」標成「功能驗收完成」。
+來源無法辨識、同欄映射多重命中、關聯身份有歧義、實體 schema／View 定義缺失、必要字典或實際字型／渲染工具不具備、資料庫不是隔離測試目標，均停止受影響階段並列出缺少的證據。其餘獨立工作可繼續；不將「文件完成」標成「功能驗收完成」。
 
 ## 7. Current progress
 
@@ -103,7 +103,7 @@ I16補7項Python情境、三路各13位主管，以及確實命中報告生成�
 
 I17補足特殊文字完整鏈路、母子表順序、角色、年限與鍵碰撞回滾；334項一般及54項容器測試通過。更正I16對報告執行順序的誤判：原報告故障測例已可觸發，新增斷言為補強。詳[I17證據](evidence/implementation-qa-boundaries.json)。
 
-完整DOCX與逐頁渲染、17項未完整證明的案例仍須繼續，不以本輪測試通過宣稱完成。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新交接見[handoff.md](handoff.md)。
+I25已以同容器四個CLI命令產15份／149校DOCX，714表／48,076格內容核對及第2檔真故障後重試通過。348一般與77新容器測試通過。快照跨校交錯誤判已修正，保留校內原順序。僅剩B07／B09實際字型與逐頁視覺驗收；詳[I25證據](evidence/implementation-book-docx.json)，不以內容核對代替完整渲染。元培4筆校區只略過公函補值，其他資料照常處理；正式庫本輪未存取。最新交接見[handoff.md](handoff.md)。
 
 ## 重現本輪文件檢查
 

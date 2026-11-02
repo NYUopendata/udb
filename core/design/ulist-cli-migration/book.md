@@ -1,6 +1,6 @@
 # 一覽表書冊查詢與產製
 
-I10已接通`creat-book`、一次批次查詢、BookModel及GemBox DOCX adapter；149校的查詢與內容驗收通過。**完整DOCX產製與實際渲染尚未驗收**，目前不能將WI08標為完成。
+I25已將DOCX adapter改為DocumentFormat.OpenXml 3.5.1，保留BookModel、原選校／排序／分檔與指定字型；不依賴GemBox商業授權。**實際字型與逐頁版面驗收仍未完成**，不能將WI08標為完成。下列歷史GemBox調查保留來源與限制，當前介面以本節為準。
 
 ## 使用方式
 
@@ -8,15 +8,14 @@ I10已接通`creat-book`、一次批次查詢、BookModel及GemBox DOCX adapter�
 ulist creat-book --year 114 --semester 1 --section first --source all \
   --batch <import-batch-id> --connection-env ULIST_TEST_CONNECTION \
   --layout src/ulist-cli/config/book-layout-v1.json \
-  --universities-per-file 10 --license-env ULIST_GEMBOX_LICENSE \
-  --font-dir /private/book-fonts --output-dir /private/new-books
+  --universities-per-file 10 --output-dir /private/new-books
 ```
 
-授權由環境變數提供；指令只接收變數名稱，不輸出值。預設版型指定PMingLiU（新細明體），不偷偷替換字型。可選`--snapshot <ContentHash>`鎖定已檢閱內容。成功產物為每10校一份DOCX、manifest.json、snapshot.json與book-model.json；含來源資料，須置於私人目錄。
+預設版型在DOCX中指定PMingLiU（新細明體），不要求產檔主機載入字型，也不自行代換字型。可選`--snapshot <ContentHash>`鎖定內容。產物為每10校一份DOCX、manifest.json、snapshot.json與book-model.json；含來源資料，須置於私人目錄。
 
-目前產品鎖定GemBox.Document `2026.10.123`，支援本專案.NET 10使用的netstandard2.0組件。舊`25.3.30.1365`只有net30資產，直接restore會產NU1701；產品沒有壓掉此警告或偷偷使用舊組件。四處舊程式是同一把授權，實測無法用於目前套件；已向使用者詢問新版授權設定位置與字型位置，不能把缺資源當作已驗收。
+`--license-env`及`--font-dir`是先前GemBox實作引入的參數，I25已移除；傳入時回BookRejected，避免讓操作者誤以為參數仍有效。manifest升為ulist.book-result.v2，記錄DocumentFormat.OpenXml版本、版型／模型／檔案hash及FontRenderingVerified=false。Created只代表成套檔案已發布，完整驗收仍需實際字型與逐頁檢查。
 
-另有私有研究探測：舊組件加System.IO.Packaging後，可用原授權在.NET 10存出301段合成DOCX。這只是測試環境的特定API相容性證據，不代表已批准舊組件作產品依賴；可作下一步舊版OOXML對照或版型遷移的參考。沒有將授權碼放進新程式、報告或Git。
+舊授權只用於私人／合成基準生成；產品沒有降用net30套件或抑制NU1701。I24完整相容性調查與I25合成基準來源見[相容性調查](book-renderer-compatibility.md)。OpenXML版型資產來自無個資的合成文件；實際文字、表格及分節由BookModel建立，不從真實書冊複製原文到程式或Git。
 
 ## 查詢及內容邊界
 
@@ -35,6 +34,8 @@ ulist creat-book --year 114 --semester 1 --section first --source all \
 
 BookAssemblyService只使用查詢快照，按照上述選校及學院結果組裝內容。批次預取的院系主管可能包含不會出現在書冊的學院；組裝時才依原GetCollege呼叫範圍選取。驗收必須按原呼叫範圍比較，並獨立核對完整BookModel，不能把未使用的預取列誤算為書冊多列。
 
+I25全量重讀發現：主管SQL在相同排序鍵下，可將不同學校的列以不同交錯順序回傳；各校內資料與順序完全相同，原快照卻因此回BookSnapshotChanged。[BookSnapshotTableOrder.Apply](../../../src/ulist-cli/src/IPWeb.Ulist.Application/BookSnapshotTableOrder.cs)現在將六組子清單按學校鍵穩定分組，保留各校內SQL順序及重複次數；Universities出版順序完全保留。這只固定組裝時原本會忽略的跨校交錯，不新增校內排序或去重。規則版本school-groups.v1納入QueryRulesHash，避免把舊快照當成新版身份。仍只讀一次SQL批次。
+
 ## 具名顯示規則
 
 - `BookContactDisplay.Apply`保留空值／含NULL／「-」／含「無」轉「無」、一碼前段補0、忽略空連字號段，以及傳真「轉」換行分支。此規則也套分機，一碼分機依舊碼補0。
@@ -45,9 +46,9 @@ BookAssemblyService只使用查詢快照，按照上述選校及學院結果組�
 
 Documents專案與SQL infrastructure分開，只接受BookFilePlan。沿用A4、PMingLiU、14／12／10pt、指定行距、217灰底表頭、表頭重複、表格列不跨頁、學校章節及頁面分隔。表格內容已由BookModel決定，adapter不重新判斷資格或改值。
 
-缺授權、字型或字型無法顯示的字元明報失敗。全部DOCX及sidecar先寫入同一私人暫存目錄，再原子發布新目錄；第2檔失敗時不留下半套成功輸出，不覆寫既有結果。命令不寫DB，Committed固定false；0為完成，2為有選校診斷，3為資源／參數／EmptyScope，4為技術錯誤，6為快照不符。
+DOCX產檔只宣告版型字型，不等於驗證每個字元實際可顯示。全部DOCX及sidecar先寫入同一私人暫存目錄，再原子發布新目錄；第2檔失敗時不留下半套成功輸出，不覆寫既有結果。命令不寫DB，Committed固定false；0為完成，2為有選校診斷，3為參數／既有輸出／EmptyScope，4為技術錯誤，6為快照不符。
 
-字型與跨平台條件參考GemBox官方的[字型設定](https://www.gemboxsoftware.com/document/examples/c-sharp-vb-net-word-fonts/103)及[支援平台](https://www.gemboxsoftware.com/document/docs/supported-platforms.html)。小型免費模式DOCX的OOXML檢查，不等於付費完整書冊或實際字型渲染驗收。
+以實際部署的文字處理器及PMingLiU資源作逐頁視覺驗收；OOXML的字型名稱、表頭重複或行不跨頁屬性不能代替無缺字／截字的實際證據。
 
 ## I10證據與未完成項目
 
@@ -72,3 +73,7 @@ Documents專案與SQL infrastructure分開，只接受BookFilePlan。沿用A4、
 [調查](book-renderer-compatibility.md)已用舊有效授權、原樣擷取的文件建立邏輯及I14完整BookModel，實際產出15份／149校DOCX，714表／48,076格及文字順序比較通過。它是私人探測，排除了新版FontFile檢查，不能當目前CLI或字型渲染驗收。舊版直接套用目前adapter仍有CS0246與NU1701，產品沒有降版或抑制警告。
 
 下一步可用既有OpenXML套件保留同版型，消除新增商業授權相依；必須同步核對內容、資源／CLI契約及錯誤恢復。PMingLiU宣告與真正渲染應分開，不將字型名稱存在於XML當成可視輸出已驗證。
+
+## I25最新執行證據
+
+[I25摘要](evidence/implementation-book-docx.json)與[案例對照](qa-case-evidence.md)記錄348項一般／77項新容器測試、15份／149校真正CLI書冊、714表／48,076格內容核對及第2檔真實EIO後完整重試。跨校交錯造成的BookSnapshotChanged已修正；沒有改校內順序或重新查詢每校資料。B02／B03／B04／B08補足，B07／B09仍缺實際字型與逐頁證據。原始資料清洗沿用I14，本批重跑完整標準套件至容器及DOCX，正式庫未存取。

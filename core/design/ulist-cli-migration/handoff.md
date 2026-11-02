@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I24完成舊授權／完整DOCX的私人相容性探測，尚未變更產品renderer；64案例仍58已證、5部分、1未證。詳[相容性調查](book-renderer-compatibility.md)及[I24證據](evidence/implementation-book-renderer-compatibility.json)。77容器項沿用I23、一般344項沿用I21、Python27項沿用I19。本批無資料庫存取。元培只跳過公函補值。前一commit為`27d8c2c32`，本批SHA由git log取得；以本節及I24交接為準。
+整體目標active。I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I23實跑77項新容器xUnit，全部通過且容器移除已驗證；一般344項沿用I21、Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I25實跑77項新容器xUnit與348項一般測試，全部通過且容器移除已驗證；Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -260,3 +260,18 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 下一步應消除新商業授權這個自行加入的相依：現有DocumentFormat.OpenXml3.5.1已可用，可實作OpenXmlBookRenderer並以原格式／本輪DOCX作內容及OOXML對照，保留既有BookModel與分檔／原子發布。不得將舊net30套件直接放產品或掩蓋NU1701。可先用合成完整版型生成不含個資的樣式／範本資產，再以OpenXML產生同內容；不要從真實書冊複製資料到Git。
 - 原使用者沒有指定商業license-env參數；它是目前實作選擇。若移除GemBox依賴，應同步釐清資源／CLI參數與B06測例，不能保留不再生效的授權要求。指定PMingLiU的DOCX產檔與實際渲染分開；不替換字型或以XML宣告冒充B07／B09完成。需實際字型才能作最終視覺驗收，已問未答不重問。
 - 產品程式未改、無DB存取；沒有重跑77容器／344一般／27Python。只提交研究摘要與導航／交接，不push，其他工作檔與stash保留。
+
+## I25：實際DOCX產檔、快照修正與四命令連續驗收
+
+- 前一commit為`52496412d`。書冊改用既有DocumentFormat.OpenXml 3.5.1，保留原BookModel、10校分檔、PMingLiU宣告、A4及原版型。移除新增GemBox授權／主機字型前提與舊參數，manifest為ulist.book-result.v2，FontRenderingVerified=false。產品不降用net30、不抑制相容性警告；發布前清空本專案既有publish目錄，避免殘留已移除元件。
+- 舊元件以無個資的11校合成模型產生獨立XML基準，含兩檔、多校區、空值、特殊文字、長校院系名、同名學院及中文十一標號。新版body內容／格式／分節對照及OpenXmlValidator通過。首次對照發現末段缺空pPr、table-style的tblLayout不符schema，修正後通過；fixture與資產hash可追溯，真實書冊未加入Git。
+- 全量first停在第2檔故障marker未出現，未保留該子程序狀態，不推定其原因。second新增診斷確認exit6／BookSnapshotChanged：2,479主管列的跨校交錯順序不同，所有逐校順序與多重集合、BookModel文件內容均相同。診斷摘要另有nested Values造成的TypeError，已修正，從已保存兩份快照獨立重算確認根因。
+- BookSnapshotTableOrder.Apply對六個子清單穩定按學校鍵分組，保留校內SQL順序及重複次數；Universities出版順序不動，仍一次SQL批次。school-groups.v1納入規則hash。回歸先得到有效1失敗／2通過，再實作轉綠；更早一輪另有fixture缺聯絡欄的失敗，未當成產品缺陷。一般348項及最新77項新容器測試全部通過，Release build／publish零警告錯誤。
+- 最終third重用I14標準套件，107,074來源在同一新容器真正執行四命令。正常／WRONG的200,782記錄及3,271,139存庫值對原碼一致；181品質問題對原Form及核定差異，正常集合仍由候選提供。專長QC18,317、教師查詢69,778，保留既有品質及拒絕資料。
+- 真正creat-book以唯讀帳號與固定快照：第2檔EIO、exit4／BookFailed／false，先確認第1份已存在，清除暫存且無成品；移除攔截器後同命令exit0，產15份／149校、714表／48,076格／466,300文字字元，內容／順序／對齊／分節及manifest hash一致。既有結果回exit3且檔案不變。三個寫入命令跨階段重送exit2／0／2、報告及匯入目標／全部五ledger不變；容器已確認移除。
+- Python27項沿用I19，清洗及逐格回放沿用I14，本批未重新清洗。正式庫未存取、沒有正式寫入。元培TVEDB:5009四列只略過公函補值；馬偕未核定跳過。第一次與第二次失敗容器也已清除，私人紀錄保留。
+- B02／B03／B04／B08補足，64案例為62已證／1部分／1未證；剩B07／B09的實際PMingLiU與逐頁版面，整體目標仍active。新版商業授權問題已取消，字型問題已問未答、不重問。詳[I25證據](evidence/implementation-book-docx.json)。本批更新worklog／handoff並atomic commit，不push，其他工作檔及stash保留。
+
+I25交接檔：`/tmp/ulist-acceptance-i2/sequence-i25-third.json`與`sequence-i25-third-book/docx/`為成功完整命令／書冊；first、second為失敗，不作成功驗收。second的`-book/snapshot-diagnostic/`保存兩次快照的安全摘要與跨校分組比較。`container-qa-i25-second.json`及同名前綴TRX為最新77項；`/tmp/ulist-i25-verify-third.log`為348項。合成基準可從UnitTests/Fixtures/book-legacy-layout的README／provenance追溯；`/tmp/ulist-i25-template-path`與`/tmp/ulist-i25-offline-path`指向私人研究程式，不作產品命令。原授權暫存已刪除，禁止打印ExportDoc的SetLicense值。
+
+下一輪不必重做已通過的內容及交易驗收。先核對是否取得實際PMingLiU與預定文字處理器，再完成B07／B09舊／新版逐頁比較、長姓名／簡史／多頁表格、聯絡欄與孤章。沒有資源時保留未完成狀態；不以XML設定或未核定字型替代視覺證據。不得重新要求新版GemBox授權，也不得在正式DB作功能測試。仍不push、不使用plan skill或subagent。

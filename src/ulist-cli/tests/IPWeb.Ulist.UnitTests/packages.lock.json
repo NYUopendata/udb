@@ -38,11 +38,6 @@
         "resolved": "3.1.4",
         "contentHash": "5mj99LvCqrq3CNi06xYdyIAXOEh+5b33F2nErCzI5zWiDdLHXiPXEWFSUAF8zlIv0ZWqjZNCwHTQeAPYbF3pCg=="
       },
-      "BouncyCastle.Cryptography": {
-        "type": "Transitive",
-        "resolved": "2.7.0",
-        "contentHash": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
-      },
       "Castle.Core": {
         "type": "Transitive",
         "resolved": "5.1.1",
@@ -67,52 +62,10 @@
           "System.IO.Packaging": "10.0.2"
         }
       },
-      "GemBox.Document": {
-        "type": "Transitive",
-        "resolved": "2026.10.123",
-        "contentHash": "9BzZwoGjpFx78T9IGzgXgPY2BchzEwoKB3TIZYLI7Qe8Y7Qh8zc1KMFBFqoKinSw+XOUHVTqJJvd6GsUN6g90A==",
-        "dependencies": {
-          "BouncyCastle.Cryptography": "2.7.0",
-          "HarfBuzzSharp": "14.2.1.1",
-          "HarfBuzzSharp.NativeAssets.Linux": "14.2.1.1",
-          "Microsoft.Bcl.Numerics": "9.0.0",
-          "SkiaSharp": "4.151.0",
-          "SkiaSharp.NativeAssets.Linux": "4.151.0"
-        }
-      },
-      "HarfBuzzSharp": {
-        "type": "Transitive",
-        "resolved": "14.2.1.1",
-        "contentHash": "7XDWIol7Iq0Lw2MxJLjI3ec1mGQspC5BM0Ao85TDCSMgr94mmdRReSO00ZxHiy+j8OMpOkuu8B9x2brhKSlWaw==",
-        "dependencies": {
-          "HarfBuzzSharp.NativeAssets.Win32": "14.2.1.1",
-          "HarfBuzzSharp.NativeAssets.macOS": "14.2.1.1"
-        }
-      },
-      "HarfBuzzSharp.NativeAssets.Linux": {
-        "type": "Transitive",
-        "resolved": "14.2.1.1",
-        "contentHash": "UQB+s4T1JI7Cq2KXkoTUuab2bUSmxZ/Ou4te1YD2aQ3NGKccg07EZbyiJunILtsQ0psvM2CCLmhpabnCvrd+tw=="
-      },
-      "HarfBuzzSharp.NativeAssets.macOS": {
-        "type": "Transitive",
-        "resolved": "14.2.1.1",
-        "contentHash": "WkvDdOQN940zZAbRfHbYTmtUKVgrmmeFI0W6IIbNAj2FyYMWrgX3OvpRFrcftdnczpxrPNDE2YzykoorIdCuZw=="
-      },
-      "HarfBuzzSharp.NativeAssets.Win32": {
-        "type": "Transitive",
-        "resolved": "14.2.1.1",
-        "contentHash": "doOYYTksh3+VDcuXMHFZaYkA1gs0JFfvUyBMH5fhLUA20FPNfDL5gciiyXlzZ/HNR/J3u2C27e6tvycbk+2MUQ=="
-      },
       "Microsoft.Bcl.Cryptography": {
         "type": "Transitive",
         "resolved": "9.0.18",
         "contentHash": "42XcqOGj0jTNW6FphUEuhNLCdVQsYbYCf2pPlkWdz1uDyxxirpcxyjg7pWIBgPCjzk6rv/irgLya/2tDJKIpYg=="
-      },
-      "Microsoft.Bcl.Numerics": {
-        "type": "Transitive",
-        "resolved": "9.0.0",
-        "contentHash": "HYRDlEEjDNkkCyjSedro7Dx05y4VjrVCj5HZrPgFA9Nc+wqL/xo0Kl1U3W+JrgBWfJXzzHP77Rz9ptTaf0TNXg=="
       },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
@@ -273,30 +226,6 @@
         "resolved": "13.0.3",
         "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
       },
-      "SkiaSharp": {
-        "type": "Transitive",
-        "resolved": "4.151.0",
-        "contentHash": "2gObGpRfF0R/1AZiR3YlOjVnlQIOQHAbwFe/fVMfDTnge4yIzEA7rECCbEuEgfGnbThk17pWp+HLhGtETRWOBQ==",
-        "dependencies": {
-          "SkiaSharp.NativeAssets.Win32": "4.151.0",
-          "SkiaSharp.NativeAssets.macOS": "4.151.0"
-        }
-      },
-      "SkiaSharp.NativeAssets.Linux": {
-        "type": "Transitive",
-        "resolved": "4.151.0",
-        "contentHash": "q4UgnZB9LGk4a9UqtZQ2d27jFm+nnS/yiy4m/C3R32glihjr8wapLkX8ZHKVXkb/c9Qr+jyxhGQvrAJ7nQCwaQ=="
-      },
-      "SkiaSharp.NativeAssets.macOS": {
-        "type": "Transitive",
-        "resolved": "4.151.0",
-        "contentHash": "6MgPBabP9nr8RBleN+UJx8fP8OXjpsqvCzCtmIMlWRtKdk+8f2Ph4Jz6DcclBL0/zie7HPkStb63wDguzG98HA=="
-      },
-      "SkiaSharp.NativeAssets.Win32": {
-        "type": "Transitive",
-        "resolved": "4.151.0",
-        "contentHash": "YmpiHa/k+Cvfsr9yaKMdcv+nzYkqDLGxmESzqvMqNuhbIosMt+JnxqlZ/7YZuBnPVXWvrIIFIk626Gof87RzvQ=="
-      },
       "System.Configuration.ConfigurationManager": {
         "type": "Transitive",
         "resolved": "9.0.18",
@@ -392,7 +321,7 @@
       "ipweb.ulist.documents": {
         "type": "Project",
         "dependencies": {
-          "GemBox.Document": "[2026.10.123, )",
+          "DocumentFormat.OpenXml": "[3.5.1, )",
           "IPWeb.Ulist.Application": "[1.0.0, )"
         }
       },

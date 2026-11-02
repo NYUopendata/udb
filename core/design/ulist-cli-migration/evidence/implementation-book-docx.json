@@ -1,0 +1,562 @@
+{
+  "boundary": "I25 OpenXML DOCX and four actual CLI commands through verified document content",
+  "status": "DocxContentAndRecoveryVerified_VisualAcceptanceIncomplete",
+  "base_commit": "52496412d5202f0912dc448ca1c2179feda26665",
+  "production_database_accessed": false,
+  "database_acceptance": "isolated_loopback_containers_only",
+  "implementation": {
+    "target": "net10.0",
+    "renderer_package": "DocumentFormat.OpenXml 3.5.1",
+    "commercial_GemBox_runtime_removed": true,
+    "font_name": "PMingLiU",
+    "font_substituted": false,
+    "font_rendering_verified": false,
+    "manifest_schema": "ulist.book-result.v2",
+    "obsolete_options_rejected": [
+      "--license-env",
+      "--font-dir"
+    ],
+    "book_query_one_batch": true,
+    "snapshot_order_version": "school-groups.v1",
+    "within_school_order_and_duplicates_preserved": true
+  },
+  "tests": {
+    "general": {
+      "passed": 348,
+      "failed": 0,
+      "log": "/tmp/ulist-i25-verify-third.log",
+      "release_build_warnings": 0,
+      "release_build_errors": 0,
+      "publish_passed": true
+    },
+    "container": {
+      "passed": 77,
+      "failed": 0,
+      "report": "/tmp/ulist-acceptance-i2/container-qa-i25-second.json",
+      "schema_tables": 26,
+      "schema_columns": 415,
+      "container_removed_verified": true,
+      "cli_sha256": "db74fc062271dde555eb2e481b1ed52a43a9833055aeea915926032086f808d2"
+    },
+    "python": {
+      "passed": 27,
+      "boundary": "I19",
+      "rerun": false
+    },
+    "original_raw_to_standard": {
+      "boundary": "I14",
+      "rerun": false,
+      "standard_package_replayed_in_I25": true
+    }
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 62,
+      "未證": 1,
+      "部分": 1
+    },
+    "newly_proved": [
+      "B02",
+      "B03",
+      "B04",
+      "B08"
+    ],
+    "not_fully_proved": [
+      "B07",
+      "B09"
+    ]
+  },
+  "sequence": {
+    "status": "VerifiedThroughDocxContent",
+    "same_container": true,
+    "four_cli_commands_executed": true,
+    "full_four_command_acceptance": false,
+    "document_rendered": false,
+    "scope": {
+      "year": 114,
+      "semester": 1,
+      "section": "first"
+    },
+    "shared_reference_counts": {
+      "SSYS_COMBOBOX_LIST": 14,
+      "ORAGAN_RELATION": 79,
+      "SYS_QUERY_EDU_SYSTEM": 35
+    },
+    "import_rows_and_ledgers_unchanged_after_each_stage": true,
+    "cross_command_replays": [
+      {
+        "command": "import",
+        "exit_code": 2,
+        "status": "AlreadyImported"
+      },
+      {
+        "command": "expertise-diff",
+        "exit_code": 0,
+        "status": "AlreadyCompared"
+      },
+      {
+        "command": "create-material-view",
+        "exit_code": 2,
+        "status": "AlreadyMaterialized"
+      }
+    ],
+    "cross_command_replay_reports_unchanged": true,
+    "full_docx_pending": false,
+    "docx_content_verified": true,
+    "visual_acceptance_pending": true
+  },
+  "source_rows": 107074,
+  "source_input_hashes_unchanged": true,
+  "sequence_container_removed_verified": true,
+  "book": {
+    "status": "Passed",
+    "database_acceptance": "isolated_container_only",
+    "source_schools": 149,
+    "school_instances": 149,
+    "files_planned": 15,
+    "selected_table_rows": {
+      "Universities": 149,
+      "History": 469,
+      "Campuses": 223,
+      "Administrators": 2479,
+      "Colleges": 465,
+      "AcademicManagers": 3255,
+      "OtherUnits": 264
+    },
+    "original_sql_all_values_and_multiplicity_equal": true,
+    "book_model_all_display_values_verified": true,
+    "school_college_admin_order_verified": true,
+    "source_school_dispositions_conserved": true,
+    "read_only_verified": true,
+    "reference_round_trip_verified": true,
+    "references_sha256": "082a6a56dfeab01f2c31db8cd70c834483801a0c4154bdc104bb575340a1ab28",
+    "query_seconds": 48.172,
+    "document_rendered": false,
+    "docx_created": true,
+    "actual_book_cli_verified": true,
+    "full_book_command_acceptance": false,
+    "book_cli_exit": 0,
+    "docx_contents": {
+      "status": "DocxContentVerified",
+      "files": 15,
+      "schools": 149,
+      "tables": 714,
+      "cells": 48076,
+      "text_characters": 466300,
+      "ordered_text_and_cells_equal": true,
+      "alignment_and_section_settings_verified": true,
+      "font_declared": "PMingLiU",
+      "font_rendering_verified": false,
+      "documents": [
+        {
+          "file": "1-10.docx",
+          "sha256": "dabcdb198be96253611cb4381769f2b1211aca5321ee5a6d55abe3dab581a5de",
+          "tables": 132,
+          "cells": 10790
+        },
+        {
+          "file": "11-20.docx",
+          "sha256": "849f13aa93142707bc4be3ec373417c4203ef5f48e225d2e7f018e65db8ec168",
+          "tables": 85,
+          "cells": 5542
+        },
+        {
+          "file": "21-30.docx",
+          "sha256": "d68ff3967f30f2fabacd557a80b84e9ddf21b7cce3d98c747147c352d15680ac",
+          "tables": 59,
+          "cells": 3613
+        },
+        {
+          "file": "31-40.docx",
+          "sha256": "4d3b4712f095a46bb07e4a392f69947b838fdcad5a60de1e118c480d02a404f6",
+          "tables": 30,
+          "cells": 2159
+        },
+        {
+          "file": "41-50.docx",
+          "sha256": "08084dc6b53b47283bba0842e01e6d98a9c76c427047e9b424798fb83a2f7446",
+          "tables": 47,
+          "cells": 3119
+        },
+        {
+          "file": "51-60.docx",
+          "sha256": "f4815561b7048219540a6be7e57f89a80f2529caeea58c9c1a15f7e77a7e7ffc",
+          "tables": 88,
+          "cells": 5888
+        },
+        {
+          "file": "61-70.docx",
+          "sha256": "2586687cce922ec019e4f50725b04ba39d416af6c0d4e92405dba795570ca4b4",
+          "tables": 80,
+          "cells": 5215
+        },
+        {
+          "file": "71-80.docx",
+          "sha256": "a3c42480d9a899c2e1fcdefb3f0cc19cdab68e320c6b6a24d4d469d37342d60a",
+          "tables": 67,
+          "cells": 3790
+        },
+        {
+          "file": "81-90.docx",
+          "sha256": "f0e35882380ba1e73e8b35cd34eeeab2ce19bdde2319e21bce84d456ecab687b",
+          "tables": 23,
+          "cells": 1002
+        },
+        {
+          "file": "91-100.docx",
+          "sha256": "de8249c72c02ee63297e895dfef4d6625bd8d25ccb278008814e12f2fb01b166",
+          "tables": 19,
+          "cells": 1410
+        },
+        {
+          "file": "101-110.docx",
+          "sha256": "e486c477953b8110100a813cebcc5928033e6549615dc57beecc7a7006a8d4af",
+          "tables": 17,
+          "cells": 1287
+        },
+        {
+          "file": "111-120.docx",
+          "sha256": "220bd812fd83c5e35f315bd3b001825e8990228bea5aedf01d5ce14fa650d5f7",
+          "tables": 18,
+          "cells": 1115
+        },
+        {
+          "file": "121-130.docx",
+          "sha256": "4c5ad14ffb782ced48cd81787eede6a78e46508a89ac7d0c2e3d1d643b2305a1",
+          "tables": 18,
+          "cells": 1248
+        },
+        {
+          "file": "131-140.docx",
+          "sha256": "4717fcd78fe0ea9e973ef269462dceab5e5e7b990700b14268a7f020be220c73",
+          "tables": 17,
+          "cells": 920
+        },
+        {
+          "file": "141-149.docx",
+          "sha256": "b63f3d76afd004183d0ffaab5cc754150c892edc4fa536bd8e6909949f89f9d4",
+          "tables": 14,
+          "cells": 978
+        }
+      ]
+    },
+    "existing_output_rejected_unchanged": true,
+    "second_file_fault_and_retry": {
+      "second_file_write_failed": true,
+      "first_complete_docx_existed": true,
+      "cli_exit": 4,
+      "status": "BookFailed",
+      "temporary_and_final_output_absent": true,
+      "injection_library_sha256": "5a775d40554d439b4e04b9866e23f8293e0495da11b7bcebb8270294886d22fb"
+    },
+    "visual_acceptance_pending": true,
+    "cli_sha256": "db74fc062271dde555eb2e481b1ed52a43a9833055aeea915926032086f808d2",
+    "snapshot_sha256": "56b4402230dcb0cb8575f9a89a6cda5497c6ea4c4693cc731b39df6b63357fd9",
+    "model_sha256": "cbdce0eef1fbd64688f22e916d79e2d1ac7f4c9d2b1786e1a8ca909286fc13ea"
+  },
+  "legacy_import_oracle": {
+    "status": "Passed",
+    "verified_rows": 200782,
+    "verified_cells": 3271139,
+    "original_datatable_business_columns_verified": true,
+    "original_quality": {
+      "original_loop_executed": true,
+      "normal_membership_supplied_by_candidate_plan": true,
+      "original_issues": 69,
+      "verified_issues": 181,
+      "fields_compared": [
+        "SourceRowId",
+        "UniversitySourceRowId",
+        "DataKeyToken",
+        "Table",
+        "Form",
+        "Kind",
+        "Message"
+      ],
+      "all_values_references_and_multiplicity_equal": true,
+      "approved_differences": {
+        "ApprovedSixDigitPostalCode": 2,
+        "Approved35ChineseEquivalent": 110
+      },
+      "expected_sha256": "a0000755b896b77a6257cb6d10e185deb7e666d86e87417161d166024f721c50"
+    },
+    "oracle_sha256": "062ef796db769abaacd871e177f1c2c0888179ffa0bc094467733d8f7095c380",
+    "expected_rows_sha256": "cc013779d507851b6964b870451eafb6b15cf086498f7b83197d21e4c96063e9"
+  },
+  "downstream_counts": {
+    "qc_rows": 18317,
+    "teacher_query_rows": 69778,
+    "teacher_query_storage_rejected": 81
+  },
+  "snapshot_defect": {
+    "hash_equal": false,
+    "non_tables_equal": {
+      "Request": true,
+      "ImportFingerprint": true,
+      "Collation": true,
+      "Providers": true,
+      "SourceSchools": true,
+      "QueryRulesHash": true
+    },
+    "tables": {
+      "Universities": {
+        "ordered_equal": true,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 149
+      },
+      "History": {
+        "ordered_equal": true,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 469
+      },
+      "Campuses": {
+        "ordered_equal": true,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 223
+      },
+      "Administrators": {
+        "ordered_equal": false,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 2479
+      },
+      "Colleges": {
+        "ordered_equal": true,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 465
+      },
+      "AcademicManagers": {
+        "ordered_equal": true,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 3462,
+        "school_college_group_order_equal": true
+      },
+      "OtherUnits": {
+        "ordered_equal": true,
+        "multiset_equal": true,
+        "school_group_order_equal": true,
+        "changed_school_groups": 0,
+        "row_count": 264
+      }
+    }
+  },
+  "snapshot_correction_independent_comparison": {
+    "canonical_grouped_snapshots_equal": true,
+    "document_files_model_equal": true,
+    "source_dispositions_equal": true
+  },
+  "failure_iterations": [
+    {
+      "attempt": "document-first",
+      "reason": "Golden body mismatch: missing empty final pPr; fixed without altering golden."
+    },
+    {
+      "attempt": "document-second",
+      "reason": "OpenXML schema rejects legacy tblLayout in table style; moved explicit autofit to each table."
+    },
+    {
+      "attempt": "sequence-first",
+      "reason": "Second-file marker absent; child outcome was not captured, so exact cause is not asserted. Container cleanup completed."
+    },
+    {
+      "attempt": "sequence-second",
+      "reason": "Actual CLI exit6 BookSnapshotChanged before render. Captured snapshots prove only cross-school Administrators interleaving changed. Diagnostic summary itself hit nested Values TypeError; corrected and independently recomputed from saved snapshots. Container cleanup completed."
+    },
+    {
+      "attempt": "snapshot-red",
+      "reason": "One legitimate hash assertion failure plus a missing contact-column fixture error; fixture fixed first."
+    },
+    {
+      "attempt": "snapshot-red-fixed-fixture",
+      "reason": "1 failed / 2 passed demonstrates unchanged per-school rows still generate different raw snapshot hashes."
+    },
+    {
+      "attempt": "verify-third-container-second-sequence-third",
+      "reason": "After stable school grouping: 348 general, 77 fresh-container, full actual four-command sequence and real second-DOCX EIO/retry passed."
+    }
+  ],
+  "synthetic_golden_provenance": {
+    "source": "I25 synthetic BookPlan, unchanged I24 CreateDocument / CollegeNumber / ValidateLayout extraction",
+    "legacy_package": "GemBox.Document 25.3.30.1365",
+    "book_plan_sha256": "c501884098b24af603f7b491c7b3396e2aae75de98a7936c6091913c94a65c29",
+    "product_renderer_before_replacement_sha256": "5d89d8e4d6dcc6fb89e86c982428344693acbc6db7ad2790d5f766bfa0e36af1",
+    "synthetic_only": true,
+    "private_creation_source_sha256": "685f183450b5563cfd4421a382fc49fdea2727b503d808d615802f0273da4521",
+    "documents": {
+      "11-11.xml": "ced080b9bb2ebae2daa79e0314f806233652a03c975d0a29722db1001a88d950",
+      "1-10.xml": "4d68d6fbe02ccfc0ad151dff7fae72554f824f38525109f60b6b9aec964aa48f"
+    },
+    "styles": {
+      "fontTable.xml": "a2dae70ca98816f6e02f2d2eb0bb75404d5aba85e556c565dc7798cc7e9c2b8c",
+      "theme1.xml": "488a401645c6030b741d7e912aa55ad9ec6b219d36a3247332454c0de867b827",
+      "settings.xml": "12b33501feb5a75a5c1a6e9afab0f6b18d6edb920a1b08bb8ebd8dcdeac4e550",
+      "styles.xml": "7e2884e92f44389a41fcb6966812ee72d49f715452d622959786a5d8585a0a70",
+      "webSettings.xml": "2de8631b2a69ae54c962af917bb57a9ae06949e606da5088f256b866df8cdaba"
+    },
+    "fixed_boundaries": [
+      "11 schools / 2 files",
+      "two campuses",
+      "empty fields",
+      "newlines, tab, XML-special and supplementary characters",
+      "same-name colleges retained in input order",
+      "long school/college/department names",
+      "Chinese college ordinals through eleven"
+    ]
+  },
+  "privacy": {
+    "real_documents_committed": false,
+    "connection_or_license_values_printed_or_committed": false,
+    "book_process_writer_connection_removed": true,
+    "book_process_uses_read_only_login": true,
+    "private_book_directory_mode": "0700",
+    "private_document_mode": "0600"
+  },
+  "limitations": [
+    "PMingLiU actual glyph rendering, pagination and old/new page comparison remain unverified (B07/B09).",
+    "No original WinForms UI execution; business oracles execute extracted original logic / SQL.",
+    "Quality oracle normal membership is supplied by the candidate plan; it alone does not prove all source eligibility.",
+    "Full document text comparison excludes structural CR/LF/TAB; table cells compare normalized newlines and tabs separately.",
+    "I25 reused the I14 standard package; it did not rerun Python normalization or its 27 tests."
+  ],
+  "source_hashes": {
+    "core/design/ulist-cli-migration/acceptance-plan.md": "21f32e126e3c94c3b122614a6de8502825ecbc363f751017fc9efbcda9092aef",
+    "core/design/ulist-cli-migration/architecture.md": "06759c67e53826b394f29c4c14925e3f9b8c85e183f7d6eb3b64da150d98128e",
+    "core/design/ulist-cli-migration/book-renderer-compatibility.md": "52f32b0f4801ed6410b9f67f7da9abc33425318971a41c2d56cc9bcde128de85",
+    "core/design/ulist-cli-migration/book.md": "5227bfc49a8ae82122318e376060f8a66d294c63763549ee9b5edfd31b78b087",
+    "core/design/ulist-cli-migration/command-sequence-acceptance.md": "df3b8997b138409ac996868087fbdc342dfb2c4231f274e807ed965de9d70448",
+    "core/design/ulist-cli-migration/commands.md": "fc5f929fa7557a9ec5c28b23ba4da6f779830807357bf008a9b41dcf72c3572c",
+    "core/design/ulist-cli-migration/decisions.md": "ce7323b7d65969dfa6ac36c3aabe8eeb2d944e537869efa09047bd7e7a4ab434",
+    "core/design/ulist-cli-migration/execution-plan.md": "b6dac4b4b7b788e1ded48810e2fdaa4385ace54c9a5cd8fc938efe0de53cd625",
+    "core/design/ulist-cli-migration/handoff.md": "a2585c1e60859d6fb6d76e6ac4da3cfd5ca2ad23ff82cc552165806aba5f7b2c",
+    "core/design/ulist-cli-migration/implementation-progress.md": "22331dfc29e10723a5f4cc10135fbf87e3d3c0ee7e6512d701f31c9941844550",
+    "core/design/ulist-cli-migration/index.md": "8a9d1f41b5cc6fb9d94f211ecac98243f48b01687f77a981c4698b1b57693866",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "c79be4d35d738360bf19bff81ef4a446a5ab5a3cb237726a66afad3dc168ebfc",
+    "core/design/ulist-cli-migration/worklog.md": "ab6a30a177abde0ace2d3b11d88d694b2625efaa18496657dac8061209a4612b",
+    "docker/ulist-import-mssql/README.md": "f6046717c1870117269d5080a743457c6f489306d12ea55a386085016d3a0f6a",
+    "docker/ulist-import-mssql/book_write_fault.c": "8feaa6a0874f799795a7ffca9fb025e22bc4347a20d25e0fde30f5cf6cc26ab4",
+    "docker/ulist-import-mssql/test-book-query.py": "3d369d4984ef3b74207bde6e35bff715e9d3ec4c2ea921932883295c9d8e038e",
+    "docker/ulist-import-mssql/test-command-sequence.py": "c12a8b913c3eb6e4f54eb5ffa96614f4ba0adcd5e1e2a48e5545d6a90cf3999b",
+    "docker/ulist-import-mssql/verify_book_documents.py": "3024d56348e714cf5dea1b26dd2ff44b528d63bce68eafa41704dc73e073a4b1",
+    "src/ulist-cli/README.md": "c23d7ad4ab458c8e253abd12fb2f1d5189150fd8d8e88899744723adcf847c9c",
+    "src/ulist-cli/scripts/verify.sh": "13c619bd7785871fdcac3e4bc991c9765216b62576436ef950bfc432cea0bff9",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/BookSnapshotTableOrder.cs": "c4ba427d73619033015f7eb1ecd0d5ecaca2e8a9ade62c50d4042aee6432122c",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/BookCommand.cs": "83ed48d57ba656852a2f29b7d3be70477ecebfbea692bdf1ee38010a0b63e986",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs": "2d4caa4be07924b99bd98d67b86f17c7c6bee6ec51dcf22fbba02b4e7d8f58fe",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/packages.lock.json": "7d31ba76dd31c7996fa923d9c1674f64aa6413a81ada5c15ee9e2c0030f5806f",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/BookArtifactWriter.cs": "6a784eaa5d447715c4555bc18812bbce9b33be41c8a09454af5e78df4250d693",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/IPWeb.Ulist.Documents.csproj": "7a201125dfcae69b6a9739e0f79e399c637b7a1b8154bc0d9d747b54b4cf4f26",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/OpenXmlBookRenderer.cs": "25c9110fb0709b6494f5c3eef356af052032006c84fd3ffffc1d01bd3fd0fde1",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/Resources/fontTable.xml": "a2dae70ca98816f6e02f2d2eb0bb75404d5aba85e556c565dc7798cc7e9c2b8c",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/Resources/settings.xml": "12b33501feb5a75a5c1a6e9afab0f6b18d6edb920a1b08bb8ebd8dcdeac4e550",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/Resources/styles.xml": "7e2884e92f44389a41fcb6966812ee72d49f715452d622959786a5d8585a0a70",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/Resources/theme1.xml": "488a401645c6030b741d7e912aa55ad9ec6b219d36a3247332454c0de867b827",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/Resources/webSettings.xml": "2de8631b2a69ae54c962af917bb57a9ae06949e606da5088f256b866df8cdaba",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/packages.lock.json": "73512a3933a1ec2a556a831ed474817869030476099a0531f3ad6d1ecc8f27f7",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlBookQueryService.cs": "464866af728c6553cc57ce6a630a6cd2c898c3ecc451a6d7dc335fd8cd2269fe",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs": "31fba73eaf18a2217447303e7195a08eb026a3345fc2c2d7380c29119b71a86e",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDocumentTests.cs": "5eccbb223a28efa3a0f67e9cc44560dd54d63a3321c32d1c31fd7c2632a6a1d1",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookSnapshotTableOrderTests.cs": "8a6f857657301012243b6efa1b66839a5449985a1b7948a2f7b9bab66b499470",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs": "8ff68b78f623c4f875713e560480839b49741c3d75bcd5490744cc679e4414e7",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/book-legacy-layout/1-10.xml": "4d68d6fbe02ccfc0ad151dff7fae72554f824f38525109f60b6b9aec964aa48f",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/book-legacy-layout/11-11.xml": "ced080b9bb2ebae2daa79e0314f806233652a03c975d0a29722db1001a88d950",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/book-legacy-layout/README.md": "d4d9cf040d015cb08991ae863bf3851b551fe955e651f17f078054c1862cd1c0",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/book-legacy-layout/plan.json": "c501884098b24af603f7b491c7b3396e2aae75de98a7936c6091913c94a65c29",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/Fixtures/book-legacy-layout/provenance.json": "957e5b9a9fe13ee3f62825e8c269fa6dcaa3e7aeef5aefd0eff16624876160c0",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "7cb691c98192ae551635edd7f1cfc076754a36700e6826d4f2cd67f587a3eb51",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/packages.lock.json": "cfdd87606c4cb800d9e419c2a63036070e119b9ad25b634c83a20120dde481dd",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/Resources/.gitattributes": "ef4b5fb831507e87eccbe67ceb1c46082a5b62535587e81cbfc2dd62acdc9d0d"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-acceptance-i2/container-qa-i25-first-trx/container.trx": "2cebe8ec1798e67d470c70afdb345a86f781eaf39d65e74634cb27a3297ec4cf",
+    "/tmp/ulist-acceptance-i2/container-qa-i25-first.json": "ebdee868362d0dca3c6bd01a1973e69930ff8c8079244153fce2637752f466ad",
+    "/tmp/ulist-acceptance-i2/container-qa-i25-second-trx/container.trx": "6952cbae4ce4b91501fefb73a8cafe2ce5e877ddfdbf7eb87db07cfe73497f9e",
+    "/tmp/ulist-acceptance-i2/container-qa-i25-second.json": "38c88eb71ae989b8db63b86abe5ef4cefc4deb4373e865d6a36b02749faae084",
+    "/tmp/ulist-acceptance-i2/sequence-i25-second-book/book-fault-attempt.json": "585934a325d46cb56decb00b97b05d32ad853ea92c88751203f34401a31a0774",
+    "/tmp/ulist-acceptance-i2/sequence-i25-second-book/snapshot-diagnostic/canonical-comparison.json": "4a85d2cc0a222df42a13e2a6e239e75c29cd6e7c1c6bc3072232a5872926b9e3",
+    "/tmp/ulist-acceptance-i2/sequence-i25-second-book/snapshot-diagnostic/comparison.json": "142695c4138b4855acdb5da64000f8279539ff092a1ce97830aa97dc88d03746",
+    "/tmp/ulist-acceptance-i2/sequence-i25-third-book/book-fault-attempt.json": "996ea9ae98725bc3d931b855b3b7023a24164321a7bb35a98216bc36c0af3ea5",
+    "/tmp/ulist-acceptance-i2/sequence-i25-third-book/docx/manifest.json": "49142f5b45a56b5413814cebeab24f2470148997c8f9ea033df1b0c5f336907f",
+    "/tmp/ulist-acceptance-i2/sequence-i25-third-book/docx-verification.json": "4b0f850bdb9ad70f952ca33de31526665c9a19108963e335e0455594ec4e5991",
+    "/tmp/ulist-acceptance-i2/sequence-i25-third-book/verification.json": "91f9c55ec0c3982cf791a52d602fd2a7dfe2bde54970a9e13f93495c57006510",
+    "/tmp/ulist-acceptance-i2/sequence-i25-third.json": "1470b3a33c7214906f9dd0d6da63f5294203e4c9b569a2199cef5b3f8bb89033",
+    "/tmp/ulist-i25-book-replay-build.log": "4ed3c8e035b6412f808c316c7c4c72d03301e48f9da27520677ed1c67e930b82",
+    "/tmp/ulist-i25-book-replay-second-build.log": "3c630a4dff37f34f37ef1caed58602aca6c4118a1a19f4333750489c093553eb",
+    "/tmp/ulist-i25-container-first.log": "f48ccd6792c1a4c7de5fdb084751a2fd7856075a4888db22ae80826c981175b7",
+    "/tmp/ulist-i25-container-second.log": "1f73921eabc201a3d05880d77fdd3142ddea5a22e1df161bbe4535729afe2163",
+    "/tmp/ulist-i25-doc-precheck.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815",
+    "/tmp/ulist-i25-document-first.log": "bf0973c26e6c6207351ec3e826894bfc28a0aa467a31ea8fe7552c531441df4c",
+    "/tmp/ulist-i25-document-second.log": "706313cb8e4e1a5494be8b4770e36cb8575f839c5cac4a2955fcc6c8e899705a",
+    "/tmp/ulist-i25-document-third.log": "91e2882e6823b57ee3344d02cb0999109e198b99ef26cf28d5c7b5207c134152",
+    "/tmp/ulist-i25-integration-build.log": "999b83855dd20c9c9ed903dd418aa190d4ca6624ad473392c1c69fb2e19c4b7a",
+    "/tmp/ulist-i25-offline-1jv82tq_/Probe.csproj": "c5e0d27ff09ef9527e5a1aad52bc9441a914efccfa88dd3f23ec7f70f99911b3",
+    "/tmp/ulist-i25-offline-1jv82tq_/Program.cs": "7f22a48cd07971d230e1e8a112f12e6158291ffb5d768850d4bf5c83b09fc41e",
+    "/tmp/ulist-i25-offline-1jv82tq_/docx-verification.json": "0abe20e75f4cd1de199de84528530f2d9b113530434bc0e0f16ae1f8867e62a4",
+    "/tmp/ulist-i25-offline-1jv82tq_/verification.json": "ee0af2e5954cd9079943acbb0511f1411461d898ad63e06bd92fd624065beba3",
+    "/tmp/ulist-i25-offline-build.log": "1d01b8130b09a3186b66116f00315351c1c7286283c7083d6a7d396f44a45f97",
+    "/tmp/ulist-i25-restore.log": "a44ef08e81113fbedf036a0703bc4d1181fd3ffd2b733e1e77245ee6f526a719",
+    "/tmp/ulist-i25-sequence-first.log": "a5843ff172e407f499a1f592f4e546f59d392daa7ad4cb8ae8155b92934e873b",
+    "/tmp/ulist-i25-sequence-second.log": "c0813ff63ef61d2fb3c706b5e5bffb95b3c441a99abc6b3d00a71f782a36f1ac",
+    "/tmp/ulist-i25-sequence-third.log": "363d78a55c6acf707671af5bbd6baac2ebade5c273a0f23603f1e24f9df69658",
+    "/tmp/ulist-i25-snapshot-red-fixed-fixture.log": "47deeb074661f71ab92c99539177821479030d11304615e2af4a7fcb2ec712dc",
+    "/tmp/ulist-i25-snapshot-red.log": "e38524e820ad1e4e0c8966d25c3d296ad34f18a627fa5c69c231b0d88db1465f",
+    "/tmp/ulist-i25-template-build.log": "97e3b6dbb41a7f868e1c15932f4b1672e5d52eeba27085f5dbff31d697398774",
+    "/tmp/ulist-i25-template-enhanced-save.log": "9145551833fc76dc28db42e2abc76c075d4ecc795d12df630e39b793b765a630",
+    "/tmp/ulist-i25-template-jvxm_iy3/CreationOnly.cs": "685f183450b5563cfd4421a382fc49fdea2727b503d808d615802f0273da4521",
+    "/tmp/ulist-i25-template-jvxm_iy3/Probe.csproj": "2e98926d20feb7dbc60d1dc4e48f3879bd95272eebdb7d417327ae80ecb7e46f",
+    "/tmp/ulist-i25-template-jvxm_iy3/Program.cs": "25335ed1fc875f8d8c3e5e11ac158e2fa589c8d6ab6b2021e4b95fccd416c49f",
+    "/tmp/ulist-i25-template-jvxm_iy3/plan.json": "c501884098b24af603f7b491c7b3396e2aae75de98a7936c6091913c94a65c29",
+    "/tmp/ulist-i25-template-save.log": "9145551833fc76dc28db42e2abc76c075d4ecc795d12df630e39b793b765a630",
+    "/tmp/ulist-i25-verify-first.log": "0a90f0b9af0e5cbf71570054d9aa00ef52bc53c9ff0dcac770d11c41a82fe478",
+    "/tmp/ulist-i25-verify-second.log": "05fb400abb999879caf9f8a3f77c70f66df07d4a7b9ad9c5e5cca8765878ff8d",
+    "/tmp/ulist-i25-verify-third.log": "882ee0af9d0d4abb6841f133470c5b95541ee8e2266d72db1ad930e2e68b26b7",
+    "/tmp/ulist-i25-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815",
+    "/tmp/ulist-i25-doc-validation-final.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "assembly_hashes": {
+    "src/ulist-cli/artifacts/publish/DocumentFormat.OpenXml.dll": "ee2a31ff79db570e2eb98ec7513b222f2b8c6bfcb638d66c2cec8255b0bbe499",
+    "src/ulist-cli/artifacts/publish/IPWeb.Ulist.Documents.dll": "c2e03751fa8dd195406ec72ed46d2f44a0832d1d5f98c9c9598b2697a6187006",
+    "src/ulist-cli/artifacts/publish/IPWeb.Ulist.Infrastructure.dll": "2ace5155ebcfe2dba2ad199c6220fadb4f65a82db747b9de1a3980ab20f1355b",
+    "src/ulist-cli/artifacts/publish/IPWeb.Ulist.Contracts.dll": "1738fc34969df53dcf415daafa98aea370b3b4758ea4be3dde22bbd7db358f7b",
+    "src/ulist-cli/artifacts/publish/ulist.dll": "db74fc062271dde555eb2e481b1ed52a43a9833055aeea915926032086f808d2",
+    "src/ulist-cli/artifacts/publish/IPWeb.Ulist.Application.dll": "03d80211fc4916fd08d60db10802b9145b462eb1a5545e6421ca55fb45163dec",
+    "src/ulist-cli/artifacts/publish/IPWeb.Ulist.Domain.dll": "d011f98c8affd93116f1fc152a7fd860f2a7bf20b3a35309d82d29146f5e2fc8",
+    "src/ulist-cli/artifacts/publish/DocumentFormat.OpenXml.Framework.dll": "ff3ed8318388d84fa5bbc5736df6144ecfa3165c0b95f6b45b5330f463edf7ae"
+  },
+  "document_validation": {
+    "case_count": 64,
+    "reference_links_checked": 42,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  },
+  "staged_source_bytes_match_evidence": true
+}

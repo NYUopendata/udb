@@ -148,7 +148,9 @@ python3 docker/ulist-import-mssql/test-book-query.py \
 
 BookReplay不是產品命令；只接受loopback的UlistImportCommit及book-query用途標記，使用容器唯讀帳號。runner先完成全量import，再從原ExportDoc抽取SQL逐校／院產生expected；核對149校使用到的七組資料與BookModel全顯示欄位、排序及重複基數，確認查詢沒有改表或配號。原SQL期望集存私人目錄，不能加入Git。
 
-I10內容驗收通過，規劃15份書冊，但沒有完成完整DOCX與實際渲染；report明示document_rendered=false、full_book_command_acceptance=false。新版GemBox授權／PMingLiU資源與版型研究限制見[書冊設計](../../core/design/ulist-cli-migration/book.md)。test-full-schema.py最新另含6項書冊情境，總計43項容器測試。
+I10只驗收BookModel。I25的runner接續執行真正`creat-book`，核對成套DOCX文字、表格、分節、字型宣告與manifest；仍明示document_rendered=false、full_book_command_acceptance=false，實際PMingLiU及版面另驗。產品改用Open XML，不再要求GemBox授權或主機字型才能寫DOCX，見[書冊設計](../../core/design/ulist-cli-migration/book.md)。
+
+兩檔以上時，runner以本目錄`book_write_fault.c`建立測試用LD_PRELOAD攔截器；僅攔截私人暫存目錄中第2個DOCX的寫入，確認第1個檔案已存在，再回EIO。實際CLI必須回BookFailed／exit4，清除所有暫存且不發布結果；移除攔截器後同命令須產出整套。此驗收需要Linux的`cc`，攔截器不納入產品。查詢與CLI皆只接收容器唯讀帳號，寫入帳號不傳給子進程。
 
 `test-import-projection.py`在新容器匯入後，依test-only ProjectionReplay從舊Reader／AppService／DataTable產生的期望逐欄核對。正常／WRONG全量與相容差異範圍見[匯入欄位對照](../../core/design/ulist-cli-migration/import-field-equivalence.md)。不接受正式連線參數，保留NULL及numeric儲存精度調整的明確證據。
 
@@ -156,9 +158,9 @@ I15的新oracle另含Quality，直接執行舊Form逐校品質迴圈及明訂格
 
 ## 同容器連續驗收
 
-[test-command-sequence.py](test-command-sequence.py)在同一個新容器連續執行import、expertise-diff、create-material-view及BookReplay，最後再次執行三個原寫入命令。共用字典只初始化一次，各階段核對當批目標資料及全部五張import ledger的有序hash；重送後配號、資料筆數與報告hash不得變更。元培例外仍限公函補值。
+[test-command-sequence.py](test-command-sequence.py)在同一個新容器連續執行import、expertise-diff、create-material-view、BookReplay原SQL比對及真正creat-book，最後再次執行三個原寫入命令。共用字典只初始化一次，各階段核對當批目標資料及全部五張import ledger的有序hash；重送後配號、資料筆數與報告hash不得變更。元培例外仍限公函補值。
 
-必要輸入、重現命令及證據邊界見[連續驗收說明](../../core/design/ulist-cli-migration/command-sequence-acceptance.md)。最後一段只驗證書冊查詢與內容，沒有產出完整DOCX；成功狀態為VerifiedThroughBookModel，full_four_command_acceptance及document_rendered仍為false。
+必要輸入、重現命令及證據邊界見[連續驗收說明](../../core/design/ulist-cli-migration/command-sequence-acceptance.md)。I25成功狀態為VerifiedThroughDocxContent，four_cli_commands_executed為true；full_four_command_acceptance及document_rendered仍為false、visual_acceptance_pending為true，不將XML核對當逐頁渲染。
 
 
 ## CLI進程的報告與提交故障驗收
@@ -182,6 +184,6 @@ I22另在相同真正CLI測試類加入跨年度／來源／學期／section／�
 
 ## 書冊依賴拒絕的實際進程
 
-I23的[BookCliDependencyDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs)使用fresh publish CLI及容器合成書冊資料，測兩種必要選校字典缺失、缺表、缺欄位、缺授權、缺字型。資料／ledger／配號全表hash不變，沒有DOCX或成品／暫存目錄；最新77項整合測試通過。
+目前[BookCliDependencyDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs)使用fresh publish CLI及容器合成書冊資料，測兩種必要選校字典缺失、缺表、缺欄位、無效版型及已移除的license-env參數。資料／ledger／配號全表hash不變，沒有DOCX或成品／暫存目錄；I25的77項整合測試通過。
 
-這組反例需要主機現有`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`，以明示測試layout和免費key通過SQL案例的前置檢查，所有案例在Render前結束。它不替代正式PMingLiU，不產出完整書冊，也不代表正式授權可用。字型檔不納入Git；[證據](../../core/design/ulist-cli-migration/evidence/implementation-qa-book-dependencies.json)記錄hash。
+I23曾使用DejaVu Sans及免費key通過舊adapter的前置檢查；[歷史證據](../../core/design/ulist-cli-migration/evidence/implementation-qa-book-dependencies.json)保留當時邊界。I25移除這兩項執行相依，改驗目前CLI的實際契約；沒有將替代字型當作正式版面驗收。

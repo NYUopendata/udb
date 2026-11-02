@@ -122,12 +122,11 @@ src/ulist-cli/artifacts/publish/ulist create-material-view --mode preview \
 ```sh
 src/ulist-cli/artifacts/publish/ulist creat-book --year 114 --semester 1 \
   --section first --source all --batch <import-batch-id> \
-  --connection-env ULIST_TEST_CONNECTION --license-env ULIST_GEMBOX_LICENSE \
-  --font-dir /private/book-fonts --output-dir /private/new-books
+  --connection-env ULIST_TEST_CONNECTION --output-dir /private/new-books
 ```
 
-只讀本批基礎表，一次批次載入七組資料；預設PMingLiU與10校一檔，可用`--layout`指定[版型](config/book-layout-v1.json)。授權只由指定環境變數讀取。完整書冊與sidecar全部完成後才發布，既有目錄不覆寫；缺字型／授權明確失敗。
+只讀本批基礎表，一次批次載入七組資料；預設PMingLiU與10校一檔，可用`--layout`指定[版型](config/book-layout-v1.json)。以Open XML產生DOCX，無須GemBox授權或產檔主機安裝字型；文件仍宣告指定字型，不自行代換。完整書冊與sidecar全部完成後才發布，既有目錄不覆寫。舊實作的`--license-env`／`--font-dir`已移除，傳入會回BookRejected，不會默默忽略。
 
-I10已在新容器核對149校原SQL及BookModel全部使用欄位，規劃15檔；43項容器測試通過。完整DOCX與實際渲染尚未驗收，不能以小型免費模式結構測試代替。設定、原碼細節及資源限制見[書冊設計](../../core/design/ulist-cli-migration/book.md)。
+manifest版本為`ulist.book-result.v2`，記錄產出元件、版型、模型與檔案hash，並明示`FontRenderingVerified=false`。Created表示整套檔案已發布；實際字型與逐頁版面必須另作驗收，不能只憑OOXML宣告判定無缺字或截頁。最新執行證據與剩餘範圍見[書冊設計](../../core/design/ulist-cli-migration/book.md)。
 
 原碼欄位驗收見[匯入欄位對照](../../core/design/ulist-cli-migration/import-field-equivalence.md)。`scripts/verify.sh`會先檢查test-only legacy方法擷取是否漂移；全量ProjectionReplay與容器runner另依該文件執行。它們不增加產品命令，也不連正式DB。

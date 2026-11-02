@@ -1,6 +1,8 @@
 # 原始來源至同一容器的連續驗收
 
-本驗收連接 Python 原始檔清洗、CLI 匯入、教師專長差異、教師資料產製及書冊內容查詢。最後一段執行容器專用 BookReplay，尚未執行完整 `creat-book` 的 DOCX 產出與渲染；不能以本報告宣稱四命令全部驗收完成。
+本驗收連接Python清洗套件、CLI匯入、教師專長差異、教師資料產製、原SQL／BookModel核對及真正`creat-book`。I25已完成四命令至15份／149校DOCX內容驗收；實際字型與逐頁版面仍未驗收，不能將內容一致當完整視覺驗收。
+
+I25最終third回放通過且容器已確認移除，見[最新證據](evidence/implementation-book-docx.json)。本輪重用I14標準套件，未重新執行Python；保留原始清洗的獨立證據及本輪輸入hash不變斷言。完整流程最新狀態為VerifiedThroughDocxContent、four_cli_commands_executed=true、docx_content_verified=true；full_four_command_acceptance及document_rendered仍為false，visual_acceptance_pending=true。
 
 I14最終回放通過且容器已確認移除，見[證據摘要](evidence/implementation-command-sequence.json)。初次回放沿用舊標準套件且只凍結四張ledger；最終回放改用重新清洗套件，補入全部1,253筆`ULIST_IMPORT_ISSUE`的不變性核對。兩次私人產物均保留，沒有覆寫初次結果。
 
@@ -20,7 +22,8 @@ I14最終回放通過且容器已確認移除，見[證據摘要](evidence/imple
 | 原碼欄位比對 | I13 舊 Reader／AppService／DataTable 期望集對 200,782 正常／WRONG 記錄、3,271,139 存庫欄位值；16 個 numeric 儲存精度變化另驗證 |
 | expertise-diff | 89,313 配對、18,317 QC；獨立 SQL 逐值與重複基數、報告恢復、重送及人工 QC 保留 |
 | create-material-view | 69,778 產製、19,415 排除、81 儲存拒絕；原 SQL 21 欄、業務排序、恢復與重送 |
-| BookReplay | 149 校、規劃 15 檔；原 SQL 與 BookModel 顯示內容、重複基數、排序及查詢唯讀性 |
+| BookReplay＋creat-book | 149校、15份實際DOCX；原SQL與模型逐值／重複基數／排序、714表48,076格及466,300個非CR／LF／TAB文字字元；唯讀、manifest及分節／對齊設定 |
+| 書冊故障與重試 | 僅第2份DOCX寫入注入EIO；第1份已存在、exit4／BookFailed、無成品或暫存殘留；原命令重試exit0。再次指定既有結果回exit3、全部檔案hash不變 |
 | 跨命令重送 | 三個寫入命令在全部階段之後重新執行原命令，不指定 operation；配號、筆數及三組報告 hash 不變 |
 
 共用字典只初始化一次。書冊與教師產製使用到相同字典鍵時，先核對內容一致；各功能仍各自回讀核對所需參照，不略過驗證。其他獨立 runner 的預設初始化行為保持不變。
@@ -31,7 +34,7 @@ I14最終回放通過且容器已確認移除，見[證據摘要](evidence/imple
 
 ## 重現
 
-先依 [Python 操作說明](../../../tools/ulist-normalize/README.md)重新轉換及獨立回放，並依 [匯入欄位對照](import-field-equivalence.md)建立原碼期望集。依 [容器操作說明](../../../docker/ulist-import-mssql/README.md)完成 CLI publish 與 BookReplay 建置，再執行：
+首次依[Python操作說明](../../../tools/ulist-normalize/README.md)轉換及獨立回放，並依[匯入欄位對照](import-field-equivalence.md)建立原碼期望集；重用已驗套件時核對全部hash，不將重用宣稱成重新清洗。依[容器操作說明](../../../docker/ulist-import-mssql/README.md)完成CLI publish與BookReplay建置，再執行。第2檔故障測試需Linux的cc，測試攔截器不納入產品：
 
 ```sh
 python3 docker/ulist-import-mssql/test-command-sequence.py \
@@ -50,4 +53,6 @@ python3 docker/ulist-import-mssql/test-command-sequence.py \
 
 ## 限制與後續
 
-完整 DOCX／渲染、長內容跨頁及最終 QA 仍需完成。原碼投影 oracle 不獨立證明全部候選資格；181 個匯入 issue 的欄位是報告對資料庫，不是完整原 Form 品質流程實跑。一般 314 項測試沿用 I13、52 項容器 xUnit 沿用 I11，與本輪全量連續驗收分開記錄。
+I25前兩輪未完成書冊命令。second確認跨校主管交錯順序造成BookSnapshotChanged，各校內序列、重複基數與文件模型相同；穩定分組六個子清單後，third以相同快照成功通過故障與重試。出版選校順序不變、校內排序不變，沒有藉移除snapshot參數繞過問題。失敗快照及診斷摘要保留。
+
+仍須完成實際PMingLiU、長內容跨頁及逐頁視覺檢查。I25的348項一般／77項容器測試與此全量回放分開記錄；Python27項沿用I19。原碼投影oracle不獨立證明全部候選資格；本輪使用I15品質oracle實跑原Form品質迴圈及核定差異，比對181個問題，但其正常輸入集合由候選提供。沒有執行原WinForms UI，也沒有正式DB功能驗收。

@@ -42,7 +42,7 @@
 | Q05 | 完整schema／indexes／trigger／配號 | 檢查既有DDL封存，缺項才補匯出；不連正式庫寫入 |
 | Q06 | 字典實際代碼及版本 | SYS_SYSTEM_DET、職級、行政區、出版排序快照與hash |
 | Q07 | 出版選校View | 取得ULISTBOOK_UNIVERSITY_LIST定義，不能以Teacher Query公開View代替 |
-| Q08 | Seed／GemBox／中文字型 | 固定依賴與可用授權、渲染環境，WI01／08 |
+| Q08 | Seed／文件元件／中文字型 | I25使用既有Open XML 3.5.1產DOCX，移除自行加入的新版GemBox授權與主機字型前提；PMingLiU實際渲染資源及逐頁檢查仍待補，WI08 |
 | Q11 | 前期公開baseline與WRONG期間映射 | 固定實際公開來源、年度、section及hash；不做跨期人員主檔 |
 | Q12 | 全量期望資料及程式／格式差異 | 按程式各路徑獨立oracle；沒有執行證據不得假定全通過 |
 | Q13 | 正式部署schema及ledger | 只影響未來正式交付，本輪測試庫可規劃 |

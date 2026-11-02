@@ -351,3 +351,14 @@ D06／M02補足後64案例為56已證、7部分、1未證，剩D07與7項書冊�
 - 私人探測不等於目前CLI：沒有呼叫產品Render、沒有字型／版面渲染，沒有完整故障重試。64案例仍58已證／5部分／1未證，6個書冊案例仍未結。
 - 原授權暫存0600檔已刪除，真實DOCX維持私人700目錄／600檔案，Git只存摘要及hash。無資料庫存取；77容器、344一般、27Python皆沿用既有通過證據，沒有重跑。
 - [相容性調查](book-renderer-compatibility.md)及[證據](evidence/implementation-book-renderer-compatibility.json)保留成功與失敗邊界。下一步利用既有OpenXML套件實作同版型的DOCX adapter，以消除自行增加的新版商業授權相依；不能把本輪探測當完整驗收。PMingLiU實際渲染仍缺資源，先前問題不重問。
+
+## I25：實際DOCX產檔、快照修正與四命令連續驗收
+
+- 前一commit為`52496412d`。書冊改用既有DocumentFormat.OpenXml 3.5.1，保留原BookModel、10校分檔、PMingLiU宣告、A4及原版型。移除新增GemBox授權／主機字型前提與舊參數，manifest為ulist.book-result.v2，FontRenderingVerified=false。產品不降用net30、不抑制相容性警告；發布前清空本專案既有publish目錄，避免殘留已移除元件。
+- 舊元件以無個資的11校合成模型產生獨立XML基準，含兩檔、多校區、空值、特殊文字、長校院系名、同名學院及中文十一標號。新版body內容／格式／分節對照及OpenXmlValidator通過。首次對照發現末段缺空pPr、table-style的tblLayout不符schema，修正後通過；fixture與資產hash可追溯，真實書冊未加入Git。
+- 全量first停在第2檔故障marker未出現，未保留該子程序狀態，不推定其原因。second新增診斷確認exit6／BookSnapshotChanged：2,479主管列的跨校交錯順序不同，所有逐校順序與多重集合、BookModel文件內容均相同。診斷摘要另有nested Values造成的TypeError，已修正，從已保存兩份快照獨立重算確認根因。
+- BookSnapshotTableOrder.Apply對六個子清單穩定按學校鍵分組，保留校內SQL順序及重複次數；Universities出版順序不動，仍一次SQL批次。school-groups.v1納入規則hash。回歸先得到有效1失敗／2通過，再實作轉綠；更早一輪另有fixture缺聯絡欄的失敗，未當成產品缺陷。一般348項及最新77項新容器測試全部通過，Release build／publish零警告錯誤。
+- 最終third重用I14標準套件，107,074來源在同一新容器真正執行四命令。正常／WRONG的200,782記錄及3,271,139存庫值對原碼一致；181品質問題對原Form及核定差異，正常集合仍由候選提供。專長QC18,317、教師查詢69,778，保留既有品質及拒絕資料。
+- 真正creat-book以唯讀帳號與固定快照：第2檔EIO、exit4／BookFailed／false，先確認第1份已存在，清除暫存且無成品；移除攔截器後同命令exit0，產15份／149校、714表／48,076格／466,300文字字元，內容／順序／對齊／分節及manifest hash一致。既有結果回exit3且檔案不變。三個寫入命令跨階段重送exit2／0／2、報告及匯入目標／全部五ledger不變；容器已確認移除。
+- Python27項沿用I19，清洗及逐格回放沿用I14，本批未重新清洗。正式庫未存取、沒有正式寫入。元培TVEDB:5009四列只略過公函補值；馬偕未核定跳過。第一次與第二次失敗容器也已清除，私人紀錄保留。
+- B02／B03／B04／B08補足，64案例為62已證／1部分／1未證；剩B07／B09的實際PMingLiU與逐頁版面，整體目標仍active。新版商業授權問題已取消，字型問題已問未答、不重問。詳[I25證據](evidence/implementation-book-docx.json)。本批更新worklog／handoff並atomic commit，不push，其他工作檔及stash保留。

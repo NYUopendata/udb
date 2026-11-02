@@ -13,7 +13,7 @@
 | Ulist.Application | 匯入、差異、查詢資料、書冊四個 use case；安排必要 IO 與交易 | Domain、Contracts、ports |
 | Ulist.Infrastructure.Excel | 標準 workbook reader、錯誤 Excel writer | Contracts、Application ports、Excel library |
 | Ulist.Infrastructure.SqlServer | 參照讀取、批次寫入、差異與投影 query、SQL transaction | Application ports、SQL driver |
-| Ulist.Infrastructure.Documents | BookModel 到 GemBox DOCX | Contracts、Application port、GemBox |
+| Ulist.Infrastructure.Documents | BookModel 到指定版型 DOCX | Contracts、Application port、DocumentFormat.OpenXml |
 | Ulist.Cli | 參數、DI composition root、stdout／exit code | Application＋adapter 組裝 |
 | Python normalizer | 原始來源轉成標準 workbook 與 provenance | profile／JSON 契約、Excel readers，無 DB |
 

@@ -1,10 +1,12 @@
 # 書冊產出元件相容性調查（I24）
 
+本頁保留I24調查當時的狀態。I25已依此結果改用[OpenXmlBookRenderer](../../../src/ulist-cli/src/IPWeb.Ulist.Documents/OpenXmlBookRenderer.cs)；目前產品介面及驗收邊界見[書冊說明](book.md)。下列舊產品相依不代表目前仍需GemBox授權。
+
 本輪完成私人相容性與完整內容探測，沒有更換產品依賴或將完整書冊驗收結案。前一commit為`27d8c2c32`；產品仍使用GemBox.Document 2026.10.123，64案例仍58已證／5部分／1未證。
 
 ## 實際問題與證據
 
-原授權可用於舊GemBox.Document 25.3.30.1365，但不能直接把目前產品套件降版：在.NET10連結原樣[GemBoxBookRenderer](../../../src/ulist-cli/src/IPWeb.Ulist.Documents/GemBoxBookRenderer.cs)建置，出現NU1701相容性警告與CS0246（舊版沒有FontFile）。本輪沒有壓掉警告，沒有改產品專案設定。
+原授權可用於舊GemBox.Document 25.3.30.1365，但不能直接把當時產品套件降版：在.NET10連結原樣GemBoxBookRenderer（commit `52496412d`的`src/ulist-cli/src/IPWeb.Ulist.Documents/GemBoxBookRenderer.cs`）建置，出現NU1701相容性警告與CS0246（舊版沒有FontFile）。I24沒有壓掉警告，沒有改產品專案設定。
 
 將同一檔的ValidateLayout、CreateDocument、CollegeNumber原樣擷取至私人探測程式，排除依賴新版FontFile的建構子與Render前置字型檢查後，文件建立部分可編譯。以System.IO.Packaging 10.0.2補足舊組件在.NET10的封裝相依，實際執行完整BookModel成功。這個程式不是產品CLI，不聲稱已驗證相同字型檢查、授權邊界或.NET10套件正式相容。
 

@@ -10,7 +10,7 @@ public static class CliHost
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
             output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book> [options]");
-            output.WriteLine("一覽表獨立CLI。書冊需要外部GemBox授權與指定字型；資料庫驗收限隔離容器。");
+            output.WriteLine("一覽表獨立CLI。書冊產出DOCX，保留版型指定字型；資料庫驗收限隔離容器。");
             return 0;
         }
         if (!Commands.Contains(args[0], StringComparer.Ordinal))
@@ -42,8 +42,8 @@ public static class CliHost
             }
             if (args[0] == "creat-book")
             {
-                output.WriteLine("ulist creat-book --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --output-dir <new-directory> [--layout <json>] [--universities-per-file <10>] [--license-env <ULIST_GEMBOX_LICENSE>] [--font-dir <directory>] [--snapshot <sha256>]");
-                output.WriteLine("只讀一覽表基礎資料，10校一檔；缺授權／字型或任一檔失敗時不發布半套書冊。");
+                output.WriteLine("ulist creat-book --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --output-dir <new-directory> [--layout <json>] [--universities-per-file <10>] [--snapshot <sha256>]");
+                output.WriteLine("只讀一覽表基礎資料，10校一檔；任一檔失敗時不發布半套書冊；產檔不代表已完成字型與逐頁渲染驗收。");
                 return 0;
             }
         }

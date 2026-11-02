@@ -88,9 +88,9 @@ ulist creat-book --year 114 --source all --section third --batch <id>
 
 BookModel明示學校、校區、沿革、簡史、行政／院系主管與學制。代理旗標為是時，以本列姓名顯示代理。預設10校一DOCX，校序及實際包含學校寫manifest；0校回EmptyScope。只讀DB、不發布網站、不觸發其他命令。
 
-實際介面及資源限制見[書冊設計](book.md)。授權由`--license-env`指定環境變數，字型目錄由`--font-dir`指定；未提供版型時使用PMingLiU預設版型。
+實際介面及資源限制見[書冊設計](book.md)。I25改用既有OpenXML套件；沒有商業授權或本機字型載入要求，未提供版型時仍宣告PMingLiU。`--license-env`與`--font-dir`已移除，傳入時明確拒絕，不接受無作用參數。
 
-字型及GemBox版本需可重現，授權由外部設定；缺字、截字或輸出失敗不能回成功。先完整產製暫存目錄，再發布輸出目錄。驗證內容、OOXML及實際渲染，不能只比較DOCX二進位hash。
+固定OpenXML版本與版型資產，先完整產製暫存目錄再發布輸出目錄；任何產檔失敗不得回Created。Created只表示整套檔案已發布，manifest明示FontRenderingVerified=false。整體驗收仍需內容、OOXML及實際字型／頁面檢查，缺字或截頁不得通過最終驗收，不能只比較DOCX二進位hash。
 
 ## 命令範圍
 

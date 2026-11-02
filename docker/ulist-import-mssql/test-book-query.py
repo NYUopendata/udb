@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full book-query and BookModel acceptance against original ExportDoc SQL in a fresh container. No rendering claim."""
+"""Full book query, BookModel and real creat-book DOCX acceptance in a fresh container. No visual-rendering claim."""
 import argparse
 from collections import Counter
 import hashlib
@@ -12,6 +12,7 @@ import time
 import traceback
 import pymssql
 from book_reference_snapshot import QUERIES
+from verify_book_documents import verify_documents
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -84,6 +85,7 @@ def derived_acceptance(reference_path,output,*,seed_references=True):
         request=dict(Scope=dict(Year=manifest['year'],Semester=manifest['semester'],Section=manifest['section'],BatchId=manifest['batch_id']),Source='all')
         request_file=folder/'request.json';request_file.write_text(json.dumps(request));request_file.chmod(0o600)
         env=dict(child_env,ULIST_BOOK_REPLAY_CONNECTION=f'Server=127.0.0.1,{port};Database=UlistImportCommit;User ID=import_reader;Password={reader_password};Encrypt=True;TrustServerCertificate=True')
+        env.pop('ULIST_COMMIT_CONNECTION',None)  # The book child only receives its read-only connection.
         started=time.monotonic();print(json.dumps(dict(stage='BookQueryStarted')),flush=True)
         process=subprocess.run(['dotnet',str(ROOT/'src/ulist-cli/tests/IPWeb.Ulist.BookReplay/bin/Release/net10.0/IPWeb.Ulist.BookReplay.dll'),str(request_file),str(folder/'model')],env=env,capture_output=True,text=True)
         if process.returncode:print(process.stdout);raise AssertionError('BookQueryFailed')
@@ -151,6 +153,66 @@ def derived_acceptance(reference_path,output,*,seed_references=True):
         for file in model['Files']:
             assert 1<=len(file['Schools'])<=10 and file['FileName']==str(file['Schools'][0]['RowId'])+'-'+str(file['Schools'][-1]['RowId'])+'.docx'
         assert {r['SourceRowId'] for r in model['Results']}=={r['Values']['SOURCE_ROW_ID'] for r in snapshot['SourceSchools']}
+        print(json.dumps(dict(stage='ActualBookCliStarted')),flush=True)
+        destination=folder/'docx'
+        cli=ROOT/'src/ulist-cli/artifacts/publish/ulist'
+        command=[str(cli),'creat-book','--year',str(manifest['year']),'--semester',str(manifest['semester']),
+                 '--section',manifest['section'],'--source','all','--batch',manifest['batch_id'],
+                 '--connection-env','ULIST_BOOK_REPLAY_CONNECTION','--snapshot',snapshot['ContentHash'],'--output-dir',str(destination)]
+        fault_result=None
+        if len(model['Files'])>=2:
+            library=folder/'book-write-fault.so';marker=folder/'book-write-fault.txt'
+            compile_fault=subprocess.run(['cc','-Wall','-Wextra','-Werror','-shared','-fPIC','-o',str(library),str(HERE/'book_write_fault.c'),'-ldl'],capture_output=True,text=True)
+            assert compile_fault.returncode==0,'BookFilesystemFaultBuildFailed'
+            library.chmod(0o600)
+            faulty=dict(env,LD_PRELOAD=str(library),ULIST_BOOK_FAULT_ROOT=str(folder),ULIST_BOOK_FAULT_FILE=model['Files'][1]['FileName'],
+                        ULIST_BOOK_FIRST_FILE=model['Files'][0]['FileName'],ULIST_BOOK_FAULT_MARKER=str(marker))
+            failed=subprocess.run(command,env=faulty,capture_output=True,text=True,timeout=240)
+            assert password not in failed.stdout+failed.stderr and reader_password not in failed.stdout+failed.stderr,'BookCredentialOutput'
+            failure_status=json.loads(failed.stdout)
+            diagnostic=dict(stage='BookFaultAttempt',cli_exit=failed.returncode,
+                            result={k:failure_status[k] for k in ('Status','Committed','SqlErrorNumber') if k in failure_status},
+                            marker_exists=marker.exists(),stderr_present=bool(failed.stderr))
+            diagnostic_file=folder/'book-fault-attempt.json'
+            diagnostic_file.write_text(json.dumps(diagnostic)+'\n');diagnostic_file.chmod(0o600)
+            print(json.dumps(diagnostic),flush=True)
+            if failure_status.get('Status')=='BookSnapshotChanged':
+                repeated=folder/'snapshot-diagnostic'
+                replay=subprocess.run(['dotnet',str(ROOT/'src/ulist-cli/tests/IPWeb.Ulist.BookReplay/bin/Release/net10.0/IPWeb.Ulist.BookReplay.dll'),str(request_file),str(repeated)],env=env,capture_output=True,text=True,timeout=240)
+                assert replay.returncode==0,'BookSnapshotDiagnosticFailed'
+                again=json.loads((repeated/'snapshot.json').read_text())
+                tables={name:dict(ordered_equal=rows==again['Tables'][name],multiset_equal=multiset(r['Values'] for r in rows)==multiset(r['Values'] for r in again['Tables'][name])) for name,rows in snapshot['Tables'].items()}
+                summary=dict(stage='BookSnapshotDiagnostic',content_hash_equal=snapshot['ContentHash']==again['ContentHash'],tables=tables)
+                print(json.dumps(summary),flush=True)
+                check=repeated/'comparison.json';check.write_text(json.dumps(summary)+'\n');check.chmod(0o600)
+            assert marker.exists() and marker.read_text()=='first_docx_present\n','BookSecondFileFaultNotReached'
+            assert failed.returncode==4 and json.loads(failed.stdout)==dict(Status='BookFailed',Committed=False),'BookSecondFileFaultOutcomeMismatch'
+            assert not failed.stderr and not destination.exists() and not list(folder.glob('.ulist-book-*')),'BookPartialOutputRemained'
+            fault_result=dict(second_file_write_failed=True,first_complete_docx_existed=True,cli_exit=4,
+                              status='BookFailed',temporary_and_final_output_absent=True,
+                              injection_library_sha256=hashlib.sha256(library.read_bytes()).hexdigest())
+            print(json.dumps(dict(stage='BookSecondFileFailureVerified')),flush=True)
+        process=subprocess.run(command,env=env,capture_output=True,text=True,timeout=240)
+        assert password not in process.stdout+process.stderr and reader_password not in process.stdout+process.stderr,'BookCredentialOutput'
+        assert process.returncode in (0,2) and not process.stderr,'ActualBookCliFailed'
+        cli_result=json.loads(process.stdout)
+        assert cli_result['Status'] in ('Created','CreatedWithIssues') and cli_result['Committed'] is False
+        assert cli_result['Schools']==len(schools) and cli_result['Files']==len(model['Files'])
+        cli_model=json.loads((destination/'book-model.json').read_text())
+        assert cli_model==model['Files'],'ActualBookCliModelMismatch'
+        assert json.loads((destination/'snapshot.json').read_text())==snapshot,'ActualBookCliSnapshotMismatch'
+        book_manifest=json.loads((destination/'manifest.json').read_text())
+        assert book_manifest['SchemaVersion']=='ulist.book-result.v2' and book_manifest['FontRenderingVerified'] is False
+        assert book_manifest['Committed'] is False and book_manifest['Renderer']=='DocumentFormat.OpenXml'
+        for item in book_manifest['Files']:
+            assert hashlib.sha256((destination/item['Name']).read_bytes()).hexdigest()==item['Sha256'],'BookManifestHashMismatch'
+        document_verification=verify_documents(model,destination)
+        fixed_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in destination.iterdir()}
+        occupied=subprocess.run(command,env=env,capture_output=True,text=True,timeout=60)
+        assert occupied.returncode==3 and json.loads(occupied.stdout)['Status']=='BookOutputExists'
+        assert {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in destination.iterdir()}==fixed_hashes,'BookExistingOutputChanged'
+        verification_file=folder/'docx-verification.json'
+        verification_file.write_text(json.dumps(document_verification,ensure_ascii=False,indent=2)+'\n');verification_file.chmod(0o600)
         with connect() as c:
             with c.cursor() as q:
                 for table,count in before.items():q.execute('SELECT COUNT(*) FROM dbo.['+table+']');assert q.fetchone()[0]==count,'ReadOnlyBookTableChanged'
@@ -158,7 +220,10 @@ def derived_acceptance(reference_path,output,*,seed_references=True):
         result=dict(status='Passed',database_acceptance='isolated_container_only',source_schools=len(snapshot['SourceSchools']),school_instances=len(schools),files_planned=len(model['Files']),
             selected_table_rows={k:len(v) for k,v in expected.items()},original_sql_all_values_and_multiplicity_equal=True,book_model_all_display_values_verified=True,
             school_college_admin_order_verified=True,source_school_dispositions_conserved=True,read_only_verified=True,reference_round_trip_verified=True,
-            references_sha256=hashlib.sha256(reference_path.read_bytes()).hexdigest(),query_seconds=elapsed,document_rendered=False,full_book_command_acceptance=False,
+            references_sha256=hashlib.sha256(reference_path.read_bytes()).hexdigest(),query_seconds=elapsed,document_rendered=False,docx_created=True,actual_book_cli_verified=True,full_book_command_acceptance=False,
+            book_cli_exit=process.returncode,docx_contents=document_verification,existing_output_rejected_unchanged=True,
+            second_file_fault_and_retry=fault_result,
+            visual_acceptance_pending=True,cli_sha256=hashlib.sha256((cli.parent/'ulist.dll').read_bytes()).hexdigest(),
             snapshot_sha256=hashlib.sha256((folder/'model/snapshot.json').read_bytes()).hexdigest(),model_sha256=hashlib.sha256((folder/'model/book-model.json').read_bytes()).hexdigest())
         report=folder/'verification.json';report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');report.chmod(0o600)
         print(json.dumps(result));return result
