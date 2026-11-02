@@ -1,0 +1,24 @@
+using System.Text.Json;
+using IPWeb.AccountingImport.Cli.Accounting;
+using IPWeb.AccountingImport.Contracts.Accounting;
+using IPWeb.AccountingImport.Contracts.Research;
+namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+
+public sealed class JsonResearchAuthorizationPersistence : IResearchAuthorizationPersistence
+{
+    public ResearchAuthorizationPersistenceResult Commit(ResearchAuthorizationWritePlan plan, ImportRequest request)
+    {
+        if(!plan.DryRun||request.Target!=ReportPersistenceTarget.Json) throw new AccountingImportException([new("PersistenceTargetMismatch","JSON requires a preview plan.",null,null)]);
+        if(string.IsNullOrWhiteSpace(request.OutputPath)) throw new AccountingImportException([new("MissingOutputPath","JSON output required.",null,null)]);
+        var path=Path.GetFullPath(request.OutputPath);
+        if(new[]{plan.OriginalPath,request.FilePath,request.SourceManifestPath}.Where(p=>!string.IsNullOrWhiteSpace(p)).Any(p=>string.Equals(Path.GetFullPath(p!),path,StringComparison.Ordinal))||
+            File.Exists(path)||Directory.Exists(path)||new FileInfo(path).LinkTarget is not null)
+            throw new AccountingImportException([new("OutputInputCollision","Output must be a new path.",null,null)]);
+        var result=new ResearchAuthorizationPersistenceResult("json",plan.Rows.Length,0,path,false);
+        var bytes=JsonSerializer.SerializeToUtf8Bytes(new{schema="ipweb.research.research-authorization.persistence-artifact.v1",persistence=result,writePlan=plan},new JsonSerializerOptions{WriteIndented=true});
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        using var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);
+        stream.Write(bytes);
+        return result;
+    }
+}

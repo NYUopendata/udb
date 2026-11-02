@@ -1,0 +1,105 @@
+schema: ipweb.contract.v1
+id: research.teacher_research_sponsor
+metadata:
+  version: 1.1.0
+  status: locked_for_skeleton_and_offline_acceptance
+  date: '2026-10-05'
+  narrative: review.md
+  bdd: business.feature.md
+  lock_status: locked
+  implementation_authorized: true
+scope:
+  report: research-5
+  legacy_form: ImportExcel/OpenData/Research/FrmSirdTeacherResearchSponsor.cs
+  table: dbo.SIRD_TEACHER_RESEARCH_SPONSOR
+  command: teacher-research-sponsor
+  excluded: [kernel_changes, second_executor, eighth_stage, source_mutation, production_db_access, commit, push, claiming_downstream_teacher_average_acceptance]
+decisions:
+  D01: user_approved_existing_GetUniversityKeyByNormalizedId_exact_active_nonold_no_CURRENT_2026_10_05
+  D02: user_approved_legacy_int32_zero_fallback_with_located_nonblocking_warning_2026_10_05
+  D03: user_approved_research5_offline_overlay_2026_10_05_formal_metadata_not_verified
+  D01_missing_ambiguity: user_approved_2026_10_05_one_match_use_zero_or_multiple_reject_with_source_location
+source:
+  input: shared_normalized_workbook_and_manifest
+  provenance: verify_original_and_normalized_sha256_and_raw_cell_coordinates_before_query
+  headers: [年度, 學校代碼, 學校名稱, 學系代碼, 學系名稱, 計畫主持人類別, 計畫名稱, 教育部, 科技部, 經濟部, 勞動部, 農委會, 其他政府部門, 企業資助金額(B), 其他單位資助金額(C), 學校自籌金額(D)]
+  header_mapping: unique_exact_trimmed_name_not_offset
+  blank_rows: first_physical_blank_row_terminates
+  unsupported_cells: [formula, boolean, error, date, merged_range]
+  numeric_source: original_numeric_exact_Int32_canonical_integer_text_other_numeric_tokens_remain_invalid_Int32_no_rounding
+  text_source: trim_preserve_identifier_leading_zeros
+  university_code: shared_UniversityCode_trim_numeric_padleft_four_keep_alphanumeric_no_old_to_new_remap
+  school_query: exact_normalized_ID_active_Y_master_IS_OLD_null_or_non_Y_QuerySingleOrDefault_rejects_ambiguity
+  lookup_errors: zero_UniversityNotFound_multiple_UniversityLookupAmbiguous_other_UniversityLookupUnavailable_all_include_source_row_and_code
+  numeric_conversion: numeric_cells_only_exact_integral_Int32_to_invariant_integer_text_text_cells_never_numeric_coerced
+  profiles:
+    - id: hedb_113_third
+      path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研5.專任教師獲資助「學術研究」計畫經費.xlsx
+      sha256: 3799606d0dd7974a5f7e224001d63bd08d6aa6efea3ff312b2aa3530793987c2
+      sheet: 工作表1
+      rows: 15637
+      target_rows: 140733
+    - id: tvedb_113_third
+      path: /home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研5.專任教師獲資助「學術研究」計畫經費.xlsx
+      sha256: bd36347ee382c97174186f7b0deae76e17c75018053ae48603474af4fb70a965
+      sheet: 工作表1
+      rows: 2294
+      target_rows: 20646
+  historical_profiles: inventoried_not_yet_accepted
+architecture:
+  definition: Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition
+  executor: Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor
+  stages:
+    - {role: ReadSource, interface: IReadSourceStage, input: ImportRequest, output: TeacherResearchSponsorSource, responsibilities: [verify_provenance, read_cells, materialize_university_snapshot]}
+    - {role: Validate, interface: IValidateStage, input: TeacherResearchSponsorSource, output: TeacherResearchSponsorValidated, responsibilities: [validate_unique_headers, validate_row_shape, reject_unsupported_profile]}
+    - {role: ApplyBusinessRules, interface: IApplyBusinessRulesStage, input: TeacherResearchSponsorValidated, output: TeacherResearchSponsorRuled, responsibilities: [parse_integer_amounts, resolve_school, map_director_and_sponsor, collect_warnings]}
+    - {role: ShapeTarget, interface: IShapeTargetStage, input: TeacherResearchSponsorRuled, output: TeacherResearchSponsorShaped, responsibilities: [expand_nine_sponsors_in_order, preserve_duplicate_source_rows]}
+    - {role: PrepareWrite, interface: IPrepareWriteStage, input: TeacherResearchSponsorShaped, output: TeacherResearchSponsorWritePlan, responsibilities: [project_exact_twenty_fields, validate_text_capacity, apply_batch_clock]}
+    - {role: Commit, interface: ICommitStage, input: TeacherResearchSponsorWritePlan, output: TeacherResearchSponsorCommitResult, responsibilities: [invoke_report_persistence_port]}
+    - {role: ProjectResult, interface: IProjectResultStage, input: TeacherResearchSponsorCommitResult, output: TeacherResearchSponsorOutcome, responsibilities: [summary_trace_warnings]}
+  models: [readonly_source_cells, immutable_business_records, shaped_facts, exact_persistence_model]
+  persistence_port: ITeacherResearchSponsorPersistence
+  query: existing_IUniversityQueryService_GetUniversityKeyByNormalizedId_no_new_method_no_SQL_change
+  forbidden_in_rules: [database, json, bulkcopy, sequence, console]
+business:
+  grain: each_source_row_times_nine_sponsors_no_deduplication
+  year: source_cell_signed_Int32
+  director_mapping: {專任教師: A, 其他專任教師: B, 行政人員: C, 學校: D, 研究人員: E}
+  unknown_director: preserve_original_text
+  sponsor_mapping: {教育部: G1, 科技部: G2, 經濟部: G3, 勞動部: G4, 農委會: G5, 其他政府部門: G6, 企業資助金額(B): E, 其他單位資助金額(C): O, 學校自籌金額(D): S}
+  sponsor_order: [G1, G2, G3, G4, G5, G6, E, O, S]
+  amount: signed_Int32_try_parse_invalid_zero_with_located_warning_user_approved
+  department_id_and_isced_id: same_trimmed_source_學系代碼
+  unknown_school: zero_matches_reject_entire_batch_no_writes_no_dash_no_skip
+  source_path_policy: last_match_高教_HEDB_技專_TVEDB_統計處_STAT_default_empty
+warnings:
+  negative_amount: one_warning_per_source_row_with_negative_sponsors_preserve_value_and_continue
+  invalid_amount: approved_per_cell_warning_zero_fallback
+  ownership: per_import_immutable_snapshot_no_shared_mutable_state
+  failure: retain_collected_warnings_when_downstream_fails
+persistence:
+  schema: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_TEACHER_RESEARCH_SPONSOR.md
+  columns: [RPT_SEQ, RESEARCH_SPONSOR_KEY, RESEARCH_SPONSOR_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, DEPARTMENT_ID, ISCED_ID, DEPARTMENT_NAME, DIRECTOR_TYPE, DIRECTOR, PROJECT_ID, PROJECT_NAME, SPONSOR, DOLLAR, HAVE_DATA, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  nullable: [DEPARTMENT_ID, ISCED_ID, DIRECTOR, PROJECT_ID]
+  dollar_type: int_not_decimal
+  fixed: {RESEARCH_SPONSOR_SERIAL_KEY: 1, DIRECTOR: '-', PROJECT_ID: '-', HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  audit: yyyy/MM/dd_HH:mm:ss_one_injected_batch_clock
+  key: SEQ_RPT_12_uppercase_hex_same_transaction_as_bulk
+  rpt_seq: required_server_identity_guard_before_key_allocation_no_client_assignment
+  mode: append
+  providers: [json_new_artifact, explicit_mssql]
+  dry_run: no_write_no_sequence_consumption_reject_mssql_before_read
+  offline_overlay:
+    approved_by_user: '2026-10-05'
+    identity: [101, 3]
+    collation: Chinese_Taiwan_Stroke_CI_AS
+    university_reference: simulated_source_derived_explicit_fixture
+    formal_schema_verified: false
+    formal_reference_replay_verified: false
+acceptance:
+  schema: compare_all_twenty_columns_type_length_nullability_order_and_identity
+  oracle: independent_original_workbook_reader_not_cli_output_as_expected
+  replay: two_imports_each_source_no_reset_existing_rows_unchanged
+  values: all_columns_ordered_and_sponsor_director_year_sums_with_wide_accumulator
+  rollback: real_failed_bulk_preserves_target_rows_and_SEQ_RPT_retry_succeeds
+  evidence: explicit_formal_metadata_NOT_VERIFIED_and_simulated_reference_label

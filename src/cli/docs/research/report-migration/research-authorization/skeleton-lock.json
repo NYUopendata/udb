@@ -1,0 +1,15 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Contracts/Research/ResearchAuthorizationContracts.cs": "ab1fe68498d46951b3e3b10b4bca88b5e44f0f08b4c6212e632234b72ed0f3ea",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/ResearchAuthorizationCommand.cs": "4def76d4196a9846b0dc7a5df5538ab6ff963153474b14121387db3e34d50f49",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Research/ResearchAuthorizationStages.cs": "5261fcdd8d88d5e6b79cde976b5bb97c1c9cbd627ec72a04ae0f20d451b96ec8",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Research/ResearchAuthorizationImporter.cs": "bb8335147417784f0f22518a59890e3a1cdecf705823442aa3f30b5abb4545ab",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Queries/ResearchAuthorizationUniversityQueryService.cs": "7c5f73f231b45591dec2336eebf543e72b4a17c7562e9bce4956c3cf2db6e393",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonResearchAuthorizationPersistence.cs": "c2d4bd72087fb5cf86c62e80c8213cf3f1c84be538fc91b51faaf0f036339cd6",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlResearchAuthorizationPersistence.cs": "f5ee975a9d93e3ff91c69c918aad0e02a1a428728a741ff6a3639771ec392b2f",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ResearchAuthorizationDataTable.cs": "502c4f08d2da9dc449d06ee54e6980f5445627f76b7ef2210f0832f232cdfd1c",
+  "src/cli/tests/IPWeb.ResearchImport.ResearchAuthorization.Tests/ResearchAuthorizationCommandTests.cs": "d43e13aae56ab58d393f097b7fcfdf81f9560f472021416191efa3ba8fdc91ae",
+  "src/cli/tests/IPWeb.ResearchImport.ResearchAuthorization.Tests/ResearchAuthorizationPipelineTests.cs": "396607e35f2e5f9c5904eae5bf3be87e306716213c34a47d11eb937bc183a479",
+  "src/cli/tests/IPWeb.ResearchImport.ResearchAuthorization.Tests/ResearchAuthorizationBehaviorTests.cs": "7fd0f36dfd2f091d03c61c68a057c1f9c2121a46c5500484ac520c03af05c7f5",
+  "src/cli/docs/research/report-migration/research-authorization/contract.yaml": "40e24bd3b16d2429f2d69767dfe412f9bd4d82b3be33d1626be1f540d5e303c6",
+  "src/cli/docs/research/report-migration/research-authorization/expected-graph.json": "c265ad1219bdef81823df2d701f9d80cf600739278727e7c724dc5fa539ca33f"
+}

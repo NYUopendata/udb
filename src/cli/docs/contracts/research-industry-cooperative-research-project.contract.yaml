@@ -1,0 +1,162 @@
+schema: ipweb.contract.v1
+id: research.industry_cooperative_research_project
+metadata:
+  version: 1.3.0
+  status: formal_schema_readonly_verified_review_fix_tested_pending_pr_review
+  narrative: narratives/research-industry-cooperative-research-project.md
+  runtime_implementation_authorized: true
+scope:
+  report_ids: [research-1]
+  command_candidate: research-industry-cooperative-research-project
+  target_table: SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT
+  excluded: [research-2-independent-import, formal-database-writes, legacy-net48-build]
+architecture:
+  executor: Infrastructure.Seed.DataPipeline
+  stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  source_dto: readonly_normalized_workbook_row
+  business_model: one_source_row_with_twelve_named_metrics
+  persistence_model: exact_database_column_names_and_nullability
+  query: shared_IUniversityQueryService_readonly_Dapper
+  lookup_snapshot_owner: ReadSource
+  business_rules_effect: pure_snapshot_consumer
+  error_precedence_change: ReadSource lookup errors may precede invalid numeric business errors; approved architecture difference, not legacy failure-order equivalence.
+  persistence_boundary: single_report_port_with_json_and_mssql_adapters
+  new_shared_executor: forbidden
+source:
+  profile_selection: explicit_independent_test_corpora_not_business_version_approval
+  root: /home/cys/external/plan-work
+  raw_mutation: forbidden
+  output_alias_protection: reject_output_aliasing_original_source_normalized_workbook_or_manifest_before_lookup
+  json_output_policy: new_path_only_reject_existing_file_directory_or_link_before_lookup_and_atomic_CreateNew_in_provider
+  manifest: required_existing_SourceManifestPath
+  manifest_fields: [sourcePath, sourceSha256, outputSha256]
+  provenance_order: verify_manifest_and_current_source_and_output_hashes_before_lookup
+  source_identity: manifest_original_full_sourcePath
+  missing_or_unreadable_source: fail_no_portable_artifact_fallback
+  header_row: 1
+  required_identifiers: [年度, 學校代碼, 學校名稱, 代表單位]
+  old_fifteen_column_profile: unsupported_missing_representative_unit
+  profiles:
+    - id: hedb-113-second
+      path: 匯入資料/11410/資訊公開/高教/第二次/研究類/高教-113-研1.學校承接各單位資助「各類計畫經費」.xlsx
+      sheet: 工作表2
+      sha256: c8c59088c52a42e74c0e35b4c97e0f64e43f72817b9581e8ebdf335f47dc1641
+      candidate_source_rows: 85
+    - id: hedb-113-third
+      path: 匯入資料/11410/資訊公開/高教/第三次/研究類/高教-113-研1.學校承接各單位資助「各類計畫經費」.xlsx
+      sheet: 工作表1
+      sha256: 1d18d13b1c4db67a38e49d983b0a6c04a5720247e60293e5a55734f0fc352347
+      candidate_source_rows: 85
+    - id: tvedb-113-third
+      path: 匯入資料/11410/資訊公開/技專/第三次/研究類/113-技專-研1.學校承接各單位資助「各類計畫經費」.xlsx
+      sheet: 工作表1
+      sha256: d02aa7833bf46d9cfd8e7d3a085c149be360b4bc63ed84af5501dc8239cedf31
+      candidate_source_rows: 74
+rules:
+  metric_parse: decimal_with_parentheses_thousands_decimal_point_and_leading_sign
+  rounding: zero_decimal_places_midpoint_away_from_zero
+  signed_amounts: preserve_legacy_acceptance
+  money_capacity: decimal_12_0
+  university:
+    authority: User approved unified UniversityQueryService; shared-university-lookup.contract.yaml v3.0.
+    intentional_legacy_difference: Active non-old source-master selection replaces unfiltered Public.GetUniversity; presentation CURRENT state does not constrain import eligibility.
+    missing: persist_hyphen_as_legacy
+    ambiguous: fail_shared_lookup
+    fixture_requirement: all_source_codes_accounted_for_in_reference_snapshot_before_acceptance
+  representative_unit: preserve_source_text_with_schema_capacity_check
+  metrics:
+    - {header: 全校總經費, fund: T, project: N}
+    - {header: 政府部門資助產學合作計畫, fund: G, project: A}
+    - {header: 政府部門資助產學合作基礎/環境建構之補助計畫, fund: G, project: B}
+    - {header: 政府部門資助學術研究計畫, fund: G, project: C}
+    - {header: 政府部門資助委訓計畫, fund: G, project: D}
+    - {header: 政府部門資助其他計畫, fund: G, project: E1}
+    - {header: 企業部門資助產學合作計畫, fund: E, project: A}
+    - {header: 企業部門資助產學合作基礎/環境建構之補助計畫, fund: E, project: B}
+    - {header: 企業部門資助委訓計畫, fund: E, project: D}
+    - {header: 其他單位資助產學合作計畫, fund: O, project: A}
+    - {header: 其他單位資助產學合作基礎/環境建構之補助計畫, fund: O, project: B}
+    - {header: 其他單位資助委訓計畫, fund: O, project: D}
+  report_metadata:
+    serial: 1
+    have_data: Y
+    active: N
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+    date_format: yyyy/MM/dd HH:mm:ss
+    data_source: legacy_filename_contains_high_education_then_technical_then_statistics_override
+persistence:
+  mode: append
+  business_key: SYS_SEQ_SEQ_RPT_twelve_uppercase_hex
+  transaction: sequence_allocation_and_all_bulk_rows_atomic
+  rpt_seq: database_owned_identity_with_constant_zero_uncommitted_placeholder
+  schema_guard: validate_all_fifteen_ordered_columns_types_lengths_precision_scale_nullability_identity_computed_and_varchar_codepage_before_sequence_allocation
+  schema_mismatch: TargetSchemaMismatch_before_sequence_or_bulk_no_database_changes
+  identity_from_business_key: forbidden
+  offline_identity_assumption: Historical IDENTITY(101,3) fixture remains an isolated test; formal SELECT on 2026-10-06 confirmed IDENTITY(1,1), decimal(12,0) and CP950.
+  schema_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.md
+  nullable_fields: [REPRESENTATIVE_UNIT]
+  dry_run_mssql: reject_before_source_read
+  json_output: explicit_artifact_required
+  json_committed_rows: zero_prepared_count_preserved_no_database_side_effects
+acceptance:
+  required: [source_checksum_unchanged, normalized_values_exact, full_json_values, sql_all_fifteen_columns, twelve_bucket_sums, two_no_reset_imports, existing_rows_unchanged, sequence_exact, actual_bulk_failure_rollback]
+  identity_gap_after_failure: allowed
+  evidence_target: tier_A_direct_workbook_to_database
+  formal_reference_acceptance: latest_113_sources_isolated_replay_passed_2026_10_05_not_production_writes
+  gates: [contract_review, qa_review, red, implementation, roslyn_review, green, schema_and_bootstrap, source_acceptance, independent_review, scoped_commit, worklog_handoff]
+
+review:
+  reviewer: root
+  decision: PASS_WITH_CONDITIONS
+  conditions:
+    - filename_unknown_empty_and_last_matching_if_wins
+    - exact_legacy_blank_trim_numeric_and_year_rules
+    - explicit_simulated_reference_not_formal_signoff
+  evidence: ../research/report-migration/research-1-design-review.md
+lexical:
+  first_all_blank_cells_row: terminate
+  whitespace_text_cell: not_blank_cell
+  trimming: source_values_trimmed_before_parsing
+  data_formatter: instantiated_but_unused_by_legacy
+  decimal_culture: current_culture_as_legacy_decimal_parse
+  exponent_amount: reject
+  empty_amount: reject
+  year: sql_int_conversion_empty_string_zero_otherwise_signed_int32
+  filename_unknown: ''
+  filename_precedence: [高教, 技專, 統計處]
+  normalized_filename: preserve_original_source_token_classification_no_invented_origin
+acceptance_db:
+  # Historical simulated fixture configuration; latest formal snapshot replay is recorded under acceptance above.
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  university_key_prefix: UT-
+  reference_mode: simulated_explicit_keys
+  formal_reference_acceptance: NOT_RUN
+  actual_dependencies: [SYS_B_UNIVERSITY, SYS_SEQ, SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT]
+  baseline_only: [SYS_B_PERIOD, SSYS_COMBOBOX_LIST, SYS_SYSTEM_DET, SYS_RPT_MST, OPENDATA_B_SBRD_UNIVERSITY_MTL]
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
+      seed_source: explicit_simulated_source_school_keys
+    - object_name: OPENDATA_B_SBRD_UNIVERSITY_MTL
+      object_role: historical_fixture_only
+      required_by_callsite: false
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs]
+      seed_source: simulated_current_non_old_projection
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlIndustryResearchPersistence.cs]
+      seed_source: SEQ_RPT_NOW_VALUE_0_independent_of_identity
+    - object_name: SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.md
+      callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlIndustryResearchPersistence.cs]
+      seed_source: empty_table_then_explicit_sentinel
+      reset_policy: no_reset_between_rounds_or_rollback_retry

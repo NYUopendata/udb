@@ -1,0 +1,287 @@
+{
+  "scope": "research6 category1 only; no research7; no academic exchange",
+  "base_commit": "c7acb4ab474304a5dc84054cb5331f6a1cadd141",
+  "file_count": 48,
+  "files": [
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-05-research6-mapping.md",
+      "stage_policy": "whole_file",
+      "sha256": "958067996c24445a4e08e8ed7d8e71d1318d5a1c0ac6886d9c754873839120cb"
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-05-research6-second-agent-review-prompt.md",
+      "stage_policy": "whole_file",
+      "sha256": "6d660438a45497f23907f36a8b8f9fe24f128c772b038abf5a9cdb87d176c4c5"
+    },
+    {
+      "path": "src/cli/IPWeb.AccountingImport.slnx",
+      "stage_policy": "whole_file",
+      "sha256": "9ffe3601cc246e3f835bc8b6abc7ebe7052bc6893b655bed0b242ba25de1d8fe"
+    },
+    {
+      "path": "src/cli/docs/contracts/CHANGELOG.md",
+      "stage_policy": "whole_file",
+      "sha256": "b5d1477932ae23534e6ac27a7f02e749699d494b73e6cb8abf569137cffe99c2"
+    },
+    {
+      "path": "src/cli/docs/research/handoff.md",
+      "stage_policy": "research6_delta_only",
+      "sha256": "11b43224e87a5ca00f5bdeb436c243c6242d48e294a87cc44f399b9b11ba7273"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/research-migration-checklist.md",
+      "stage_policy": "research6_delta_only",
+      "sha256": "07fa156083fbe5f16520f2a1689f82ce395f7023fc1d91f0fd4462be65ac318c"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/research-migration-checklist.yaml",
+      "stage_policy": "research6_delta_only",
+      "sha256": "07a1b905274fe0e246773f1efe1de1650cf86482f8b0058e11b1d5f2f5a0df64"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/acceptance.md",
+      "stage_policy": "whole_file",
+      "sha256": "e5ea1be428f469660f002cd8400c0daac9dea413feb6330c632e8339fc9cbf45"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/architecture-review.md",
+      "stage_policy": "whole_file",
+      "sha256": "5eb9107b6d469afe6010b5de07398b4da6160bea78d0ac4825c958b3b5f1a844"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/architecture.py",
+      "stage_policy": "whole_file",
+      "sha256": "a6ba3ca2c28541c6f418ca94392b79d44e0f813091a099c9b0b0faeb7fe9bded"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/business.feature.md",
+      "stage_policy": "whole_file",
+      "sha256": "76e06057fe0b79ecde9cec7cc48cf6708ae58e1c2d5add2e87baf0b1f42ff89e"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/closeout-lineage.json",
+      "stage_policy": "whole_file",
+      "sha256": "17ae02f66c772675bcd195f7eb1b4402840d3670502199e5855e139b3af33ac1"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/contract.candidate.yaml",
+      "stage_policy": "whole_file",
+      "sha256": "b64fd792e79224b7fe263ae648d2680881f158eabdad7474da5e13a0afdf69c4"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/contract.yaml",
+      "stage_policy": "whole_file",
+      "sha256": "a78c031817c6cee89d8a7abcbd7eb8cfbf6f6513979addbc290268451d546736"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/delivery-files.json",
+      "stage_policy": "whole_file",
+      "sha256": null
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/dependency-inventory.md",
+      "stage_policy": "whole_file",
+      "sha256": "cfd6cd05ca590af85a98262b535aed9ee3f61b50543e2eb5a7a555754e140657"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/dirty-protection.json",
+      "stage_policy": "whole_file",
+      "sha256": "1a2902d43074610da4680fb5618c5264503ea411c39a0f463adea3c51dc64017"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/expected-graph.json",
+      "stage_policy": "whole_file",
+      "sha256": "70ce52770d0db1cdcef6f10907a85af827c6c0837e71acb3fbc4df46c21185e7"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/handoff.md",
+      "stage_policy": "whole_file",
+      "sha256": "8fe9f2bc1f7cf15969df06582e175768171fd8e5965bf41fe11f8fcbb651ef4d"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/migration-lessons.md",
+      "stage_policy": "whole_file",
+      "sha256": "efcac85c41aa4ad1062b5e2d90359806a6c22a3738f5ac17b074a9494046f0da"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/observed-graph-corrected.json",
+      "stage_policy": "whole_file",
+      "sha256": "6f506afa10bb63590f2fa983d332e8247ecd6ad92f79830edc981338fc8f5a62"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/observed-graph.json",
+      "stage_policy": "whole_file",
+      "sha256": "722745978eabda2c9700d66d1fa22245faacb27ae4283284a571a1bfed8eb634"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/review.md",
+      "stage_policy": "whole_file",
+      "sha256": "ab687180e16308aa147aeb20d9f095cc641b56b48f6d76ed232eaff4c6593e00"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/root-acceptance-review.md",
+      "stage_policy": "whole_file",
+      "sha256": "b38599554a08d1a2d8a8cf59c2c3959232caee9aff0db32d21eea7a009927f93"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/root-contract-review.md",
+      "stage_policy": "whole_file",
+      "sha256": "5d49797b0a0cae3a61533b7c260d9573342452a9e8ba1f50598a1411349e7a19"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/root-expected-review.md",
+      "stage_policy": "whole_file",
+      "sha256": "8dbb9b19f8b7e687fcd1ded009ee335e6f72f4e4a3d688e8b01b9700728419ac"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/root-implementation-review.md",
+      "stage_policy": "whole_file",
+      "sha256": "5a83a48a6811644f7f961d9d7dec0a29151434c2fa15f680a90aa2b2d95848ac"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/skeleton-graph.json",
+      "stage_policy": "whole_file",
+      "sha256": "9e0dd482f85a90c9cb39d51075bbd37807ac6588d84140092e585b62ca278a63"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/skeleton-red.md",
+      "stage_policy": "whole_file",
+      "sha256": "d953a02a8727fc732498164c7a1c805cba172ea9e498878d58a2fb45f10105b9"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/source-audit.json",
+      "stage_policy": "whole_file",
+      "sha256": "5cd5a9435648536cd8bc82b13fc15e0a834ba71544f75d8113239561117029ca"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/sql-test-packet.md",
+      "stage_policy": "whole_file",
+      "sha256": "3fbbe7f9bac65700b63effb377a57ba95e7a3b2980ee1c70b1caa461957d6186"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/usage.md",
+      "stage_policy": "whole_file",
+      "sha256": "401b47abb28598603dc8aab4408bba696bb4bafca34d31d5fbd86266103fe916"
+    },
+    {
+      "path": "src/cli/docs/research/report-migration/spin-out/worklog.md",
+      "stage_policy": "whole_file",
+      "sha256": "816c60f665be010a8ddd677e1f4fd299f450fab73d71ca45d9116fbf0cc28bde"
+    },
+    {
+      "path": "src/cli/docs/research/worklog.md",
+      "stage_policy": "research6_delta_only",
+      "sha256": "d93db69719280fcba8c0e11697337c851ca18ed0d2f78898b2a6c8246cc3c894"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SpinOutCommand.cs",
+      "stage_policy": "whole_file",
+      "sha256": "ebc652b5317974297914e44ff61aee0aacf4c5390c1d4b825889ff399848b5a9"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSpinOutPersistence.cs",
+      "stage_policy": "whole_file",
+      "sha256": "a7e1a3c3c7c46219ba0bac6c528d9cc3e0060e060ad50fbc71894db0073d4211"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SpinOutDataTable.cs",
+      "stage_policy": "whole_file",
+      "sha256": "1c07f34146210df0de966f92fd8e7ae5baa205e0dc0c936b9f24d855c05fc90c"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSpinOutPersistence.cs",
+      "stage_policy": "whole_file",
+      "sha256": "31775e598195d5278268065be8ade4582c6a09b5b9d2399f75eff9d4e68c9fd0"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs",
+      "stage_policy": "whole_file",
+      "sha256": "32c6d9e73302bf31b15ad643cfbb201c992a169ed721b03d58bc3381e260700f"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Queries/SpinOutUniversityQueryService.cs",
+      "stage_policy": "whole_file",
+      "sha256": "31e788f6b225cbe0ad694905475d08587c5aa7ea482c78e4e149db627f77555a"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Research/SpinOutImporter.cs",
+      "stage_policy": "whole_file",
+      "sha256": "4663989a670f277f4d3109e9749ecc15005e5d7896406a4da72bf0393071fb10"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Cli/Research/SpinOutStages.cs",
+      "stage_policy": "whole_file",
+      "sha256": "fba798c117dd1cfe31c6dad54dc845e56949bf7e43bfea5a7d76d73dea76f201"
+    },
+    {
+      "path": "src/cli/src/IPWeb.AccountingImport.Contracts/Research/SpinOutContracts.cs",
+      "stage_policy": "whole_file",
+      "sha256": "2f348633f5654b4508be8fd7cb4754abe8985292e9065b9b86ad73bf9c0cd45d"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.ResearchImport.SpinOut.Tests/IPWeb.ResearchImport.SpinOut.Tests.csproj",
+      "stage_policy": "whole_file",
+      "sha256": "fc406d2e2c79da17d185fba12d0e5caca6412678c28a07bb108afb40bb0a6d79"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.ResearchImport.SpinOut.Tests/SpinOutBehaviorTests.cs",
+      "stage_policy": "whole_file",
+      "sha256": "c35c447002b2de3c61ba5cb9a66b7d12bf3f67eba44f8913b3ecf46ed989ad71"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.ResearchImport.SpinOut.Tests/SpinOutPipelineTests.cs",
+      "stage_policy": "whole_file",
+      "sha256": "5f10c69ec6f30c7fe52130512bde1da0e8ba8c3b9abaa302b3d83b0513a7a203"
+    },
+    {
+      "path": "src/cli/tests/python/test_research_spin_out_acceptance.py",
+      "stage_policy": "whole_file",
+      "sha256": "163e5defc7ab67756c9c12f951ea44d540eb01030da71557a14291b2a5a361f8"
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_spin_out_acceptance.py",
+      "stage_policy": "whole_file",
+      "sha256": "de28c0f210c67669d472f9838daef031cc872137847e803568e1db6636021f10"
+    }
+  ],
+  "self_hash_policy": "delivery manifest excludes own hash",
+  "excluded_initial_dirty_files": [
+    "src/cli/docs/research/closeout-lineage.json",
+    "src/cli/docs/research/report-migration/research-2-acceptance.md",
+    "src/cli/docs/research/report-migration/research-2-adapter-red.md",
+    "src/cli/docs/research/report-migration/research-2-architecture-review.md",
+    "src/cli/docs/research/report-migration/research-2-behavior-red.md",
+    "src/cli/docs/research/report-migration/research-2-bootstrap-attempt2-review.md",
+    "src/cli/docs/research/report-migration/research-2-bootstrap-readonly-gate.md",
+    "src/cli/docs/research/report-migration/research-2-bootstrap-review.md",
+    "src/cli/docs/research/report-migration/research-2-bounds-red.md",
+    "src/cli/docs/research/report-migration/research-2-bundle-red.md",
+    "src/cli/docs/research/report-migration/research-2-classification-red.md",
+    "src/cli/docs/research/report-migration/research-2-db-design-candidate.md",
+    "src/cli/docs/research/report-migration/research-2-design-review.md",
+    "src/cli/docs/research/report-migration/research-2-extension-red.md",
+    "src/cli/docs/research/report-migration/research-2-replay-plan.md",
+    "src/cli/docs/research/report-migration/research-2-school-code-red.md",
+    "src/cli/docs/research/report-migration/research-2-setup-red.md",
+    "src/cli/docs/research/report-migration/research-2-source-coverage.md",
+    "src/cli/docs/research/report-migration/research-2-source-green.md",
+    "src/cli/docs/research/report-migration/research-2.contract.candidate.yaml",
+    "src/cli/docs/research/report-migration/research-2.contract.yaml",
+    "src/cli/docs/research/report-migration/research-authorization/business.feature.md",
+    "src/cli/docs/research/report-migration/research-authorization/contract.candidate.yaml",
+    "src/cli/docs/research/report-migration/research-authorization/handoff.md",
+    "src/cli/docs/research/report-migration/research-authorization/narrative.md",
+    "src/cli/docs/research/report-migration/research-authorization/review.md",
+    "src/cli/docs/research/report-migration/research-authorization/source-audit.json",
+    "src/cli/docs/research/report-migration/research-authorization/worklog.md",
+    "src/cli/docs/research/report-migration/source-inventory.json",
+    "src/cli/tests/python/test_research_derived_acceptance.py",
+    "src/cli/tests/python/test_research_derived_bundle.py",
+    "src/cli/tests/python/test_research_derived_classification.py",
+    "src/cli/tests/python/test_research_derived_sources.py",
+    "src/cli/tests/python/test_tools_layout.py",
+    "src/cli/tools/acceptance/acceptance_db/research_derived_bootstrap.py",
+    "src/cli/tools/acceptance/research_derived_acceptance.py"
+  ],
+  "dirty_protection": "dirty-protection.json"
+}

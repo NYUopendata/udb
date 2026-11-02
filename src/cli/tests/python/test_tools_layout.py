@@ -6,12 +6,21 @@ import subprocess
 import sys
 
 TOOLS = Path(__file__).resolve().parents[2] / "tools"
+REQUIRED_VERIFIERS = {f"verify_{name}_mssql_acceptance.py" for name in (
+    "balance_of_payments", "balance_sheet", "cash_flows", "financial_situation",
+    "institutional_evaluation", "private_all_incomes", "private_capital_expenditure",
+    "private_current_expenditure", "related_ratio", "sird_assistances_for_student",
+    "stat_accommodation", "stat_foreign_student_statistics", "studb_dropout",
+    "studb_student", "studb_suspension", "teacher_teaching_ratio",
+    "tuitions_fees_income", "web_address")}
 
 
 def test_tool_responsibilities_are_separated():
-    assert len(list((TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py"))) == 18
+    assert REQUIRED_VERIFIERS <= {path.name for path in (TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py")}
     assert (TOOLS / "acceptance/bootstrap_acceptance_db.py").is_file()
     assert (TOOLS / "acceptance/snapshot_student_references.py").is_file()
+    assert (TOOLS / "acceptance/research_industry_acceptance.py").is_file()
+    assert (TOOLS / "acceptance/research_derived_acceptance.py").is_file()
     assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py"}
     assert {p.name for p in TOOLS.glob("*.py")} == {"render_report_migration.py"}
 
@@ -46,7 +55,12 @@ def test_shared_engine_has_domain_neutral_name():
 def test_entrypoints_run_from_unrelated_working_directory(tmp_path):
     entries = [*sorted((TOOLS / "acceptance").glob("*.py")),
                *sorted((TOOLS / "excel").glob("*.py"))]
-    assert len(entries) == 21
+    required = {'bootstrap_acceptance_db.py', 'snapshot_student_references.py',
+                'research_industry_acceptance.py', 'research_derived_acceptance.py',
+                'research_intellectual_property_acceptance.py',
+                'research_teacher_research_sponsor_acceptance.py',
+                'normalize_excel.py'}
+    assert required | REQUIRED_VERIFIERS <= {entry.name for entry in entries}
     env = dict(os.environ)
     # Third-party dependency locations may remain; no tool directories are injected.
     for path in entries:

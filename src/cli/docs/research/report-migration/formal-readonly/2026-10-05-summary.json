@@ -1,0 +1,103 @@
+{
+  "schema": "ipweb.research.formal-readonly-audit.v1",
+  "captured_utc": "2026-10-05T06:18:01.874495+00:00",
+  "source_commit": "88170a24ef0b4ddeec16e134a72501b8e287b2e0",
+  "database": "HEIP_114_PRODUCTION",
+  "mode": "SELECT_ONLY",
+  "production_writes": 0,
+  "schema_column_contract": "PASS_6_TABLES",
+  "formal_identity": {
+    "seed": 1,
+    "increment": 1
+  },
+  "reference_rows": 206,
+  "joined_spin_out_reference_rows": 205,
+  "latest_1R10": "UNIQUE_ACTIVE_NONOLD_KEY_CONFIRMED",
+  "research3_duplicate_codes": [
+    "0007",
+    "1036"
+  ],
+  "research6_7_reference_duplicate_codes": [
+    "0007"
+  ],
+  "historical_lookup_exclusions": {
+    "112": [],
+    "111": [],
+    "110": [
+      "1182"
+    ],
+    "109": [
+      "1166",
+      "1182",
+      "1192"
+    ],
+    "108": [
+      "1074",
+      "1166",
+      "1182",
+      "1192"
+    ],
+    "107": [
+      "1074",
+      "1166",
+      "1182",
+      "1192"
+    ],
+    "106": [
+      "0026",
+      "0027",
+      "0034",
+      "1074",
+      "1154",
+      "1166",
+      "1182",
+      "1189",
+      "1190",
+      "1192",
+      "1281",
+      "1288",
+      "1290"
+    ],
+    "105": [
+      "0026",
+      "0027",
+      "0034",
+      "1074",
+      "1154",
+      "1166",
+      "1179",
+      "1182",
+      "1184",
+      "1187",
+      "1189",
+      "1190",
+      "1192",
+      "1197",
+      "1281",
+      "1288",
+      "1290"
+    ]
+  },
+  "sequence_readonly_check": {
+    "singleRow": true,
+    "nonNull": true,
+    "currentFitsInt32": true,
+    "idLength": 12,
+    "warning": "Read-only point-in-time fact, not allocation/replay verification"
+  },
+  "formal_source_replay": "NOT_RUN",
+  "runtime_changed": false,
+  "snapshot_sha256": "a71019a3de6deda57ddf1037dc47352d44b76da90dd1dca62135bd955a0f190a",
+  "evidence": {
+    "snapshot.json": "a71019a3de6deda57ddf1037dc47352d44b76da90dd1dca62135bd955a0f190a",
+    "audit.py": "4260e1c00a54c0d655285626bc7ef356c266d5998e0313c932421fb481f036b1",
+    "summarize.py": "44f60da12a1df9c69673f1997913516242d052015c02755859249c2ec98f6cae",
+    "queries.json": "9527bea6aa0159d5ce13d6a6dfe99516699e171ba203a7aff0ab6185b467252a",
+    "clarification.json": "dc66374d61c325ec2be96093addc8d528515c7de6db6299b3b87ad08e6a91e69",
+    "clarify.py": "32ec9b26b5cd0d15f96ae46dd41541b74b1e199386c3df2d7d2e8a782b60145d",
+    "receipt.json": "8b9eba911529d88fbae746cb49753c4d0e8cf7322293150ec025aca7d5a9604f",
+    "compare.py": "8397ef8969d4e301c107a5c37e65fc33d81ea55e1aee78352489ef9e15989853",
+    "summary.json": "3ac9bdd18829fc51c73632335255d1c51819c41234439f6531d4642ceadc66c2",
+    "comparison.json": "1f3d09e6e2fada49b23e9574d6dc886a912c78e658b3621e3e67c6d3db14a28a"
+  }
+}

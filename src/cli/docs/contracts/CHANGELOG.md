@@ -1,10 +1,17 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.115.1
+- Version: 1.116.0
 - Status: implemented
-- Last updated: 2026-10-03
+- Last updated: 2026-10-21
 - Changelog:
+  - 1.116.0 / 2026-10-21: Integrate research and accounting histories; preserve source-oracle normalization, identity acceptance rules and research contracts.
+  - Research branch history (original branch-local versions; retained, not renumbered):
+    - 1.109.0 / 2026-10-05: Research authorization contract 1.0.1 locks two latest 11410 third-delivery profiles (data113), strict exact Int32 counts with structured InvalidCount, all-school snapshot and seven-stage/15-column transaction boundary; one-way original numeric to normalized text retains exact source lexical authority; offline schema/reference limits retained.
+    - 1.108.0 / 2026-10-05: Research cooperative contract 1.0 locks category2, nine-column source profiles and seven Seed roles sharing the existing SpinOut read/query/persistence boundary; formal schema/reference remain unverified.
+    - 1.107.0 / 2026-10-05: shared.university_lookup 3.0 removes presentation CURRENT eligibility for all source imports while retaining active/non-old master, existing four-character matching, DISTINCT candidates and per-report missing behavior. Exact-ID lookup is unchanged. Independent oracles and isolated SQL boundaries updated; historical formal evidence is not upgraded.
+    - 1.106.0 / 2026-10-05: Research teacher-research-sponsor contract 1.1 locks seven stages, exact normalized-ID active/non-old source-school lookup, missing/ambiguous fail-before-write, Int32 warning semantics and nine-sponsor expansion. Historical 1.0 expected remains unchanged. Two real Excel profiles passed isolated twenty-column replay/rollback; formal schema/reference remain NOT_VERIFIED.
+    - 1.105.0 / 2026-10-03: Research first-slice contract 1.2 binds original source identity through hash-verified normalization manifests, new-only JSON output, and provider-independent fifteen-column plans; root-reviewed 1.1 places readonly lookup snapshots in ReadSource. Shared normalization 3.1 adds research profile metadata without algorithm changes. Full green passed; isolated source/SQL acceptance remains pending.
   - 1.115.1 / 2026-10-03: Financial identity acceptance1.0.1 aligns current-school predicate and DISTINCT key/name ambiguity with runtime; owned SQL fixtures explicitly use Chinese_Taiwan_Stroke_CI_AS.
   - 1.115.0 / 2026-10-03: Financial identity acceptance1.0 and persistence2.2 define pre-state upsert/LOG validation, dual-mode identity SQL fixtures and readonly verifier v3; runtime unchanged.
   - 1.114.0 / 2026-10-03: Accounting identity-acceptance1.0 and four persistence3.0 restore database-owned identity, independent source oracles and identity-backed rollback fixtures; formal schema equivalence remains unclaimed.
@@ -1452,3 +1459,7 @@ Source program名稱保留於Rules、fixed-code target對應歸Shape；原numeri
 - [校務評鑑匯入敘事](narratives/institutional-evaluation.md)：驗收條件連結。
 - [校務評鑑測試設計](../evaluation-institutional-evaluation/test-design.md)：驗證範圍與操作程序。
 - [本次技專第二週期 evidence](../../../../core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/README.md)：來源、差異、G1 Docker MSSQL、第一次 G2 安全停止、View 部署及其後 G2 新連線驗收的完整紀錄。
+
+## 2026-10-05 research.spin_out 1.0.0
+
+Root-reviewed contract locks all 17 source profiles, active legacy full-cohort lookup, fixed 113 zero fill, seven Seed stages, main 14 / employee 9 ERD columns with trx_user, atomic parent-child persistence, warnings and explicit simulated-reference/identity overlay. Formal metadata and cohort remain NOT_VERIFIED. See research/report-migration/spin-out/root-contract-review.md.

@@ -1,0 +1,12 @@
+{
+  "skill": "coding",
+  "collection": "/tmp/research6-closeout-bundle.json",
+  "explicit_handoff_optin": "/tmp/research6-closeout-bundle-optin.json",
+  "optin_basis": "User step4 and root explicitly require handoff; collection hardcodes false, authorization overlay recorded separately.",
+  "validated_bundle": "/tmp/session-validated-bundle-tro8bpj0.json",
+  "worklog_receipt": "/tmp/worklog-receipt-2nqq_sa5.json",
+  "shared_lineage_id": "af64bc38b53095f98d48db4acdcef9485dfc821ba50650796b42267b3eba5fdb",
+  "worklog": "worklog.md",
+  "handoff": "handoff.md",
+  "post_render_adjustment": "Root removed two Markdown hard-break trailing spaces only; rendered semantic content unchanged."
+}

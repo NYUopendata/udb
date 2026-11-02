@@ -1,0 +1,11 @@
+# 研3骨架與Expected審查
+
+2026-10-05，root判定PASS。准填充實作，之後fresh semantic Observed審查再完整GREEN與資料驗收。
+
+Expected SHA `c265ad1219bdef81823df2d701f9d80cf600739278727e7c724dc5fa539ca33f`，鎖定Contract SHA `40e24bd3b16d2429f2d69767dfe412f9bd4d82b3be33d1626be1f540d5e303c6`。Expected不可由Observed反推覆寫。
+
+root直接讀骨架七stage、Importer definition/DI/diagnostic state與行為測試，確認業務仍NotImplemented，僅模型及單一Seed wiring；13個skeleton-lock檔現場SHA全吻合。Expected31型別與七相鄰泛型binding符合Contract。骨架semantic0、drift0、36calls。
+
+骨架build成功；最終89測試87有效FAIL、2常數/介面控制PASS、0skip（/tmp/research3-red-final.log）。初輪85項中的弱assertions已強化並重跑，最終數字取代初輪。InvalidCount公用欄位、原raw、微小numeric尾數/Int32邊界、合法零、來源grain、whole-batch fail-stop、跨次診斷、source provenance均有具體期待，未用任意throw或compile fail充RED。研7控制79PASS。
+
+後續架構審查須深入私有helper與純階段間接效果、DI實際adapter、SQL guard→sequence→bulk單交易與JSON新artifact限制；結構PASS不代表所有業務或SQL行為已通過。SQL真失敗須核對既有列及SYS_SEQ完整回滾；D02要補實際CLI structured output與無DB寫入證據。

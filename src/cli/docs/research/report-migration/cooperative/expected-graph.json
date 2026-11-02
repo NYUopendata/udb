@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "contractVersion": "1.0.0",
+  "contractSha256": "f3971d1fbb55f1f13c5361a8bf0b1bef77c907f2144a488e296960b30a63a223",
+  "source": "locked contract before filling implementation",
+  "types": [
+    "IPWeb.AccountingImport.Cli.CommandLine.CooperativeCommand",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.JsonSpinOutPersistence",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SpinOutDataTable",
+    "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.SqlSpinOutPersistence",
+    "IPWeb.AccountingImport.Cli.Queries.DapperSpinOutUniversityQueryService",
+    "IPWeb.AccountingImport.Cli.Queries.ISpinOutUniversityQueryService",
+    "IPWeb.AccountingImport.Cli.Research.CooperativeApplyBusinessRulesStage",
+    "IPWeb.AccountingImport.Cli.Research.CooperativeImporter",
+    "IPWeb.AccountingImport.Cli.Research.CooperativePrepareWriteStage",
+    "IPWeb.AccountingImport.Cli.Research.CooperativeShapeTargetStage",
+    "IPWeb.AccountingImport.Cli.Research.CooperativeValidateStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutCommitStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutProjectResultStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutReadSourceStage",
+    "IPWeb.AccountingImport.Cli.Research.SpinOutWarningState",
+    "IPWeb.AccountingImport.Contracts.Research.CooperativeCompany",
+    "IPWeb.AccountingImport.Contracts.Research.CooperativeMainRow",
+    "IPWeb.AccountingImport.Contracts.Research.CooperativeRuled",
+    "IPWeb.AccountingImport.Contracts.Research.CooperativeShaped",
+    "IPWeb.AccountingImport.Contracts.Research.CooperativeValidated",
+    "IPWeb.AccountingImport.Contracts.Research.ISpinOutPersistence",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutEmployeeDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutEmployeeRow",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutMainDataModel",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutOutcome",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutPersistenceResult",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutSourceRow",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutUniversity",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutWarning",
+    "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan"
+  ],
+  "bindings": [
+    {
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutReadSourceStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource"
+    },
+    {
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.CooperativeValidateStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.CooperativeValidated"
+    },
+    {
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.CooperativeApplyBusinessRulesStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.CooperativeValidated",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.CooperativeRuled"
+    },
+    {
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.CooperativeShapeTargetStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.CooperativeRuled",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.CooperativeShaped"
+    },
+    {
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.CooperativePrepareWriteStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.CooperativeShaped",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan"
+    },
+    {
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutCommitStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult"
+    },
+    {
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Research.SpinOutProjectResultStage",
+      "inputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+      "outputType": "IPWeb.AccountingImport.Contracts.Research.SpinOutOutcome"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Program",
+      "target": "CooperativeCommand",
+      "kind": "entry"
+    },
+    {
+      "source": "CooperativeCommand",
+      "target": "CooperativeImporter",
+      "kind": "call"
+    },
+    {
+      "source": "CooperativeImporter",
+      "target": "TrackedPipelineExecutor",
+      "kind": "single-executor"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Accounting.ImportRequest",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutReadSourceStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutSource",
+      "target": "IPWeb.AccountingImport.Contracts.Research.CooperativeValidated",
+      "via": "IPWeb.AccountingImport.Cli.Research.CooperativeValidateStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.CooperativeValidated",
+      "target": "IPWeb.AccountingImport.Contracts.Research.CooperativeRuled",
+      "via": "IPWeb.AccountingImport.Cli.Research.CooperativeApplyBusinessRulesStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.CooperativeRuled",
+      "target": "IPWeb.AccountingImport.Contracts.Research.CooperativeShaped",
+      "via": "IPWeb.AccountingImport.Cli.Research.CooperativeShapeTargetStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.CooperativeShaped",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan",
+      "via": "IPWeb.AccountingImport.Cli.Research.CooperativePrepareWriteStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutWritePlan",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutCommitStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "IPWeb.AccountingImport.Contracts.Research.SpinOutCommitResult",
+      "target": "IPWeb.AccountingImport.Contracts.Research.SpinOutOutcome",
+      "via": "IPWeb.AccountingImport.Cli.Research.SpinOutProjectResultStage",
+      "kind": "stage-binding"
+    },
+    {
+      "source": "ReadSource",
+      "target": "ISpinOutUniversityQueryService",
+      "kind": "reference-read"
+    },
+    {
+      "source": "Commit",
+      "target": "ISpinOutPersistence",
+      "kind": "shared-port-call"
+    }
+  ],
+  "limits": [
+    "Shared helper effects, dispatch and business parity need independent review and runtime evidence."
+  ]
+}
