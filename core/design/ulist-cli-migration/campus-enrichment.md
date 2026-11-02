@@ -30,10 +30,18 @@
 
 I2曾有空大及元培2校5筆無法匹配。依後續指示，Python先清除前後空白，空大已精確匹配Y；元培4列由使用者指定跳過公函自動補值，採`--skip-campus-schools TVEDB:5009`明示範圍，結果記SkippedDataIssue／UserApprovedCampusDataIssue，保留原值與四個來源身份。不猜Y、不刪來源列、不擴張成跳過整校教師或其他匯入資料。
 
-最新容器結果：149校235列，148校231列精確補值且符合每校一Y其餘N；元培4列已核定跳過，未核定的Unresolved為0。略過學校不計入「已通過唯一Y」校數；比對回ComparedWithSkips，報告明列跳過範圍與原因。
+I3來源比對容器結果：149校235列，148校231列精確補值且符合每校一Y其餘N；元培4列已核定跳過，未核定的Unresolved為0。略過學校不計入「已通過唯一Y」校數；比對回ComparedWithSkips，報告明列跳過範圍與原因。
 
 ## 可執行邊界
 
 CLI提供import的`--compare-campuses-only`唯讀路徑，讀標準Excel並產出JSON比較清單。這是公函補值與查詢的可執行子流程，尚未接通完整匯入、DB寫入及最終錯誤Excel；不是第五個業務命令。Python維持公函欄空值／來源原值，不連線查詢、不補值。
 
 [容器驗收說明](../../../docker/ulist-import-mssql/README.md)涵蓋三表實際schema初始化、只讀帳號、最新／指定舊年度及逐筆結果；應以容器與獨立expected證明功能，不把正式資料庫當測試環境。
+
+## I6候選資料的第二次檢查
+
+import validate已接入補值結果及錯誤Excel。原Organization.AddLocation對相同非空外部ID保留首筆，Location.Create對空ID則產獨立身份；所有來源列仍各有結果。候選重用與欄位拒絕後，再檢查實際候選恰好一Y，防止來源比對雖通過但候選已丟掉Y。
+
+全量發現技專5065馬偕學校財團法人馬偕醫護管理專科學校的兩筆校區ID都為0，首筆N／後筆Y。依原碼重用首筆後無Y，故兩筆列CampusProjectionDeliveryInvariant待修正，沒有自選新Y或將該校加入核定skip。元培5009四筆也為重複ID；四筆來源均保留UserApprovedCampusDataIssue，即使候選父記錄只保留首筆，也不遺失核定原因。
+
+I3的148校比對通過是來源補值機制證據，不是I6投影後校區可全部寫入的證據。完整commit尚未執行。

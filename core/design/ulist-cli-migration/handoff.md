@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。I1～I5已完成：獨立.NET10、primitive／純規則、Python兩來源標準化、CLI校區比對、26表schema／配號、全表package接收及來源關聯。最新證據見[實作進度](implementation-progress.md)及[I5摘要](evidence/implementation-package-relations.json)。完整import寫入／錯誤Excel與另外三命令尚未完成，不可標整體完成。前一commit為`4dda66c2f`，本批SHA由git log取得。
+整體目標active。I1～I6已完成至完整import validate：接收標準套件、字典／公函快照、17表候選投影、型別／品質／storage處置及錯誤Excel。最新證據見[實作進度](implementation-progress.md)及[I6摘要](evidence/implementation-candidate-validation.json)。commit／ledger／重送與另外三命令尚未完成，不可標整體完成。前一commit為`01d2b5cb8`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，20項Python測試；.NET208項測試使用xUnit＋NSubstitute。校區容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，20項Python測試；.NET240項測試使用xUnit＋NSubstitute。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -15,6 +15,17 @@ I4已取得26表415欄實體metadata、重建容器並回讀驗證。11項容器
 I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-relations.json`。107,074來源紀錄、107,032標準列、2,441,092格hash及fingerprint一致，所有父參照與未修改的legacy關聯方法一致。706學院、106,310列關聯成立，722列父資料缺漏（系440、院281、校1）。5筆重用學系父參照；58筆舊教師ID去重拒絕為使用者已取消的行為，全部獨立保留。沒有跑完整欄位／業務規則、WRONG寫入或DB；722不是最終匯入拒絕總數。
 
 新增來源接收及關聯服務已可直接作後續import輸入，不重建另一套reader。StandardImportPackageReader已核對4產物hash、scope、source coordinates、disposition守恆與semantic／batch hash，保留前處理拒絕Origins。測試用LegacyOracle擴為26份純類別；PackageReplay只在tests、不屬第五個產品命令。
+
+## I6最新證據與下一批注意事項
+
+- 私有完整CLI回放為`/tmp/ulist-acceptance-i2/import-validation-i6-rules.json`及同名前綴`-results/`，後者含可開啟的import-result.xlsx、JSON、reference-snapshot.json、campus-comparison.json。早期i6及i6-final是中間證據，最新使用rules版本。
+- 107,074來源：106,248 Accepted、15既有父參照、769列級拒絕、3前處理拒絕及39標題說明。正常教師89,059、學制WRONG491、教師WRONG215、legacy issue候選181；結果診斷共1,253。候選尚未寫DB，不能稱匯入成功。
+- 正式庫只SELECT期間／學制／CITY（1／39／22），匯出`import-references-114.json`供新容器。技專有重複字典碼，原Public回第一筆；I6保留首筆及全候選診斷，沒有全面拒絕。原SQL沒有ORDER BY，不能宣稱跨環境順序完全等價。結果快照與hash必須併入後續receipt／重送身份。
+- 校區來源比對仍148校通過，但候選經legacy非空外部ID重用後又發現5065馬偕兩筆同0、唯一Y在後筆。兩筆列CampusProjectionDeliveryInvariant待修正，未核定skip，不需為實作等候修資料。元培5009四筆皆保留skip原因；其父候選重用不表示刪來源。
+- 原Location.Create對空ID產新Guid；新版用每筆來源保留同樣獨立性，不能把空ID全合併。教師永遠每列獨立；學校／學系／行政單位／非空校區ID沿用首筆父資料並保留代表參照。
+- 候選值字典僅為SQL投影；Domain規則已拆TeacherImportQuality、CampusImportQuality、OrganizationContactQuality、UniversityImportQuality等具名Apply。學制單位類別缺欄在標準值為空，不能猜一般系所；正常教師未使用的電話等仍依legacy填「-」。
+- ImportStorageContract使用內嵌實體metadata檢查長度／必要欄位／decimal範圍；16筆小數儲存精度調整保留訊息。不可把前處理3筆或WRONG無法容納的資料硬塞資料庫。新交易須用同一candidate schema驗證，保留未投影列的receipt。
+- 全表映射與Form分支尚未執行原WinForms逐值oracle；下一批容器寫入需加獨立字面expected／原純類別對照與新連線DB逐欄驗證，不只計數。不要把I5僅關聯等價擴張成I6全欄位等價。
 
 ## P6 QA審查結果
 
@@ -29,7 +40,7 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
-2. WI00／WI02的Python與追溯已完成，不重建。I4／I5已補齊schema／配號／全表reader／來源關聯；下一批直接接typed欄位、逐路業務規則、字典快照、WRONG／issue映射、批次ledger、結果Excel及容器單一交易。將已完成公函QueryService結果接入候選資料，不能逐列存取DB。
+2. 直接以I6的PreparedImport.Plan接批次ledger、row map、配號及SqlBulkCopy同一交易，再接commit CLI與結果發布／恢復。I6已完成字典、逐路投影／品質規則、WRONG及validate Excel，不重建第二套流程。17張匯入表／配號／receipt必須共同回滾，所有驗收只跑容器。
 3. Python標準化、Docker schema及兩來源各一校的WI04端到端完成後，再作WI05全量；先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
@@ -55,7 +66,7 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 
 ## 優先補足的資源
 
-- 受控DDL已完成26表；reference seeds與完整匯入結果仍待接線。小數及專長長度已有實體／容器證據，不能無聲捨入或截字。
+- 受控DDL已完成26表；參照快照與容器seed已完成，完整commit與receipt仍待接線。小數及專長長度已有實體／容器證據，不能無聲捨入或截字。
 - 技專單位類別缺值的實際reader行為；不得依格式猜類別或新增人員ID必填。
 - 上一期公開baseline的實際年度、section與hash；WRONG期間映射。
 - 已有[ULISTBOOK_UNIVERSITY_LIST封存](../../../Docs/ERD/IP_114_PRODUCTION/views/ULISTBOOK_UNIVERSITY_LIST.md)，待核對年度／section參數化及校序字典；GemBox版本／授權及中文字型環境另查。

@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。目前完成第一批共用欄位物件與五個純業務規則；import已提供唯讀校區比對子流程；完整import與其他三命令仍回`NotImplemented`／exit 4，沒有資料寫入。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`與其他三命令仍回`NotImplemented`／exit 4，沒有資料寫入。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -38,7 +38,7 @@ I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表�
 
 ## 本批測試證據
 
-208個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0；其中29個涵蓋全表package與關聯。既有測試驗證235列只查QueryService一次；I3／I4真實SQL在獨立容器驗證，完整import交易、教師差異、查詢投影及書冊仍未完成。
+240個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0；I6新增32項候選投影、規則與報表流程測試。既有測試驗證235列只查QueryService一次；I3／I4真實SQL在獨立容器驗證，完整import交易、教師差異、查詢投影及書冊仍未完成。
 
 本次元培校區資料依使用者決定跳過自動補值：在比較命令增加`--skip-campus-schools TVEDB:5009`。只影響指定來源／校庫學校碼的校區補值；原列仍輸出SkippedDataIssue與原因。沒有未處理錯誤時回ComparedWithSkips／exit0，不能把Skipped列計為已填值或已通過每校唯一Y。
 
@@ -58,3 +58,23 @@ dotnet run --project tests/IPWeb.Ulist.PackageReplay/IPWeb.Ulist.PackageReplay.c
 I5實測107,074來源紀錄、107,032標準列、2,441,092格；與Python語意hash及fingerprint一致。以未修改的legacy關聯方法核對全部父參照，706個學院、5筆重用父參照；722筆父資料缺漏保留原因。58筆教師不再因舊ID去重被拒屬使用者明示例外。沒有執行WinForms、完整欄位／業務規則或DB寫入。
 
 單元測試fixture全為合成資料，經真實Python normalizer產生；可用`tools/ulist-normalize/tests/build_cli_package_fixture.py --output <new-directory>`重建，不能放入正式來源或教師個資。CLI完整import仍待接線，不將此回放器的成功當作匯入成功。
+
+## 完整匯入檢查與錯誤Excel
+
+```sh
+src/ulist-cli/artifacts/publish/ulist import --mode validate \
+  --input /private/standard.xlsx --manifest /private/manifest.json \
+  --year 114 --semester 1 --section first --source all \
+  --connection-env ULIST_TEST_CONNECTION --result-dir /private/new-validation \
+  --skip-campus-schools TVEDB:5009
+```
+
+連線只從指定環境變數讀取，不印出；資料庫功能驗收必須使用容器。期間／學制／縣市字典一批查詢一次，公函基準另一次；逐列只使用記憶體快照。目標期間須唯一。原Public學制查詢取首筆，多筆命中保留相同選取方式並記錄選中鍵及全部候選；沒有命中保留空字串，不自行新增拒絕條件。原查詢無ORDER BY，跨次穩定性不是舊碼保證；本次順序封存在結果快照，重送寫入時必須使用同一receipt／快照。
+
+輸出目錄包含`import-result.xlsx`（Summary／Accepted／Excluded／Rejected／Issues）、JSON摘要、學制／縣市參照及校區比較快照與hash。來源每筆含座標、處置及代表父列；原值與清洗前完整文字由輸入provenance.jsonl追溯。報告採文字儲存格、不截字，私人暫存完成後原子發布新目錄；既有目錄不覆蓋。exit0表示無issue，exit2表示已產結果且有issue，Committed固定false。這不是寫入成功receipt。
+
+候選投影涵蓋17張匯入表；另2張目標表屬後續差異及教師查詢命令。正常教師450字與WRONG教師100字容量分開，decimal非法標記不變0、溢位拒絕、numeric(18,0)精度變化另列結果。品質規則由具名Domain物件執行，保留角色分類先後、重複錯誤及未執行的學院教師分支；六碼郵遞區號、35中文字當量與代理姓名保留已指定例外。SQL escape不加入資料值，單引號依N09保留原貌。
+
+校區外部ID重複依舊模型保留首筆，其他來源列記AcceptedExistingParent；空ID則依Location.Create的獨立身份行為保留每筆。候選建立後再次檢查每校一Y，防止唯一Y因父參照重用或欄位拒絕而消失。實際技專5065兩筆ID同為0，投影後會丟Y，已將兩筆列待修正；沒有擴大元培核定跳過範圍。元培四筆仍各有跳過原因。
+
+I6只完成檢查／候選與報表。單一交易、ledger／重送與寫入後逐值對帳仍待完成；當前全量結果不得當作已匯入資料庫。

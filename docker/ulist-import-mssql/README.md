@@ -43,3 +43,23 @@ runner建立全新loopback容器、固定測試DB及用途標記，重建26表�
 舊版IPEntities.GetsysKey是SYS_SEQ.NOW_VALUE的Int32計數，不是SQL SEQUENCE；新SqlReportKeyAllocator以UPDLOCK／HOLDLOCK參與呼叫端交易，不自行commit，不代填缺少的SEQ_RPT。其格式與容量依原碼，START_VAL／MAX_VAL／ID_LEN也不自行解讀成新規則。驗收計數由合成fixture起算，沒有讀取或使用正式配號值。
 
 numeric(18,0)實測SqlBulkCopy把1.25→1、1.50→2、-1.50→-2。這是相容行為證據，完整匯入尚須將原值與實際儲存值差異列入結果，不能無聲捨入。書冊View只封存在metadata、未部署或驗收；字典種子、批次ledger、全表匯入及其他三命令仍待完成。
+
+## 完整import validate容器回放
+
+[reference_snapshot.py](reference_snapshot.py)只以固定SELECT讀指定年度／學期、SYS_SYSTEM_DET及CITY字典；不讀教師或正式配號值，不執行功能驗收。匯出到私人目錄：
+
+```sh
+python3 docker/ulist-import-mssql/reference_snapshot.py --config /private/Web.config --year 114 --semester 1 --output /private/new-reference-snapshot.json
+```
+
+[驗收runner](test-import-validation.py)不接受正式連線，建立新的loopback SQL容器與26表，以已封存的校區／字典作查詢fixture，其餘未使用必要欄位填合成值。CLI帳號只有SELECT並明確拒寫：
+
+```sh
+python3 docker/ulist-import-mssql/test-import-validation.py \
+  --package /private/normalized-package \
+  --references /private/new-reference-snapshot.json \
+  --campuses /private/latest-campus-baseline.json \
+  --output /private/new-import-validation.json --skip-campus-schools TVEDB:5009
+```
+
+runner實際呼叫已publish的CLI，逐一核對107,074來源身份在Accepted／Excluded／Rejected中恰好一次、Issues列數、輸入hash及26表前後筆數，並實測寫入權限拒絕。結果目錄只含私有產物，不加入Git。此驗收證明validate流程與結果守恆，不證明17表已寫入或全欄位與舊WinForms等價；容器測畢移除。

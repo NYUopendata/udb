@@ -22,6 +22,7 @@ public static class CliHost
         {
             if (args[0] == "import")
             {
+                output.WriteLine("ulist import --mode validate --input <standard.xlsx> --manifest <manifest.json> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --connection-env <name> --result-dir <new-directory> [--skip-campus-schools TVEDB:5009]");
                 output.WriteLine("ulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>] [--skip-campus-schools TVEDB:5009]");
                 output.WriteLine("唯讀比對公函發送地；取最新年度的SECOND，缺少時不退回舊年度，沒有資料庫寫入。");
                 return 0;
@@ -32,6 +33,8 @@ public static class CliHost
         }
         if (args.Length >= 2 && args[0] == "import" && args[1] == "--compare-campuses-only")
             return CampusComparisonCommand.RunAsync(args[2..], output).GetAwaiter().GetResult();
+        if (args[0] == "import" && args.Contains("--mode", StringComparer.Ordinal))
+            return ImportValidationCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         output.WriteLine(JsonSerializer.Serialize(new CommandResult("NotImplemented", args[0], "此命令尚未實作，未執行任何資料寫入", false)));
         return 4;
     }

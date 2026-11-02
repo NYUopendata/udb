@@ -130,3 +130,15 @@
 - 注入教師ID去重的暫時mutation使3個關聯案例失敗，還原後全部通過；沒有提交mutation。最終208個一般測試、locked restore、Release build／publish、實際package／legacy回放通過。
 - 合成fixture經真實Python normalizer產生，含12表、空表、重複教師、數值缺值及1筆超長拒絕；沒有正式資料進Git。本批不存取DB，也不把I4容器結果當本輪重測。
 - 尚未完成typed欄位／業務規則整合、字典、WRONG映射、ledger、結果Excel及完整交易。下一輪直接沿用本批輸入／關聯服務接完整import。保留外部新出現的scripts/expertise*與既有未追蹤檔；原子提交且不push。
+
+## I6：完整匯入檢查、候選投影與錯誤Excel
+
+- 前一commit：`01d2b5cb8`。將既有reader與campus QueryService接入import validate，新增批次期間／學制／CITY查詢、17表候選投影、拒絕相依傳播、WRONG／legacy issue、schema容量檢查及結果Excel。鍵僅為CandidateKey，沒有取號或寫入。
+- Domain新增四個組織代碼primitive及具名品質Apply；保留原Form角色改寫先後、院主管姓名雙錯、院教師不可達分支及年限重複issue。35中文字、六碼郵遞區號、代理姓名依使用者例外。單引號依既有N09原貌保存，不當SQL literal。
+- 正式來源僅SELECT取得1期間／39學制／22CITY，未讀教師或正式配號值。發現技專字典多筆碼，原Public選首筆，撤回暫定唯一拒絕，保留本批快照順序與279個多筆診斷；完整功能驗收只在新容器。
+- 初始候選3項有效RED後實作通過。全量第一次回放揭露校區非空ID首筆重用會消失Y及元培skip原因只記代表列；加入3項有效RED後修正，並查原Location.Create確認空ID應各自獨立。馬偕5065兩筆同ID0列待修正，不自行擴大skip；元培四筆各保留原因。
+- 全量最新版報告為import-validation-i6-rules.json：107,074來源身份由獨立openpyxl／provenance集合逐一守恆；106,248 Accepted、15重用父參照、769列級拒絕、3前處理拒絕、39標題說明。候選89,059正常教師、491學制WRONG、215教師WRONG、181 legacy issue；總結果1,253問題／診斷，含16筆精度變化。
+- 報告為五sheet Excel＋JSON＋參照／校區快照及hash，私人暫存後原子發布、不覆蓋；原始資料與私有產物未進Git。來源、字典、校區及程式版本可追溯，錯誤原文由provenance取回。
+- 最終240個一般測試、locked restore／Release build／publish通過，新增32項。容器CLI實際exit2、Committed=false；只讀帳號拒寫、26表筆數前後一致、來源hash不變，測畢移除容器。沒有將I4的11項配號測試當本輪重測。
+- 限制：未跑原WinForms全欄位oracle或commit；本批是完整檢查與報表，不是成功匯入。下一批直接接PreparedImport.Plan至ledger／row map／配號／全部表同交易、提交後報告恢復與新連線逐值對帳。其他三命令仍待完成。
+- 更新實作進度、命令、架構、校區、README、worklog／handoff及本批證據；selective atomic commit、不push，保留既有未追蹤檔與stash。

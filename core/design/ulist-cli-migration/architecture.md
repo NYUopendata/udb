@@ -95,7 +95,7 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R10 | ExpertiseMustFitStorage | 精確字元／UTF-16／DB長度界線；超限不截斷 |
 | UL-R11 | ImportDurationValidation | Stop=Y的0學分／年限按FrmRptQueryImport記issue，保留legacy檢查位置 |
 | UL-R12 | ActingManagerUsesOwnName | 使用者指定代理旗標為是時，代理姓名即本列教師姓名 |
-| UL-R13 | ReferenceCodeMustResolveUniquely | 學制、縣市、職級等零／一／多重匹配 |
+| UL-R13 | LegacyReferenceFirstMatch | Public學制／縣市查詢取快照首筆，缺值回空；多筆另揭露候選及所選鍵，不自行改成拒絕 |
 | UL-R14 | TeacherRoleClassifier | President／V_President／Manager／Teacher 唯一分類 |
 | UL-R15 | ExpertiseDifferenceSelection | legacy資料列join與比較條件；多筆保留組合，不做長期身份或去重 |
 | UL-R16 | MaterialRowMustBelongToScope | 指定年度／來源／section／BatchId；不增加校稿／正式選擇 |
@@ -138,3 +138,11 @@ DB 與檔案不是同一交易：先產結果暫存並驗證可寫，再提交�
 規劃樣本含高教系聘 sheet 45,229 列、技專系聘 24,684 列（含標題／尾端格式，非有效筆數）。reader 以順序讀取，字典與父關係建 hash index，按階段處理，不對每列查 SQL。大型資料可用 staging tables 或可控記憶體的 batch projection；同一 run 的交易／回滾義務不因分批 bulk 而放寬。
 
 比較保留legacy條件形成的資料列組合並記錄基數，不因同名去重；查詢產製須避免多學制帶來的非來源重複。書冊先批次查詢建立 snapshot，避免每校每系 N+1。效能門檻由同環境基準量測後鎖定，不能捏造目前秒數或記憶體上限。
+
+## I6接線狀態
+
+PrepareImportService協調兩個批次查詢；ImportCandidatePlanner串接型別解析、父參照、17表投影、storage contract及Domain規則。DatabaseCandidate的欄位字典僅作SQL投影邊界，品質規則使用TeacherQualityInput、TelecomNumber及具名Apply，不將字典當領域規則介面。新增TeacherImportQuality、CampusImportQuality、OrganizationContactQuality、UniversityImportQuality及ProjectedCampusMustKeepSingleDelivery；既有院系主管／年限規則直接復用。
+
+Public查詢實際有多筆學制碼，I6撤回UL-R13名稱暗示的全面唯一拒絕；回到原碼首筆行為並封存每批字典與候選診斷。目標期間與校區歷史期間仍不得模糊。空文字儲存格在欄位投影中對應舊reader的空字串；原始null保留於來源，不任意變成`-`或數字0。
+
+未完成的寫入協調／receipt／重送及其餘命令仍依上列責任契約繼續，不能以validate成功取代提交證據。

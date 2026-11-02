@@ -1,6 +1,6 @@
 # 四個命令的行為契約
 
-本頁為尚未實作的CLI設計；規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
+本頁是四命令完整契約；I6已實作import validate與錯誤Excel，commit及其餘三命令尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
@@ -23,7 +23,7 @@
 
 ```text
 ulist import --input standard.xlsx --manifest manifest.json
-  --year 114 --source HEDB --section third
+  --year 114 --semester 1 --source HEDB --section third
   --mode validate|commit --connection-env ULIST_TEST_CONNECTION
   --result-dir <new-run-directory>
 ```
@@ -31,7 +31,7 @@ ulist import --input standard.xlsx --manifest manifest.json
 - 接受兩來源合併workbook時`--source all`，仍依各列來源隔離身份；section必須與manifest一致。
 - 結構錯誤全批拒絕；身份／父關聯無效拒絕該列與無法掛接子列；一般品質issue保留候選資料及結果。SQL所有本批表同一交易。
 - 每個教師／主管來源列建立獨立內部記錄；相同姓名、外部ID或內容不合併、不去重。SourceRowId只是來源追蹤與重送保護，不是跨期人員ID。
-- `validate`只讀參照不取號；`commit`寫候選、WRONG／issue及receipt。保持ACTIVE=N，不呼叫其他三命令。
+- `validate`已實作，只讀參照不取號；`commit`寫候選、WRONG／issue及receipt。保持ACTIVE=N，不呼叫其他三命令。
 - `import-result.xlsx`含Summary、Accepted、Excluded、Rejected、Issues；Excluded僅用於程式碼或使用者明定的排除，不因Excel說明自行排除。完整Issues保留，另記舊錯誤輸出是否呈現及理由，不刪除不分系原有issue。
 - 相同batch重跑回receipt、不重插；不同內容為新BatchId。同來源／年度／學期／section修訂須明示`--replace-batch <old-id>`，原子更新選定批次對應，保留舊資料及人工紀錄。first、second、third可並存，不互相替換。
 - 替換只是本CLI批次選擇及候選版本替換，不包含網站發布或人工檢核狀態轉移。未明示替換時回Conflict。

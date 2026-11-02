@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及全表package／關聯讀取；校區與配號子流程已經容器驗收，完整匯入與另外三命令尚未完成。
+狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／錯誤Excel；已用容器回放全部來源。commit／重送與另外三命令尚未完成。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -83,7 +83,7 @@
 
 ## 7. Current progress
 
-P1～P7規劃完成；I1～I4完成CLI基礎、清洗、校區比對、schema與配號，I5完成全表package接收及來源關聯。Python20個測試及全量逐格回放通過；.NET208個一般測試通過，107,032列父參照核對legacy一致。I4的11個schema／配號容器測試及I3校區驗收仍是各批歷史證據，完整四命令遷移仍進行中。最新狀態以 [handoff.md](handoff.md) 與 [實作進度](implementation-progress.md) 為準；輸入與關聯讀取成功不等於資料已成功匯入。
+P1～P7規劃完成；I1～I5完成基礎、清洗、schema／配號及輸入關聯；I6已完成import validate、17表候選與錯誤Excel。240項.NET測試及107,074來源的完整CLI容器檢查通過，Committed=false；769列級問題及3筆前處理拒絕保留。完整commit、重送及其他三命令仍進行中。最新以[handoff.md](handoff.md)與[實作進度](implementation-progress.md)為準，檢查通過不等於資料已寫入。
 
 ## 重現本輪文件檢查
 

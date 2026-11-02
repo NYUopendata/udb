@@ -48,9 +48,21 @@
 - [本批證據](evidence/implementation-package-relations.json)及[重現命令](../../../src/ulist-cli/README.md)。新增LegacyOracle引用只存在測試，未將legacy編進產品；原始資料沒有加入Git。本批沒有DB操作，不重跑未變更的SQL容器測試。
 - 這是輸入與關聯接線，不是完整import驗收。欄位型別／品質規則、字典、WRONG映射、ledger、結果Excel及單一交易仍待串接。
 
+## I6：完整import validate、候選投影及錯誤Excel
+
+- 前一commit為`01d2b5cb8`。CLI已接通`import --mode validate`，共用I5reader，兩個QueryService分別一次載入參照及校區；不取號、不寫資料庫。依原Form／AppService投影17張匯入表（正常、關聯、四種WRONG與SBR_IMPORT_ERROR），品質問題保存候選，解析／長度／精度溢位／父資料問題明確拒絕。
+- 新增國私立、校區分類、行政單位類型、沿革primitive與TeacherRoleClassifier、TeacherImportQuality、CampusImportQuality、OrganizationContactQuality、UniversityImportQuality、ProjectedCampusMustKeepSingleDelivery；原五個業務規則直接復用。保留校長角色先改、院主管姓名雙issue、院教師不可達分支及年限重複issue；35當量等使用者例外仍生效。
+- 期間／學制／CITY基準唯讀取得1／39／22筆；技專學制碼有多筆，回到Public首筆選取並記279個多筆診斷，沒有變成整批拒絕。每批封存字典順序與hash，原無ORDER BY的跨次穩定性不宣稱已證明。
+- 實際schema檢查與候選父參照連動；非法`-`數值不轉0、超長不截斷。結果含16筆numeric(18,0)預期儲存精度變化；四種WRONG依自身容量判斷，教師正常450字／WRONG100字分開。SQL escape不污染原字串，沿用N09。
+- 全量容器`validate`：107,074來源身份獨立守恆；106,248 Accepted、15 AcceptedExistingParent、769 Rejected、3 RejectedNormalization、39標題說明；89,059正常教師、491學制WRONG、215教師WRONG、181個legacy issue候選。共1,253個結果問題／診斷，不能把issue數當拒絕列數。
+- 校區模型原碼對非空ID取首筆，空ID產獨立身份。技專5065馬偕兩校區ID同0，首筆重用後唯一Y消失，新增候選階段明示檢查並拒絕兩筆待修正；沒有擴張核定skip。元培4筆各保留跳過原因，即使父候選重用也不漏記。
+- `import-result.xlsx`有Summary／Accepted／Excluded／Rejected／Issues；附JSON摘要、參照與校區快照hash及程式hash。每列可定位原始provenance。檔案先寫私人暫存再發布新目錄，不覆蓋；所有Excel外來值為文字。
+- 240項xUnit＋NSubstitute、Release build／publish通過；初始候選3個有效RED，校區身份／唯一Y／skip保留另3個有效RED，修正後全通過。容器實際CLI回exit2／Committed=false，檢查輸入hash、全來源身份、Issues列數及26表不變，唯讀帳號寫入被拒。測畢移除容器。
+- [本批證據](evidence/implementation-candidate-validation.json)；[CLI操作](../../../src/ulist-cli/README.md)及[容器runner](../../../docker/ulist-import-mssql/README.md)。Form欄位映射與品質分支仍以靜態原碼＋手寫expected驗證，沒有全WinForms執行或寫入後逐欄等價證據，不能宣稱已完成commit。
+
 ## 下一個完整功能邊界
 
-1. WI03／WI04：schema、配號、全表reader及來源關聯已完成；繼續字典、typed欄位與業務規則、批次ledger、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
+1. WI03／WI04：直接接ImportCandidatePlan至批次ledger、row map與SqlReportKeyAllocator，完成全部候選／WRONG／issue同一交易、報告提交狀態及寫入後新連線逐值對帳。字典、typed投影、具名規則與validate錯誤Excel已接線，不重建。
 2. 處理3筆來源表示錯誤，並將元培已核定跳過範圍納入最終結果守恆；保留在結果集，不虛構有效資料或漏列。
 3. WI05：全量、重送／替換、故障回滾、報告恢復，關閉相依QA發現。
 4. WI06～WI08：差異、查詢資料、書冊逐一接線，保持四命令獨立。
@@ -58,4 +70,4 @@
 
 ## 目前不可宣稱已完成的項目
 
-完整匯入與錯誤Excel、19表交易／重送、其他三命令、書冊、所有primitive／規則及全部QA關閉。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準的機制，不冒稱此組資料是跨年度驗收。整體目標維持active。
+完整commit、提交後報告恢復、17張匯入表交易／重送、其他三命令與2張後續目標表、書冊、全部QA關閉及全欄位等價對帳。validate錯誤Excel已完成，不代表提交receipt已完成。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準的機制，不冒稱此組資料是跨年度驗收。整體目標維持active。
