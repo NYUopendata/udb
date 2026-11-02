@@ -10,7 +10,7 @@ public static class CliHost
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
             output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book> [options]");
-            output.WriteLine("一覽表獨立CLI。各命令目前建置中；未完成的命令不會寫入資料庫。");
+            output.WriteLine("一覽表獨立CLI。import支援validate／commit；其餘命令建置中。");
             return 0;
         }
         if (!Commands.Contains(args[0], StringComparer.Ordinal))
@@ -22,7 +22,8 @@ public static class CliHost
         {
             if (args[0] == "import")
             {
-                output.WriteLine("ulist import --mode validate --input <standard.xlsx> --manifest <manifest.json> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --connection-env <name> --result-dir <new-directory> [--skip-campus-schools TVEDB:5009]");
+                output.WriteLine("ulist import --mode <validate|commit> --input <standard.xlsx> --manifest <manifest.json> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --connection-env <name> --result-dir <directory> [--skip-campus-schools TVEDB:5009]");
+                output.WriteLine("commit首次需新結果目錄；同批次重送恢復原報告。取代選定批次須明示--replace-batch <batch-id>，舊資料保留且不自動公開。");
                 output.WriteLine("ulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>] [--skip-campus-schools TVEDB:5009]");
                 output.WriteLine("唯讀比對公函發送地；取最新年度的SECOND，缺少時不退回舊年度，沒有資料庫寫入。");
                 return 0;

@@ -8,7 +8,7 @@ namespace IPWeb.Ulist.IntegrationTests;
 /// <summary>只能由test-full-schema.py啟動；缺少隔離容器設定直接失敗，不略過測試。</summary>
 public sealed class ContainerDatabaseTests
 {
-    private static async Task<SqlConnection> OpenAsync()
+    internal static async Task<SqlConnection> OpenAsync()
     {
         var path = Environment.GetEnvironmentVariable("ULIST_CONTAINER_CONNECTION_FILE")
             ?? throw new InvalidOperationException("IsolatedContainerRequired");

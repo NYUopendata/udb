@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`與其他三命令仍回`NotImplemented`／exit 4，沒有資料寫入。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；其他三命令仍回`NotImplemented`／exit 4。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -9,7 +9,7 @@ src/ulist-cli/scripts/verify.sh
 src/ulist-cli/artifacts/publish/ulist --help
 ```
 
-腳本在此目錄使用global.json固定的SDK與NuGet lock檔，執行獨立restore、Release build、test、publish。產物只在本目錄artifacts，不覆蓋資訊公開CLI。尚未提供可匯入資料的版本。
+腳本在此目錄使用global.json固定的SDK與NuGet lock檔，執行獨立restore、Release build、test、publish。產物只在本目錄artifacts，不覆蓋資訊公開CLI。完整import已在隔離容器驗收。
 
 ```sh
 src/ulist-cli/artifacts/publish/ulist import --compare-campuses-only --input /private/standard.xlsx --config /private/Web.config --report /private/new-campus-comparison.json
@@ -32,13 +32,13 @@ UnitTests中的LegacyOracle直接連結repository既有的26份純legacy原始�
 
 字面expected與新舊實跑涵蓋Shared代碼／格式、姓名、電話與專長可讀性。年限及院系主管規則依FrmRptQueryImport分支作靜態查核及獨立手寫expected，未執行舊WinForms。舊NULL例外改回可定位解析失敗，不能視為合法資料；35中文字當量、六碼郵遞區號、代理姓名依使用者明確調整，另有案例，不宣稱舊碼相同。
 
-尚未驗證.NET Framework與.NET 10的所有正規表示式／MailAddress／URI差異、SQL collation的完整文字比較、全量匯入、完整批次交易、四命令端到端或書冊渲染；目前測試不能代替這些驗收。
+尚未驗證.NET Framework與.NET 10的所有正規表示式／MailAddress／URI差異、SQL collation的完整文字比較、所有業務欄位與舊WinForms的逐值等價、四命令端到端或書冊渲染；目前測試不能代替這些驗收。
 
-I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表＋7參照表，驗證12碼十六進位、並行配號、與業務列共同回滾、容量及小數／文字儲存邊界。這不是完整import交易驗收；字典、批次ledger及寫入協調尚未接線。整合測試不放進一般無DB的solution驗證，使用[容器runner](../../docker/ulist-import-mssql/README.md)執行；缺容器設定直接失敗、不skip。
+I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表＋7參照表，驗證12碼十六進位、並行配號、與業務列共同回滾、容量及小數／文字儲存邊界。I4當時尚未接完整交易；I7已接通，最新證據見下方提交說明。整合測試不放進一般無DB的solution驗證，使用[容器runner](../../docker/ulist-import-mssql/README.md)執行；缺容器設定直接失敗、不skip。
 
 ## 本批測試證據
 
-240個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0；I6新增32項候選投影、規則與報表流程測試。既有測試驗證235列只查QueryService一次；I3／I4真實SQL在獨立容器驗證，完整import交易、教師差異、查詢投影及書冊仍未完成。
+246個一般.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0；I7新增6項協調與報告恢復測試。既有測試驗證235列只查QueryService一次；I3／I4真實SQL在獨立容器驗證，I7另有19項容器測試；教師差異、查詢投影及書冊仍未完成。
 
 本次元培校區資料依使用者決定跳過自動補值：在比較命令增加`--skip-campus-schools TVEDB:5009`。只影響指定來源／校庫學校碼的校區補值；原列仍輸出SkippedDataIssue與原因。沒有未處理錯誤時回ComparedWithSkips／exit0，不能把Skipped列計為已填值或已通過每校唯一Y。
 
@@ -57,7 +57,7 @@ dotnet run --project tests/IPWeb.Ulist.PackageReplay/IPWeb.Ulist.PackageReplay.c
 
 I5實測107,074來源紀錄、107,032標準列、2,441,092格；與Python語意hash及fingerprint一致。以未修改的legacy關聯方法核對全部父參照，706個學院、5筆重用父參照；722筆父資料缺漏保留原因。58筆教師不再因舊ID去重被拒屬使用者明示例外。沒有執行WinForms、完整欄位／業務規則或DB寫入。
 
-單元測試fixture全為合成資料，經真實Python normalizer產生；可用`tools/ulist-normalize/tests/build_cli_package_fixture.py --output <new-directory>`重建，不能放入正式來源或教師個資。CLI完整import仍待接線，不將此回放器的成功當作匯入成功。
+單元測試fixture全為合成資料，經真實Python normalizer產生；可用`tools/ulist-normalize/tests/build_cli_package_fixture.py --output <new-directory>`重建，不能放入正式來源或教師個資。此回放器只驗證package／關聯，完整提交使用下方CLI及容器runner。
 
 ## 完整匯入檢查與錯誤Excel
 
@@ -77,4 +77,12 @@ src/ulist-cli/artifacts/publish/ulist import --mode validate \
 
 校區外部ID重複依舊模型保留首筆，其他來源列記AcceptedExistingParent；空ID則依Location.Create的獨立身份行為保留每筆。候選建立後再次檢查每校一Y，防止唯一Y因父參照重用或欄位拒絕而消失。實際技專5065兩筆ID同為0，投影後會丟Y，已將兩筆列待修正；沒有擴大元培核定跳過範圍。元培四筆仍各有跳過原因。
 
-I6只完成檢查／候選與報表。單一交易、ledger／重送與寫入後逐值對帳仍待完成；當前全量結果不得當作已匯入資料庫。
+## 完整匯入提交及恢復
+
+上述命令改為`--mode commit`即執行單一交易；須先在隔離容器初始化[legacy schema及ledger](../../docker/ulist-import-mssql/README.md)，產品不自動建庫建表。全部候選、WRONG、issue、配號、來源結果與收據共同提交或回滾，ACTIVE=N。
+
+相同BatchId與相同輸入／基準選項／skip決定重送，直接恢復原receipt及報告，不重查基準或重插。不同內容同BatchId回exit6；新修訂需新BatchId並明示`--replace-batch <目前選定批次>`，舊列與人工資料保留。其他section不受影響。
+
+提交後報告寫不出時回exit5及Committed=true，以同一命令及可用目錄重送即可恢復。已存在且完全相同的報告不重寫；不同內容不覆蓋。有issue的原批重送仍回exit2；提交狀態不能確認時回exit4及Committed=null。原五sheet報告另附receipt.json、row-map.jsonl。完整語意與限制見[交易設計](../../core/design/ulist-cli-migration/import-commit.md)。
+
+I7實際全量容器提交200,963筆業務／關聯／錯誤記錄，107,074來源全部可追蹤；重送未重配號或新增。Python獨立核對教師來源欄位、學制小數及issue欄位；未執行原WinForms全欄位oracle，不將部分逐值比對稱為全部業務等價。

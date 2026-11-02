@@ -60,14 +60,24 @@
 - 240項xUnit＋NSubstitute、Release build／publish通過；初始候選3個有效RED，校區身份／唯一Y／skip保留另3個有效RED，修正後全通過。容器實際CLI回exit2／Committed=false，檢查輸入hash、全來源身份、Issues列數及26表不變，唯讀帳號寫入被拒。測畢移除容器。
 - [本批證據](evidence/implementation-candidate-validation.json)；[CLI操作](../../../src/ulist-cli/README.md)及[容器runner](../../../docker/ulist-import-mssql/README.md)。Form欄位映射與品質分支仍以靜態原碼＋手寫expected驗證，沒有全WinForms執行或寫入後逐欄等價證據，不能宣稱已完成commit。
 
+## I7：完整import commit、交易與結果恢復
+
+- 前一commit為`000c85022`。接通CommitImportService、SqlImportBatchStore及CommittedImportReport；沿用I6候選／Domain規則，17目標表、SYS_SEQ、五張CLI ledger同一Serializable交易。並行同批只寫一次；所有新列ACTIVE=N。
+- receipt保存當批實際參照／校區／規則hash及報告archive。相同操作先取原收據，不重查字典／基準、不配號、不重插；新BatchId須明示替換當前selection，舊業務列／人工資料不刪。first／second／third各自選定。
+- 報告先在交易內私人暫存製作，提交後發布；前段失敗全回滾，後段失敗回Committed=true／exit5，可用原收據恢復。archive損壞不誤報回滾；提交回應無法確認時Committed=null。詳[交易與失敗語意](import-commit.md)。
+- 3個協調測試有效RED→GREEN，新增6個一般測試；最終246項xUnit／NSubstitute、Release build／publish通過。容器19項包括原11項＋8項完整交易／恢復；合成正常候選全部欄位及參照逐值核對，四種WRONG皆實寫。
+- 全量兩來源107,074列：200,963筆業務／關聯／錯誤列寫入，89,059正常教師、491學制WRONG、215教師WRONG及181個legacy issue；所有來源處置與1,253個issue保留。元培4筆skip原因、馬偕2筆校區拒絕及3筆前處理拒絕未遺失。
+- 新連線核對DB增量、全部row map與原公開學校；重送原命令沒有新增或配號。Python直接讀標準Excel核對89,059教師的姓名／ID／專長／代理姓名、9,256學制三個decimal，另對全部issue欄位與Excel逐值比對。
+- 全量CLI exit2／Committed=true；22.633秒是該次量測，不作SLA。容器測畢移除，來源hash不變；本批未連線正式DB。私有最新產物import-commit-i7-final.json及其-results/，合成交易證據commit-synthetic-i7-archive.json。
+- [證據摘要](evidence/implementation-import-commit.json)。沒有原WinForms全欄位oracle、SQL提交瞬間斷線注入或其他三命令驗收，不能標整體完成。
+
 ## 下一個完整功能邊界
 
-1. WI03／WI04：直接接ImportCandidatePlan至批次ledger、row map與SqlReportKeyAllocator，完成全部候選／WRONG／issue同一交易、報告提交狀態及寫入後新連線逐值對帳。字典、typed投影、具名規則與validate錯誤Excel已接線，不重建。
-2. 處理3筆來源表示錯誤，並將元培已核定跳過範圍納入最終結果守恆；保留在結果集，不虛構有效資料或漏列。
-3. WI05：全量、重送／替換、故障回滾、報告恢復，關閉相依QA發現。
-4. WI06～WI08：差異、查詢資料、書冊逐一接線，保持四命令獨立。
-5. WI09：完整原始回放、逐值DB對帳、書冊渲染、兩套CLI獨立建置及交付。
+1. WI06：expertise-diff，依原Form三路正常＋WRONG與明示上一期公開baseline比較，選差異寫QC；以selection／row map隔離本期修訂，不直接掃同section全部歷史列。
+2. WI07：create-material-view，保留每個教師來源身份、處理學制join展開及250字儲存邊界；獨立preview／commit與receipt。
+3. WI08：creat-book，核對年度／section參數化、字典／校序、GemBox與中文字型，再作DOCX內容及渲染驗收。
+4. WI09：四命令完整原始回放、其餘業務欄位等價證據、兩套CLI獨立建置及交付。保留3筆來源表示錯誤與核定元培skip，不猜測有效資料。
 
 ## 目前不可宣稱已完成的項目
 
-完整commit、提交後報告恢復、17張匯入表交易／重送、其他三命令與2張後續目標表、書冊、全部QA關閉及全欄位等價對帳。validate錯誤Excel已完成，不代表提交receipt已完成。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準的機制，不冒稱此組資料是跨年度驗收。整體目標維持active。
+其他三命令及2張後續目標表、書冊、全部QA關閉、原WinForms全欄位等價及提交瞬間網路故障驗收。import檢查／提交／重送／結果恢復已完成本批容器驗收。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準機制，不冒稱跨年度驗收。整體目標維持active。

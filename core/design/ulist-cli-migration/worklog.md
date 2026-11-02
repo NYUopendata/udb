@@ -142,3 +142,14 @@
 - 最終240個一般測試、locked restore／Release build／publish通過，新增32項。容器CLI實際exit2、Committed=false；只讀帳號拒寫、26表筆數前後一致、來源hash不變，測畢移除容器。沒有將I4的11項配號測試當本輪重測。
 - 限制：未跑原WinForms全欄位oracle或commit；本批是完整檢查與報表，不是成功匯入。下一批直接接PreparedImport.Plan至ledger／row map／配號／全部表同交易、提交後報告恢復與新連線逐值對帳。其他三命令仍待完成。
 - 更新實作進度、命令、架構、校區、README、worklog／handoff及本批證據；selective atomic commit、不push，保留既有未追蹤檔與stash。
+
+## I7：完整匯入交易、重送與結果恢復
+
+- 前一commit：`000c85022`。完成CommitImportService／SqlImportBatchStore／CommittedImportReport及五張CLI ledger；候選17表、配號、來源處置、issue、row map、archive與selection同一交易。沒有修改正式DB或既有CLI。
+- 同批操作先讀原收據，不重算基準／規則；不同內容衝突回exit6，新修訂明示替換，舊列／公開狀態保留，section各自選定。報告製作失敗全回滾，發布失敗回exit5可恢復；archive損壞不能誤報已回滾，提交結果不明回null。
+- 3個協調情境先得到有效RED再實作；新增6個一般測試，246項通過，Release build／publish零警告零錯誤。新增8項容器測試（含兩種失敗theory），連同原11項共19項通過；涵蓋正常欄位逐值、四種WRONG、並行、重送、替換、section並存及報告恢復／損壞。
+- 初次容器測試誤用開啟後ConnectionString（密碼已被SqlClient移除），改從私人連線檔讀取；另一教師數量assertion範圍誤含校／院教師，改查明確系教師關聯。兩者為測試fixture修正，不當作業務有效RED。
+- 全量最新import-commit-i7-final.json：107,074來源全部追蹤，200,963筆業務／關聯／錯誤列寫入，89,059正常教師、491學制WRONG、215教師WRONG、181舊issue；總診斷1,253，exit2／Committed=true。來源處置與I6一致，保留元培4筆skip、馬偕2筆校區拒絕及3筆前處理拒絕。
+- Python新連線核對各表增量、所有row map、原公開學校及重送無配號／新增；直接讀標準Excel逐值核對89,059教師姓名／ID／專長／代理姓名、9,256學制三個decimal，所有issue欄位與報表一致。輸入hash未變、只讀帳號拒寫、容器測完移除。本批完全沒有連線正式庫。
+- 報告／原始資料僅存私人目錄；Git只收程式、合成fixture、DDL與摘要hash。全量時間22.633秒只是一筆量測；沒有原WinForms全欄位oracle或COMMIT瞬間斷線注入驗收。
+- 下一步WI06差異選取寫QC，接WI07教師查詢與WI08書冊；後續必須用selection／row map隔離歷史修訂。整體目標仍active。更新worklog／handoff及交易說明，selective atomic commit，不push，保留既有未追蹤檔與stash。

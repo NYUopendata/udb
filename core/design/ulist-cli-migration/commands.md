@@ -1,6 +1,6 @@
 # 四個命令的行為契約
 
-本頁是四命令完整契約；I6已實作import validate與錯誤Excel，commit及其餘三命令尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
+本頁是四命令完整契約；I7已實作import validate／commit、錯誤Excel、重送與結果恢復，其餘三命令尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
@@ -12,10 +12,10 @@
 
 | Exit code | 語意 |
 |---:|---|
-| 0 | 完成且無待修正issue，或同一次操作已完成 |
+| 0 | 完成或重送且無待修正issue |
 | 2 | 有拒絕列／品質問題；JSON明示是否已提交 |
 | 3 | 結構／參數／參照契約錯誤，零寫入 |
-| 4 | 技術失敗，未提交或已回滾 |
+| 4 | 技術失敗；已確認未提交／回滾為false，無法確認時Committed=null |
 | 5 | 已提交但必要產物尚未完成，可恢復報告 |
 | 6 | 未明示替換、批次或並行版本衝突，未寫入 |
 
@@ -35,6 +35,8 @@ ulist import --input standard.xlsx --manifest manifest.json
 - `import-result.xlsx`含Summary、Accepted、Excluded、Rejected、Issues；Excluded僅用於程式碼或使用者明定的排除，不因Excel說明自行排除。完整Issues保留，另記舊錯誤輸出是否呈現及理由，不刪除不分系原有issue。
 - 相同batch重跑回receipt、不重插；不同內容為新BatchId。同來源／年度／學期／section修訂須明示`--replace-batch <old-id>`，原子更新選定批次對應，保留舊資料及人工紀錄。first、second、third可並存，不互相替換。
 - 替換只是本CLI批次選擇及候選版本替換，不包含網站發布或人工檢核狀態轉移。未明示替換時回Conflict。
+
+詳細交易與重送證據見[匯入交易與恢復](import-commit.md)。同批有issue時重送仍回exit2，避免將原有問題當作已消失。報告發布失敗回exit5／Committed=true，使用同一命令及可用結果目錄恢復。
 
 ## expertise-diff
 

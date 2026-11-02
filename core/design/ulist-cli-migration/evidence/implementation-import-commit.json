@@ -1,0 +1,176 @@
+{
+  "schema_version": "ulist.implementation-import-commit.v1",
+  "boundary": "I7",
+  "date": "2026-11-03",
+  "previous_commit": "000c850223c0ff6f8a3bbd53a0545409e8b339da",
+  "scope": "import --mode commit; transaction, ledger, replay, replacement, report recovery",
+  "source_files": {
+    "docker/ulist-import-mssql/02-import-ledger.sql": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "docker/ulist-import-mssql/README.md": "4ec9478be9d11e254fe4ccc8eeb890322ae6769fca297c3513e9a55ec85abe72",
+    "docker/ulist-import-mssql/test-full-schema.py": "01c363a56866bf94e2d87d5da128e4101ed0d9004690cb0462f090187224c611",
+    "docker/ulist-import-mssql/test-import-commit.py": "69586270ee0903ed5614c069e1801e215a48d77f3c1eff8c96460a273d2a7365",
+    "src/ulist-cli/README.md": "7fe4542fd1d47fba951375e068804406d2139ee2f4e392af0f9f7fa99a9cdd7b",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/CommitImportService.cs": "667f0d510bba2641443e0b0461157a55374896046aa0ccff8358f75e04e04579",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCommit.cs": "a30b19138ac6b68fa43591a2b435fcd345d0055c4fb8a12c10eca2e67514636f",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs": "3e700948896b3db6a995c8216e964a82ab2355642fe82706534aaf54fed1fb49",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ImportValidationCommand.cs": "67a9bae96ec61a83fe3e595f036e72ef305ad65e4852c1734942cce7e4657573",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/CommittedImportReport.cs": "92488ffb425c2b97777939f5973b26c2c9bebc0201d73f23826ac3a21886f9c2",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportCommitIdentity.cs": "cc5eb87224e56c551e62f96d8fd1cb3db21375a12c54c6acf03bb6640937bbe6",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportResultWriter.cs": "16c9aebb9267fdee58e0337abfc4586111de2582841863133c9ff7c9a1f29a06",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlImportBatchStore.cs": "cac05c5f895f6aafe4dbf7f234cccfda2bdbbae53c1b01a8424a74be33ba0976",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerDatabaseTests.cs": "ea2d18ff3e08cdf7f765ec7182e5aeab77487e4d218cfd0feed7193b98321759",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj": "aec36f3f6f61e5a4d69c4f61ca0ae3ffe3e08ee098f5d1bcdd07b2c8bb2aea17",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "2860a5bf49c14a7e2baca5c6bb6460e305c889ae57b63ddab9e43773cba8f03d",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CommittedImportReportTests.cs": "11b89e2aa878672408712d026503a2172dd854d598e675a7fdfa2133a8c63dd4",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportCommitWorkflowTests.cs": "7e2ea06f1aba2eeab130327d65dbb117dca42c4bf5f29fd843938944767e7f6e"
+  },
+  "private_evidence": [
+    {
+      "path": "/tmp/ulist-i7-verify-final.log",
+      "sha256": "a48c9418d1aba1c11759ca42270d679f6c090c44bd648ea762833044c5281ece",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i7-red.log",
+      "sha256": "0ce1ccc254bb2d63c35f54a67a59bcf76a59e9355c2c25a5276f6878a93a0bdc",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/commit-synthetic-i7-archive.json",
+      "sha256": "afef64a52286010ffcd43d53e05d871427f3acef86b5881e54b0e94673dfa8c3",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/commit-synthetic-i7-archive-trx/container.trx",
+      "sha256": "d6b66b77307c64f736fbb4b0266e21c7f01f7d51935bc139a9eeac4b07863ab0",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final.json",
+      "sha256": "6a5c3b65c9d648c9b771564072468ae4a01d2b0ec1761a8eec9755faf956ecc5",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/receipt.json",
+      "sha256": "39969ef2f9261ed57b417e32fb832d627ccb75a5b7df042595cfae7e1e5246b7",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/reference-snapshot.json",
+      "sha256": "981f2f7aef0a69ed2871d67df4c3e7e457c546cb2c0be26eb6525b1949e9ae5a",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/campus-comparison.json",
+      "sha256": "fa4636a81fc108b7b22625a4017346b5a67452aec426b1cfed4a16d414429a8f",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/import-result.xlsx.sha256",
+      "sha256": "1b5abd8bb772b375f281cc027fffdb26a9b7045ced2b119a500e2f3468c434bf",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/import-result.json",
+      "sha256": "fa8f07184ef9ca56ed361b935f1bc1007a198f293902edf7a7ab71c20f6aa73a",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/row-map.jsonl",
+      "sha256": "790a90ffbf99514d608144c5a05481a5a07a990a33d5471ec47796d84b38c952",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-commit-i7-final-results/import-result.xlsx",
+      "sha256": "6c19af1ced9f41b13bf281532f4734f3c3396752a1d62a3ec4807013583277c8",
+      "committed_to_git": false
+    }
+  ],
+  "tests": {
+    "general_passed": 246,
+    "container_passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "build_warnings": 0,
+    "build_errors": 0,
+    "release_publish": true,
+    "effective_red": "3 workflow scenarios failed with NotImplementedException before implementation"
+  },
+  "full_package": {
+    "status": "Passed",
+    "mode": "commit",
+    "container_only": true,
+    "production_used_for_acceptance": false,
+    "only_candidate_rows_added": true,
+    "replay_does_not_allocate_or_write": true,
+    "source_row_map_verified": true,
+    "issues_all_fields_verified": true,
+    "teacher_source_fields_verified": 89059,
+    "program_decimals_verified": 9256,
+    "published_schools_preserved": true,
+    "read_only_account_write_denial_verified": true,
+    "input_hashes_unchanged": true,
+    "source_ids_independently_conserved": true,
+    "source_rows": 107074,
+    "elapsed_seconds": 22.633,
+    "exit_code": 2,
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "reference_sha256": "6f935befc66cb940f07fab35298271b0d35723a3495bc91288b2b5623c2da773",
+    "campus_sha256": "458c0538edc26df6a671c7aabdff7d10660f44429a3d4d89f99d0acdd00d83f6",
+    "complete_import_commit_tested": true,
+    "all_fields_vs_legacy_verified": false
+  },
+  "outcome": {
+    "Committed": true,
+    "source_rows": 107074,
+    "dispositions": {
+      "declared_header_or_note": 39,
+      "Accepted": 106248,
+      "AcceptedExistingParent": 15,
+      "Rejected": 769,
+      "RejectedNormalization": 3
+    },
+    "target_records": 200963,
+    "target_tables": {
+      "SYS_B_COLLEGE": 706,
+      "SYS_B_UNIVERSITY": 149,
+      "SYS_B_UNIVERSITY_DETAIL": 470,
+      "SYS_B_UNIVERSITY_AREA": 223,
+      "SYS_B_DEPARTMENT": 4063,
+      "SYS_B_COLLEGE_GROUP": 4063,
+      "SYS_B_DEP_DET": 9256,
+      "SYS_B_UNIT": 3028,
+      "SYS_B_TEACHER": 89059,
+      "SYS_B_UNI_TEA": 13452,
+      "SYS_B_COL_TEA": 1684,
+      "SYS_B_DEP_TEA": 73923,
+      "SYS_B_DEP_DET_WRONG": 491,
+      "SYS_B_TEACHER_WRONG": 215,
+      "SBR_IMPORT_ERROR": 181
+    },
+    "issues": 1253,
+    "skip_scope": [
+      {
+        "Provider": "TVEDB",
+        "SchoolId": "5009"
+      }
+    ]
+  },
+  "restrictions": {
+    "production_accessed_this_boundary": false,
+    "production_modified": false,
+    "database_acceptance": "isolated_container_only",
+    "containers_removed": true,
+    "raw_teacher_data_committed": false,
+    "pushed": false
+  },
+  "remaining": [
+    "expertise-diff",
+    "create-material-view",
+    "creat-book",
+    "all-field WinForms oracle",
+    "real SQL COMMIT acknowledgment network-fault injection",
+    "QA findings closeout"
+  ],
+  "overall_goal_complete": false
+}

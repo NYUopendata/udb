@@ -12,6 +12,9 @@ namespace IPWeb.Ulist.Infrastructure;
 public sealed class ImportResultWriter
 {
     public void WriteValidation(PreparedImport prepared, string destination)
+        => Write(prepared, destination, null, null);
+
+    internal void Write(PreparedImport prepared, string destination, ImportCommitReceipt? receipt, IReadOnlyList<ImportRowMap>? map)
     {
         destination = Path.GetFullPath(destination);
         if (Directory.Exists(destination) || File.Exists(destination)) throw new IOException("ResultDirectoryExists");
@@ -24,7 +27,8 @@ public sealed class ImportResultWriter
         {
             var plan = prepared.Plan;
             var package = prepared.Package;
-            var status = plan.Issues.Count == 0 ? "Validated" : "ValidatedWithIssues";
+            var status = receipt is null ? (plan.Issues.Count == 0 ? "Validated" : "ValidatedWithIssues")
+                : (plan.Issues.Count == 0 ? "Committed" : "CommittedWithIssues");
             var referenceFile = Path.Combine(staging, "reference-snapshot.json");
             var campusFile = Path.Combine(staging, "campus-comparison.json");
             using (var referenceOutput = File.Create(referenceFile)) JsonSerializer.Serialize(referenceOutput, prepared.References);
@@ -32,7 +36,7 @@ public sealed class ImportResultWriter
             string Hash(string fileName) { using var stream = File.OpenRead(fileName); return Convert.ToHexStringLower(SHA256.HashData(stream)); }
             var summary = new
             {
-                SchemaVersion = "ulist.import-result.v1", Status = status, Committed = false, Mode = "validate",
+                SchemaVersion = "ulist.import-result.v1", Status = status, Committed = receipt is not null, Mode = receipt is null ? "validate" : "commit",
                 package.Scope, package.ManifestSha256, package.ContentFingerprint, package.SemanticSha256,
                 ProgramSha256 = AssemblyHash(typeof(ImportResultWriter)), RulesSha256 = AssemblyHash(typeof(IPWeb.Ulist.Domain.Rules.TeacherImportQuality)),
                 ApplicationSha256 = AssemblyHash(typeof(ImportCandidatePlanner)),
@@ -45,7 +49,13 @@ public sealed class ImportResultWriter
                 OriginalValues = "原始值、清洗步驟及拒絕原文請依來源列識別碼查閱輸入套件provenance.jsonl；本報告不截斷原文。"
             };
             File.WriteAllText(Path.Combine(staging, "import-result.json"), JsonSerializer.Serialize(summary, new JsonSerializerOptions { WriteIndented = true }));
-            WriteWorkbook(Path.Combine(staging, "import-result.xlsx"), prepared);
+            WriteWorkbook(Path.Combine(staging, "import-result.xlsx"), prepared, status, receipt is not null);
+            if (receipt is not null)
+            {
+                File.WriteAllText(Path.Combine(staging, "receipt.json"), JsonSerializer.Serialize(receipt));
+                using var mappings = new StreamWriter(Path.Combine(staging, "row-map.jsonl"));
+                foreach (var row in map!) mappings.WriteLine(JsonSerializer.Serialize(row));
+            }
             using (var file = File.OpenRead(Path.Combine(staging, "import-result.xlsx")))
                 File.WriteAllText(Path.Combine(staging, "import-result.xlsx.sha256"), Convert.ToHexStringLower(SHA256.HashData(file)) + "\n");
             if (!OperatingSystem.IsWindows())
@@ -59,7 +69,7 @@ public sealed class ImportResultWriter
         using var file = File.OpenRead(type.Assembly.Location);
         return Convert.ToHexStringLower(SHA256.HashData(file));
     }
-    private static void WriteWorkbook(string path, PreparedImport prepared)
+    private static void WriteWorkbook(string path, PreparedImport prepared, string status, bool committed)
     {
         using var document = SpreadsheetDocument.Create(path, SpreadsheetDocumentType.Workbook);
         var workbook = document.AddWorkbookPart();
@@ -97,7 +107,7 @@ public sealed class ImportResultWriter
         }
         Sheet("Summary", ["項目", "值"], new string?[][]
         {
-            ["狀態", plan.Issues.Count == 0 ? "Validated" : "ValidatedWithIssues"], ["已提交", "false"],
+            ["狀態", status], ["已提交", committed ? "true" : "false"],
             ["學年度", plan.Scope.Year.ToString(CultureInfo.InvariantCulture)], ["學期", plan.Scope.Semester.ToString(CultureInfo.InvariantCulture)],
             ["版本", plan.Scope.Section], ["批次", plan.Scope.BatchId], ["來源總列數", origins.Count.ToString(CultureInfo.InvariantCulture)],
             ["問題數", plan.Issues.Count.ToString(CultureInfo.InvariantCulture)], ["原文追溯", "依來源列識別碼查閱輸入provenance.jsonl"]

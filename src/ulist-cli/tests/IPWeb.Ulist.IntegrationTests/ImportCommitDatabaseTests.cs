@@ -1,0 +1,187 @@
+using System.Data;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+using IPWeb.Ulist.Application;
+using IPWeb.Ulist.Infrastructure;
+using Microsoft.Data.SqlClient;
+
+namespace IPWeb.Ulist.IntegrationTests;
+
+public sealed class ImportCommitDatabaseTests : IAsyncLifetime
+{
+    private string connectionString = "";
+    public async Task InitializeAsync()
+    {
+        await using var c = await ContainerDatabaseTests.OpenAsync();
+        connectionString = await File.ReadAllTextAsync(Environment.GetEnvironmentVariable("ULIST_CONTAINER_CONNECTION_FILE")!);
+        await ClearAsync(c);
+        await using var seed = new SqlCommand("INSERT dbo.SYS_SEQ(ID,NOW_VALUE) VALUES('SEQ_RPT',1000)", c);
+        await seed.ExecuteNonQueryAsync();
+    }
+    public async Task DisposeAsync()
+    {
+        await using var c = await ContainerDatabaseTests.OpenAsync(); await ClearAsync(c);
+    }
+    private static async Task ClearAsync(SqlConnection c)
+    {
+        // Only the isolated marker-checked container reaches this test helper.
+        await using var query = new SqlCommand("SELECT name FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') ORDER BY CASE WHEN name='ULIST_IMPORT_BATCH' THEN 1 ELSE 0 END",c);
+        var names = new List<string>(); await using (var r = await query.ExecuteReaderAsync()) while(await r.ReadAsync()) names.Add(r.GetString(0));
+        foreach(var name in names)
+        {
+            await using var clear = new SqlCommand("DELETE dbo.[" + name.Replace("]", "]]", StringComparison.Ordinal) + "]", c);
+            await clear.ExecuteNonQueryAsync();
+        }
+    }
+    private static PreparedImport Prepared(string batch = "batch-a", string section = "third", bool rejectSchool = false)
+    {
+        var root = Path.Combine(AppContext.BaseDirectory,"Fixtures","standard-package");
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"manifest.json")));
+        var m = json.RootElement;
+        var p = new StandardImportPackageReader().Read(Path.Combine(root,"standard.xlsx"),Path.Combine(root,"manifest.json"),
+            new(m.GetProperty("year").GetInt32(),m.GetProperty("semester").GetInt32(),m.GetProperty("section").GetString()!,m.GetProperty("batch_id").GetString()!));
+        p = p with { Scope = p.Scope with { BatchId = batch, Section = section } };
+        void Change(string sheet, Dictionary<string,string?> changes) => p = p with { Tables = p.Tables.Select(t => t.Schema.Name != sheet ? t : new StandardSourceTable(t.Schema,
+            t.Rows.Select(r => new StandardSourceRow(r.Schema,r.RowNumber,r.Schema.Headers.Select((h,i) => changes.GetValueOrDefault(h,r.Values[i])))).ToArray())).ToArray() };
+        Change("校區", new() { ["校區分類"]="校本部",["郵遞區號"]="001234" });
+        Change("行政單位", new() { ["是否獨立聘任教師"]="是",["是否有獨立研究成效者"]="否",["單位類型"]="一級行政單位" });
+        Change("學制", new() { ["畢業學分"]="1.5",["一般修業年限"]="1.25",["最高修業年限"]="4",["學制代碼"]="B" });
+        foreach(var sheet in new[]{"行政主管","學院主管","系所主管"}) Change(sheet, new(){["是否代理"]="否"});
+        if (rejectSchool) Change("學校",new() { ["學校中文名稱"]=new string('文',81) });
+        var references = new ImportReferenceSnapshot("000000000001",[new("000000000002","B","B")],[new("01","臺北市")]);
+        var campuses = new CampusComparison(new(114,1,"second","000000000001",[]),p.Tables.Single(t=>t.Schema.Name=="校區").Rows.Select(r=>
+            new IPWeb.Ulist.Domain.Campuses.CampusDeliveryResult(new(r.SourceRowId,r.Provider,r.Text("校庫學校唯一識別碼"),r["校區名稱"],r["地址"],r["公函發送地"]),"Matched","Y","ExactMatch")).ToArray(),[]);
+        return new(p,references,campuses,new ImportCandidatePlanner(new ImportStorageContract()).Build(p,references,campuses,DateTimeOffset.UnixEpoch));
+    }
+    private async Task<long> ScalarAsync(string sql)
+    {
+        await using var c = await ContainerDatabaseTests.OpenAsync(); await using var q = new SqlCommand(sql,c);
+        return Convert.ToInt64(await q.ExecuteScalarAsync(),CultureInfo.InvariantCulture);
+    }
+    private static ImportCommitRequest Request(PreparedImport p,string? replace=null) => ImportCommitIdentity.Create(p.Package,new(),[],replace);
+    private static Func<ImportCommitReceipt,IReadOnlyList<ImportRowMap>,CancellationToken,Task<byte[]>> Report(PreparedImport p)
+        => (receipt,map,ct)=>new CommittedImportReport().BuildAsync(p,receipt,map,ct);
+
+    [Fact]
+    public async Task CommitWritesEveryProjectedValueAndReference_WithIndependentTeachersAndConservedSources()
+    {
+        var p = Prepared(); var store = new SqlImportBatchStore(connectionString);
+        var saved = await store.CommitAsync(p,Request(p),Report(p)); Assert.False(saved.AlreadyImported);
+        Assert.Equal(1000+p.Plan.Candidates.Count,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(p.Package.Origins.Count,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SOURCE_RESULT"));
+        Assert.Equal(p.Plan.Issues.Count,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ISSUE"));
+        Assert.Equal(p.Plan.Candidates.Count,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP"));
+        Assert.Equal(2, await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER t JOIN dbo.SYS_B_DEP_TEA d ON d.TEACHER_KEY=t.TEACHER_KEY WHERE t.TEACHER_TYPE='Teacher'"));
+        await using var c = await ContainerDatabaseTests.OpenAsync();
+        var map = new Dictionary<string,string>();
+        await using(var q = new SqlCommand("SELECT TOKEN,TARGET_KEY FROM dbo.ULIST_IMPORT_ROW_MAP",c))
+        await using(var r = await q.ExecuteReaderAsync()) while(await r.ReadAsync()) map.Add(r.GetString(0),r.GetString(1));
+        foreach(var candidate in p.Plan.Candidates)
+        {
+            await using var q = new SqlCommand($"SELECT * FROM dbo.[{candidate.Table}] WHERE [{candidate.KeyColumn}]=@key",c);
+            q.Parameters.Add("@key",SqlDbType.NVarChar,12).Value=map[candidate.Key.Token];
+            await using var r = await q.ExecuteReaderAsync(); Assert.True(await r.ReadAsync());
+            foreach(var (name,value) in candidate.Values)
+            {
+                object expected = value switch { CandidateKey k=>map[k.Token], decimal d=>decimal.Round(d,0,MidpointRounding.AwayFromZero),null=>DBNull.Value,_=>value };
+                Assert.Equal(expected,r[name]);
+            }
+            Assert.False(await r.ReadAsync());
+        }
+        var replay = await store.FindAsync(Request(p)); Assert.True(replay!.AlreadyImported); Assert.Equal(saved.ReportArchive,replay.ReportArchive);
+    }
+    [Fact]
+    public async Task RejectedParentsPersistAllFourWrongTablesWithoutNormalOrphans()
+    {
+        var p=Prepared(rejectSchool:true); var store=new SqlImportBatchStore(connectionString);
+        await store.CommitAsync(p,Request(p),Report(p));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER"));
+        foreach(var table in new[]{"SYS_B_COLLEGE_WRONG","SYS_B_DEPARTMENT_WRONG","SYS_B_DEP_DET_WRONG","SYS_B_TEACHER_WRONG"})
+            Assert.Equal(p.Plan.Candidates.Count(c=>c.Table==table),await ScalarAsync("SELECT COUNT(*) FROM dbo.["+table+"]"));
+        Assert.All(p.Plan.Candidates,c=>Assert.EndsWith("_WRONG",c.Table));
+        Assert.Equal(p.Package.Origins.Count,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SOURCE_RESULT"));
+    }
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task BusinessOrReportFailureRollsBackAllRowsLedgerAndSequence(bool failReport)
+    {
+        var p=Prepared();
+        var store=new SqlImportBatchStore(connectionString, (table,_)=>table=="SYS_B_TEACHER"?Task.FromException(new IOException("InjectedWriteFailure")):Task.CompletedTask);
+        await Assert.ThrowsAsync<IOException>(()=>store.CommitAsync(p,Request(p),failReport ? (_,_,_)=>throw new IOException("InjectedReportFailure") : Report(p)));
+        Assert.Equal(1000,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SELECTION"));
+        Assert.Equal(0,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP"));
+    }
+    [Fact]
+    public async Task ReplayIsIdempotent_ChangedContentConflicts_ReplacementPreservesPreviousAndPublishedRows()
+    {
+        var a=Prepared(); var store=new SqlImportBatchStore(connectionString);
+        await store.CommitAsync(a,Request(a),Report(a));
+        var replay=await store.CommitAsync(a,Request(a),(_,_,_)=>throw new Exception("MustNotRebuild")); Assert.True(replay.AlreadyImported);
+        var conflict=Request(a) with {RequestFingerprint=new string('a',64)};
+        await Assert.ThrowsAsync<ImportConflictException>(()=>store.FindAsync(conflict));
+        var b=Prepared("batch-b");
+        await Assert.ThrowsAsync<ImportConflictException>(()=>store.CommitAsync(b,Request(b),Report(b)));
+        Assert.Equal(1000+a.Plan.Candidates.Count,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        await using(var c=await ContainerDatabaseTests.OpenAsync())
+        await using(var q=new SqlCommand("UPDATE dbo.SYS_B_TEACHER SET ACTIVE='Y'",c)) await q.ExecuteNonQueryAsync();
+        await store.CommitAsync(b,Request(b,"batch-a"),Report(b));
+        Assert.Equal(2,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+        Assert.Equal(1,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SELECTION WHERE BATCH_ID='batch-b'"));
+        Assert.Equal(a.Plan.Candidates.Count(c=>c.Table=="SYS_B_TEACHER"),await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER WHERE ACTIVE='Y'"));
+        Assert.Equal(2*a.Plan.Candidates.Count,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP"));
+        foreach(var section in new[]{"first","second"})
+        {
+            var p=Prepared("batch-"+section,section); await store.CommitAsync(p,Request(p),Report(p));
+        }
+        Assert.Equal(3,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SELECTION"));
+    }
+    [Fact]
+    public async Task ConcurrentSameBatchOnlyAllocatesAndWritesOnce()
+    {
+        var p=Prepared(); var store=new SqlImportBatchStore(connectionString);
+        var results=await Task.WhenAll(Enumerable.Range(0,3).Select(_=>store.CommitAsync(p,Request(p),Report(p))));
+        Assert.Single(results,r=>!r.AlreadyImported);
+        Assert.Equal(1000+p.Plan.Candidates.Count,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+        Assert.Equal(1,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+    }
+    [Fact]
+    public async Task DamagedReportDoesNotTurnDurableCommitIntoFalseRollback()
+    {
+        var p=Prepared(); var request=Request(p); var store=new SqlImportBatchStore(connectionString);
+        await store.CommitAsync(p,request,Report(p));
+        await using(var c=await ContainerDatabaseTests.OpenAsync())
+        await using(var q=new SqlCommand("UPDATE dbo.ULIST_IMPORT_BATCH SET REPORT_ARCHIVE=0x00",c)) await q.ExecuteNonQueryAsync();
+        var folder=Path.Combine(Path.GetTempPath(),"ulist-corrupt-report-"+Guid.NewGuid().ToString("N"));
+        var result=await new CommitImportService(store,new CommittedImportReport()).ExecuteAsync(request,_=>throw new Exception("MustNotPrepare"),folder);
+        Assert.False(result.ReportPublished); Assert.True(result.Stored.AlreadyImported); Assert.False(Directory.Exists(folder));
+        Assert.Equal(1000+p.Plan.Candidates.Count,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+    }
+    [Fact]
+    public async Task PublicationFailureAfterCommitRecoversOriginalArchiveWithoutNewRows()
+    {
+        var p=Prepared();var request=Request(p); var store=new SqlImportBatchStore(connectionString);
+        var service=new CommitImportService(store,new CommittedImportReport());
+        var root=Path.Combine(Path.GetTempPath(),"ulist-container-report-"+Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);
+        try
+        {
+            var destination=Path.Combine(root,"report"); await File.WriteAllTextAsync(destination,"occupied");
+            var result=await service.ExecuteAsync(request,_=>Task.FromResult(p),destination);
+            Assert.False(result.ReportPublished); Assert.Equal(1,await ScalarAsync("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+            File.Delete(destination);
+            var recovery=await service.ExecuteAsync(request,_=>throw new Exception("MustNotPrepare"),destination);
+            Assert.True(recovery.ReportPublished);Assert.True(recovery.Stored.AlreadyImported);
+            Assert.Equal(result.Stored.ArchiveSha256,recovery.Stored.ArchiveSha256);
+            Assert.Equal(1000+p.Plan.Candidates.Count,await ScalarAsync("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+            using var report=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(destination,"import-result.json")));
+            Assert.True(report.RootElement.GetProperty("Committed").GetBoolean());
+        }
+        finally {Directory.Delete(root,true);}
+    }
+}

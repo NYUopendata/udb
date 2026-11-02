@@ -82,6 +82,8 @@ def run(output):
                     output.with_suffix('.difference.json').write_text(json.dumps(differences, indent=2))
                     raise AssertionError('CatalogRoundTripMismatch')
                 assert actual['database']['collation_name'] == snapshot['database']['collation_name']
+                with connection.cursor() as cursor:
+                    cursor.execute((HERE/'02-import-ledger.sql').read_text())
             config = private/'connection.txt'
             config.write_text(f'Server=127.0.0.1,{port};Database=UlistSchemaAcceptance;User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True')
             config.chmod(0o600)
@@ -102,7 +104,8 @@ def run(output):
                           metadata_sha256=hashlib.sha256((HERE/'full-schema-source.json').read_bytes()).hexdigest(),
                           ddl_sha256=hashlib.sha256(ddl.encode()).hexdigest(), image_id=image,
                           database_acceptance_target='isolated_container_only', dotnet_test_exit_code=tests.returncode,
-                          complete_import_tested=False)
+                          synthetic_import_commit_tested=tests.returncode == 0, complete_import_tested=False,
+                          ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest())
             with output.open('x') as stream:
                 json.dump(report, stream, indent=2); stream.write('\n')
             if tests.returncode:
