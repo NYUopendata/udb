@@ -2,4 +2,5 @@
   <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>ulist</AssemblyName></PropertyGroup>
   <ItemGroup><ProjectReference Include="../IPWeb.Ulist.Contracts/IPWeb.Ulist.Contracts.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../IPWeb.Ulist.Documents/IPWeb.Ulist.Documents.csproj" /></ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book尚未完成。
+狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book查詢與內容已驗收，完整DOCX與渲染尚未完成。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -48,6 +48,7 @@
 | [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
 | [teacher-material.md](teacher-material.md) | 教師查詢三路資格、產製交易、21欄原SQL對照與恢復 |
 | [reference-unicode-correction.md](reference-unicode-correction.md) | Big5參照匯出修正與歷史容器fixture限制 |
+| [book.md](book.md) | 書冊原SQL／內容等價、DOCX介面及授權／字型待驗收範圍 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |
 | [execution-plan.md](execution-plan.md) | WI00～WI09，每批七要素與提交邊界 |
@@ -87,7 +88,7 @@
 
 ## 7. Current progress
 
-P1～P7規劃完成；I1～I9已完成import、expertise-diff及create-material-view。284項一般測試、37項容器測試通過；最新全量教師查詢產製69,778筆、排除19,415筆、儲存拒絕81筆，21個業務欄位與原SQL逐值及重複基數一致。元培4筆校區補值依核定跳過並保留原因，正式庫維持唯讀。書冊、全欄位等價與最終QA仍未完成。最新見[handoff.md](handoff.md)、[實作進度](implementation-progress.md)及[I9證據](evidence/implementation-teacher-material.json)。I7清理及I6～I8 CITY fixture限制已另行更正，未改寫歷史hash。
+P1～P7規劃完成；I1～I9完成import、expertise-diff及create-material-view。I10完成creat-book查詢及內容：149校、規劃15檔，原SQL與BookModel欄位一致；312項一般測試、43項容器測試通過。完整DOCX與逐頁渲染仍待授權／字型資源及驗證，其他全欄位等價與最終QA也尚未完成。元培4筆校區補值例外保留，正式庫維持唯讀。最新見[handoff.md](handoff.md)、[實作進度](implementation-progress.md)及[I10證據](evidence/implementation-book-query.json)。
 
 ## 重現本輪文件檢查
 

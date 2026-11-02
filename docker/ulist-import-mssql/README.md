@@ -127,3 +127,25 @@ python3 docker/ulist-import-mssql/test-teacher-material.py \
 ```
 
 完整runner先在新容器執行import，再用[原FrmTeacherQuery查詢SQL](expected/teacher-material.sql)作獨立expected。比較21個業務欄位、重複基數及排序；生成鍵、狀態、時間、配號另驗證。另實測唯讀preview、人工其他section資料保留、提交後報告恢復及重送不重插。原WinForms UI未執行；書冊與全部匯入欄位等價仍需後續驗收。
+
+
+## 書冊查詢與內容驗收
+
+[書冊字典collector](book_reference_snapshot.py)只SELECT校序、ORAGAN_RELATION與SYS_QUERY_EDU_SYSTEM，Big5文字先在SQL端轉Unicode；不取教師或配號值。先建立參照快照，再建置容器專用測試程式：
+
+```sh
+python3 docker/ulist-import-mssql/book_reference_snapshot.py \
+  --config /private/Web.config --output /private/new-book-references.json
+cd src/ulist-cli
+dotnet restore tests/IPWeb.Ulist.BookReplay/IPWeb.Ulist.BookReplay.csproj --locked-mode
+dotnet build tests/IPWeb.Ulist.BookReplay/IPWeb.Ulist.BookReplay.csproj --no-restore -c Release
+cd ../..
+python3 docker/ulist-import-mssql/test-book-query.py \
+  --package /private/normalized-package --references /private/new-reference-snapshot.json \
+  --campuses /private/latest-campus-baseline.json --book-references /private/new-book-references.json \
+  --output /private/new-book-query-verification.json --skip-campus-schools TVEDB:5009
+```
+
+BookReplay不是產品命令；只接受loopback的UlistImportCommit及book-query用途標記，使用容器唯讀帳號。runner先完成全量import，再從原ExportDoc抽取SQL逐校／院產生expected；核對149校使用到的七組資料與BookModel全顯示欄位、排序及重複基數，確認查詢沒有改表或配號。原SQL期望集存私人目錄，不能加入Git。
+
+I10內容驗收通過，規劃15份書冊，但沒有完成完整DOCX與實際渲染；report明示document_rendered=false、full_book_command_acceptance=false。新版GemBox授權／PMingLiU資源與版型研究限制見[書冊設計](../../core/design/ulist-cli-migration/book.md)。test-full-schema.py最新另含6項書冊情境，總計43項容器測試。

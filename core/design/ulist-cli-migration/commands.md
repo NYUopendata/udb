@@ -1,6 +1,6 @@
 # 四個命令的行為契約
 
-本頁是四命令完整契約；I9已實作import validate／commit、expertise-diff report／commit及create-material-view preview／commit、結果Excel、重送與恢復；creat-book尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
+本頁是四命令完整契約；I9已實作import validate／commit、expertise-diff report／commit及create-material-view preview／commit、結果Excel、重送與恢復；creat-book入口與查詢／內容已接通，完整DOCX與渲染尚待驗收。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
@@ -87,6 +87,8 @@ ulist creat-book --year 114 --source all --section third --batch <id>
 保留使用者拼字；遷移FrmQueryBookByGemBox＋ExportDoc。依指定section產製，不硬編碼SECOND，不增加校稿／正式二選一流程。書冊內容、選校及排序依程式；DOCX說明作對照，不能自動加入新排版業務規則。
 
 BookModel明示學校、校區、沿革、簡史、行政／院系主管與學制。代理旗標為是時，以本列姓名顯示代理。預設10校一DOCX，校序及實際包含學校寫manifest；0校回EmptyScope。只讀DB、不發布網站、不觸發其他命令。
+
+實際介面及資源限制見[書冊設計](book.md)。授權由`--license-env`指定環境變數，字型目錄由`--font-dir`指定；未提供版型時使用PMingLiU預設版型。
 
 字型及GemBox版本需可重現，授權由外部設定；缺字、截字或輸出失敗不能回成功。先完整產製暫存目錄，再發布輸出目錄。驗證內容、OOXML及實際渲染，不能只比較DOCX二進位hash。
 

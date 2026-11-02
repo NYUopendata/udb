@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。I1～I9已完成import、expertise-diff及create-material-view的檢查／報告、提交、重送與恢復。creat-book與最終QA尚未完成，不能標整體完成。最新見[實作進度](implementation-progress.md)、[教師查詢設計](teacher-material.md)及[I9證據](evidence/implementation-teacher-material.json)。前一commit為`b3bfc8681`，本批SHA由git log取得。
+整體目標active。I1～I9已完成import、expertise-diff、create-material-view的提交與恢復。I10接通creat-book，149校原SQL及BookModel內容驗收通過；完整DOCX、實際渲染與最終QA尚未完成。最新見[書冊設計](book.md)與[I10證據](evidence/implementation-book-query.json)。前一commit為`cde4f8f0f`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，20項Python測試；.NET284項一般測試使用xUnit＋NSubstitute，另有37項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，20項Python測試；.NET312項一般測試使用xUnit＋NSubstitute，另有43項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -60,6 +60,18 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 - I9失敗紀錄保留：first／diagnostic為Big5 fixture；unicode／batch為產品慢查詢；scoped通過教師欄位但仍用舊CITY；final才是修正CITY並完成校區對帳的最終回放。剩餘COMMIT網路故障驗收不可冒稱完成。
 - 下一步creat-book：已初讀ExportDoc，原GemBox.Document25.3.30.1365／PMingLiU／A4／10校一檔；版本、外部授權與中文字型須查證。不得抄出原硬編碼授權key。已有soffice與Noto CJK，尚未證明可取代原字型；先完成獨立BookModel／查詢再處理相依渲染驗收。
 
+## I10最新交接
+
+- 最新私有全量是`/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic.json`及其`-book/`，包含原SQL期望集、snapshot及BookModel；first是驗收範圍未對齊的失敗紀錄。149校規劃15檔，全部使用到的查詢／顯示欄位與重複基數核對通過。沒有產出完整書冊DOCX，report明示document_rendered=false。
+- 43項容器測試：`book-synthetic-i10-final.json`及其TRX；312項一般測試與build／publish：`/tmp/ulist-i10-accepted-verify.log`。兩個容器已確認移除。私有參照`book-references-i10.json`包含7／79／35筆三表字典，只以正式SELECT取得。
+- QueryService一次批次七結果集；SQL資產在Sql/Book，依原View／ExportDoc參數化並限制selection／row map。不要把原GetCollege只回仍招生學院的呼叫範圍誤改成所有預取院主管都要列書冊；207筆未使用預取列已從驗收範圍釐清，完整BookModel仍逐欄核對。
+- Display.Apply三個具名物件保留原碼，包括一碼分機補0、校區分機「-」顯示#-、五種職稱移除代理前綴；學院依COLLEGE_KEY排序，「不分院」SEQ99無作用。文書建議不能覆蓋這些程式行為。
+- 產品Documents專案用GemBox.Document2026.10.123，外部license env與字型目錄；缺資源不連DB／不發布半套結果。FREE-LIMITED-KEY只用小型合成結構測試，沒有用分檔繞過授權限制。尚未完成實際字型／長內容／跨頁渲染。
+- 兩項使用者文字問題待回覆：PMingLiU字型檔或Windows字型目錄位置；新版GemBox授權設定檔或環境變數名稱。不要要求把key貼在對話。舊程式四處是同一把key，新版拒絕；字型搜尋只有Noto等，不能當新細明體已可用。
+- 額外研究：私有`/tmp/ulist-i10-legacy-probe-path`指向測試程式；舊net30套件直接在.NET10存檔先缺System.IO.Packaging，補10.0.2後已用原授權成功存301段合成DOCX。該探測只在私人csproj抑制NU1701，產品沒有抑制。可繼續評估作legacy OOXML oracle或版型遷移以避免新授權依賴；未完成驗證前不得把它稱為支援完整產品。暫時license.txt已刪除，不能輸出舊原始碼的授權literal。
+- BookReplay是只給容器的測試程式，非第五個產品命令；檢查loopback、固定測試DB與book-query用途標記。完整runner是test-book-query.py，先跑import，再比較原碼直接抽出的SQL，正式DB不參與驗收。
+- 下一步：完成授權／字型可行路徑及DOCX端到端；其餘import欄位對照、COMMIT acknowledgment斷線注入、四命令與既有CLI獨立建置／QA結案仍可獨立前進。不能只因兩項問題未回覆就停止所有工作，也不能標整體完成。
+
 ## P6 QA審查結果
 
 受審基準`c8bcbd6d5`。最新判定見[QA審查](qa-readiness-review.md)：有條件開始WI00及WI01明確的建置／primitive範圍；P6當時6項發現尚未關閉；I1～I7已按相依工作實作及補證，後續需作逐項QA結案。先處理當批會用到的規則處置、sidecar／身份契約、提交狀態與具體案例，再進入對應寫入工作。
@@ -68,13 +80,13 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 
 ## P7 最新執行方向
 
-使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；P7當時只更新方向與驗收基準；產品最新狀態見I9。
+使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；P7當時只更新方向與驗收基準；產品最新狀態見I10。
 
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
 2. WI06 expertise-diff已完成本批驗收；維持上述SQL／NULL／pair身份與恢復契約。不要因後續投影而改變教師比較基準。
-3. 接WI08 creat-book及WI09總驗收；import交易與教師查詢已可直接復用其批次／來源映射。先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected，不拿計數代替逐值或渲染驗收。
+3. 完成WI08的完整DOCX與渲染，並接WI09總驗收；書冊查詢／內容已有證據，後續不要重做reader或略過尚未完成項目。先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected，不拿計數代替逐值或渲染驗收。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
 6. 不分系0年限保留匯入issue；對外錯誤查詢另按Additional／系名／Comment篩選。不能改寫為匯入一律允許0。

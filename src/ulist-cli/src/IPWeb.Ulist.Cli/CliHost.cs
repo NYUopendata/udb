@@ -10,7 +10,7 @@ public static class CliHost
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
             output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book> [options]");
-            output.WriteLine("一覽表獨立CLI。import、expertise-diff與create-material-view已接通；creat-book建置中。");
+            output.WriteLine("一覽表獨立CLI。書冊需要外部GemBox授權與指定字型；資料庫驗收限隔離容器。");
             return 0;
         }
         if (!Commands.Contains(args[0], StringComparer.Ordinal))
@@ -40,6 +40,12 @@ public static class CliHost
                 output.WriteLine("三路教師資料產製；保留未投影原因與歷史列。--replace-operation明示替換選定投影；--operation只恢復原報告。");
                 return 0;
             }
+            if (args[0] == "creat-book")
+            {
+                output.WriteLine("ulist creat-book --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --output-dir <new-directory> [--layout <json>] [--universities-per-file <10>] [--license-env <ULIST_GEMBOX_LICENSE>] [--font-dir <directory>] [--snapshot <sha256>]");
+                output.WriteLine("只讀一覽表基礎資料，10校一檔；缺授權／字型或任一檔失敗時不發布半套書冊。");
+                return 0;
+            }
             output.WriteLine($"ulist {args[0]} --year <year> --source <HEDB|TVEDB|all> --section <first|second|third>");
             output.WriteLine("此命令尚未實作。");
             return 0;
@@ -50,6 +56,7 @@ public static class CliHost
             return ImportValidationCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "expertise-diff") return ExpertiseCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "create-material-view") return MaterialCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
+        if (args[0] == "creat-book") return BookCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         output.WriteLine(JsonSerializer.Serialize(new CommandResult("NotImplemented", args[0], "此命令尚未實作，未執行任何資料寫入", false)));
         return 4;
     }

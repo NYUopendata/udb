@@ -181,3 +181,16 @@
 - 最新私有回放`material-full-i9-final.json`、容器`material-synthetic-i9-accepted.json`；兩者確認移除容器後才產Passed。詳[設計](teacher-material.md)、[參照更正](reference-unicode-correction.md)及[I9證據](evidence/implementation-teacher-material.json)。沒有執行原WinForms UI、書冊或COMMIT瞬間網路故障注入，整體目標仍active。
 
 - 本批更新index、操作文件、worklog與handoff，依coding流程選擇性原子提交，不push；保留其他工作檔與stash。下一步WI08書冊及WI09完整驗收。
+
+## I10：書冊查詢、內容組裝與DOCX結構，完整渲染待驗收
+
+- 前一commit為`cde4f8f0f`。creat-book入口、一次批次唯讀QueryService、BookAssemblyService及獨立Documents adapter已接通。從選定import基礎表讀取七個結果集，不依賴Teacher Query，不用原硬編碼114／SECOND。
+- 依原View及ExportDoc保留選校／字典重複、沿革DISTINCT、校區與表格不同電話格式、職稱簡化、代理分支、學制FOR XML PATH及實際COLLEGE_KEY排序。19項顯示規則先有效RED再GREEN；未無聲修正「不分院」未使用SEQ或部分職稱代理前綴消失的舊行為。
+- 全量隔離容器先完成107,074來源匯入；唯讀書冊查詢149校，與逐校／院執行的原SQL全部值及重複次數一致，BookModel顯示欄位全部獨立核對。149校規劃15檔，469沿革、223校區、2,479行政主管、465學院、3,255實際院系主管、264其他單位；校／院／行政排序與來源處置守恆通過。
+- 初版驗收把未被GetCollege選入書冊的207筆預取院主管也計入，與原UI呼叫範圍不符。保留失敗紀錄，改依選定學院核對並另外逐欄比對整份BookModel；最新`book-full-query-i10-diagnostic.json`已通過，沒有改產品資料讓測試轉綠。
+- 正式來源只有SELECT取得7筆校序字典、79筆組織對照、35筆學制顯示對照；初始化與功能驗收全在新容器，回讀字典及書冊查詢前後表／配號不變，容器確認移除。SQL批次50.453秒只為單次量測。
+- 312項一般測試、43項容器測試通過；Release build／publish零警告零錯誤。測試含小型合成DOCX的A4／字型宣告／灰底／重複表頭／不可拆列及頁面分隔，缺字型／授權拒絕、第2檔失敗清理；不把免費模式的小檔測試稱作完整DOCX驗收。
+- 產品GemBox鎖2026.10.123；原25.3.30.1365只有net30，直接restore有NU1701，產品未壓掉告警。既有授權不能用於新版，PMingLiU也未找到，已詢問使用者設定位置。私有研究探測另證明舊套件加System.IO.Packaging可用原授權存301段合成DOCX，僅作後續舊版對照／版型研究，未切換產品依賴或宣稱完整跨平台支援。
+- 所有書冊先在私人目錄製作，全部成功才發布；原始教師資料、授權及字型未加入Git。詳[書冊設計](book.md)及[I10證據](evidence/implementation-book-query.json)。仍需完整DOCX及逐頁渲染、其他匯入欄位、提交瞬間斷線與QA結案，整體目標active。
+
+- 本批仍按coding流程選擇性原子提交、不push，保留其他未追蹤檔及stash；下輪先處理剩餘可獨立驗證項目，不因書冊資源待補停止所有工作。

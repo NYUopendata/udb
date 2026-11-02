@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book仍回`NotImplemented`／exit 4。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book已接通查詢、內容與DOCX adapter；完整書冊與渲染仍待資源及驗收。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -38,7 +38,7 @@ I4另完成SqlReportKeyAllocator及獨立容器整合測試：重建19目標表�
 
 ## 本批測試證據
 
-284個一般.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0。既有測試驗證235列只查校區QueryService一次；容器測試另驗證匯入、差異及查詢資料交易。最新容器結果與限制見[實作進度](../../core/design/ulist-cli-migration/implementation-progress.md)。書冊仍未完成。
+312個一般.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0。既有測試驗證235列只查校區QueryService一次；容器測試另驗證匯入、差異及查詢資料交易。最新容器結果與限制見[實作進度](../../core/design/ulist-cli-migration/implementation-progress.md)。書冊仍未完成。
 
 本次元培校區資料依使用者決定跳過自動補值：在比較命令增加`--skip-campus-schools TVEDB:5009`。只影響指定來源／校庫學校碼的校區補值；原列仍輸出SkippedDataIssue與原因。沒有未處理錯誤時回ComparedWithSkips／exit0，不能把Skipped列計為已填值或已通過每校唯一Y。
 
@@ -115,3 +115,17 @@ src/ulist-cli/artifacts/publish/ulist create-material-view --mode preview \
 改為`--mode commit`寫SYS_RPT_TEACHER_QUERY；可用`--snapshot <ContentHash>`鎖定preview內容。查詢資料、配號、receipt及報告archive共同交易；同次操作不重插。scope已有其他產製操作時明示`--replace-operation <old-operation-id>`，只更新選定操作，歷史與人工資料保留。
 
 輸出teacher-material.xlsx五表、摘要、快照、receipt及row map。報告發布失敗回exit5／Committed=true，以相同scope加`--operation <OperationId>`恢復。完整行為與驗收限制見[教師查詢資料設計](../../core/design/ulist-cli-migration/teacher-material.md)。I6～I8參照匯出編碼限制及後續修正見[Unicode更正](../../core/design/ulist-cli-migration/reference-unicode-correction.md)。
+
+
+## 書冊
+
+```sh
+src/ulist-cli/artifacts/publish/ulist creat-book --year 114 --semester 1 \
+  --section first --source all --batch <import-batch-id> \
+  --connection-env ULIST_TEST_CONNECTION --license-env ULIST_GEMBOX_LICENSE \
+  --font-dir /private/book-fonts --output-dir /private/new-books
+```
+
+只讀本批基礎表，一次批次載入七組資料；預設PMingLiU與10校一檔，可用`--layout`指定[版型](config/book-layout-v1.json)。授權只由指定環境變數讀取。完整書冊與sidecar全部完成後才發布，既有目錄不覆寫；缺字型／授權明確失敗。
+
+I10已在新容器核對149校原SQL及BookModel全部使用欄位，規劃15檔；43項容器測試通過。完整DOCX與實際渲染尚未驗收，不能以小型免費模式結構測試代替。設定、原碼細節及資源限制見[書冊設計](../../core/design/ulist-cli-migration/book.md)。
