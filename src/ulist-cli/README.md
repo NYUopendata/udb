@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。目前完成第一批共用欄位物件與五個純業務規則；四個命令只有入口及help，業務尚未接線，執行會回`NotImplemented`／exit 4，沒有資料寫入。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。目前完成第一批共用欄位物件與五個純業務規則；import已提供唯讀校區比對子流程；完整import與其他三命令仍回`NotImplemented`／exit 4，沒有資料寫入。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -10,6 +10,14 @@ src/ulist-cli/artifacts/publish/ulist --help
 ```
 
 腳本在此目錄使用global.json固定的SDK與NuGet lock檔，執行獨立restore、Release build、test、publish。產物只在本目錄artifacts，不覆蓋資訊公開CLI。尚未提供可匯入資料的版本。
+
+```sh
+src/ulist-cli/artifacts/publish/ulist import --compare-campuses-only --input /private/standard.xlsx --config /private/Web.config --report /private/new-campus-comparison.json
+```
+
+IP_Conn設定格式與slnOpenInfo/Web.config相同；本命令只SELECT，預設最新公開SECOND，可加--baseline-year及--baseline-semester重現指定範圍。QueryService一次載入清單，Domain依來源單位／校庫學校碼／校區名稱／地址精確比對，再套用每校恰好一Y其餘N規則。無Y或多Y整校待處理。JSON保留原始值、基準鍵及補值依據，報告不覆寫既有檔案。exit0表示比較完成且無問題、exit2表示有待處理列、exit3表示參數或執行失敗；Committed永遠false。
+
+資料庫功能驗收只能使用[獨立容器](../../docker/ulist-import-mssql/README.md)。正式庫只允許唯讀取schema及所需基準，不得初始化或寫入。
 
 ## 已實作的邊界
 
@@ -25,3 +33,7 @@ UnitTests中的LegacyOracle直接連結repository既有的13份純legacy原始�
 字面expected與新舊實跑涵蓋Shared代碼／格式、姓名、電話與專長可讀性。年限及院系主管規則依FrmRptQueryImport分支作靜態查核及獨立手寫expected，未執行舊WinForms。舊NULL例外改回可定位解析失敗，不能視為合法資料；35中文字當量、六碼郵遞區號、代理姓名依使用者明確調整，另有案例，不宣稱舊碼相同。
 
 尚未驗證.NET Framework與.NET 10的所有正規表示式／MailAddress／URI差異、SQL collation、全量來源、資料庫交易、四命令端到端或書冊渲染；目前測試不能代替這些驗收。
+
+## 本批測試證據
+
+178個.NET測試通過，使用xUnit2.9.3＋NSubstitute6.2.0，驗證235列只查QueryService一次。真實SQL與Excel讀取在獨立容器驗證，包含最新公開期、明示舊年度、唯讀權限、每校一Y及原始235筆校區逐值對帳。完整import交易、教師差異、查詢投影及書冊不在這批已完成範圍。

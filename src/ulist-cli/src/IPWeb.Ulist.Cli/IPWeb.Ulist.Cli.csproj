@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>ulist</AssemblyName></PropertyGroup>
   <ItemGroup><ProjectReference Include="../IPWeb.Ulist.Contracts/IPWeb.Ulist.Contracts.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" /></ItemGroup>
 </Project>

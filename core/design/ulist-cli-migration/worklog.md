@@ -87,3 +87,15 @@
 - GREEN：src/ulist-cli/scripts/verify.sh執行locked restore、Release build（0警告0錯誤）、160通過0失敗0跳過、獨立publish；發佈檔help及四命令exit／Committed=false另實測。文件validator與git diff --check通過。
 - 邊界：建置與純欄位／規則可用，不代表WI01所有ports或四命令完成；沒有Excel全量、DB、正式庫或書冊驗收。Docker僅確認daemon版本可讀，沒有建立容器。
 - 下一步：兩來源profile與sidecar精確契約、Python轉換及實際來源回放；沿用既有primitive，不盲搬Shared錯誤Spec。工作目錄中他人未追蹤檔與stash保持原狀。本批atomic commit，不push。
+
+## I2：NULL清洗、校區唯讀比對與容器驗收
+
+- 前一commit：`4f4cb7336`。完成高教／技專profile及Python標準化，實際13份原始檔回放；每列原文、型別、格式、座標、清洗記錄及拒絕原因可追溯。標準表仍單列表頭、不去重。
+- 使用者新增NULL→「-」，534格替換；61筆學制NULL不再於前處理拒絕，但不能當數值已合法。3筆控制字元／超長文字仍拒絕，未改原檔或截字。
+- 獨立回放發現尾端空儲存格未計入語意hash；有效RED後以宣告欄寬讀取修正，未放寬預期值。最終107,074來源列守恆、2,441,092格比較通過。
+- 使用者確認公函發送地、指定CLI QueryService一次讀清單；撤去暫寫的Python補值功能，最終Python無DB或校區補值程式。CLI新增唯讀比較路徑，尚非完整匯入。
+- 使用slnOpenInfo/Web.config的IP_Conn唯讀查明最新114學期1、SECOND公開149校；匯出231筆校區供容器fixture。正式DB只執行SELECT；三表schema的IDENTITY經實際metadata補齊，沒有在正式庫建庫、寫入或驗收。
+- 每校一Y其餘N為最新規則：4個行為案例有效RED→GREEN；保留多筆來源但不允許多Y。147校通過，2校5列無法確認Y；226列精確補值、4列衍生N。明確取代先前只有逐列比對時的9筆待處理結果。
+- 最終測試：Python18通過、.NET178通過／0失敗／0跳過、Release build／publish成功。NSubstitute已實際驗證235列只有一次QueryService呼叫；SQL邊界以真實容器驗證，不以mock取代。
+- 容器驗收：只綁loopback、不共用volume；管理帳號初始化，CLI帳號只有read權限且實測寫入拒絕。7筆固定案例與235筆實際校區逐值獨立比對；測畢移除容器。未使用正式DB作功能驗收。三表未使用欄位以明示fixture值填入，不稱全schema遷移等價。
+- 狀態：本批只完成原始轉換＋校區查詢補值子流程；四命令完整功能仍未完成。更新worklog／handoff與索引，選擇性atomic commit，不push、不碰其他未追蹤檔與stash。

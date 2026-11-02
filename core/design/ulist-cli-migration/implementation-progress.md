@@ -12,14 +12,25 @@
 
 重現：在repository根目錄執行`src/ulist-cli/scripts/verify.sh`。不會連線DB或讀真實教師資料。第一批來源／測試詳見新CLI README。期望值為程式行為或使用者已確認例外，沒有套用矛盾的Shared舊測試期待。
 
+## I2：來源清洗與CLI唯讀校區比對，已完成本批邊界
+
+- [Python轉換器](../../../tools/ulist-normalize/README.md)：114高教／技專兩個明示profile、12張標準表、manifest／provenance、原文與格式追溯、錯誤Excel、來源hash及非循環批次fingerprint。
+- 使用者指定整格NULL清洗為`-`；不轉0、不截字，數值合法性仍留CLI判斷。13份原始檔共534格替換；107,074來源列含39標題／說明列，107,032列輸出、3列表示錯誤。獨立回放逐格核對2,441,092格及所有來源座標／守恆，原檔hash未變。
+- [校區補值](campus-enrichment.md)依最新指示只放CLI。QueryService一個參數化SELECT讀最新公開SECOND，Lookup建字典一次，SchoolMustHaveSingleDeliveryCampus.Apply確保每校一Y其餘N。缺Y或多Y整校待處理，原文與舊鍵保留。
+- `import --compare-campuses-only`已可讀標準Excel並產生受限權限JSON比較報告；不寫DB、不改原Excel。完整import及錯誤Excel整合仍未完成。
+- 正式庫僅唯讀schema／基準；查得最新114學期1 SECOND、149校、231筆校區。三表49欄metadata含三個IDENTITY，據此建立[容器DDL](../../../docker/ulist-import-mssql/campus-schema.sql)。沒有正式DB寫入或功能驗收。
+- 容器使用獨立資料庫及唯讀查詢帳號，驗證7筆固定情境與完整235筆校區。最新規則後147校通過；2校5列缺乏可確認Y。226列精確補值、4列由同校唯一Y推導N；逐筆獨立比對通過，容器測畢移除。
+- 測試：Python18通過；.NET178通過、0失敗0跳過，xUnit2.9.3＋NSubstitute6.2.0已實際使用。175前的測試數及9筆待處理屬單校唯一Y規則之前，不作最後結論。
+- [本批證據](evidence/implementation-normalization-campus.json)只存摘要及hash，不含教師原文、校區列或憑證。全量產物保留在受限暫存目錄，未加入Git。
+
 ## 下一個完整功能邊界
 
-1. WI00／WI02：固定raw header profiles及manifest／provenance；BatchId獨立於workbook內嵌值，語意hash演算法避免循環；逐列SourceRowId不去重。實作Python轉換並重讀標準檔核對守恆。
-2. WI03／WI04：依已有19表封存與SSDL核對identity／precision及配號，建立隔離測試庫；兩來源各一校完整匯入＋錯誤Excel＋單一交易。
-3. WI05：全量、重送／替換、故障回滾、報告恢復，具體關閉相關QA發現。
+1. WI03／WI04：其餘16表schema、字典及配號；標準Excel全表reader、Application匯入協調、錯誤結果Excel及容器單一交易驗收。公函補值結果需接入同一批次候選列，不能另查每筆。
+2. 處理3筆來源表示錯誤與2校無確認Y的資料問題；保留在結果集，不虛構有效資料或漏列。
+3. WI05：全量、重送／替換、故障回滾、報告恢復，關閉相依QA發現。
 4. WI06～WI08：差異、查詢資料、書冊逐一接線，保持四命令獨立。
 5. WI09：完整原始回放、逐值DB對帳、書冊渲染、兩套CLI獨立建置及交付。
 
 ## 目前不可宣稱已完成的項目
 
-完整profile／sidecar契約、Python converter、新SQL adapters與Docker schema、四命令業務、全部具名規則與primitive、完整QA缺口關閉、原始資料回放及書冊驗收。舊.NET Framework執行環境與.NET 10的所有差異也尚未驗證。目標維持active，不因本批測試通過而標完整遷移完成。
+完整匯入與錯誤Excel、19表交易／重送、其他三命令、書冊、所有primitive／規則及全部QA關閉。最新庫114 SECOND與測試來源114 FIRST的校區比對驗證的是指定最新基準的機制，不冒稱此組資料是跨年度驗收。整體目標維持active。

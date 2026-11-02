@@ -30,4 +30,14 @@ public sealed class CliTests
         foreach (var command in new[] { "import", "expertise-diff", "create-material-view", "creat-book" })
             Assert.Contains(command, output.ToString());
     }
+
+    [Fact]
+    public void CampusComparison_MissingArgumentsFailsWithoutEchoingSecrets()
+    {
+        using var output = new StringWriter();
+        Assert.Equal(3, CliHost.Run(["import", "--compare-campuses-only", "--connection", "Password=secret"], output, TextWriter.Null));
+        Assert.DoesNotContain("secret", output.ToString());
+        using var json = JsonDocument.Parse(output.ToString());
+        Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
+    }
 }

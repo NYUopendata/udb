@@ -20,10 +20,18 @@ public static class CliHost
         }
         if (args is [_, "--help"])
         {
+            if (args[0] == "import")
+            {
+                output.WriteLine("ulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>]");
+                output.WriteLine("唯讀比對公函發送地；預設最新已公開SECOND，沒有資料庫寫入。");
+                return 0;
+            }
             output.WriteLine($"ulist {args[0]} --year <year> --source <HEDB|TVEDB|all> --section <first|second|third>");
             output.WriteLine("此命令尚未實作。");
             return 0;
         }
+        if (args.Length >= 2 && args[0] == "import" && args[1] == "--compare-campuses-only")
+            return CampusComparisonCommand.RunAsync(args[2..], output).GetAwaiter().GetResult();
         output.WriteLine(JsonSerializer.Serialize(new CommandResult("NotImplemented", args[0], "此命令尚未實作，未執行任何資料寫入", false)));
         return 4;
     }

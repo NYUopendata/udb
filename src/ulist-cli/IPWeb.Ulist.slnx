@@ -2,6 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/IPWeb.Ulist.Domain/IPWeb.Ulist.Domain.csproj" />
     <Project Path="src/IPWeb.Ulist.Contracts/IPWeb.Ulist.Contracts.csproj" />
+    <Project Path="src/IPWeb.Ulist.Application/IPWeb.Ulist.Application.csproj" />
+    <Project Path="src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
     <Project Path="src/IPWeb.Ulist.Cli/IPWeb.Ulist.Cli.csproj" />
   </Folder>
   <Folder Name="/tests/">

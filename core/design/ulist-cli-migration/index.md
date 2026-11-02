@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成，產品實作進行中。已完成獨立CLI骨架、17個primitive及5個純規則；四命令業務與Docker驗收尚未完成。
+狀態：規劃交付完成，產品實作進行中。已完成獨立CLI基礎、Python清洗／標準化及CLI唯讀校區比對，校區子流程已經容器驗收；完整匯入與另外三命令尚未完成。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -33,6 +33,8 @@
 | 文件 | 用途 |
 |---|---|
 | [implementation-progress.md](implementation-progress.md) | 實作批次、實測範圍、剩餘工作及重現命令 |
+| [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
+| [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |
 | [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
@@ -69,7 +71,7 @@
 
 ## 4. Boundaries
 
-規劃階段只讀 OpenInfo 一覽表格式與說明、UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；規劃寫入限本文件目錄。使用者指定完成後，產品實作範圍為 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
+規劃階段只讀 OpenInfo 一覽表格式與說明、UDB legacy、`/home/cys/external/plan-work`、`/home/cys/core/research/core/knowledge` 與 `/home/cys/core/projects/kernal/Infrastructure.Seed`；規劃寫入限本文件目錄。正式資料庫只可唯讀取得schema及基準資料，所有資料庫初始化、寫入及功能驗收限定獨立容器。使用者指定完成後，產品實作範圍為 `src/ulist-cli/`、`tools/ulist-normalize/`、`docker/ulist-import-mssql/`，不共用資訊公開 CLI 進入點或容器 volume。
 
 ## 5. Iteration Policy
 
@@ -81,7 +83,7 @@
 
 ## 7. Current progress
 
-調查已取得15份候選／參考活頁簿中繼資料、19個DataTable schema、32份SQL靜態索引及7份歷史／書冊參考中繼資料。P1調查、P2設計、P3驗收與執行計畫完成；WI00與WI01已開始，WI02～WI09尚未完成。P4已下載4份OpenInfo規格／說明。P5依使用者要求改為程式碼優先、明訂section與教師不去重；撤回文件覆蓋程式的推論，補足Shared／legacy共用primitive參考型別設計，產品仍未實作。最新狀態以 [handoff.md](handoff.md) 為準；原始來源數量不等於成功匯入筆數。
+P1～P7規劃完成，I1獨立CLI／primitive與I2來源清洗／校區唯讀比對完成本批邊界。Python18個測試及全量逐格回放通過，.NET178個測試與校區容器驗收通過；完整四命令遷移仍進行中。最新狀態以 [handoff.md](handoff.md) 與 [實作進度](implementation-progress.md) 為準；格式轉換及校區比較成功不等於資料已成功匯入。
 
 ## 重現本輪文件檢查
 

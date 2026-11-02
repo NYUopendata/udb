@@ -1,0 +1,39 @@
+# 一覽表來源清洗與標準化
+
+將114年高教的一份多工作表XLS及技專的12份單工作表XLSX整合為12張單列表頭的標準Excel。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；CLI的完整資料庫匯入與業務驗證尚未完成。公函發送地由CLI的QueryService載入清單後比對，Python不連線查詢或補值。
+
+## 操作
+
+Python 3.10以上；使用獨立virtualenv安裝本目錄requirements.txt。從repository根目錄執行：
+
+```sh
+python3 tools/ulist-normalize/normalize_ulist.py --manifest /private/input.json --output /private/new-output
+python3 -m unittest discover -s tools/ulist-normalize/tests -v
+python3 tools/ulist-normalize/tests/verify_source_replay.py --manifest /private/input.json --output /private/new-output --report /private/verification.json
+```
+
+來源manifest含schema_version=`ulist.source-manifest.v1`、year=114、semester=1或2、section=`first`／`second`／`third`、batch_id及sources陣列。每個source明示id、provider（HEDB／TVEDB）、profile（hedb-114-v1／tvedb-114-v1）、path及sha256；TVEDB還需table（標準工作表名稱）。相對路徑以manifest所在目錄解析。來源可只含一個單位，但該單位12張表都須提供，空表也須保留標題。年度不同須另建經驗證的profile，不套用114表頭。
+
+輸出目錄不可已存在。結構不符不發布標準檔，暫存目錄只供診斷。exit 0表示轉換完成，2表示存在無法表示的資料列，3表示結構／來源錯誤，4表示技術失敗；exit 0不代表資料可成功入庫。
+
+## NULL清洗規則
+
+依使用者指定，資料整格為文字NULL（忽略大小寫、前後空白）時替換為`-`。空儲存格、空字串及「NULL研究室」等非完整token不變。規則為`null-token-to-dash-v1`，適用所有來源資料欄位，不改標題。原始值、型別、Excel格式仍保留於provenance；每筆替換另記來源欄號、目標欄名、規則及替換值。
+
+`-`是文字缺值標記，數值欄也保留它，讓整列可以交由CLI檢查。不得轉成0、不得視為合法學分／年限；CLI後續須使用原有數值primitive產生可定位錯誤。其餘無法解析的數值、XML非法控制字元及超過Excel容量的文字拒絕該列並保留原文，沒有截字。這項清洗是使用者明確要求的等價例外，SQL NULL比較規則維持原判準。
+
+## 輸出與追溯
+
+- `standard.xlsx`：固定12表、標準單列表頭；文字保持文字型別，數值以invariant文字表示以免Excel浮點截位，缺值標記仍是文字。
+- `provenance.jsonl`：每個來源列都有紀錄，含原始值／格式、SourceRowId、未提供欄位、cleanings、issues、處置及對應標準列。未映射欄仍保留，清洗記錄可重建其清洗值。
+- `normalization-errors.xlsx`：來源座標及表示錯誤，不包含教師原文。
+- `normalization-result.json`：逐表列數守恆、清洗儲存格數、狀態及語意hash。
+- `manifest.json`：期間／section／batch、來源及profile hash、清洗版本、缺值標記、逐表筆數與四項產物hash。
+
+全部輸出包含來源資料，應放在受限的資料目錄，不能加入Git。CLI須將normalizer拒絕列併入最終結果與批次守恆，不可只讀standard.xlsx就宣稱所有來源列已處理。`declared_empty`目前表示標準檔零列，是否因全拒絕造成必須連同result判斷。
+
+SourceRowId為provider、source id、原始sheet、1-based列號的UTF-8 compact JSON SHA-256；相同內容的兩列保有兩個身份。批次fingerprint不含BatchId，包含期間、section、清洗版本、標準契約hash、語意hash、provenance hash及排序後的profile資訊。原文變動即使清洗結果相同仍會改變fingerprint；同值來源列不因此合併。
+
+語意hash以`ulist-semantic-v1\n`起始，依工作表順序和列序加入表名及除匯入批次外全部欄值。每個token依序為一個ASCII型別碼（s／i／d；null用n）、4-byte big-endian UTF-8長度、UTF-8值。decimal標記`-`仍使用欄位宣告型別d。批次hash以`ulist-batch-v1\n`起始，以相同token編碼依序加入year、semester、section、清洗版本、契約hash、語意hash、provenance hash，再按provider／source id排序加入各來源provider、id、profile、profile hash及標準表順序的表名。下游需遵循相同演算法，不能對Excel ZIP位元組當作語意相等。
+
+獨立回放驗證器直接讀原始檔，另行算預期欄值、清洗結果、來源列身份與守恆，逐格比對標準檔及provenance；不載入converter作oracle。它驗證轉換，不驗證DB、業務規則、profile映射本身或書冊。
