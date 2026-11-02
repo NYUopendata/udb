@@ -142,3 +142,13 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 兩套CLI以互不包含對方source的私有快照建置／發佈。`/tmp/ulist-i12-existing-cli-path`及`/tmp/ulist-i12-product-path`記錄位置。舊CLI以I11 HEAD已追蹤檔封存，沒有帶入其他未追蹤測試；203既有警告、0錯誤，選定UnitTests2666／ArchitectureTests152／AnalyzerTests9通過，TRX在`/tmp/ulist-i12-existing-cli-trx`。其餘測試未執行。
 - 新Ulist只有CliHost帶入本批尚待commit的修正，其他是I11 HEAD；保留標準contract／schema JSON兩項非CLI資產。`/tmp/ulist-i12-product-isolation.log`是--locked-mode參數用錯的失敗，`-v2.log`才是locked restore加publish及四help／缺參數驗收。
 - [I12證據](evidence/implementation-independent-build.json)有來源及產物hash。沒有DB存取，52項容器結果沿用I11；無理由不需重跑。獨立建置缺口已補，剩餘為完整書冊渲染、其餘import欄位等價、四命令完整回放與QA結案。
+
+## I13最新交接
+
+- I12 commit `6c5bd7aa6`。正常／WRONG的欄位原碼oracle與全量DB核對已補足；本批沒有產品業務變更。314一般測試、build／publish通過，`/tmp/ulist-i13-verify-final.log`。52容器xUnit為I11歷史結果，本批未重跑。
+- 最新純欄位期望：`/tmp/ulist-acceptance-i2/projection-i13-final/`的verification.json、expected-business-rows.jsonl及空mismatches.jsonl；200782候選、3471921欄值、0未解釋差異、0oracle例外。資料含原文，不進Git。
+- 最新完整容器：`/tmp/ulist-acceptance-i2/import-projection-i13-final.json`與其-results/，log `/tmp/ulist-i13-container-final.log`。實際3271139欄值、16小數儲存變化、來源107074、總寫入200963。容器已移除。first容器也通過，最後只去除多印null的stdout再回放。
+- 原方法擷取器在tests/IPWeb.Ulist.LegacyOracle，verify.sh先跑--check。生成檔不是重新翻譯規則；只有記憶體儲存格／clock／已封存字典的測試轉接。ProjectionReplay非產品命令、不支援DB連線；test-import-projection.py只包隔離容器runner。
+- 相容差異嚴格明列：N09單引號39格；空外部教師ID211筆；元培已核定skip且delivery=null時1筆DB候選保持NULL。公函expected來自campus-comparison而非candidate欄位，不能改回循環期望。第一次全量1個差異是NULL/empty測試轉接差異，未因此改產品。
+- 原碼投影不判來源資格／父關聯，generated鍵也不作字面相等；仍依I5／I7既有證據。181 issue僅報告對DB，父report的original_issue_rows_verified_by_parent_runner指這項，不是原Form完整quality oracle；總report仍明示all_fields_vs_legacy_verified=false避免擴張。
+- 下一步可作同一容器的import→expertise-diff→create-material-view→book查詢整合與QA適用案例盤點。完整DOCX／渲染仍缺授權與PMingLiU資源，問題先前已問、無回覆；不要反覆重問或把Noto當已核准替代。

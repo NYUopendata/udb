@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../../ImportExcel/Ulist/UlistDataTable.cs" Link="Legacy/Ulist/UlistDataTable.cs" />
+    <Compile Include="../../../../ImportExcel/Kernal/Command/IEventHandler.cs" Link="Legacy/Kernal/Command/IEventHandler.cs" />
+    <Compile Include="../../../../ImportExcel/Ulist/Contracts/Add*Command.cs" Link="Legacy/Ulist/Contracts/%(Filename)%(Extension)" />
     <Compile Include="../../../../ImportExcel/Kernal/Seed/ValueObject.cs" Link="Legacy/Kernal/Seed/ValueObject.cs" />
     <Compile Include="../../../../ImportExcel/Kernal/Error/ErrorResult.cs" Link="Legacy/Kernal/Error/ErrorResult.cs" />
     <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/AcademicYear.cs" Link="Legacy/OpenDataInputModel/Shared/AcademicYear.cs" />

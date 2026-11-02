@@ -149,3 +149,5 @@ python3 docker/ulist-import-mssql/test-book-query.py \
 BookReplay不是產品命令；只接受loopback的UlistImportCommit及book-query用途標記，使用容器唯讀帳號。runner先完成全量import，再從原ExportDoc抽取SQL逐校／院產生expected；核對149校使用到的七組資料與BookModel全顯示欄位、排序及重複基數，確認查詢沒有改表或配號。原SQL期望集存私人目錄，不能加入Git。
 
 I10內容驗收通過，規劃15份書冊，但沒有完成完整DOCX與實際渲染；report明示document_rendered=false、full_book_command_acceptance=false。新版GemBox授權／PMingLiU資源與版型研究限制見[書冊設計](../../core/design/ulist-cli-migration/book.md)。test-full-schema.py最新另含6項書冊情境，總計43項容器測試。
+
+`test-import-projection.py`在新容器匯入後，依test-only ProjectionReplay從舊Reader／AppService／DataTable產生的期望逐欄核對。正常／WRONG全量與相容差異範圍見[匯入欄位對照](../../core/design/ulist-cli-migration/import-field-equivalence.md)。不接受正式連線參數，保留NULL及numeric儲存精度調整的明確證據。

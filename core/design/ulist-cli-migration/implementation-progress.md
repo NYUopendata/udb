@@ -132,3 +132,13 @@ I10已提交`3c9bf49a0`。本批新增容器TCP代理，涵蓋COMMIT送出前中
 新Ulist獨立發佈仍需兩個共用資料資產：標準workbook契約與實體schema JSON，這不是依賴既有CLI。第一次publish命令誤帶僅restore支援的--locked-mode，MSB1001失敗已保留；改為locked restore後no-restore publish，最終v2通過，四命令help及import缺參數檢查通過。
 
 證據見[I12摘要](evidence/implementation-independent-build.json)。本批沒有資料庫存取；I11的52項容器測試未重跑，歷史結果不冒稱本輪新驗收。剩餘工作是書冊完整DOCX／渲染、其餘import欄位等價、完整四命令回放與QA結案。
+
+## I13：匯入欄位原碼對照與全量容器逐值核對
+
+I12已提交`6c5bd7aa6`。直接擷取舊FrmRptQueryImport／AppService方法本文並連結原DataTable／domain／command，新增test-only欄位oracle。沒有修改產品業務程式。verify.sh檢查產生檔與原碼一致，314項一般測試與build／publish通過，零警告零錯誤。
+
+全量200,782候選／3,471,921欄位值核對通過；新容器實際寫入200,782筆／3,271,139欄位值通過，16筆numeric精度變化明確核對。107,074來源守恆、200,963總寫入（含181 issue）、重送不取號／不插入及容器清理皆通過。字典及campus快照hash一致，未查正式庫。
+
+既定差異分開計數：39欄單引號不加倍、211筆空外部教師ID不虛造GUID、元培1筆實際校區候選保留NULL；來源4列略過原因仍完整保留。原代理姓名／人工校區補值在oracle輸入前明示套用。詳[匯入欄位對照](import-field-equivalence.md)與[I13證據](evidence/implementation-import-projection.json)。
+
+全量有14張正常／WRONG表，另外2張WRONG由合成案例覆蓋。此oracle不驗證候選資格或生成鍵；181 issue是報告對存庫，不能擴張成原Form完整品質判斷。完整WinForms未執行。下一步是書冊授權／字型及完整渲染、四命令同批回放與最終QA，不再將正常／WRONG欄位逐值核對列為缺件。

@@ -46,6 +46,7 @@
 | [primitive-design.md](primitive-design.md) | 參考型別primitive、Shared／legacy對照、共用欄位驗證與測試 |
 | [architecture.md](architecture.md) | 獨立建置、邊界契約、具名規則與交易 |
 | [commit-network-acceptance.md](commit-network-acceptance.md) | 三個寫入store在COMMIT真實TCP斷線下的恢復與未知狀態驗收 |
+| [import-field-equivalence.md](import-field-equivalence.md) | 原Reader／AppService／DataTable欄位對照與全量容器逐值驗收 |
 | [import-commit.md](import-commit.md) | 匯入交易、五表ledger、重送／替換及結果恢復 |
 | [expertise-diff.md](expertise-diff.md) | 教師專長SQL比較語意、QC交易、報告恢復與實測證據 |
 | [teacher-material.md](teacher-material.md) | 教師查詢三路資格、產製交易、21欄原SQL對照與恢復 |
