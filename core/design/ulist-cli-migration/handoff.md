@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。最新I20補足D09／D10，QA-04列明契約缺口解除；64案例為54已證、9部分、1未證。詳[案例對照](qa-case-evidence.md)及[I20證據](evidence/implementation-qa-cli-process.json)。344項一般xUnit及64項新容器xUnit通過，Python27項沿用I19。本批沒有產品業務程式變更或正式庫存取。元培只跳過公函補值。前一commit為`dca054f48`，本批SHA由git log取得；以本節及I20交接為準，歷史限制與更正仍保留。
+整體目標active。最新I21補足D06／M02；64案例為56已證、7部分、1未證。詳[案例對照](qa-case-evidence.md)及[I21證據](evidence/implementation-qa-target-order.json)。344項一般xUnit及70項新容器xUnit通過，Python27項沿用I19。本批沒有產品業務程式變更或正式庫存取。元培只跳過公函補值。前一commit為`0d68ec2cf`，本批SHA由git log取得；以本節及I21交接為準，歷史限制與更正仍保留。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的完整Python回放最新為I14。I20實跑344項一般xUnit與64項新容器xUnit，全部通過且容器移除已驗證；Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的完整Python回放最新為I14。I21實跑344項一般xUnit與70項新容器xUnit，全部通過且容器移除已驗證；Python27項沿用I19。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -221,3 +221,14 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - 最新/tmp/ulist-acceptance-i2/container-qa-i20-third.json及同名前綴TRX為64項全通過、cleanup verified。second同為64通過但尚無刪基準斷言；first新增5案在fixture初始化因缺必填欄失敗，59既有案通過、容器已清除。一般/tmp/ulist-i20-verify.log為344項及build／publish。
 - 下一步D06先分辨操作限制與產品契約：使用者限定本次資料庫驗收只在容器，並未要求未來產品只能連容器，不自行加這種產品限制。仍需證明錯schema拒絕及測試工具錯目標保護。D07需預置跨年／provider／批次範圍外資料前後核對。M02查原ORDER BY同值契約再補順序測試。
 - 書冊授權／字型已問未答，不重問相同問題；先完成獨立QA。正式庫未存取、真實資料未加入Git，沒有全量／DOCX重播。選擇性提交本批runner、進程測試及證據文件，不push，其他工作檔與stash維持原狀。
+
+
+## I21最新交接
+
+- 剩8項：D07，以及B02／B03／B04／B06／B07／B08／B09。D06已釐清操作限制並有目標／marker／缺表反例；M02已執行原SQL排序比較，不再要求原碼未指定的同序先後。
+- ContainerDatabaseTests抽出OpenAsync(string)供測試直接驗錯目標；原無參數入口仍讀runner私人設定再走同一guard。錯目標在Open前拒絕，marker暫移／恢復只在已驗證容器；產品沒有新增容器限定。
+- 缺表案真CLI回3／ImportRejected，SqlBulkCopy缺目的表的InvalidOperationException.InnerException為SQL208。first誤期待4，新增直接driver型別斷言後second全通過。所有dbo資料／ledger／配號在表名還原後相等，正常重送成功。沒有宣稱SQL IDENTITY消耗回復。
+- MaterialOrderingDatabaseTests以複製進測試output的expected/teacher-material.sql執行舊SQL；僅移除Python參數DECLARE，改SqlParameter，沒有複製新版查詢。原九欄排序相同、同序群組20欄多重集合相同；職級10／2、中文姓名、同名獨立教師與穩定再讀均已測。
+- 最新/tmp/ulist-acceptance-i2/container-qa-i21-second.json及同名前綴TRX為70通過、cleanup verified；first是69通過1錯預期，亦已清除。一般/tmp/ulist-i21-verify.log為344項與build／publish；沒有Python／全量／DOCX重跑。
+- 下一步D07應在同容器預置不同年度、不同provider與舊批，核對全部既有目標／ledger列逐欄或語意多重集合仍在；新批會新增列，不能拿全表前後hash必須完全相同作錯誤判準。若替換同scope舊批，只允許該selection切換，舊業務列／archive不改；SYS_SEQ依法增加另核對。
+- 書冊授權／字型已問未答，勿重問相同問題；依I10私有legacy GemBox探測可繼續評估相容路徑，但不抑制產品NU1701、不用替代字型冒稱渲染完成。正式庫未存取、不push、其他工作檔與stash保留。

@@ -168,3 +168,10 @@ I20起`test-full-schema.py`在私人目錄重新publish CLI，透過`ULIST_CONTA
 [ImportCliProcessDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs)實際啟動`dotnet ulist.dll import`，使用合成特殊文字套件及容器基準。驗證目的地被檔案占用時exit5／CommittedReportPending，移除期間基準後仍可從receipt恢復七個報告檔；再重送時所有dbo表逐列語意hash、配號及報告hash不變。暫存路徑是檔案時回exit4，資料與配號不變，恢復路徑後正常提交。
 
 另用既有loopback TCP代理在COMMIT前、回應遺失、回應及查證連線均失敗三處注入；實際進程退出碼與Committed=false／true／null分別斷言，再以新連線核對及原命令重送。只將import進程列為本批新增證據；另外兩個命令的store級網路測試仍保留原邊界，不宣稱完成所有CLI全量故障回放。詳[網路驗收](../../core/design/ulist-cli-migration/commit-network-acceptance.md)。
+
+
+## 驗收工具的目標限制與錯schema
+
+[ContainerTargetBoundaryTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerTargetBoundaryTests.cs)固定三個非允許的server／database組合，確認在連線前回IsolatedContainerRequired；在已驗證容器暫移用途marker，則回ContainerMarkerMissing，finally恢復後可重連。這是驗收工具的操作限制，不新增「產品只能連容器」條件，也不授權正式寫入。
+
+I21的[真正CLI測試](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs)暫時改名必要教師表，實際SqlBulkCopy以InvalidOperationException包住SQL 208，現有CLI因此回exit3／ImportRejected／Committed=false。還原表名後核對所有dbo資料列、ledger與SYS_SEQ保持原狀，重送才正常提交。本案證明必要表缺失時拒絕與交易回滾；不是宣稱產品在所有DML前已掃描所有schema差異。完整415欄metadata另由runner初始化時核對。

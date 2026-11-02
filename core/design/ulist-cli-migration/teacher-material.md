@@ -69,3 +69,10 @@ exit0為無issue完成，exit2為有儲存拒絕或字典多標籤診斷；Exclu
 最終回放為私有`material-full-i9-final.json`，使用修正後的Unicode字典，並獨立核對223筆校區的縣市代碼。元培4筆公函補值仍按核定跳過並保留原因。教師產製／提交／恢復105.219秒是單次量測，不作SLA。查詢曾因錯估基數與重複掃描逾時；拆開來源保留與主投影、將字典及學制資格先集合化，再以HASH JOIN等查詢選項執行，未更改原篩選語意。
 
 [I9證據摘要](evidence/implementation-teacher-material.json)保留程式與私有產物hash；[Unicode更正](reference-unicode-correction.md)說明I6～I8及I9中間回放的CITY fixture限制。這不是所有匯入欄位、書冊或COMMIT瞬間網路故障的完成證明。
+
+
+## I21：職級、中文姓名與同序資料
+
+原FrmTeacherQuery第201～202行以校碼、國私立降序、校型、學系碼、單位名稱、專兼任降序、轉任、職級序、姓名共九欄排序。職級序來自字典文字DATA_ID；沒有轉成數字，因此`10`在`2`前。九欄相同時原碼沒有額外順序保證，新版以來源投影身份穩定排列，不把它誤稱為原碼指定的先後。
+
+[MaterialOrderingDatabaseTests](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialOrderingDatabaseTests.cs)用同一容器執行獨立原SQL，核對九欄排序序列，並在同序群組內比較全部20個文字欄位及重複次數。反例包含職級10／2與相反姓名順序、林甲／陳甲，以及兩個同名且全部排序值相同的教師。最後兩筆仍有獨立來源鍵，連續兩次新版查詢順序相同；不要求舊SQL對同序鍵任選的順序也相同。既有Full／Part、ISCED前4碼及NULL測試仍保留。

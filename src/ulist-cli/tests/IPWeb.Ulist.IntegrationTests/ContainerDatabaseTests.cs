@@ -12,7 +12,12 @@ public sealed class ContainerDatabaseTests
     {
         var path = Environment.GetEnvironmentVariable("ULIST_CONTAINER_CONNECTION_FILE")
             ?? throw new InvalidOperationException("IsolatedContainerRequired");
-        var builder = new SqlConnectionStringBuilder(await File.ReadAllTextAsync(path));
+        return await OpenAsync(await File.ReadAllTextAsync(path));
+    }
+
+    internal static async Task<SqlConnection> OpenAsync(string connectionString)
+    {
+        var builder = new SqlConnectionStringBuilder(connectionString);
         if (!builder.DataSource.StartsWith("127.0.0.1,", StringComparison.Ordinal) ||
             builder.InitialCatalog != "UlistSchemaAcceptance")
             throw new InvalidOperationException("IsolatedContainerRequired");

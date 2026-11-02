@@ -108,12 +108,14 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 | D03 | 有合法列、品質issue、無效子列 | 所有適用disposition對帳，正常資料不含孤兒；legacy重複檢查保留可辨識來源 |
 | D04 | 第k張表bulk故障／長度超限／鍵碰撞 | 所有本批表及ledger零殘留；不假稱identity值回復 |
 | D05 | 相同batch連跑兩次／兩程序同時commit | 僅一批資料；另一AlreadyImported或Conflict，無重複QC |
-| D06 | 同section修訂內容／first-second-third並存／錯schema或非測試DB | 修訂明示replace-batch才切換，保留舊批及人工紀錄；其他section不變；錯目標拒絕 |
+| D06 | 同section修訂內容／first-second-third並存／必要目標表缺失／驗收工具收到非測試目標 | 修訂明示replace-batch才切換，保留舊批及人工紀錄；其他section不變；缺表拒絕且零持久異動；驗收工具在寫入前拒絕不符目標 |
 | D07 | 不同年度／來源／批次已存在 | 本批寫入前後範圍外語意摘要完全一致 |
 | D08 | validate模式執行全量資料 | 無DML與取號；產驗證Excel／JSON |
 | D09 | DB提交後報告磁碟故障 | exit5、CommittedReportPending；恢復只補報告不再insert |
 | D10 | 寫報告預檢失敗或交易中斷線 | 非零exit；未提交者回滾；結果如實區分不確定commit結果並查證 |
 | D11 | import-result.xlsx與ledger／DB | row disposition、issue RuleId與TargetKey一致；Excel開啟／重讀正常 |
+
+D06的非測試目標限制屬本次驗收工具：使用者只授權容器實寫，正式庫僅唯讀schema／基準。它不代表未來產品CLI只能連容器。產品缺必要表時仍須明確失敗、交易不留殘留；容器runner在測試前另核對完整metadata。這是依既有使用者邊界釐清判準，不新增正式寫入授權。
 
 網路在COMMIT確認前斷線時可能不知道是否已提交；以BatchId新連線查ledger解析，不得一律標Rollback再重跑插入。
 
@@ -134,7 +136,7 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 | ID | Given／When | Then |
 |---|---|---|
 | M01 | 三路教師、多學制一系、合法多重聘任 | 28欄逐值正確，避免join擴張且不刪合法聘任 |
-| M02 | Full／Part、職級排序、ISCED前4碼 | 正確投影、固定排序；Unicode/空值有明確結果 |
+| M02 | Full／Part、職級排序、ISCED前4碼 | 正確投影、沿用原九欄排序；Unicode/空值有明確結果；全部排序值相同時保留各來源，不主張原碼未指定的先後 |
 | M03 | 職級／字典缺失或多筆 | 按原碼分路處理：系聘缺職級仍產製，院／行政缺有效職級明示Excluded；不同字典投影值全保留並診斷，相同值不展開，不新增多筆必拒規則 |
 | M04 | 同scope執行兩次 | 範圍內結果語意不變、不append；範圍外保持原樣 |
 | M05 | 指定third重建投影途中失敗、意外0列、其他section已有資料 | 舊投影及其他section保留；不新增發布資格gate，不以意外0列刪空 |

@@ -313,3 +313,16 @@ COMMIT前斷線回exit4／false並回滾；完整回應被截斷且可查證時�
 首輪5個新案例漏填合成基準校UNIVERSITY_KIND／UNIVERSITY_SORT，停於初始化而非CLI；59既有案例通過。補齊後second的64項通過，再加刪基準恢復斷言後third的64項通過。全部容器已清除；失敗／成功log與TRX保留於[I20證據](evidence/implementation-qa-cli-process.json)。344一般xUnit及Release build／publish通過，零警告零錯誤；Python沿用I19的27項，本批未重跑。
 
 D09／D10補足，QA-04列明契約缺口解除。64案例目前54已證、9部分、1未證；剩D06／D07、M02與7項書冊案例，整體目標active。產品程式未改、正式庫未存取，未重跑完整真實來源或DOCX。元培仍只跳過公函補值；更新worklog／handoff後atomic commit、不push。
+
+
+## I21：驗收目標、缺表拒絕與教師排序
+
+I20已提交`0d68ec2cf`。核對使用者邊界與原碼後釐清D06：非測試DB拒絕是本次驗收工具的操作限制，不擅自加成未來產品CLI只能連容器。驗收計畫已明列此區別，沒有放寬正式庫禁止寫入。
+
+新增三種錯server／catalog測試，於連線前回IsolatedContainerRequired；允許的容器暫移marker則回ContainerMarkerMissing，finally恢復後可連線。另在容器暫改必要教師表名稱，實際SqlBulkCopy以InvalidOperationException包住SQL 208；CLI回exit3／ImportRejected／false。還原表後所有dbo資料列、ledger及SYS_SEQ與操作前完全相同，重送正常提交。這是缺表失敗與零持久殘留證據，不稱產品在DML前已預檢所有schema差異。
+
+M02直接執行FrmTeacherQuery獨立SQL，比較原九欄排序序列及同序群組完整20個文字欄位多重集合。固定職級文字10在2前、優先於姓名；中文姓名林甲／陳甲順序對原SQL；兩個同名同序教師仍有獨立來源鍵，連續查詢順序相同。原碼九欄同值後無指定先後，測試不把新版穩定tie-break當成原碼保證，沒有改產品排序。
+
+第一輪69通過、1新增缺表案例誤預期exit4；查原CLI分類並新增底層例外型別／SQL 208斷言後，改固定exit3，第二輪70項全通過。兩輪容器均清除。344一般xUnit、Release build／publish及整合專案建置通過，零警告零錯誤；Python沿用I19，沒有正式庫存取、全量真實來源或DOCX重播。
+
+D06／M02補足後64案例為56已證、7部分、1未證，剩D07與7項書冊案例。詳[I21證據](evidence/implementation-qa-target-order.json)。目標active，元培只跳過公函補值；worklog／handoff與測試證據atomic commit、不push。

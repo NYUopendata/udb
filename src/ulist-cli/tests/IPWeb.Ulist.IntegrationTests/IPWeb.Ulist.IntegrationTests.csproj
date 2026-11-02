@@ -8,6 +8,7 @@
     <None Include="../IPWeb.Ulist.UnitTests/Fixtures/standard-package/**" Link="Fixtures/standard-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/special-text-package/**" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/nonempty-fields-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../../docker/ulist-import-mssql/expected/teacher-material.sql" Link="Fixtures/teacher-material.sql" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

@@ -103,6 +103,37 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
     }
 
     [Fact]
+    [Trait("CaseId","D06")]
+    public async Task MissingTargetTableFailsRealCliAndRollsBackBeforeAnyDurableImport()
+    {
+        var before=await Snapshot();
+        await using var c=await ContainerDatabaseTests.OpenAsync();
+        await using(var rename=new SqlCommand("EXEC sys.sp_rename N'dbo.SYS_B_TEACHER',N'I21_WRONG_SCHEMA_TEACHER'",c))
+            await rename.ExecuteNonQueryAsync();
+        try
+        {
+            // SqlBulkCopy wraps missing destination SQL 208 in InvalidOperationException;
+            // the CLI's existing contract maps that exception to rejection (3), not technical failure (4).
+            using var probe=new DataTable();probe.Columns.Add("TEACHER_KEY",typeof(string));probe.Rows.Add("schema-probe");
+            using var bulk=new SqlBulkCopy(c){DestinationTableName="dbo.SYS_B_TEACHER"};
+            bulk.ColumnMappings.Add("TEACHER_KEY","TEACHER_KEY");
+            var missing=await Assert.ThrowsAsync<InvalidOperationException>(()=>bulk.WriteToServerAsync(probe));
+            Assert.Equal(208,Assert.IsType<SqlException>(missing.InnerException).Number);
+            AssertOutcome(await RunAsync(connection),3,"ImportRejected",false);
+            Assert.Equal(0,await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_BATCH"));
+            Assert.Equal(1000,await Number("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+            Assert.False(Directory.Exists(Output));
+        }
+        finally
+        {
+            await using var restore=new SqlCommand("EXEC sys.sp_rename N'dbo.I21_WRONG_SCHEMA_TEACHER',N'SYS_B_TEACHER'",c);
+            await restore.ExecuteNonQueryAsync();
+        }
+        AssertSame(before,await Snapshot());
+        AssertOutcome(await RunAsync(connection),2,"CommittedWithIssues",true);await AssertOneImport();
+    }
+
+    [Fact]
     [Trait("CaseId","D09")]
     public async Task PublicationFailureExitsFiveAndReceiptRecoveryOnlyPublishesIdenticalArchive()
     {
