@@ -78,6 +78,8 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
                     for row in references['systems']: insert('SYS_SYSTEM_DET', row)
                     for i, row in enumerate(references['cities']):
                         insert('SSYS_COMBOBOX_LIST', dict(row, COMBOBOX_KEY=f'{i+1:012X}', DATA_TYPE='CITY'))
+                    cursor.execute("SELECT CONVERT(nvarchar(80),DATA_ID),CONVERT(nvarchar(800),DATA_NAME) FROM dbo.SSYS_COMBOBOX_LIST WHERE DATA_TYPE='CITY'")
+                    assert Counter(cursor.fetchall())==Counter((r['DATA_ID'],r['DATA_NAME']) for r in references['cities']), 'CityReferenceRoundTripMismatch'
                     schools = {r['UNIVERSITY_KEY']:r for r in campus}
                     for key, row in schools.items():
                         insert('SYS_B_UNIVERSITY', dict(UNIVERSITY_KEY=key, RPT_MST_KEY=row['PERIOD_KEY'],
@@ -166,10 +168,14 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
                     teachers = {row[0]:row[1:] for row in cursor.fetchall()}
                     cursor.execute('SELECT m.SOURCE_ROW_ID,t.REQUIRED_CREDIT,t.REQUIRED_YEAR,t.MAX_REQUIRED_YEAR FROM dbo.SYS_B_DEP_DET t JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_KEY=t.DEP_DET_KEY WHERE m.TARGET_TABLE=%s',('SYS_B_DEP_DET',))
                     programs = {row[0]:row[1:] for row in cursor.fetchall()}
+                    cursor.execute('SELECT m.SOURCE_ROW_ID,m.PROVIDER,t.COUNTY_ID FROM dbo.SYS_B_UNIVERSITY_AREA t JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_KEY=t.UNIVERSITY_AREA_KEY WHERE m.TARGET_TABLE=%s',('SYS_B_UNIVERSITY_AREA',))
+                    campus_counties={row[0]:row[1:] for row in cursor.fetchall()}
+                    city_lookup={}
+                    for city in references['cities']:city_lookup.setdefault(city['DATA_NAME'],city['DATA_ID'])
                     normalized = openpyxl.load_workbook(package/'standard.xlsx',read_only=True)
-                    checked_teachers=checked_programs=0
+                    checked_teachers=checked_programs=checked_counties=0
                     for sheet in normalized:
-                        if sheet.title not in ('行政主管','學院主管','系所主管','行政教師','院聘教師','系聘教師','學制'): continue
+                        if sheet.title not in ('行政主管','學院主管','系所主管','行政教師','院聘教師','系聘教師','學制','校區'): continue
                         iterator = sheet.values
                         headers = next(iterator)
                         for values in iterator:
@@ -184,7 +190,13 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
                             if source_id in programs:
                                 assert programs[source_id]==tuple(Decimal(row[key]).quantize(Decimal(1),rounding=ROUND_HALF_UP) for key in ('畢業學分','一般修業年限','最高修業年限'))
                                 checked_programs+=1
+                            if source_id in campus_counties:
+                                provider,county=campus_counties[source_id]
+                                expected_county=city_lookup.get(row['縣市別名稱'] or '', '') if provider=='HEDB' else (row['縣市別代碼'] or '')
+                                assert county==expected_county, 'CampusCountySourceMismatch'
+                                checked_counties+=1
                     normalized.close()
+                    assert checked_counties==len(campus_counties)==result['CandidateTables']['SYS_B_UNIVERSITY_AREA']
                     assert checked_teachers==len(teachers)==result['CandidateTables']['SYS_B_TEACHER']
                     assert checked_programs==len(programs)==result['CandidateTables']['SYS_B_DEP_DET']
                     # Existing published campuses remain exactly as initialized.
@@ -199,7 +211,7 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
             report = dict(derived_acceptance=derived,status='Passed', mode='commit', container_only=True, production_used_for_acceptance=False,
                 only_candidate_rows_added=True, replay_does_not_allocate_or_write=True,
                 source_row_map_verified=True, issues_all_fields_verified=True,
-                teacher_source_fields_verified=checked_teachers, program_decimals_verified=checked_programs, published_schools_preserved=True, read_only_account_write_denial_verified=True, input_hashes_unchanged=True,
+                teacher_source_fields_verified=checked_teachers, program_decimals_verified=checked_programs, campus_county_fields_verified=checked_counties, city_reference_round_trip_verified=True, published_schools_preserved=True, read_only_account_write_denial_verified=True, input_hashes_unchanged=True,
                 source_ids_independently_conserved=True, source_rows=len(original_ids), elapsed_seconds=round(elapsed,3),
                 exit_code=process.returncode, image_id=image, result=result,
                 reference_sha256=hashlib.sha256(reference_path.read_bytes()).hexdigest(), campus_sha256=hashlib.sha256(campus_path.read_bytes()).hexdigest(),

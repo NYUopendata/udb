@@ -85,6 +85,7 @@ def run(output):
                 with connection.cursor() as cursor:
                     cursor.execute((HERE/'02-import-ledger.sql').read_text())
                     cursor.execute((HERE/'03-expertise-ledger.sql').read_text())
+                    cursor.execute((HERE/'04-material-ledger.sql').read_text())
             config = private/'connection.txt'
             config.write_text(f'Server=127.0.0.1,{port};Database=UlistSchemaAcceptance;User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True')
             config.chmod(0o600)
@@ -107,7 +108,8 @@ def run(output):
                           database_acceptance_target='isolated_container_only', dotnet_test_exit_code=tests.returncode,
                           synthetic_import_commit_tested=tests.returncode == 0, complete_import_tested=False,
                           ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest(),
-                          expertise_ledger_ddl_sha256=hashlib.sha256((HERE/'03-expertise-ledger.sql').read_bytes()).hexdigest())
+                          expertise_ledger_ddl_sha256=hashlib.sha256((HERE/'03-expertise-ledger.sql').read_bytes()).hexdigest(),
+                          material_ledger_ddl_sha256=hashlib.sha256((HERE/'04-material-ledger.sql').read_bytes()).hexdigest())
             if tests.returncode:
                 raise RuntimeError('ContainerIntegrationTestsFailed')
         finally:

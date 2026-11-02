@@ -167,3 +167,17 @@
 - [設計](expertise-diff.md)及[證據](evidence/implementation-expertise-diff.json)。沒有執行原WinForms整支程式或COMMIT瞬間網路故障注入；不把獨立SQL比對擴張為所有legacy功能等價。
 
 - 下一步WI07 create-material-view，再接WI08 creat-book及WI09總驗收；整體目標仍active。更新worklog／handoff與證據，使用coding selective atomic commit，不push，保留其他工作檔。
+
+## I9：教師查詢產製、原SQL等價及Unicode參照更正
+
+- 前一commit為`b3bfc8681`。create-material-view完成preview／commit；QueryService批次載入三路聘任與字典，TeacherMaterialEligibility.Apply明示原碼資格。保留系聘允許缺／停用職級、院聘與行政聘要求啟用職級的差異，NULL轉空字串，未知專兼任保留原值但顯示空字串。
+- 多學制只判資格、不展開教師；不同字典標籤保留原SQL全部組合及診斷，完全相同標籤不展開。教師來源與實際聘任身份各自保留，主管、WRONG及缺父來源都有排除原因。學校IMPORT_TYPE及period年度／學期篩選不可省略。
+- SYS_RPT_TEACHER_QUERY、配號、操作收據、row map、archive及selection同一交易；fresh snapshot衝突拒絕，明示替換只更新selection，人工及歷史列保留。報告發布失敗可由OperationId恢復；同次操作不重插。
+- ImportStorageContract補Big5 varchar位元組與可編碼性驗證；專長250字等實體限制保留，超容量明確拒絕，不截斷或變問號。初始純規則15項有效RED；補學校section／年度篩選時2項有效RED，修正後全通過。
+- 一般測試284項、容器37項通過；Release build／publish零警告零錯誤。容器涵蓋28欄、NULL、複數學制／聘任、字典多值、並行重送、替換及失敗回滾、first／third隔離與缺父來源守恆。
+- 全量新容器先匯入107,074來源，再處理89,274教師／主管來源；69,778 Selected、19,415 Excluded、81儲存拒絕。原FrmTeacherQuery SQL的21個業務欄位、重複基數及排序完全一致；生成鍵、狀態、時間、配號與row map另驗證。唯讀preview、人工其他section保留、報告恢復及重送都通過。
+- 發現Python直接讀Big5 varchar會破壞字典文字，改為SQL端CAST nvarchar。I6～I8舊CITY fixture無法證明高教校區縣市碼正確，歷史hash與產物保留並明示限制；本批新匯出參照1期間／39學制／22CITY及14教師查詢字典只用正式SELECT。新容器回讀字典，另逐筆核對223校區縣市代碼；正式庫未寫入，元培4筆補值例外保留。
+- 產品查詢曾因基數錯估／重複掃描逾時；依實際plan拆開來源保留與主投影、集合化字典／學制資格，再套用RECOMPILE／HASH JOIN／MAXDOP 2。最終產製與提交恢復105.219秒只為單次量測，不承諾SLA。
+- 最新私有回放`material-full-i9-final.json`、容器`material-synthetic-i9-accepted.json`；兩者確認移除容器後才產Passed。詳[設計](teacher-material.md)、[參照更正](reference-unicode-correction.md)及[I9證據](evidence/implementation-teacher-material.json)。沒有執行原WinForms UI、書冊或COMMIT瞬間網路故障注入，整體目標仍active。
+
+- 本批更新index、操作文件、worklog與handoff，依coding流程選擇性原子提交，不push；保留其他工作檔與stash。下一步WI08書冊及WI09完整驗收。

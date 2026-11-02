@@ -6,7 +6,7 @@ public sealed class CliTests
 {
     [Theory]
     [InlineData("import")]
-    [InlineData("create-material-view")] [InlineData("creat-book")]
+    [InlineData("creat-book")]
     public void UnimplementedCommand_NeverClaimsSuccess(string command)
     {
         using var output = new StringWriter();
@@ -22,6 +22,15 @@ public sealed class CliTests
         Assert.Equal(3, CliHost.Run(["expertise-diff"], output, TextWriter.Null));
         using var json = JsonDocument.Parse(output.ToString());
         Assert.Equal("ExpertiseRejected", json.RootElement.GetProperty("Status").GetString());
+        Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
+    }
+    [Fact]
+    public void MaterialMissingArgumentsIsRejectedWithoutDatabaseAccess()
+    {
+        using var output = new StringWriter();
+        Assert.Equal(3, CliHost.Run(["create-material-view"], output, TextWriter.Null));
+        using var json = JsonDocument.Parse(output.ToString());
+        Assert.Equal("MaterialRejected", json.RootElement.GetProperty("Status").GetString());
         Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
     }
     [Fact]

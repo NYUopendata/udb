@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text;
 using IPWeb.Ulist.Application;
 
 namespace IPWeb.Ulist.Infrastructure;
@@ -7,7 +8,7 @@ namespace IPWeb.Ulist.Infrastructure;
 /// <summary>使用唯讀擷取的實體schema檢查候選，不依賴EDMX；不截字或將非法數值改成0。</summary>
 public sealed class ImportStorageContract : IImportStorageContract
 {
-    private sealed record Column(string Name, string Type, int Length, int Precision, int Scale, bool Nullable, bool Identity, bool HasDefault);
+    private sealed record Column(string Name, string Type, int Length, int Precision, int Scale, bool Nullable, bool Identity, bool HasDefault, string? Collation);
     private readonly IReadOnlyDictionary<string, Column[]> tables;
     public ImportStorageContract()
     {
@@ -16,7 +17,8 @@ public sealed class ImportStorageContract : IImportStorageContract
         tables = json.RootElement.GetProperty("tables").EnumerateObject().ToDictionary(t => t.Name, t => t.Value.GetProperty("columns").EnumerateArray()
             .Select(c => new Column(c.GetProperty("name").GetString()!, c.GetProperty("type_name").GetString()!,
                 c.GetProperty("max_length").GetInt32(), c.GetProperty("precision").GetInt32(), c.GetProperty("scale").GetInt32(),
-                c.GetProperty("is_nullable").GetBoolean(), c.GetProperty("is_identity").GetBoolean(), c.GetProperty("default_definition").ValueKind != JsonValueKind.Null)).ToArray());
+                c.GetProperty("is_nullable").GetBoolean(), c.GetProperty("is_identity").GetBoolean(), c.GetProperty("default_definition").ValueKind != JsonValueKind.Null,
+                c.GetProperty("collation_name").GetString())).ToArray());
     }
     public IReadOnlyList<CandidateStorageIssue> Validate(DatabaseCandidate candidate)
     {
@@ -45,6 +47,19 @@ public sealed class ImportStorageContract : IImportStorageContract
             {
                 if (value is not string s) throw new InvalidOperationException("InvalidImportTextType");
                 if (c.Length != -1 && s.Length > c.Length / 2) issues.Add(new(c.Name, "Storage.TextLength", $"文字UTF-16長度{s.Length}超過欄位上限{c.Length / 2}；保留原文，不截斷"));
+            }
+            else if (c.Type == "varchar")
+            {
+                if (value is not string text) throw new InvalidOperationException("InvalidImportTextType");
+                if (c.Collation != "Chinese_Taiwan_Stroke_CI_AS") throw new InvalidOperationException("UnsupportedVarcharCollation");
+                Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+                var encoding = Encoding.GetEncoding(950, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
+                try
+                {
+                    if (c.Length != -1 && encoding.GetByteCount(text) > c.Length)
+                        issues.Add(new(c.Name, "Storage.TextLength", $"文字Big5位元組長度超過欄位上限{c.Length}；保留原文，不截斷"));
+                }
+                catch (EncoderFallbackException) { issues.Add(new(c.Name, "Storage.TextEncoding", "文字無法以資料庫Big5編碼無損儲存；保留原文，不替換")); }
             }
             else if (c.Type == "int")
             {

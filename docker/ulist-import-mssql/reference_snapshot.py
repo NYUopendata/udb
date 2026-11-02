@@ -12,9 +12,9 @@ def collect(connection, year, semester):
     with connection.cursor(as_dict=True) as cursor:
         cursor.execute('SELECT PERIOD_KEY,YEAR,SEMESTER FROM dbo.SYS_B_PERIOD WHERE YEAR=%s AND SEMESTER=%s', (year, semester))
         periods = cursor.fetchall()
-        cursor.execute('SELECT SYSTEM_DET_KEY,SCHOOL_SYSTEM,DATABASE_DATA_CODE FROM dbo.SYS_SYSTEM_DET ORDER BY SYSTEM_DET_KEY')
+        cursor.execute('SELECT CONVERT(nvarchar(12),SYSTEM_DET_KEY) AS SYSTEM_DET_KEY,CONVERT(nvarchar(80),SCHOOL_SYSTEM) AS SCHOOL_SYSTEM,CONVERT(nvarchar(80),DATABASE_DATA_CODE) AS DATABASE_DATA_CODE FROM dbo.SYS_SYSTEM_DET ORDER BY SYSTEM_DET_KEY')
         systems = cursor.fetchall()
-        cursor.execute("SELECT DATA_ID,DATA_NAME FROM dbo.SSYS_COMBOBOX_LIST WHERE DATA_TYPE=N'CITY' ORDER BY DATA_ID,DATA_NAME")
+        cursor.execute("SELECT CONVERT(nvarchar(80),DATA_ID) AS DATA_ID,CONVERT(nvarchar(800),DATA_NAME) AS DATA_NAME FROM dbo.SSYS_COMBOBOX_LIST WHERE DATA_TYPE=N'CITY' ORDER BY DATA_ID,DATA_NAME")
         cities = cursor.fetchall()
     return dict(schema_version='ulist.import-reference-snapshot.v1', captured_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 year=year, semester=semester, periods=periods, systems=systems, cities=cities)

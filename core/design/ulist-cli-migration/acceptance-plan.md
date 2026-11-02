@@ -10,7 +10,7 @@
 
 ## 驗收主張
 
-本頁定義後續驗收，所有案例目前均為 **PLANNED**。本輪只完成來源盤點與設計檢查，沒有新版CLI、轉換器或Docker實寫通過的證據。
+本頁原為規劃階段驗收矩陣；產品已分批實作及驗證，實際執行範圍與證據以[實作進度](implementation-progress.md)及各批證據為準。尚未完成四命令總驗收，不能將矩陣所有案例標為通過。
 
 完成必須同時證明：兩來源原文可追溯地轉成標準欄位；所有資料列有結果；有效／錯誤／關聯資料符合規則與範圍；四命令副作用相互獨立；重跑與失敗不污染資料；書冊內容及版面可用。build、測試總數、DB count、Graph相符各自只能支援局部結論。
 
@@ -135,7 +135,7 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
 |---|---|---|
 | M01 | 三路教師、多學制一系、合法多重聘任 | 28欄逐值正確，避免join擴張且不刪合法聘任 |
 | M02 | Full／Part、職級排序、ISCED前4碼 | 正確投影、固定排序；Unicode/空值有明確結果 |
-| M03 | 職級／字典缺失或多筆 | 可追溯拒絕／阻擋，不經WHERE靜默消失 |
+| M03 | 職級／字典缺失或多筆 | 按原碼分路處理：系聘缺職級仍產製，院／行政缺有效職級明示Excluded；不同字典投影值全保留並診斷，相同值不展開，不新增多筆必拒規則 |
 | M04 | 同scope執行兩次 | 範圍內結果語意不變、不append；範圍外保持原樣 |
 | M05 | 指定third重建投影途中失敗、意外0列、其他section已有資料 | 舊投影及其他section保留；不新增發布資格gate，不以意外0列刪空 |
 | M06 | preview模式 | 產preview與receipt，零寫入 |
@@ -192,7 +192,7 @@ UL-R01～22每個Apply至少有正向、合法反向、無效前提與多重命�
   import/{run-result.json,import-result.xlsx,db-receipt.json}
   verification/{schema-diff.json,value-diff.json,relation-diff.json,scope-diff.json}
   expertise/{expertise-diff.xlsx,run-result.json,qc-receipt.json}
-  material/{material-preview.xlsx,run-result.json,replace-receipt.json}
+  material/{teacher-material.xlsx,run-result.json,material-receipt.json,material-row-map.jsonl}
   book/{book-model.json,book-manifest.json,*.docx,rendered-pages/}
   recovery/{rollback.json,replay.json,report-recovery.json}
   acceptance-summary.json

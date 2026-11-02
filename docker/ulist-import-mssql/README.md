@@ -42,7 +42,7 @@ runner建立全新loopback容器、固定測試DB及用途標記，重建26表�
 
 舊版IPEntities.GetsysKey是SYS_SEQ.NOW_VALUE的Int32計數，不是SQL SEQUENCE；新SqlReportKeyAllocator以UPDLOCK／HOLDLOCK參與呼叫端交易，不自行commit，不代填缺少的SEQ_RPT。其格式與容量依原碼，START_VAL／MAX_VAL／ID_LEN也不自行解讀成新規則。驗收計數由合成fixture起算，沒有讀取或使用正式配號值。
 
-numeric(18,0)實測SqlBulkCopy把1.25→1、1.50→2、-1.50→-2。這是相容行為證據，完整匯入尚須將原值與實際儲存值差異列入結果，不能無聲捨入。書冊View只封存在metadata、未部署或驗收；字典種子及完整匯入已於I6／I7接線，教師差異於I8完成，查詢投影與書冊仍待完成。
+numeric(18,0)實測SqlBulkCopy把1.25→1、1.50→2、-1.50→-2。這是相容行為證據，完整匯入已將原值與實際儲存值差異列入結果，不能無聲捨入。書冊View只封存在metadata、未部署或驗收；字典種子及完整匯入已於I6／I7接線，教師差異於I8完成，查詢投影於I9接線，書冊仍待完成。
 
 ## 完整import validate容器回放
 
@@ -84,7 +84,7 @@ python3 docker/ulist-import-mssql/test-import-commit.py \
 
 ## 教師專長差異驗收
 
-[03-expertise-ledger.sql](03-expertise-ledger.sql)新增QC操作收據與pair row map兩表。`test-full-schema.py`目前會初始化02／03兩份ledger，執行27項容器測試；新增8項差異情境包含三路／WRONG、SQL collation及NULL、同TeacherKey不同實體版本、跨來源隔離、缺基準／未選定批次、並行冪等、快照衝突與QC失敗回滾。
+[03-expertise-ledger.sql](03-expertise-ledger.sql)新增QC操作收據與pair row map兩表。I8執行27項容器測試；其中8項差異情境包含三路／WRONG、SQL collation及NULL、同TeacherKey不同實體版本、跨來源隔離、缺基準／未選定批次、並行冪等、快照衝突與QC失敗回滾。I9的`test-full-schema.py`另初始化04教師查詢ledger並加入該功能測試。
 
 [公開基準collector](expertise_baseline_snapshot.py)只執行九個固定SELECT，只取比較必要欄位，不取QC狀態、配號值或聯絡資訊。下列唯讀匯出不是正式DB功能驗收；原始資料不得加入Git：
 
@@ -108,3 +108,22 @@ python3 docker/ulist-import-mssql/test-expertise-diff.py \
 runner不接受正式連線；比較expected由[獨立SQL](expected/expertise-diff.sql)產生，核對QC五個業務欄位及重複基數，另驗證唯讀report、人工QC保留、提交後報告恢復、重送不重插及Excel配對守恆。實際114 FIRST兩來源對113 SECOND基準：89,274本期來源、83,011歷史投影、89,313配對、18,317筆QC，沒有儲存拒絕。這是依原碼另寫SQL oracle，不是原WinForms實跑。
 
 I8修正I7全量runner的容器名稱被教師姓名覆蓋問題；舊殘留已核對用途後移除，I7「測完移除」原宣稱更正。現在完整import／差異與schema runner均在移除容器並確認不存在後，才產生含`container_removed_verified=true`的Passed報告。容器限制3GiB、SQL記憶體1536MB，不同時堆疊多個驗收容器。
+
+## 教師查詢資料驗收
+
+[04-material-ledger.sql](04-material-ledger.sql)新增產製操作、投影對應與selection三表。一般容器測試涵蓋三路28欄、NULL與未知專兼任、學制去除多餘展開、字典多標籤、年度／section隔離、缺父來源保留、並行重送、替換、快照衝突及回滾。
+
+[參照collector](material_reference_snapshot.py)只SELECT取得BUILD_TYPE／UNIVERSITY_TYPE／RANK，先將Big5 varchar文字轉nvarchar避免Python解碼破壞；容器回讀須完全一致。I9同時修正import參照collector，並新增所有寫入校區的COUNTY_ID來源對帳。歷史fixture的限制見[Unicode更正](../../core/design/ulist-cli-migration/reference-unicode-correction.md)。
+
+```sh
+python3 docker/ulist-import-mssql/material_reference_snapshot.py \
+  --config /private/Web.config --output /private/new-material-references.json
+python3 docker/ulist-import-mssql/test-teacher-material.py \
+  --package /private/normalized-package \
+  --references /private/new-reference-snapshot.json \
+  --campuses /private/latest-campus-baseline.json \
+  --material-references /private/new-material-references.json \
+  --output /private/new-material-verification.json --skip-campus-schools TVEDB:5009
+```
+
+完整runner先在新容器執行import，再用[原FrmTeacherQuery查詢SQL](expected/teacher-material.sql)作獨立expected。比較21個業務欄位、重複基數及排序；生成鍵、狀態、時間、配號另驗證。另實測唯讀preview、人工其他section資料保留、提交後報告恢復及重送不重插。原WinForms UI未執行；書冊與全部匯入欄位等價仍需後續驗收。

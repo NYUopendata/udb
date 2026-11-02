@@ -2,11 +2,11 @@
 
 ## 當前邊界
 
-整體目標active。I1～I8已完成import validate／commit及expertise-diff report／commit、重送與報告恢復。create-material-view與creat-book尚未完成，不能標整體完成。最新見[實作進度](implementation-progress.md)、[差異設計](expertise-diff.md)及[I8證據](evidence/implementation-expertise-diff.json)。前一commit為`52a7903cd`，本批SHA由git log取得。
+整體目標active。I1～I9已完成import、expertise-diff及create-material-view的檢查／報告、提交、重送與恢復。creat-book與最終QA尚未完成，不能標整體完成。最新見[實作進度](implementation-progress.md)、[教師查詢設計](teacher-material.md)及[I9證據](evidence/implementation-teacher-material.json)。前一commit為`b3bfc8681`，本批SHA由git log取得。
 
 最新不可退化條件：正式DB只允許唯讀取schema與基準，所有初始化、寫入、功能驗收只在獨立Docker容器。Python不做公函補值；CLI QueryService先找最新年度、再限定SECOND，缺SECOND不得回退舊年度；一次讀完整清單、記憶體比對。Python必須先去前後空白，再NULL→「-」，保留中間空白與原文。每校恰好一Y、其他N；無Y或多Y列整校問題。
 
-原始資料13檔、12表的Python回放已通過，20項Python測試；.NET259項一般測試使用xUnit＋NSubstitute，另有27項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
+原始資料13檔、12表的Python回放已通過，20項Python測試；.NET284項一般測試使用xUnit＋NSubstitute，另有37項容器測試。I3校區來源比對容器驗收235列／149校：148校231列通過，元培TVEDB:5009的4列依使用者決定跳過公函自動補值，未核定Unresolved為0。另有3筆來源表示錯誤。這些資料問題要保留報告，不能改為0、猜Y、去重或漏列。
 
 私有實測產物在`/tmp/ulist-acceptance-i2/normalized-trim`、`independent-verification-trim.json`、`latest-campus-baseline.json`及`campus-trim-approved-skip-comparison.json`；含來源資料，不得加入Git。舊normalized-v3/v4/v5及113基準屬中間證據，不作最新結果。
 
@@ -49,6 +49,17 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 - I7更正：test-import-commit.py的name被教師姓名覆蓋，原容器移除宣稱無效。I8已依用途核對後清理，證據`container-cleanup-i8.json`；既有I7資料核對不受影響，歷史source hash不重寫。現兩個runner確認容器消失後才寫Passed報告，本批皆成功清理。
 - 完整legacy WinForms、COMMIT瞬間斷線及全部QA結案仍未完成；下一步WI07／WI08，不能宣稱四命令已完成。
 
+## I9最新交接
+
+- 最新完整回放為`/tmp/ulist-acceptance-i2/material-full-i9-final.json`及其`-material/`；37項容器測試為`material-synthetic-i9-accepted.json`與同名前綴TRX；一般284項測試／build／publish為`/tmp/ulist-i9-verify-scoped.log`。容器均確認移除。
+- 89,274教師／主管來源全部有處置，69,778產製、19,415排除、81儲存拒絕。原SQL21個業務欄位與重複基數／業務排序一致；原WinForms UI未執行。最終新容器也逐筆核對223校區縣市代碼。
+- 本次修正Python Big5 varchar參照匯出：SQL端先CAST nvarchar。後續使用`import-references-unicode-114.json`及`material-references-unicode-i9.json`；舊`import-references-114.json`有CITY亂碼，I6～I8與I9 scoped中間回放不能證明高教校區縣市碼。詳[更正紀錄](reference-unicode-correction.md)，不要改寫歷史hash或把舊fixture再當驗收基準。
+- 三路原碼資格不同；系聘職級LEFT JOIN可缺／停用，院聘及行政聘須啟用。不同字典標籤須保留全部投影及診斷，不引入任選或歧義整批拒絕。多學制只判資格；來源與實際聘任不合併。
+- 產品SQL已拆分來源保留及主投影，採集合字典／學制資格與HASH JOIN；學校IMPORT_TYPE／period年度學期篩選有有效RED→GREEN。不要回到重複APPLY掃描或遺漏scope條件。
+- material三表ledger與目標／配號同交易；--snapshot使用ContentHash，--replace-operation只替換selection，--operation恢復原archive。下游必須使用selection＋row map＋provider，不能掃全部歷史資料或改人工公開狀態。
+- I9失敗紀錄保留：first／diagnostic為Big5 fixture；unicode／batch為產品慢查詢；scoped通過教師欄位但仍用舊CITY；final才是修正CITY並完成校區對帳的最終回放。剩餘COMMIT網路故障驗收不可冒稱完成。
+- 下一步creat-book：已初讀ExportDoc，原GemBox.Document25.3.30.1365／PMingLiU／A4／10校一檔；版本、外部授權與中文字型須查證。不得抄出原硬編碼授權key。已有soffice與Noto CJK，尚未證明可取代原字型；先完成獨立BookModel／查詢再處理相依渲染驗收。
+
 ## P6 QA審查結果
 
 受審基準`c8bcbd6d5`。最新判定見[QA審查](qa-readiness-review.md)：有條件開始WI00及WI01明確的建置／primitive範圍；P6當時6項發現尚未關閉；I1～I7已按相依工作實作及補證，後續需作逐項QA結案。先處理當批會用到的規則處置、sidecar／身份契約、提交狀態與具體案例，再進入對應寫入工作。
@@ -57,13 +68,13 @@ I5全量package／關聯報告：`/tmp/ulist-acceptance-i2/cli-package-legacy-re
 
 ## P7 最新執行方向
 
-使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；P7當時只更新方向與驗收基準；產品最新狀態見I8。
+使用者指定先達成邏輯與功能等價。下一輪先讀[等價優先原則](code-priority-decisions.md)：逐批對照legacy固定行為，已明確指定的調整逐項列例外；其他業務修正延後。QA缺口在對應功能實作前處理，不要求全部後續設計完成才開始第一批，不重新詢問已確認事項。P6審查commit為`e22d6267f`；P7當時只更新方向與驗收基準；產品最新狀態見I9。
 
 ## 下一步
 
 1. 先讀[程式碼優先與已確認決定](code-priority-decisions.md)、[primitive設計](primitive-design.md)及[decisions.md](decisions.md)。文件只參考，不能以格式表的必填或排除覆蓋legacy執行程式。P4相反推論已撤回。
 2. WI06 expertise-diff已完成本批驗收；維持上述SQL／NULL／pair身份與恢復契約。不要因後續投影而改變教師比較基準。
-3. 接WI07 create-material-view與WI08 creat-book；import交易已可直接復用其批次／來源映射。先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected，不拿計數代替逐值或渲染驗收。
+3. 接WI08 creat-book及WI09總驗收；import交易與教師查詢已可直接復用其批次／來源映射。先固定[acceptance-plan.md](acceptance-plan.md)的獨立expected，不拿計數代替逐值或渲染驗收。
 4. 四命令固定為import、expertise-diff、create-material-view、creat-book，明示first／second／third；section與BatchId不同。每筆教師獨立、不去重、不建跨期人員主檔。
 5. 教師差異直接比較基礎表與上一期公開baseline；已查程式未依賴Teacher Query。不要重新加入人工QC停用重建或校稿／正式選項gate。
 6. 不分系0年限保留匯入issue；對外錯誤查詢另按Additional／系名／Comment篩選。不能改寫為匯入一律允許0。

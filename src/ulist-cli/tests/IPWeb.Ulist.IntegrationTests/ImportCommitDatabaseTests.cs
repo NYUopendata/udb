@@ -26,7 +26,7 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
     private static async Task ClearAsync(SqlConnection c)
     {
         // Only the isolated marker-checked container reaches this test helper.
-        await using var query = new SqlCommand("SELECT name FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') ORDER BY CASE WHEN name IN ('ULIST_IMPORT_BATCH','ULIST_EXPERTISE_OPERATION') THEN 1 ELSE 0 END",c);
+        await using var query = new SqlCommand("SELECT name FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') ORDER BY CASE WHEN name IN ('ULIST_IMPORT_BATCH','ULIST_EXPERTISE_OPERATION','ULIST_MATERIAL_OPERATION') THEN 1 ELSE 0 END",c);
         var names = new List<string>(); await using (var r = await query.ExecuteReaderAsync()) while(await r.ReadAsync()) names.Add(r.GetString(0));
         foreach(var name in names)
         {

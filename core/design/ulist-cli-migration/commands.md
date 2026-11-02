@@ -1,6 +1,6 @@
 # 四個命令的行為契約
 
-本頁是四命令完整契約；I8已實作import validate／commit及expertise-diff report／commit、結果Excel、重送與恢復；create-material-view及creat-book尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
+本頁是四命令完整契約；I9已實作import validate／commit、expertise-diff report／commit及create-material-view preview／commit、結果Excel、重送與恢復；creat-book尚未完成。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
@@ -73,6 +73,8 @@ ulist create-material-view --year 114 --source all --section third --batch <id>
 每個來源教師列獨立投影，保留TEACHER_KEY與RowMap；多學制join造成的額外展開須從查詢設計避免，不能用全欄DISTINCT把真實來源重複列消掉。原職級、學制與字典篩選依程式保留並提供未投影原因，不直接用文件放寬條件。
 
 `preview`只產預期結果；`commit`依指定批次產資料，同次操作重跑不append。需要重建時明示替換對應產製批次，保留歷史與範圍外資料。初始CHECK_STATUS=N／ACTIVE=N沿用程式，不新增已發布資料才能執行的gate，也不代替網站發布。
+
+實作細節見[教師查詢資料](teacher-material.md)。`--snapshot <ContentHash>`可鎖定preview內容，`--replace-operation <old-operation-id>`明示替換選定操作；不同來源選定不同操作時須分來源替換。報告發布失敗以相同scope加`--operation <OperationId>`恢復。下游須以selection及row map讀取本批資料，不能直接掃描所有歷史查詢列。
 
 ## creat-book
 

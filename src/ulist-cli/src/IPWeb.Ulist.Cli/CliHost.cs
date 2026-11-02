@@ -10,7 +10,7 @@ public static class CliHost
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
             output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book> [options]");
-            output.WriteLine("一覽表獨立CLI。import與expertise-diff已接通；其餘命令建置中。");
+            output.WriteLine("一覽表獨立CLI。import、expertise-diff與create-material-view已接通；creat-book建置中。");
             return 0;
         }
         if (!Commands.Contains(args[0], StringComparer.Ordinal))
@@ -34,6 +34,12 @@ public static class CliHost
                 output.WriteLine("三路及WRONG獨立比較；不需Teacher Query。--operation恢復已提交報告，不重查基準或重寫QC。");
                 return 0;
             }
+            if (args[0] == "create-material-view")
+            {
+                output.WriteLine("ulist create-material-view --mode <preview|commit> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --result-dir <directory> [--snapshot <sha256>] [--replace-operation <old-id>] [--operation <committed-id>]");
+                output.WriteLine("三路教師資料產製；保留未投影原因與歷史列。--replace-operation明示替換選定投影；--operation只恢復原報告。");
+                return 0;
+            }
             output.WriteLine($"ulist {args[0]} --year <year> --source <HEDB|TVEDB|all> --section <first|second|third>");
             output.WriteLine("此命令尚未實作。");
             return 0;
@@ -43,6 +49,7 @@ public static class CliHost
         if (args[0] == "import" && args.Contains("--mode", StringComparer.Ordinal))
             return ImportValidationCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "expertise-diff") return ExpertiseCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
+        if (args[0] == "create-material-view") return MaterialCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         output.WriteLine(JsonSerializer.Serialize(new CommandResult("NotImplemented", args[0], "此命令尚未實作，未執行任何資料寫入", false)));
         return 4;
     }
