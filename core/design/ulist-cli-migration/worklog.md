@@ -202,3 +202,13 @@ I10已提交`3c9bf49a0`。本批新增容器TCP代理，涵蓋COMMIT送出前中
 證據見[提交網路故障驗收](commit-network-acceptance.md)及[I11摘要](evidence/implementation-commit-network.json)。私人最新為`commit-network-i11-all-stores.json`及TRX，容器移除已驗證；first的46項只涵蓋import。一般312項未在本批重跑，沿用I10且不冒稱本輪新結果。
 
 下一步仍為書冊授權／字型與完整渲染、其餘import欄位等價對照、四命令整體回放與既有CLI獨立建置／QA。此批只關閉store提交瞬間斷線缺口，不代表整體完成。
+
+## I12：命令參數錯誤與兩套CLI獨立建置
+
+修正import缺必要參數時仍回NotImplemented／exit4的殘留入口；現在交由既有參數檢查回ImportValidationRejected／exit3、Committed=false。有效RED顯示原出口4與預期3不同；修正後312項一般測試、Release build／publish通過，0警告0錯誤。沒有更動匯入規則或DB交易。
+
+兩個私有目錄分別只含既有CLI或新Ulist程式；兩者均建置並publish成功，產物沒有對方業務assembly。既有CLI以`bce8d1a77`已追蹤檔案封存，排除工作區其他未追蹤測試；建置203警告0錯誤，單元2666、架構152、分析器9項全部通過。沒有執行其餘測試專案或任何DB測試，不宣稱整套既有CLI回歸。
+
+新Ulist獨立發佈仍需兩個共用資料資產：標準workbook契約與實體schema JSON，這不是依賴既有CLI。第一次publish命令誤帶僅restore支援的--locked-mode，MSB1001失敗已保留；改為locked restore後no-restore publish，最終v2通過，四命令help及import缺參數檢查通過。
+
+證據見[I12摘要](evidence/implementation-independent-build.json)。本批沒有資料庫存取；I11的52項容器測試未重跑，歷史結果不冒稱本輪新驗收。剩餘工作是書冊完整DOCX／渲染、其餘import欄位等價、完整四命令回放與QA結案。

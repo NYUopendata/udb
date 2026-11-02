@@ -46,18 +46,14 @@ public static class CliHost
                 output.WriteLine("只讀一覽表基礎資料，10校一檔；缺授權／字型或任一檔失敗時不發布半套書冊。");
                 return 0;
             }
-            output.WriteLine($"ulist {args[0]} --year <year> --source <HEDB|TVEDB|all> --section <first|second|third>");
-            output.WriteLine("此命令尚未實作。");
-            return 0;
         }
         if (args.Length >= 2 && args[0] == "import" && args[1] == "--compare-campuses-only")
             return CampusComparisonCommand.RunAsync(args[2..], output).GetAwaiter().GetResult();
-        if (args[0] == "import" && args.Contains("--mode", StringComparer.Ordinal))
+        if (args[0] == "import")
             return ImportValidationCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "expertise-diff") return ExpertiseCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "create-material-view") return MaterialCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "creat-book") return BookCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
-        output.WriteLine(JsonSerializer.Serialize(new CommandResult("NotImplemented", args[0], "此命令尚未實作，未執行任何資料寫入", false)));
-        return 4;
+        throw new InvalidOperationException("KnownCommandDispatchMissing");
     }
 }

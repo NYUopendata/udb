@@ -32,6 +32,7 @@
 
 | 文件 | 用途 |
 |---|---|
+| [獨立建置驗收](evidence/implementation-independent-build.json) | 兩套CLI分別建置／publish、命令參數修正與測試證據 |
 | [implementation-progress.md](implementation-progress.md) | 實作批次、實測範圍、剩餘工作及重現命令 |
 | [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
 | [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |

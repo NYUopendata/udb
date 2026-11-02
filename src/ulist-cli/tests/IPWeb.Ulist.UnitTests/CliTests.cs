@@ -4,14 +4,13 @@ namespace IPWeb.Ulist.UnitTests;
 
 public sealed class CliTests
 {
-    [Theory]
-    [InlineData("import")]
-    public void UnimplementedCommand_NeverClaimsSuccess(string command)
+    [Fact]
+    public void ImportMissingArgumentsIsRejectedWithoutDatabaseAccess()
     {
         using var output = new StringWriter();
-        Assert.Equal(4, CliHost.Run([command], output, TextWriter.Null));
+        Assert.Equal(3, CliHost.Run(["import"], output, TextWriter.Null));
         using var json = JsonDocument.Parse(output.ToString());
-        Assert.Equal("NotImplemented", json.RootElement.GetProperty("Status").GetString());
+        Assert.Equal("ImportValidationRejected", json.RootElement.GetProperty("Status").GetString());
         Assert.False(json.RootElement.GetProperty("Committed").GetBoolean());
     }
     [Fact]

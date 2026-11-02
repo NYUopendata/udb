@@ -135,3 +135,10 @@ git log --oneline -3 -- core/design/ulist-cli-migration
 - CommitFaultProxy只在tests，禁止移入產品或對正式庫使用；不輸出封包／憑證。TM_COMMIT_XACT攔截前／完整server response攔截後／後者加拒絕重連，測試逐一assert實際注入。另直連容器驗證持久收據、列數、配號及不重建archive。
 - 仍未完成整套CLI程序斷線測試；目前支持store恢復，CLI未知狀態映射僅靜態核對。不要將store測試擴張為四命令完整端到端驗收。
 - 下一步可獨立處理CLI殘留NotImplemented訊息（import缺--mode）、其餘原碼欄位對照與獨立建置；書冊兩項資源問題仍待使用者回覆，舊GemBox探測路徑見I10，不要反覆詢問或擅自替換字型。
+
+## I12最新交接
+
+- I11 commit `bce8d1a77`。本批修正import缺參數的舊NotImplemented出口；不影響有效import、比較或DB交易。312一般測試、build／publish已重跑通過，log `/tmp/ulist-i12-verify.log`。RED在`/tmp/ulist-i12-import-dispatch-red.log`。
+- 兩套CLI以互不包含對方source的私有快照建置／發佈。`/tmp/ulist-i12-existing-cli-path`及`/tmp/ulist-i12-product-path`記錄位置。舊CLI以I11 HEAD已追蹤檔封存，沒有帶入其他未追蹤測試；203既有警告、0錯誤，選定UnitTests2666／ArchitectureTests152／AnalyzerTests9通過，TRX在`/tmp/ulist-i12-existing-cli-trx`。其餘測試未執行。
+- 新Ulist只有CliHost帶入本批尚待commit的修正，其他是I11 HEAD；保留標準contract／schema JSON兩項非CLI資產。`/tmp/ulist-i12-product-isolation.log`是--locked-mode參數用錯的失敗，`-v2.log`才是locked restore加publish及四help／缺參數驗收。
+- [I12證據](evidence/implementation-independent-build.json)有來源及產物hash。沒有DB存取，52項容器結果沿用I11；無理由不需重跑。獨立建置缺口已補，剩餘為完整書冊渲染、其餘import欄位等價、四命令完整回放與QA結案。
