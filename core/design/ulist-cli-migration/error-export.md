@@ -92,3 +92,10 @@ I39，2026-11-03。來源基準 `339e40a03`。這份盤點追蹤實際輸出分�
 - Boundaries：限一覽表CLI、test-only oracle、此設計資料夾、對應issue與容器初始化；正式庫僅schema SELECT；報表／憑證／原始個資不進Git。
 - Iteration Policy：先提交盤點；再以獨立欄位契約與writer測試完成第一實作邊界；之後加入批次query、補充拒絕、CLI與容器端到端。每個邊界更新worklog／handoff與atomic commit。
 - Blocked Stop Condition：範圍決策未回覆時不實作受影響分檔；schema無法確認時停止該查詢，不猜欄位；資料無法對到同批來源時明確拒絕或Unavailable，不改用別批資料。安全或等價測試失敗，保留失敗證據並修正，不標完成。
+
+
+## Current progress（I40）
+
+已完成[ErrorReportCatalog](../../../src/ulist-cli/src/IPWeb.Ulist.Application/ErrorReportCatalog.cs)與[ErrorReportWorkbookWriter](../../../src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ErrorReportWorkbookWriter.cs)。[24項新測試](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ErrorReportWorkbookTests.cs)以原model逐欄驗證16種214欄，並檢查空值、原文字串、多重列、空表、失敗不發布及不覆蓋。一般測試總數459通過；Release build／publish通過。ER01已完成，ER02／ER05／ER08只有writer部分證據；其他仍待query與CLI驗收。
+
+分校範圍問題仍待答覆；兩張人工檢核表schema已查明，但尚未加入容器初始化。`export-errors`目前仍無可執行入口。此邊界不存取資料庫、不改匯入規則。

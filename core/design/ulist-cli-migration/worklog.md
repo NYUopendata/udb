@@ -474,3 +474,14 @@ I39（2026-11-03）：已完成[行政錯誤輸出盤點與設計](error-export.
 可重現擷取器保留欄名／屬性賦值／來源標籤／SQL與hash；未接線的CanNotImportDepartment欄位錯位另列，不算既有功能。已區分SQL DISTINCT含未輸出日期、來源表NULL與model null、空表省略、人工QC與差異候選。HTML拒絕完整原值須由同批標準套件取回，不能用不同教師來源列補值。
 
 本批以擷取器--check、JSON解析、文件連結及git diff檢查驗證；未執行正式庫業務查詢／寫入，未跑產品或容器測試，I36的435／96仍是歷史產品證據。使用coding提交鏈建立原子提交，不push。下一邊界先實作可獨立驗證的Excel欄位契約與writer，再接query與CLI。
+
+
+## I40：行政報表欄位契約與Excel輸出器
+
+I40（2026-11-03）：[報表欄位契約與Excel輸出器](error-export.md)完成；16種／214欄由test-only原模型逐欄比對，459一般測試（新增24項）、Release build／publish通過。query、批次隔離、補充拒絕報表、分檔與export-errors入口尚未實作；本批未跑DB／容器驗收，技專分校範圍仍待使用者答覆。見[I40證據](evidence/implementation-error-workbook-i40.json)。
+
+ErrorReportCatalog保留舊版16種名稱與欄序；ErrorReportSheet複製來源列，避免寫檔前被外部修改。ErrorReportWorkbookWriter只寫文字、model null→單一空白、不再去重，零列不產表、全空不產檔；檢查欄數、重複表、字數、XML字元，暫存後發布且拒絕覆蓋。Unix暫存檔權限600。
+
+測試直接編譯既有16種model與GetAtomicValues，再逐格讀回OpenXML；不宣稱已測SQL條件或分檔。本輪先修正跨平台UnixCreateMode靜態檢查及測試nullability編譯錯誤，再完成459測試零失敗／零跳過與零警告建置。沒有變更既有四命令入口、SQL或容器初始化。
+
+下一輪：先取得技專分校／彙總範圍決定，擴充兩張人工檢核表的容器DDL與schema回讀，實作一次批次唯讀QueryService與同批來源套件核對，再接補充報表、分檔與真正CLI。需新增ER02–ER09容器／命令驗收，不能以本批writer測試宣稱命令完成。

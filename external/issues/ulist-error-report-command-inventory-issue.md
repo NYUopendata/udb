@@ -4,7 +4,7 @@
 
 - item_type: `issue`
 - issue_id: `ULIST-REPORT-01`
-- status: `inventory_complete`（I39完成原碼／schema盤點，實作與驗收未完成）
+- status: `implementing`（I39盤點與I40欄位／writer完成；query及CLI驗收未完成）
 - decision_date: `2026-11-03`
 - source: 使用者確認討論獨立命令後指示「先記錄下來，要先盤點 atomic coding commit」
 - baseline_commit: `dd8ca2ff6`
@@ -48,3 +48,7 @@ I39已完成逐項盤點：[報表設計與驗收](../../core/design/ulist-cli-m
 - [目前匯入結果產生器](../../src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportResultWriter.cs)
 - [遷移大綱](../../core/design/ulist-cli-migration/index.md)
 - [目前交接](../../core/design/ulist-cli-migration/handoff.md)
+
+## I40進度
+
+16種／214欄契約與Excel writer完成，24項新增測試、總459項一般測試通過。詳[實作證據](../../core/design/ulist-cli-migration/evidence/implementation-error-workbook-i40.json)。尚未接query、補充拒絕來源、分檔及CLI；技專分校／彙總範圍仍待答覆。

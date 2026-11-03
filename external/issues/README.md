@@ -12,7 +12,7 @@
 
 | Issue | 事項 | 狀態 |
 |---|---|---|
-| [ULIST-REPORT-01](ulist-error-report-command-inventory-issue.md) | 獨立行政檢核Excel命令；16種214欄盤點完成，實作／驗收待完成 | inventory_complete |
+| [ULIST-REPORT-01](ulist-error-report-command-inventory-issue.md) | 獨立行政檢核Excel命令；16種214欄與writer完成，query／CLI驗收待完成 | implementing |
 
 ## 一覽表CLI暫時擱置事項
 

@@ -1,0 +1,44 @@
+{
+  "boundary": "I40",
+  "date": "2026-11-03",
+  "baseline_commit": "9636a2da5",
+  "scope": "error_report_catalog_and_workbook_writer",
+  "status": "boundary_verified",
+  "reports": 16,
+  "column_positions": 214,
+  "new_tests": 24,
+  "unit_tests": {
+    "passed": 459,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "publish": "passed",
+  "verification_command": "bash src/ulist-cli/scripts/verify.sh",
+  "private_log": "/tmp/ulist-i40-verify.log",
+  "verified": [
+    "Unmodified legacy models compiled in test-only oracle",
+    "Headers and GetAtomicValues read back from actual OpenXML files",
+    "16-sheet catalog order",
+    "NULL single space versus empty string",
+    "Literal formula-like text and HTML entities",
+    "Duplicate rows retained",
+    "Empty sheet and workbook omission",
+    "Invalid widths, duplicate sheets, cell length and XML characters rejected before output",
+    "Existing output not overwritten"
+  ],
+  "not_verified": [
+    "SQL projections and batch isolation",
+    "School and total file organization",
+    "Rejected source supplemental reports",
+    "CLI export-errors dispatch",
+    "Container end-to-end export acceptance"
+  ],
+  "product_database_access": false,
+  "container_tests_run": false,
+  "deferred_rules_resumed": false
+}
