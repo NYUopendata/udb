@@ -14,6 +14,7 @@ import time
 import pymssql
 from schema_metadata import collect, QUERIES
 from generate_schema import generate
+from import_ledger_schema import load as load_import_ledger, verify_installation_failures
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -39,6 +40,7 @@ def run(output):
     snapshot = json.loads((HERE/'full-schema-source.json').read_text())
     ddl = (HERE/'01-legacy-schema.sql').read_text()
     assert ddl == generate(snapshot), 'CommittedDDLNotReproducible'
+    core_ddl, trace_ddl = load_import_ledger()
     name = 'ulist-schema-acceptance-' + secrets.token_hex(4)
     password = 'UlistA9!' + secrets.token_hex(24)
     image = docker('image', 'inspect', 'mcr.microsoft.com/mssql/server:2022-latest', '--format', '{{.Id}}')
@@ -82,8 +84,16 @@ def run(output):
                     output.with_suffix('.difference.json').write_text(json.dumps(differences, indent=2))
                     raise AssertionError('CatalogRoundTripMismatch')
                 assert actual['database']['collation_name'] == snapshot['database']['collation_name']
+                core_installation_checks = verify_installation_failures(connection, core_ddl)
                 with connection.cursor() as cursor:
-                    cursor.execute((HERE/'02-import-ledger.sql').read_text())
+                    cursor.execute(core_ddl)
+                    cursor.execute((ROOT/'core/operations/database/ulist/verify-import-batch-core.sql').read_text())
+                    assert len(cursor.fetchall()) == 22, 'CoreColumnInspectionMismatch'
+                    assert cursor.nextset(), 'CoreIndexInspectionMissing'
+                    assert len(cursor.fetchall()) == 8, 'CorePrimaryKeyInspectionMismatch'
+                    assert cursor.nextset(), 'CoreForeignKeyInspectionMissing'
+                    assert len(cursor.fetchall()) == 2, 'CoreForeignKeyInspectionMismatch'
+                    cursor.execute(trace_ddl)
                     cursor.execute((HERE/'03-expertise-ledger.sql').read_text())
                     cursor.execute((HERE/'04-material-ledger.sql').read_text())
                     report_metadata = json.loads((ROOT/'core/design/ulist-cli-migration/evidence/error-export-schema-i39.json').read_text())
@@ -130,7 +140,10 @@ def run(output):
                           ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest(),
                           expertise_ledger_ddl_sha256=hashlib.sha256((HERE/'03-expertise-ledger.sql').read_bytes()).hexdigest(),
                           material_ledger_ddl_sha256=hashlib.sha256((HERE/'04-material-ledger.sql').read_bytes()).hexdigest(),
-                          error_report_schema_round_trip=True, error_report_extra_tables=2, error_report_extra_columns=33)
+                          error_report_schema_round_trip=True, error_report_extra_tables=2, error_report_extra_columns=33,
+                          core_ddl_sha256=hashlib.sha256(core_ddl.encode()).hexdigest(),
+                          core_installation_checks=core_installation_checks,
+                          core_schema_inspection=dict(columns=22, primary_key_columns=8, foreign_keys=2))
             if tests.returncode:
                 raise RuntimeError('ContainerIntegrationTestsFailed')
         finally:

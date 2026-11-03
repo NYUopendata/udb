@@ -14,6 +14,7 @@ import time
 import openpyxl
 import pymssql
 from verify_import_urls import verify_url_checks
+from import_ledger_schema import load as load_import_ledger
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -25,6 +26,7 @@ def docker(*args):
 
 def run(package, reference_path, campus_path, output, skips, after_import=None):
     if output.exists(): raise ValueError('OutputAlreadyExists')
+    core_ddl, trace_ddl = load_import_ledger()
     references = json.loads(reference_path.read_text())
     campus = json.loads(campus_path.read_text())['rows']
     schema = json.loads((HERE/'full-schema-source.json').read_text())
@@ -61,7 +63,8 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
                     cursor.execute('CREATE DATABASE UlistImportCommit COLLATE Chinese_Taiwan_Stroke_CI_AS')
                     cursor.execute('USE UlistImportCommit')
                     cursor.execute((HERE/'01-legacy-schema.sql').read_text())
-                    cursor.execute((HERE/'02-import-ledger.sql').read_text())
+                    cursor.execute(core_ddl)
+                    cursor.execute(trace_ddl)
                     cursor.execute("INSERT dbo.SYS_SEQ(ID,NOW_VALUE) VALUES('SEQ_RPT',100000000)")
                     def insert(table, supplied):
                         # Only fixture initialization: unspecified required fields are synthetic,

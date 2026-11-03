@@ -500,3 +500,18 @@ ErrorReportPlanner讀同批標準套件還原拒絕列，source座標逐項比�
 容器新增QCT_EXPERTISE_ERROR與SYS_B_USER兩表33欄，DDL依I39正式庫唯讀metadata產生並回讀相等。首次runner因worktree缺integration assets停止並清除容器；locked restore後以全新容器重跑100測試零失敗／零跳過並確認移除。一般463測試及Release build／publish通過；本批未再存取正式庫。
 
 剩餘完整驗收：ER03全部特殊條件正反例、ER04完整跨期多批矩陣、最新13來源149校全量輸出及歷史行政Excel逐格基準尚未完成；不可將本批合成驗收擴張為完整歷史格式等價。本批功能與合成驗收可交接使用，三組擱置規則維持原狀。
+
+
+## I42：三張批次管理核心表與持久化SOP
+
+I42（2026-11-03）：使用者確認維持SELECTION的年度／學期／section／來源欄位後，已建立[三張批次核心表建表SQL與SOP](../../operations/database/ulist/README.md)。不修改業務表、不整併錯誤表；核心DDL與既有schema一致，正式資料庫未建表或變更。
+
+三表22欄：BATCH保存收據與報告；SELECTION依YEAR／SEMESTER／SECTION／PROVIDER複合PK選批次；ROW_MAP依BATCH_ID／TARGET_TABLE／TARGET_KEY複合PK追蹤實寫資料。兩個FK僅參照BATCH_ID，NO_ACTION且啟用可信任；範圍一致性沿用CLI交易檢查，不新增複合FK。選定批次不代表公開，不新增整批公開／刪除命令。
+
+建表腳本使用獨立連線與同一交易，任何同名物件已存在就拒絕；不DROP、不ALTER、不自動修復部分schema。容器先注入建立首表後故障，確認完全回滾，再確認衝突view保留，最後用同一份正式DDL初始化。full-schema及全量commit runner共用loader並與原02前三表逐字核對。原SOURCE_RESULT／ISSUE只沿用既有容器定義，不擴張本次核定三表或決定錯誤表整併。
+
+新增核心整合測試：既有已提交資料跨連線保留、重跑建表51041且全DB內容不變、PK/FK結構、孤兒FK547與重複selection2627。本批產品執行碼未變動，仍無DDL自動安裝；正式庫未存取。驗收結果以[I42證據](evidence/implementation-batch-core-i42.json)為準。
+
+I42驗收完成：463一般／103新容器測試通過，Release build／publish零警告錯誤。交付的唯讀檢視SQL實跑確認22欄、8個主鍵欄位、2個FK；建表中途失敗及衝突物件保護通過，容器移除已驗證。詳[I42證據](evidence/implementation-batch-core-i42.json)。
+
+唯讀檢視新增實測時抓出欄位總數誤列23，已修正為22（10＋5＋7）；DDL欄位完全未變。最終證據使用container-verified版本，早期container及container-final僅為過程紀錄。已完成Python語法、DDL相容性及文件連結檢查；本批不push，不執行正式庫DDL。

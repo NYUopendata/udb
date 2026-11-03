@@ -195,3 +195,9 @@ I23曾使用DejaVu Sans及免費key通過舊adapter的前置檢查；[歷史證�
 [ErrorReportDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ErrorReportDatabaseTests.cs)執行全部13個舊查詢投影，核對SBR原因聚合的批次範圍、多重列、人工專長篩選、錯scope／來源、過期selection與封存hash損毀。[ErrorReportCliDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ErrorReportCliDatabaseTests.cs)由fresh publish真正執行import與export-errors，以只讀SQL登入匯出；確認4筆HTML拒絕原值、5個HTML問題，所有dbo表hash及HTTP請求數不變。合成驗收不等同最新全量來源回放。
 
 新worktree先執行`dotnet restore src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj --locked-mode`，再從repository根目錄執行runner。整合測試刻意不列入無DB的solution驗證；使用獨立loopback容器並於結束後刪除。
+
+## 批次核心建表來源（I42）
+
+正式維護的三表DDL為[001-create-import-batch-core.sql](../../core/operations/database/ulist/001-create-import-batch-core.sql)，作業規範見[批次管理核心SOP](../../core/operations/database/ulist/README.md)。`test-full-schema.py`與`test-import-commit.py`皆透過`import_ledger_schema.py`載入；loader核對核心定義與既有`02-import-ledger.sql`前三表逐字一致，再載入其原有SOURCE_RESULT／ISSUE兩表。02檔保留作相容性對照，正式核心建表應使用core/operations內的獨立腳本。
+
+全schema runner新增首表建立後故障回滾、同名衝突物件保持原狀、唯讀schema檢視22欄／8個PK欄位／2個FK檢查。xUnit另驗證跨連線持久化、重跑建表拒絕且不改既有資料、複合主鍵、FK非cascade及孤兒關聯拒絕。錯誤明細兩表與既有SBR_IMPORT_ERROR本批沒有變更。
