@@ -19,6 +19,8 @@ I32依使用者核定修正院主管檢查：院內有未停招學系、非不�
 
 I30依使用者核定加入「每校至少一個校本部」有效檢查，規則為`MainCampusCanNotBeEmpty.Apply`（UL-R04）；實作與驗證範圍見[本批證據](evidence/implementation-main-campus-i30.json)。
 
+I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記錄於[ULIST-DEFERRED-01](../../../external/issues/ulist-all-departments-not-recruiting-issue.md)、[ULIST-DEFERRED-02](../../../external/issues/ulist-administrative-manager-count-issue.md)、[ULIST-DEFERRED-03](../../../external/issues/ulist-failed-teachers-mandatory-review-issue.md)。保留未完成狀態，待使用者明確指示才恢復；QA-01、B07／B09與最新全量回放不在本次擱置範圍。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
@@ -45,7 +47,7 @@ I30依使用者核定加入「每校至少一個校本部」有效檢查，規�
 | 文件 | 用途 |
 |---|---|
 | [獨立建置驗收](evidence/implementation-independent-build.json) | 兩套CLI分別建置／publish、命令參數修正與測試證據 |
-| [最新業務規則比對](business-rule-review-i33.md) | I33建立、I36更新12組規則：9組已有實作、3組仍有落差，另列4件驗收收尾 |
+| [最新業務規則比對](business-rule-review-i33.md) | I33建立、I37更新12組規則：9組已有實作、3組依使用者指示暫時擱置，另列4件驗收收尾 |
 | [implementation-progress.md](implementation-progress.md) | 實作批次、實測範圍、剩餘工作及重現命令 |
 | [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
 | [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |

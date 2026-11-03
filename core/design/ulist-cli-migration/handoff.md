@@ -2,6 +2,8 @@
 
 ## 當前邊界
 
+I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記錄於[ULIST-DEFERRED-01](../../../external/issues/ulist-all-departments-not-recruiting-issue.md)、[ULIST-DEFERRED-02](../../../external/issues/ulist-administrative-manager-count-issue.md)、[ULIST-DEFERRED-03](../../../external/issues/ulist-failed-teachers-mandatory-review-issue.md)。保留未完成狀態，待使用者明確指示才恢復；QA-01、B07／B09與最新全量回放不在本次擱置範圍。
+
 最新I36已完成全欄HTML編碼拒絕與完整編碼補強，435一般／96容器測試通過；見[I36證據](evidence/implementation-html-encoding-i36.json)及末段。I35學院欄位規則保留。I34每校師資規則保留。I32院主管修正保留。I31網址檢查、I30校本部修正保留，I29字型可用；QA-01完整來源資格、B07／B09逐頁驗收與最新全量回放仍未完成。
 
 最近產品變更I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
@@ -366,3 +368,9 @@ I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMin
 - 原legacy與正常候選品質oracle未改；新來源拒絕規則另以明示輸入／預期及CLI實測證明，不宣稱QA-01全量來源資格已解除。驗收新增R25，總70案例（68已證／1部分／1未證），業務清單9組已有實作／3組落差。詳[I36證據](evidence/implementation-html-encoding-i36.json)。
 - 正式DB未存取；未重跑13份／149校四命令、全部真實網址或書冊渲染。原已提交receipt不回寫，無關工作檔不動，不push。維持每批atomic commit及交接。
 - 下一輪剩不可全校學系皆停招、12位主管及去年人數比較、失敗教師一律送檢；另有QA-01、B07／B09與最新全量回放。測試失敗保留輸入及證據後分類修正；必要來源證據不足或無法確認容器目標時停止相依階段，正式寫入仍禁止。
+
+## I37：三組剩餘規則暫時擱置
+
+I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記錄於[ULIST-DEFERRED-01](../../../external/issues/ulist-all-departments-not-recruiting-issue.md)、[ULIST-DEFERRED-02](../../../external/issues/ulist-administrative-manager-count-issue.md)、[ULIST-DEFERRED-03](../../../external/issues/ulist-failed-teachers-mandatory-review-issue.md)。保留未完成狀態，待使用者明確指示才恢復；QA-01、B07／B09與最新全量回放不在本次擱置範圍。
+
+本輪只新增issue及更新索引、規則清單與交接，不修改產品行為或既有驗收證據。最新產品測試仍為I36的435一般／96容器通過，未在本輪重跑；本輪核對文件連結、狀態與git diff。未存取資料庫，不push，無關工作檔保留。

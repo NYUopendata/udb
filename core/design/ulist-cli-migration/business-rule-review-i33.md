@@ -1,8 +1,8 @@
-# 業務規則重新比對清單（I33建立，I36更新）
+# 業務規則重新比對清單（I33建立，I37更新）
 
 比對基準：`8c988e538`（I32學院主管修正）。範圍為使用者列出的11組業務規則，加上全部網址可達性要求；不是重新執行整套legacy或全量資料驗收。本輪讀取舊Form的ImportUniversity／CheckUniversityComment、相關AppService，以及新版規則、關聯、品質投影與專長比較程式。
 
-I34完成每校至少一名師資；I35完成學校本身為學院時兩欄須填無。I36完成全欄HTML編碼拒絕及核定完整編碼補強。目前為9組已有實作、3組仍有落差。I33原始靜態比對及版本基準保留如下，最新證據見[I36摘要](evidence/implementation-html-encoding-i36.json)。
+I34完成每校至少一名師資；I35完成學校本身為學院時兩欄須填無。I36完成全欄HTML編碼拒絕及核定完整編碼補強。目前為9組已有實作、3組仍有落差，已依使用者指示暫時擱置。I33原始靜態比對及版本基準保留如下，最新證據見[I36摘要](evidence/implementation-html-encoding-i36.json)。
 
 ## 已有實作的9組
 
@@ -18,15 +18,17 @@ I34完成每校至少一名師資；I35完成學校本身為學院時兩欄須�
 | 所有欄位拒絕HTML編碼 | I36在轉型及關聯前逐欄檢查，保留原式並依核定補齊完整編碼；命中列拒絕，問題保存於ledger及Excel | [規則契約](html-encoding.md) |
 | 全部網址可達性 | I31納入學校、行政單位、學系全部標準網址欄位及逐欄結果，包含之後被拒來源；實際網站全量連線仍待驗收 | [InspectImportUrls](../../../src/ulist-cli/src/IPWeb.Ulist.Application/InspectImportUrls.cs)、[網址契約](url-accessibility.md) |
 
-## 尚有落差的3組
+## 暫時擱置的3組規則差異
+
+I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記錄於[ULIST-DEFERRED-01](../../../external/issues/ulist-all-departments-not-recruiting-issue.md)、[ULIST-DEFERRED-02](../../../external/issues/ulist-administrative-manager-count-issue.md)、[ULIST-DEFERRED-03](../../../external/issues/ulist-failed-teachers-mandatory-review-issue.md)。保留未完成狀態，待使用者明確指示才恢復；QA-01、B07／B09與最新全量回放不在本次擱置範圍。
 
 以下是使用者提供文字與目前行為的落差，不全是漏搬legacy。未經新增指示，不自動覆蓋「程式優先、先等價」的既定邊界。
 
 | 項目 | 狀態 | 舊版及目前新版行為 | 尚缺的部分 |
 |---|---|---|---|
-| 不可全校學系皆停招 | 未實作該校級規則 | 院系／學制局部使用STATUS；未見校級全部停招錯誤 | 按學校檢查至少一個仍招生學系 |
-| 12位行政主管；不足時不得少於去年 | 未實作人數與前期比較 | 舊版及新版只判斷是否有Manager，並非12位，也沒有去年人數QueryService | 人數門檻及去年同範圍基準比較；「12」不是人數上限 |
-| 無法匯入的教師視同新資料、一律檢核 | 部分已有 | WRONG教師可參與比較，但仍套前期專長差異條件；相同值可能排除，缺有效學校關聯或QC容量超限也不會寫入QC | 尚未做到全部失敗教師一律送檢；未存入WRONG的拒絕來源也不在現行比較查詢集合 |
+| 不可全校學系皆停招 | 暫時擱置；未實作 | 院系／學制局部使用STATUS；未見校級全部停招錯誤 | 按學校檢查至少一個仍招生學系 |
+| 12位行政主管；不足時不得少於去年 | 暫時擱置；未實作 | 舊版及新版只判斷是否有Manager，並非12位，也沒有去年人數QueryService | 人數門檻及去年同範圍基準比較；「12」不是人數上限 |
+| 無法匯入的教師視同新資料、一律檢核 | 暫時擱置；部分已有 | WRONG教師可參與比較，但仍套前期專長差異條件；相同值可能排除，缺有效學校關聯或QC容量超限也不會寫入QC | 尚未做到全部失敗教師一律送檢；未存入WRONG的拒絕來源也不在現行比較查詢集合 |
 
 校級規則及學院存在性見[舊Form](../../../ImportExcel/Ulist/FrmRptQueryImport.cs)、[新版校級品質](../../../src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/OrganizationImportQuality.cs)、[品質投影](../../../src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs)。學院欄位處理見[來源關聯](../../../src/ulist-cli/src/IPWeb.Ulist.Application/ImportSourceRelations.cs)。HTML全面拒絕規則見[契約](html-encoding.md)，既有PersonName等局部品質規則保留。
 
@@ -41,4 +43,4 @@ I34完成每校至少一名師資；I35完成學校本身為學院時兩欄須�
 
 I36更新後70個現有驗收案例為68已證、1部分、1未證；這個數字不代表上述文字規則已全部實作。最近產品測試為I36的435一般／96容器通過；I33只有靜態比對，I34～I36新增核定規則並執行驗收。皆未存取正式資料庫或真實網站。
 
-下一輪依本清單選定具體規則處理，不再將「已有條件式檢查」誤列成整項未做。需要變更時先建立明確輸入與期望，保留舊碼結果及核定差異；正式寫入不在本輪授權範圍。
+上述三項待使用者明確指示恢復；下一輪可依指示處理其餘驗收收尾，不自行重啟擱置規則。需要變更時先建立明確輸入與期望，保留舊碼結果及核定差異；正式寫入不在本輪授權範圍。
