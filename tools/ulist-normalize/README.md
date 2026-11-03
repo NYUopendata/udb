@@ -1,6 +1,6 @@
 # 一覽表來源清洗與標準化
 
-將114年高教的一份多工作表XLS及技專的12份單工作表XLSX整合為12張單列表頭的標準Excel。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；獨立CLI已實作匯入、錯誤Excel、教師差異與教師資料產製，整體驗收進度見[規劃導覽](../../core/design/ulist-cli-migration/index.md)。公函發送地由CLI的QueryService載入清單後比對，Python不連線查詢或補值。
+將高教與技專的 XLS／XLSX 來源整合為12張單列表頭的標準Excel，支援單一多工作表檔案及多份單工作表檔案。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；獨立CLI已實作匯入、錯誤Excel、教師差異與教師資料產製，整體驗收進度見[規劃導覽](../../core/design/ulist-cli-migration/index.md)。公函發送地由CLI的QueryService載入清單後比對，Python不連線查詢或補值。
 
 ## 操作
 
@@ -12,7 +12,7 @@ python3 -m unittest discover -s tools/ulist-normalize/tests -v
 python3 tools/ulist-normalize/tests/verify_source_replay.py --manifest /private/input.json --output /private/new-output --report /private/verification.json
 ```
 
-來源manifest含schema_version=`ulist.source-manifest.v1`、year=114、semester=1或2、section=`first`／`second`／`third`、batch_id及sources陣列。每個source明示id、provider（HEDB／TVEDB）、profile（hedb-114-v1／tvedb-114-v1）、path及sha256；TVEDB還需table（標準工作表名稱）。相對路徑以manifest所在目錄解析。來源可只含一個單位，但該單位12張表都須提供，空表也須保留標題。年度不同須另建經驗證的profile，不套用114表頭。
+來源manifest含schema_version=`ulist.source-manifest.v1`、year、semester=1或2、section=`first`／`second`／`third`、batch_id及sources陣列。每個source明示id、provider（HEDB／TVEDB）、profile、path及sha256；單工作表檔案以table指定標準工作表名稱，省略table則讀取profile宣告的全部工作表，與XLS／XLSX格式無關。實際工作表集合須完整吻合宣告，不能多出或缺少工作表。相對路徑以manifest所在目錄解析。來源可只含一個單位，但該單位12張表都須提供，空表也須保留標題。不同來源版本須核對表頭及年度metadata，再建立相符profile。
 
 輸出目錄不可已存在。結構不符不發布標準檔，暫存目錄只供診斷。exit 0表示轉換完成，2表示存在無法表示的資料列，3表示結構／來源錯誤，4表示技術失敗；exit 0不代表資料可成功入庫。
 

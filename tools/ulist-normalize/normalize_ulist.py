@@ -227,7 +227,8 @@ def load_request(path: Path, profiles_root: Path, contract):
             raise NormalizationError('SourceHashMismatch', identifier)
         if source.suffix.lower() != '.' + profile['format']:
             raise NormalizationError('SourceFormatMismatch', identifier)
-        if profile['format'] == 'xlsx':
+        # Workbook format does not determine its sheet count.
+        if 'table' in entry:
             names = [entry.get('table')]
         else:
             names = list(profile['sheets'])
