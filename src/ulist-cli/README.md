@@ -147,6 +147,14 @@ manifest版本為`ulist.book-result.v2`，記錄產出元件、版型、模型�
 
 完整import的validate／commit預設檢查學校、行政單位與學系的全部網址欄位，結果Excel新增UrlChecks，保留每個來源的HTTP狀態、最終URL及檢查時間；未提供不算成功。相同網址本批只檢查一次（重新導向除外），預設8個併發、每網址10秒、最多5次重新導向。失敗列品質問題，首次提交封存結果；重送不重新連線。詳[規則與驗證](../../core/design/ulist-cli-migration/url-accessibility.md)。
 
+先執行validate再提交時，可在原commit命令加上：
+
+```sh
+--reuse-url-results /private/new-validation --url-results-max-age-minutes 60
+```
+
+只接受相同套件、scope、規則及檢查實作的完整validate結果；預設60分鐘，可設1～1440分鐘。期限按每筆原始檢查時間判斷，成功與失敗結果一併重用，不改寫檢查時間。commit仍重新讀取資料庫字典、公函基準並重建候選與品質問題。過期、缺檔、毀損、版本或輸入不符會執行新檢查；JSON的`UrlInspectionReuse`記錄Reused／Fresh及原因，`UrlInspectionSha256`供快照完整性核對。舊報告缺少此hash時重新檢查。此為本機受信任作業結果重用，hash不是數位簽章。validate不接受重用參數；不加參數就重新檢查。
+
 ## 行政錯誤報表
 
 ```sh

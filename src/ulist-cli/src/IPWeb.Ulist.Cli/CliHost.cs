@@ -32,6 +32,7 @@ public static class CliHost
             {
                 output.WriteLine("ulist import --mode <validate|commit> --input <standard.xlsx> --manifest <manifest.json> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --connection-env <name> --result-dir <directory> [--skip-campus-schools TVEDB:5009]");
                 output.WriteLine("commit首次需新結果目錄；同批次重送恢復原報告。取代選定批次須明示--replace-batch <batch-id>，舊資料保留且不自動公開。");
+                output.WriteLine("commit可加--reuse-url-results <validate結果目錄>重用同輸入及規則的網址結果；--url-results-max-age-minutes <1..1440>預設60。失效時重新檢查，資料庫基準仍重查。");
                 output.WriteLine("ulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>] [--skip-campus-schools TVEDB:5009]");
                 output.WriteLine("唯讀比對公函發送地；取最新年度的SECOND，缺少時不退回舊年度，沒有資料庫寫入。");
                 return 0;

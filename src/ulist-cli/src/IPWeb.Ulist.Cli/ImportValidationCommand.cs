@@ -12,7 +12,7 @@ public static class ImportValidationCommand
         var mode = "validate";
         try
         {
-            var allowed = new[] { "--input", "--manifest", "--year", "--semester", "--source", "--section", "--batch", "--mode", "--connection-env", "--result-dir", "--baseline-year", "--baseline-semester", "--skip-campus-schools", "--replace-batch" };
+            var allowed = new[] { "--input", "--manifest", "--year", "--semester", "--source", "--section", "--batch", "--mode", "--connection-env", "--result-dir", "--baseline-year", "--baseline-semester", "--skip-campus-schools", "--replace-batch", "--reuse-url-results", "--url-results-max-age-minutes" };
             var options = new Dictionary<string, string>(StringComparer.Ordinal);
             for (var i = 0; i < args.Length; i += 2)
                 if (i + 1 >= args.Length || !allowed.Contains(args[i]) || !options.TryAdd(args[i], args[i + 1])) throw new ArgumentException("InvalidArguments");
@@ -20,6 +20,11 @@ public static class ImportValidationCommand
                 if (!options.ContainsKey(key)) throw new ArgumentException("MissingImportArgument");
             mode = options["--mode"];
             if (mode is not ("validate" or "commit")) throw new ArgumentException("InvalidImportMode");
+            var reuseRequested = options.ContainsKey("--reuse-url-results");
+            if ((reuseRequested && mode != "commit") || (!reuseRequested && options.ContainsKey("--url-results-max-age-minutes")))
+                throw new ArgumentException("UrlReuseRequiresCommitAndValidationDirectory");
+            var maxAgeMinutes = int.Parse(options.GetValueOrDefault("--url-results-max-age-minutes", "60"), CultureInfo.InvariantCulture);
+            if (maxAgeMinutes is < 1 or > 1440) throw new ArgumentException("InvalidUrlResultsMaxAge");
             if (mode == "validate" && options.ContainsKey("--replace-batch")) throw new ArgumentException("ReplacementRequiresCommit");
             if (options["--source"] is not ("HEDB" or "TVEDB" or "all")) throw new ArgumentException("InvalidSource");
             using var manifest = JsonDocument.Parse(File.ReadAllBytes(options["--manifest"]));
@@ -41,8 +46,10 @@ public static class ImportValidationCommand
             var connection = Environment.GetEnvironmentVariable(options["--connection-env"]);
             if (string.IsNullOrEmpty(connection)) throw new ArgumentException("ConnectionEnvironmentMissing");
             using var http = HttpUrlAccessibilityProbe.CreateClient();
+            var reuseReader = reuseRequested ? new ValidatedUrlInspectionReader(Path.GetFullPath(options["--reuse-url-results"]),
+                TimeSpan.FromMinutes(maxAgeMinutes)) : null;
             var service = new PrepareImportService(new SqlImportReferenceQueryService(connection), new SqlCampusQueryService(connection),
-                new ImportStorageContract(), new HttpUrlAccessibilityProbe(http));
+                new ImportStorageContract(), new HttpUrlAccessibilityProbe(http), reuseReader is null ? null : reuseReader.Read);
             var baseline = new CampusQueryScope(options.ContainsKey("--baseline-year") ? Integer("--baseline-year", "") : null,
                 options.ContainsKey("--baseline-semester") ? Integer("--baseline-semester", "") : null);
             if (mode == "commit")

@@ -49,6 +49,8 @@ public sealed class ImportResultWriter
                 prepared.Campuses.SkippedSchools,
                 UrlInspectionStatus = prepared.UrlInspection is null ? "NotRun" : "Completed",
                 prepared.UrlInspection,
+                UrlInspectionSha256 = prepared.UrlInspection is null ? null : ImportCommitIdentity.Hash(prepared.UrlInspection),
+                prepared.UrlInspectionReuse,
                 OriginalValues = "原始值、清洗步驟及拒絕原文請依來源列識別碼查閱輸入套件provenance.jsonl；本報告不截斷原文。"
             };
             File.WriteAllText(Path.Combine(staging, "import-result.json"), JsonSerializer.Serialize(summary,
@@ -68,7 +70,7 @@ public sealed class ImportResultWriter
         }
         finally { if (Directory.Exists(staging)) Directory.Delete(staging, recursive: true); }
     }
-    private static string AssemblyHash(Type type)
+    internal static string AssemblyHash(Type type)
     {
         using var file = File.OpenRead(type.Assembly.Location);
         return Convert.ToHexStringLower(SHA256.HashData(file));
