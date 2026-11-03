@@ -12,7 +12,7 @@ import tempfile
 import time
 
 import pymssql
-from schema_metadata import collect
+from schema_metadata import collect, QUERIES
 from generate_schema import generate
 
 HERE = Path(__file__).resolve().parent
@@ -86,6 +86,16 @@ def run(output):
                     cursor.execute((HERE/'02-import-ledger.sql').read_text())
                     cursor.execute((HERE/'03-expertise-ledger.sql').read_text())
                     cursor.execute((HERE/'04-material-ledger.sql').read_text())
+                    report_metadata = json.loads((ROOT/'core/design/ulist-cli-migration/evidence/error-export-schema-i39.json').read_text())
+                    report_metadata['tables'] = {k: v for k, v in report_metadata['tables'].items() if k in ('QCT_EXPERTISE_ERROR', 'SYS_B_USER')}
+                    report_ddl = (HERE/'05-error-report-schema.sql').read_text()
+                    assert report_ddl.split('\n', 1)[1] == generate(report_metadata).split('\n', 1)[1], 'ErrorReportDDLNotReproducible'
+                    cursor.execute(report_ddl)
+                with connection.cursor(as_dict=True) as cursor:
+                    for table_name, expected in report_metadata['tables'].items():
+                        for kind, sql in QUERIES.items():
+                            cursor.execute(sql, ('dbo.' + table_name,))
+                            assert cursor.fetchall() == expected[kind], 'ErrorReportCatalogRoundTripMismatch:' + table_name + ':' + kind
             config = private/'connection.txt'
             config.write_text(f'Server=127.0.0.1,{port};Database=UlistSchemaAcceptance;User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True')
             config.chmod(0o600)
@@ -119,7 +129,8 @@ def run(output):
                           synthetic_import_commit_tested=tests.returncode == 0, complete_import_tested=False,
                           ledger_ddl_sha256=hashlib.sha256((HERE/'02-import-ledger.sql').read_bytes()).hexdigest(),
                           expertise_ledger_ddl_sha256=hashlib.sha256((HERE/'03-expertise-ledger.sql').read_bytes()).hexdigest(),
-                          material_ledger_ddl_sha256=hashlib.sha256((HERE/'04-material-ledger.sql').read_bytes()).hexdigest())
+                          material_ledger_ddl_sha256=hashlib.sha256((HERE/'04-material-ledger.sql').read_bytes()).hexdigest(),
+                          error_report_schema_round_trip=True, error_report_extra_tables=2, error_report_extra_columns=33)
             if tests.returncode:
                 raise RuntimeError('ContainerIntegrationTestsFailed')
         finally:

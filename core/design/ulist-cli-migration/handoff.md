@@ -2,6 +2,8 @@
 
 ## 當前邊界
 
+I41（2026-11-03）：使用者核定兩來源都輸出分校／彙總／內部報表；獨立`export-errors`已接通一次唯讀批次查詢、16種舊欄位報表及補充來源／拒絕原值／封存網址報表。463一般／100新容器測試通過，真正CLI以唯讀帳號匯出，資料庫hash及HTTP請求數不變。詳[命令與驗收](error-export.md)、[證據](evidence/implementation-error-export-i41.json)。最新13檔149校全量回放尚未重跑。
+
 I40（2026-11-03）：[報表欄位契約與Excel輸出器](error-export.md)完成；16種／214欄由test-only原模型逐欄比對，459一般測試（新增24項）、Release build／publish通過。query、批次隔離、補充拒絕報表、分檔與export-errors入口尚未實作；本批未跑DB／容器驗收，技專分校範圍仍待使用者答覆。見[I40證據](evidence/implementation-error-workbook-i40.json)。
 
 I39（2026-11-03）：已完成[行政錯誤輸出盤點與設計](error-export.md)，追到16種報表、214個欄位位置及原SQL；正式庫僅唯讀取得缺少5表共64欄metadata。舊版分校／彙總只處理高教，技專範圍已詢問；新版query、拒絕來源補充與真正CLI驗收仍待完成。

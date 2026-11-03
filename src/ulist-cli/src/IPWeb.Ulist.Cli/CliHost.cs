@@ -4,12 +4,12 @@ namespace IPWeb.Ulist.Cli;
 
 public static class CliHost
 {
-    private static readonly string[] Commands = ["import", "expertise-diff", "create-material-view", "creat-book"];
+    private static readonly string[] Commands = ["import", "expertise-diff", "create-material-view", "creat-book", "export-errors"];
     public static int Run(string[] args, TextWriter output, TextWriter error)
     {
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
-            output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book> [options]");
+            output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book|export-errors> [options]");
             output.WriteLine("一覽表獨立CLI。書冊產出DOCX，保留版型指定字型；資料庫驗收限隔離容器。");
             return 0;
         }
@@ -40,6 +40,12 @@ public static class CliHost
                 output.WriteLine("三路教師資料產製；保留未投影原因與歷史列。--replace-operation明示替換選定投影；--operation只恢復原報告。");
                 return 0;
             }
+            if (args[0] == "export-errors")
+            {
+                output.WriteLine("ulist export-errors --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --input <standard.xlsx> --manifest <manifest.json> --connection-env <name> --output-dir <new-directory> [--snapshot <sha256>]");
+                output.WriteLine("唯讀批次查詢；兩來源各產生分校、彙總、內部及補充報表。網址沿用匯入快照，不寄信、不寫QC；成功匯出回exit 0。");
+                return 0;
+            }
             if (args[0] == "creat-book")
             {
                 output.WriteLine("ulist creat-book --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --output-dir <new-directory> [--layout <json>] [--universities-per-file <10>] [--snapshot <sha256>]");
@@ -54,6 +60,7 @@ public static class CliHost
         if (args[0] == "expertise-diff") return ExpertiseCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "create-material-view") return MaterialCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "creat-book") return BookCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
+        if (args[0] == "export-errors") return ErrorReportCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         throw new InvalidOperationException("KnownCommandDispatchMissing");
     }
 }

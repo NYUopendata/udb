@@ -53,7 +53,14 @@ public static class ErrorReportCatalog
             "校庫學校唯一識別碼", "學校代碼", "學校名稱", "校庫單位唯一識別碼", "單位名稱", "單位網址", "可存取", "錯誤原因", "來源資料表"),
     });
 
-    public static ErrorReportDefinition Get(string id) => All.SingleOrDefault(d => d.Id == id)
+    public static IReadOnlyList<ErrorReportDefinition> Supplemental { get; } = Array.AsReadOnly(new ErrorReportDefinition[]
+    {
+        new("SourceIssues", "來源問題", "來源列識別碼", "來源單位", "來源檔識別", "來源工作表", "來源列", "標準工作表", "標準列", "處置", "校庫學校唯一識別碼", "學校名稱", "規則", "欄位", "說明", "原值狀態", "欄位原值", "舊版資料表", "錯誤種類"),
+        new("RejectedValues", "拒絕列原值", "來源列識別碼", "來源單位", "來源檔識別", "來源工作表", "來源列", "標準工作表", "標準列", "處置", "校庫學校唯一識別碼", "學校名稱", "原值狀態", "欄位", "原值"),
+        new("ArchivedUrlChecks", "網址檢查紀錄", "來源列識別碼", "來源單位", "來源檔識別", "來源工作表", "來源列", "標準工作表", "標準列", "處置", "校庫學校唯一識別碼", "學校名稱", "欄位", "原始網址", "檢查網址", "結果", "HTTP狀態碼", "最終網址", "錯誤類型", "檢查時間UTC")
+    });
+
+    public static ErrorReportDefinition Get(string id) => All.Concat(Supplemental).SingleOrDefault(d => d.Id == id)
         ?? throw new ArgumentException("UnknownErrorReport");
 }
 

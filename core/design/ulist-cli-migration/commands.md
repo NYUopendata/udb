@@ -1,10 +1,10 @@
-# 四個命令的行為契約
+# 一覽表命令的行為契約
 
-本頁是四命令完整契約；I9已實作import validate／commit、expertise-diff report／commit及create-material-view preview／commit、結果Excel、重送與恢復；creat-book入口與查詢／內容已接通，完整DOCX與渲染尚待驗收。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
+本頁包含原四命令及I41新增export-errors契約；I9已實作import validate／commit、expertise-diff report／commit及create-material-view preview／commit、結果Excel、重送與恢復；creat-book入口與查詢／內容已接通，完整DOCX與渲染尚待驗收。規則依 [程式碼優先與使用者決定](code-priority-decisions.md)，Excel／Word僅參考。
 
 ## 共通
 
-獨立可執行檔`ulist`；四命令明示`--year`、`--source`、`--section first|second|third`。section對應IMPORT_TYPE；`--batch`識別同section內的修訂批次，不能把section與BatchId混用。scope／manifest／Excel「匯入版本」不一致就回結構錯誤，不從檔名或目前時間猜值。
+獨立可執行檔`ulist`；命令明示`--year`、`--source`、`--section first|second|third`。section對應IMPORT_TYPE；`--batch`識別同section內的修訂批次，不能把section與BatchId混用。scope／manifest／Excel「匯入版本」不一致就回結構錯誤，不從檔名或目前時間猜值。
 
 直接選指定section的資料，不另要求使用者選「校稿／正式」模式或取得ACTIVE發布資格才能產查詢／書冊。只有比較baseline依需求必須是上一期已公開資料。寫入仍不自動發布。
 
@@ -31,7 +31,7 @@ ulist import --input standard.xlsx --manifest manifest.json
 - 接受兩來源合併workbook時`--source all`，仍依各列來源隔離身份；section必須與manifest一致。
 - 結構錯誤全批拒絕；身份／父關聯無效拒絕該列與無法掛接子列；一般品質issue保留候選資料及結果。SQL所有本批表同一交易。
 - 每個教師／主管來源列建立獨立內部記錄；相同姓名、外部ID或內容不合併、不去重。SourceRowId只是來源追蹤與重送保護，不是跨期人員ID。
-- `validate`已實作，只讀參照不取號；`commit`寫候選、WRONG／issue及receipt。保持ACTIVE=N，不呼叫其他三命令。
+- `validate`已實作，只讀參照不取號；`commit`寫候選、WRONG／issue及receipt。保持ACTIVE=N，不呼叫其他命令。
 - `import-result.xlsx`含Summary、Accepted、Excluded、Rejected、Issues、UrlChecks；Excluded僅用於程式碼或使用者明定的排除，不因Excel說明自行排除。完整Issues保留，另記舊錯誤輸出是否呈現及理由，不刪除不分系原有issue。
 - 相同batch重跑回receipt、不重插；不同內容為新BatchId。同來源／年度／學期／section修訂須明示`--replace-batch <old-id>`，原子更新選定批次對應，保留舊資料及人工紀錄。first、second、third可並存，不互相替換。
 - 替換只是本CLI批次選擇及候選版本替換，不包含網站發布或人工檢核狀態轉移。未明示替換時回Conflict。
@@ -94,6 +94,19 @@ BookModel明示學校、校區、沿革、簡史、行政／院系主管與學�
 
 固定OpenXML版本與版型資產，先完整產製暫存目錄再發布輸出目錄；任何產檔失敗不得回Created。Created只表示整套檔案已發布，manifest明示FontRenderingVerified=false。整體驗收仍需內容、OOXML及實際字型／頁面檢查，缺字或截頁不得通過最終驗收，不能只比較DOCX二進位hash。
 
+## export-errors
+
+```text
+ulist export-errors --year 114 --semester 1 --section third --source all --batch <id>
+  --input standard.xlsx --manifest manifest.json
+  --connection-env ULIST_TEST_CONNECTION --output-dir <new-error-directory>
+  [--snapshot <SnapshotHash>]
+```
+
+唯讀指定匯入批次，一次批次查詢；兩來源各產分校／彙總／內部報表。保留舊16種欄位，另加來源問題、拒絕原值及封存網址補充報表。不更動QC、不寄信、不重測網址。來源與套件不符、無網址封存或批次被替換時拒絕，不退回其他批次。
+
+成功匯出回exit0／Committed=false（即使報表有待修正資料）；參數／套件契約問題回3、技術失敗回4、快照／selection衝突回6。全部檔案完成後才發布新目錄，既有目錄不覆寫；檔案清單及hash寫error-export.json。詳細[格式及驗收](error-export.md)。
+
 ## 命令範圍
 
-CLI涵蓋匯入、資料整理、比較選差異寫入及書冊產製；不處理人工審核、發布、通知或QC生命週期。命令可獨立呼叫，批次腳本依明示scope與receipt串接，不忽略失敗。
+CLI涵蓋匯入、資料整理、比較選差異寫入、書冊產製及行政錯誤報表；不處理人工審核、發布、通知或QC生命週期。命令可獨立呼叫，批次腳本依明示scope與receipt串接，不忽略失敗。

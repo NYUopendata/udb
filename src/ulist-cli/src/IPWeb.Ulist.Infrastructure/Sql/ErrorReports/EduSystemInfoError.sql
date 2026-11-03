@@ -1,0 +1,39 @@
+-- Legacy GetEduSystemInfoError; scope limited by row map, never by import timestamp.
+SELECT DISTINCT U.UNIVERSITY_KEY AS __SchoolKey,U.__PROVIDER AS __Provider,
+u.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼
+,U.UNIVERSITY_ID AS 學校代碼
+,U.UNIVERSITY_NAME AS 學校名稱
+,c.CUSTOMIEZ_COLLEGE_ID as 校庫學院唯一識別碼
+,c.COLLEGE_NAME as 學院名稱
+,d.CUSTOMIEZ_DEPARTMENT_ID as 校庫學系唯一識別碼
+,d.ISCED_ID as 學系代碼
+,d.department_name as 學系名稱
+,DEP_CLASS_NAME AS 班別名稱
+,DEP_DET_NAME AS 學制名稱
+,ssd.DATA_ID
+,REQUIRED_CREDIT AS 畢業學分
+,REQUIRED_YEAR AS 一般修業年限
+,MAX_REQUIRED_YEAR AS 最高修業年限
+,sd.STATUS as 學制狀態
+,sd.COMMENT as 補充說明
+,'畢業學分或修業年限為0,且無補充說明' as 錯誤原因
+
+,IE.TRX_DATE
+FROM SBR_IMPORT_ERROR IE
+JOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY
+JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key
+JOIN SYS_B_DEP_DET sd ON IE.DATA_KEY = sd.DEP_DET_KEY
+join SYS_SYSTEM_DET ssd on sd.DEP_DET_ID=ssd.SYSTEM_DET_KEY
+JOIN SYS_B_DEPARTMENT d ON d.DEPARTMENT_KEY = sd.DEPARTMENT_KEY
+join SYS_B_COLLEGE_GROUP cg on d.DEPARTMENT_KEY=cg.DEPARTMENT_KEY
+join SYS_B_COLLEGE c on cg.COLLEGE_KEY=c.COLLEGE_KEY
+WHERE TABLE_NAME = 'SYS_B_DEP_DET'
+AND U.IMPORT_TYPE = @section
+AND RM.YEAR = @year
+AND sd.STATUS = 'Y'
+
+
+and sd.Additional not like '%不分系%'
+and d.DEPARTMENT_NAME not like '%不分系%'
+and sd.COMMENT not like '%不分系%'
+ORDER BY U.UNIVERSITY_ID,d.CUSTOMIEZ_DEPARTMENT_ID;

@@ -14,7 +14,7 @@ public sealed class ErrorReportWorkbookWriter
     {
         if (sheets.Select(s => s.Definition.Id).Distinct(StringComparer.Ordinal).Count() != sheets.Count)
             throw new ArgumentException("DuplicateErrorReportSheet");
-        var selected = ErrorReportCatalog.All
+        var selected = ErrorReportCatalog.All.Concat(ErrorReportCatalog.Supplemental)
             .Select(d => sheets.SingleOrDefault(s => s.Definition.Id == d.Id))
             .Where(s => s is { Rows.Count: > 0 }).Cast<ErrorReportSheet>().ToArray();
         foreach (var sheet in selected)

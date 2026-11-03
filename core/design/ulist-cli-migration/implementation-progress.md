@@ -397,3 +397,18 @@ ErrorReportCatalog保留舊版16種名稱與欄序；ErrorReportSheet複製來�
 測試直接編譯既有16種model與GetAtomicValues，再逐格讀回OpenXML；不宣稱已測SQL條件或分檔。本輪先修正跨平台UnixCreateMode靜態檢查及測試nullability編譯錯誤，再完成459測試零失敗／零跳過與零警告建置。沒有變更既有四命令入口、SQL或容器初始化。
 
 下一輪：先取得技專分校／彙總範圍決定，擴充兩張人工檢核表的容器DDL與schema回讀，實作一次批次唯讀QueryService與同批來源套件核對，再接補充報表、分檔與真正CLI。需新增ER02–ER09容器／命令驗收，不能以本批writer測試宣稱命令完成。
+
+
+## I41：獨立export-errors命令與容器驗收
+
+I41（2026-11-03）：使用者核定兩來源都輸出分校／彙總／內部報表；獨立`export-errors`已接通一次唯讀批次查詢、16種舊欄位報表及補充來源／拒絕原值／封存網址報表。463一般／100新容器測試通過，真正CLI以唯讀帳號匯出，資料庫hash及HTTP請求數不變。詳[命令與驗收](error-export.md)、[證據](evidence/implementation-error-export-i41.json)。最新13檔149校全量回放尚未重跑。
+
+SqlErrorReportQueryService以同一唯讀交易／一次參數化SELECT批次取得13類舊查詢投影、ledger與封存。正常、WRONG、SBR及內層原因串接均限row map批次；取消舊日期截點，保留個別字典join、NULL語意、額外排除及SQL多重列。人工專長結果讀QCT/USER且不修改QC，既有WRONG教師QC仍可納入，不恢復deferred全WRONG送檢規則。
+
+ErrorReportPlanner讀同批標準套件還原拒絕列，source座標逐項比對；原值意指清洗後標準格文字，不聲稱還原清洗前整張原Excel。來源未產標準列明示Unavailable，沒有猜值。網址驗證archive hash及完整欄位集合，沿用原始檢查結果，缺快照明確拒絕。補充檔獨立於舊16表，保留全部issue／URL，原始來源仍以provenance追溯。
+
+所有來源各有分校、彙總、內部及補充檔；同名／同外部ID跨來源不混用。空表省略，整批暫存後才發布；既有目錄拒絕覆蓋。export成功回exit0／Committed=false，不因報表包含錯誤而回匯入的exit2。
+
+容器新增QCT_EXPERTISE_ERROR與SYS_B_USER兩表33欄，DDL依I39正式庫唯讀metadata產生並回讀相等。首次runner因worktree缺integration assets停止並清除容器；locked restore後以全新容器重跑100測試零失敗／零跳過並確認移除。一般463測試及Release build／publish通過；本批未再存取正式庫。
+
+剩餘完整驗收：ER03全部特殊條件正反例、ER04完整跨期多批矩陣、最新13來源149校全量輸出及歷史行政Excel逐格基準尚未完成；不可將本批合成驗收擴張為完整歷史格式等價。本批功能與合成驗收可交接使用，三組擱置規則維持原狀。

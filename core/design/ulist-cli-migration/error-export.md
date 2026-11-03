@@ -1,6 +1,6 @@
 # 行政檢核錯誤 Excel：舊版盤點與獨立命令設計
 
-I39，2026-11-03。來源基準 `339e40a03`。這份盤點追蹤實際輸出分支，不將宣告的清單當成每份檔案的內容。完整 214 個欄位位置、欄名、GetAtomicValues 屬性、賦值運算式、來源標籤、原 SQL、排序及來源 SHA-256 收於[可重現盤點](evidence/error-export-inventory-i39.json)。這是原碼事實，尚不是新版命令或輸出等價驗收。
+I39，2026-11-03。來源基準 `339e40a03`。這份盤點追蹤實際輸出分支，不將宣告的清單當成每份檔案的內容。完整 214 個欄位位置、欄名、GetAtomicValues 屬性、賦值運算式、來源標籤、原 SQL、排序及來源 SHA-256 收於[可重現盤點](evidence/error-export-inventory-i39.json)。I39原碼事實保留；I41命令已實作並完成合成容器驗收，最新進度與未驗範圍見末段。
 
 ## Outcome
 
@@ -61,7 +61,7 @@ I39，2026-11-03。來源基準 `339e40a03`。這份盤點追蹤實際輸出分�
 
 ## 命令與架構設計
 
-預期參數為 `export-errors --year … --semester … --section third --source HEDB|TVEDB|all --batch … --input standard.xlsx --manifest manifest.json --connection-env … --output-dir …`。命令尚未接線；來源範圍問題已詢問使用者：技專是否也新增分校與彙總。
+預期參數為 `export-errors --year … --semester … --section third --source HEDB|TVEDB|all --batch … --input standard.xlsx --manifest manifest.json --connection-env … --output-dir …`。I41命令已接線；使用者核定高教、技專都產生分校／彙總／內部報表。
 
 1. 使用現有ImportScope與套件reader，驗證範圍、hash、batch fingerprint；錯套件不產出報表。
 2. `IErrorReportQueryService`在一次連線、一個唯讀交易、一個批次命令取得批次／selection、row map、業務表、issues與人工檢核結果。不得每校／每列查詢。資料依provider+內部key識別，不能用校名或外部教師ID當唯一鍵。
@@ -98,4 +98,19 @@ I39，2026-11-03。來源基準 `339e40a03`。這份盤點追蹤實際輸出分�
 
 已完成[ErrorReportCatalog](../../../src/ulist-cli/src/IPWeb.Ulist.Application/ErrorReportCatalog.cs)與[ErrorReportWorkbookWriter](../../../src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ErrorReportWorkbookWriter.cs)。[24項新測試](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ErrorReportWorkbookTests.cs)以原model逐欄驗證16種214欄，並檢查空值、原文字串、多重列、空表、失敗不發布及不覆蓋。一般測試總數459通過；Release build／publish通過。ER01已完成，ER02／ER05／ER08只有writer部分證據；其他仍待query與CLI驗收。
 
-分校範圍問題仍待答覆；兩張人工檢核表schema已查明，但尚未加入容器初始化。`export-errors`目前仍無可執行入口。此邊界不存取資料庫、不改匯入規則。
+分校範圍問題仍待答覆；兩張人工檢核表schema已查明，但尚未加入容器初始化。`export-errors`當時仍無可執行入口（I41已完成）。此邊界不存取資料庫、不改匯入規則。
+
+
+## Current progress（I41）
+
+使用者已核定兩個來源都輸出。新增`export-errors`產品命令，操作範例見[CLI說明](../../../src/ulist-cli/README.md)。目前schema為原26表加QCT_EXPERTISE_ERROR／SYS_B_USER共28個legacy表、448欄；ledger另計。schema只由容器初始化安裝，產品不執行DDL。
+
+輸出組織：`hedb/{schoolType}/{code}-{name}.xlsx`、`tvedb/{schoolType}/{code}-{name}.xlsx`、`hedb_total.xlsx`／`tvedb_total.xlsx`、`internal/{source}.xlsx`、`supplemental/{source}.xlsx`，以及`error-export.json`清單。檔名不安全字元替換、同路徑碰撞追加內部school key，仍撞名即拒絕。無資料的表／Excel省略，整批成功才發布新目錄。
+
+補充檔含「來源問題」「拒絕列原值」「網址檢查紀錄」，有單列標題；來源列識別碼、檔／sheet／row、學校識別及處置均保留。原值為**清洗後標準套件的格值**，清洗前原文仍循provenance追查；無標準列則Unavailable，不造空值假裝還原。HTML及公式字樣保持文字。所有URL紀錄包括成功／未提供／失敗；舊三張無效網址工作表只取失敗，沒有業務學校可掛接的拒絕來源仍留補充檔。
+
+已完成ER01與ER06的合成案例；ER02驗證日期造成的相同輸出多重列；ER03驗證人工專長A／非A、缺人員、不依ACTIVE排除、學系無網址篩選；ER04驗證scope／provider／selection拒絕與未映射錯誤不得混進串接；ER05驗證兩來源分檔與空表；ER07真實CLI證明零新增HTTP；ER08真實SELECT-only帳號與全部dbo表hash不變，單元驗證整批IO失敗不發布；ER09以Python合成套件走真正import→export-errors逐格讀回。
+
+[實測證據](evidence/implementation-error-export-i41.json)：463一般、100容器測試通過，Release build／publish零警告錯誤。全部13個SQL投影已在容器執行。仍未窮盡ER03每項篩選與NULL正反例、ER04所有跨期多批組合，未跑最新13來源149校全量，沒有實跑舊Windows Form或取得歷史行政報表逐格基準；因此不宣稱完整歷史產檔等價。
+
+`--snapshot`可鎖住查詢內容hash，人工QC變更會使內容快照改變。缺封存UrlInspection、來源套件不符、來源座標不符或選定批次已替換時拒絕，不退回無batch的舊網址表。成功匯出回exit0／Committed=false；3為參數／套件／來源契約問題，4為技術失敗，6為選定批次／快照衝突。尚有資料錯誤不表示匯出失敗，以清單的Issues、RejectedSources、FailedUrls查閱。

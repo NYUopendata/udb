@@ -1,0 +1,33 @@
+-- Legacy GetCanNotImportTeacher; scope limited by row map, never by import timestamp.
+SELECT DISTINCT U.UNIVERSITY_KEY AS __SchoolKey,U.__PROVIDER AS __Provider,
+
+U.CUSTOMIEZ_UNIVERSITY_ID as 校庫學校唯一識別碼
+,U.UNIVERSITY_ID AS 學校統計處代碼
+,U.UNIVERSITY_NAME AS 學校名稱
+,TW.CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼
+,case when TW.CUSTOMIEZ_COLLEGE_NAME='' then tw.ORGAN else TW.CUSTOMIEZ_COLLEGE_NAME end AS 學院名稱
+,TW.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼
+,case when TW.CUSTOMIEZ_DEPARTMENT_ID !='' then TW.ORGAN else TW.CUSTOMIEZ_DEPARTMENT_NAME end AS 學系名稱
+,TW.CUSTOMIEZ_TEACHER_ID AS 校庫教師唯一識別碼
+,TEACHER_NAME AS 教師名稱
+,case when tw.GENDER='male' then '男' else
+	case when tw.GENDER='female' then '女'  else '-'
+	end
+end as 性別
+,RANK AS 聘書職級
+,tw.TRANSFER as 借調
+,EDUCATION_RANK AS 最高學歷
+,EXPERTISE AS 學術專長及研究
+,'學系資料無此學院/學系'  AS 錯誤原因
+,tw.trx_date
+FROM
+SYS_B_TEACHER_WRONG TW
+JOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID AND TW.__PROVIDER=U.__PROVIDER
+join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
+WHERE  TEACHER_TYPE = 'Teacher'
+
+AND DATA_SOURCE = CASE WHEN U.__PROVIDER='TVEDB' THEN 'tvedb' ELSE 'hedb' END
+AND p.YEAR = @year
+AND U.IMPORT_TYPE = @section
+
+ORDER BY U.UNIVERSITY_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,RANK;

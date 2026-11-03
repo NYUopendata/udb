@@ -1,0 +1,76 @@
+{
+  "boundary": "I41",
+  "date": "2026-11-03",
+  "baseline_commit": "41a3cdd88",
+  "command": "export-errors",
+  "status": "implemented_and_synthetic_acceptance_passed",
+  "decision": "HEDB and TVEDB both produce school, total and internal workbooks",
+  "unit_tests": {
+    "passed": 463,
+    "failed": 0,
+    "skipped": 0,
+    "new_in_boundary": 4
+  },
+  "integration_tests": {
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0,
+    "new_in_boundary": 4
+  },
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "publish": "passed"
+  },
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "da1122b3206b86ee067c1b4029c22a9cd41360b35d121e44a2d26c9fc95cd783",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "error_report_schema_round_trip": true,
+    "error_report_extra_tables": 2,
+    "error_report_extra_columns": 33,
+    "container_removed_verified": true
+  },
+  "private_logs": [
+    "/tmp/ulist-i41-verify.log",
+    "/tmp/ulist-i41-container-v2.log"
+  ],
+  "evidence": [
+    "Both-provider same-school-ID file separation in pure planner tests",
+    "All 13 legacy-derived SELECT projections execute in container",
+    "Scoped XML error aggregation excludes unmapped manual records",
+    "DISTINCT hidden dates retain two identical output rows",
+    "Manual expertise A exclusion and user INNER JOIN; ACTIVE=N retained",
+    "Wrong year/provider, stale selection and corrupt archive rejected",
+    "Real published CLI imports Python-generated HTML fixture then exports with SELECT-only SQL login",
+    "4 rejected teachers retain original standardized cell text; 5 HTML issues remain",
+    "All dbo table hashes unchanged by export",
+    "HTTP request count unchanged by export",
+    "Two additional schema tables round-trip exactly",
+    "Multi-file generation failure leaves no published directory"
+  ],
+  "limitations": [
+    "Latest full 13-file / 149-school source replay not rerun",
+    "Not all legacy filter NULL/dictionary/multiplicity combinations have dedicated positive and negative fixtures",
+    "Real Windows Form binary and historical administrative workbooks not replayed"
+  ],
+  "formal_database_access_in_boundary": false,
+  "formal_database_written": false,
+  "deferred_rules_resumed": false
+}

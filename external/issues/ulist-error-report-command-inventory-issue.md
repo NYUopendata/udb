@@ -4,11 +4,11 @@
 
 - item_type: `issue`
 - issue_id: `ULIST-REPORT-01`
-- status: `implementing`（I39盤點與I40欄位／writer完成；query及CLI驗收未完成）
+- status: `implemented_pending_full_replay`（I41命令與合成容器驗收完成；完整來源／歷史產檔驗收未完成）
 - decision_date: `2026-11-03`
 - source: 使用者確認討論獨立命令後指示「先記錄下來，要先盤點 atomic coding commit」
 - baseline_commit: `dd8ca2ff6`
-- proposed_command: `export-errors`（暫定名稱，尚未實作）
+- proposed_command: `export-errors`（I41已實作）
 
 ## 需求與已確認差異
 
@@ -52,3 +52,7 @@ I39已完成逐項盤點：[報表設計與驗收](../../core/design/ulist-cli-m
 ## I40進度
 
 16種／214欄契約與Excel writer完成，24項新增測試、總459項一般測試通過。詳[實作證據](../../core/design/ulist-cli-migration/evidence/implementation-error-workbook-i40.json)。尚未接query、補充拒絕來源、分檔及CLI；技專分校／彙總範圍仍待答覆。
+
+## I41進度與決定
+
+使用者核定兩來源都產生分校／彙總／內部報表。export-errors已實作，另有來源拒絕及封存網址補充報表；463一般／100容器測試通過。詳[命令設計與剩餘驗收](../../core/design/ulist-cli-migration/error-export.md)。保留此issue追蹤最新全量回放、全部舊篩選邊界及歷史Excel基準，不能以合成案例宣稱全部等價。

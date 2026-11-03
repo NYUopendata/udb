@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book已接通查詢、內容與DOCX adapter；完整書冊逐頁版面仍待驗收。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book已接通查詢、內容與DOCX adapter；完整書冊逐頁版面仍待驗收。`export-errors`已支援兩來源分校／彙總／內部及拒絕來源補充報表。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -134,3 +134,20 @@ manifest版本為`ulist.book-result.v2`，記錄產出元件、版型、模型�
 ## 全部網址可達性
 
 完整import的validate／commit預設檢查學校、行政單位與學系的全部網址欄位，結果Excel新增UrlChecks，保留每個來源的HTTP狀態、最終URL及檢查時間；未提供不算成功。相同網址本批只檢查一次（重新導向除外），預設8個併發、每網址10秒、最多5次重新導向。失敗列品質問題，首次提交封存結果；重送不重新連線。詳[規則與驗證](../../core/design/ulist-cli-migration/url-accessibility.md)。
+
+## 行政錯誤報表
+
+```sh
+src/ulist-cli/artifacts/publish/ulist export-errors \
+  --year 114 --semester 1 --section third --source all --batch <import-batch-id> \
+  --input /private/standard.xlsx --manifest /private/manifest.json \
+  --connection-env ULIST_TEST_CONNECTION --output-dir /private/new-error-reports
+```
+
+獨立唯讀命令，一次批次查詢指定且仍被選定的匯入批次。HEDB、TVEDB各產生分校、彙總與內部報表，沿用舊16種／214欄格式；無資料的表與檔案省略。另有`supplemental/{source}.xlsx`提供來源問題、拒絕列標準原值及全部封存網址結果。人工專長錯誤讀取既有檢核結果，不寫QC、不寄信。
+
+必須提供同批標準套件，以便輸出未進業務表的拒絕原值；來源未產出標準列時明示Unavailable及原檔座標。網址使用匯入收據封存結果，沒有重測；舊批次缺少UrlInspection時回ImportUrlInspectionMissing，不假裝沒有網址錯誤。
+
+整批完成才發布目錄，拒絕覆蓋。`error-export.json`記錄範圍、快照、檔案hash與工作表列數；成功匯出回exit0／Committed=false，報表中有錯誤不表示匯出失敗。`--snapshot <SnapshotHash>`可鎖定查詢結果；被取代批次或快照不同回exit6，參數／套件問題回3，技術問題回4。
+
+I41：463一般測試、100新容器測試通過，包含真正import→唯讀export-errors、4筆HTML拒絕原值、全DB資料hash與HTTP請求數不變。尚未重跑最新13檔149校完整來源及歷史行政Excel逐格基準。詳細[盤點、格式與驗收範圍](../../core/design/ulist-cli-migration/error-export.md)。

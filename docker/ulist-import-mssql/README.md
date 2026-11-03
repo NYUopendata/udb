@@ -187,3 +187,11 @@ I22另在相同真正CLI測試類加入跨年度／來源／學期／section／�
 目前[BookCliDependencyDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs)使用fresh publish CLI及容器合成書冊資料，測兩種必要選校字典缺失、缺表、缺欄位、無效版型及已移除的license-env參數。資料／ledger／配號全表hash不變，沒有DOCX或成品／暫存目錄；I25的77項整合測試通過。
 
 I23曾使用DejaVu Sans及免費key通過舊adapter的前置檢查；[歷史證據](../../core/design/ulist-cli-migration/evidence/implementation-qa-book-dependencies.json)保留當時邊界。I25移除這兩項執行相依，改驗目前CLI的實際契約；沒有將替代字型當作正式版面驗收。
+
+## 行政錯誤報表（I41）
+
+`test-full-schema.py`另初始化`05-error-report-schema.sql`的QCT_EXPERTISE_ERROR／SYS_B_USER兩表，共33欄。DDL由[I39正式庫唯讀metadata](../../core/design/ulist-cli-migration/evidence/error-export-schema-i39.json)產生，runner核對DDL重現性與container catalog逐項相等。原26表415欄契約保持；只在測試容器增加這兩表，產品命令沒有DDL。
+
+[ErrorReportDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ErrorReportDatabaseTests.cs)執行全部13個舊查詢投影，核對SBR原因聚合的批次範圍、多重列、人工專長篩選、錯scope／來源、過期selection與封存hash損毀。[ErrorReportCliDatabaseTests](../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ErrorReportCliDatabaseTests.cs)由fresh publish真正執行import與export-errors，以只讀SQL登入匯出；確認4筆HTML拒絕原值、5個HTML問題，所有dbo表hash及HTTP請求數不變。合成驗收不等同最新全量來源回放。
+
+新worktree先執行`dotnet restore src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj --locked-mode`，再從repository根目錄執行runner。整合測試刻意不列入無DB的solution驗證；使用獨立loopback容器並於結束後刪除。

@@ -27,11 +27,13 @@ I39（2026-11-03）：已完成[行政錯誤輸出盤點與設計](error-export.
 
 I40（2026-11-03）：[報表欄位契約與Excel輸出器](error-export.md)完成；16種／214欄由test-only原模型逐欄比對，459一般測試（新增24項）、Release build／publish通過。query、批次隔離、補充拒絕報表、分檔與export-errors入口尚未實作；本批未跑DB／容器驗收，技專分校範圍仍待使用者答覆。見[I40證據](evidence/implementation-error-workbook-i40.json)。
 
+I41（2026-11-03）：使用者核定兩來源都輸出分校／彙總／內部報表；獨立`export-errors`已接通一次唯讀批次查詢、16種舊欄位報表及補充來源／拒絕原值／封存網址報表。463一般／100新容器測試通過，真正CLI以唯讀帳號匯出，資料庫hash及HTTP請求數不變。詳[命令與驗收](error-export.md)、[證據](evidence/implementation-error-export-i41.json)。最新13檔149校全量回放尚未重跑。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
 - CLI 與目前資訊公開 `src/cli/` 分開 solution、建置、測試與發佈。
-- 四個命令：`import`、`expertise-diff`、`create-material-view`、`creat-book`。保留使用者指定的 `creat-book` 拼字。
+- 原四個命令：`import`、`expertise-diff`、`create-material-view`、`creat-book`；I41新增獨立`export-errors`。保留使用者指定的 `creat-book` 拼字。
 - 固定欄位規格使用共用、不可變的class primitive參考型別；各角色業務規則分開。
 - 重要業務判斷具名且可獨立測試，例如 `DepartmentManagerCanNotBeEmpty.Apply`。
 - 從 `plan-work` 原始資料走完整驗收；以受控 CREATE TABLE／參照資料建立可拋棄 Docker SQL Server。
