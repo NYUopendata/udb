@@ -8,14 +8,14 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Domain.Teacher.OpenData
 {
-    public class SirdEmplotmentCounselor_New : RepositoryBase<OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW>, ISirdEmplotmentCounselor_New
+    public class SirdProfessionalCounselor : RepositoryBase<OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW>, ISirdProfessionalCounselor
     {
-        public SirdEmplotmentCounselor_New()
+        public SirdProfessionalCounselor()
             : this(new HeipContextFactory())
         {
         }
 
-        public SirdEmplotmentCounselor_New(IDbContextFactory repositoryContext)
+        public SirdProfessionalCounselor(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {
         }

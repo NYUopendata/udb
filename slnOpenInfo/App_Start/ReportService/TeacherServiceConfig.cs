@@ -126,12 +126,12 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdEmplotmentCounselorViewModel>), typeof(ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdEmplotmentCounselorViewModel>), typeof(SirdEmplotmentCounselorService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdEmplotmentCounselor_NewViewModel>, ReadOnlyReportModel<SirdEmplotmentCounselor_NewViewModel>>(TypeLifetime.Transient);
-            container.RegisterType<ISirdEmplotmentCounselor_New, SirdEmplotmentCounselor_New>();
-            container.RegisterType<ISirdEmplotmentCounselor_NewService, SirdEmplotmentCounselor_NewService>();
-            container.RegisterType<SirdEmplotmentCounselor_NewDefinitionCollection>();
-            container.RegisterType(typeof(IReadOnlyAppService<SirdEmplotmentCounselor_NewViewModel>), typeof(ReadOnlyAppReportService<SirdEmplotmentCounselor_NewViewModel>));
-            container.RegisterType(typeof(IReadOnlyReportService<SirdEmplotmentCounselor_NewViewModel>), typeof(SirdEmplotmentCounselor_NewService));
+            container.RegisterType<IReadOnlyReportModel<SirdProfessionalCounselorViewModel>, ReadOnlyReportModel<SirdProfessionalCounselorViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdProfessionalCounselor, SirdProfessionalCounselor>();
+            container.RegisterType<ISirdProfessionalCounselorService, SirdProfessionalCounselorService>();
+            container.RegisterType<SirdProfessionalCounselorDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdProfessionalCounselorViewModel>), typeof(ReadOnlyAppReportService<SirdProfessionalCounselorViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdProfessionalCounselorViewModel>), typeof(SirdProfessionalCounselorService));
 
             container.RegisterType<IReadOnlyReportModel<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>, ReadOnlyReportModel<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IMoePrivateUniversityInsideRegularTeacherPayAndRate, MoePrivateUniversityInsideRegularTeacherPayAndRate>();

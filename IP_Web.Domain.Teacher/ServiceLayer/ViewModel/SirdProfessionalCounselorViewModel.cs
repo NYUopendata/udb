@@ -3,7 +3,7 @@ using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 {
-    public class SirdEmplotmentCounselor_NewViewModel : IHasUniversityId
+    public class SirdProfessionalCounselorViewModel : IHasUniversityId
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }

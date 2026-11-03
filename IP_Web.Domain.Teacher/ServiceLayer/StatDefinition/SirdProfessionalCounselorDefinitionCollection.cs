@@ -7,9 +7,9 @@ using System.IO;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
 {
-    public class SirdEmplotmentCounselor_NewDefinitionCollection : DefinitionCollection
+    public class SirdProfessionalCounselorDefinitionCollection : DefinitionCollection
     {
-        public SirdEmplotmentCounselor_NewDefinitionCollection()
+        public SirdProfessionalCounselorDefinitionCollection()
         {
             try
             {
@@ -36,9 +36,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
             string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
             string[] possiblePaths = new[]
             {
-                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "教職類", "SirdEmplotmentCounselor_New.json"),
-                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "教職類", "SirdEmplotmentCounselor_New.json"),
-                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "教職類", "SirdEmplotmentCounselor_New.json")
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "教職類", "SirdProfessionalCounselor.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "教職類", "SirdProfessionalCounselor.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "教職類", "SirdProfessionalCounselor.json")
             };
 
             foreach (var path in possiblePaths)

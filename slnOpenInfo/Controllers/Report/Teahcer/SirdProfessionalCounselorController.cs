@@ -14,24 +14,24 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdEmplotmentCounselor_NewController : ReportBaseController<SirdEmplotmentCounselor_NewViewModel>
+    public class SirdProfessionalCounselorController : ReportBaseController<SirdProfessionalCounselorViewModel>
     {
-        public SirdEmplotmentCounselor_NewController(
-            ISirdEmplotmentCounselor_NewService sirdEmplotmentCounselorNewService
-            , IReadOnlyAppService<SirdEmplotmentCounselor_NewViewModel> readOnlyReportService
-            , IStatCardAppService<SirdEmplotmentCounselor_NewViewModel> statCardAppService
-            , IReadOnlyReportModel<SirdEmplotmentCounselor_NewViewModel> formModel
-            , SirdEmplotmentCounselor_NewDefinitionCollection sirdEmplotmentCounselorNewDefinitionCollection
+        public SirdProfessionalCounselorController(
+            ISirdProfessionalCounselorService sirdProfessionalCounselorService
+            , IReadOnlyAppService<SirdProfessionalCounselorViewModel> readOnlyReportService
+            , IStatCardAppService<SirdProfessionalCounselorViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdProfessionalCounselorViewModel> formModel
+            , SirdProfessionalCounselorDefinitionCollection sirdProfessionalCounselorDefinitionCollection
             ) : base(readOnlyReportService, statCardAppService, formModel)
         {
-            FormModel.ControllerName = "SirdEmplotmentCounselor_New";
-            FormModel.DisplayForm = "_PartialSirdEmplotmentCounselor_NewList";
-            FormModel.FilterForm = "_PartialSirdEmplotmentCounselor_NewFilter";
+            FormModel.ControllerName = "SirdProfessionalCounselor";
+            FormModel.DisplayForm = "_PartialSirdProfessionalCounselorList";
+            FormModel.FilterForm = "_PartialSirdProfessionalCounselorFilter";
             FormModel.RptType = "教職類";
-            FormModel.DefinitionCollection = sirdEmplotmentCounselorNewDefinitionCollection;
+            FormModel.DefinitionCollection = sirdProfessionalCounselorDefinitionCollection;
         }
 
-        public override string CardForm => "_PartialSirdEmplotmentCounselor_NewCard";
+        public override string CardForm => "_PartialSirdProfessionalCounselorCard";
 
         [ValidateAntiForgeryToken]
         public override IResult Initial(FormDataRequest Parameter)
@@ -43,7 +43,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
 
-            FormModel.Entity = new SirdEmplotmentCounselor_NewViewModel();
+            FormModel.Entity = new SirdProfessionalCounselorViewModel();
             if (initialResult.InnerResults.Count == 0)
                 initialResult.Success = true;
             return initialResult;

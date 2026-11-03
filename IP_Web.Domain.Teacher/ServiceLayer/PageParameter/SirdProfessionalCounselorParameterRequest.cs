@@ -2,7 +2,7 @@ using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
 {
-    public class SirdEmplotmentCounselor_NewParameterRequest : ParameterRequest
+    public class SirdProfessionalCounselorParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
         public string[] Semester { get; set; }

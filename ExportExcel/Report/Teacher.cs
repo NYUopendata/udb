@@ -126,8 +126,8 @@ namespace ExportExcel.Report
                     case "SirdEmplotmentCounselor":
                         teacher.SirdEmplotmentCounselor();
                         break;
-                    case "SirdEmplotmentCounselor_New":
-                        teacher.SirdEmplotmentCounselor_New();
+                    case "SirdProfessionalCounselor":
+                        teacher.SirdProfessionalCounselor();
                         break;
                     case "SirdUniversityFullTeacherLvUpAndRate":
                         teacher.SirdUniversityFullTeacherLvUpAndRate();
@@ -469,14 +469,14 @@ namespace ExportExcel.Report
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
-        public void SirdEmplotmentCounselor_New()
+        public void SirdProfessionalCounselor()
         {
-            ReportID = "SirdEmplotmentCounselor_New";
-            ISirdEmplotmentCounselor_New IServcie = new SirdEmplotmentCounselor_New();
+            ReportID = "SirdProfessionalCounselor";
+            ISirdProfessionalCounselor IServcie = new SirdProfessionalCounselor();
             IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
-            SirdEmplotmentCounselor_NewDefinitionCollection DefinitionCollection = new SirdEmplotmentCounselor_NewDefinitionCollection();
+            SirdProfessionalCounselorDefinitionCollection DefinitionCollection = new SirdProfessionalCounselorDefinitionCollection();
 
-            var DataService = new SirdEmplotmentCounselor_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
+            var DataService = new SirdProfessionalCounselorService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
