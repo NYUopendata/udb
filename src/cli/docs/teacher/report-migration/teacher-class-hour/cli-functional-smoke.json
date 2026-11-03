@@ -1,0 +1,24 @@
+{
+  "schema": "ipweb.teacher.class-hour.cli-functional-smoke.v1",
+  "checkedUtc": "2026-10-08T00:25:34.788669+00:00",
+  "scope": "isolated reader + manifest + validate + business rules + 45-column shape only; no reference query, database write or independent source-data acceptance",
+  "harnessPath": "/tmp/teacher-class-hour-smoke/Program.cs",
+  "harnessSha256": "97c6319a215bf66d8cdd2140ef603a05bcabf2131383fabb2d04f78529026d0d",
+  "build": "0 warnings, 0 errors",
+  "items": [
+    {
+      "source": "TVEDB",
+      "normalizedPath": "/tmp/teacher-class-hour-normalized-tech/teacher-tvedb-teacher-class-hour-raw-教4-1-teacher-class-hour-114-tvedb-681fa4c86c2c.normalized.xlsx",
+      "manifestPath": "/tmp/teacher-class-hour-normalized-tech/teacher-tvedb-teacher-class-hour-raw-教4-1-teacher-class-hour-114-tvedb-681fa4c86c2c.manifest.json",
+      "exitCode": 0,
+      "stdout": "source=Tvedb rows=30429 firstOriginalRow=2 lastOriginalRow=30430 shapeColumns=45"
+    },
+    {
+      "source": "HEDB",
+      "normalizedPath": "/tmp/teacher-class-hour-normalized-high-v2/teacher-hedb-teacher-class-hour-raw-教1-teacher-class-hour-114-hedb-751923345bde.normalized.xlsx",
+      "manifestPath": "/tmp/teacher-class-hour-normalized-high-v2/teacher-hedb-teacher-class-hour-raw-教1-teacher-class-hour-114-hedb-751923345bde.manifest.json",
+      "exitCode": 0,
+      "stdout": "source=Hedb rows=51253 firstOriginalRow=4 lastOriginalRow=51256 shapeColumns=45"
+    }
+  ]
+}

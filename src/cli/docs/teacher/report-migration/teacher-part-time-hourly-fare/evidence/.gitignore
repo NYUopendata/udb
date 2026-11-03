@@ -1,0 +1,3 @@
+*.trx
+gate3-final-preview.stdout.json
+gate3-preview-tls.stdout.json

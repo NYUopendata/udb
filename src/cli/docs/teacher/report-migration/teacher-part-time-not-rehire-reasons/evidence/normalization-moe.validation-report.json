@@ -1,0 +1,205 @@
+{
+  "schema": "ipweb.teacher.normalization-validation.v1",
+  "success": true,
+  "checks": [
+    {
+      "name": "source_file_unchanged",
+      "passed": true,
+      "expected": "b7ff9ca17cad678b7268f5c42666fe54524cad7a7972960cfc9a536ae05cf8b9",
+      "actual": "b7ff9ca17cad678b7268f5c42666fe54524cad7a7972960cfc9a536ae05cf8b9"
+    },
+    {
+      "name": "data_row_count_preserved",
+      "passed": true,
+      "expected": 147,
+      "actual": 147
+    },
+    {
+      "name": "data_cell_checksum_preserved",
+      "passed": true,
+      "expected": "565a5d6273a8655182b510a1dc0bd27e45e2bc29d44931206cde2f9a39b91eae",
+      "actual": "565a5d6273a8655182b510a1dc0bd27e45e2bc29d44931206cde2f9a39b91eae"
+    },
+    {
+      "name": "source_data_rows_match_allowed_transforms",
+      "passed": true,
+      "expected": "565a5d6273a8655182b510a1dc0bd27e45e2bc29d44931206cde2f9a39b91eae",
+      "actual": "565a5d6273a8655182b510a1dc0bd27e45e2bc29d44931206cde2f9a39b91eae"
+    },
+    {
+      "name": "source_data_checksum_recorded",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "single_header_row",
+      "passed": true,
+      "expected": 148,
+      "actual": 148
+    },
+    {
+      "name": "definition_sections_removed",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "manifestPath": "/tmp/udb-teacher16-gate2/moe/teacher-part-time-not-rehire-reasons-114-moe-teacher-part-time-not-rehire-reasons-raw-工作表1-teacher-part-time-not-rehire-reasons-114-moe-565a5d6273a8.manifest.json",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/人事室/教16.兼任教師不予再聘理由.xlsx",
+  "sourceSheet": "工作表1",
+  "configSha256": "70c904f7bab35d7d0993993fb8336ae6d33cd651514221734fc7ab86515e4d93",
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 147
+  },
+  "columnMappings": [
+    {
+      "outputColumn": 1,
+      "outputHeader": "學年度",
+      "sourceColumn": 1,
+      "sourceHeader": "學年度"
+    },
+    {
+      "outputColumn": 2,
+      "outputHeader": "設立別",
+      "sourceColumn": 2,
+      "sourceHeader": "設立別"
+    },
+    {
+      "outputColumn": 3,
+      "outputHeader": "學校類別",
+      "sourceColumn": 3,
+      "sourceHeader": "學校類別"
+    },
+    {
+      "outputColumn": 4,
+      "outputHeader": "學校代碼",
+      "sourceColumn": 4,
+      "sourceHeader": "學校代碼"
+    },
+    {
+      "outputColumn": 5,
+      "outputHeader": "學校名稱",
+      "sourceColumn": 5,
+      "sourceHeader": "學校名稱"
+    },
+    {
+      "outputColumn": 6,
+      "outputHeader": "總計",
+      "sourceColumn": 6,
+      "sourceHeader": "總計"
+    },
+    {
+      "outputColumn": 7,
+      "outputHeader": "僅規劃單一學期開課",
+      "sourceColumn": 7,
+      "sourceHeader": "僅規劃單一學期開課"
+    },
+    {
+      "outputColumn": 8,
+      "outputHeader": "課程調整無開課需求",
+      "sourceColumn": 8,
+      "sourceHeader": "課程調整無開課需求"
+    },
+    {
+      "outputColumn": 9,
+      "outputHeader": "兼任教師專業與課程不符",
+      "sourceColumn": 9,
+      "sourceHeader": "兼任教師專業與課程不符"
+    },
+    {
+      "outputColumn": 10,
+      "outputHeader": "原開設課程改由專任教師授課",
+      "sourceColumn": 10,
+      "sourceHeader": "原開設課程改由專任教師授課"
+    },
+    {
+      "outputColumn": 11,
+      "outputHeader": "原開設課程改由其他兼任教師授課",
+      "sourceColumn": 11,
+      "sourceHeader": "原開設課程改由其他兼任教師授課"
+    },
+    {
+      "outputColumn": 12,
+      "outputHeader": "轉任校內專任教師",
+      "sourceColumn": 12,
+      "sourceHeader": "轉任校內專任教師"
+    },
+    {
+      "outputColumn": 13,
+      "outputHeader": "轉任校內其他職務",
+      "sourceColumn": 13,
+      "sourceHeader": "轉任校內其他職務"
+    },
+    {
+      "outputColumn": 14,
+      "outputHeader": "無繼續任教意願",
+      "sourceColumn": 14,
+      "sourceHeader": "無繼續任教意願"
+    },
+    {
+      "outputColumn": 15,
+      "outputHeader": "教學滿意度不佳",
+      "sourceColumn": 15,
+      "sourceHeader": "教學滿意度不佳"
+    },
+    {
+      "outputColumn": 16,
+      "outputHeader": "因學生選課人數未達開課標準",
+      "sourceColumn": 16,
+      "sourceHeader": "因學生選課人數未達開課標準"
+    },
+    {
+      "outputColumn": 17,
+      "outputHeader": "轉任其他學校(機關或組織)專任職務",
+      "sourceColumn": 17,
+      "sourceHeader": "轉任其他學校(機關或組織)專任職務"
+    },
+    {
+      "outputColumn": 18,
+      "outputHeader": "兼任教師本職機關未同意授課",
+      "sourceColumn": 18,
+      "sourceHeader": "兼任教師本職機關未同意授課"
+    },
+    {
+      "outputColumn": 19,
+      "outputHeader": "未能配合課程安排時間",
+      "sourceColumn": 19,
+      "sourceHeader": "未能配合課程安排時間"
+    },
+    {
+      "outputColumn": 20,
+      "outputHeader": "兼任教師個人健康因素",
+      "sourceColumn": 20,
+      "sourceHeader": "兼任教師個人健康因素"
+    },
+    {
+      "outputColumn": 21,
+      "outputHeader": "兼任教師個人生涯規劃",
+      "sourceColumn": 21,
+      "sourceHeader": "兼任教師個人生涯規劃"
+    },
+    {
+      "outputColumn": 22,
+      "outputHeader": "經學校聘任程序審議後，未通過聘任",
+      "sourceColumn": 22,
+      "sourceHeader": "經學校聘任程序審議後，未通過聘任"
+    },
+    {
+      "outputColumn": 23,
+      "outputHeader": "死亡",
+      "sourceColumn": 23,
+      "sourceHeader": "死亡"
+    },
+    {
+      "outputColumn": 24,
+      "outputHeader": "其他因素",
+      "sourceColumn": 24,
+      "sourceHeader": "其他因素"
+    }
+  ],
+  "isolatedRows": []
+}

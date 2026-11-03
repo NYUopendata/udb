@@ -1,0 +1,26 @@
+{
+  "previewSha256": "b82d2b5ab6ae1918da127c04c5f216b961c5d6aa7bb13313435ceec5c0d4c58e",
+  "success": true,
+  "transactionStatus": "preview",
+  "totals": {
+    "original": 100,
+    "expanded": 300,
+    "written": 0,
+    "ignored": 0,
+    "rejected": 0,
+    "rolledBack": 0
+  },
+  "targetCounts": {
+    "regular": 100,
+    "vocational": 100,
+    "research": 100
+  },
+  "countTotals": {
+    "regular": 427,
+    "vocational": 76,
+    "research": 1
+  },
+  "sourceCellOrTargetMismatches": [],
+  "sourceCellOrTargetMismatchCount": 0,
+  "uniqueRows": 100
+}

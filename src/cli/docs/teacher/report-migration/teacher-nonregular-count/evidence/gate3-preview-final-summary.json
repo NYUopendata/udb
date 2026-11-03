@@ -1,0 +1,65 @@
+{
+  "schema": "teacher11.gate3-preview-summary.v2",
+  "exit": 0,
+  "productionWrites": 0,
+  "stdoutPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/preview-final.stdout.json",
+  "stdoutSha256": "7f684c8a894a36e43d21188e52ed62c8a9298ab30dd3dac7ebd9d15cd635c2e0",
+  "stderrBytes": 0,
+  "totals": {
+    "original": 447,
+    "ready": 441,
+    "written": 0,
+    "ignored": 0,
+    "superseded": 3,
+    "excluded": 3,
+    "rejected": 0,
+    "rolledBack": 0
+  },
+  "sources": [
+    {
+      "source": "tvedb",
+      "sourceSha256": "fd04033afcfaf4a34b2c6110fb2b33e723fb3a1fa8b91c3448fddbc9635dd9e9",
+      "sheet": "工作表1",
+      "original": 219,
+      "ready": 219,
+      "written": 0,
+      "ignored": 0,
+      "superseded": 0,
+      "excluded": 0,
+      "rejected": 0,
+      "rolledBack": 0
+    },
+    {
+      "source": "hedb-main",
+      "sourceSha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc",
+      "sheet": "工作表2",
+      "original": 222,
+      "ready": 216,
+      "written": 0,
+      "ignored": 0,
+      "superseded": 3,
+      "excluded": 3,
+      "rejected": 0,
+      "rolledBack": 0
+    },
+    {
+      "source": "hedb-correction",
+      "sourceSha256": "67ccc74cec06ffc644b84ee0984510e17c3747bbcf1f7d50dac0ce9d84a6ca52",
+      "sheet": "工作表1",
+      "original": 6,
+      "ready": 6,
+      "written": 0,
+      "ignored": 0,
+      "superseded": 0,
+      "excluded": 0,
+      "rejected": 0,
+      "rolledBack": 0
+    }
+  ],
+  "relatedSourceRowCount": 6,
+  "readyRatioScientificNotationCount": 0,
+  "readyRatioOverVarchar6Count": 0,
+  "issueOriginalCellCounts": [
+    13
+  ]
+}

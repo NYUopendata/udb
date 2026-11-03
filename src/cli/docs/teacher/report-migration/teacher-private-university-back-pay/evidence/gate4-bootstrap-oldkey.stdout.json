@@ -1,0 +1,21 @@
+{
+  "schema": "teacher18.gate4.bootstrap.v1",
+  "database": "IPWEB_TEACHER18_OLDKEY_20261013",
+  "endpoint": "127.0.0.1:14352",
+  "targetColumns": 14,
+  "targetColumnMetadataSha256": "bbc612e753ba8eb4bb66e16082b1ee670a6828d9fdbc7064f56862f5e6d69c8e",
+  "targetUniqueColumns": [
+    "serial_number",
+    "year",
+    "data_source",
+    "university_key"
+  ],
+  "targetIndexMetadataSha256": "76f474fa83b7211d4a87acc82db91025e6f7189b64b602c1b66128e3c09d7c53",
+  "schoolReferenceRows": 101,
+  "schoolReferenceSha256": "95cc2a0027308c5883455290cb7b3ea714f1ee3f8f385009a74ce3c5b86001d6",
+  "formalExistingRows114": 100,
+  "formalExistingSha256": "40f6097b22b35deaf8916116088d72a21ee87844358273a26eef6ad5746f6747",
+  "targetRows": 0,
+  "formalAccess": "SELECT only",
+  "formalWrites": 0
+}

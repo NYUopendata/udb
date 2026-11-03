@@ -1,0 +1,153 @@
+{
+  "schema": "ipweb.teacher.prepared-degree.red-evidence.v1",
+  "status": "ROOT_REVIEW_PENDING",
+  "commands": {
+    "compile": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "py_compile",
+        "src/cli/tests/python/test_teacher_prepared_degree_oracle.py",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 0,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_degree_oracle.py": "7c034b8ac18b602abad6feb38dd002db6bb0d1405df05a177ee7e7952260312f",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "fe15302a795ed31d63c218562e9bcd8bfa46fc8f8150e57fcc170f380446d388"
+      }
+    },
+    "discovery": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q",
+        "src/cli/tests/python/test_teacher_prepared_degree_oracle.py"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 0,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_degree_oracle.py": "7c034b8ac18b602abad6feb38dd002db6bb0d1405df05a177ee7e7952260312f",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "fe15302a795ed31d63c218562e9bcd8bfa46fc8f8150e57fcc170f380446d388"
+      }
+    },
+    "red": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-vv",
+        "src/cli/tests/python/test_teacher_prepared_degree_oracle.py",
+        "--junitxml=/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-prepared-degree-red/red.xml"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 1,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_degree_oracle.py": "7c034b8ac18b602abad6feb38dd002db6bb0d1405df05a177ee7e7952260312f",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "fe15302a795ed31d63c218562e9bcd8bfa46fc8f8150e57fcc170f380446d388"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_five_known_degree_labels_have_exact_code[\\u535a\\u58eb-D]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'D'): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_five_known_degree_labels_have_exact_code[\\u78a9\\u58eb-M]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'M'): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_five_known_degree_labels_have_exact_code[\\u5b78\\u58eb-B]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'B'): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_five_known_degree_labels_have_exact_code[\\u526f\\u5b78\\u58eb-B1]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'B1'): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PRO"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_five_known_degree_labels_have_exact_code[\\u5176\\u4ed6-O]",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'O'): {'TOTAL': 3, 'PROFESSOR': 3, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_different_degrees_do_not_mix_same_school_counts",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'D'): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_raw_junior_college_unknown_and_empty_labels_merge_into_empty_code",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', ''): {'TOTAL': 6, 'PROFESSOR': 6, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROFE"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_explicit_other_and_unknown_remain_distinct_despite_same_display_name",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'O'): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_all_thirteen_rank_buckets_are_preserved_with_degree_identity",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'D'): {'TOTAL': 13, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 1, 'ASSISTANT_PROFESSOR': 1, 'LECTURER': 1, 'PROJECT_PRO"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_full_control_excludes_same_and_other_degree_part_rows",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'D'): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_appointment_year_and_literal_school_padding_stay_separate",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '00-1', 'In', 'D'): {'TOTAL': 1, 'PROFESSOR': 1, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_unknown_rank_preserves_zero_degree_group",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'D'): {'TOTAL': 0, 'PROFESSOR': 0, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PROF"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_non17_width_fails_before_degree_index_access[row0]",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_non17_width_fails_before_degree_index_access[row1]",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_non17_width_fails_before_degree_index_access[row2]",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_unknown_full_appointment_keeps_existing_source_domain_guard",
+      "failureType": "ExpectedExceptionAssertion",
+      "reason": "Failed: DID NOT RAISE ValueError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_degree_oracle::test_input_rows_are_immutable_with_positive_result_control",
+      "failureType": "AssertionError",
+      "reason": "AssertionError: assert {('0', '0000', 'None', 'stub'): {}} == {('114', '0001', 'In', 'B1'): {'TOTAL': 2, 'PROFESSOR': 2, 'ASSOCIATE_PROFESSOR': 0, 'ASSISTANT_PROFESSOR': 0, 'LECTURER': 0, 'PROJECT_PRO"
+    }
+  ],
+  "evidenceHashes": {
+    "src/cli/.local/teacher-prepared-degree-red/red.json": "7f85714014a18e774606363d12f700b7734542eaa478963913fe2d87d221158f",
+    "src/cli/.local/teacher-prepared-degree-red/compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-degree-red/compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-degree-red/red.stdout.log": "0f99d6aba15494be117bd632f399b50bb89f20003392f83415f47f3feefa6705",
+    "src/cli/.local/teacher-prepared-degree-red/compile.json": "fe31da3bfb73021eefeb0d4b012d0631a72173ac5d001e31ea314b55948c92ca",
+    "src/cli/.local/teacher-prepared-degree-red/red.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-degree-red/red.xml": "4f64ea489824ded04842bf0b2d4078747df236163dbab5adc8308274bd398a9a",
+    "src/cli/.local/teacher-prepared-degree-red/discovery.stdout.log": "1dbb6343753b157da9f1334a0d312f0af939f810847d16ced73b55083a164061",
+    "src/cli/.local/teacher-prepared-degree-red/discovery.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-degree-red/discovery.json": "8d6cebcc8ab1a48209cced2464d7e99409e94291c08b69cee23e069956d6330e"
+  },
+  "snapshot": "src/cli/.local/teacher-prepared-degree-red/snapshot"
+}

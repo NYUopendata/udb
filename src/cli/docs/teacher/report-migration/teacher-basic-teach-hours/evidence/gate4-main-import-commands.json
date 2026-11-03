@@ -1,0 +1,83 @@
+{
+  "connection": "isolated allowlisted DB via subprocess environment; no credentials stored",
+  "runs": [
+    {
+      "label": "main-tvedb-first",
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "argv": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-tvedb-first.issues.csv"
+      ],
+      "processExit": 0,
+      "stdoutLocalPath": "/tmp/udb-teacher19-gate4/main-tvedb-first.stdout.json",
+      "stdoutSha256": "1a613b44d9120195592f2f5bf28de6f959373dada460d8de5b8b3bb9674d0827",
+      "stderrLocalPath": "/tmp/udb-teacher19-gate4/main-tvedb-first.stderr.txt",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvLocalPath": "/tmp/udb-teacher19-gate4/main-tvedb-first.issues.csv",
+      "issueCsvSha256": "6d7d950709f6653f23a568803d209fccdeafd91aff618d8008c0ec78c2598766",
+      "totals": {
+        "original": 147,
+        "expanded": 588,
+        "written": 4,
+        "ignored": 584,
+        "rejected": 0
+      },
+      "old0007Ignored": 0
+    },
+    {
+      "label": "main-moe-first",
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "argv": [
+        "dotnet",
+        "run",
+        "--no-build",
+        "--project",
+        "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+        "--",
+        "teacher-basic-teach-hours",
+        "import",
+        "--file",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+        "--manifest",
+        "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+        "--config",
+        "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json",
+        "--target",
+        "mssql",
+        "--error-output",
+        "/tmp/udb-teacher19-gate4/main-moe-first.issues.csv"
+      ],
+      "processExit": 0,
+      "stdoutLocalPath": "/tmp/udb-teacher19-gate4/main-moe-first.stdout.json",
+      "stdoutSha256": "0bf7609f639ee42a869cc1808617deca9031447c1f7090b15a137fb3e9d00464",
+      "stderrLocalPath": "/tmp/udb-teacher19-gate4/main-moe-first.stderr.txt",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issueCsvLocalPath": "/tmp/udb-teacher19-gate4/main-moe-first.issues.csv",
+      "issueCsvSha256": "6d7d950709f6653f23a568803d209fccdeafd91aff618d8008c0ec78c2598766",
+      "totals": {
+        "original": 149,
+        "expanded": 596,
+        "written": 4,
+        "ignored": 592,
+        "rejected": 0
+      },
+      "old0007Ignored": 8
+    }
+  ]
+}

@@ -1,0 +1,895 @@
+{
+  "schema": "ipweb.teacher.class-hour.remediation-red-green.v1",
+  "classification": "remediation_red_green",
+  "historicalSequenceGapRemains": true,
+  "baseCommit": "16b3baf1d",
+  "batches": [
+    {
+      "batch": "contract",
+      "test": "TeacherClassHourContractTests.Business_rules_preserve_zero_and_set_active_n",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "59e6069112ea428a71d249247a4c247fc2e94280e4e2488764d0c1a8f6b2daad",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourContractTests.cs",
+      "lockedTestSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "provenance",
+      "test": "TeacherClassHourProvenanceTests.Modified_normalized_file_must_be_rejected_before_business_rules",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "7a75b99f6b9b3b304d09d59a5a14cb9c60ea769c8b002bfdae8d9f942c26c034",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourProvenanceTests.cs",
+      "lockedTestSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "reference",
+      "test": "TeacherClassHourReferenceTests.Prepare_write_uses_source_master_university_key_and_report_master_key",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "c4edc4052735096c41fd1f4019d0ba303cfa2401163807241b858acdb9609479",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourReferenceTests.cs",
+      "lockedTestSha256": "5d84ae84c7d537d230e844928ad79746b75f33d8d2f7a564d9f04f795777908c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "shape",
+      "test": "TeacherClassHourShapeTests.Shape_target_projects_all_45_columns_with_approved_defaults_and_aliases",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "b0b5cfaaa058cb688b5e4fd01e00b4bf108a7fbf834d6e63f3ddee6f7ef59e22",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourShapeTests.cs",
+      "lockedTestSha256": "04bc26fe55e553f95e6e2d007e1586c088982bed928e450f49c948fdede3d5a4",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "transaction",
+      "test": "TeacherClassHourTransactionTests.Successful_batch_locks_checks_allocates_inserts_and_commits_once",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTeacherClassHourPersistence.cs",
+      "sourceBaseSha256": "489f0f8dfd3f30d2668f499387eb13a7a9180149ba23afa806dec01de129dd99",
+      "sourceStubSha256": "845b56b565a4527db2bba10f168935ed2f9b5f9d910cd595072b30a621cab439",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourTransactionTests.cs",
+      "lockedTestSha256": "3be451125353ab4825f1ac8705eab4aa63d5ea9cf4d4b32eab3266316170070f",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "table",
+      "test": "TeacherClassHourDataTableTests.Identity_rpt_seq_is_omitted_from_44_bulk_columns_and_rows_are_not_deduplicated",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/TeacherClassHourTableGateway.cs",
+      "sourceBaseSha256": "5f4f4460d5b1f1f8cd73c200ae5b2192a43a3a59254d8aff367653b15db0295e",
+      "sourceStubSha256": "7154b23a9d3f6de63e4fdceb75996f0b73ce04732c22637bfb28db6de9fed5b8",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourDataTableTests.cs",
+      "lockedTestSha256": "54867a6b0822ff5ff39c028576e2b148e2b90c24ba30933abc95710d47278e44",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "current_replacement_for_superseded_historical_test"
+    },
+    {
+      "batch": "manifest",
+      "test": "TeacherClassHourProvenanceTests.Manifest_headers_and_column_mapping_must_match_approved_profile",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "c7b592f909f586b2f69aef8f0037ff625e31175f601c20d254481326f9337912",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourProvenanceTests.cs",
+      "lockedTestSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "reader",
+      "test": "TeacherClassHourReaderTests.Normalized_reader_preserves_cell_whitespace_and_equal_rows",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourWorksheetReader.cs",
+      "sourceBaseSha256": "cf6733f27e4d9d14ac69625284cb029482801d79cac4c0c8439cf7ef1430d7e1",
+      "sourceStubSha256": "b485816adbef9d0254d37092973c9e93aea7528238b95e5c66da3e43dbe3e627",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourReaderTests.cs",
+      "lockedTestSha256": "0135275af8eaf7a1b7256cdff2d7ca8e6a47943b68a9434552950ac8ccf18242",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "json",
+      "test": "TeacherClassHourJsonTests.Existing_json_artifact_is_never_overwritten",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonTeacherClassHourPersistence.cs",
+      "sourceBaseSha256": "f66122530b926d4d7d31d79d986157049380740536d831e24975dd5276001f04",
+      "sourceStubSha256": "996184432f1cc6bb2ecb8cd947ebd49ee59e7624d25001b99cd17e22151a0022",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourJsonTests.cs",
+      "lockedTestSha256": "bba349c0efb8c7174475f954d9bc3fd611219809359062902f9c32c1968470ab",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "contract_zero",
+      "test": "TeacherClassHourContractTests.Tvedb_normalized_rows_retain_zero_hours_and_original_row_number",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "8c5e169a9e795ddb469a6094a27cc4cb91a6c89c48b1ef8f99f5e89cc6a146c0",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourContractTests.cs",
+      "lockedTestSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "contract_equal",
+      "test": "TeacherClassHourContractTests.Hedb_identical_values_remain_two_distinct_original_rows",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "d9b43891c8d31c11ea4d85c96df0c97f51b6226ec68f87bab21f3ad055bdfcf7",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourContractTests.cs",
+      "lockedTestSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "contract_header",
+      "test": "TeacherClassHourContractTests.Source_profile_must_reject_wrong_header_even_when_width_matches",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "662fa83d18a78f2e16384b4325ae7f40ba7d468f441894d4eb21a55e4ff4a8e7",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourContractTests.cs",
+      "lockedTestSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "provenance_profile",
+      "test": "TeacherClassHourProvenanceTests.Another_approved_profile_cannot_be_used_for_the_hedb_sheet",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "01507664b486d488b289be4566cd30e688eef7b4b7516871c301759bbe340669",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourProvenanceTests.cs",
+      "lockedTestSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "provenance_rows",
+      "test": "TeacherClassHourProvenanceTests.Approved_manifest_maps_normalized_rows_back_to_original_rows",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "a1db7aec4c2126d7437ef632d440c02b27afd6a5a068f94bf8ce500df2155413",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourProvenanceTests.cs",
+      "lockedTestSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "reference_school",
+      "test": "TeacherClassHourReferenceTests.Missing_source_master_university_rejects_entire_batch",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "016d928d4b085c5af2a0d0054d3a3572b9094f7a74628c82a520cfb191dae5ad",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourReferenceTests.cs",
+      "lockedTestSha256": "5d84ae84c7d537d230e844928ad79746b75f33d8d2f7a564d9f04f795777908c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "reference_period",
+      "test": "TeacherClassHourReferenceTests.Missing_report_master_rejects_entire_batch",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "051b9a643c37c22aef873f791e32efca71d038a992ddd0cc1722ab3f2b622119",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourReferenceTests.cs",
+      "lockedTestSha256": "5d84ae84c7d537d230e844928ad79746b75f33d8d2f7a564d9f04f795777908c",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "transaction_existing",
+      "test": "TeacherClassHourTransactionTests.Existing_year_semester_source_batch_is_rejected_before_sequence_or_insert",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTeacherClassHourPersistence.cs",
+      "sourceBaseSha256": "489f0f8dfd3f30d2668f499387eb13a7a9180149ba23afa806dec01de129dd99",
+      "sourceStubSha256": "49fd91a5d1a78e05137175f6ac6f3c3e1909d58971b2061af506e15d12849f79",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourTransactionTests.cs",
+      "lockedTestSha256": "3be451125353ab4825f1ac8705eab4aa63d5ea9cf4d4b32eab3266316170070f",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "transaction_bulk",
+      "test": "TeacherClassHourTransactionTests.Bulk_insert_failure_cannot_commit_transaction",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTeacherClassHourPersistence.cs",
+      "sourceBaseSha256": "489f0f8dfd3f30d2668f499387eb13a7a9180149ba23afa806dec01de129dd99",
+      "sourceStubSha256": "eecf1d913c634fceed8eaf2c84ddf35e787f3549faa5dc52f8c518288cfa5ecc",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourTransactionTests.cs",
+      "lockedTestSha256": "3be451125353ab4825f1ac8705eab4aa63d5ea9cf4d4b32eab3266316170070f",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "manifest_checksum",
+      "test": "TeacherClassHourProvenanceTests.Manifest_checksums_must_agree_and_validation_report_must_be_untouched",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "ba73b46627b4d1747c1bfa31b95caf22373909c271d2571f10bab345bf54c017",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourProvenanceTests.cs",
+      "lockedTestSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "manifest_report",
+      "test": "TeacherClassHourProvenanceTests.Changed_validation_report_is_rejected",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourPipeline.cs",
+      "sourceBaseSha256": "bfc106f359a2118d5e85b7c24d9f826c118d210f1e213d9ca367a03e3bd80eec",
+      "sourceStubSha256": "600b29e6996eb532a106451085e3ec00e57bb9a11e590356abd5ea512c637796",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourProvenanceTests.cs",
+      "lockedTestSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "reader_sheet",
+      "test": "TeacherClassHourReaderTests.Reader_rejects_wrong_normalized_sheet_instead_of_falling_back",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherClassHourWorksheetReader.cs",
+      "sourceBaseSha256": "cf6733f27e4d9d14ac69625284cb029482801d79cac4c0c8439cf7ef1430d7e1",
+      "sourceStubSha256": "27b7a9968e9afcedac732bd34c7110f02a674c3bc4bd4f0e771d39386fed5195",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourReaderTests.cs",
+      "lockedTestSha256": "0135275af8eaf7a1b7256cdff2d7ca8e6a47943b68a9434552950ac8ccf18242",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    },
+    {
+      "batch": "json_rows",
+      "test": "TeacherClassHourJsonTests.Json_preview_records_source_hash_and_both_original_rows_without_database_write",
+      "sourcePath": "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonTeacherClassHourPersistence.cs",
+      "sourceBaseSha256": "f66122530b926d4d7d31d79d986157049380740536d831e24975dd5276001f04",
+      "sourceStubSha256": "c0917938f110ddfab182eb7c08ed36446beb0381970039981555825b5430cd5b",
+      "testPath": "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherClassHourJsonTests.cs",
+      "lockedTestSha256": "bba349c0efb8c7174475f954d9bc3fd611219809359062902f9c32c1968470ab",
+      "red": {
+        "buildExit": 0,
+        "discoveryExit": 0,
+        "testExit": 1,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "green": {
+        "testExit": 0,
+        "trx": {
+          "total": 1,
+          "executed": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "testClassification": "committed_final_test_same_name_as_historical_case"
+    }
+  ],
+  "reviewState": "APPROVED_LIMITED_CLOSEOUT",
+  "runUtc": "2026-10-08T01:02:26.579082+00:00",
+  "runnerSha256": "a2d1fba0b409146c9ca883dc7df24836a4e32bf8d7fbbd44650952d016d06465",
+  "coverage": {
+    "behaviorCases": 22,
+    "historicalNewRedAssertions": 22,
+    "sameNamedCommittedOriginalTests": 21,
+    "tableEquivalentCommittedTest": 1,
+    "historicalTableTestName": "Target_table_has_45_typed_columns_and_inserts_one_row_per_source_row",
+    "currentTableTestName": "Identity_rpt_seq_is_omitted_from_44_bulk_columns_and_rows_are_not_deduplicated",
+    "limit": "The historical table test source bytes were recovered exactly from the 2026-10-07 agent rollout and preserved in evidence/historical-table-test.cs.txt; its SHA matches the original RED record. Its 45-column bulk/RPT_SEQ assertion was superseded after formal read-only schema proved RPT_SEQ IDENTITY(1,1); the approved final behavior uses 44 bulk columns. Five of nine historical RED batch test-file hashes differ from final committed files. Historical pre-fill review remains unproven.",
+    "historicalTableTestSourceStatus": "RECOVERED_EXACT_BYTES_SUPERSEDED_BY_APPROVED_IDENTITY_SCHEMA"
+  },
+  "archive": {
+    "path": "evidence/remediation-22-cases-logs-trx.tar.gz",
+    "sha256": "89ca313ad2f614000177d329cfec8447f6784112c6c908d39851640a643a4083",
+    "files": 132,
+    "members": {
+      "contract/green-results.trx": "276f2c14992ad11345547c9aee4a7c47eb0ef831ec03ef8ffaea512bcb795273",
+      "contract/green-test.log": "689ba07867471842480d800df312955e99b96f9733766c36a5667191439dc65c",
+      "contract/red-build.log": "827fff9cffce5d8224bdbce6a4a74a4ef0f07d9f666458ef49c5499a4d291890",
+      "contract/red-discovery.log": "83e48469c87dca8509949d54f26c0cfc02c56ac28f799ecb3e3ee69dfa6ab9b7",
+      "contract/red-results.trx": "c26272ae291bf6485934eec5b5f45009dc714bba942f63c7200038a9d3490f64",
+      "contract/red-test.log": "ea29c858a6e2874d359894c5489b527f7c44d5992263666e78ae7e777009af9f",
+      "contract_equal/green-results.trx": "c4876b2dc34e1483ac991c87127d0af7d1da5be4991d2c7b6ddeda36975f0ca7",
+      "contract_equal/green-test.log": "d983e7a256e56617533f711dcaf8740c79a894ef4c9df6d7688cbca99b15b8f8",
+      "contract_equal/red-build.log": "afecb39a9547bb596d6f719824868910756481de4cf7eabf20808ad25b121b41",
+      "contract_equal/red-discovery.log": "c3a9735599b5109f8f00ddcc7f24a43d60aaf10e021251e00533f8dad9f60f1b",
+      "contract_equal/red-results.trx": "73e0b65ca30d2b54c5fef22988d79d81f449d770e984d6bba3047e7718ebc22c",
+      "contract_equal/red-test.log": "305471be6d951c3cb063b5347397a96b34cf5a3d84943c41dc31e4f8eabfadaf",
+      "contract_header/green-results.trx": "fea457f4fdc75bbb4b105c557230d8bcfb8fcd4c444b25f401d477cad5f2e0bb",
+      "contract_header/green-test.log": "7b69ab0e2a43d5f0ce1c7e249d5fa5605fe4318df868561fa5fe748cc02cd559",
+      "contract_header/red-build.log": "54895bacdbc31d038dd914a14d7eb4fe37185602904e657479a675bf838179c5",
+      "contract_header/red-discovery.log": "88308e4fe8e108a0edcc1fe6b4179a670d36f56fa4b3c3a3d5835d08f5624458",
+      "contract_header/red-results.trx": "4ffc506695b1deff8eeaf87a41033bea8a6b85fd0aa32c9c25fda0fb9de5f4eb",
+      "contract_header/red-test.log": "274a3140c7290589e77aabf38b3ba451f337b008255059f3d8916b57b6ba66ff",
+      "contract_zero/green-results.trx": "6bbea5ad71d08f67d78541280f11656a184721a33ab40060f67294b15c1bc9fb",
+      "contract_zero/green-test.log": "5cd76ae342a2891caf5cff225b0cd6854499e097a2563061c32221688a78df74",
+      "contract_zero/red-build.log": "6ef21052f9c011f74c485a16dfc104e9a84b4c62586fb2d5efa4e74fece7f467",
+      "contract_zero/red-discovery.log": "0329a49daa0c2b97046692d74ad6c938e487ec43f1cf6a1cfd05f919a87d5b48",
+      "contract_zero/red-results.trx": "cdeb837c440f207a09a2b210a5eda2f1ff4a77e6c982f6cdcb2f8137cb65eed6",
+      "contract_zero/red-test.log": "b963f4c1c7e9f4d289545afe993ece35ef4748a6031915294102b316c46cba04",
+      "json/green-results.trx": "0eab249057d46690a74022ccf4ec46b877b3bbd070f273340ff9a6abcb974734",
+      "json/green-test.log": "6d6a0e85962bb3685b2b35864024636bd693d649a2832190affa801571727473",
+      "json/red-build.log": "e2d8326a719678e38ce1866a68d5c675757f40ea1a5cc1acf8af3058ec424f8b",
+      "json/red-discovery.log": "b08480498431719ea5c9d0b325fbd1bc4763d6e9d9378fa2039d40897cda8ef5",
+      "json/red-results.trx": "5753203e4f05edc89f2f04458887beb1f3e6860810a0b74f54d5290c3eb748b1",
+      "json/red-test.log": "3315b37c5641e024b2def3d8bc51a68feef0c0c463748b22299852d6ea7b7f8c",
+      "json_rows/green-results.trx": "ef8c92d1b0029591e27c2621e0c7e04faa8f7724110d4c2ef2a6da13cfbeab67",
+      "json_rows/green-test.log": "33f17360d0281649458834f42085214270869d151b827c09ad41f5e8f9e05a80",
+      "json_rows/red-build.log": "1f62cd9912c970e6a1b5c944e02ff155ecda08c5a47e4a3cb1064b197909688a",
+      "json_rows/red-discovery.log": "cde5cdd3375f70db3361b18a01b51501e4613746f1f30a1e5fa74887b6c02cbf",
+      "json_rows/red-results.trx": "fd8ba84e61be8d7f0a999af0ccfc250f3b4c1918caeb116747305b6e6ae531be",
+      "json_rows/red-test.log": "6bbfd36067837a08ea35d57f1c2818087aae858f2928dba2218029914c31d91b",
+      "manifest/green-results.trx": "d1b896b14beacb315bc0840fc07a33690915fccc47c167dbbd7fe9b9def66dd7",
+      "manifest/green-test.log": "93f6c2dc391a0efc48e2a0ab97ac10d9017acdfdda11ef321d92f10ed0615a83",
+      "manifest/red-build.log": "04c6efaed07e5d599432eecd61e9ddf0ad332aaef6cbe3b5e285b43979986943",
+      "manifest/red-discovery.log": "c1a9104dbb5227ff055cea40f891e59aa855343533923b1de8047a5f526cdf52",
+      "manifest/red-results.trx": "3246ad2226081cedbf2b6b662f9671bd76ea655c68a800e7d3015d28ed75d982",
+      "manifest/red-test.log": "39c3a2244453c570550415c6429e9ee0255f4f565918b9e411062e666f9e7e08",
+      "manifest_checksum/green-results.trx": "2c38d34fb71e23527267a3c8ef60d067d65fa2d81759f0657d3093ec6a358738",
+      "manifest_checksum/green-test.log": "7dfcbacb29c0e5d25e66b8ac1c125645f2566562170f92354c18e6cd774f773a",
+      "manifest_checksum/red-build.log": "928baf720769b6b4c8c026d3c3f77adaee07880848070d2ba074cc9770ebc815",
+      "manifest_checksum/red-discovery.log": "58a9d86b8c0aa5e396d4738d4b8cb8181be6a58da2906ed874b657990ab8380d",
+      "manifest_checksum/red-results.trx": "f26219baa2e83e5aeea969bb7eb64ad9ba9699087cf1ceb0c97292ced8fc4aa5",
+      "manifest_checksum/red-test.log": "7cb617068c82ca58fe48e9d8b8166086ff9a15358556878cbd8799da94d3e439",
+      "manifest_report/green-results.trx": "0f858f80d562893bf0250c8e7b030da4b40e8e3f934fcb5bc1df6a3d32bac974",
+      "manifest_report/green-test.log": "939251907df2626a2ad28870c48c79a80b3aeeeb080cf80809a1b3b32694e704",
+      "manifest_report/red-build.log": "0a047da7c95556a18b86da7ac061c3b62b5f1c0dac76c9058b2e5638068a2d41",
+      "manifest_report/red-discovery.log": "7a39028cbdefc7191d49662e2aca64eea82fd2569d20892aa240b41ec951b83d",
+      "manifest_report/red-results.trx": "2030eb5bf2170d60dca26130aa2f727716fbe905d086c6be877d9168e3eb9c01",
+      "manifest_report/red-test.log": "cf51510bae13897bee09bf275454bd68eb662cc938a951e88ce4931886d3573f",
+      "provenance/green-results.trx": "e41ddf7abc8fae5e0169709963fb58aaae6ba23d72253ed69f447d990f0a4db9",
+      "provenance/green-test.log": "4cb5895c4739b696f3ad934f83b437a0883fa72c2f3c5b1d101b54613c94059a",
+      "provenance/red-build.log": "a03226c142df4671aaec20964e4307a5a4a469e69c329447c34238cb143caa6e",
+      "provenance/red-discovery.log": "d3e54de01164d53e4dceefd7d79452c86fd4624919ec8b56a6242a534111d6c3",
+      "provenance/red-results.trx": "a87b0a35d99541bdf3dddae9d6893ba2ff83071a92cb26eb7d3bb80084001300",
+      "provenance/red-test.log": "5426b57837e9640a18fed7f71f7b2e623df5cebbae2e7beba50c6f496205fea9",
+      "provenance_profile/green-results.trx": "8d9f232b4492f4e03ac8d6b48745c21b7658510f277f2134bd86692455702394",
+      "provenance_profile/green-test.log": "3e7082b1e9cd1717c1c925495b046fa33167a5d69983061e7ceb3e8558b6c7c7",
+      "provenance_profile/red-build.log": "afecb39a9547bb596d6f719824868910756481de4cf7eabf20808ad25b121b41",
+      "provenance_profile/red-discovery.log": "290d1fc5e952e0436a4d33000459142ced54747e0b1bf517e4e59ab787cfab90",
+      "provenance_profile/red-results.trx": "b0e5bd2ff23c868e5cc365bfe28ac8dc2ef4711a7d25d83129120874f95517ef",
+      "provenance_profile/red-test.log": "5d4ca8979c02975acd90f5d6c67fcd55b5f953203eb5d7218218200f1b8a24e9",
+      "provenance_rows/green-results.trx": "40c2242f73fe00376e4a78b9838f93aea7403bc5cce615bfacb5d9fe68c3659d",
+      "provenance_rows/green-test.log": "4cbc76345f5c84edc69c1e21749c8f73ec7dba4b6b44e423e5775d103cacf5ee",
+      "provenance_rows/red-build.log": "1dfed746a0901fb8c7943ea76c3ffab7cea393d308dc3c8c4a12c02008b846ad",
+      "provenance_rows/red-discovery.log": "53573a4e169a49dc5b9609a711a4d6994ff94ea500e723ae338a6526a83fc021",
+      "provenance_rows/red-results.trx": "253481b103f194010c6ac4778b4a9586860f7b537dc1d02b01ada9d08715995a",
+      "provenance_rows/red-test.log": "353f1316cfe7e50cee39bfe4e9707c4669d39927d998c3c740070a9df77db9f5",
+      "reader/green-results.trx": "2ac4e6951fce9e006d195256e9a42220caeff2baf1e7767e49f1e79ead3dd40f",
+      "reader/green-test.log": "2083be9245a7ac85f15b78fb809ac0eb0c72da2c366d4ec109dcf016e8b43483",
+      "reader/red-build.log": "631549507b3933d6fc85e6c7154866b4a93588fb2f6d305e6843d730238cb2cc",
+      "reader/red-discovery.log": "b2606e835128e5f6a740428c1e8cfdaa630163a8300f49b598c9726eb190ec96",
+      "reader/red-results.trx": "7f593cef531317e33c3550d7463eb1f8deb2c84f0481f14569d26ff19f0b32c1",
+      "reader/red-test.log": "fa54ecd24244097239095f375818865ee4d0f58fdd5e9c1e44da73e78353fe5d",
+      "reader_sheet/green-results.trx": "040abe1e914ab31ce539c255402ea58c8c72292124b34ad4a641673e16031838",
+      "reader_sheet/green-test.log": "1ebb8959abffb05932bdf6889ca6d9f95678c3ec7c854b8de6b2ea1201fcb2ed",
+      "reader_sheet/red-build.log": "1828085cff399e25eb0b89a6154021f2a431f227a61eb32d3f2f5fb22dcbcd65",
+      "reader_sheet/red-discovery.log": "530110f68bf5250ac8fffeb90a8d445e55c39b5b98a5de6c468b7e4a60cd008c",
+      "reader_sheet/red-results.trx": "dfea9df700352f24b0a73350285b49351d4298025102c1c5f79b0cd7afc365e9",
+      "reader_sheet/red-test.log": "cb81137a49d206043e6214c30099e65b94fbe399764142bb5cb9733132246675",
+      "reference/green-results.trx": "d72126c7c9bc131c4c528fe2445831fdf8f30236e5b7eb01d7e97f2fbad58aa6",
+      "reference/green-test.log": "b6ed84fa5c603b82b4b08bb5e6c23866d41c5cc0854c51d200f039e45e568b05",
+      "reference/red-build.log": "a0ca08163c2cf32f51a22ecd42d24ff9c98d00b168a2e5141b80f0a7cbaa209f",
+      "reference/red-discovery.log": "36eab4137696ad8fba8817e0b53cebc122bb647cb7a8f45feef0bad22e326060",
+      "reference/red-results.trx": "500ae145659b2aac40769688bfca15bbfa675282b10b5b05961afc129371f44f",
+      "reference/red-test.log": "9b9d0c8907d0b5c291ac4712de201616bdf07fd85b97a2e5dab5c6df272cf2dd",
+      "reference_period/green-results.trx": "9722822f9120bbe265b6b0e4f1aa97f6d8f6c2479f79d6bb4b3d6427da9eb9d5",
+      "reference_period/green-test.log": "7d5291dc972f312bf71b44eb74d58f52c2c0c168cb3c4b03a7a0f1f4e6cc9413",
+      "reference_period/red-build.log": "8cc2d9de0a988e9f41eeb10861b6d96a24efc7ad6852be1546f3ba7c1b6e65f7",
+      "reference_period/red-discovery.log": "decd251b8ebe2f0d30d918d44db13ac2e3428bb5f98cda7ab06e71555cd0a6dc",
+      "reference_period/red-results.trx": "878b90699e3c0256e7beca3c1f6873f1f425693e689c07b01b925992c1ffaa54",
+      "reference_period/red-test.log": "848a356f9dc57103c2714996fd463dac21d829fe332b3748ff8341e06b35d8f8",
+      "reference_school/green-results.trx": "01f361ca4bb0a4756ca78a6f869b32b03baf9c04ca353551ba8e41d38a3706a7",
+      "reference_school/green-test.log": "98d745f8d6bd121de6f34152ba6cafa291fcd4bd22680e23023701c9c532712b",
+      "reference_school/red-build.log": "8cc2d9de0a988e9f41eeb10861b6d96a24efc7ad6852be1546f3ba7c1b6e65f7",
+      "reference_school/red-discovery.log": "6c7e87dc789a088fc0665b032c4a3608688fe41a883970eb226e238d3197e4a8",
+      "reference_school/red-results.trx": "dda2a15b5216c6bd5758bb5b643d7584c19749e51997476b0ce397c0c0ed6c07",
+      "reference_school/red-test.log": "b0ad464ea20ce7e09cea982ba0795b02ff85122465178a8ed1008d2357f91d64",
+      "shape/green-results.trx": "2caa72e49d52a6c181815680bc1c2666656d0e1410fa2f6cfb243a527ed71311",
+      "shape/green-test.log": "2e3b49f9bc36c4a49fed6d58b0493ea8e12f69bc1f7229fee1875b1fcfd92d7f",
+      "shape/red-build.log": "be34ce59d972005117d78f60b47881216a3297c1d11e835dd1e4e18c27f6149a",
+      "shape/red-discovery.log": "df9584da6958f5c7988de5908be8100c06b7b08f6bb69aa4a594d41090e23e8d",
+      "shape/red-results.trx": "15cab2d8f4bf5a1de9dbac2627b9b4f1b3fc0a1cef5a09732105cec861131578",
+      "shape/red-test.log": "2706f69688052b880c50c88f470a645a22f6bd69bb015663db651605bc9ee76b",
+      "table/green-results.trx": "c1cc8caab39db993e7866a05ac19334a3a97f352e02c6aaaa5f12df63e4e943b",
+      "table/green-test.log": "69bbeceb8620976eb634628959b5cf287a3f43ea87c288ad109c794de99859ca",
+      "table/red-build.log": "cb7b46407249190a77fd44cb908caf1e9f4b13aaeaafcc62a68db343992afa84",
+      "table/red-discovery.log": "c93c3c38b5740665991435d6c5f95833e6b96a390e7a15bd2bb362beacd51ef1",
+      "table/red-results.trx": "b3b5c15e442600d17afd478e51235003842d256b57c52c0ab2c7b99c1e6130d3",
+      "table/red-test.log": "11f4293b89ade9d55cfc77662061a53c0ce18485d2b5dd195912211009fb55de",
+      "transaction/green-results.trx": "c3b95e1f0b8c58c0a68ce65bb221349e2c1452b9c36d0f5b2c02ab1997cada6f",
+      "transaction/green-test.log": "859b62b2d34feb907dd1702c43f6a899502505130b6dd5f7fb0c0015a61f3bd3",
+      "transaction/red-build.log": "54895bacdbc31d038dd914a14d7eb4fe37185602904e657479a675bf838179c5",
+      "transaction/red-discovery.log": "06fae3741e68856def16b48c34c6119225e1767f25b4bdc8f999391674a121cf",
+      "transaction/red-results.trx": "0d991d57767aa9d99d89701581ae6c1bb994b20795ec810a3c4d26292810f3bb",
+      "transaction/red-test.log": "772618b722ee70e51dfeb9aa5d0ce81d30e48196acfefdce0805725b2c240168",
+      "transaction_bulk/green-results.trx": "702f9010ec4af2b437f9b57cb15c39a9ce254dec038e6825e42e3ae77f4c8eca",
+      "transaction_bulk/green-test.log": "04885da9fc57f474b2f65496029dbe2967f0533c280c91696b48775e0398f5a2",
+      "transaction_bulk/red-build.log": "cb7b46407249190a77fd44cb908caf1e9f4b13aaeaafcc62a68db343992afa84",
+      "transaction_bulk/red-discovery.log": "721466a7be2880b2fabd4361777cd5971971fd7ca07a65c64abfb65a8e328011",
+      "transaction_bulk/red-results.trx": "6dc5fe4dd9ccb5c6b69eae7b7e3c73681028fc0d7bff7bb49b39e83df86a0402",
+      "transaction_bulk/red-test.log": "e8dd0098626936456e71ccfdfc5026d5807f68f17e55413e70b14e9b716cb3ae",
+      "transaction_existing/green-results.trx": "76919c044cb4adcc69cedbc677a7265f5055b743dea584ea2a3c7f63b6611e6d",
+      "transaction_existing/green-test.log": "ea1805e2eb80791a133f47aec9d9505317b58a2d3e139e09c17b41b98f5f88c9",
+      "transaction_existing/red-build.log": "1dfed746a0901fb8c7943ea76c3ffab7cea393d308dc3c8c4a12c02008b846ad",
+      "transaction_existing/red-discovery.log": "80e2e8a7d4d9faa2f14ee962176899c7d3d270b4e0ca8262b1da7c23d7b6acb8",
+      "transaction_existing/red-results.trx": "7b8fd71466c934c690e59cabbd92105e4801e07be565de258748e4f8aff546e9",
+      "transaction_existing/red-test.log": "d57401e067ac03c5c56f35dc7b883c916350ad1f595dfb2498b1b75bd3193372"
+    }
+  },
+  "historicalOriginalTableTest": {
+    "status": "recovered_exact_bytes_but_superseded_by_verified_identity_schema",
+    "source": "/home/cys/.codex/sessions/2026/10/07/rollout-2026-10-07T12-06-47-01a1148a-dd82-7e62-854c-90d289b82601.jsonl:1705",
+    "artifact": "evidence/historical-table-test.cs.txt",
+    "sha256": "a7cc5f1760e937f10d209297cdc59fc87eb999641a6505e4115839ee0698fb1d",
+    "test": "TeacherClassHourDataTableTests.Target_table_has_45_typed_columns_and_inserts_one_row_per_source_row",
+    "cannotGreenAgainstFinalImplementation": "The original test calls the removed four-argument CreateDataTable API and asserts 45 bulk columns including manually supplied RPT_SEQ. Formal read-only metadata established RPT_SEQ IDENTITY(1,1), so final bulk mapping has 44 columns and omits RPT_SEQ."
+  },
+  "remediationCoverage": {
+    "finalCommittedTestCasesRedGreen": 22,
+    "sameNamedHistoricalCases": 21,
+    "supersededHistoricalCases": 1,
+    "historicalBatchTestFileSameBytes": 4,
+    "historicalBatchTestFileChanged": 5,
+    "historicalSequenceGapRemains": true,
+    "reviewStatus": "APPROVED_PROSPECTIVE_ONLY_WITH_HISTORICAL_SEQUENCE_GAP"
+  },
+  "historicalTestFileComparison": [
+    {
+      "phase": "contract",
+      "recordedRedTestFileSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "committedFinalTestFileSha256": "355de2f0d32b66510a239097fc5d8d797cca030fc30e167963da8efcd80bbc4c",
+      "sameBytes": true
+    },
+    {
+      "phase": "provenance",
+      "recordedRedTestFileSha256": "dc8d105c43dfb6b60f234a1f8e96e199723c4f5047f92e0c49134ebdad05f414",
+      "committedFinalTestFileSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "sameBytes": false
+    },
+    {
+      "phase": "reference",
+      "recordedRedTestFileSha256": "5d84ae84c7d537d230e844928ad79746b75f33d8d2f7a564d9f04f795777908c",
+      "committedFinalTestFileSha256": "5d84ae84c7d537d230e844928ad79746b75f33d8d2f7a564d9f04f795777908c",
+      "sameBytes": true
+    },
+    {
+      "phase": "shape",
+      "recordedRedTestFileSha256": "b67c28f3c203b2e3940e6e703c229376cea9c865b7368b1cd6c958672156bd1c",
+      "committedFinalTestFileSha256": "04bc26fe55e553f95e6e2d007e1586c088982bed928e450f49c948fdede3d5a4",
+      "sameBytes": false
+    },
+    {
+      "phase": "transaction",
+      "recordedRedTestFileSha256": "106a5492fe485a685d316b45e3d289265eb7631b5fa05b6e287317304ea7d7df",
+      "committedFinalTestFileSha256": "3be451125353ab4825f1ac8705eab4aa63d5ea9cf4d4b32eab3266316170070f",
+      "sameBytes": false
+    },
+    {
+      "phase": "table",
+      "recordedRedTestFileSha256": "a7cc5f1760e937f10d209297cdc59fc87eb999641a6505e4115839ee0698fb1d",
+      "committedFinalTestFileSha256": "54867a6b0822ff5ff39c028576e2b148e2b90c24ba30933abc95710d47278e44",
+      "sameBytes": false
+    },
+    {
+      "phase": "manifest",
+      "recordedRedTestFileSha256": "ac66b4dc95d2f5bccd93a8c9d6b0f8f142cfa11146db7d055cec263ea1ce7f40",
+      "committedFinalTestFileSha256": "8eb694289522545c9c467031b5bd3e9a6448708c596fbdc8c837c7cb2e5183c9",
+      "sameBytes": false
+    },
+    {
+      "phase": "reader",
+      "recordedRedTestFileSha256": "0135275af8eaf7a1b7256cdff2d7ca8e6a47943b68a9434552950ac8ccf18242",
+      "committedFinalTestFileSha256": "0135275af8eaf7a1b7256cdff2d7ca8e6a47943b68a9434552950ac8ccf18242",
+      "sameBytes": true
+    },
+    {
+      "phase": "json",
+      "recordedRedTestFileSha256": "bba349c0efb8c7174475f954d9bc3fd611219809359062902f9c32c1968470ab",
+      "committedFinalTestFileSha256": "bba349c0efb8c7174475f954d9bc3fd611219809359062902f9c32c1968470ab",
+      "sameBytes": true
+    }
+  ],
+  "reviewedUtc": "2026-10-08T01:08:26.986587+00:00",
+  "reviewConclusion": "Second reviewer approved 22/22 final committed tests as prospective remediation. One original table test is precisely recovered but superseded by verified identity semantics; five historical RED batch test-file hashes evolved. Historical pre-fill review is not restored."
+}

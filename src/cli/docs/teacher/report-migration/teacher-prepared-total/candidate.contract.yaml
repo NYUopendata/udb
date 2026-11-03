@@ -1,0 +1,124 @@
+schema: ipweb.teacher.derived-report-contract.v1
+id: teacher.stat_university_regular_teacher_prepared_by_total
+version: 0.0.3
+status: HISTORICAL_APPROVED_CANDIDATE_SUPERSEDED_BY_FORMAL_1_0_0
+formal_authority: ../../../contracts/teacher-prepared-total.contract.yaml
+report: 教1-3
+depends_on:
+  importer_contract: ../../../contracts/teacher-stat-teacher-integration.contract.yaml
+  importer_version: 1.0.5
+  importer_commit: 3c7c305ffa730646a185eb5dc86ad1a4f671f89c
+  closeout_commit: dad069ccebbe21d02896386b95437c1a902aee3e
+classification: derived_report_no_new_import_command_no_reimport
+runtime_changes: none
+long_term_deliverable:
+  pure_oracle: tools/acceptance/report_oracles/teacher_integration.py#appointment_totals
+  input: exact_17_column_source_detail_readonly_materialized_rows
+  output_key: [academic_year, padded_school_code, official_post]
+  output_fields:
+    - TOTAL
+    - PROFESSOR
+    - ASSOCIATE_PROFESSOR
+    - ASSISTANT_PROFESSOR
+    - LECTURER
+    - PROJECT_PROFESSOR
+    - PROJECT_ASSOCIATE_PROFESSOR
+    - PROJECT_ASSISTANT_PROFESSOR
+    - PROJECT_LECTURER
+    - TECHNOLOGY_PROFESSOR
+    - TECHNOLOGY_ASSOCIATE_PROFESSOR
+    - TECHNOLOGY_ASSISTANT_PROFESSOR
+    - TECHNOLOGY_LECTURER
+    - OTHER
+rules:
+  row_filter: employment_equals_專任
+  group_existence: preserve_each_full_source_school_official_group_even_zero_recognized_buckets
+  school_code: PadLeft_4_no_numeric_parse
+  signed_school_code: literal_left_padding_minus1_becomes_00minus1_not_minus001
+  appointment: {編制內: In, 編制外: Out}
+  teacher_kinds:
+    normal: [一般教師]
+    project: [專案教學人員]
+    technology: [專業技術人員, 專業技術教師]
+  ordinary_ranks: [教授, 副教授, 助理教授, 講師]
+  other_source_ranks: [教官, 護理教師, 護理臨床指導教師, 運動教練, 助教]
+  other_sql_ranks: [Military Instructor, Nursing Teacher, Clinical Preceptors, Coach, Teaching Assistant, Other]
+  other_rank_kind_filter: none
+  unknown_rank_and_before86: excluded_from_numeric_buckets_but_group_retained
+  totals: sum_13_buckets_not_unfiltered_raw_count
+  gender: aggregate_both_no_gender_output
+  source_domain: normalized_17_width_known_appointment_numeric_Count_locked_fixture
+  outside_source_domain: oracle_explicit_validation_not_new_importer_semantics
+  domain_failure: ValueError_for_non17_width_or_full_row_unknown_appointment
+legacy:
+  source: STAT_TEACHER_INTEGATION_STATISTICS
+  view: OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW
+  ddl: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW.md
+  consumer: IP_Web.Domain.Teacher/ServiceLayer/StatUniversityRegularTeacherPreparedByTotalService.cs
+  references: [SYS_RPT_MST, SYS_B_UNIVERSITY, OPENDATA_B_SBRD_UNIVERSITY_MTL]
+  view_filters: [REGULAR_Full, university_type_not_Air]
+  view_group: [YEAR, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID, BUILD_TYPE_NAME, UNIVERSITY_TYPE_NAME, UNIVERSITY_ID, UNIVERSITY_NAME, OFFICIAL_POST, OFFICIAL_POST_ID, ACTIVE, UNIVERSITY_KEY]
+  semester: joined_in_period_projection_but_not_grouped_or_filtered
+  period_projection: DISTINCT_RPT_MST_KEY_YEAR_SEMESTER
+  join: inner_joins_not_optional_lookup
+  data_source: no_filter
+  historical_school_key: Current_uses_key_else_group_key
+  null_school_state: SQL_CASE_when_not_Current_unknown_falls_to_ELSE_UNIVERSITY_KEY
+  consumer_audit: ACTIVE_N
+  consumer_public: ACTIVE_Y
+source_profiles:
+  stat:
+    profile_id: profile-9ec0a2ae71821e43
+    sheet: 1-3
+    role: department_detail_summary_independent_oracle
+    sha256: 9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507
+    data_rows: 4113
+    metadata_columns: 7
+    numeric_columns: 68
+    source_to_detail_cells: 279684
+    mapping: header_rows_3_to_6_merged_dimensions_official_kind_rank_gender
+    department_grain: [year, school_code, department_code, department_name]
+  technical:
+    profile_id: profile-f6c1a484ff31db8c
+    sheet: 教1-3
+    role: school_official_summary_crosscheck_not_second_import
+    sha256: d4742f2a57929174b2b16d2dd30b7b5cf79f3e7430016a7454eb31087bbc886c
+    data_rows: 144
+    schools: 73
+    metadata_columns: 6
+    numeric_columns: 14
+    source_to_report_cells: 2016
+    template_rows: exclude_rows_without_school_code_or_exact_編制內_編制外_label
+acceptance:
+  database: existing_isolated_teacher_container_only
+  view_change: create_exact_existing_ddl_after_root_approval_no_predicate_change
+  no_new_import: true
+  no_reset: true
+  no_publish: true
+  expected_year: 114
+  existing_raw_batches: 2
+  output_groups: 280
+  view_numeric_cells: 3920
+  actual_view_columns: 25
+  metadata_columns: [YEAR, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID, BUILD_TYPE_NAME, UNIVERSITY_TYPE_NAME, UNIVERSITY_ID, UNIVERSITY_NAME, OFFICIAL_POST_ID, OFFICIAL_POST, ACTIVE, UNIVERSITY_KEY]
+  metadata_cells: 3080
+  identity_assertion: exact_multiset_and_unique_280_keys_no_dictionary_overwrite
+  current_fixture_relation_scope: one_semester_current_unique_reference_matches_only
+  pure_raw_oracle_relation_coverage: none_use_separate_relation_boundary_QA
+  reference_preservation: exact_SYS_RPT_MST_SYS_B_UNIVERSITY_MTL_snapshot_hashes_before_after
+  source_total_per_batch: 41649
+  expected_total_two_batches: 83298
+  preserve: all_116199_existing_rows_and_SYS_SEQ116198_exact_hash
+  sentinel_and_115_retry: unchanged_outside_114_report
+  formal_reference: NOT_RUN
+gates:
+  candidate_source_readonly_parity: PASS_NOT_ACCEPTANCE
+  contract_QA: ROOT_APPROVED
+  behavior_RED: ROOT_VALID_RED_PASS
+  locked_test_sha256: edf9ad2ec3b00fb6f8225e46a475c0fde764d9f2edafb123594d29e48a43a2a0
+  regression_test_sha256: d4b7512adbc0357b5186b6454de66c12bcf631953cd146a7764c1d49c59b3d56
+  padding_RED: ROOT_VALID_RED_PASS
+  domain_guards: POST_FILL_CHARACTERIZATION_3_PASS
+  pure_oracle_fill: GREEN_13_CASES_FULL_PYTHON240_PASS
+  actual_SQL_view: PASS_ISOLATED_FULL25_COLUMNS_FORMAL_NOT_RUN
+  commit: 43f889baf45b78cce78ddd4e89fcd9fa45fdf7ef

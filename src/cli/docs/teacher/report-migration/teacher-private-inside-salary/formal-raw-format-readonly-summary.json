@@ -1,0 +1,22 @@
+{
+  "schema": "teacher9.formal-raw-format-readonly.v1",
+  "checkedUtc": "2026-10-08T06:44:24.675459+00:00",
+  "database": "HEIP_114_PRODUCTION",
+  "scope": "YEAR=114, DATA_SOURCE=MOE, OFFICIAL_POST=In, TEACHER_KIND=Normal",
+  "query": "SELECT UNIVERSITY_KEY,CONTRACT_RANK,AVG_SALARY,AVG_RATIO FROM dbo.MOE_TEACHER_AVG_SALARY WHERE [YEAR]=114 AND DATA_SOURCE='MOE' AND OFFICIAL_POST='In' AND TEACHER_KIND='Normal'",
+  "rows": 400,
+  "salaryWithComma": 400,
+  "salaryExactThousandsGroupedFromSource": 400,
+  "salaryMaxLength": 7,
+  "ratioFractionDigitsHistogram": {
+    "0": 223,
+    "2": 177
+  },
+  "ratioFixedTwoDecimalExactRows": 177,
+  "ratioTrimmedTrailingZeroExactRows": 388,
+  "ratioOtherFormatRows": 0,
+  "ratioLeadingZeroBeforeIntegerRows": 0,
+  "ratioFractionEndsInZeroRows": 12,
+  "comparison": "Source ratio*100 rounded AwayFromZero to 2 decimals. No raw monetary values retained.",
+  "formalWrites": 0
+}

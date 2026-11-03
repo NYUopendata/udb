@@ -1,0 +1,13 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "-c",
+  "Release",
+  "--no-build",
+  "--nologo",
+  "--logger",
+  "trx;LogFileName=teacher16-gate3-full-unit.trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-not-rehire-reasons/evidence"
+]

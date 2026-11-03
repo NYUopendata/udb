@@ -32,6 +32,15 @@ def test_snapshot_hash_and_empty_table_verification(tmp_path):
     assert "NOW_VALUE = 0" in plan["verify"]
 
 
+def test_teacher_snapshot_requires_captured_views(tmp_path):
+    manifest = snapshot(tmp_path, database="IPWEB_TEACHER_REAL_TEST")
+    manifest["schema"] = "ipweb.teacher.formal-reference-snapshot.v1"
+    manifest["views"] = {"OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW": {}}
+    (tmp_path / "snapshot.json").write_text(json.dumps(manifest))
+    plan = op.load_plan(tmp_path)
+    assert "OBJECT_ID(N'dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW', N'V')" in plan["verify"]
+
+
 def test_tampered_sql_rejected(tmp_path):
     snapshot(tmp_path)
     (tmp_path / "bootstrap.sql").write_text("DROP DATABASE other;")

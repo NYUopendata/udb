@@ -7,7 +7,9 @@
 支援兩種輸入，不會自動連線正式資料庫：
 
 - `bootstrap-summary.json`：由 `src/cli/tools/acceptance/bootstrap_acceptance_db.py render` 產生的模擬資料。套用 00、01、02、03、90 SQL，刻意不執行 04 reset。
-- `snapshot.json`：由 `src/cli/tools/acceptance/snapshot_student_references.py` 產生的正式對照快照及 `bootstrap.sql`。驗證 manifest 所列全部資料表與列數，報表保持空表、序號為 0；不代表完整 schema／資料值等價驗證。
+- `snapshot.json`：由 `src/cli/tools/acceptance/snapshot_student_references.py` 或 `snapshot_teacher_references.py` 產生的正式對照快照及 `bootstrap.sql`。驗證 manifest 所列全部資料表與列數；教師快照另驗證所列報表 view 存在。報表保持空表、序號為 0；建庫檢查本身不代表完整 schema／資料值等價驗證。
+
+教師正式快照的 `bootstrap.sql` 另在交易內執行教1-5 `LEVEL` 檢查：完整9筆參照、啟用的 `B1＝副學士`，以及無未核准的「專科」別名。檢查語法見 `src/cli/docs/teacher/report-migration/teacher-prepared-degree/verify-level-bootstrap.sql`；view仍按原定義從 `EDUCATION` 產生學位名稱。
 
 先使用上述工具取得產物；這個 operation 負責套用產物，不負責授權、擷取或更新正式資料。SHA-256 只能檢查產物一致性，不能證明來源可信，禁止套用未審核 SQL。
 

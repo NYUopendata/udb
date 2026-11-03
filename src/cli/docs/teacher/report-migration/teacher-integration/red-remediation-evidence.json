@@ -1,0 +1,162 @@
+{
+  "schema": "ipweb.teacher.behavior-red-remediation.v1",
+  "status": "ROOT_FINAL_PASS_WITH_DISCLOSED_LIMITS",
+  "preservedEvidenceRoot": "src/cli/.local/teacher-red-remediation/evidence-snapshot",
+  "preservedRedStubRoot": "src/cli/.local/teacher-red-remediation/red-snapshot",
+  "historical_sequence_gap": true,
+  "root": "/tmp/teacher-red-remediation-MAr6El",
+  "tests": {
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/StatTeacherIntegrationProvenanceTests.cs": "358a7b25332d27ca8e9594c3709b70d3d079545e3a7df7510c8204be93cf6227",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/StatTeacherIntegrationReaderTests.cs": "1763eb63eab302a3316e91191f8d464ebdff718b6df60cf31441699148e2f2a0",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/StatTeacherIntegrationOutputTests.cs": "1a3f3a5c898f35f3f876568d478d692d2ce087d0c743ca2fe1e80940706ac5c0"
+  },
+  "stubs": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs": "76746d35f1c410aa3d524a9fefeedecc0d6fbe83d63aa77123303eb58716af98",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs": "2d3f0cb9854e20378a49e458e02668da2352ed0e5845da212e9e5bf161e1d01c",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatTeacherIntegrationPersistence.cs": "45033eb34e35de4fb0fd0bd1fbf45c655d328c751d2b026308c5d68c845fe4c3"
+  },
+  "evidence": {
+    "evidence/build.json": "4e7d58bbec05c85e3f0957f75bcc981406e754e5e68306fafc1a135eef1c288f",
+    "evidence/build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/build.stdout.log": "64e2e80b887ff3aa875b0e79e8d4fb63f11c0abae403ac57cb9aadb43b740d0d",
+    "evidence/discover.json": "3b7191a19e7cefec432db8cdcc47566f69d7e213805459c2c46057d57b6cfe96",
+    "evidence/discover.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/discover.stdout.log": "6a6acd79782d0655dff71df4aa6fb72919ffd8ad4d0671b6953b1a4f8a18a2e4",
+    "evidence/red.json": "d5a3571776b58976edb9676684827f5e0b127fba9ca91cf6e1c7e219100a726b",
+    "evidence/red.stderr.log": "48cc10856b7b3580c19873a02478cd150aa95f44a2dd2131248df47a1b267d5b",
+    "evidence/red.stdout.log": "9d47c5d5ea380e7d0957d0a7a3edb4182d7ae577c78666fae0a094e22d4138d9",
+    "evidence/red.trx": "9cd950d93b9270ad341a631e4f060dea1055d04b0b92b1f753e80dfd53f27113",
+    "evidence/skill-red.trx": "0f9aaefebcf5981870efaf875b96afac3da954ed34010739e33b0438105dc11c"
+  },
+  "cases": [
+    {
+      "id": "3a65dd9f-38ce-83ff-a941-db8cf30aa5af",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationOutputTests.Json_provider_atomically_refuses_existing_artifact_without_changing_it",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.IOException)"
+    },
+    {
+      "id": "32ab5b44-1dfa-c9a4-99f9-4a72c32abc7f",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"outputHash\", code: \"SourceProvenanceMismatch\")",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Accounting.AccountingImportException)"
+    },
+    {
+      "id": "db43dcb5-7b66-e6e8-356b-d56c645dbceb",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"whitespace\", expected: 2)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   1"
+    },
+    {
+      "id": "3827435c-0941-5067-ba78-eeacbe183814",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"formula\", expected: 2)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   1"
+    },
+    {
+      "id": "ff436be8-2630-8fae-a24d-0155a7bb5444",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"emptyString\", expected: 2)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   1"
+    },
+    {
+      "id": "7ac9d70b-7127-bb68-47b8-d330e4dc051c",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"source\", code: \"SourceProvenanceMismatch\")",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Accounting.AccountingImportException)"
+    },
+    {
+      "id": "32119b47-fec8-03a4-c15f-166805ca7f64",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"metadata\", expected: 2)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2\nActual:   1"
+    },
+    {
+      "id": "5be794c7-f108-3766-baef-8062e24c30fe",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"sourceHash\", code: \"SourceProvenanceMismatch\")",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Accounting.AccountingImportException)"
+    },
+    {
+      "id": "7dcf87e9-791d-e8de-f7d8-c9ebf8a1bcbc",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"manifest\", code: \"SourceManifestUnavailable\")",
+      "outcome": "Failed",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Accounting.AccountingImportException)"
+    },
+    {
+      "id": "df954350-57e9-dc27-e913-55c724e5ca9e",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"blank\", expected: 0)",
+      "outcome": "Failed",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 0\nActual:   1"
+    }
+  ],
+  "buildWarnings": {
+    "count": 50,
+    "triage": "baseline unrelated test nullability/analyzer warnings; no compiler errors; inspect build.stdout.log"
+  },
+  "scope": "10 existing cases unchanged; no runtime or DB mutation",
+  "greenCases": [
+    {
+      "id": "db43dcb5-7b66-e6e8-356b-d56c645dbceb",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"whitespace\", expected: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "id": "ff436be8-2630-8fae-a24d-0155a7bb5444",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"emptyString\", expected: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "id": "5be794c7-f108-3766-baef-8062e24c30fe",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"sourceHash\", code: \"SourceProvenanceMismatch\")",
+      "outcome": "Passed"
+    },
+    {
+      "id": "32ab5b44-1dfa-c9a4-99f9-4a72c32abc7f",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"outputHash\", code: \"SourceProvenanceMismatch\")",
+      "outcome": "Passed"
+    },
+    {
+      "id": "3827435c-0941-5067-ba78-eeacbe183814",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"formula\", expected: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "id": "3a65dd9f-38ce-83ff-a941-db8cf30aa5af",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationOutputTests.Json_provider_atomically_refuses_existing_artifact_without_changing_it",
+      "outcome": "Passed"
+    },
+    {
+      "id": "7ac9d70b-7127-bb68-47b8-d330e4dc051c",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"source\", code: \"SourceProvenanceMismatch\")",
+      "outcome": "Passed"
+    },
+    {
+      "id": "7dcf87e9-791d-e8de-f7d8-c9ebf8a1bcbc",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationProvenanceTests.Invalid_provenance_stops_before_any_reference_lookup(broken: \"manifest\", code: \"SourceManifestUnavailable\")",
+      "outcome": "Passed"
+    },
+    {
+      "id": "df954350-57e9-dc27-e913-55c724e5ca9e",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"blank\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "id": "32119b47-fec8-03a4-c15f-166805ca7f64",
+      "name": "IPWeb.AccountingImport.UnitTests.StatTeacherIntegrationReaderTests.Physical_blank_is_distinct_from_explicit_strings_formula_and_metadata(kind: \"metadata\", expected: 2)",
+      "outcome": "Passed"
+    }
+  ],
+  "productionHashes": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationReadSourceStage.cs": "c11c7bd6bdf8fbed4bec3966f5f14ed2c817123700f5133d20fe3675666865c1",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/StatTeacherIntegrationWorksheetReader.cs": "9d688de056d08df41ca58b9ac6a805051f0c1e143adb9dbc420cf281dcb08e45",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatTeacherIntegrationPersistence.cs": "e199766eb607cfd25ca2761052045957fdd1826462172263a59a11ea5e58e31d"
+  },
+  "greenEvidence": {
+    "evidence/green.stdout.log": "ca230444f5112cad32be3a79df8a680ca8ddea8b32001a021c8f84e6fcf8aa3d",
+    "evidence/green.json": "7bc9293553dcb923424570aeccf27b2a37cc3eb0ba406b262f879b3e663a430d",
+    "evidence/green.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/green.trx": "09f15aa57c66749ebd3033a682015953ed08c171dbff319422f9aa2588b1d3cb"
+  },
+  "redReview": "root independently reviewed 10 assertion failures and authorized GREEN"
+}

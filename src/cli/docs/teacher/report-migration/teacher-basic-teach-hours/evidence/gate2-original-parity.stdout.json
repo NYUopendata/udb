@@ -1,0 +1,33 @@
+{
+  "mode": "independent original XLSX comparison; no mapping or normalizer import",
+  "cases": {
+    "tvedb": {
+      "original_sha256": "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd4fb90d9e23b1ec",
+      "mapping_sha256": "cfb3443d6e6f69d16a9758ef368bbc818243916bab1d576d5341cb80336a64b7",
+      "flat_sha256": "ac878f4c21ee92b61ad801f8c8bd8b79c83fe72cbb15a707078d0a83584be8d8",
+      "report_sha256": "50f4a15cbd800fb4febd426176c05e9b5ece0aa66cfa187ffa0b32d51f687bdc",
+      "manifest_sha256": "1ef35a8f0af4da8dd114a618d29cd169f72e7d21e48cf794d4f0b25e31176993",
+      "source_sheet": "教19",
+      "source_first_row": 6,
+      "source_last_row": 152,
+      "rows": 147,
+      "columns": 10,
+      "compared_cells": 1470,
+      "different_cells": 0
+    },
+    "moe": {
+      "original_sha256": "f576f80fad35e4fad230f3ac283d4db82276486315d582807df0307b3fe80539",
+      "mapping_sha256": "38cbc4f99dba19790bae9cb955f16d37683da2adcf0e323d4759c3f1c370389e",
+      "flat_sha256": "f7e0f33f931ee75bf3895ac85ec9e4754bfe9f6472c285592344f054d5127add",
+      "report_sha256": "cf3f81582cf83da47c5c2679245c912bf6ded63aad3f5cb6cd398b0fd369356c",
+      "manifest_sha256": "cf145e10b4a67439faaa5ea29e922b0f13fb7f398321fcc8d9c917f1f5fe365e",
+      "source_sheet": "工作表2",
+      "source_first_row": 2,
+      "source_last_row": 150,
+      "rows": 149,
+      "columns": 8,
+      "compared_cells": 1192,
+      "different_cells": 0
+    }
+  }
+}

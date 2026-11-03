@@ -1,0 +1,8 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "python3",
+    "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/verify_gate3_preview.py",
+    "/tmp/udb-teacher18-gate3-preview.json"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "ipweb.teacher.integration-formal-sop-acceptance.v1",
+  "date": "2026-10-07",
+  "source": {
+    "year": 114,
+    "file": "11410/資訊公開/教育部/統計處/教職類/專兼任教師整合數據.xlsx",
+    "sha256": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+    "rows": 58098,
+    "columns": 17,
+    "rawToNormalizedCellsComparedIncludingHeader": 987683,
+    "mismatches": 0,
+    "normalizationConfig": "normalization.json",
+    "normalizationOutput": "src/cli/.local/teacher-integration-sop-final-20261007",
+    "sourceRowMapping": "contiguous_2_through_58099",
+    "columnMapping": "identity_1_through_17",
+    "allowedDataRowTransforms": []
+  },
+  "formalReference": {
+    "sources": ["HEIP_114_PRODUCTION", "IP_114_PRODUCTION"],
+    "access": "SELECT_only",
+    "targetContainer": "udb-acceptance-teacher-level-complete-20261007",
+    "database": "IPWEB_TEACHER_REAL_LEVEL_20261007",
+    "port": 14351,
+    "bootstrapEvidence": "../teacher-prepared-degree/level-bootstrap-verification-2026-10-07.json",
+    "universityCodesInSource": 147,
+    "universityCodesResolved": 147,
+    "periodYear": 114,
+    "periodSemester": 1,
+    "periodKey": "00002090C5F2",
+    "targetInitiallyEmpty": true,
+    "levelReferenceRows": 9,
+    "productionWrites": 0
+  },
+  "preview": {
+    "provider": "json",
+    "sourceRows": 58098,
+    "preparedRows": 58098,
+    "databaseSideEffects": false,
+    "rawToJsonRowsCompared": 58098,
+    "rawToJsonBusinessFieldsCompared": 1220058,
+    "mismatchedRows": 0,
+    "countSum": 81512,
+    "receipt": "src/cli/.local/udb-acceptance-teacher-level-complete-20261007/teacher-sop-json-stdout.json"
+  },
+  "firstImport": {
+    "provider": "mssql",
+    "processExit": 0,
+    "committedRows": 58098,
+    "databaseRows": 58098,
+    "countSum": 81512,
+    "businessSequence": 58098,
+    "jsonToDatabaseRowsCompared": 58098,
+    "mismatchedRows": 0,
+    "receipt": "src/cli/.local/udb-acceptance-teacher-level-complete-20261007/teacher-sop-sql-first-stdout.json"
+  },
+  "repeatImport": {
+    "processExit": 2,
+    "result": "duplicate_unique_key_rejected_full_transaction_rollback",
+    "databaseRowsAfter": 58098,
+    "countSumAfter": 81512,
+    "businessSequenceAfter": 58098,
+    "firstRowsChecksumAggAfter": -1017952831,
+    "receipt": "src/cli/.local/udb-acceptance-teacher-level-complete-20261007/teacher-sop-sql-second-stdout.json"
+  },
+  "rollbackAndRetry": {
+    "fixture": "two_source_rows_with_distinct_department_ids",
+    "badSecondRow": "department_name_over_varchar_150_bytes",
+    "badProcessExit": 2,
+    "rowsAfterFailure": 58098,
+    "countSumAfterFailure": 81512,
+    "businessSequenceAfterFailure": 58098,
+    "firstRowsChecksumAggAfterFailure": -1017952831,
+    "badReceipt": "src/cli/.local/udb-acceptance-teacher-level-complete-20261007/teacher-sop-sql-bad-stdout.json",
+    "validRetryProcessExit": 0,
+    "validRetryCommittedRows": 2,
+    "rowsAfterRetry": 58100,
+    "countSumAfterRetry": 81514,
+    "businessSequenceAfterRetry": 58100,
+    "firstRowsChecksumAggAfterRetry": -1017952831,
+    "identityMaxAfterRetry": 116199,
+    "identityNote": "SQL identity gaps after rejected transactions are allowed",
+    "retryReceipt": "src/cli/.local/udb-acceptance-teacher-level-complete-20261007/teacher-sop-sql-retry-stdout.json"
+  },
+  "formalViewComparisonBeforeFixtureRetry": {
+    "view": "OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW",
+    "formalRows": 147,
+    "acceptanceRows": 147,
+    "columns": 29,
+    "missingSchools": 0,
+    "extraSchools": 0,
+    "mismatchColumns": {"ACTIVE": 147},
+    "activeDifference": "formal_published_Y_versus_new_rows_unpublished_N_per_contract"
+  },
+  "limits": [
+    "formal_production_import_not_run",
+    "formal_view_comparison_excludes_later_two_row_retry_fixture",
+    "teacher_1_5_STAT_專科_to_LEVEL_B1_mapping_requires_approval",
+    "this_raw_import_acceptance_does_not_replace_each_derived_report_acceptance"
+  ]
+}

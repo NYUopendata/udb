@@ -1,0 +1,36 @@
+{
+  "schema": "teacher11.gate3-preview-summary.v1",
+  "target": "json",
+  "exit": 0,
+  "productionWrites": 0,
+  "sourceMasterLookup": "HEIP_114_PRODUCTION SELECT via existing Opendata connection; connection details omitted",
+  "stdoutPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/preview.stdout.json",
+  "stdoutSha256": "2c26d5b6bea4e93eac75407aa0b54047fc5dd06610a21d3eb62202a137c22084",
+  "stderrBytes": 0,
+  "totals": {
+    "original": 447,
+    "ready": 441,
+    "written": 0,
+    "ignored": 0,
+    "superseded": 3,
+    "excluded": 3,
+    "rejected": 0,
+    "rolledBack": 0
+  },
+  "readyNaturalKeysUnique": true,
+  "readyRatioScientificNotationCount": 0,
+  "readyRatioOverVarchar6Count": 0,
+  "issueOriginalCellCounts": [
+    13
+  ],
+  "supersededSourceRows": [
+    64,
+    138,
+    212
+  ],
+  "excludedSourceRows": [
+    65,
+    139,
+    213
+  ]
+}

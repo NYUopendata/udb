@@ -1,0 +1,5 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherBasicTeachHoursImporter.cs": "dc2736569c7867f295345c9e89c7a9f8884bc0b13027df54ca7c9daf398b83d4",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherBasicTeachHoursContractBoundary.cs": "1f2ee7c451e3b0e3ec0b22b2c87002454a0ba112f3ff4932ed2cf98b6b8e21d5",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs": "a7889f04b11931529773724544db88e6e64878fcf54d2eb24d7fb6a898760374"
+}

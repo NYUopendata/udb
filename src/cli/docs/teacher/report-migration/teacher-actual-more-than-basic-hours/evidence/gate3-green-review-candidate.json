@@ -1,0 +1,50 @@
+{
+  "files": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "88c42d07116583e93fc22cce405b9eb76e087d7fe452a6f02903f42eb04be2d1",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherActualMoreThanBasicHoursCommand.cs": "e97028a132987fffb1fef3d9c56ae05237cd3f99aaef31a1c4d0a3e42e40cb3c",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursContractBoundary.cs": "4bf632ae14c2963c25d800fdb6ad70c7bbe1ffbc7736209f7203a0419ab3419a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursImporter.cs": "3ad52bc939dc30573a9e3d94ad8eb9e340b8bb6e22212ba716c727f723d2fb74",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursWriteStages.cs": "1cd95b04118c298711e355d27bf0d47682e799292d7f45e30c8e7f0944a3b270",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs": "bb11c99770a62c220aeee08dc186575975dc72637786ba811ccf9faf79f979fb",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursPersistenceTests.cs": "7f9ef42f74adc68eec3e91d9f820eaa0b9c227ea321832c009c9ab3622a8009c"
+  },
+  "sameAfter": true,
+  "unit": {
+    "total": "50",
+    "executed": "50",
+    "passed": "50",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "architecture": {
+    "total": "37",
+    "executed": "37",
+    "passed": "37",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "unitTrxSha256": "94959d8e1d821e7e27662113bd62bdcf11e189def07ec6cd20f8fda20c6481ad",
+  "architectureTrxSha256": "39059202495a9de3eb6c43032fcf0aeb891a8f0da2fc0f84f46c93f00beac11f"
+}

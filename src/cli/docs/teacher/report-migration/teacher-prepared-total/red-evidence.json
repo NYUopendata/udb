@@ -1,0 +1,128 @@
+{
+  "schema": "ipweb.teacher.prepared-total.red-evidence.v1",
+  "status": "ROOT_VALID_RED_PASS",
+  "sourceHashes": {
+    "src/cli/tests/python/test_teacher_prepared_total_oracle.py": "edf9ad2ec3b00fb6f8225e46a475c0fde764d9f2edafb123594d29e48a43a2a0",
+    "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "bb820974ac775828b50f891ac5e452a582270c218f41e4eb8f43b0895a3ac630"
+  },
+  "commands": {
+    "compile": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "py_compile",
+        "src/cli/tests/python/test_teacher_prepared_total_oracle.py",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 0,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_total_oracle.py": "edf9ad2ec3b00fb6f8225e46a475c0fde764d9f2edafb123594d29e48a43a2a0",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "bb820974ac775828b50f891ac5e452a582270c218f41e4eb8f43b0895a3ac630"
+      }
+    },
+    "discovery": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q",
+        "src/cli/tests/python/test_teacher_prepared_total_oracle.py"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 0,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_total_oracle.py": "edf9ad2ec3b00fb6f8225e46a475c0fde764d9f2edafb123594d29e48a43a2a0",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "bb820974ac775828b50f891ac5e452a582270c218f41e4eb8f43b0895a3ac630"
+      }
+    },
+    "red": {
+      "command": [
+        "/home/cys/core/projects/Agent/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-vv",
+        "src/cli/tests/python/test_teacher_prepared_total_oracle.py",
+        "--junitxml=/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-prepared-total-red/red.xml"
+      ],
+      "cwd": "/home/cys/core/projects/udb-teacher",
+      "exit": 1,
+      "sourceHashes": {
+        "src/cli/tests/python/test_teacher_prepared_total_oracle.py": "edf9ad2ec3b00fb6f8225e46a475c0fde764d9f2edafb123594d29e48a43a2a0",
+        "src/cli/tools/acceptance/report_oracles/teacher_integration.py": "bb820974ac775828b50f891ac5e452a582270c218f41e4eb8f43b0895a3ac630"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_normal_ranks_combine_genders_in_four_buckets",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_project_ranks_use_project_columns_only",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_both_technical_kinds_share_the_same_rank_bucket",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_other_ranks_do_not_depend_on_teacher_kind",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_part_time_rows_do_not_create_groups",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_inside_and_outside_are_distinct_groups",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_unknown_and_old_assistant_ranks_preserve_zero_group",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_total_counts_only_the_thirteen_report_buckets",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    },
+    {
+      "id": "src.cli.tests.python.test_teacher_prepared_total_oracle::test_year_and_padded_school_identity_do_not_mix",
+      "outcome": "Failed",
+      "reason": "expected report dictionary differs from behavior stub",
+      "failureType": "AssertionError"
+    }
+  ],
+  "evidenceHashes": {
+    "src/cli/.local/teacher-prepared-total-red/compile.json": "2fa56ebd5e53a48a294901f1f307a72e3f70a87827adb7dd4f3d5baa4451e6d8",
+    "src/cli/.local/teacher-prepared-total-red/compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-total-red/compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-total-red/discovery.json": "e9df36dc30878f4ef8aceb3847a7282e8a160c69934824b96f683c7aeb35d1c8",
+    "src/cli/.local/teacher-prepared-total-red/discovery.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-total-red/discovery.stdout.log": "4a97e529392ac89abd1a82f7da69cba3511c3cd70c6440637b802778c9cfa73d",
+    "src/cli/.local/teacher-prepared-total-red/red.json": "cb911d360b5f2a36432ae337d7f21aaa7c10d43f85c049b473d85e3ac68327de",
+    "src/cli/.local/teacher-prepared-total-red/red.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cli/.local/teacher-prepared-total-red/red.stdout.log": "746b9f76d3e00094b3ebc34f7b6f6c9081b41ccb893b46e338ad5a0ad5d597b6",
+    "src/cli/.local/teacher-prepared-total-red/red.xml": "042d026badcd826206465ca7596a49512d6a638b355d19dd6eebd6dce02d96da",
+    "src/cli/.local/teacher-prepared-total-red/skill-red.xml": "bdd6cba57ae38b0f27d1a8d09f4f122a8c4b4496ef9cde34d0d92b37d4e12c8e"
+  },
+  "snapshot": "src/cli/.local/teacher-prepared-total-red/snapshot",
+  "P05": "Full valid control and same/different-school Part rows; expected only Full count/group"
+}

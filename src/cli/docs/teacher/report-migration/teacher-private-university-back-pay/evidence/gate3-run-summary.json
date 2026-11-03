@@ -1,0 +1,53 @@
+{
+  "targeted": {
+    "exit": 0,
+    "total": 48,
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "trxSha256": "dc675f9542458d0b97f0ebe9cedce1e08ccf664edf34158272c332a3e9c04f46"
+  },
+  "full-unit": {
+    "exit": 0,
+    "total": 1761,
+    "passed": 1761,
+    "failed": 0,
+    "skipped": 0,
+    "trxSha256": "ad171eb319f1a00835db00c464b7848f3f9786deb5b3200c6020da4b78744581"
+  },
+  "architecture": {
+    "exit": 0,
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "trxSha256": "cf9bbc96541e6c7d3600c76cd1fb6a37cbccea2f4194d5ffdfffd72f657a4cb3"
+  },
+  "solutionBuild": {
+    "exit": 0,
+    "warnings": 64,
+    "errors": 0
+  },
+  "previewOracle": {
+    "rows": 100,
+    "sourceCellsCompared": 1000,
+    "targetFieldsCompared": 1100,
+    "differences": 0,
+    "formalCurrentRefs": 100,
+    "formalExistingReadOnly": 100,
+    "previewSha256": "b067730e07b22eb1212b2d1bc1a4551598ca52e5d8fa139dea2ac66e021dcad6"
+  },
+  "previewExit": 0,
+  "badConfig": {
+    "rowsIncludingHeader": 2,
+    "columns": 15,
+    "originalCellsEmpty": 11,
+    "xlsxSha256": "2d510e4df9d9281f9a13287c98472e0c68a8643c1f33333a80ec522ff6d0f113"
+  },
+  "tamperedFlat": {
+    "rowsIncludingHeader": 2,
+    "columns": 15,
+    "originalCellsEmpty": 11,
+    "xlsxSha256": "5884c8f787f82a52d539d4af0976b4a6cda6e423da109c620f2cc036ef856639"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "teacher.class_hour.import",
+  "nodes": [
+    {
+      "order": 1,
+      "role": "ReadSource",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedReadSourceStage",
+      "stageAttribute": "ReadSource",
+      "stageInterfaces": [
+        "IReadSourceStage`2",
+        "IStage`2"
+      ]
+    },
+    {
+      "order": 2,
+      "role": "Validate",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedValidateStage",
+      "stageAttribute": "Validate",
+      "stageInterfaces": [
+        "IValidateStage`2",
+        "IStage`2"
+      ]
+    },
+    {
+      "order": 3,
+      "role": "ApplyBusinessRules",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedApplyBusinessRulesStage",
+      "stageAttribute": "ApplyBusinessRules",
+      "stageInterfaces": [
+        "IApplyBusinessRulesStage`2",
+        "IStage`2"
+      ]
+    },
+    {
+      "order": 4,
+      "role": "ShapeTarget",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedShapeTargetStage",
+      "stageAttribute": "ShapeTarget",
+      "stageInterfaces": [
+        "IShapeTargetStage`2",
+        "IStage`2"
+      ]
+    },
+    {
+      "order": 5,
+      "role": "PrepareWrite",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedPrepareWriteStage",
+      "stageAttribute": "PrepareWrite",
+      "stageInterfaces": [
+        "IPrepareWriteStage`2",
+        "IStage`2"
+      ]
+    },
+    {
+      "order": 6,
+      "role": "Commit",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedCommitStage",
+      "stageAttribute": "Commit",
+      "stageInterfaces": [
+        "ICommitStage`2",
+        "IStage`2"
+      ]
+    },
+    {
+      "order": 7,
+      "role": "ProjectResult",
+      "stageType": "IPWeb.AccountingImport.Cli.Teacher.TeacherClassHourTrackedProjectResultStage",
+      "stageAttribute": "ProjectResult",
+      "stageInterfaces": [
+        "IProjectResultStage`2",
+        "IStage`2"
+      ]
+    }
+  ],
+  "schema": "ipweb.teacher.class-hour.fresh-observed-graph.v1",
+  "scannedUtc": "2026-10-08T00:38:43.716294+00:00",
+  "prospectiveLockSha256": "d3378a34aea2d6334251a792c84f6299a755ef3f8d4a9ac1398f26eac147be2b",
+  "extractorSha256": "4a47aedb2168b0c37ec28a37343a25f51b188e8d0c0af1e791bd9db446600d40",
+  "runtimeEntrySha256": "aee3d77e9392784a08657b66508d44c150f9288e447a97a62034f75879202202",
+  "expectedComparison": {
+    "nameEqual": true,
+    "sevenRolesEqual": true,
+    "orderEqual": true,
+    "stageAttributeEqual": true
+  },
+  "limit": "Reflection graph plus runtime entry source check; no SQL or data parity established by this artifact."
+}

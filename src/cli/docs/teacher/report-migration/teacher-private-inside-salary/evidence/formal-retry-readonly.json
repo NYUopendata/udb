@@ -1,0 +1,10 @@
+{
+  "schema": "teacher9.formal-retry-readonly.v1",
+  "checkedUtc": "2026-10-08T07:11:40.993735+00:00",
+  "connectionSource": "/home/cys/core/projects/udb/ImportExcel/App.config",
+  "query": "SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY",
+  "formalWrites": 0,
+  "status": "unavailable",
+  "sqlErrorCode": 18456,
+  "sqlErrorEvidence": "pymssql OperationalError; message redacted to avoid connection details"
+}

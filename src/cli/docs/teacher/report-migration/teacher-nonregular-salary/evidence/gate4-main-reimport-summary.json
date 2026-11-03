@@ -1,0 +1,68 @@
+{
+  "schema": "teacher10.gate4.full-reimport.v1",
+  "database": "IPWEB_TEACHER10_MAIN_20261008",
+  "before": {
+    "database": "IPWEB_TEACHER10_MAIN_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "0759cc1faadac20c5e0ee5353fa5ad1f8b33b59adf9d09284acca1044a414eac",
+    "rawRows": 1068,
+    "rawSha256": "f9f009de0ebb938b52692da859b9b67f3466b69cdca91f26af4988b28ef50a79",
+    "rawBySource": {
+      "TVEDB": 476,
+      "HEDB": 592
+    }
+  },
+  "after": {
+    "database": "IPWEB_TEACHER10_MAIN_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "0759cc1faadac20c5e0ee5353fa5ad1f8b33b59adf9d09284acca1044a414eac",
+    "rawRows": 1068,
+    "rawSha256": "f9f009de0ebb938b52692da859b9b67f3466b69cdca91f26af4988b28ef50a79",
+    "rawBySource": {
+      "TVEDB": 476,
+      "HEDB": 592
+    }
+  },
+  "unchanged": true,
+  "runs": [
+    {
+      "source": "tvedb",
+      "exitCode": 0,
+      "transactionStatus": "committed",
+      "totals": {
+        "originalRows": 119,
+        "written": 0,
+        "ready": 0,
+        "ignored": 476,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 0
+      },
+      "issueCount": 119,
+      "detailSha256": "f685ac5ebde983313bc7ad330dcd4fc4bc1a1d40138f0078467f1bb8845f3048",
+      "stderrPresent": false
+    },
+    {
+      "source": "hedb",
+      "exitCode": 0,
+      "transactionStatus": "committed",
+      "totals": {
+        "originalRows": 148,
+        "written": 0,
+        "ready": 0,
+        "ignored": 592,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 0
+      },
+      "issueCount": 148,
+      "detailSha256": "1e0c28e68ec1b30a62bc617e13d86d2fee130ccc7ed50fe0d15ec0fce6ee1ba7",
+      "stderrPresent": false
+    }
+  ],
+  "formalWrites": 0
+}

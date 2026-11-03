@@ -1,0 +1,260 @@
+{
+  "schema": "teacher14.gate4.negative.v1",
+  "cases": [
+    {
+      "case": "duplicate_source_key",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "negative-duplicate_source_key",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "ec81d204557833fe53d2713b68e8d70787e6188ab687ecf9201e7afb5e9191b9",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/negative-duplicate_source_key.stdout.json",
+        "transactionStatus": null,
+        "totals": null,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "sourceRows": [
+          2,
+          3
+        ],
+        "columnName": null,
+        "diagnosticMatched": true,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      }
+    },
+    {
+      "case": "blank_count",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "negative-blank_count",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "2f104ba034ad41bb64b01bee6951770b956c9aa06d28996d60f5b6e85a320be9",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/negative-blank_count.stdout.json",
+        "transactionStatus": null,
+        "totals": null,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "sourceRows": [
+          2
+        ],
+        "columnName": "再任專任職技人員人數",
+        "diagnosticMatched": true,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      }
+    },
+    {
+      "case": "noninteger_count",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "negative-noninteger_count",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "63caa6f31281daa4a65771d7df8b556455185ee15d0ebeb341df4beea8546c83",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/negative-noninteger_count.stdout.json",
+        "transactionStatus": null,
+        "totals": null,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "sourceRows": [
+          2
+        ],
+        "columnName": "再任專任教師人數",
+        "diagnosticMatched": true,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      }
+    },
+    {
+      "case": "negative_count",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "negative-negative_count",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "60b49d6cc4c48b87da188b00b4a27a153d488c37ea5d84701390eafa00eca511",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/negative-negative_count.stdout.json",
+        "transactionStatus": null,
+        "totals": null,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "sourceRows": [
+          2
+        ],
+        "columnName": "再任專任研究人員人數",
+        "diagnosticMatched": true,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      }
+    },
+    {
+      "case": "overflow_count",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "negative-overflow_count",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "fa5b5a652d58c6e63959d5767850df2d8c95dc3f3768d7de13b2b4cfe5232b92",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/negative-overflow_count.stdout.json",
+        "transactionStatus": null,
+        "totals": null,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "sourceRows": [
+          2
+        ],
+        "columnName": "再任專任教師人數",
+        "diagnosticMatched": true,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      }
+    },
+    {
+      "case": "subtotal_mismatch",
+      "before": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "negative-subtotal_mismatch",
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "exit": 2,
+        "stdoutSha256": "a366bea6991e7c9c5469609430b80dbfa3d99ab4c080708cdd99022bfc59382a",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "localStdout": "/tmp/udb-teacher14-gate4/negative-subtotal_mismatch.stdout.json",
+        "transactionStatus": null,
+        "totals": null,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "sourceRows": [
+          2
+        ],
+        "columnName": "小計",
+        "diagnosticMatched": true,
+        "errorCode": "TeacherWorkingAfterRetirementValidationFailed"
+      }
+    }
+  ],
+  "inputClass": "derived synthetic mutations of approved normalized artifact",
+  "formalWrites": 0
+}

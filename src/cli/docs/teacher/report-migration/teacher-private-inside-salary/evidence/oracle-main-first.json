@@ -1,0 +1,1 @@
+{"schema": "teacher9.original-oracle.v1", "database": "IPWEB_TEACHER9_20261008", "sourceRows": 100, "expectedTargetRows": 400, "observedTargetRows": 400, "expectedDigestSha256": "4aa86da6221e968173b054201d6befb22f16a6600bf8d5d238672427e79e764b", "observedDigestSha256": "4aa86da6221e968173b054201d6befb22f16a6600bf8d5d238672427e79e764b", "allFieldsMatch": true, "result": "PASS"}

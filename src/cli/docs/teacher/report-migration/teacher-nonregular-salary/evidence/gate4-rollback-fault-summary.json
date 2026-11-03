@@ -1,0 +1,41 @@
+{
+  "schema": "teacher10.gate4.rollback-fault.v1",
+  "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+  "injectedSql": "ALTER TABLE dbo.MOE_TEACHER_AVG_SALARY ADD CONSTRAINT CK_T10_REJECT_AP CHECK (CONTRACT_RANK <> 'AP')",
+  "before": {
+    "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+    "rawRows": 0,
+    "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawBySource": {}
+  },
+  "after": {
+    "database": "IPWEB_TEACHER10_ROLLBACK_20261008",
+    "schoolRows": 206,
+    "schoolSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "sequenceRows": 1,
+    "sequenceSha256": "278c3d4777afadc3e323e095d61d255365b5534e670babb06f4eb6a120de5601",
+    "rawRows": 0,
+    "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawBySource": {}
+  },
+  "unchanged": true,
+  "cliExit": 2,
+  "transactionStatus": "rolled_back",
+  "totals": {
+    "originalRows": 119,
+    "written": 0,
+    "ready": 0,
+    "ignored": 0,
+    "rejected": 0,
+    "rolledBack": 476,
+    "valueDifferences": 0
+  },
+  "issueCount": 119,
+  "detailSha256": "df7fd90f4a976dacfa5c3ef431fd842753001f49058946e95dd7b949e82e91db",
+  "stderrPresent": false,
+  "formalWrites": 0
+}

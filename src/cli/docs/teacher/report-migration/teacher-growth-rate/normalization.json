@@ -1,0 +1,39 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-growth-rate-114-stat-summary",
+      "fileNamePattern": "^教6\\.近3學年度專任教師數增減比率-以「校」統計\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {
+        "titleZh": "教6近3學年度專任教師數增減比率 raw",
+        "legacyForm": "FrmStatRegularTeacherGrowthRate",
+        "table": "STAT_REGULAR_TEACHER_GROWTH_RATE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-growth-rate-114-stat",
+        "reportName": "teacher-growth-rate-raw"
+      },
+      "sourceHeaders": [[
+        "學年度", "設立別", "學校類別", "學校代碼", "學校名稱",
+        "專任教師數114學年度", "專任教師數113學年度",
+        "專任教師數112學年度", "專任教師數111學年度",
+        "專任教師增減比率114學年度", "專任教師增減比率113學年度",
+        "專任教師增減比率112學年度"
+      ]],
+      "headers": [
+        "學年度", "設立別", "學校類別", "學校代碼", "學校名稱",
+        "專任教師數114學年度", "專任教師數113學年度",
+        "專任教師數112學年度", "專任教師數111學年度",
+        "專任教師增減比率114學年度", "專任教師增減比率113學年度",
+        "專任教師增減比率112學年度"
+      ],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

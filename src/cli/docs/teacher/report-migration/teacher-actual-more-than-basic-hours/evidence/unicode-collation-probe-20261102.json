@@ -1,0 +1,14 @@
+{
+  "schema": "teacher20-1.unicode-collation-probe.v1",
+  "capturedUtc": "2026-11-02T08:12:14.732022+00:00",
+  "endpoint": "127.0.0.1:14352",
+  "database": "master",
+  "operations": "SELECT only; no formal access",
+  "collation": "Chinese_Taiwan_Stroke_CI_AS",
+  "sourceCodepoint": "U+F9BE",
+  "existingCodepoint": "U+6599",
+  "nvarcharSqlEqual": false,
+  "sourceUtf16leHex": "bef9",
+  "existingUtf16leHex": "9965",
+  "binaryComparisonEqual": false
+}

@@ -1,0 +1,50 @@
+test_declared_fractional_ratio_columns_become_percentage_points (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+test_existing_mapping_without_value_transforms_is_unchanged (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+test_invalid_ratio_is_preserved_and_reported_with_source_row (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+test_report_records_original_and_normalized_ratio_values (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+
+======================================================================
+FAIL: test_declared_fractional_ratio_columns_become_percentage_points (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 47, in test_declared_fractional_ratio_columns_become_percentage_points
+    flat, _, _ = run_teacher9(Path(directory), (0.6350930369621959, 0.95435, 0.876911132345915, 1.0581341557440247))
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 34, in run_teacher9
+    assert result.returncode == 0, result.stderr
+AssertionError
+
+======================================================================
+FAIL: test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 53, in test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering
+    flat, _, _ = run_teacher9(Path(directory), (1, 0.999999, 0.9, 0.80004))
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 34, in run_teacher9
+    assert result.returncode == 0, result.stderr
+AssertionError
+
+======================================================================
+FAIL: test_invalid_ratio_is_preserved_and_reported_with_source_row (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 59, in test_invalid_ratio_is_preserved_and_reported_with_source_row
+    flat, report, _ = run_teacher9(Path(directory), ('bad', '', -0.2, 1))
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 34, in run_teacher9
+    assert result.returncode == 0, result.stderr
+AssertionError
+
+======================================================================
+FAIL: test_report_records_original_and_normalized_ratio_values (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 69, in test_report_records_original_and_normalized_ratio_values
+    flat, report, manifest = run_teacher9(Path(directory), (1, 0.9, 0.8, 0.7))
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 34, in run_teacher9
+    assert result.returncode == 0, result.stderr
+AssertionError
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.301s
+
+FAILED (failures=4)

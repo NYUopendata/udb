@@ -1,0 +1,10 @@
+[
+  "/home/cys/core/projects/AssistiveDevice-Management-System/.venv/bin/python",
+  "-m",
+  "pytest",
+  "src/cli/tests/python/test_teacher_class_hour_normalization.py",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py",
+  "--assert=plain",
+  "-q",
+  "--junitxml=/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/gate5-20261102-r1/python.xml"
+]

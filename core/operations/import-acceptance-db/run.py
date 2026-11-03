@@ -71,9 +71,11 @@ def load_plan(directory):
         raise OperationError("Exactly one snapshot.json or bootstrap-summary.json is required")
     manifest = json.loads((snapshot_path if snapshot_path.exists() else bootstrap_path).read_text())
     snapshot = snapshot_path.exists()
-    expected_schema = ("ipweb.student.formal-reference-snapshot.v1" if snapshot
-                       else "ipweb.acceptance-db.bootstrap-render.v1")
-    if manifest.get("schema") != expected_schema or (not snapshot and manifest.get("success") is not True):
+    snapshot_schemas = {"ipweb.student.formal-reference-snapshot.v1",
+                        "ipweb.teacher.formal-reference-snapshot.v1"}
+    expected_schema = (snapshot_schemas if snapshot else
+                       {"ipweb.acceptance-db.bootstrap-render.v1"})
+    if manifest.get("schema") not in expected_schema or (not snapshot and manifest.get("success") is not True):
         raise OperationError("Unsupported or unsuccessful artifact manifest")
     database = manifest.get("destination" if snapshot else "database")
     if not isinstance(database, str) or not re.fullmatch(r"IPWEB_[A-Za-z0-9_]{1,100}", database):
@@ -88,6 +90,9 @@ def load_plan(directory):
             table_name(name)
             count = 1 if name == "SYS_SEQ" else len(record["rows"])
             checks.append(f"IF (SELECT COUNT_BIG(*) FROM dbo.[{name}]) <> {count} THROW 51001, 'Row count mismatch: {name}', 1;")
+        for name in manifest.get("views", {}):
+            table_name(name)
+            checks.append(f"IF OBJECT_ID(N'dbo.{name}', N'V') IS NULL THROW 51005, 'View missing: {name}', 1;")
     else:
         for name in BOOTSTRAP_SQL:
             hashes[name] = manifest["artifacts"][name]["sha256"]

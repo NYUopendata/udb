@@ -1,0 +1,18 @@
+{
+  "results.xml": {
+    "localPath": "src/cli/.local/teacher20-unicode-20261102/red-raw-evidence/results.xml",
+    "sha256": "0c63495b47661e5c682be2c9392d15da0df09b093026a073b343396c5980ada7"
+  },
+  "tests.stdout.log": {
+    "localPath": "src/cli/.local/teacher20-unicode-20261102/red-raw-evidence/tests.stdout.log",
+    "sha256": "b07a9a479418599f27127c05d982127383a719bf6c9ccb319ce39532545b9c13"
+  },
+  "results.redacted.xml": {
+    "sha256": "55b41bb49c3cc4795ddc6c1d7f0a362f4a905c304c83d6835aee463e2fd66e09",
+    "role": "redacted copy, not original runner output"
+  },
+  "tests.stdout.redacted.log": {
+    "sha256": "34540f27ad8b71a2b2953f2c4797085fa1cb62183039468b45bfebab477ac285",
+    "role": "redacted copy, not original runner output"
+  }
+}

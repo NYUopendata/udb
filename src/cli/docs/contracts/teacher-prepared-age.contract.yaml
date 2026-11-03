@@ -1,0 +1,87 @@
+schema: ipweb.teacher.derived-report-contract.v1
+id: teacher.stat_university_regular_teacher_prepared_by_age
+version: 1.0.0
+status: APPROVED_ISOLATED_PASS_WITH_DISCLOSED_LIMITS
+report: 教1-4
+classification: derived_report_no_new_import_command_no_reimport
+runtime_changes: none
+depends_on:
+  importer: teacher-stat-teacher-integration.contract.yaml
+  importer_version: 1.0.5
+  numeric_buckets: teacher-prepared-total.contract.yaml
+  numeric_version: 1.0.0
+  numeric_commit: 43f889baf45b78cce78ddd4e89fcd9fa45fdf7ef
+long_term_deliverable:
+  pure_function: tools/acceptance/report_oracles/teacher_integration.py#appointment_age_totals
+  input: exact17_readonly_raw_rows
+  output_key: [academic_year, literal_PadLeft4_school_code, official_post, age_code]
+  output_fields: inherit_exact14_numeric_appointment_totals
+  composition: group_by_mapped_integer_age_then_delegate_existing_appointment_totals
+  no_new_rank_classifier: true
+  width_validation: before_age_index_access_raise_ValueError_for_non17
+  appointment_domain: inherit_existing_known_Chinese_appointment_guard_for_Full
+  no_input_mutation: true
+age_mapping:
+  未滿25歲: 2500
+  25歲至未滿30歲: 2530
+  30歲至未滿35歲: 3035
+  35歲至未滿40歲: 3540
+  40歲至未滿45歲: 4045
+  45歲至未滿50歲: 4550
+  50歲至未滿55歲: 5055
+  55歲至未滿60歲: 5560
+  60歲至未滿65歲: 6065
+  65歲以上: 6500
+unknown_age:
+  code: 0
+  labels_merge: true
+  view_age_name: null
+  no_skip_or_fail: true
+legacy:
+  source: STAT_TEACHER_INTEGATION_STATISTICS
+  view: OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW
+  consumer: IP_Web.Domain.Teacher/ServiceLayer/StatUniversityRegularTeacherPreparedByAgeService.cs
+  view_columns: 27
+  numeric_columns: 14
+  metadata_columns: [YEAR, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID, BUILD_TYPE_NAME, UNIVERSITY_TYPE_NAME, UNIVERSITY_ID, UNIVERSITY_NAME, OFFICIAL_POST_ID, OFFICIAL_POST, AGE, AGE_NAME, ACTIVE, UNIVERSITY_KEY]
+  raw_filter: Full
+  university_filter: not_Air
+  joins: inner_period_university_mtl
+  period_distinct: [RPT_MST_KEY, YEAR, SEMESTER]
+  group_semester: absent
+  data_source_filter: absent
+  mtl_key_case: state_not_Current_groupkey_else_key_NULL_state_uses_else
+  consumer_behavior: audit_N_public_Y_year_buildtype_schooltype_key_appointment_age_filters_order_year_school
+source_profiles:
+  stat:
+    profile_id: profile-f39bf7d6e705b80a
+    sheet: 1-4
+    sha256: 9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507
+    data_rows: 1177
+    metadata: 6
+    numeric: 68
+    cells: 80036
+    grain: [year, school, age_label, official, kind, rank, gender]
+  technical:
+    profile_id: profile-16c34897c4b1ac5a
+    sheet: 教1-4
+    sha256: d4742f2a57929174b2b16d2dd30b7b5cf79f3e7430016a7454eb31087bbc886c
+    data_rows: 994
+    metadata: 7
+    numeric: 14
+    cells: 13916
+    rows: nonempty_school_and_exact_Chinese_appointment_after_template
+acceptance:
+  fixture: existing_teacher_isolated_database_two_114_batches_only
+  no_reimport: true
+  no_reset: true
+  no_publish: true
+  expected_groups: 1929
+  numeric_cells: 27006
+  metadata_cells: 25077
+  total: 83298
+  comparison: exact27_column_multiset_and_unique_identity_including_age
+  immutable_snapshots: [raw_target, SYS_SEQ, SYS_RPT_MST, SYS_B_UNIVERSITY, OPENDATA_B_SBRD_UNIVERSITY_MTL]
+  relation_characterization: typed_collated_CTE_original_select_body_only_four_source_identifiers_replaced
+  formal_reference: NOT_RUN
+evidence: ../teacher/report-migration/teacher-prepared-age/

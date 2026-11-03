@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import json
 import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from ._models import NormalizationError, NormalizationRule
 from ._text import normalize_header
 
 
-KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear", "skipBlankSpacerRows"}
+KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear", "skipBlankSpacerRows", "skipLeadingSourceRows"}
 
 
 def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
@@ -28,6 +29,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         sheet_name = str(mapping.get("sheetName") or "")
         source_headers = mapping.get("sourceHeaders")
         headers = mapping.get("headers")
+        column_mapping = mapping.get("columnMapping")
         stop_before = mapping.get("stopBefore", ["統計說明", "備註", "資料來源"])
 
         if not config_id:
@@ -48,6 +50,13 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
             raise ValueError(f"mapping[{index}] sourceHeaders must be non-empty string arrays")
         if not isinstance(headers, list) or not headers or not all(isinstance(header, str) and header.strip() for header in headers):
             raise ValueError(f"mapping[{index}] requires non-empty string headers")
+        if column_mapping is not None and (
+            not isinstance(column_mapping, list)
+            or len(column_mapping) != len(headers)
+            or any(type(value) is not int or value < 1 for value in column_mapping)
+            or len(set(column_mapping)) != len(column_mapping)
+        ):
+            raise ValueError(f"mapping[{index}] columnMapping must contain one distinct 1-based source column per output header")
         if not isinstance(stop_before, list) or not all(isinstance(value, str) and value.strip() for value in stop_before):
             raise ValueError(f"mapping[{index}] stopBefore must be string array")
 
@@ -62,10 +71,41 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         data_row_policy = mapping.get("dataRowPolicy") or {}
         if not isinstance(data_row_policy, dict):
             raise ValueError(f"mapping[{index}] dataRowPolicy must be object")
+        value_transforms = mapping.get("valueTransforms", [])
+        if not isinstance(value_transforms, list):
+            raise ValueError(f"mapping[{index}] valueTransforms must be array")
+        assigned_columns: set[int] = set()
+        for transform in value_transforms:
+            if not isinstance(transform, dict) or transform.get("operation") != "scaleDecimal":
+                raise ValueError(f"mapping[{index}] unsupported value transform")
+            columns = transform.get("outputColumns")
+            if not isinstance(columns, list) or not columns or any(
+                type(column) is not int or column < 1 or column > len(headers) for column in columns
+            ) or len(set(columns)) != len(columns) or assigned_columns.intersection(columns):
+                raise ValueError(f"mapping[{index}] value transform columns must be distinct valid output columns")
+            assigned_columns.update(columns)
+            if not isinstance(transform.get("sourceScale"), str) or not transform["sourceScale"].strip() \
+                    or not isinstance(transform.get("targetScale"), str) or not transform["targetScale"].strip():
+                raise ValueError(f"mapping[{index}] value transform requires explicit source and target scales")
+            try:
+                factor = Decimal(str(transform["factor"]))
+            except (KeyError, InvalidOperation):
+                raise ValueError(f"mapping[{index}] value transform factor must be decimal") from None
+            if not factor.is_finite() or factor <= 0:
+                raise ValueError(f"mapping[{index}] value transform factor must be positive finite decimal")
+            if type(transform.get("decimalPlaces")) is not int or not 0 <= transform["decimalPlaces"] <= 8 \
+                    or transform.get("rounding") != "halfAwayFromZero" \
+                    or transform.get("integerInputFormat") != "integer" \
+                    or transform.get("fractionalInputFormat") != "fixedScale" \
+                    or transform.get("invalid") != "preserveAndReport":
+                raise ValueError(f"mapping[{index}] value transform formatting policy unsupported")
 
         file_name_prefix = str(output.get("fileNamePrefix") or default_file_name_prefix(year_type, data_source)).strip()
         report_name = str(output.get("reportName") or target.get("titleZh") or sheet_name or config_id).strip()
         allowed_data_row_transforms = data_row_policy.get("allowedTransforms", [])
+        skip_leading_source_rows = data_row_policy.get("skipLeadingRows", 0)
+        if type(skip_leading_source_rows) is not int or skip_leading_source_rows < 0:
+            raise ValueError(f"mapping[{index}] dataRowPolicy.skipLeadingRows must be nonnegative integer")
 
         if not report_name:
             raise ValueError(f"mapping[{index}] output.reportName must be non-empty")
@@ -94,10 +134,13 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 year_type,
                 data_source,
                 year,
-                mapping.get("projection"),
-                mapping.get("unpivot"),
-                mapping.get("physicalProjection"),
-                exclusive_group.strip() if exclusive_group is not None else None,
+                projection=mapping.get("projection"),
+                unpivot=mapping.get("unpivot"),
+                physical_projection=mapping.get("physicalProjection"),
+                exclusive_group=exclusive_group.strip() if exclusive_group is not None else None,
+                column_mapping=column_mapping,
+                value_transforms=value_transforms,
+                skip_leading_source_rows=skip_leading_source_rows,
             )
         )
 

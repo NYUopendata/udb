@@ -1,0 +1,223 @@
+{
+  "schema": "teacher5.formal-schema-readonly-check.v1",
+  "checkedUtc": "2026-10-08T02:37:14.384180+00:00",
+  "database": "HEIP_114_PRODUCTION",
+  "table": "dbo.STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+  "method": "ImportExcel/App.config HEIP_Conn parsed in memory; read-only SELECT DB_NAME, OBJECT_ID, sys.columns, sys.types, sys.identity_columns, sys.indexes, sys.index_columns, sys.key_constraints; no table-data query or write; no connection details recorded",
+  "columns": [
+    {
+      "column_id": 1,
+      "name": "RPT_SEQ",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": true,
+      "identity_seed": 1,
+      "identity_increment": 1
+    },
+    {
+      "column_id": 2,
+      "name": "TEACHER_STUDENT_RATIO_KEY",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 3,
+      "name": "TEACHER_STUDENT_RATIO_SERIAL_KEY",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 4,
+      "name": "YEAR",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 5,
+      "name": "DATA_SOURCE",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 6,
+      "name": "UNIVERSITY_KEY",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 7,
+      "name": "STUDENT_COUNT",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 8,
+      "name": "TEACHER_COUNT",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 9,
+      "name": "RATIO",
+      "type_name": "decimal",
+      "max_length": 9,
+      "precision": 10,
+      "scale": 2,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 10,
+      "name": "HAVE_DATA",
+      "type_name": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 11,
+      "name": "ACTIVE",
+      "type_name": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 12,
+      "name": "TRX_DATE",
+      "type_name": "varchar",
+      "max_length": 19,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 13,
+      "name": "TRX_USER_KEY",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    },
+    {
+      "column_id": 14,
+      "name": "TRX_USER_SERIAL_KEY",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "identity_seed": null,
+      "identity_increment": null
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED"
+    },
+    {
+      "name": "UK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED"
+    }
+  ],
+  "indexKeyColumns": [
+    {
+      "index_name": "PK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "key_ordinal": 1,
+      "column_name": "RPT_SEQ"
+    },
+    {
+      "index_name": "UK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "key_ordinal": 1,
+      "column_name": "YEAR"
+    },
+    {
+      "index_name": "UK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "key_ordinal": 2,
+      "column_name": "DATA_SOURCE"
+    },
+    {
+      "index_name": "UK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "key_ordinal": 3,
+      "column_name": "UNIVERSITY_KEY"
+    }
+  ],
+  "keyConstraints": [
+    {
+      "name": "PK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "type_desc": "PRIMARY_KEY_CONSTRAINT"
+    },
+    {
+      "name": "UK_STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "type_desc": "UNIQUE_CONSTRAINT"
+    }
+  ]
+}

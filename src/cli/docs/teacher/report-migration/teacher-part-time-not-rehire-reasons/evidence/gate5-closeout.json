@@ -1,0 +1,74 @@
+{
+  "schema": "teacher16.gate5.closeout.v1",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "scope": "教16 114 raw only",
+  "checks": [
+    {
+      "name": "solution-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/cli/IPWeb.AccountingImport.slnx",
+        "-c",
+        "Release",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "35a058559454be8039ae955cc0a09f0682c156df506df9b636290eb57f47c736",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "dotnet",
+        "test",
+        "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "01bf093cc104458f12ece20f64a87a04f6fe40ff2f56b8ac8da4410374c7b2f1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "passed": 1622,
+      "skipped": 0,
+      "total": 1622
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "dotnet",
+        "test",
+        "src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore"
+      ],
+      "exit": 0,
+      "stdoutSha256": "c66f3b973160ba6a16f526f63defaf2ebcf67944aff440b24f37b2ed985602aa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "passed": 37,
+      "skipped": 0,
+      "total": 37
+    }
+  ],
+  "jsonFilesParsed": 28,
+  "inventoryJsonValid": true,
+  "gitDiffCheck": true,
+  "activeCommitHooks": [],
+  "fullRawPreview": "local ignored",
+  "trx": "local ignored",
+  "syntheticNegativeSources": "/tmp/udb-teacher16-gate4/negative",
+  "formalWrites": 0,
+  "push": false,
+  "merge": false,
+  "deploy": false,
+  "formalImportBlockedByExistingOldKey0007": true
+}

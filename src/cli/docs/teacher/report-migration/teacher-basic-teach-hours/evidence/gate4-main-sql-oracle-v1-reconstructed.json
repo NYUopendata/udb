@@ -1,0 +1,31 @@
+{
+  "schema": "teacher19.gate4.sql-oracle.v1",
+  "database": "IPWEB_TEACHER19_MAIN_20261013",
+  "formalWrites": 0,
+  "sourceRows": 296,
+  "expectedRawRows": 1184,
+  "sqlRowsCompared": 1184,
+  "sqlBusinessCellsCompared": 4736,
+  "formalExistingRowsComparedUnchanged": 1176,
+  "formalExistingSnapshotSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+  "actualExistingSnapshotSha256": "f06d88dd90dc8979e431fff29c3cac1c7cf0a6305a52f44f3df96682ff899b83",
+  "newSchoolGroups": {
+    "TVEDB:1148": 4,
+    "MOE:1R04": 4
+  },
+  "old0007RowsPreserved": 8,
+  "differentCells": 0,
+  "snapshot": {
+    "database": "IPWEB_TEACHER19_MAIN_20261013",
+    "rows": 1184,
+    "rowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b",
+    "activeY": 1176,
+    "activeN": 8,
+    "uniqueBusinessKeys": 1184,
+    "identity": {
+      "last_value": 8128,
+      "seed_value": 1,
+      "increment_value": 1
+    }
+  }
+}

@@ -1,0 +1,710 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1de1c8ba-eb9c-4d99-bfdc-0231e430a732" name="@cys-dell 2026-10-08 15:54:36" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-08T15:54:36.0852930+08:00" queuing="2026-10-08T15:54:36.0852930+08:00" start="2026-10-08T15:54:35.3321510+08:00" finish="2026-10-08T15:54:36.1177640+08:00" />
+  <TestSettings name="default" id="42411cfa-26d0-4202-881d-3295a422dfa2">
+    <Deployment runDeploymentRoot="_cys-dell_2026-10-08_15_54_36" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="20c2ea78-7d58-43b9-bcd3-97f35494f1d4" testId="4bc0dc3d-58f1-1857-dfc6-a0a8fab93a86" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing" computerName="cys-dell" duration="00:00:00.0010149" startTime="2026-10-08T15:54:36.0605367+08:00" endTime="2026-10-08T15:54:36.0605673+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20c2ea78-7d58-43b9-bcd3-97f35494f1d4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 56
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="438d4ca4-b8ce-4d1b-8b24-ce57d2c22194" testId="b72639d9-2efa-dc38-dfd0-1b739b72168a" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;abc&quot;, ratio: &quot;100&quot;)" computerName="cys-dell" duration="00:00:00.0000250" startTime="2026-10-08T15:54:36.0599022+08:00" endTime="2026-10-08T15:54:36.0599342+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="438d4ca4-b8ce-4d1b-8b24-ce57d2c22194">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 115
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="107f1177-d875-46aa-abeb-ee5e0cb6cc18" testId="7408ea23-c711-6608-49ec-a001fd9925cd" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_04_hedb_literal_wu_remains_literal" computerName="cys-dell" duration="00:00:00.0001981" startTime="2026-10-08T15:54:36.0635324+08:00" endTime="2026-10-08T15:54:36.0635661+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="107f1177-d875-46aa-abeb-ee5e0cb6cc18">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_04_hedb_literal_wu_remains_literal() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 78
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b71e19fa-9b47-4cd2-9136-2ad170c03595" testId="61f50fbc-38ba-99bc-9eef-d1d0c190f44f" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: &quot;HEDB&quot;, firstRow: 5, count: 148)" computerName="cys-dell" duration="00:00:00.0002068" startTime="2026-10-08T15:54:36.0609583+08:00" endTime="2026-10-08T15:54:36.0609875+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b71e19fa-9b47-4cd2-9136-2ad170c03595">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(String source, Int32 firstRow, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 39
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9dc4e53f-a4f0-485e-82fa-2d4be9209ba5" testId="6e6991d0-db52-09be-4352-01173a5c298c" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: &quot;TVEDB&quot;, firstRow: 7, count: 119)" computerName="cys-dell" duration="00:00:00.0001604" startTime="2026-10-08T15:54:36.0607608+08:00" endTime="2026-10-08T15:54:36.0607916+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9dc4e53f-a4f0-485e-82fa-2d4be9209ba5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(String source, Int32 firstRow, Int32 count) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 39
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6d079e30-07b1-42de-bb7d-5174cf0f89c5" testId="b2204b62-90f1-7f7e-dfc1-3a6f0354b48c" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_09_old_0007_key_does_not_suppress_new_key" computerName="cys-dell" duration="00:00:00.0003306" startTime="2026-10-08T15:54:36.0639997+08:00" endTime="2026-10-08T15:54:36.0640358+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d079e30-07b1-42de-bb7d-5174cf0f89c5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_09_old_0007_key_does_not_suppress_new_key() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 160
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6f7fe6c4-caf1-4519-84cc-569759d70ac6" testId="b6b247fc-2382-9281-65d0-f07b94901085" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds" computerName="cys-dell" duration="00:00:00.0003386" startTime="2026-10-08T15:54:36.0633063+08:00" endTime="2026-10-08T15:54:36.0633400+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f7fe6c4-caf1-4519-84cc-569759d70ac6">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 46
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4beb5c95-5020-4c92-8ce5-78154393667c" testId="eda3b16e-b42b-a773-19f8-fe5975dcba67" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target" computerName="cys-dell" duration="00:00:00.0005408" startTime="2026-10-08T15:54:36.0231621+08:00" endTime="2026-10-08T15:54:36.0235386+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4beb5c95-5020-4c92-8ce5-78154393667c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   64</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs:line 22
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fabb1db0-3b18-435d-832b-85aee6f7f7d4" testId="83d10155-3457-0b85-5415-ae9a5528ac16" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: &quot;專業技術人員&quot;, formalKind: &quot;Technical&quot;)" computerName="cys-dell" duration="00:00:00.0045373" startTime="2026-10-08T15:54:35.9949305+08:00" endTime="2026-10-08T15:54:36.0089770+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fabb1db0-3b18-435d-832b-85aee6f7f7d4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(String sourceKind, String formalKind) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 101
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c072b76e-e92a-4722-8f36-12ece9eb5196" testId="ddfda8ef-b73e-4e1b-76c4-b2020a27d375" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_06_unknown_kind_skips_only_its_original_row" computerName="cys-dell" duration="00:00:00.0019232" startTime="2026-10-08T15:54:36.0216135+08:00" endTime="2026-10-08T15:54:36.0221333+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c072b76e-e92a-4722-8f36-12ece9eb5196">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_06_unknown_kind_skips_only_its_original_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 124
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="79e1d94c-8fa0-4387-a086-83e9b05d066f" testId="f1cc4f40-b742-6e10-4a41-024e10925619" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points" computerName="cys-dell" duration="00:00:00.0001593" startTime="2026-10-08T15:54:36.0637893+08:00" endTime="2026-10-08T15:54:36.0638222+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79e1d94c-8fa0-4387-a086-83e9b05d066f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 69
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="61e447ed-a07a-41ce-8a94-882c3ce5332e" testId="57de1069-7786-1995-10dc-dd125b3fe9a3" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;100&quot;, ratio: &quot;-0.1&quot;)" computerName="cys-dell" duration="00:00:00.0000297" startTime="2026-10-08T15:54:36.0601082+08:00" endTime="2026-10-08T15:54:36.0601393+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61e447ed-a07a-41ce-8a94-882c3ce5332e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 115
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ac34309f-b781-4c2a-8da6-641f788512ee" testId="da736d7c-d25e-c934-4306-e976db07b7bf" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback" computerName="cys-dell" duration="00:00:00.0122056" startTime="2026-10-08T15:54:35.9960521+08:00" endTime="2026-10-08T15:54:36.0216866+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac34309f-b781-4c2a-8da6-641f788512ee">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    "教10 Gate 2 CLI skeleton；尚未提供匯入功能。\n"
+Not found: "manifest"</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs:line 77
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8aeb3636-906f-459c-8df3-adcc1519ab70" testId="f4e5913e-5562-1743-9ec6-b5d5ec01c9a1" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C02_bad_flat_format_is_rejected_before_import_callback" computerName="cys-dell" duration="00:00:00.0002986" startTime="2026-10-08T15:54:36.0220852+08:00" endTime="2026-10-08T15:54:36.0224938+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8aeb3636-906f-459c-8df3-adcc1519ab70">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    "教10 Gate 2 CLI skeleton；尚未提供匯入功能。\n"
+Not found: "xlsx"</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C02_bad_flat_format_is_rejected_before_import_callback() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs:line 42
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f59cf0ad-8104-46e9-8ad5-d61b89fdd025" testId="8b243dfc-9cbf-e489-d77f-00d036b8d4e5" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value" computerName="cys-dell" duration="00:00:00.0002044" startTime="2026-10-08T15:54:36.0646822+08:00" endTime="2026-10-08T15:54:36.0647133+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f59cf0ad-8104-46e9-8ad5-d61b89fdd025">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 170
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5d4e27f9-ad96-4523-ac4c-d1d732e2c789" testId="f7519dc6-05b9-fc16-d650-fe04423fadb1" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;-1&quot;, ratio: &quot;100&quot;)" computerName="cys-dell" duration="00:00:00.0000174" startTime="2026-10-08T15:54:36.0603058+08:00" endTime="2026-10-08T15:54:36.0603397+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d4e27f9-ad96-4523-ac4c-d1d732e2c789">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 115
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4d617fed-aa62-4b74-985c-a81c338380f1" testId="2c7a1a92-5a43-c5f0-67e7-dae47109673e" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch" computerName="cys-dell" duration="00:00:00.0002312" startTime="2026-10-08T15:54:36.0642278+08:00" endTime="2026-10-08T15:54:36.0642600+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d617fed-aa62-4b74-985c-a81c338380f1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 91
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7f6af732-5f23-4fcc-a0bb-532ab8c4fda2" testId="6c393322-b32b-1280-5eef-2b146f2f0944" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_07_missing_school_skips_only_its_original_row" computerName="cys-dell" duration="00:00:00.0006222" startTime="2026-10-08T15:54:36.0629919+08:00" endTime="2026-10-08T15:54:36.0630419+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f6af732-5f23-4fcc-a0bb-532ab8c4fda2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_07_missing_school_skips_only_its_original_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 138
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="48f7c4ae-157c-4a26-b1ca-3d0134c9bbd1" testId="3d53065c-f9a5-e383-c2d2-3179c41da36c" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_10_issues_group_original_values_and_four_rank_results" computerName="cys-dell" duration="00:00:00.0025316" startTime="2026-10-08T15:54:36.0234985+08:00" endTime="2026-10-08T15:54:36.0248176+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48f7c4ae-157c-4a26-b1ca-3d0134c9bbd1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure
+Expected: True
+Actual:   False</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_10_issues_group_original_values_and_four_rank_results() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 183
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a895ac31-1e10-42d6-a0d0-2f7c6a4e19a1" testId="8186e4f3-4af6-a903-f637-926e03d82f85" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: &quot;專業技術教師&quot;, formalKind: &quot;TechnicalTeacher&quot;)" computerName="cys-dell" duration="00:00:00.0001726" startTime="2026-10-08T15:54:36.0201462+08:00" endTime="2026-10-08T15:54:36.0202351+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a895ac31-1e10-42d6-a0d0-2f7c6a4e19a1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(String sourceKind, String formalKind) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 101
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7499aff7-ef1a-4d9f-ae18-2f4921d61495" testId="b8c93b63-0619-9a25-b1ab-125c9e32955a" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;100&quot;, ratio: &quot;&quot;)" computerName="cys-dell" duration="00:00:00.0000231" startTime="2026-10-08T15:54:36.0596848+08:00" endTime="2026-10-08T15:54:36.0597177+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7499aff7-ef1a-4d9f-ae18-2f4921d61495">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 115
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="95c033de-dce9-4dc1-94ba-fbcfb2ec6eb5" testId="f1b3ee9d-9e77-0366-0bd4-35b817562b6d" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference" computerName="cys-dell" duration="00:00:00.0001865" startTime="2026-10-08T15:54:36.0644537+08:00" endTime="2026-10-08T15:54:36.0644873+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95c033de-dce9-4dc1-94ba-fbcfb2ec6eb5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 150
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d42f416b-87ca-41d4-a968-ff6d4ee8beea" testId="00cff019-560d-7bbc-4a72-423246e5372e" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero" computerName="cys-dell" duration="00:00:00.0008303" startTime="2026-10-08T15:54:36.0224503+08:00" endTime="2026-10-08T15:54:36.0232008+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d42f416b-87ca-41d4-a968-ff6d4ee8beea">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotEqual() Failure: Values are equal
+Expected: Not 0
+Actual:       0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 195
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7ee6815e-5c58-41cf-abed-a1bdc7e9fa12" testId="ce822f3c-a2bb-1b9e-4ff4-4a7dd1ed5d6d" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;&quot;, ratio: &quot;100&quot;)" computerName="cys-dell" duration="00:00:00.0002492" startTime="2026-10-08T15:54:36.0587988+08:00" endTime="2026-10-08T15:54:36.0588611+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ee6815e-5c58-41cf-abed-a1bdc7e9fa12">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 115
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="561d37bb-8887-4613-a182-ce535963ecbc" testId="9e9bb8cf-f3fa-417d-aad1-be91cb03c5c8" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;100&quot;, ratio: &quot;abc&quot;)" computerName="cys-dell" duration="00:00:00.0001686" startTime="2026-10-08T15:54:36.0593698+08:00" endTime="2026-10-08T15:54:36.0594073+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="561d37bb-8887-4613-a182-ce535963ecbc">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   0</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs:line 115
+   at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="869fd15e-aeab-4fc5-a574-7ffb9fcb8f28" testId="a159be3f-fb9b-0b8d-2c42-7bf5a92092e6" testName="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback" computerName="cys-dell" duration="00:00:00.0002414" startTime="2026-10-08T15:54:36.0228163+08:00" endTime="2026-10-08T15:54:36.0228611+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="869fd15e-aeab-4fc5-a574-7ffb9fcb8f28">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    "教10 Gate 2 CLI skeleton；尚未提供匯入功能。\n"
+Not found: "manifest"</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs:line 57
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="f1cc4f40-b742-6e10-4a41-024e10925619">
+      <Execution id="79e1d94c-8fa0-4387-a086-83e9b05d066f" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b6b247fc-2382-9281-65d0-f07b94901085">
+      <Execution id="6f7fe6c4-caf1-4519-84cc-569759d70ac6" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="eda3b16e-b42b-a773-19f8-fe5975dcba67">
+      <Execution id="4beb5c95-5020-4c92-8ce5-78154393667c" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests" name="T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_10_issues_group_original_values_and_four_rank_results" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="3d53065c-f9a5-e383-c2d2-3179c41da36c">
+      <Execution id="48f7c4ae-157c-4a26-b1ca-3d0134c9bbd1" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_10_issues_group_original_values_and_four_rank_results" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: &quot;專業技術教師&quot;, formalKind: &quot;TechnicalTeacher&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="8186e4f3-4af6-a903-f637-926e03d82f85">
+      <Execution id="a895ac31-1e10-42d6-a0d0-2f7c6a4e19a1" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="2c7a1a92-5a43-c5f0-67e7-dae47109673e">
+      <Execution id="4d617fed-aa62-4b74-985c-a81c338380f1" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: &quot;專業技術人員&quot;, formalKind: &quot;Technical&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="83d10155-3457-0b85-5415-ae9a5528ac16">
+      <Execution id="fabb1db0-3b18-435d-832b-85aee6f7f7d4" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: &quot;HEDB&quot;, firstRow: 5, count: 148)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="61f50fbc-38ba-99bc-9eef-d1d0c190f44f">
+      <Execution id="b71e19fa-9b47-4cd2-9136-2ad170c03595" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_01_approved_source_contract_is_accepted" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;abc&quot;, ratio: &quot;100&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b72639d9-2efa-dc38-dfd0-1b739b72168a">
+      <Execution id="438d4ca4-b8ce-4d1b-8b24-ce57d2c22194" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_05_invalid_numeric_rejects_whole_source_batch" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="a159be3f-fb9b-0b8d-2c42-7bf5a92092e6">
+      <Execution id="869fd15e-aeab-4fc5-a574-7ffb9fcb8f28" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests" name="T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_06_unknown_kind_skips_only_its_original_row" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="ddfda8ef-b73e-4e1b-76c4-b2020a27d375">
+      <Execution id="c072b76e-e92a-4722-8f36-12ece9eb5196" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_06_unknown_kind_skips_only_its_original_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;100&quot;, ratio: &quot;-0.1&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="57de1069-7786-1995-10dc-dd125b3fe9a3">
+      <Execution id="61e447ed-a07a-41ce-8a94-882c3ce5332e" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_05_invalid_numeric_rejects_whole_source_batch" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="8b243dfc-9cbf-e489-d77f-00d036b8d4e5">
+      <Execution id="f59cf0ad-8104-46e9-8ad5-d61b89fdd025" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;100&quot;, ratio: &quot;&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b8c93b63-0619-9a25-b1ab-125c9e32955a">
+      <Execution id="7499aff7-ef1a-4d9f-ae18-2f4921d61495" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_05_invalid_numeric_rejects_whole_source_batch" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_04_hedb_literal_wu_remains_literal" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="7408ea23-c711-6608-49ec-a001fd9925cd">
+      <Execution id="107f1177-d875-46aa-abeb-ee5e0cb6cc18" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_04_hedb_literal_wu_remains_literal" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="f1b3ee9d-9e77-0366-0bd4-35b817562b6d">
+      <Execution id="95c033de-dce9-4dc1-94ba-fbcfb2ec6eb5" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_09_old_0007_key_does_not_suppress_new_key" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b2204b62-90f1-7f7e-dfc1-3a6f0354b48c">
+      <Execution id="6d079e30-07b1-42de-bb7d-5174cf0f89c5" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_09_old_0007_key_does_not_suppress_new_key" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C02_bad_flat_format_is_rejected_before_import_callback" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="f4e5913e-5562-1743-9ec6-b5d5ec01c9a1">
+      <Execution id="8aeb3636-906f-459c-8df3-adcc1519ab70" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests" name="T10_RED_C02_bad_flat_format_is_rejected_before_import_callback" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="4bc0dc3d-58f1-1857-dfc6-a0a8fab93a86">
+      <Execution id="20c2ea78-7d58-43b9-bcd3-97f35494f1d4" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="00cff019-560d-7bbc-4a72-423246e5372e">
+      <Execution id="d42f416b-87ca-41d4-a968-ff6d4ee8beea" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="da736d7c-d25e-c934-4306-e976db07b7bf">
+      <Execution id="ac34309f-b781-4c2a-8da6-641f788512ee" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests" name="T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: &quot;TVEDB&quot;, firstRow: 7, count: 119)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="6e6991d0-db52-09be-4352-01173a5c298c">
+      <Execution id="9dc4e53f-a4f0-485e-82fa-2d4be9209ba5" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_01_approved_source_contract_is_accepted" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;&quot;, ratio: &quot;100&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="ce822f3c-a2bb-1b9e-4ff4-4a7dd1ed5d6d">
+      <Execution id="7ee6815e-5c58-41cf-abed-a1bdc7e9fa12" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_05_invalid_numeric_rejects_whole_source_batch" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_07_missing_school_skips_only_its_original_row" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="6c393322-b32b-1280-5eef-2b146f2f0944">
+      <Execution id="7f6af732-5f23-4fcc-a0bb-532ab8c4fda2" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_07_missing_school_skips_only_its_original_row" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;-1&quot;, ratio: &quot;100&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="f7519dc6-05b9-fc16-d650-fe04423fadb1">
+      <Execution id="5d4e27f9-ad96-4523-ac4c-d1d732e2c789" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_05_invalid_numeric_rejects_whole_source_batch" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: &quot;100&quot;, ratio: &quot;abc&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="9e9bb8cf-f3fa-417d-aad1-be91cb03c5c8">
+      <Execution id="561d37bb-8887-4613-a182-ce535963ecbc" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests" name="T10_RED_05_invalid_numeric_rejects_whole_source_batch" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4bc0dc3d-58f1-1857-dfc6-a0a8fab93a86" executionId="20c2ea78-7d58-43b9-bcd3-97f35494f1d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b72639d9-2efa-dc38-dfd0-1b739b72168a" executionId="438d4ca4-b8ce-4d1b-8b24-ce57d2c22194" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7408ea23-c711-6608-49ec-a001fd9925cd" executionId="107f1177-d875-46aa-abeb-ee5e0cb6cc18" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61f50fbc-38ba-99bc-9eef-d1d0c190f44f" executionId="b71e19fa-9b47-4cd2-9136-2ad170c03595" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e6991d0-db52-09be-4352-01173a5c298c" executionId="9dc4e53f-a4f0-485e-82fa-2d4be9209ba5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2204b62-90f1-7f7e-dfc1-3a6f0354b48c" executionId="6d079e30-07b1-42de-bb7d-5174cf0f89c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6b247fc-2382-9281-65d0-f07b94901085" executionId="6f7fe6c4-caf1-4519-84cc-569759d70ac6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eda3b16e-b42b-a773-19f8-fe5975dcba67" executionId="4beb5c95-5020-4c92-8ce5-78154393667c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83d10155-3457-0b85-5415-ae9a5528ac16" executionId="fabb1db0-3b18-435d-832b-85aee6f7f7d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ddfda8ef-b73e-4e1b-76c4-b2020a27d375" executionId="c072b76e-e92a-4722-8f36-12ece9eb5196" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1cc4f40-b742-6e10-4a41-024e10925619" executionId="79e1d94c-8fa0-4387-a086-83e9b05d066f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57de1069-7786-1995-10dc-dd125b3fe9a3" executionId="61e447ed-a07a-41ce-8a94-882c3ce5332e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da736d7c-d25e-c934-4306-e976db07b7bf" executionId="ac34309f-b781-4c2a-8da6-641f788512ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4e5913e-5562-1743-9ec6-b5d5ec01c9a1" executionId="8aeb3636-906f-459c-8df3-adcc1519ab70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b243dfc-9cbf-e489-d77f-00d036b8d4e5" executionId="f59cf0ad-8104-46e9-8ad5-d61b89fdd025" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f7519dc6-05b9-fc16-d650-fe04423fadb1" executionId="5d4e27f9-ad96-4523-ac4c-d1d732e2c789" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c7a1a92-5a43-c5f0-67e7-dae47109673e" executionId="4d617fed-aa62-4b74-985c-a81c338380f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c393322-b32b-1280-5eef-2b146f2f0944" executionId="7f6af732-5f23-4fcc-a0bb-532ab8c4fda2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d53065c-f9a5-e383-c2d2-3179c41da36c" executionId="48f7c4ae-157c-4a26-b1ca-3d0134c9bbd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8186e4f3-4af6-a903-f637-926e03d82f85" executionId="a895ac31-1e10-42d6-a0d0-2f7c6a4e19a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8c93b63-0619-9a25-b1ab-125c9e32955a" executionId="7499aff7-ef1a-4d9f-ae18-2f4921d61495" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1b3ee9d-9e77-0366-0bd4-35b817562b6d" executionId="95c033de-dce9-4dc1-94ba-fbcfb2ec6eb5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00cff019-560d-7bbc-4a72-423246e5372e" executionId="d42f416b-87ca-41d4-a968-ff6d4ee8beea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce822f3c-a2bb-1b9e-4ff4-4a7dd1ed5d6d" executionId="7ee6815e-5c58-41cf-abed-a1bdc7e9fa12" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e9bb8cf-f3fa-417d-aad1-be91cb03c5c8" executionId="561d37bb-8887-4613-a182-ce535963ecbc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a159be3f-fb9b-0b8d-2c42-7bf5a92092e6" executionId="869fd15e-aeab-4fc5-a574-7ffb9fcb8f28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="26" executed="26" passed="0" failed="26" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.09]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.28]   Discovered:  IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.31]   Starting:    IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.34]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.34]       Stack Trace:
+[xUnit.net 00:00:00.34]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(101,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(String sourceKind, String formalKind)
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(101,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(String sourceKind, String formalKind)
+[xUnit.net 00:00:00.35]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(Object, Span`1)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.35]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.35]       String:    "教10 Gate 2 CLI skeleton；尚未提供匯入功能。\n"
+[xUnit.net 00:00:00.35]       Not found: "manifest"
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs(77,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.35]       Expected: 2
+[xUnit.net 00:00:00.35]       Actual:   0
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(124,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_06_unknown_kind_skips_only_its_original_row()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.35]       String:    "教10 Gate 2 CLI skeleton；尚未提供匯入功能。\n"
+[xUnit.net 00:00:00.35]       Not found: "xlsx"
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs(42,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C02_bad_flat_format_is_rejected_before_import_callback()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.35]       String:    "教10 Gate 2 CLI skeleton；尚未提供匯入功能。\n"
+[xUnit.net 00:00:00.35]       Not found: "manifest"
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs(57,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.NotEqual() Failure: Values are equal
+[xUnit.net 00:00:00.35]       Expected: Not 0
+[xUnit.net 00:00:00.35]       Actual:       0
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(195,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.35]       Expected: 0
+[xUnit.net 00:00:00.35]       Actual:   64
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryCommandTests.cs(22,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.35]       Assert.True() Failure
+[xUnit.net 00:00:00.35]       Expected: True
+[xUnit.net 00:00:00.35]       Actual:   False
+[xUnit.net 00:00:00.35]       Stack Trace:
+[xUnit.net 00:00:00.35]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(183,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_10_issues_group_original_values_and_four_rank_results()
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(115,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(115,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(115,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(115,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(115,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(115,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(String salary, String ratio)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(56,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.True() Failure
+[xUnit.net 00:00:00.39]       Expected: True
+[xUnit.net 00:00:00.39]       Actual:   False
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(39,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(String source, Int32 firstRow, Int32 count)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.True() Failure
+[xUnit.net 00:00:00.39]       Expected: True
+[xUnit.net 00:00:00.39]       Actual:   False
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(39,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(String source, Int32 firstRow, Int32 count)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(138,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_07_missing_school_skips_only_its_original_row()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(46,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(78,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_04_hedb_literal_wu_remains_literal()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(69,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 1
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(160,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_09_old_0007_key_does_not_suppress_new_key()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 2
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(91,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 1
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(150,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.39]       Expected: 1
+[xUnit.net 00:00:00.39]       Actual:   0
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherNonRegularSalaryContractTests.cs(170,0): at IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value()
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.40]   Finished:    IPWeb.AccountingImport.UnitTests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0109029+08:00">
+        <Text>[xUnit.net 00:00:00.34]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: "專業技術人員", formalKind: "Technical") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0205795+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_14_other_approved_teacher_kinds_map_to_formal_codes(sourceKind: "專業技術教師", formalKind: "TechnicalTeacher") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0218562+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C04_malformed_manifest_json_is_rejected_before_import_callback [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0222187+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_06_unknown_kind_skips_only_its_original_row [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0225911+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C02_bad_flat_format_is_rejected_before_import_callback [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0229416+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C03_missing_manifest_argument_is_rejected_before_import_callback [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0232756+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_11_sql_failure_rolls_back_one_source_and_returns_nonzero [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0236151+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryCommandTests.T10_RED_C01_public_import_forwards_flat_manifest_config_and_json_target [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0249470+08:00">
+        <Text>[xUnit.net 00:00:00.35]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_10_issues_group_original_values_and_four_rank_results [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0891713+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "", ratio: "100") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0891872+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "100", ratio: "abc") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0891988+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "100", ratio: "") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0892097+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "abc", ratio: "100") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0892238+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "100", ratio: "-0.1") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0892402+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_05_invalid_numeric_rejects_whole_source_batch(salary: "-1", ratio: "100") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0892510+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_12_wrong_sheet_or_range_is_rejected_before_processing [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0892608+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: "TVEDB", firstRow: 7, count: 119) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0892720+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_01_approved_source_contract_is_accepted(source: "HEDB", firstRow: 5, count: 148) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0902907+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_07_missing_school_skips_only_its_original_row [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903038+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_02_one_original_row_expands_to_four_formal_ranks_and_kinds [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903174+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_04_hedb_literal_wu_remains_literal [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903270+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_03_tvedb_zero_is_converted_per_cell_and_ratio_is_percentage_points [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903360+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_09_old_0007_key_does_not_suppress_new_key [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903466+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_13_hedb_numeric_salary_with_wu_ratio_rejects_source_batch [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903573+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_08_partial_existing_adds_only_missing_rank_and_reports_difference [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-08T15:54:36.0903751+08:00">
+        <Text>[xUnit.net 00:00:00.39]     IPWeb.AccountingImport.UnitTests.TeacherNonRegularSalaryContractTests.T10_RED_15_same_natural_key_is_ignored_without_mutating_existing_value [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

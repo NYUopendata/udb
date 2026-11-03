@@ -1,0 +1,18 @@
+{
+  "sourceSha256": "0a38f364ac6e83b8f8113654a192d4a4c5786fa7ddb073c12670db21349a4203",
+  "mappingSha256": "f54b7e441f625c0c57a4eeb37c509aae8374c49d35cdf60567cea058d67c1ed0",
+  "flatSha256": "cdc78f5f0d5656f55e4825969d30ccb1926858129c457877c134d7de969f00ea",
+  "manifestSha256": "e4dcc2ed0a167160c7d402e029db3e3832453765860df6b82515cba9f6579055",
+  "reportSha256": "e17e6b1ef7d289b4cd8efb837dbd8c87ace0812a6f7245139dfe0664af4aa8bc",
+  "originalRows": 100,
+  "headerCellsCompared": 10,
+  "dataCellsCompared": 1000,
+  "differences": 0,
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 100
+  },
+  "checksPassed": 7
+}

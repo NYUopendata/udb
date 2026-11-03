@@ -1,0 +1,80 @@
+{
+  "schema": "teacher17.gate4.run-summary.v1",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "endpoint": "127.0.0.1:14352",
+  "allowlist": [
+    "IPWEB_TEACHER17_DIFF_20261012",
+    "IPWEB_TEACHER17_FAULT_20261012",
+    "IPWEB_TEACHER17_MAIN_20261012",
+    "IPWEB_TEACHER17_OLDKEY_20261012",
+    "IPWEB_TEACHER17_PARTIAL_20261012",
+    "IPWEB_TEACHER17_YBOOT_20261012"
+  ],
+  "commands": [
+    {
+      "command": "Python imported bootstrap_gate4.bootstrap(database) for each six allowlisted names; see oracle/bootstrap_gate4.py",
+      "instances": 6,
+      "exit": 0
+    },
+    {
+      "command": "python3 src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/oracle/replay_gate4.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/oracle/verify_gate4_schema.py",
+      "exit": 0
+    }
+  ],
+  "sourceSha256": "797f3eb2b172044d58103fb6ddaaaed8e54e3eb69b67fef5ecf22c80b9ef0149",
+  "flatSha256": "57cbcc5ce3a24919e343d61c73db4c445b66647c42413257932f0919ba41e565",
+  "sourceExpectedSha256": "797f3eb2b172044d58103fb6ddaaaed8e54e3eb69b67fef5ecf22c80b9ef0149",
+  "pythonFlatOracle": {
+    "sourceRows": 200,
+    "sourceCellsCompared": 1800,
+    "mismatches": 0
+  },
+  "previewOracle": {
+    "sourceRows": 200,
+    "sourceCellsCompared": 1800,
+    "targetFieldsCompared": 1800,
+    "mismatches": 0,
+    "expectedSha256": "b5a113257c81be0ce2bf37d7f3db56c5b8d90743e95fbbdeb3257553f0f7d621"
+  },
+  "schemaDatabases": 6,
+  "schemaMismatches": 0,
+  "replayCases": 12,
+  "allCasesExpectedExit": true,
+  "formalDatabase": "HEIP_114_PRODUCTION",
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "sourceModified": false,
+  "sqlCaseOutputDirectory": "/tmp/udb-teacher17-gate4",
+  "replaySummarySha256": "3480de368e6d0340d55a260c2a28441359f2807c19594620ffc480f13f629962",
+  "schemaComparisonSha256": "8a82c5ca6275bec338b90e4aa1f0b468ca1b8a87682ae4cbd808b969e0e7204f",
+  "tests": {
+    "targeted": {
+      "exit": 0,
+      "total": 52,
+      "passed": 52,
+      "failed": 0,
+      "sha256": "f0306b8204ca76a583130a6ba2f1d48528e1d64d067394398c0a8f1269d11c10"
+    },
+    "full-unit": {
+      "exit": 0,
+      "total": 1713,
+      "passed": 1713,
+      "failed": 0,
+      "sha256": "6e8c0160496935e9b59163a0ffae8e325b81d9adf10417953289b8ffdf78b967"
+    },
+    "architecture": {
+      "exit": 0,
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "sha256": "f4cb4990e35d28a513bf842b23b3bb8442ae916d7d4d337cf0b4c90252137ff8"
+    }
+  },
+  "solutionBuildExit": 0,
+  "solutionBuildWarnings": 0,
+  "solutionBuildErrors": 0
+}

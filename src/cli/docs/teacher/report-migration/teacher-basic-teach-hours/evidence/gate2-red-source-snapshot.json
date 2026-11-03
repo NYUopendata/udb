@@ -1,0 +1,11 @@
+{
+  "paths": {
+    "src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json": "cfb3443d6e6f69d16a9758ef368bbc818243916bab1d576d5341cb80336a64b7",
+    "src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json": "38cbc4f99dba19790bae9cb955f16d37683da2adcf0e323d4759c3f1c370389e",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherBasicTeachHoursContractBoundary.cs": "f517b8319d51304b6284b49e050dfaca12f31eaa5b970f0f2d1c117249b530e2",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherBasicTeachHoursCommand.cs": "951652cc9ca8ff816bbaddac66ca9def9db3a0570795cde3907fef2a12da3c94",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "8efe388d8dca42a0a1feca0ba1e2d3cf218d6becd04b977b4173c9fa7f839aec",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs": "6ef8b575469457f41ada3920e20557f15e24ff46d9786d16a1cdbb9308dcc525"
+  },
+  "same_snapshot_for": "build, discovery and test; no source edit between commands"
+}

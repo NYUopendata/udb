@@ -1,0 +1,53 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "bootstrap": [
+    [
+      "python3",
+      "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/bootstrap_gate4.py",
+      "IPWEB_TEACHER18_MAIN_20261013"
+    ],
+    [
+      "python3",
+      "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/bootstrap_gate4.py",
+      "IPWEB_TEACHER18_YBOOT_20261013"
+    ],
+    [
+      "python3",
+      "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/bootstrap_gate4.py",
+      "IPWEB_TEACHER18_PARTIAL_20261013"
+    ],
+    [
+      "python3",
+      "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/bootstrap_gate4.py",
+      "IPWEB_TEACHER18_DIFF_20261013"
+    ],
+    [
+      "python3",
+      "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/bootstrap_gate4.py",
+      "IPWEB_TEACHER18_OLDKEY_20261013"
+    ],
+    [
+      "python3",
+      "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/bootstrap_gate4.py",
+      "IPWEB_TEACHER18_FAULT_20261013"
+    ]
+  ],
+  "replay": [
+    "python3",
+    "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/replay_gate4.py"
+  ],
+  "sourceNegative": [
+    "python3",
+    "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/negative_gate4.py"
+  ],
+  "stateAudit": [
+    "python3",
+    "src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/oracle/verify_gate4_state.py"
+  ],
+  "connection": {
+    "isolatedEndpoint": "127.0.0.1:14352",
+    "formal": "HEIP_114_PRODUCTION SELECT only",
+    "credentials": "read at runtime; never persisted in evidence"
+  },
+  "localOutputs": "/tmp/udb-teacher18-gate4/"
+}

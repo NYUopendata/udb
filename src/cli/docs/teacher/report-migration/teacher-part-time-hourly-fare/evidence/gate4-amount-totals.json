@@ -1,0 +1,36 @@
+{
+  "schema": "teacher13.gate4.amount-totals.v1",
+  "expected": {
+    "TVEDB": 423050,
+    "HEDB": 312450
+  },
+  "databases": {
+    "IPWEB_TEACHER13_MAIN_20261012": {
+      "rows": 792,
+      "actual": {
+        "TVEDB": 423050,
+        "HEDB": 312450
+      },
+      "match": true
+    },
+    "IPWEB_TEACHER13_PARTIAL_20261012": {
+      "rows": 792,
+      "actual": {
+        "TVEDB": 423050,
+        "HEDB": 312450
+      },
+      "match": true
+    },
+    "IPWEB_TEACHER13_FAULT_20261012": {
+      "rows": 792,
+      "actual": {
+        "TVEDB": 423050,
+        "HEDB": 312450
+      },
+      "match": true
+    }
+  },
+  "formalWrites": 0,
+  "total": 735500,
+  "result": "PASS"
+}

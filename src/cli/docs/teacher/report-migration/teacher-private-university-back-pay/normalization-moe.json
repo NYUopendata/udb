@@ -1,0 +1,34 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-private-university-back-pay-114-moe",
+      "fileNamePattern": "^教18\\.私立學校積欠教師薪資情形\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教18 私立學校積欠教師薪資情形 raw",
+        "legacyForm": "FrmPrivateUniversityBackPay",
+        "table": "sird_private_university_back_pay",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-private-university-back-pay-114-moe",
+        "reportName": "teacher-private-university-back-pay-raw"
+      },
+      "sourceHeaders": [[
+        "學年度", "設立別", "學校類別", "學校代碼", "學校名稱",
+        "是否積欠專任教師薪資情形", "開始積欠時間", "最後積欠時間", "完成改善時間", "欠薪理由"
+      ]],
+      "headers": [
+        "學年度", "設立別", "學校類別", "學校代碼", "學校名稱",
+        "是否積欠專任教師薪資情形", "開始積欠時間", "最後積欠時間", "完成改善時間", "欠薪理由"
+      ],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

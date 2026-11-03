@@ -1,11 +1,17 @@
 # Contract Narrative: Accounting Excel Normalization Preprocessor
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-11-02
 - Changelog:
+  - 1.1.0 / 2026-11-02: Integrate teacher, school and research capabilities while preserving domain-specific provenance and artifact guards.
+  - 1.0.1 / 2026-10-03: Bound teacher metadata profile and four artifact schemas without changing shared normalization mechanics.
   - 1.0.0 / 2026-04-23: Established semantic bindings for the structured accounting preprocessor YAML contract.
+
+## Version 3.3.0
+
+整合教師、校務及研究正規化能力，同一入口依 config schema 支援 accounting、student、teacher、school、research。保留教師欄位對應、值轉換、來源列追蹤與 XLS 轉檔證據，以及校務 projection／unpivot／physical projection、明確 mapping 選擇與產物防覆寫。各來源的數值與原字保存政策仍由既有 mapping／契約決定。
 
 ## Version 3.2.0
 
@@ -16,6 +22,12 @@ Document metadata:
 ## Version 3.1.0 — Research Profile
 
 研究類 schema dispatch 沿用單一 normalize_excel 入口、原有演算法與 source/output checksum，不複製研究專用腳本。研1 固定 16 欄、無 data transform；來源分類由下游核 manifest 原始 sourcePath，不依輸出 prefix 推定來源。Teacher、school、research 使用各自獨立 registry entry。
+
+## Version 3.0.1
+
+The same `normalize_excel.py` entry selects `TEACHER_PROFILE` exclusively from `ipweb.teacher.normalization-config.v1`. The profile changes artifact schema labels and the default filename prefix only; header detection, row handling, checksums and validation mechanics remain shared. The YAML `profiles.teacher` section binds config, batch result, normalized-sheet manifest and validation-report schemas. Accounting and student profiles keep their existing labels and behavior.
+
+This amendment closes documentation/schema coverage, not a new parser behavior change. Tests validate all four actual teacher JSON products against their schemas and retain accounting/student dispatch regression coverage. Source-specific presentation rules remain mapping-owned and must not be inferred from the domain label.
 
 ## Version 3.0.0
 

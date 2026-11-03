@@ -1,0 +1,1 @@
+{"success":true,"source":"HEDB","year":114,"transactionStatus":"committed","totals":{"originalRows":148,"written":592,"ready":0,"ignored":0,"rejected":0,"rolledBack":0,"valueDifferences":0},"businessTransformations":[],"issues":[]}

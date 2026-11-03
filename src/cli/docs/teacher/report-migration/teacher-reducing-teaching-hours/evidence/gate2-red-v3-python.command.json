@@ -1,0 +1,9 @@
+[
+  "/home/cys/core/projects/AssistiveDevice-Management-System/.venv/bin/python",
+  "-m",
+  "pytest",
+  "src/cli/tests/python/test_teacher21_normalization.py",
+  "-q",
+  "--junitxml",
+  "/home/cys/core/projects/udb-teacher21/src/cli/docs/teacher/report-migration/teacher-reducing-teaching-hours/evidence/teacher21-gate2-python-v3.xml"
+]

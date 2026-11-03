@@ -1,0 +1,60 @@
+{
+  "status": "Gate 2 RED; fill has not started",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "baseHead": "f5c3ca42e",
+  "sourceSnapshot": {
+    "path": "evidence/gate2-red-source-snapshot.tar.gz",
+    "sha256": "2ec48ce0265116814c435763037c7d30ae880bde9baf7840a8deb360db88e815"
+  },
+  "pythonCompile": {
+    "command": "python3 -m py_compile src/cli/tools/excel/workbook_normalization/_config.py src/cli/tools/excel/workbook_normalization/_models.py src/cli/tests/python/test_teacher_nonregular_salary_normalization.py",
+    "exitCode": 0
+  },
+  "pythonBehaviorRed": {
+    "command": "python3 -m unittest discover -s src/cli/tests/python -p 'test_teacher_nonregular_salary_normalization.py' -v",
+    "exitCode": 1,
+    "run": 3,
+    "assertionFailures": 2,
+    "passedControl": 1,
+    "log": "evidence/python-red.log",
+    "logSha256": "bddf703210e72aa31ab7840bb056bfcf45f090404e010db158beac5e2906b4cd",
+    "exitFile": "evidence/python-red.exit"
+  },
+  "pythonNoSkipRegression": {
+    "command": "python3 -m unittest discover -s src/cli/tests/python -p 'test_teacher_private_inside_salary_normalization.py' -v",
+    "exitCode": 0,
+    "passed": 6,
+    "log": "evidence/python-noskip-regression.log",
+    "logSha256": "76c396b5356b33c0dbc8142fe3e53bf8296f354ddd7ff3b2de913769b47ae1f7"
+  },
+  "dotnetBuild": {
+    "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 51,
+    "log": "evidence/dotnet-red-build.log",
+    "logSha256": "fa99e3d4e5ddedac7a0a9ac918a7446dca811536dca7d6e63d1d7af0ee274efc"
+  },
+  "dotnetDiscovery": {
+    "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --list-tests --filter FullyQualifiedName~TeacherNonRegularSalary",
+    "exitCode": 0,
+    "discovered": 26,
+    "log": "evidence/dotnet-red-discovery.log",
+    "logSha256": "63b4e7cf227794aeacdfc367bdb186d35368f26d8a817712594dad7428ecfe15"
+  },
+  "dotnetBehaviorRed": {
+    "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherNonRegularSalary --logger 'trx;LogFileName=teacher-nonregular-salary-red.trx' --results-directory src/cli/docs/teacher/report-migration/teacher-nonregular-salary/evidence",
+    "exitCode": 1,
+    "failedByAssertion": 26,
+    "passed": 0,
+    "skipped": 0,
+    "otherErrors": 0,
+    "log": "evidence/dotnet-red.log",
+    "logSha256": "17335bf53c54401b6b24960a49c0283cafbed810fa0a4b414f2d836c2592709e",
+    "trx": "evidence/teacher-nonregular-salary-red.trx",
+    "trxSha256": "081b6ff5b4ab2b52448680f91a57018ffb62bdc47b92f789c020452b0200490f",
+    "exitFile": "evidence/dotnet-red.exit"
+  },
+  "scope": "Gate 2 only; no production database write, source workbook modification, implementation fill, or isolated SQL acceptance"
+}

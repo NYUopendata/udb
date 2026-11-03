@@ -1,0 +1,51 @@
+{
+  "schema": "ipweb.teacher.normalized-sheet.v1",
+  "configId": "teacher-unqualified-acad-director-114-tvedb",
+  "generatedUtc": "2026-10-12T01:02:40.150211+00:00",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/教12. 學校學術主管不符合聘任資格統計表-以「校」統計.xlsx",
+  "sourceSha256": "423143bdb92ad3ced152f18da30ad567fa9a9c9a4e161e752f4787faa92a563d",
+  "sourceSheet": "工作表1",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 12,
+  "sourceDataChecksum": "be0940428d45eab1b82ae638d2330dbd5ae01b093eb37dca40ecf74529a2dfc0",
+  "outputPath": "/tmp/udb-teacher12-gate2/tvedb/teacher-unqualified-acad-director-114-tvedb-teacher-unqualified-acad-director-raw-工作表1-teacher-unqualified-acad-director-114-tvedb-be0940428d45.normalized.xlsx",
+  "outputSha256": "30e9a6183e6169509f345a5b982e523e30f7edaef731b2c09e8bbdf8aac159f4",
+  "outputFileNamePrefix": "teacher-unqualified-acad-director-114-tvedb",
+  "outputReportName": "teacher-unqualified-acad-director-raw",
+  "headers": [
+    "學年度",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "單位主管類別",
+    "單位名稱",
+    "備註"
+  ],
+  "dataRowCount": 11,
+  "dataChecksum": "be0940428d45eab1b82ae638d2330dbd5ae01b093eb37dca40ecf74529a2dfc0",
+  "expectedDataChecksum": "be0940428d45eab1b82ae638d2330dbd5ae01b093eb37dca40ecf74529a2dfc0",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": [],
+  "configSha256": "51fd3d4b0f1ccd8b91dce8e10b995fd80c5c9128008f64dcdf2c30d40cd58554",
+  "validationReportSha256": "17e8c2d2b6fffeb940f6ad924986c882429b3c4ce4b41e9bb9e2b908798aeac8",
+  "columnMapping": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 11
+  }
+}

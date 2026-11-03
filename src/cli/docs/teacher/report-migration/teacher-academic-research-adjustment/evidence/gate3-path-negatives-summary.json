@@ -1,0 +1,199 @@
+[
+  {
+    "case": "file_missing",
+    "argv": [
+      "dotnet",
+      "run",
+      "-c",
+      "Release",
+      "--no-build",
+      "--project",
+      "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "--",
+      "teacher-academic-research-adjustment",
+      "import",
+      "--target",
+      "json",
+      "--manifest",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+      "--config",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json",
+      "--error-output",
+      "/tmp/udb-teacher17-gate3-file_missing.csv"
+    ],
+    "exit": 2,
+    "csvHeader": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+    "issueCount": 1,
+    "columns": [
+      "source"
+    ],
+    "rawValues": [
+      ""
+    ],
+    "databaseConnected": false
+  },
+  {
+    "case": "file_wrong_extension",
+    "argv": [
+      "dotnet",
+      "run",
+      "-c",
+      "Release",
+      "--no-build",
+      "--project",
+      "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "--",
+      "teacher-academic-research-adjustment",
+      "import",
+      "--target",
+      "json",
+      "--file",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json",
+      "--manifest",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+      "--config",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json",
+      "--error-output",
+      "/tmp/udb-teacher17-gate3-file_wrong_extension.csv"
+    ],
+    "exit": 2,
+    "csvHeader": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+    "issueCount": 1,
+    "columns": [
+      "source"
+    ],
+    "rawValues": [
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json"
+    ],
+    "databaseConnected": false
+  },
+  {
+    "case": "file_not_found",
+    "argv": [
+      "dotnet",
+      "run",
+      "-c",
+      "Release",
+      "--no-build",
+      "--project",
+      "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "--",
+      "teacher-academic-research-adjustment",
+      "import",
+      "--target",
+      "json",
+      "--file",
+      "/tmp/udb-teacher17-absent.normalized.xlsx",
+      "--manifest",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+      "--config",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json",
+      "--error-output",
+      "/tmp/udb-teacher17-gate3-file_not_found.csv"
+    ],
+    "exit": 2,
+    "csvHeader": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+    "issueCount": 1,
+    "columns": [
+      "source"
+    ],
+    "rawValues": [
+      "/tmp/udb-teacher17-absent.normalized.xlsx"
+    ],
+    "databaseConnected": false
+  },
+  {
+    "case": "manifest_missing",
+    "argv": [
+      "dotnet",
+      "run",
+      "-c",
+      "Release",
+      "--no-build",
+      "--project",
+      "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "--",
+      "teacher-academic-research-adjustment",
+      "import",
+      "--target",
+      "json",
+      "--file",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.normalized.xlsx",
+      "--config",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json",
+      "--error-output",
+      "/tmp/udb-teacher17-gate3-manifest_missing.csv"
+    ],
+    "exit": 2,
+    "csvHeader": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+    "issueCount": 1,
+    "columns": [
+      "manifest"
+    ],
+    "rawValues": [
+      ""
+    ],
+    "databaseConnected": false
+  },
+  {
+    "case": "config_not_found",
+    "argv": [
+      "dotnet",
+      "run",
+      "-c",
+      "Release",
+      "--no-build",
+      "--project",
+      "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "--",
+      "teacher-academic-research-adjustment",
+      "import",
+      "--target",
+      "json",
+      "--file",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.normalized.xlsx",
+      "--manifest",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+      "--config",
+      "/tmp/udb-teacher17-absent.json",
+      "--error-output",
+      "/tmp/udb-teacher17-gate3-config_not_found.csv"
+    ],
+    "exit": 2,
+    "csvHeader": "source_row,university_id,column_name,raw_value,reason,conflict_key,existing_value",
+    "issueCount": 1,
+    "columns": [
+      "config"
+    ],
+    "rawValues": [
+      "/tmp/udb-teacher17-absent.json"
+    ],
+    "databaseConnected": false
+  },
+  {
+    "case": "missing_error_output_usage",
+    "argv": [
+      "dotnet",
+      "run",
+      "-c",
+      "Release",
+      "--no-build",
+      "--project",
+      "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "--",
+      "teacher-academic-research-adjustment",
+      "import",
+      "--target",
+      "json",
+      "--file",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.normalized.xlsx",
+      "--manifest",
+      "/tmp/udb-teacher17-gate2/moe/teacher-academic-research-adjustment-114-moe-teacher-academic-research-adjustment-raw-工作表1-teacher-academic-research-adjustment-114-moe-d1f9019d1924.manifest.json",
+      "--config",
+      "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json"
+    ],
+    "exit": 64,
+    "stderr": "An --error-output CSV path is required.",
+    "csvCreated": false
+  }
+]

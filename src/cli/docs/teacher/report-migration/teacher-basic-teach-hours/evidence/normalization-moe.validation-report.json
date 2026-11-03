@@ -1,0 +1,109 @@
+{
+  "schema": "ipweb.teacher.normalization-validation.v1",
+  "success": true,
+  "checks": [
+    {
+      "name": "source_file_unchanged",
+      "passed": true,
+      "expected": "f576f80fad35e4fad230f3ac283d4db82276486315d582807df0307b3fe80539",
+      "actual": "f576f80fad35e4fad230f3ac283d4db82276486315d582807df0307b3fe80539"
+    },
+    {
+      "name": "data_row_count_preserved",
+      "passed": true,
+      "expected": 149,
+      "actual": 149
+    },
+    {
+      "name": "data_cell_checksum_preserved",
+      "passed": true,
+      "expected": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385",
+      "actual": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385"
+    },
+    {
+      "name": "source_data_rows_match_allowed_transforms",
+      "passed": true,
+      "expected": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385",
+      "actual": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385"
+    },
+    {
+      "name": "source_data_checksum_recorded",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "single_header_row",
+      "passed": true,
+      "expected": 150,
+      "actual": 150
+    },
+    {
+      "name": "definition_sections_removed",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "manifestPath": "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.manifest.json",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/第二次/教19.專任教師基本授課時數-以「校」統計.xlsx",
+  "sourceSheet": "工作表2",
+  "configSha256": "38cbc4f99dba19790bae9cb955f16d37683da2adcf0e323d4759c3f1c370389e",
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 149
+  },
+  "columnMappings": [
+    {
+      "outputColumn": 1,
+      "outputHeader": "學年度",
+      "sourceColumn": 1,
+      "sourceHeader": "學年度"
+    },
+    {
+      "outputColumn": 2,
+      "outputHeader": "學期",
+      "sourceColumn": 2,
+      "sourceHeader": "學期"
+    },
+    {
+      "outputColumn": 3,
+      "outputHeader": "學校代碼",
+      "sourceColumn": 3,
+      "sourceHeader": "學校代碼"
+    },
+    {
+      "outputColumn": 4,
+      "outputHeader": "學校名稱",
+      "sourceColumn": 4,
+      "sourceHeader": "學校名稱"
+    },
+    {
+      "outputColumn": 5,
+      "outputHeader": "教授",
+      "sourceColumn": 5,
+      "sourceHeader": "教授"
+    },
+    {
+      "outputColumn": 6,
+      "outputHeader": "副教授",
+      "sourceColumn": 6,
+      "sourceHeader": "副教授"
+    },
+    {
+      "outputColumn": 7,
+      "outputHeader": "助理教授",
+      "sourceColumn": 7,
+      "sourceHeader": "助理教授"
+    },
+    {
+      "outputColumn": 8,
+      "outputHeader": "講師",
+      "sourceColumn": 8,
+      "sourceHeader": "講師"
+    }
+  ],
+  "isolatedRows": []
+}

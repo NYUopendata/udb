@@ -1,0 +1,14 @@
+{
+  "files": {
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/contract-candidate.md": "9921c2a166bf2c36fb76315e80c6e8853a983fe80c54112b4b46c7b3197d6fc8",
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/decision-record.md": "a354cc119cf7b1e2f297e1866066726bda87d1acd2bbdee38478bc74166bfa61",
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/expected-graph.md": "d6a11765af35cad5a780eac8ee1a86a85f7b5e0b7b8e40e3c1e343cf6a4f5260",
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/normalization-tvedb.json": "ef631e9a635e1286e133bff7c6cf1e46e3c5b5ea02ad8ad09a0ff0f981c30055",
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/normalization-moe.json": "36a05a1bc8995e7b90f8c21a0807c1e113da9d7ad0951eda478083b18220d36d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "88c42d07116583e93fc22cce405b9eb76e087d7fe452a6f02903f42eb04be2d1",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherActualMoreThanBasicHoursCommand.cs": "371a74d2221dff110c569348222f7325d1be29413003cb53c2344b4f2fcd254c",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursContractBoundary.cs": "b71c8476e79a74fc42fafca4228298c66aa3527f95acc04012a2f752d3337ad4",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursContractTests.cs": "bb11c99770a62c220aeee08dc186575975dc72637786ba811ccf9faf79f979fb"
+  },
+  "sameAfter": true
+}

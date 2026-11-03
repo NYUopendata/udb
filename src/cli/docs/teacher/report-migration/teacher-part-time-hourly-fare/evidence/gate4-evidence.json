@@ -1,0 +1,172 @@
+{
+  "schema": "teacher13.gate4.evidence.v1",
+  "status": "awaiting-main-agent-review",
+  "scope": "114 TVEDB+HEDB raw only",
+  "container": {
+    "name": "udb-acceptance-teacher12-20261012",
+    "id": "6ffca218de50d8f4eb3be94f612cf39a97925afa4ff7f4fecb2a369da10c1e94",
+    "endpoint": "127.0.0.1:14352",
+    "databases": [
+      "IPWEB_TEACHER13_MAIN_20261012",
+      "IPWEB_TEACHER13_PARTIAL_20261012",
+      "IPWEB_TEACHER13_DIFF_20261012",
+      "IPWEB_TEACHER13_FAULT_20261012",
+      "IPWEB_TEACHER13_DUP_20261012"
+    ]
+  },
+  "originalSourceSha256": {
+    "tvedb": "d68c66ebd03d0de27dba562e218dec8abed46f553a8becdd869e8501c3928764",
+    "hedb": "3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0aad1c206fe215f"
+  },
+  "commands": {
+    "bootstrap": "python3 src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/oracle/bootstrap_gate4.py <allowlisted database>",
+    "replay": "python3 src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/oracle/replay_gate4.py",
+    "negative": "python3 src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/oracle/negative_gate4.py",
+    "sqlInvariants": "python3 src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/oracle/verify_sql_invariants.py",
+    "cli": "dotnet run --no-build --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj -- teacher-part-time-hourly-fare import --tvedb-file <normalized> --tvedb-manifest <manifest> --tvedb-config <approved mapping> --hedb-file <normalized> --hedb-manifest <manifest> --hedb-config <approved mapping> --target json|mssql"
+  },
+  "results": {
+    "originalRows": 198,
+    "originalCells": 2178,
+    "targetRows": 792,
+    "jsonCells": 9504,
+    "sqlBusinessCells": 6336,
+    "mismatches": 0,
+    "firstWritten": 792,
+    "reimportIgnored": 792,
+    "partialWritten": 790,
+    "partialIgnored": 2,
+    "differenceRejected": 792,
+    "existingDuplicateRejected": 792,
+    "faultRolledBack": 792,
+    "retryWritten": 792,
+    "negativeCases": 3,
+    "formalWrites": 0
+  },
+  "files": {
+    "evidence/gate4-amount-totals.json": {
+      "sha256": "4e2d0a276e502957fae5978e5f1b21a9034a1b7313007e4d8a41e89b3dba7aa6",
+      "bytes": 677
+    },
+    "evidence/gate4-bootstrap-diff.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-bootstrap-diff.json": {
+      "sha256": "b1a40c3861f150a8fbffd38dbb098b0c9a60daf186a6853d432a70aa16bc46d5",
+      "bytes": 711
+    },
+    "evidence/gate4-bootstrap-diff.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/gate4-bootstrap-dup.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-bootstrap-dup.json": {
+      "sha256": "8f57e69977326fdce9654dfbf4afda9f5e56d963fb2a71e4b4631ac0850b3064",
+      "bytes": 710
+    },
+    "evidence/gate4-bootstrap-dup.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/gate4-bootstrap-fault.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-bootstrap-fault.json": {
+      "sha256": "aa6eb15aeffada2b727909812b7a946eb14cb962c1a5b318fa48544d39955c3a",
+      "bytes": 712
+    },
+    "evidence/gate4-bootstrap-fault.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/gate4-bootstrap-main.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-bootstrap-main.json": {
+      "sha256": "304764f7605951371300e0db7b406e0a99cd49c035eb87eff67b731445905750",
+      "bytes": 711
+    },
+    "evidence/gate4-bootstrap-partial.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-bootstrap-partial.json": {
+      "sha256": "70418ff9b86deaf961f4af218625d64e6cd33118643b08fa805f53bd4dc5decd",
+      "bytes": 714
+    },
+    "evidence/gate4-bootstrap-partial.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/gate4-formal-readonly.json": {
+      "sha256": "0a9f88dd83107ca48a9d98c4f5313107a962f1e55747b2f86c797c1937cf2d6e",
+      "bytes": 326
+    },
+    "evidence/gate4-negative.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-negative.json": {
+      "sha256": "66bc79dd2832d74b643e1cd7cdaf503ea7d5aae30f1c2dc76223e40af55665b7",
+      "bytes": 4002
+    },
+    "evidence/gate4-negative.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/gate4-replay.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-replay.json": {
+      "sha256": "201cd78876b02d06b105d721b908603be56a10f87c8096d84d741b070dca0d9f",
+      "bytes": 10853
+    },
+    "evidence/gate4-replay.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/gate4-sql-invariants.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "evidence/gate4-sql-invariants.json": {
+      "sha256": "7de54d6d06ce6409675e4b5fb316cc664f70406e5f0cdc597500e7b82bb0fcc2",
+      "bytes": 1463
+    },
+    "evidence/gate4-sql-invariants.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "oracle/bootstrap_gate4.py": {
+      "sha256": "18b3ad5d6b992f268629ca248a9048e871a6764792882301af8ff643b67e1f35",
+      "bytes": 6662
+    },
+    "oracle/replay_gate4.py": {
+      "sha256": "767d7364de2a6a9999c18bad90111f00e7d0872f1f511f87f023ea60163aa485",
+      "bytes": 12887
+    },
+    "oracle/negative_gate4.py": {
+      "sha256": "450be5b98650a8bff9b868e0e4f29a71cd8db284a9297cecd9b13176138f5a87",
+      "bytes": 3085
+    },
+    "oracle/verify_sql_invariants.py": {
+      "sha256": "65267cf7fb64467983056252b34a22d901d8cf8d972729500ef1a48052c124e9",
+      "bytes": 3109
+    },
+    "gate4-acceptance-record.md": {
+      "sha256": "032cbb9494547984102fbdf0b4dedf1cf4460e8058a065da2d39e57e881893f7",
+      "bytes": 3690
+    },
+    "gate4-observed-graph.md": {
+      "sha256": "75214920a452f319a35cf13cae4c2ebaa4c405024533612802a1c99656da6298",
+      "bytes": 1022
+    }
+  }
+}

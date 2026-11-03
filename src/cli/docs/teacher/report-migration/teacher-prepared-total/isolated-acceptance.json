@@ -1,0 +1,76 @@
+{
+  "schema": "ipweb.teacher.prepared-total.acceptance.v1",
+  "formalReference": "NOT_RUN",
+  "sourceDepartmentCells": 279684,
+  "technicalCells": 2016,
+  "viewRows": 280,
+  "numericCells": 3920,
+  "metadataCells": 3080,
+  "full25ColumnMultisetParity": "PASS",
+  "multiplicity": "PASS",
+  "sourceMultiplier": 2,
+  "viewTotal": 83298,
+  "DDLsha256": "3a8440df7d673061e3da0c5cd39c07b2ea515531edbc16cb72a92535cc557d25",
+  "createSQLsha256": "ba22469c410fc53ca23c9326a4705d6a4c70ba515bc5d940002242e9d348926e",
+  "originalSelectBodySha256": "7446267d0999d982acb2411280052f95ae9dbc3e25ce18bb02f1259f9fd156fb",
+  "replacementAllowlist": {
+    "dbo.STAT_TEACHER_INTEGATION_STATISTICS": "RawFixture",
+    "SYS_RPT_MST": "PeriodFixture",
+    "SYS_B_UNIVERSITY": "UniversityFixture",
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": "MaterialFixture"
+  },
+  "before": {
+    "STAT_TEACHER_INTEGATION_STATISTICS": {
+      "count": 116199,
+      "sha256": "602de32d81c535bb7d07f0ce7a591bb8861ba2c53489319b2626f5a7078a4bed"
+    },
+    "SYS_SEQ": {
+      "count": 1,
+      "sha256": "ff4873f59f2d06bd82b230f55cf2ea57db62faac3154ff703351df94c50d2356"
+    },
+    "SYS_RPT_MST": {
+      "count": 2,
+      "sha256": "4c51153d93a88e7bfd0870141daba2cffa3fd5f2c06b372e7358f1a993e2fe83"
+    },
+    "SYS_B_UNIVERSITY": {
+      "count": 147,
+      "sha256": "375ea36ec7d55a459e9d820c852b111f181de1319dc8aaa6608b3772a21e481b"
+    },
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "count": 147,
+      "sha256": "6e68594a7f8a4bce0563474ece1a2cb820a83de0b9d18f9168413dda687c4907"
+    }
+  },
+  "after": {
+    "STAT_TEACHER_INTEGATION_STATISTICS": {
+      "count": 116199,
+      "sha256": "602de32d81c535bb7d07f0ce7a591bb8861ba2c53489319b2626f5a7078a4bed"
+    },
+    "SYS_SEQ": {
+      "count": 1,
+      "sha256": "ff4873f59f2d06bd82b230f55cf2ea57db62faac3154ff703351df94c50d2356"
+    },
+    "SYS_RPT_MST": {
+      "count": 2,
+      "sha256": "4c51153d93a88e7bfd0870141daba2cffa3fd5f2c06b372e7358f1a993e2fe83"
+    },
+    "SYS_B_UNIVERSITY": {
+      "count": 147,
+      "sha256": "375ea36ec7d55a459e9d820c852b111f181de1319dc8aaa6608b3772a21e481b"
+    },
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "count": 147,
+      "sha256": "6e68594a7f8a4bce0563474ece1a2cb820a83de0b9d18f9168413dda687c4907"
+    }
+  },
+  "limitations": [
+    "single-period current-unique real fixture",
+    "synthetic NULL state is SQL CASE boundary, unreachable in current NOT NULL overlay",
+    "formal reference and identity/collation metadata not verified"
+  ],
+  "receiptPath": "src/cli/.local/udb-acceptance-teacher-20261003/prepared-total-attempt2/receipt.json",
+  "receiptSha256": "d19657167d58371f8a62056a74db77566ada95d3513a471fe89304eb47c6eb1f",
+  "runnerSha256": "e6045c0b02de9836a671453e2a60b46dfdcfa67614261acee4d60b2cdb596db4",
+  "relationCharacterizationCases": 6,
+  "review": "ROOT_PASS_WITH_DISCLOSED_LIMITS"
+}

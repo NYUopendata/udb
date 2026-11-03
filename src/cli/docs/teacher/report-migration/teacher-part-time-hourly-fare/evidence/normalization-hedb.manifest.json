@@ -1,0 +1,57 @@
+{
+  "schema": "ipweb.teacher.normalized-sheet.v1",
+  "configId": "teacher-part-time-hourly-fare-114-hedb",
+  "generatedUtc": "2026-10-12T01:54:17.180088+00:00",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/教13.高教-私立學校兼任教師鐘點費.xlsx",
+  "sourceSha256": "3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0aad1c206fe215f",
+  "sourceSheet": "工作表1",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 85,
+  "sourceDataChecksum": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21",
+  "outputPath": "/tmp/udb-teacher13-gate2/hedb/teacher-part-time-hourly-fare-114-hedb-teacher-part-time-hourly-fare-raw-工作表1-teacher-part-time-hourly-fare-114-hedb-a395bb7dcfbb.normalized.xlsx",
+  "outputSha256": "4c9656185dc095b1aca44c0b7d05c6b7048aefb99010227587539001a91a5cee",
+  "outputFileNamePrefix": "teacher-part-time-hourly-fare-114-hedb",
+  "outputReportName": "teacher-part-time-hourly-fare-raw",
+  "headers": [
+    "學年度",
+    "學期",
+    "學校代碼",
+    "學校名稱",
+    "授課時間",
+    "是否與公立大專校院一致",
+    "現行支給數額規定開始適用之日期",
+    "教授",
+    "副教授",
+    "助理教授",
+    "講師"
+  ],
+  "dataRowCount": 84,
+  "dataChecksum": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21",
+  "expectedDataChecksum": "a395bb7dcfbb43f0b1a1537263ef287100b53dc2ec9286ae19d30a72f4b6fb21",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": [],
+  "configSha256": "26851e8b90a358c9e7e5780944c20736321820653efd58455217a2b87c4237f0",
+  "validationReportSha256": "730d50c0ab41320d345e31b4df02394afd496d6fe548d6511430694d07899ecd",
+  "columnMapping": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 84
+  }
+}

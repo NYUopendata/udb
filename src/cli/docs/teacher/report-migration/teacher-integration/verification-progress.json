@@ -1,0 +1,105 @@
+{
+  "schema": "ipweb.teacher.verification-progress.v1",
+  "report": "教1-2",
+  "contractVersion": "1.0.6",
+  "status": "RAW_IMPORT_FORMAL_REFERENCE_ACCEPTED_DERIVED_REPORTS_SEPARATE",
+  "implementationCommit": "3c7c305ffa730646a185eb5dc86ad1a4f671f89c",
+  "dotnet": {
+    "UnitTests": {
+      "passed": 1305,
+      "failed": 0
+    },
+    "FunctionalTests": {
+      "passed": 205,
+      "failed": 0
+    },
+    "ArchitectureTests": {
+      "passed": 37,
+      "failed": 0
+    },
+    "AnalyzerTests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "IntegrationTests": {
+      "localPassed": 64,
+      "actualTeacherPeriodSqlPassed": 1,
+      "failed": 0,
+      "formalReference": "NOT_RUN",
+      "skipReason": "formal_reference_connection_explicitly_unset"
+    }
+  },
+  "python": {
+    "passed": 227,
+    "failed": 0,
+    "environment": "Agent venv pytest with existing user-local openpyxl via explicit PYTHONPATH",
+    "reproduction": "src/cli/tests/python/requirements-dev.txt"
+  },
+  "behaviorRedRemediation": {
+    "historicalSequenceGap": true,
+    "specifiedCases": 10,
+    "redAssertions": 10,
+    "greenPassed": 10,
+    "testsUnchanged": true,
+    "rootRedReview": "PASS",
+    "evidence": "red-remediation-evidence.json"
+  },
+  "rootIndependentReview": {
+    "liveReadonlyDatabaseReceiptParity": "PASS_WITH_DISCLOSED_LIMITS",
+    "pureOracleTests": "3/3_PASS",
+    "finalGate": "PASS_WITH_DISCLOSED_LIMITS"
+  },
+  "roslyn": {
+    "compilationErrors": 0,
+    "teacherStageBindings": 7,
+    "snapshot": "architecture-observed.json"
+  },
+  "source": {
+    "dataRows": 58098,
+    "lexicalCells": 987666,
+    "lexicalParity": "PASS",
+    "reportNumericCells": 9996,
+    "reportSourceParity": "PASS",
+    "normalizationMapping": "identity_17_columns_and_source_rows_2_through_58099",
+    "rawToNormalizedCellsComparedIncludingHeader": 987683
+  },
+  "sql": {
+    "status": "PASS_ISOLATED_SIMULATED_REFERENCE",
+    "receipt": "isolated-acceptance.json",
+    "firstRows": 58098,
+    "secondTotalRows": 116196,
+    "preservedSentinels": 1,
+    "rollbackCases": 4,
+    "retryRows": 2,
+    "finalRows": 116199,
+    "finalBusinessSequence": 116198,
+    "formalReferenceStatus": "PASS_TARGET_SCHEMA_AND_REFERENCE_SNAPSHOT",
+    "formalSnapshotReceipt": "formal-sop-acceptance-2026-10-07.json",
+    "formalFirstRows": 58098,
+    "formalRepeat": "DUPLICATE_REJECTED_FULL_ROLLBACK",
+    "formalRetryRows": 2,
+    "formalFinalRows": 58100,
+    "formalBusinessSequence": 58100
+  },
+  "formalReference": "SELECT_ONLY_SNAPSHOT_2026_10_07",
+  "pending": [
+    "derived_teacher_1_5_STAT_專科_LEVEL_B1_mapping_approval",
+    "per_report_formal_acceptance_for_teacher_1_1_to_1_5"
+  ],
+  "worklogHandoff": {
+    "status": "POSTCOMMIT_RENDERED",
+    "sharedLineage": "07eecc06f36f26a1960effc7d976c2e8e7f4ee0c6d51405fcaa14f84da56e234",
+    "worklog": "worklog.md",
+    "handoff": "handoff.md"
+  },
+  "limits": [
+    "simulated school/period identities",
+    "IDENTITY7001_7 and CP950 collation explicit offline overlays",
+    "first CLI stdout not retained; first receipt is read-only recovery after Unicode reader correction",
+    "remaining22TeacherReportsNotImplemented",
+    "historical_isolated_result_uses_simulated_reference",
+    "formal_snapshot_not_production_import",
+    "formal_repeat_rejected_by_unique_key",
+    "formal_view_ACTIVE_differs_because_new_rows_remain_N"
+  ]
+}

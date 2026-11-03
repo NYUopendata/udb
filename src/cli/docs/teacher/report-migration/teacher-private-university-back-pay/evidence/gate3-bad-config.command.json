@@ -1,0 +1,26 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "dotnet",
+    "run",
+    "-c",
+    "Release",
+    "--no-build",
+    "--project",
+    "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+    "--",
+    "teacher-private-university-back-pay",
+    "import",
+    "--file",
+    "/tmp/udb-teacher18-gate2/moe/teacher-private-university-back-pay-114-moe-teacher-private-university-back-pay-raw-工作表1-teacher-private-university-back-pay-114-moe-2871f742a009.normalized.xlsx",
+    "--manifest",
+    "/tmp/udb-teacher18-gate2/moe/teacher-private-university-back-pay-114-moe-teacher-private-university-back-pay-raw-工作表1-teacher-private-university-back-pay-114-moe-2871f742a009.manifest.json",
+    "--config",
+    "/tmp/udb-teacher18-no-such-mapping.json",
+    "--target",
+    "json",
+    "--error-output",
+    "/tmp/udb-teacher18-gate3-bad-config.xlsx"
+  ],
+  "connection": "not used; input validation rejects before reference query"
+}

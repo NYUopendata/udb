@@ -1,0 +1,65 @@
+test_declared_fractional_ratio_columns_become_percentage_points (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+test_existing_mapping_without_value_transforms_is_unchanged (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+test_invalid_ratio_is_preserved_and_reported_with_source_row (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+test_report_records_original_and_normalized_ratio_values (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... FAIL
+
+======================================================================
+FAIL: test_declared_fractional_ratio_columns_become_percentage_points (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 48, in test_declared_fractional_ratio_columns_become_percentage_points
+    self.assertEqual(('63.51', '95.44', '87.69', '105.81'),
+AssertionError: Tuples differ: ('63.51', '95.44', '87.69', '105.81') != ('0.6350930369621959', '0.95435', '0.876911132345915', '1.058134155744025')
+
+First differing element 0:
+'63.51'
+'0.6350930369621959'
+
+- ('63.51', '95.44', '87.69', '105.81')
++ ('0.6350930369621959', '0.95435', '0.876911132345915', '1.058134155744025')
+
+======================================================================
+FAIL: test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 54, in test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering
+    self.assertEqual(('100', '100.00', '90.00', '80.00'),
+AssertionError: Tuples differ: ('100', '100.00', '90.00', '80.00') != ('1', '0.999999', '0.9', '0.80004')
+
+First differing element 0:
+'100'
+'1'
+
+- ('100', '100.00', '90.00', '80.00')
++ ('1', '0.999999', '0.9', '0.80004')
+
+======================================================================
+FAIL: test_invalid_ratio_is_preserved_and_reported_with_source_row (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 60, in test_invalid_ratio_is_preserved_and_reported_with_source_row
+    self.assertEqual(('bad', '', '-0.2', '100'),
+AssertionError: Tuples differ: ('bad', '', '-0.2', '100') != ('bad', '', '-0.2', '1')
+
+First differing element 3:
+'100'
+'1'
+
+- ('bad', '', '-0.2', '100')
+?                       --
+
++ ('bad', '', '-0.2', '1')
+
+======================================================================
+FAIL: test_report_records_original_and_normalized_ratio_values (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cys/core/projects/udb-teacher/src/cli/tests/python/test_teacher_private_inside_salary_normalization.py", line 71, in test_report_records_original_and_normalized_ratio_values
+    self.assertEqual(4, len(changes))
+AssertionError: 4 != 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.304s
+
+FAILED (failures=4)

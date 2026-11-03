@@ -1,0 +1,10 @@
+[
+  "python3",
+  "/home/cys/core/projects/udb-teacher/src/cli/tools/excel/normalize_excel.py",
+  "--source",
+  "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/第二次/教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計.xlsx",
+  "--config",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/normalization-moe.json",
+  "--out",
+  "/tmp/udb-teacher20-1-gate2/moe"
+]

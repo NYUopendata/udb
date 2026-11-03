@@ -1,0 +1,192 @@
+{
+  "schema": "ipweb.teacher.prepared-degree.acceptance.v1",
+  "formalReference": "NOT_RUN",
+  "STATprofileStatus": "PENDING_LABEL_MAPPING_NOT_ACCEPTED",
+  "technicalCells": 5964,
+  "viewRows": 777,
+  "numericCells": 10878,
+  "metadataCells": 10101,
+  "full27ColumnMultisetParity": "PASS",
+  "multiplicity": "PASS",
+  "sourceMultiplier": 2,
+  "viewTotal": 83298,
+  "DDLsha256": "c9a73ce96d1ab7f09790e71e8a7c13499173b18ec7197186bb492790d578d84d",
+  "createSQLsha256": "12b4919796628038950af8749f3ff8c24391a77eeb7afce9d4d72338fdceb0f8",
+  "originalSelectBodySha256": "c003e92f1fdcef27c15174c0c38f764e44bdc9cf2ceaf12ef1f9b13d8b43822d",
+  "replacementAllowlist": {
+    "dbo.STAT_TEACHER_INTEGATION_STATISTICS": "RawFixture",
+    "SYS_RPT_MST": "PeriodFixture",
+    "SYS_B_UNIVERSITY": "UniversityFixture",
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": "MaterialFixture"
+  },
+  "before": {
+    "STAT_TEACHER_INTEGATION_STATISTICS": {
+      "count": 116199,
+      "sha256": "602de32d81c535bb7d07f0ce7a591bb8861ba2c53489319b2626f5a7078a4bed"
+    },
+    "SYS_SEQ": {
+      "count": 1,
+      "sha256": "ff4873f59f2d06bd82b230f55cf2ea57db62faac3154ff703351df94c50d2356"
+    },
+    "SYS_RPT_MST": {
+      "count": 2,
+      "sha256": "4c51153d93a88e7bfd0870141daba2cffa3fd5f2c06b372e7358f1a993e2fe83"
+    },
+    "SYS_B_UNIVERSITY": {
+      "count": 147,
+      "sha256": "375ea36ec7d55a459e9d820c852b111f181de1319dc8aaa6608b3772a21e481b"
+    },
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "count": 147,
+      "sha256": "6e68594a7f8a4bce0563474ece1a2cb820a83de0b9d18f9168413dda687c4907"
+    }
+  },
+  "after": {
+    "STAT_TEACHER_INTEGATION_STATISTICS": {
+      "count": 116199,
+      "sha256": "602de32d81c535bb7d07f0ce7a591bb8861ba2c53489319b2626f5a7078a4bed"
+    },
+    "SYS_SEQ": {
+      "count": 1,
+      "sha256": "ff4873f59f2d06bd82b230f55cf2ea57db62faac3154ff703351df94c50d2356"
+    },
+    "SYS_RPT_MST": {
+      "count": 2,
+      "sha256": "4c51153d93a88e7bfd0870141daba2cffa3fd5f2c06b372e7358f1a993e2fe83"
+    },
+    "SYS_B_UNIVERSITY": {
+      "count": 147,
+      "sha256": "375ea36ec7d55a459e9d820c852b111f181de1319dc8aaa6608b3772a21e481b"
+    },
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "count": 147,
+      "sha256": "6e68594a7f8a4bce0563474ece1a2cb820a83de0b9d18f9168413dda687c4907"
+    }
+  },
+  "limitations": [
+    "single-period current-unique real fixture",
+    "synthetic NULL state is SQL CASE boundary, unreachable in current NOT NULL overlay",
+    "formal reference and identity/collation metadata not verified"
+  ],
+  "actualViewCatalogColumns": [
+    {
+      "name": "YEAR",
+      "column_id": 1
+    },
+    {
+      "name": "BUILD_TYPE_ID",
+      "column_id": 2
+    },
+    {
+      "name": "UNIVERSITY_TYPE_ID",
+      "column_id": 3
+    },
+    {
+      "name": "BUILD_TYPE_NAME",
+      "column_id": 4
+    },
+    {
+      "name": "UNIVERSITY_TYPE_NAME",
+      "column_id": 5
+    },
+    {
+      "name": "UNIVERSITY_ID",
+      "column_id": 6
+    },
+    {
+      "name": "UNIVERSITY_NAME",
+      "column_id": 7
+    },
+    {
+      "name": "OFFICIAL_POST_ID",
+      "column_id": 8
+    },
+    {
+      "name": "OFFICIAL_POST",
+      "column_id": 9
+    },
+    {
+      "name": "DEGREE",
+      "column_id": 10
+    },
+    {
+      "name": "DEGREE_NAME",
+      "column_id": 11
+    },
+    {
+      "name": "TOTAL",
+      "column_id": 12
+    },
+    {
+      "name": "PROFESSOR",
+      "column_id": 13
+    },
+    {
+      "name": "ASSOCIATE_PROFESSOR",
+      "column_id": 14
+    },
+    {
+      "name": "ASSISTANT_PROFESSOR",
+      "column_id": 15
+    },
+    {
+      "name": "LECTURER",
+      "column_id": 16
+    },
+    {
+      "name": "PROJECT_PROFESSOR",
+      "column_id": 17
+    },
+    {
+      "name": "PROJECT_ASSOCIATE_PROFESSOR",
+      "column_id": 18
+    },
+    {
+      "name": "PROJECT_ASSISTANT_PROFESSOR",
+      "column_id": 19
+    },
+    {
+      "name": "PROJECT_LECTURER",
+      "column_id": 20
+    },
+    {
+      "name": "TECHNOLOGY_PROFESSOR",
+      "column_id": 21
+    },
+    {
+      "name": "TECHNOLOGY_ASSOCIATE_PROFESSOR",
+      "column_id": 22
+    },
+    {
+      "name": "TECHNOLOGY_ASSISTANT_PROFESSOR",
+      "column_id": 23
+    },
+    {
+      "name": "TECHNOLOGY_LECTURER",
+      "column_id": 24
+    },
+    {
+      "name": "OTHER",
+      "column_id": 25
+    },
+    {
+      "name": "ACTIVE",
+      "column_id": 26
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "column_id": 27
+    }
+  ],
+  "sourceHashes": {
+    "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/教職類/專兼任教師整合數據.xlsx": "31ec9f601695b894d62b0f9f445fd42137316a91e4c824bbbdbc4ced00550aa6",
+    "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART1_114學年公開指標資料_(教師類).xlsx": "9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507",
+    "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)教1-3~教1-5及教10、教11(技職悅音)-回填.xlsx": "d4742f2a57929174b2b16d2dd30b7b5cf79f3e7430016a7454eb31087bbc886c"
+  },
+  "relationCases": 8,
+  "receiptPath": "src/cli/.local/udb-acceptance-teacher-20261003/prepared-degree-attempt1/receipt.json",
+  "receiptSha256": "76a258ce1445690bed9521d49004a421678faa618170e0ac06e03b306aad05f1",
+  "overall": "PARTIAL_STAT_PROFILE_MAPPING_PENDING",
+  "review": "ROOT_INDEPENDENT_LIVE_PARTIAL_PASS_STAT_PENDING",
+  "runnerSha256": "dcb408fd4d8a718993da4bf8348009abde1b1d4e3db568b13e35e1c5656b3096"
+}

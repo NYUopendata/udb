@@ -1,10 +1,18 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.117.0
+- Version: 1.118.0
 - Status: implemented
 - Last updated: 2026-11-02
 - Changelog:
+  - 1.118.0 / 2026-11-02: Integrate teacher history and normalization 3.3; preserve all five profiles, teacher provenance and school projection artifact guards.
+  - Teacher branch history (original branch-local versions; retained, not renumbered):
+    - 1.108.0 / 2026-10-03: Formalize teacher prepared-age derived-report contract 1.0.0; age mapping composes existing rank buckets, retains unknown age0/NULL label and validates all27 view columns without a new importer.
+    - 1.107.0 / 2026-10-03: Formalize teacher prepared-total derived-report contract 1.0.0 from approved candidate 0.0.3; pure 14-field oracle, exact 25-column SQL parity and unchanged importer. No new writer or raw reimport.
+    - 1.106.0 / 2026-10-03: Accounting preprocessor 3.0.1 formally binds teacher metadata-only profile and four JSON schemas; complete manifest schema and validate real products without changing shared mechanics.
+    - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.5 explicitly projects integer YEAR/SEMESTER as varchar(11) for the readonly period string record; preserve order and Rules comparison.
+    - 1.105.0 / 2026-10-03 amendment: Teacher 1.0.4 reuses shared ImportRequest/Seed support; absolute manifest source path, non-truncating normalized row reader and invariant 19-character audit date are required before correction red/fill.
+    - 1.105.0 / 2026-10-03: Add teacher integration 1.0.0 mapping-review contract before red/fill; preserve legacy value/default/query behavior and scope approved canonical ranks to newly imported rows.
   - 1.117.0 / 2026-11-02: Integrate school and master histories; normalization 3.2 preserves school and research dispatch, shared source-oracle corrections, and both branches' acceptance boundaries.
   - School branch history (original branch-local versions; retained, not renumbered):
     - 1.105.0 / 2026-10-03: Lock school1-1 fees/charges contract before red and fill; retain text ranges, first-wins grain, shared-current university lookup with empty fallback, ordered school-system lookup, and independent DB identity assumption.
@@ -148,6 +156,17 @@ Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
+## teacher.stat_teacher_integration.import
+
+### 1.0.0 - 2026-10-03
+
+教1-2依統計處17欄整合來源進22欄raw table，七階段Seed、ReadSource readonly snapshots與pure Rules、legacy default／first lookup保持。本次核准三rank canonicalization只作用於新列，不更新舊列、不發布ACTIVE。Identity與business sequence獨立，正式metadata未核；contract／QA mapping gate待審，尚非實作完成。
+
+1.0.1：依root跨線review沿用既有--manifest，原source可讀及source/output SHA驗證先於reference IO；移除尚未實作的獨立original-source-path選項草案。學校採使用者統一Current/nonold/unique查詢決策，不保留舊current:false旁路；period仍保留first。
+
+1.0.2：JSON output限新路徑、ReadSource preflight與FileMode.CreateNew共同防覆寫來源；兩provider共用Prepare固定欄，JSON明示完整22欄投影，隔離CP950/collation不升格formal。
+
+1.0.3：root核准report-owned OpenXML reader，固定flat首列表頭與實體Blank停止；不沿用shared whitespace/metadata停止，先新增physicalblank／emptystring／formula red。
 ## school.fees_charges_standards.import
 
 ### 0.1.0 - 2026-10-03
@@ -1294,10 +1313,21 @@ Change type: initial contract baseline.
 
 ## accounting.excel_normalization.preprocessor
 
+### 3.3.0 - 2026-11-02
+
+- 整合教師 profile、來源列／欄位追蹤與 XLS 轉檔，保留校務與研究的既有投影、防覆寫及來源契約。
+
 ### 3.2.0 - 2026-11-02
 
 - 整合校務與研究分支的 schema dispatch，保留 accounting、student、school、research 四類產物契約及校務 provenance。
 - 兩個分支的 3.1.0 profile 紀錄各自保留；整合不改變來源數值或既有正規化演算法。
+
+### 3.0.1 - 2026-10-03
+
+Change type: additive metadata and schema documentation completeness.
+
+- Bound the teacher profile to config, batch, manifest and validation schemas through the existing single normalization entry.
+- Added the same-shape teacher manifest schema and real-product JSONSchema guards; shared mechanics and existing profile behavior remain unchanged.
 
 ### 3.0.0 - 2026-04-23
 

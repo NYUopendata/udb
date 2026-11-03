@@ -1,0 +1,30 @@
+{
+  "schema": "teacher20-1.raw-active-visibility-projection.v1",
+  "scope": "raw ACTIVE predicate and exact-name grouping only; full report view joins/metadata/output NOT_RUN",
+  "formalWrites": 0,
+  "database": "IPWEB_TEACHER20U_SNAPSHOT_20261102",
+  "historicalActiveYRowsUnchanged": 56792,
+  "newActiveNRows": 72,
+  "generalActiveYPredicateNewRowsVisible": 0,
+  "auditActiveNPredicateNewRowsVisible": 72,
+  "glyphGroups": [
+    {
+      "codepoint": "U+F9BE",
+      "active": "N",
+      "rows": 8,
+      "rankGroups": 2,
+      "countSum": 3
+    },
+    {
+      "codepoint": "U+6599",
+      "active": "Y",
+      "rows": 8,
+      "rankGroups": 2,
+      "countSum": 3
+    }
+  ],
+  "old1085MatchingRowsPreserved": 52,
+  "new1195Rows": 52,
+  "projectionRisk": "Both glyph representations remain as separate department groups under Unicode; activating both without report review can duplicate logical department totals. Existing ACTIVE/audit/publication remain untouched.",
+  "readOnlyDataSha256": "5e67fea6f3e29bcc26806efacfdd205c81251d9f3a5ef9dfb2dc7dfb3e8a1326"
+}

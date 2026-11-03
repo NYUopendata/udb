@@ -1,0 +1,33 @@
+{
+  "schema": "ipweb.teacher.prepared-degree-approved-mapping-red-green.v1",
+  "authority": "user_以整合數據為基準_2026_10_07",
+  "scope": "STAT_114_sha256_9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507_sheet_1-5_verification_only",
+  "behavior": "summary_專科_compares_to_raw_副學士_without_changing_raw_or_CLI_mapping",
+  "testFile": "src/cli/tests/python/test_teacher_prepared_degree_oracle.py",
+  "testSha256BothRuns": "1b2e0b61868abb977632e4a0d87f9245a674d3261c2ca1e239c514e76cbdf306",
+  "stubFile": "src/cli/tools/acceptance/report_oracles/teacher_integration.py",
+  "redStubSha256": "6140228332884eff63e5baae4b0b83a8bbabdb25ee2bffee6b00246407ed7e6d",
+  "greenSourceSha256": "ea8ae3bb0bed177bf005cd245c44e31e8ff1cd6fd73ad7161f6229eb0745f740",
+  "red": {
+    "isolatedSource": "src/cli/.local/teacher-degree-approval-red-snapshot",
+    "compileExit": 0,
+    "discoveryExit": 0,
+    "discovered": 3,
+    "testProcessExit": 1,
+    "executed": 3,
+    "assertionFailures": 3,
+    "skipped": 0,
+    "buildLog": "src/cli/.local/teacher-degree-approval-red-build.log",
+    "discoveryLog": "src/cli/.local/teacher-degree-approval-red-discovery.log",
+    "testLog": "src/cli/.local/teacher-degree-approval-red-junit.log",
+    "junitXml": "src/cli/.local/teacher-degree-approval-red.xml"
+  },
+  "green": {
+    "testProcessExit": 0,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "testLog": "src/cli/.local/teacher-degree-approval-green-junit.log",
+    "junitXml": "src/cli/.local/teacher-degree-approval-green.xml"
+  }
+}

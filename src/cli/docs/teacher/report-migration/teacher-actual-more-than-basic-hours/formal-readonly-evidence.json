@@ -1,0 +1,509 @@
+{
+  "captured_utc": "2026-10-13T03:20:48.589630+00:00",
+  "mode": "read-only source workbooks and formal SELECT/sys.*; connection rollback and close",
+  "source_root": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部",
+  "source_files": {
+    "tvedb_original": {
+      "relative_path": "技職司/原始資料/(1階)教19~教21(技職悅音)-回填.xlsx",
+      "sheet": "教20-1",
+      "sha256": "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd4fb90d9e23b1ec"
+    },
+    "tvedb_flat": {
+      "relative_path": "技職司/教20.專任教師實際授課時數大於規定職級之基本授課時數情形.xlsx",
+      "sheet": "工作表1",
+      "sha256": "3363bf81638c194b9e774cb51eafb23bb051a2ef2fb6ae4fd348d9d0e543b38d"
+    },
+    "moe_first": {
+      "relative_path": "第一次/教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計.xlsx",
+      "sheet": "工作表1",
+      "sha256": "d3a7be3208279c2efabab9bb4f43df720c3a1afea22337d80c76ec8b405df87d"
+    },
+    "moe_second": {
+      "relative_path": "第二次/教20-1.專任教師實際授課時數大於規定職級之基本授課時數情形-以「系(所)」統計.xlsx",
+      "sheet": "工作表3",
+      "sha256": "5517c7a6696078f843f024e55e5b5916a2f24bc3b358ac73b2d509094d5b81e5"
+    },
+    "summary_first": {
+      "relative_path": "第一次/1.xlsx",
+      "sheet": "Sheet1",
+      "sha256": "32ed40fc44a93f85a9e58de4a0759bac71e2c5c6cd732984d31338e821382749"
+    },
+    "summary_second": {
+      "relative_path": "第二次/1.xlsx",
+      "sheet": "Sheet1",
+      "sha256": "a1cf595cb17aebfac99257fd175804265f03a730f0a14a3a90bcfdd041a2551e"
+    }
+  },
+  "source_comparisons": {
+    "tvedb_original_boundary": {
+      "template_rows": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "data_first_row": 8,
+      "data_last_row": 5463,
+      "data_rows_validated": 5456,
+      "trailing_rows_checked": [
+        5464,
+        5474
+      ],
+      "required_columns_checked_on_each_data_row": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "invalid_row_policy": "raise ValueError; abort entire audit"
+    },
+    "tvedb_original_to_flat": {
+      "rows": 5456,
+      "columns": 13,
+      "different_rows": 0,
+      "different_cells_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "moe_first_to_second": {
+      "rows": 20497,
+      "columns": 11,
+      "different_rows": 0,
+      "different_cells_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "summary_first_to_second": {
+      "rows": 8749,
+      "columns": 11,
+      "different_rows": 0,
+      "different_cells_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "moe_named_to_summary_second": {
+      "named_source_rows": 20497,
+      "aggregated_groups": 8749,
+      "reason_cells": 34996,
+      "different_aggregated_reason_groups": 0,
+      "reason_totals": [
+        2110,
+        17909,
+        5107,
+        0
+      ]
+    },
+    "tvedb_rows_and_groups": {
+      "source_rows": 5456,
+      "groups": 5456,
+      "school_1148_source_rows": 3,
+      "teaching_assistant_source_rows": 4
+    },
+    "moe_school_1195_source_rows": 63,
+    "moe_duplicate_group_count": 4948,
+    "moe_max_rows_per_group": 63
+  },
+  "formal": {
+    "catalog": "HEIP_114_PRODUCTION",
+    "target_table": "dbo.sird_regular_teacher_teaching_hours_greater_then_rules",
+    "columns": [
+      {
+        "column_id": 1,
+        "name": "rpt_seq",
+        "type_name": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "column_id": 2,
+        "name": "serial_number",
+        "type_name": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 3,
+        "name": "period_key",
+        "type_name": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 4,
+        "name": "data_source",
+        "type_name": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 5,
+        "name": "university_key",
+        "type_name": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 6,
+        "name": "isced_id",
+        "type_name": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 7,
+        "name": "department_name",
+        "type_name": "varchar",
+        "max_length": 150,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 8,
+        "name": "class",
+        "type_name": "varchar",
+        "max_length": 30,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 9,
+        "name": "reasons",
+        "type_name": "varchar",
+        "max_length": 2,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 10,
+        "name": "count",
+        "type_name": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 11,
+        "name": "active",
+        "type_name": "varchar",
+        "max_length": 1,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 12,
+        "name": "trx_date",
+        "type_name": "varchar",
+        "max_length": 19,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 13,
+        "name": "trx_user",
+        "type_name": "varchar",
+        "max_length": 12,
+        "precision": 0,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "column_id": 14,
+        "name": "trx_user_serial_key",
+        "type_name": "int",
+        "max_length": 4,
+        "precision": 10,
+        "scale": 0,
+        "is_nullable": false,
+        "is_identity": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "pk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": true,
+        "key_ordinal": 1,
+        "column_name": "rpt_seq"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 1,
+        "column_name": "serial_number"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 2,
+        "column_name": "period_key"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 3,
+        "column_name": "data_source"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 4,
+        "column_name": "university_key"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 5,
+        "column_name": "isced_id"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 6,
+        "column_name": "department_name"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 7,
+        "column_name": "class"
+      },
+      {
+        "name": "uk_sird_regular_teacher_teaching_hours_greater_then_rules",
+        "is_unique": true,
+        "is_primary_key": false,
+        "key_ordinal": 8,
+        "column_name": "reasons"
+      }
+    ],
+    "constraints": [
+      {
+        "kind": "default",
+        "n": 0
+      },
+      {
+        "kind": "foreign_key",
+        "n": 0
+      },
+      {
+        "kind": "check",
+        "n": 0
+      }
+    ],
+    "periods": [
+      {
+        "year": 113,
+        "semester": 2,
+        "rpt_mst_key": "00001F02B421"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "rpt_mst_key": "00002090C5F2"
+      }
+    ],
+    "existing_rows_by_period_source_active": [
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "MOE",
+        "active": "Y",
+        "rows": 17152
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "TVEDB",
+        "active": "Y",
+        "rows": 10808
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "MOE",
+        "active": "Y",
+        "rows": 17844
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "TVEDB",
+        "active": "Y",
+        "rows": 10988
+      }
+    ],
+    "existing_serial_numbers": {
+      "1": 56792
+    },
+    "existing_old_reference_rows_by_source": {
+      "MOE": 408
+    },
+    "reference_summary": {
+      "source_school_codes": 145,
+      "missing_source_school_codes": 0,
+      "source_school_codes_with_multiple_current_active_refs": 0,
+      "decision_codes": {
+        "1148": [
+          {
+            "active": "Y",
+            "is_old": "N"
+          }
+        ],
+        "1195": [
+          {
+            "active": "Y",
+            "is_old": "N"
+          }
+        ],
+        "1085": [
+          {
+            "active": "Y",
+            "is_old": "N"
+          }
+        ]
+      }
+    },
+    "source_formal_comparison": {
+      "TVEDB": {
+        "source_groups": 5456,
+        "formal_groups": 5449,
+        "same_full_key_groups": 5440,
+        "same_key_value_difference_groups": 0,
+        "source_only_groups": 16,
+        "formal_only_groups": 9,
+        "all_formal_reason_groups_complete": true,
+        "source_only_explanation": {
+          "trailing_space_name_groups": 7,
+          "compatibility_glyph_name_groups": 2,
+          "teaching_assistant_groups": 4,
+          "school_1148_groups": 3,
+          "teaching_assistant_reason_totals": [
+            0,
+            5,
+            0,
+            2
+          ],
+          "school_1148_reason_totals": [
+            0,
+            4,
+            0,
+            0
+          ]
+        },
+        "approved_edge_trim_projection_readonly": {
+          "source_groups": 5456,
+          "same_full_key_groups": 5447,
+          "source_only_groups": 9,
+          "formal_only_groups": 2,
+          "same_key_value_difference_groups": 0,
+          "remaining_glyph_difference_groups": 2,
+          "remaining_glyph_difference_potential_new_reason_rows": 8,
+          "is_sql_acceptance": false
+        }
+      },
+      "MOE": {
+        "source_groups": 8749,
+        "formal_groups": 8749,
+        "same_full_key_groups": 8736,
+        "same_key_value_difference_groups": 0,
+        "source_only_groups": 13,
+        "formal_only_groups": 13,
+        "all_formal_reason_groups_complete": true,
+        "source_only_explanation": {
+          "school_code_1195_to_formal_1085_groups": 13,
+          "school_code_1195_reason_totals": [
+            0,
+            63,
+            63,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "queries": [
+    "SELECT DB_NAME()",
+    "SELECT sys.columns/sys.types",
+    "SELECT sys.indexes/sys.index_columns",
+    "SELECT sys.default_constraints/sys.foreign_keys/sys.check_constraints",
+    "SELECT SYS_RPT_MST",
+    "SELECT target JOIN SYS_RPT_MST LEFT JOIN SYS_B_UNIVERSITY",
+    "SELECT SYS_B_UNIVERSITY"
+  ]
+}

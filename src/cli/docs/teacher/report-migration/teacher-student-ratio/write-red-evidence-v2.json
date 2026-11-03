@@ -1,0 +1,77 @@
+{
+  "schema": "teacher5.write-stage-red-evidence.v2",
+  "gate": "REVIEW_REQUIRED",
+  "snapshotHead": "142be2357af18860d98071a96ecf07287b431592",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioWriteStages.cs": "d106ea808a1e6701a616c20ad4a688f68fdd697ab22914dce6bbc359331ba9eb",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherStudentRatioWriteTests.cs": "3def4c5c179d66867d6f4ffa6154015981ff76267e6ed01f11fbc5c02e6183ac",
+    "src/cli/docs/teacher/report-migration/teacher-student-ratio/contract-candidate.md": "369287414a01f37728abd67024c4f53d761c57b12a7671cabb167425c3e4a39d",
+    "src/cli/docs/teacher/report-migration/teacher-student-ratio/formal-schema-readonly-check.json": "5eed8b7fd51f6515f3ffa5ab864d2bc7c8724be11f9e08f2dd5a754013b2249e"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "rawLogArchiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --list-tests --filter 'FullyQualifiedName~TeacherStudentRatioWriteTests'",
+      "processExit": 0,
+      "rawLogArchiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter 'FullyQualifiedName~TeacherStudentRatioWriteTests' --logger 'trx;LogFileName=teacher-student-ratio-write-red2.trx' --results-directory src/cli/.local/teacher-student-ratio-write-red2",
+      "processExit": 1,
+      "rawLogArchiveMember": "test.log",
+      "trxArchiveMember": "teacher-student-ratio-write-red2.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-student-ratio/evidence/write-red2-logs-trx.tar.gz",
+  "rawArchiveSha256": "ace262f0a07fbca6f17344b4f68c4f6849779c15d35435f1c897b2b1a394150d",
+  "expectedTestCount": 7,
+  "discoveredTestCount": 7,
+  "executedTestCount": 7,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_08_existing_year_source_school_rejects_before_sequence_allocation",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_06_missing_school_rejects_batch_with_source_row",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.IO.InvalidDataException)"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_06_prepare_write_resolves_unique_source_master_key",
+      "outcome": "Failed",
+      "assertion": "Assert.Single() Failure: The collection was empty"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_09_success_orders_check_sequence_insert_then_commit_once",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ\nExpected: 1\nActual:   0"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_10_bulk_projection_excludes_identity_and_has_thirteen_columns",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ\nExpected: 13\nActual:   0"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_08_different_year_or_source_does_not_match_duplicate_key",
+      "outcome": "Failed",
+      "assertion": "Assert.False() Failure\nExpected: False\nActual:   True"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherStudentRatioWriteTests.T5_09_insert_failure_disposes_without_commit_and_keeps_existing_state",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+    }
+  ],
+  "review": "Seven executed contract assertions failed on compilable write boundary stubs. Main-agent review required before fill."
+}

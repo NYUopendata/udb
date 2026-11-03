@@ -1,0 +1,14 @@
+{
+  "sourceSha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c",
+  "outputSha256": "777a036ef71958afbada2b1bdd98f5888764760713cec35390eed6c049d22e2d",
+  "manifestSha256": "c7fa29a752224f6f18d775776ca2fc7c72afd33ff29f3e6ab66053ece25bb05c",
+  "reportSha256": "4b0dbe68d48feb159cf83c8f3b505ab67e2c3682123bae177859e36588c2cd64",
+  "sourceRows": 147,
+  "comparedHeaders": 11,
+  "comparedDataCells": 1617,
+  "mismatches": 0,
+  "originalRows": [
+    2,
+    148
+  ]
+}

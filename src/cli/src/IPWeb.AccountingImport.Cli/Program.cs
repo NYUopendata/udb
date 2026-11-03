@@ -1,6 +1,32 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == StatUniversityAreaOfLandCommand.Name
+return args.Length > 0 && args[0] == "teacher-private-university-back-pay"
+    ? TeacherPrivateUniversityBackPayCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-actual-more-than-basic-hours"
+    ? TeacherActualMoreThanBasicHoursCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-reducing-teaching-hours"
+    ? TeacherReducingTeachingHoursCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-basic-teach-hours"
+    ? TeacherBasicTeachHoursCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-academic-research-adjustment"
+    ? TeacherAcademicResearchAdjustmentCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-part-time-recruitment"
+    ? TeacherPartTimeRecruitmentCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-part-time-not-rehire-reasons"
+    ? TeacherPartTimeNotRehireReasonsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-working-after-retirement"
+    ? TeacherWorkingAfterRetirementCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-part-time-hourly-fare"
+    ? TeacherPartTimeHourlyFareCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-unqualified-acad-director"
+    ? TeacherUnqualifiedAcadDirectorCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-nonregular-count"
+    ? TeacherNonRegularCountCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-nonregular-salary"
+    ? TeacherNonRegularSalaryCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-private-inside-salary"
+    ? TeacherPrivateInsideSalaryCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == StatUniversityAreaOfLandCommand.Name
     ? StatUniversityAreaOfLandCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == StatUniversityLibearyAvgFeeCommand.Name
     ? StatUniversityLibearyAvgFeeCommand.Run(args, Console.Out, Console.Error)
@@ -40,6 +66,18 @@ return args.Length > 0 && args[0] == StatUniversityAreaOfLandCommand.Name
     ? IndustryResearchCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-employment-counselor"
+        ? TeacherEmploymentCounselorCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-promotion"
+        ? TeacherPromotionCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-growth-rate"
+        ? TeacherGrowthRateCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-student-ratio"
+        ? TeacherStudentRatioCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-class-hour"
+        ? TeacherClassHourCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "teacher-stat-teacher-integration"
+        ? StatTeacherIntegrationCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-stat-student-statistics"
         ? StatStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-stat-foreign-student-statistics"

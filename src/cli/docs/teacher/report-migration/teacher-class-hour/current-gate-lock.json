@@ -1,0 +1,31 @@
+{
+  "schema": "ipweb.teacher.class-hour.current-gate-lock.v1",
+  "lockedUtc": "2026-10-08T00:37:55.493901+00:00",
+  "baseCommit": "16b3baf1d",
+  "scope": "114 tvedb 教4-1 and hedb 教1; raw teacher rows only",
+  "historicExpectedBeforeImplementation": "NOT_EVIDENCED",
+  "historicRedReviewerBeforeFill": "NOT_EVIDENCED",
+  "meaning": "Prospective lock for current SOP acceptance and fresh Observed. It does not restore historical test-first order.",
+  "files": {
+    "contract-candidate.md": "be604a14cff6ddba0a5dfe45a2c17ad45106803965fac3da762d5fced8ec0b25",
+    "expected-graph.md": "a2329a3d7bcb912cde8937c496c29a256b2aa2cde0f2abea50b337a40362532b",
+    "normalization.json": "8b0be8c283611a51ea5eab44563bea7af4464fbcf8b6c930143f230add4e5f0c",
+    "source-target-matrix.md": "c99e0c093ab5e154e5cd79afbe1c34ccb19ee959c777e0e1e8129fb154ab016e",
+    "test-candidates.md": "f18599a2cbf1aea3a66276560c4e436a80bca48fe2c24f3801e870be8427f69b"
+  },
+  "sourceSha256": {
+    "tvedb": "c5d49c4dc9ffeba7b7b81780bff2454b4f3635338ef532433a20480697300b53",
+    "hedb": "2e29dc732ae903d5cce1d2cca4d2a803c6a71a95ba6ddc607734e31ed9453dad"
+  },
+  "reviewState": "APPROVED_PROSPECTIVE_ONLY",
+  "priorReview": {
+    "reviewer": "/root",
+    "reviewedUtc": "2026-10-08T00:38:28.208212+00:00",
+    "reviewConclusion": "Current contract and Expected hashes match; scope change adds SOP data acceptance without new semantic rules. Historical sequence gap remains.",
+    "contractSha256": "bc031eb290aed750338aa0c32d7aaca27b005914b3c4fedbc23f8f56d52814db"
+  },
+  "revisionReason": "Acceptance status and initial isolated-database absence updated after 81,682-row isolated replay. No source, mapping, field, duplicate, or runtime semantic rule changed.",
+  "reviewer": "second reviewer, relayed by /root",
+  "reviewedUtc": "2026-10-08T01:08:06.278926+00:00",
+  "reviewConclusion": "Revised contract SHA and four unchanged locked files verified. Revision changes acceptance status and initial isolated-DB timing only; approved prospective gate and limited closeout, without restoring historical pre-implementation review."
+}

@@ -1,0 +1,184 @@
+{
+  "status": "Behavior RED reviewer candidate",
+  "source_snapshot_changed": [],
+  "build_exit": 0,
+  "discovery_exit": 0,
+  "test_exit": 1,
+  "build_compiler_errors": 0,
+  "test_counters": {
+    "total": "31",
+    "executed": "31",
+    "passed": "0",
+    "failed": "31",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "trx_sha256": "577ee86c9ff762a34425a0e985099f72e6e6b4216c52f71390234e770e16c9b3",
+  "cases": [
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C01_normalized_artifacts_and_error_path_reach_importer",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: \"config\", diagnostic: \"config\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: \"errors\", diagnostic: \"error-output\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: \"manifest\", diagnostic: \"manifest\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: \"raw\", diagnostic: \"normalized\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: \"target\", diagnostic: \"target\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_01_approved_114_flat_source_is_accepted",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: \"header\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: \"row_count\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: \"sheet\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: \"source\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_03_each_school_expands_18_reason_codes_and_preserves_zero",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 5, value: \"\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 5, value: \"9\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 6, value: \"1.5\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 7, value: \"-1\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 8, value: \"2147483648\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_05_duplicate_school_source_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_06_missing_school_reference_is_rejected_with_original_row",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_07_same_count_ignores_existing_active_y",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_08_different_count_rejects_existing_key",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_09_old_key_conflict_blocks_current_key_and_names_both_keys",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_10_no_old_key_allows_current_key",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_11_issue_csv_has_original_row_school_column_value_reason",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_12_manifest_and_report_with_all_hashes_and_row_map_are_accepted",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: \"configSha256\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: \"outputSha256\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: \"sourceSha256\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: \"validationReportSha256\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_14_bad_original_row_map_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "id": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_15_failed_conversion_report_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    }
+  ]
+}

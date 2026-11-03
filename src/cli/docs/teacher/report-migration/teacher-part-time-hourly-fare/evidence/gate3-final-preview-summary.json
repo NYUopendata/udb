@@ -1,0 +1,49 @@
+{
+  "schema": "teacher13.gate3-preview-summary.v1",
+  "exit": 0,
+  "transactionStatus": "preview",
+  "sourceCounts": [
+    {
+      "source": "tvedb",
+      "sourceSha256": "d68c66ebd03d0de27dba562e218dec8abed46f553a8becdd869e8501c3928764",
+      "original": 114,
+      "targets": 456,
+      "written": 0,
+      "ignored": 0
+    },
+    {
+      "source": "hedb",
+      "sourceSha256": "3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0aad1c206fe215f",
+      "original": 84,
+      "targets": 336,
+      "written": 0,
+      "ignored": 0
+    }
+  ],
+  "totals": {
+    "original": 198,
+    "expanded": 792,
+    "written": 0,
+    "ignored": 0,
+    "rejected": 0,
+    "rolledBack": 0
+  },
+  "uniqueSchools": 100,
+  "periodKeys": [
+    "00002090C5F2"
+  ],
+  "states": [
+    "ready"
+  ],
+  "sourceRowCounts": {
+    "tvedb": 114,
+    "hedb": 84
+  },
+  "rankCounts": {
+    "Prof.": 198,
+    "A.P.": 198,
+    "Asst.Prof.": 198,
+    "lecturer": 198
+  },
+  "previewSha256": "70067e10078f1e5dcbda7bb9f6a94d09d91458b35b9519aae137a8e2f171bc02"
+}

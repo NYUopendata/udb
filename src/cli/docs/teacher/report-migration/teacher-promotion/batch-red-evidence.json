@@ -1,0 +1,58 @@
+{
+  "schema": "teacher7.batch-behavior-red-evidence.v1",
+  "gate": "REVIEW_PENDING",
+  "sequence": "Additive RED after original 18-case RED; no fill between the two",
+  "sourceFilesSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionBatchBoundary.cs": "bdb43ed7ff0a1ce8859159d7114dbf73cb6bc2493e69c75f16bb033574e021db",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPromotionBatchContractTests.cs": "1c2ab48d43f7a31113150072f44611f0cc0d73906c15131c90a3779e7466cb2a",
+    "src/cli/docs/teacher/report-migration/teacher-promotion/contract-candidate.md": "39bf3b546749b9d70a2d9a122647e7db1adab964545016d3c1ab2b59d00e3441",
+    "src/cli/docs/teacher/report-migration/teacher-promotion/expected-graph.md": "6d137df623d8f88035b0d2fee767f6234abbbaf775b2728b720b2e62698ce2ec"
+  },
+  "commands": [
+    {
+      "kind": "build",
+      "command": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore",
+      "processExit": 0,
+      "archiveMember": "build.log"
+    },
+    {
+      "kind": "discovery",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherPromotionBatchContractTests --list-tests",
+      "processExit": 0,
+      "archiveMember": "discovery.log"
+    },
+    {
+      "kind": "test",
+      "command": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter FullyQualifiedName~TeacherPromotionBatchContractTests --logger 'trx;LogFileName=teacher-promotion-batch-red.trx' --results-directory /home/cys/core/projects/udb-teacher/src/cli/.local/teacher-promotion-batch-red-20261008",
+      "processExit": 1,
+      "archiveMember": "test.log",
+      "trxArchiveMember": "teacher-promotion-batch-red.trx"
+    }
+  ],
+  "rawArchive": "src/cli/docs/teacher/report-migration/teacher-promotion/evidence/batch-red-logs-trx.tar.gz",
+  "rawArchiveSha256": "b32919bfef57bfc89b2627a12f328251fadd398ed482b9537e680604916ed545",
+  "expected": 3,
+  "discovered": 3,
+  "executed": 3,
+  "passed": 0,
+  "failed": 3,
+  "skipped": 0,
+  "aborted": 0,
+  "tests": [
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionBatchContractTests.T7B_03_commit_failure_propagates_without_success_result",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionBatchContractTests.T7B_02_invalid_second_source_leaves_first_uncommitted",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "testId": "IPWeb.AccountingImport.UnitTests.TeacherPromotionBatchContractTests.T7B_01_two_sources_are_combined_in_one_commit",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ"
+    }
+  ]
+}

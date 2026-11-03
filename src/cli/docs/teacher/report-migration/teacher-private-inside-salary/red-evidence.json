@@ -1,0 +1,191 @@
+{
+  "schema": "teacher9.behavior-red-evidence.v1",
+  "scope": "Gate2 before Python generic value-transform fill and before CLI behavior fill",
+  "sourceSnapshotArchive": "evidence/red-source-snapshot.tar.gz",
+  "commands": {
+    "pythonCompile": "python3 -m py_compile src/cli/tests/python/test_teacher_private_inside_salary_normalization.py src/cli/tools/excel/workbook_normalization/_config.py src/cli/tools/excel/workbook_normalization/_normalization.py",
+    "pythonBehavior": "python3 -m unittest discover -s src/cli/tests/python -p test_teacher_private_inside_salary_normalization.py -v",
+    "dotnetBuild": "dotnet build src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj -v minimal --nologo",
+    "dotnetDiscovery": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --list-tests --filter 'FullyQualifiedName~TeacherPrivateInsideSalary' --logger 'console;verbosity=normal'",
+    "dotnetBehavior": "dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-build --filter 'FullyQualifiedName~TeacherPrivateInsideSalary' --results-directory src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence --logger 'trx;LogFileName=teacher9-red.trx' --logger 'console;verbosity=normal'"
+  },
+  "processExits": {
+    "pythonBehavior": 1,
+    "dotnetBuild": 0,
+    "dotnetDiscovery": 0,
+    "dotnetBehavior": 1
+  },
+  "python": {
+    "discoveredAndExecuted": 6,
+    "failedAssertions": 5,
+    "passedBaseline": 1,
+    "errors": 0,
+    "skipped": 0,
+    "note": "Initial Python run hit mapping auto-prepend-year configuration error and is preserved as python-initial-invalid.log, not counted as Behavior RED. Mapping target.year removed; final run failed only expected behavior assertions."
+  },
+  "dotnet": {
+    "discovered": 23,
+    "outcomes": {
+      "Failed": 23
+    },
+    "failures": [
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"一般教師\", salary: \"118770\", ratio: \"\", field: \"比率\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"一般教師\", salary: \"1.5\", ratio: \"100\", field: \"平均支給數額\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_04_one_school_maps_four_formal_rank_rows_and_preserves_source_line",
+        "outcome": "Failed",
+        "failureKind": "Assert.Single() Failure: The collection was empty"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"一般教師\", salary: \"\", ratio: \"100\", field: \"平均支給數額\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: \"5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142\"···, mapping: \"teacher-private-inside-salary-114-moe-second\", count: 99)",
+        "outcome": "Failed",
+        "failureKind": "Assert.Throws() Failure: No exception was thrown"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_07_source_internal_natural_key_collision_reports_both_lines",
+        "outcome": "Failed",
+        "failureKind": "Assert.Throws() Failure: No exception was thrown"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C02_sql_output_file_is_rejected_before_database_access",
+        "outcome": "Failed",
+        "failureKind": "Assert.Contains() Failure: Sub-string not found"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_01_approved_flat_contract_is_accepted",
+        "outcome": "Failed",
+        "failureKind": "Assert.True() Failure"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"一般教師\", salary: \"118770\", ratio: \"abc\", field: \"比率\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"一般教師\", salary: \"118770\", ratio: \"-1.00\", field: \"比率\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_06_missing_school_rejects_only_the_source_row",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_03_wrong_same_width_header_is_rejected",
+        "outcome": "Failed",
+        "failureKind": "Assert.Throws() Failure: No exception was thrown"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: \"5b20e2e76c438fa0a54ea6d59bae5f35f8c899154a5c7cf142\"···, mapping: \"wrong-map\", count: 100)",
+        "outcome": "Failed",
+        "failureKind": "Assert.Throws() Failure: No exception was thrown"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"未知\", kind: \"一般教師\", salary: \"118770\", ratio: \"100\", field: \"編制內/外\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_08_existing_key_is_ignored_and_reports_exact_string_difference",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"\", kind: \"一般教師\", salary: \"118770\", ratio: \"100\", field: \"編制內/外\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"一般教師\", salary: \"-2\", ratio: \"100\", field: \"平均支給數額\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_02_wrong_source_mapping_or_count_is_rejected(sha: \"wrong-sha\", mapping: \"teacher-private-inside-salary-114-moe-second\", count: 100)",
+        "outcome": "Failed",
+        "failureKind": "Assert.Throws() Failure: No exception was thrown"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_05_invalid_value_rejects_all_four_ranks_only_for_its_original_row(organization: \"編制內\", kind: \"未知\", salary: \"118770\", ratio: \"100\", field: \"教師類別\")",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_09_partial_existing_only_adds_missing_rank",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_11_sql_failure_returns_nonzero_and_rolled_back_rows",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryCommandTests.T9_C01_help_describes_the_public_flat_import_interface",
+        "outcome": "Failed",
+        "failureKind": "Assert.Equal() Failure: Values differ"
+      },
+      {
+        "test": "IPWeb.AccountingImport.UnitTests.TeacherPrivateInsideSalaryContractTests.T9_10_issues_group_ignored_rejected_and_rolled_back_by_original_row",
+        "outcome": "Failed",
+        "failureKind": "Assert.True() Failure"
+      }
+    ],
+    "assertionFailureCount": 23,
+    "notImplementedExceptionCount": 0,
+    "boundaryCases": 21,
+    "commandInterfaceCases": 2
+  },
+  "scopeLimit": "Python transform and .NET boundary/CLI interface skeleton RED only. Public CLI end-to-end source+manifest integrity, actual SQL transaction, rollback/retry, and original-to-SQL oracle still require Gate 3/4 acceptance; passing boundary tests alone cannot satisfy them.",
+  "sha256": {
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/contract-candidate.md": "247bc3b7d6573c99365f8a8df540275033df2cb7676452ff8b4d36a33c6640be",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-boundary-only-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-boundary-only-build.log": "744d07777b487947ad6e8b534ea9c078183b92055863ee02ba2ee69fb509afae",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-boundary-only-discovery.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-boundary-only-discovery.log": "5f676445ce39bb61e0fd3050fd9e150b67e1595fc693c5bb274515de5d7eb00d",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-boundary-only-red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-boundary-only-red.log": "766b8eac1b5b1cca968e948ab133f762563d4b883e790fda7770df2ae8236386",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-red-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-red-build.log": "25fa0b2d692d65fb05a9ee7dc06d980207e049e3ccb8b2a3fc64d5afb63459e7",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-red-discovery.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-red-discovery.log": "a7a461de37573fe2ee4802df10a22948ed477239944314b578654a84a2a2df0a",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/dotnet-red.log": "23473ec424153e337035b4dd57b1f958f01b8e4a5db87499bac7a72a4165f874",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/python-behavior-red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/python-behavior-red.log": "0243531c4bab4cab49e6f6a0822c6eb9a4793a6227a4f06a431e93fadc9fc204",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/python-initial-invalid.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/python-initial-invalid.log": "a620a3804cae92ccc9274293897753a9fa409164d7d09d4bac4d4970b8086557",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/python-red-before-tie.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/python-red-before-tie.log": "b61f108933c00bd03e12576b5051149c7bc398e3575c6b2a3de39c4add45ff2f",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/red-boundary-only-source-snapshot.tar.gz": "0839af55a469f89de25253eb345f81e6eb3e690866e8d8bb9f228da600da2eec",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/red-source-snapshot.tar.gz": "701adfcb0b62f67a15f21c90e40d2d714577877a53ea37c18c0c36337e0f95ea",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/teacher9-boundary-only-red.trx": "bae349b99cbfc3671c2241f046467a5dcc4117577592498c0637e21520e5f277",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/evidence/teacher9-red.trx": "4b368d602d13fdc70c8f7ec25e2ce0898630a96bd35a346a6774aef0756ef64f",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/expected-graph.md": "ff4d4311f4f5abd0af955d0e5a6f86e9f596b9102c4c5dda90246123a04a9a24",
+    "src/cli/docs/teacher/report-migration/teacher-private-inside-salary/normalization.json": "0b7886114071b1b5b5357ece9bac159816de254f509aef5aab5aa4f468281776",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPrivateInsideSalaryCommand.cs": "0541efa013a48989900706816ae78c0b0ef4f20e468dcf7c5fc5ecd49b8b452e",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "2a0217299b969265d53409c46f23be1476f2e83ed504decb9c06498a6ed3014a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPrivateInsideSalaryContractBoundary.cs": "eb03ff6c0ce08ee27f542e05e913720a7f66bf23b57d6c406331cc9e4faeecc7",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryCommandTests.cs": "aa0bd04ed067c342905e2196a07b1bdde6fbf6846546d254d92d46e227dbb742",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateInsideSalaryContractTests.cs": "a8f091a203c08613c765d27664feb80d7105b56d97c646f6550de8ef51542e8d",
+    "src/cli/tests/python/test_teacher_private_inside_salary_normalization.py": "1a540a6b3dbc321b6ade961a43c7f8e603f4af0ad38514475145875832b7ae18",
+    "src/cli/tools/excel/workbook_normalization/_artifacts.py": "9d6d5861f936a31b092f49cb461e100e33bfab943b7844ec44747f81f027dc63",
+    "src/cli/tools/excel/workbook_normalization/_config.py": "61112c6016219e2b9d9bb728fa67e9f2d00c9c04d3bd081989796e2ada3ef14e",
+    "src/cli/tools/excel/workbook_normalization/_models.py": "a3c78b1a42b04d37652708e5bfe7aa6c29df6e367f57d1e46ff7d398b8340422",
+    "src/cli/tools/excel/workbook_normalization/_normalization.py": "1a2c340d2a04f1208318fe20bccd412e4a36bf0c50cb6bb48cb1446c507f8ab8"
+  }
+}

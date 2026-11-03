@@ -1,0 +1,28 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-reducing-teaching-hours-114-moe",
+      "fileNamePattern": "^2\\.xlsx$",
+      "sheetName": "Sheet1",
+      "target": {
+        "titleZh": "教21-1 專任教師減授授課時數 raw",
+        "legacyForm": "FrmRegularTeacherReducingTeachingHours",
+        "table": "sird_regular_teacher_reducing_teaching_hours",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-reducing-teaching-hours-114-moe",
+        "reportName": "teacher-reducing-teaching-hours-raw"
+      },
+      "sourceHeaders": [["學年度", "學期", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "聘書職級", "兼任行政職或執行專案計畫", "論文指導教授", "教學、研究、服務績效卓著者", "新進或擔任客、講座", "課程安排因素", "申請休假、進修或研究等", "借調或合聘教師", "其他"]],
+      "headers": ["學年度", "學期", "學校代碼", "學校名稱", "學系代碼", "學系名稱", "聘書職級", "兼任行政職或執行專案計畫", "論文指導教授", "教學、研究、服務績效卓著者", "新進或擔任客、講座", "課程安排因素", "申請休假、進修或研究等", "借調或合聘教師", "其他"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

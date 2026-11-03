@@ -1,0 +1,44 @@
+Build started 10/13/2026 08:27:42.
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.09]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.29]   Discovered:  IPWeb.AccountingImport.UnitTests
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_01_approved_source_contract_is_accepted
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "source")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "sheet")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "header")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "rows")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_03_manifest_and_lineage_are_verified
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "mapping")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "output")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "report")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "source_rows")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(flag: "否", expected: "N")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(flag: "是", expected: "Y")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 0, value: "115", column: "學年度")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 3, value: "", column: "學校代碼")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 5, value: "", column: "是否積欠專任教師薪資情形")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 5, value: "\n■否", column: "是否積欠專任教師薪資情形")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 6, value: "", column: "開始積欠時間")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 7, value: "12345678901234567890", column: "最後積欠時間")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 9, value: "", column: "欠薪理由")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_07_duplicate_source_key_rejects
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_08_missing_current_school_reference_reports_source_row
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_09_same_values_ignore_existing_active_y
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "flag")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "start")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "last")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "improvement")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "reason")
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_11_missing_existing_row_inserts_active_n
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_12_any_old_key_existing_rejects_with_both_keys
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_13_xlsx_issue_contains_complete_original_row_and_diagnostics
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_14_unattributed_issue_keeps_ten_original_cells_empty
+    IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_15_cli_requires_normalized_input_and_xlsx_issue_output
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.04

@@ -1,0 +1,35 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_01_approved_source_contract_is_accepted
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "source")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "sheet")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "header")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_02_wrong_source_contract_rejects(defect: "rows")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_03_manifest_and_lineage_are_verified
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "mapping")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "output")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "report")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_04_tampered_artifact_or_lineage_rejects(defect: "source_rows")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(year: "113", semester: "下", periodKey: "00001F02B421", adjustment: "否", payment: "-", agreement: "-", expectedAdjustment: "N", expectedPayment: "-", expectedAgreement: "-")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(year: "114", semester: "上", periodKey: "00002090C5F2", adjustment: "是", payment: "調高", agreement: "全部完成", expectedAdjustment: "Y", expectedPayment: "h", expectedAgreement: "finished")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_05_two_periods_and_business_values_shape_one_row(year: "114", semester: "上", periodKey: "00002090C5F2", adjustment: "是", payment: "調低", agreement: "部分完成", expectedAdjustment: "Y", expectedPayment: "l", expectedAgreement: "partially_finished")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(year: "114", semester: "下")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_06_unapproved_period_rejects_with_original_row(year: "112", semester: "上")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "是(包括配合軍公教員工待遇調整者)", payment: "調高", agreement: "全部完成", column: "是否調整")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "", payment: "-", agreement: "-", column: "是否調整")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "否", payment: "", agreement: "-", column: "支給數額調整情形")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "否", payment: "-", agreement: "", column: "經教師協議同意調整")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "否", payment: "調高", agreement: "-", column: "支給數額調整情形")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "是", payment: "-", agreement: "-", column: "支給數額調整情形")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_07_bad_business_cell_rejects_with_source_column(adjustment: "是", payment: "調高", agreement: "全部同意", column: "經教師協議同意調整")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_08_duplicate_source_business_key_rejects
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_09_missing_school_reference_reports_source_row
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_10_missing_period_reference_reports_source_row
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_11_same_business_values_ignore_existing_active_y
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(field: "adjustment")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(field: "payment")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_12_any_different_business_value_rejects(field: "agreement")
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_13_missing_existing_row_inserts_active_n
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_14_old_key_conflict_reports_both_keys
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_15_issue_csv_preserves_all_required_fields_and_quotes
+    IPWeb.AccountingImport.UnitTests.TeacherAcademicResearchAdjustmentContractTests.T17_RED_16_cli_requires_normalized_input_and_issue_output

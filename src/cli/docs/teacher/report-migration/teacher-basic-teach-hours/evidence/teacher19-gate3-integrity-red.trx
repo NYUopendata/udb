@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ce2c7f00-d918-40e7-969e-0fe319b1eae3" name="@cys-dell 2026-10-13 09:13:10" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-13T09:13:10.4411551+08:00" queuing="2026-10-13T09:13:10.4411551+08:00" start="2026-10-13T09:13:09.7259936+08:00" finish="2026-10-13T09:13:10.4446910+08:00" />
+  <TestSettings name="default" id="bbb5ece3-de42-442c-885f-b76b12d996b0">
+    <Deployment runDeploymentRoot="_cys-dell_2026-10-13_09_13_10" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="19f3655a-a241-46cb-85f9-6d411b787dc6" testId="415721a1-d91e-930f-9916-43943366de66" testName="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(source: &quot;TVEDB&quot;)" computerName="cys-dell" duration="00:00:00.0023860" startTime="2026-10-13T09:13:10.3601884+08:00" endTime="2026-10-13T09:13:10.3602407+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19f3655a-a241-46cb-85f9-6d411b787dc6">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(String source) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs:line 194
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="06753cc8-922b-4429-b592-8651f6f6d1f4" testId="9d5d7086-f8df-ac2e-e661-c704234110ef" testName="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_15_issue_csv_formula_prefix_is_inert_and_original_json_is_exact" computerName="cys-dell" duration="00:00:00.0240987" startTime="2026-10-13T09:13:10.3169657+08:00" endTime="2026-10-13T09:13:10.3511685+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06753cc8-922b-4429-b592-8651f6f6d1f4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found
+String:    "source_row,data_source,university_id,orig"···
+Not found: "'=HYPERLINK"</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_15_issue_csv_formula_prefix_is_inert_and_original_json_is_exact() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs:line 204
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="dce402af-2e35-4576-bbdd-23a7808362de" testId="4b3cc9ec-bcd7-202d-e600-3fe333f17b68" testName="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(source: &quot;MOE&quot;)" computerName="cys-dell" duration="00:00:00.0002361" startTime="2026-10-13T09:13:10.3607962+08:00" endTime="2026-10-13T09:13:10.3608290+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dce402af-2e35-4576-bbdd-23a7808362de">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(String source) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs:line 194
+   at InvokeStub_TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(source: &quot;TVEDB&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="415721a1-d91e-930f-9916-43943366de66">
+      <Execution id="19f3655a-a241-46cb-85f9-6d411b787dc6" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests" name="T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_15_issue_csv_formula_prefix_is_inert_and_original_json_is_exact" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="9d5d7086-f8df-ac2e-e661-c704234110ef">
+      <Execution id="06753cc8-922b-4429-b592-8651f6f6d1f4" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests" name="T19_G3_RED_15_issue_csv_formula_prefix_is_inert_and_original_json_is_exact" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(source: &quot;MOE&quot;)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="4b3cc9ec-bcd7-202d-e600-3fe333f17b68">
+      <Execution id="dce402af-2e35-4576-bbdd-23a7808362de" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests" name="T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="415721a1-d91e-930f-9916-43943366de66" executionId="19f3655a-a241-46cb-85f9-6d411b787dc6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d5d7086-f8df-ac2e-e661-c704234110ef" executionId="06753cc8-922b-4429-b592-8651f6f6d1f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4b3cc9ec-bcd7-202d-e600-3fe333f17b68" executionId="dce402af-2e35-4576-bbdd-23a7808362de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="3" executed="3" passed="0" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.08]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.26]   Discovered:  IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.28]   Starting:    IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.33]       Assert.Contains() Failure: Sub-string not found
+[xUnit.net 00:00:00.33]       String:    "source_row,data_source,university_id,orig"···
+[xUnit.net 00:00:00.33]       Not found: "'=HYPERLINK"
+[xUnit.net 00:00:00.34]       Stack Trace:
+[xUnit.net 00:00:00.34]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs(204,0): at IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_15_issue_csv_formula_prefix_is_inert_and_original_json_is_exact()
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.34]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.34]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.34]       Stack Trace:
+[xUnit.net 00:00:00.34]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs(194,0): at IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(String source)
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.34]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.34]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.34]       Stack Trace:
+[xUnit.net 00:00:00.34]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs(194,0): at IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(String source)
+[xUnit.net 00:00:00.34]            at InvokeStub_TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(Object, Span`1)
+[xUnit.net 00:00:00.34]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.34]   Finished:    IPWeb.AccountingImport.UnitTests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T09:13:10.3530733+08:00">
+        <Text>[xUnit.net 00:00:00.33]     IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_15_issue_csv_formula_prefix_is_inert_and_original_json_is_exact [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T09:13:10.3603938+08:00">
+        <Text>[xUnit.net 00:00:00.34]     IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(source: "TVEDB") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-10-13T09:13:10.3609070+08:00">
+        <Text>[xUnit.net 00:00:00.34]     IPWeb.AccountingImport.UnitTests.TeacherBasicTeachHoursContractTests.T19_G3_RED_14_forged_flat_cells_and_matching_manifest_checksums_reject(source: "MOE") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

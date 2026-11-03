@@ -1,0 +1,53 @@
+{
+  "schema": "teacher18.gate5.closeout.v1",
+  "scope": "11410 教育部人事室教18 raw",
+  "implementationCommit": "4c27444cff230374ca366412279a0299db27ed8e",
+  "branch": "refactor/teacher",
+  "sourceSha256": "0a38f364ac6e83b8f8113654a192d4a4c5786fa7ddb073c12670db21349a4203",
+  "gateReview": {
+    "gate1": "PASS",
+    "gate2": "PASS",
+    "gate3": "PASS",
+    "gate4": "PASS"
+  },
+  "tests": {
+    "targeted": {
+      "total": 50,
+      "passed": 50,
+      "failed": 0,
+      "notExecuted": 0,
+      "trxSha256": "ab02221f8a0d403b553ebedb949a04bb815cc5d677603328aca3395e34eeb9c4"
+    },
+    "full-unit": {
+      "total": 1763,
+      "passed": 1763,
+      "failed": 0,
+      "notExecuted": 0,
+      "trxSha256": "57c05b0ba96871e774f319cc3d7a788a720ba36f738efb88ff8c7648aafeaa5e"
+    },
+    "architecture": {
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "notExecuted": 0,
+      "trxSha256": "9c1d39764ed0ac2724242634f77140e627ef36095ccf62af7cde875765c5004a"
+    },
+    "solutionBuild": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 51
+    }
+  },
+  "isolatedSqlCases": 12,
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "pending": [
+    "112/113 sources",
+    "derived view",
+    "formal import",
+    "publication"
+  ],
+  "push": false,
+  "merge": false,
+  "deploy": false
+}

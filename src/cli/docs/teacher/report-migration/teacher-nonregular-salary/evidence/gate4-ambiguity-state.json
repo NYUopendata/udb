@@ -1,0 +1,39 @@
+{
+  "schema": "teacher10.gate4.ambiguity-state.v1",
+  "before": {
+    "database": "IPWEB_TEACHER10_INVALID_20261008",
+    "schoolRows": 207,
+    "schoolSha256": "0b67b99c07e606c422f1c62896966288b28abcb1205bb18acf31e89b48275f39",
+    "sequenceRows": 1,
+    "sequenceSha256": "730b95b0390f42c74efa82d8fa60d4d963ca1efdf7300dbe23bff586939ae5ea",
+    "rawRows": 4,
+    "rawSha256": "f028e5873df4c3bb6e56f9b598a18207293458644bd25e7747de4e7101a2eaa7",
+    "rawBySource": {
+      "TVEDB": 4
+    }
+  },
+  "after": {
+    "database": "IPWEB_TEACHER10_INVALID_20261008",
+    "schoolRows": 207,
+    "schoolSha256": "0b67b99c07e606c422f1c62896966288b28abcb1205bb18acf31e89b48275f39",
+    "sequenceRows": 1,
+    "sequenceSha256": "c44f3bdfc9a9d5a1530ac93c085ec178e86f35218953e1b3a6dc28d92df82ee1",
+    "rawRows": 8,
+    "rawSha256": "7e80197e53304f842b4011f8900b0f6718f4db2c8fa177c532a3d96489b30a3c",
+    "rawBySource": {
+      "TVEDB": 8
+    }
+  },
+  "fixtureExit": 0,
+  "fixture": {
+    "schema": "teacher10.gate4.ambiguity.v1",
+    "skippedSourceRow": 10,
+    "writtenSourceRow": 11,
+    "writtenRanks": 4,
+    "issueCount": 1,
+    "database": "IPWEB_TEACHER10_INVALID_20261008",
+    "formalWrites": 0,
+    "result": "PASS"
+  },
+  "stderrPresent": false
+}

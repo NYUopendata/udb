@@ -1,0 +1,56 @@
+{
+  "schema": "teacher10.gate3-json-smoke.v1",
+  "referenceDatabase": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+  "referenceKind": "isolated 206-school copy",
+  "target": "json",
+  "before": {
+    "schools": 206,
+    "sequenceRows": 1,
+    "teacherSalaryTablePresent": false,
+    "teacherSalaryRows": null
+  },
+  "after": {
+    "schools": 206,
+    "sequenceRows": 1,
+    "teacherSalaryTablePresent": false,
+    "teacherSalaryRows": null
+  },
+  "unchanged": true,
+  "sources": [
+    {
+      "source": "tvedb",
+      "exitCode": 0,
+      "transactionStatus": "preview",
+      "totals": {
+        "originalRows": 119,
+        "written": 0,
+        "ready": 476,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 0
+      },
+      "businessTransformationCount": 390,
+      "issueCount": 0,
+      "stderrPresent": false
+    },
+    {
+      "source": "hedb",
+      "exitCode": 0,
+      "transactionStatus": "preview",
+      "totals": {
+        "originalRows": 148,
+        "written": 0,
+        "ready": 592,
+        "ignored": 0,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 0
+      },
+      "businessTransformationCount": 0,
+      "issueCount": 0,
+      "stderrPresent": false
+    }
+  ],
+  "formalWrites": 0
+}

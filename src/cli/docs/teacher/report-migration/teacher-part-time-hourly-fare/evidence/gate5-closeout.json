@@ -1,0 +1,48 @@
+{
+  "schema": "teacher13.gate5.closeout.v1",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "scope": "教13 114 TVEDB+HEDB raw",
+  "gates": {
+    "gate1": "LOCKED",
+    "gate2": "valid assertion RED reviewed",
+    "gate3": "implementation/Observed Graph reviewed",
+    "gate4": "isolated acceptance reviewed; formal SELECT only"
+  },
+  "checks": {
+    "solutionBuild": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 13,
+      "log": "gate5-solution-build.log"
+    },
+    "fullUnit": {
+      "exit": 0,
+      "total": 1549,
+      "passed": 1549,
+      "failed": 0,
+      "trxSha256": "3c53d85aef1e497805b1eed92198261751046439948529fb901b4a9427d3299e",
+      "log": "gate5-unit.log"
+    },
+    "architecture": {
+      "exit": 0,
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "trxSha256": "0a053a7c7629dad056c526e910183ff3f0d24efad82b730734bf37f82dc0e79a",
+      "log": "gate5-architecture.log"
+    },
+    "inventoryJson": "PASS",
+    "gitDiffCheck": "PASS",
+    "activeGitHooks": [],
+    "localTrxIgnore": "evidence/*.trx"
+  },
+  "notInScope": [
+    "112/113 學年度",
+    "衍生 view",
+    "正式資料寫入",
+    "push/merge/deploy/發布"
+  ],
+  "implementationCommit": "a76b7b2f1f45659bb7b1f924fb05f5c025d771e8",
+  "pushed": false
+}

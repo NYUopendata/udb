@@ -1,0 +1,135 @@
+{
+  "schema": "teacher13.gate2.red-review-candidate.v2",
+  "buildExit": 0,
+  "discoveryExit": 0,
+  "testProcessExit": 1,
+  "expectedCases": 21,
+  "discoveredCases": 21,
+  "executedCases": 21,
+  "failedAssertions": 21,
+  "skipped": 0,
+  "unexpectedPass": 0,
+  "testhostErrors": 0,
+  "sourceHashes": {
+    "src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/contract-candidate.md": "2b16eb9fa1114fc09e826ae2c866f55642c098d8f92c9f2cf4374c8790448e1e",
+    "src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/normalization-tvedb.json": "c979e65fdb024bb3c99ed2f743d9127afb8373b27d6700939e794a428faef98d",
+    "src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/normalization-hedb.json": "26851e8b90a358c9e7e5780944c20736321820653efd58455217a2b87c4237f0",
+    "src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/expected-graph.md": "dddfac6cbc01495f71ae7a1e862cc8b48be60130dec8bf58b7f901f47ae59ca5",
+    "src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/oracle/verify_gate2_original.py": "438e39149314e5923d88a41e531aae521c7eb8369a2dbc0d6fb3b6b8c2e6b8d2",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeHourlyFareContractBoundary.cs": "5dbf160e7bf1f6d9026ed464ba0b9e9da246957904bb115831e74c8415c6d27f",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeHourlyFareValidationException.cs": "c5155632c639c0c58f4f25b4c54ea9ebe7219bcbb8de710f2997407756ccbc0a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPartTimeHourlyFareCommand.cs": "bc4115067cbd69360244a56aa6dcd7642bcd80a86e522a8d2075f19d519ff3a2",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "0bfe84cbd6dfb68e8183d05aba3962da036cf1aafed8b9302e9f21f996b019e5",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeHourlyFareContractTests.cs": "fe047aec924d8932f44709476a334215ab500c4abca4da92fe8a22df51e5e197",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeHourlyFareCommandTests.cs": "d116c2142ef6271c3b9264ac930abdc88cade9ccbf44a619b9983655d8170fbb"
+  },
+  "trxLocal": "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/evidence/teacher13-gate2-red-v2.trx",
+  "trxSha256": "eee1871481f9a73931b153cb8e3cb5ff78024e027d2950d93cbe71a7feff2594",
+  "cases": [
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_12_issue_preserves_all_eleven_source_cells_and_row_number",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_04_hedb_source_maps_flag_and_strips_date_note",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_09_different_salary_rejects_existing_key",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_06_invalid_date_rejects_with_original_row(value: \"2025/2/30\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_10_manifest_checks_all_hashes_and_original_row_mapping",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_13_failed_conversion_report_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_02_wrong_source_sha_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_05_invalid_salary_rejects_with_original_row(column: 7, value: \"\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_06_invalid_date_rejects_with_original_row(value: \"2025/01/01 extra-long-date\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_06_invalid_date_rejects_with_original_row(value: \"wrong-date\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_07_duplicate_business_key_in_source_rejects_whole_batch",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareCommandTests.T13_RED_C02_raw_or_missing_manifest_or_missing_source_rejects_without_delegate(defect: \"raw\", expectedDiagnostic: \"normalized\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_03_tvedb_source_expands_four_ranks_and_preserves_dash_and_date_width",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareCommandTests.T13_RED_C02_raw_or_missing_manifest_or_missing_source_rejects_without_delegate(defect: \"source\", expectedDiagnostic: \"hedb\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_01_approved_sources_require_exact_sheet_headers_and_count(sha: \"d68c66ebd03d0de27dba562e218dec8abed46f553a8becdd86\"···, id: \"teacher-part-time-hourly-fare-114-tvedb\", sheet: \"工作表2\", count: 114)",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareCommandTests.T13_RED_C02_raw_or_missing_manifest_or_missing_source_rejects_without_delegate(defect: \"manifest\", expectedDiagnostic: \"manifest\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_05_invalid_salary_rejects_with_original_row(column: 8, value: \"not-an-integer\")",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_11_manifest_bad_row_mapping_is_rejected",
+      "outcome": "Failed",
+      "assertion": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_01_approved_sources_require_exact_sheet_headers_and_count(sha: \"3e9e96a139740d2f269191326cbbf15b687b5c53f34894e6f0\"···, id: \"teacher-part-time-hourly-fare-114-hedb\", sheet: \"工作表1\", count: 84)",
+      "outcome": "Failed",
+      "assertion": "Assert.True() Failure"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareContractTests.T13_RED_08_same_business_values_ignore_existing_active_y",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "test": "IPWeb.AccountingImport.UnitTests.TeacherPartTimeHourlyFareCommandTests.T13_RED_C01_two_normalized_sources_with_manifest_and_config_reach_import_delegate",
+      "outcome": "Failed",
+      "assertion": "Assert.Equal() Failure: Values differ"
+    }
+  ]
+}

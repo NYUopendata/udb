@@ -1,0 +1,50 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-working-after-retirement-114-moe",
+      "fileNamePattern": "^教14\\.公立學校、政府機關\\(構\\)退休再任私立學校人數\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教14 公立學校、政府機關(構)退休再任私立學校人數 raw",
+        "legacyForm": "FrmWorkingAfterRetirement",
+        "table": "SIRD_WORKING_AFTER_RETIREMENT",
+        "dataSource": "MOE"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-working-after-retirement-114-moe",
+        "reportName": "teacher-working-after-retirement-raw"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "小計",
+          "再任專任教師人數",
+          "再任專任職技人員人數",
+          "再任專任研究人員人數"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校代碼",
+        "學校名稱",
+        "小計",
+        "再任專任教師人數",
+        "再任專任職技人員人數",
+        "再任專任研究人員人數"
+      ],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

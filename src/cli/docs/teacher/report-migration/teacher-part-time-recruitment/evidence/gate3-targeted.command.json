@@ -1,0 +1,15 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "-c",
+  "Release",
+  "--no-build",
+  "--no-restore",
+  "--filter",
+  "FullyQualifiedName~TeacherPartTimeRecruitment",
+  "--logger",
+  "trx;LogFileName=teacher15-gate3-targeted.trx",
+  "--results-directory",
+  "src/cli/docs/teacher/report-migration/teacher-part-time-recruitment/evidence"
+]

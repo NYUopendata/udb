@@ -1,0 +1,60 @@
+{
+  "schema": "teacher19.gate4.scenario-postconditions.v1",
+  "formalWrites": 0,
+  "sources": {
+    "main_tvedb": {
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "source": "TVEDB",
+      "rawRows": 588,
+      "originalSourceRowsCompared": 147,
+      "businessFieldsCompared": 1176,
+      "activeY": 584,
+      "activeN": 4,
+      "differences": 0,
+      "sourceRowsSha256": "a780d9c7b5f702dfddaac495d492af0aa849cee51c74217e7dd2c3b0fdf71c32",
+      "databaseRowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b"
+    },
+    "main_moe": {
+      "database": "IPWEB_TEACHER19_MAIN_20261013",
+      "source": "MOE",
+      "rawRows": 596,
+      "originalSourceRowsCompared": 149,
+      "businessFieldsCompared": 1192,
+      "activeY": 592,
+      "activeN": 4,
+      "differences": 0,
+      "sourceRowsSha256": "da9cba085c035c42eed6ee4c77dc8df7a69705466c502eb66b6d33b5131005f4",
+      "databaseRowsSha256": "64296554b9eb2f415a13cb20befa6e025cf9317a78fd9322f3e09e5f031c479b"
+    },
+    "partial_moe": {
+      "database": "IPWEB_TEACHER19_PARTIAL_20261013",
+      "source": "MOE",
+      "rawRows": 596,
+      "originalSourceRowsCompared": 149,
+      "businessFieldsCompared": 1192,
+      "activeY": 588,
+      "activeN": 8,
+      "differences": 0,
+      "sourceRowsSha256": "4569e5e69916f65e78d8cb802e1ba440fbe89f38878b0e68ee719f054ebfdc7e",
+      "databaseRowsSha256": "240c93a0b38268a1a05a285d1d1bd5c1187ecd2242875c57ae4ed527866da892"
+    },
+    "fault_retry_moe": {
+      "database": "IPWEB_TEACHER19_FAULT_20261013",
+      "source": "MOE",
+      "rawRows": 596,
+      "originalSourceRowsCompared": 149,
+      "businessFieldsCompared": 1192,
+      "activeY": 592,
+      "activeN": 4,
+      "differences": 0,
+      "sourceRowsSha256": "38c4b119227cb1b409a881611cf72279737f2611acaefccda45a853a202a1638",
+      "databaseRowsSha256": "d6ecea8ee5b8dd683083d628e58fa670512e588f8cb97041c35aa881b4b27f60"
+    }
+  },
+  "old0007": {
+    "sourceRows": 2,
+    "rawRows": 8,
+    "publicCliStatus": "ignored_legacy_key",
+    "preserved": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "ipweb.teacher.normalized-sheet.v1",
+  "configId": "teacher-basic-teach-hours-114-moe",
+  "generatedUtc": "2026-10-13T01:02:23.081217+00:00",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/第二次/教19.專任教師基本授課時數-以「校」統計.xlsx",
+  "sourceSha256": "f576f80fad35e4fad230f3ac283d4db82276486315d582807df0307b3fe80539",
+  "sourceSheet": "工作表2",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 150,
+  "sourceDataChecksum": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385",
+  "outputPath": "/tmp/udb-teacher19-gate2/moe/teacher-basic-teach-hours-114-moe-teacher-basic-teach-hours-raw-工作表2-teacher-basic-teach-hours-114-moe-3d9ae4368622.normalized.xlsx",
+  "outputSha256": "f7e0f33f931ee75bf3895ac85ec9e4754bfe9f6472c285592344f054d5127add",
+  "outputFileNamePrefix": "teacher-basic-teach-hours-114-moe",
+  "outputReportName": "teacher-basic-teach-hours-raw",
+  "headers": [
+    "學年度",
+    "學期",
+    "學校代碼",
+    "學校名稱",
+    "教授",
+    "副教授",
+    "助理教授",
+    "講師"
+  ],
+  "dataRowCount": 149,
+  "dataChecksum": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385",
+  "expectedDataChecksum": "3d9ae43686225f7d54b6972b62b103774c5b4203c13a0d26cd40c50227a8e385",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": [],
+  "configSha256": "38cbc4f99dba19790bae9cb955f16d37683da2adcf0e323d4759c3f1c370389e",
+  "validationReportSha256": "cf3f81582cf83da47c5c2679245c912bf6ded63aad3f5cb6cd398b0fd369356c",
+  "columnMapping": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 149
+  }
+}

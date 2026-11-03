@@ -1,0 +1,355 @@
+{
+  "schema": "teacher16.gate4.replay.v1",
+  "formalWrites": 0,
+  "cases": [
+    {
+      "case": "first_import",
+      "before": {
+        "database": "IPWEB_TEACHER16_MAIN_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "run": {
+        "label": "main-first",
+        "database": "IPWEB_TEACHER16_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "792e5c77f88d1b420ab58db34eb9f56881dc9a69291584687bdf4181fc262927",
+        "csvSha256": "7f7596235e06fa77237296a04cb1d1c2ee526e6e574f296dad1d1ef137d6a24a",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 147,
+          "expanded": 2646,
+          "written": 2646,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "code": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_MAIN_20261012",
+        "count": 2646,
+        "rowsSha256": "692bf06d490fb551e2cb568fa51cb97e93852217e449e631fce4ea1ef68f92ff",
+        "activeY": 0,
+        "activeN": 2646,
+        "uniqueBusinessKeys": 2646
+      },
+      "oracle": {
+        "rowsCompared": 2646,
+        "businessCellsCompared": 15876,
+        "schemaColumnsCompared": 11,
+        "sum": 9480,
+        "activeY": 0,
+        "activeN": 2646,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "same_value_repeat",
+      "before": {
+        "database": "IPWEB_TEACHER16_MAIN_20261012",
+        "count": 2646,
+        "rowsSha256": "692bf06d490fb551e2cb568fa51cb97e93852217e449e631fce4ea1ef68f92ff",
+        "activeY": 0,
+        "activeN": 2646,
+        "uniqueBusinessKeys": 2646
+      },
+      "run": {
+        "label": "main-repeat",
+        "database": "IPWEB_TEACHER16_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "53c22c51a943246bb504455f316d6fe5b8ac73ad081e6e9fc358cb8276cf07c3",
+        "csvSha256": "7f7596235e06fa77237296a04cb1d1c2ee526e6e574f296dad1d1ef137d6a24a",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 147,
+          "expanded": 2646,
+          "written": 0,
+          "ignored": 2646,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "code": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_MAIN_20261012",
+        "count": 2646,
+        "rowsSha256": "692bf06d490fb551e2cb568fa51cb97e93852217e449e631fce4ea1ef68f92ff",
+        "activeY": 0,
+        "activeN": 2646,
+        "uniqueBusinessKeys": 2646
+      },
+      "oracle": {
+        "rowsCompared": 2646,
+        "businessCellsCompared": 15876,
+        "schemaColumnsCompared": 11,
+        "sum": 9480,
+        "activeY": 0,
+        "activeN": 2646,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "preserve_existing_y",
+      "before": {
+        "database": "IPWEB_TEACHER16_YBOOT_20261012",
+        "count": 2646,
+        "rowsSha256": "17246831b6ba29470c4d4e9270c62290e74dcfcf448c6d88999edfc436db7869",
+        "activeY": 2646,
+        "activeN": 0,
+        "uniqueBusinessKeys": 2646
+      },
+      "run": {
+        "label": "yboot",
+        "database": "IPWEB_TEACHER16_YBOOT_20261012",
+        "exit": 0,
+        "stdoutSha256": "53c22c51a943246bb504455f316d6fe5b8ac73ad081e6e9fc358cb8276cf07c3",
+        "csvSha256": "7f7596235e06fa77237296a04cb1d1c2ee526e6e574f296dad1d1ef137d6a24a",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 147,
+          "expanded": 2646,
+          "written": 0,
+          "ignored": 2646,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "code": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_YBOOT_20261012",
+        "count": 2646,
+        "rowsSha256": "17246831b6ba29470c4d4e9270c62290e74dcfcf448c6d88999edfc436db7869",
+        "activeY": 2646,
+        "activeN": 0,
+        "uniqueBusinessKeys": 2646
+      },
+      "oracle": {
+        "rowsCompared": 2646,
+        "businessCellsCompared": 15876,
+        "schemaColumnsCompared": 11,
+        "sum": 9480,
+        "activeY": 2646,
+        "activeN": 0,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "partial_fill",
+      "before": {
+        "database": "IPWEB_TEACHER16_PARTIAL_20261012",
+        "count": 1323,
+        "rowsSha256": "b365eb8117e4171d55d99de85ddc7b16629e43e1851433be888f6ecc3399dc6f",
+        "activeY": 1323,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1323
+      },
+      "run": {
+        "label": "partial",
+        "database": "IPWEB_TEACHER16_PARTIAL_20261012",
+        "exit": 0,
+        "stdoutSha256": "052febb8a80105da5473e981bf6df2e6991c8935374256864eb9ce2ada4c5f6c",
+        "csvSha256": "7f7596235e06fa77237296a04cb1d1c2ee526e6e574f296dad1d1ef137d6a24a",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 147,
+          "expanded": 2646,
+          "written": 1323,
+          "ignored": 1323,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "code": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_PARTIAL_20261012",
+        "count": 2646,
+        "rowsSha256": "c57ee9339a126482c2830aced13fa2a34b9fef101356926be831e40584c6bb1b",
+        "activeY": 1323,
+        "activeN": 1323,
+        "uniqueBusinessKeys": 2646
+      },
+      "oracle": {
+        "rowsCompared": 2646,
+        "businessCellsCompared": 15876,
+        "schemaColumnsCompared": 11,
+        "sum": 9480,
+        "activeY": 1323,
+        "activeN": 1323,
+        "mismatches": 0
+      }
+    },
+    {
+      "case": "existing_difference_rejected",
+      "before": {
+        "database": "IPWEB_TEACHER16_DIFF_20261012",
+        "count": 1,
+        "rowsSha256": "381a6dbfff29b5f5cbc7c534603311876a3f529ca8acbc06cac84b618f5f9c3c",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1
+      },
+      "run": {
+        "label": "diff",
+        "database": "IPWEB_TEACHER16_DIFF_20261012",
+        "exit": 2,
+        "stdoutSha256": "7db9357f6691ffadd276f9f7368fd9f2b6d7be9646d5a3ecde9b65d49110edce",
+        "csvSha256": "913a6363805b534ec24d1b955ed948b3246bdee76d62f766c853035e0a9525dd",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherPartTimeNotRehireValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_DIFF_20261012",
+        "count": 1,
+        "rowsSha256": "381a6dbfff29b5f5cbc7c534603311876a3f529ca8acbc06cac84b618f5f9c3c",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueBusinessKeys": 1
+      },
+      "oracle": null
+    },
+    {
+      "case": "old_key_0007_rejected",
+      "before": {
+        "database": "IPWEB_TEACHER16_OLDKEY_20261012",
+        "count": 18,
+        "rowsSha256": "c4c49ed856039497e659be943a8deb34827f800afd951e14e2282561b1d937c5",
+        "activeY": 18,
+        "activeN": 0,
+        "uniqueBusinessKeys": 18
+      },
+      "run": {
+        "label": "oldkey",
+        "database": "IPWEB_TEACHER16_OLDKEY_20261012",
+        "exit": 2,
+        "stdoutSha256": "fd1af97c63e16b0433870a83281961e995edee294f29dad7851651fbda049847",
+        "csvSha256": "bf75ad1b5d385688b4c8a7e904dbdcdf9537b16e140958f4e86c1bb2878ac73e",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherPartTimeNotRehireValidationFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_OLDKEY_20261012",
+        "count": 18,
+        "rowsSha256": "c4c49ed856039497e659be943a8deb34827f800afd951e14e2282561b1d937c5",
+        "activeY": 18,
+        "activeN": 0,
+        "uniqueBusinessKeys": 18
+      },
+      "oracle": null
+    },
+    {
+      "case": "sql_fault_rollback",
+      "before": {
+        "database": "IPWEB_TEACHER16_FAULT_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "run": {
+        "label": "sql-fault",
+        "database": "IPWEB_TEACHER16_FAULT_20261012",
+        "exit": 2,
+        "stdoutSha256": "1f2918fd078b776a23080e8a7e3929d826189dfbfe081d6c5ceb25e8b4abe2ca",
+        "csvSha256": "92cba5cd923fa826dcae5c2c36eac18998d29a03a7cdee02f6338a1a17090e98",
+        "csvRows": 1,
+        "transactionStatus": null,
+        "totals": null,
+        "code": "TeacherPartTimeNotRehireImportFailed"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_FAULT_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "oracle": null
+    },
+    {
+      "case": "retry_after_sql_fault",
+      "before": {
+        "database": "IPWEB_TEACHER16_FAULT_20261012",
+        "count": 0,
+        "rowsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueBusinessKeys": 0
+      },
+      "run": {
+        "label": "sql-retry",
+        "database": "IPWEB_TEACHER16_FAULT_20261012",
+        "exit": 0,
+        "stdoutSha256": "792e5c77f88d1b420ab58db34eb9f56881dc9a69291584687bdf4181fc262927",
+        "csvSha256": "7f7596235e06fa77237296a04cb1d1c2ee526e6e574f296dad1d1ef137d6a24a",
+        "csvRows": 0,
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 147,
+          "expanded": 2646,
+          "written": 2646,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "code": null
+      },
+      "after": {
+        "database": "IPWEB_TEACHER16_FAULT_20261012",
+        "count": 2646,
+        "rowsSha256": "0bc2a20185bbf3155d2451fb73f0ec463a3228b07b2ce2ee750cd897aaa45835",
+        "activeY": 0,
+        "activeN": 2646,
+        "uniqueBusinessKeys": 2646
+      },
+      "oracle": {
+        "rowsCompared": 2646,
+        "businessCellsCompared": 15876,
+        "schemaColumnsCompared": 11,
+        "sum": 9480,
+        "activeY": 0,
+        "activeN": 2646,
+        "mismatches": 0
+      }
+    }
+  ],
+  "previewOracle": {
+    "sourceRows": 147,
+    "sourceCells": 3528,
+    "targetRows": 2646,
+    "targetCells": 21168,
+    "mismatches": 0,
+    "expectedSha256": "e5b44249c2cb49e52bd645a6aa9d234ddc5c6b58e0c370d4a08e3e78c51d13fb"
+  },
+  "preview": {
+    "label": "preview",
+    "database": "IPWEB_TEACHER16_MAIN_20261012",
+    "exit": 0,
+    "stdoutSha256": "d0c9ebecf26539c70a4624e08500cbb09f851353ae8d66f0cb1d3d3c19bf085b",
+    "csvSha256": "7f7596235e06fa77237296a04cb1d1c2ee526e6e574f296dad1d1ef137d6a24a",
+    "csvRows": 0,
+    "transactionStatus": "preview",
+    "totals": {
+      "original": 147,
+      "expanded": 2646,
+      "written": 0,
+      "ignored": 0,
+      "rejected": 0,
+      "rolledBack": 0
+    },
+    "code": null
+  }
+}

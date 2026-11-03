@@ -1,0 +1,138 @@
+{
+  "schema": "teacher8.acceptance-record.v1",
+  "status": "ISOLATED_SQL_PASS_WITH_FORMAL_LIVE_SNAPSHOT_LIMITATION",
+  "approvedSourceScope": "11410 third edition TVEDB and HEDB, 113 academic year, raw table only",
+  "sourceSha256": {
+    "teacher-employment-counselor-113-tvedb-third": "b5e84d776b92e1a3d877d494daec9e0e5ea493ece8adc37b486f36ff8b2306f6",
+    "teacher-employment-counselor-113-hedb-third": "eee6aa1b04d2bc9e6cb583115d932fd094b819fb945f37c62a7b212d36988ae8"
+  },
+  "target": "dbo.SIRD_EMPLOYMENT_COUNSELOR",
+  "isolatedDatabases": [
+    "IPWEB_TEACHER8_20261008",
+    "IPWEB_TEACHER8_PARTIAL_20261008",
+    "IPWEB_TEACHER8_ROLLBACK_20261008",
+    "IPWEB_TEACHER8_INVALID_20261008"
+  ],
+  "bootstrap": {
+    "sourceMasterRows": 206,
+    "formalMasterDigestSha256": "03c1ac848eecb7955318eb34682c8ae3d8df5e35275d56d9b80ecc928f841385",
+    "formalMasterDigestPriorEvidence": "src/cli/docs/teacher/report-migration/teacher-promotion/acceptance-record.json",
+    "periodKeys113": {
+      "1": "00001F02B420",
+      "2": "00001F02B421"
+    },
+    "schemaBasis": "Earlier same-turn read-only sys.* facts: 15 columns; RPT_SEQ int IDENTITY clustered PK; five-column unique index; nullable COUNSELOR and EMPLOYMENT_COUNSELOR. Repository ERD alone is incomplete. Live formal requery currently unavailable."
+  },
+  "firstImport": {
+    "written": 1034,
+    "ignored": 0,
+    "rejected": 0,
+    "sqlRows": 1034,
+    "originalCellsCompared": 8272,
+    "sqlBusinessFieldsCompared": 8272,
+    "sqlFixedFieldsCompared": 5170,
+    "differences": 0,
+    "sourceCountSums": {
+      "TVEDB": [
+        2141,
+        954
+      ],
+      "HEDB": [
+        3522,
+        2039
+      ]
+    },
+    "rawKeysUniqueAndTwelveCharacters": true,
+    "rptSeqUniqueAndIdentity": true
+  },
+  "repeatImport": {
+    "ignored": 1034,
+    "fullRowDigestAndSeqUnchanged": true,
+    "before": {
+      "rows": 1034,
+      "fullRowDigest": "ed67cb7e8702e5bb96e163b874b3d3e04ad530bd99bcd83d8aa8348665c0795f",
+      "seqRpt": 82716
+    },
+    "after": {
+      "rows": 1034,
+      "fullRowDigest": "ed67cb7e8702e5bb96e163b874b3d3e04ad530bd99bcd83d8aa8348665c0795f",
+      "seqRpt": 82716
+    }
+  },
+  "partialExisting": {
+    "written": 1032,
+    "ignored": 2,
+    "sourceCountDifferenceRetainedAndReported": true,
+    "sqlRowsAfter": 1034
+  },
+  "sqlFault": {
+    "ignored": 2,
+    "rolledBack": 1032,
+    "nonzeroExitCode": 2,
+    "fullRowDigestAndSeqUnchanged": true,
+    "retryWritten": 1032,
+    "retryIgnored": 2,
+    "retrySqlRows": 1034
+  },
+  "mixedInvalidFixture": {
+    "fixtureScope": "Shared row boundary + batch + actual isolated SQL persistence; approved originals themselves have no invalid rows.",
+    "written": 2,
+    "rejected": 4,
+    "sqlRows": 2,
+    "jsonOriginalFieldsAndChineseReasonsVerified": true
+  },
+  "crossDatabaseOracle": {
+    "rowsCompared": 1034,
+    "businessFieldsPerRow": 12,
+    "retryDifferences": 0,
+    "partialExpectedCountDifferenceRows": 1
+  },
+  "tests": {
+    "unit": "1419 passed, 0 failed, 0 skipped",
+    "architecture": "37 passed, 0 failed, 0 skipped",
+    "pythonUnittest": "2 passed",
+    "cliBuild": "0 warnings, 0 errors",
+    "mixedFixtureBuild": "0 warnings, 0 errors"
+  },
+  "formalWrites": 0,
+  "limitations": [
+    "HEIP_Conn formal login returned SQL 18456 during Gate 4; no live formal snapshot was obtained at this stage.",
+    "Full original sys.* query output from earlier read-only assessment was not retained; schema reconstruction is checked against recorded facts but cannot claim byte-for-byte live metadata equality.",
+    "Sensitive per-row process results and database configurations remain only in ignored .local evidence."
+  ],
+  "localEvidenceDirectory": "src/cli/.local/teacher-employment-counselor-sql-acceptance-20261008",
+  "localEvidenceSha256": {
+    "bootstrap-main.json": "d2ed8003679a9aed1f94945b37dd481988fbf2dc74e0a22af1f0abfb014c21ce",
+    "bootstrap-partial.json": "f1ee34f711d6b546a0c2d83024d32b0110839f3fb6a563c547d17be55466a23c",
+    "bootstrap-rollback.json": "712360d9e21e9fe1dca536afbb4391e0f10044787a508b095820811e520492b0",
+    "bootstrap-invalid.json": "4450e06886bccd4784b95c70a34d6cdd8585137b881eab4ff14452fc97a86642",
+    "main-first.stdout.json": "f3ab10420d15c01a5acc2a4977816866723f2c280f8e0088b826a1f8d01ea66c",
+    "main-repeat.stdout.json": "45101f3d10f5baa2a7f4a1969663b584df9510fc9b8070dbf395a12bf3ab989f",
+    "main-repeat-verified.stdout.json": "45101f3d10f5baa2a7f4a1969663b584df9510fc9b8070dbf395a12bf3ab989f",
+    "main-first-oracle.json": "d99793d67321595d933c502495bfbff177974624b419fadcb40857b3ff43c5bb",
+    "main-repeat-oracle.json": "abf76a10fff8c7fde39c053521e6287c7afad8a21dab5dfef97d09f670c600f1",
+    "transaction-replay.json": "7936ee0849a5131efa06eb9d763793570aef824112a9cc5e689d695f18745207",
+    "partial-import.stdout.json": "921dc0da39299c4a12dc51fb9d59dc6271fb73949c3fdc303bbcdfa7e065e98e",
+    "fault-import.stdout.json": "18f4dbaf187753bd407ce288c544da5c3e1c2b14abb722f55737d58492114ffe",
+    "fault-retry.stdout.json": "798f30ac7123534d0aa66620ba4b8a533ed0e0443096190cab2d1ae7ffa8d51f",
+    "mixed-invalid.stdout.json": "9d68c8c6cef7095253ad7bb7a34b513f4addef21a5be56746a5f3be230f78fa0",
+    "mixed-invalid-oracle.json": "b9e669025d6070454af0ea1a3b382557dc874e2cbae3d7cc9f413d4b68c855d7",
+    "cross-db-oracle.json": "89dd830daf155210424da149b7067a95d2f95d9de86aaf3467aed30b7545f991",
+    "final-unit.log": "fd366dd8b6de2f3afed2bfac4aeb827bd9cc607544fd8a679d3d158795e32270",
+    "teacher8-final-unit.trx": "43a4516db565ef18f63c13eae5ccd16491b089860d9eb05a7953fecd81613cc8",
+    "final-architecture.log": "54fc327fa4c9d3222b9e49e5301788343825149166b13a31b119236e38fd52a1",
+    "teacher8-final-architecture.trx": "2e1c381a403c5326b592764cea37c8da73d0d51671e743d3cff61b2b485ece36",
+    "final-python-unittest.log": "129eee488f051b2437443b9e905836d4608ea7f609f670083769d273d67d9086",
+    "mixed-build.log": "70fb109028db724faf922fd1c2d2544796b7437d7961826de0093215d9cb0c74",
+    "final-cli-build.log": "9b6b892013b9336361098358d7829c9a4497b590b51c398563be9f978df694b6"
+  },
+  "oracleCodeSha256": {
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/oracle/bootstrap_isolated.py": "c7b83ef40affbbda67f43b88c36383ddfb875156953d56572e0a9c4f84fd4cee",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/oracle/verify_raw.py": "baff74e6f3e0afdbe9329e4ae7f6e8e624a56f090aa90ec34536c28af54df50a",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/oracle/replay_transactions.py": "f6420ef81894d50b5c53a376ad711150d8e4d130b53f30ebdb67b5e3861de377",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/oracle/mixed-fixture/Program.cs": "369bc430e3ca431d547e479ffd923688e103ddca100ee45bf3674ec7501cf0e2",
+    "src/cli/docs/teacher/report-migration/teacher-employment-counselor/oracle/mixed-fixture/MixedFixture.csproj": "1b1bcf96bab729e6eac8910ae877b104d5630fd863fbd06656d00d0331c26220"
+  },
+  "committableEvidenceIndex": "src/cli/docs/teacher/report-migration/teacher-employment-counselor/acceptance-evidence.json",
+  "committableEvidenceArchiveSha256": "00f7b24091631381b22dd823ddd6d6bb74e886d79663881f237de58b9e94a640"
+}

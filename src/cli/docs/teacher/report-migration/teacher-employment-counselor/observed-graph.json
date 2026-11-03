@@ -1,0 +1,25 @@
+{
+  "schema": "teacher8.observed-graph.v1",
+  "status": "MATCH",
+  "checks": {
+    "command_registered": true,
+    "target_policy_before_import": true,
+    "two_sources_read_before_processing": true,
+    "source_manifest_and_original_checked": true,
+    "invalid_rows_preserved": true,
+    "resolved_key_collision_before_commit": true,
+    "json_preview_skips_persistence": true,
+    "one_batch_commit_callback": true,
+    "sql_transaction_write_order": true,
+    "identity_left_to_database": true,
+    "rollback_rows_projected": true
+  },
+  "files": {
+    "program": "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs",
+    "command": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherEmploymentCounselorCommand.cs",
+    "importer": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherEmploymentCounselorImporter.cs",
+    "boundary": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherEmploymentCounselorContractBoundary.cs",
+    "batch": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherEmploymentCounselorBatchBoundary.cs",
+    "write": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherEmploymentCounselorWriteStages.cs"
+  }
+}

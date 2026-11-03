@@ -1,0 +1,66 @@
+{
+  "schema": "ipweb.teacher.class-hour.key-switch-red-green.v1",
+  "capturedUtc": "2026-10-08T00:55:10.771475+00:00",
+  "test": "TeacherClassHourTransactionTests.Duplicate_guard_matches_prior_report_master_period_even_if_its_key_is_inactive",
+  "contract": "Existing 114/1/TVEDB batch rejects even when its old report master key is inactive",
+  "redSourceGatewaySha256": "5f4f4460d5b1f1f8cd73c200ae5b2192a43a3a59254d8aff367653b15db0295e",
+  "redTestSha256": "d60afbd4e5c759bd8c9eddff7428a6a29bf6562673d001585da7fec438358b18",
+  "red": {
+    "buildExit": 0,
+    "discoveryExit": 0,
+    "testProcessExit": 1,
+    "trxCounters": {
+      "total": 1,
+      "executed": 1,
+      "passed": 0,
+      "failed": 1
+    },
+    "assertion": "Missing JOIN dbo.SYS_RPT_MST"
+  },
+  "green": {
+    "testProcessExit": 0,
+    "scopedPassed": 30,
+    "trxCounters": {
+      "total": 30,
+      "executed": 30,
+      "passed": 30,
+      "failed": 0
+    }
+  },
+  "greenSourceGatewaySha256": "208b232fc9d66b46bf841f1751054d76c08ef4533a4c6611fe491635ba1e1b41",
+  "sqlReplay": {
+    "schema": "ipweb.teacher.class-hour.key-switch-replay.v1",
+    "database": "IPWEB_TEACHER_CLASS_HOUR_20261008",
+    "oldKeyGuardMatches": 0,
+    "periodGuardMatches": 30429,
+    "inactiveOldMasterIncluded": true,
+    "cliExit": 2,
+    "cliErrorCode": "TeacherClassHourImportFailed",
+    "targetAndSequenceBefore": {
+      "rows": 81682,
+      "columnCount": 45,
+      "allRowsSha256": "21436c77de94b929035fd86cb5bdf73549c80c59f4f23d1a3c87f5d8f9b58fe6",
+      "sequence": 81682
+    },
+    "targetAndSequenceAfter": {
+      "rows": 81682,
+      "columnCount": 45,
+      "allRowsSha256": "21436c77de94b929035fd86cb5bdf73549c80c59f4f23d1a3c87f5d8f9b58fe6",
+      "sequence": 81682
+    },
+    "rotatedReferenceRestored": true,
+    "productionWrites": 0
+  },
+  "archive": {
+    "path": "evidence/key-switch-red-green-logs-trx.tar.gz",
+    "sha256": "600b8af1b9d8367917f7f8285953cce5030fec6735053c128752afd55dd21e45",
+    "members": {
+      "red-build.log": "97fa9146ae88b14cf4275aa0e20330bcb0fd00f82055a6168b378ef9968923e3",
+      "red-discovery.log": "ae570a6202b4d35f85cd82bec8fee300995defb5c862b154a06100722193b521",
+      "red-test.log": "697f0379d964f4f529dbb4ee28fabf92958ac3cfe9ae11cc370e5d7d53916ba9",
+      "red-results.trx": "8e498af4d3154882dbd40f13f9c79f10c3ca1d916e1358c8bc82638233062411",
+      "green-test.log": "9c6aae65f042018b340fccc2837ee07eb15cc82d2b036967186ddcac218372a2",
+      "green-results.trx": "7a289ead526f39a8272f7cf03a0cc6da4ded472689134586ca3cf9b97b172638"
+    }
+  }
+}

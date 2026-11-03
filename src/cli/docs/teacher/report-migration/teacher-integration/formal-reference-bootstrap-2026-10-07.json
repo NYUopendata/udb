@@ -1,0 +1,122 @@
+{
+  "schema": "ipweb.teacher.formal-reference-bootstrap-verification.v1",
+  "capturedAt": "2026-10-07T02:21:39.189007+00:00",
+  "verifiedAt": "2026-10-07T02:22:57.928546+00:00",
+  "sourceDatabases": [
+    "HEIP_114_PRODUCTION",
+    "IP_114_PRODUCTION"
+  ],
+  "productionAccess": "SELECT_only",
+  "productionWrites": 0,
+  "container": "udb-acceptance-teacher-real-20261007",
+  "database": "IPWEB_TEACHER_REAL_20261007",
+  "port": 14349,
+  "containerResult": "PASS",
+  "referenceMode": "formal-snapshot",
+  "snapshotManifestSha256": "fdec69a43b71869ad0b9079af602feb0aaf734b4668477c68874a663af8010cb",
+  "bootstrapSqlSha256": "9d19ed1827a2f6cf4797115f4d8f2724b6b0e95fbf6534a920c499266f2733c4",
+  "tables": [
+    {
+      "table": "SYS_B_UNIVERSITY",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 206,
+      "localRows": 206,
+      "rowsMatch": true,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": [
+        {
+          "name": "Trigger_SYS_B_UNIVERSITY_changed"
+        }
+      ]
+    },
+    {
+      "table": "SYS_RPT_MST",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 46,
+      "localRows": 46,
+      "rowsMatch": true,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "SSYS_COMBOBOX_LIST",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 1029,
+      "localRows": 1029,
+      "rowsMatch": true,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "SYS_SYSTEM_DET",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 39,
+      "localRows": 39,
+      "rowsMatch": true,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "OPENDATA_B_SBRD_UNIVERSITY_MTL",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 196,
+      "localRows": 196,
+      "rowsMatch": true,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "SYS_SEQ",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 0,
+      "localRows": 1,
+      "rowsMatch": null,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "STAT_TEACHER_INTEGATION_STATISTICS",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 0,
+      "localRows": 0,
+      "rowsMatch": null,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "STAT_TEACHER_STATISTICS",
+      "sourceDatabase": "HEIP_114_PRODUCTION",
+      "sourceRows": 0,
+      "localRows": 0,
+      "rowsMatch": null,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "sourceDatabase": "IP_114_PRODUCTION",
+      "sourceRows": 32,
+      "localRows": 32,
+      "rowsMatch": true,
+      "capturedColumnKeyIndexMatches": true,
+      "omittedReferenceTriggers": []
+    }
+  ],
+  "views": [
+    {
+      "view": "OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW",
+      "formalSha256": "55b3137627b2922d7128f02bd29282accad727769413c04070731a85a03fb71f",
+      "localSha256": "43b4f04443505dba6c107da3454808e416af4eb613f4572a31d7791677cf52aa",
+      "normalizedDefinitionMatches": true
+    },
+    {
+      "view": "OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW",
+      "formalSha256": "e48cc1d4d3ffac7e1339c7f97a87148765fce486ed47ae91262a8d0137ca7ee4",
+      "localSha256": "44a4b3d85f0463a1067416e791e90d435781ca00dd2a4f3d6d6c6cb2de7282bc",
+      "normalizedDefinitionMatches": true
+    }
+  ],
+  "sequenceInitialized": true,
+  "formalSourceReplay": "NOT_RUN",
+  "teacherReportAcceptance": "NOT_RUN"
+}

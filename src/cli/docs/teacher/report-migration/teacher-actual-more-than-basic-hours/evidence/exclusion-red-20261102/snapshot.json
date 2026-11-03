@@ -1,0 +1,9 @@
+{
+  "phase": "exclusion-red",
+  "files": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursImporter.cs": "3ad52bc939dc30573a9e3d94ad8eb9e340b8bb6e22212ba716c727f723d2fb74",
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py": "5c01513410fee1296c417f701ab7935de867cb4dc889016d81e169bdb8eaaea2",
+    "src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/unicode_acceptance.py": "459cde1a69258f598378f1fefc1528ee8adb692d476773c07ea37411a75a0981"
+  },
+  "exit": 2
+}

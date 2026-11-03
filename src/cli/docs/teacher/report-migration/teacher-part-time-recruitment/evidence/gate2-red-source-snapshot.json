@@ -1,0 +1,7 @@
+{
+  "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "f8f297c4c5f62366626e0ccb8b86ec2bff7b4b77b5cd4acc1f9c9deb215fc985",
+  "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPartTimeRecruitmentContractBoundary.cs": "ea1817e4aa02b6055ecd50d3289e38d77197f2e53b524e5124406f36bc219292",
+  "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPartTimeRecruitmentCommand.cs": "df20f90ea84f1d5a4538fb169e6a408cfec2c225c05b4d8d1737ab73361f65cd",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs": "ac2d3366fffce04a20a5c6eae268c1a47bd9e0d7a6e91136a221c561bd0a56f2",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs": "6ec87d16b719fc7f293394389ce03a9af75ae4819ae3f8027cd4ab790f53b983"
+}

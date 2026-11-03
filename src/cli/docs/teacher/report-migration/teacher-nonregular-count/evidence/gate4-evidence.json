@@ -1,0 +1,118 @@
+{
+  "schema": "teacher11.gate4-evidence.v1",
+  "status": "ISOLATED_ACCEPTANCE_COMPLETE_MAIN_AGENT_REVIEW_PENDING",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "formalWrites": 0,
+  "formalReadOnly": {
+    "schemaSnapshotSha256": "1bd063d4870fcadd1ecb7eaab80a20b4c3a3355983a43b9ac5ef0aa63bbbd261",
+    "rows": 441,
+    "businessValuesCompared": 3969,
+    "mismatches": 0
+  },
+  "independentOracle": {
+    "originalRows": 447,
+    "originalCellsCompared": 5811,
+    "previewTargetFieldsCompared": 4851,
+    "sqlFieldsComparedPerFullDatabase": 5292,
+    "expectedRawRows": 441
+  },
+  "isolatedDatabases": [
+    "IPWEB_TEACHER11_MAIN_20261008",
+    "IPWEB_TEACHER11_PARTIAL_20261008",
+    "IPWEB_TEACHER11_DIFF_20261008",
+    "IPWEB_TEACHER11_ROLLBACK_20261008"
+  ],
+  "schemaChecks": {
+    "columns": 19,
+    "indexColumns": 5,
+    "sourceMasterRows": 206,
+    "allFourMatchFormalSnapshot": true
+  },
+  "cases": {
+    "firstImport": {
+      "written": 441
+    },
+    "fullReimport": {
+      "written": 0,
+      "ignored": 441,
+      "fullStateAndSequenceUnchanged": true
+    },
+    "partial": {
+      "preservedPublishedRows": 2,
+      "written": 439,
+      "sequenceDelta": 439
+    },
+    "differentExisting": {
+      "rejected": 1,
+      "written": 0,
+      "fullStateAndSequenceUnchanged": true
+    },
+    "sqlFault": {
+      "rolledBack": 441,
+      "written": 0,
+      "fullStateAndSequenceUnchanged": true
+    },
+    "retry": {
+      "written": 441,
+      "sequenceDelta": 441
+    },
+    "syntheticSourceValue": {
+      "issueRows": [
+        2
+      ],
+      "fullOriginalCells": true
+    },
+    "syntheticCollision": {
+      "issueRows": [
+        2,
+        3
+      ],
+      "fullOriginalCells": true
+    }
+  },
+  "oracleScriptHashes": {
+    "bootstrap_isolated.py": "8f2699601edc4eb5d2344296182d3e60ab321a4905a175db012264b644cdcfe5",
+    "negative_cli.py": "67cdab9f0abcfe43c4b4aefc4af1449c648796ec70343a80292f0ca83fb1ac92",
+    "replay_cases.py": "8b620c77500a91404296435ba5910007c46e61c8f1773eb18d2090c59ef04e00",
+    "run_cli.py": "a5b98073526d0a2f414282eaf98855004450bd0abacae8ccf2f16da0d85b4426",
+    "scan_schema.py": "dc8d8e91bec104d4e5f263e01599e5f1c41752ec9942483dcf19883ae0f9c1f4",
+    "verify_formal_readonly.py": "cf7b464d13b635e011997786162dff254accf39c6e0826c421ec1282a5ec5eb3",
+    "verify_original.py": "ede647368c10bea29d85b41a25c2ac9855c24830ee8eca27186c38ee3c3eb19f"
+  },
+  "artifactHashes": {
+    "gate4-diff-after-scan.json": "b8fd00d59ac99924a0940cea3d6fbdb79ea955cbcbd106299b6e6a76e62f6b31",
+    "gate4-diff-reject.json": "cd5b365374123301b2f8c53ea3aca59c2f9366ad895f4683a1564e8b57b7497d",
+    "gate4-diff-seed.json": "1311624b5b5630b53fe8dccc04525df25246543475c064f13999a169b221767d",
+    "gate4-formal-readonly.json": "32f28a8fb60ce001c02a8dc4f2290dd8b4a458210c865d1a85972baa397330c6",
+    "gate4-main-after-reimport-scan.json": "58b5613bdea981d996913d6f511cb677d27cfbf91ee514c25fff3f074964bc56",
+    "gate4-main-before-reimport-scan.json": "58b5613bdea981d996913d6f511cb677d27cfbf91ee514c25fff3f074964bc56",
+    "gate4-main-first.json": "933c9ada78915b0d207c4f9bc847e1eed43ab679239975008861afe80bde9805",
+    "gate4-main-reimport-verified.json": "c446251b9f7faaf816689e6a5a64e2d81cfed8d0fc48017b5a9ba967af2a9d26",
+    "gate4-main-reimport.json": "fa7da98aa9c88b3677c1af09e81d5d44c1c9a1a5df0cbb7a5714007e1871fc05",
+    "gate4-main-sql-oracle.json": "0d6620475af2d20170c9a86060a94ac0b09ec4e9142c95d56172edab58c022b8",
+    "gate4-negative-collision.json": "686ca2422dcdc04c750a84dea05783140870cd5f0bb8685bf1bc0adb1e799a0f",
+    "gate4-negative-value.json": "fb8c14c9f44b9cb353563fa564f71e2fe06922b1d5c2114860089907539daafa",
+    "gate4-original-preview.json": "22382f15d8ca7c9c294e244553ea35cc765312fafb29427cacb0ba0fce4c7cc0",
+    "gate4-partial-after-scan.json": "6e84e973487a94218c2e8e2fa0fe31653e4672094c2cd1bd7ef2003f0a5a15a5",
+    "gate4-partial-import.json": "5e9d0da5757421b5b1db7a0f825d92216d0e949a59e6467600647a3fb7d92bf7",
+    "gate4-partial-seed.json": "53d5536a6e0ee59ac22dfb342679b54be2b8683017b17ea838ab5933d1fbd3ba",
+    "gate4-partial-sql-oracle.json": "3c84bb9f04a5f85be6761ac8deffd91cc0fab6a60a446939aac59fc255f40c96",
+    "gate4-rollback-after-fault-scan.json": "a64d259955d5e7c576867b7f0a9b53e5ed7afa81b73ae9401a7456f3dfe971de",
+    "gate4-rollback-after-retry-scan.json": "ed9656f899565a1abd56f751ea9f6f4c1a5cff01a6c759f534eea57d168bb70b",
+    "gate4-rollback-arm.json": "d20da843196a2667ae36ae9870c16301536a4aa2ced15d14124466be4c5e8976",
+    "gate4-rollback-disarm.json": "2d9adcdfafb7d363154343605544d82e79661ace4a35089718224c04e0db41dc",
+    "gate4-rollback-fault.json": "c42913267b6ac6693e247fe0f6115aeea8560342d20bd63fc9ec415ab9ed70f5",
+    "gate4-rollback-retry-oracle.json": "cb10be7ad1be16a650dcae32444c77154a1a6b0f9b4c85d901e7eeb0474435b6",
+    "gate4-rollback-retry.json": "f5d9b237a3a3d766691acddff3d7d6f476ebbb24234629cc141af8bcb73af3af",
+    "gate4-schema-diff.json": "0b20fdad70ba0fc0c8f59aa773ef3fad4ed746e54b557bf0865eafa0cf9a8438",
+    "gate4-schema-main.json": "a5c4f1e99c07074e70d1aad69658f50ef80cb77b7de2e8712bafff5ee022eea1",
+    "gate4-schema-partial.json": "93424eebfb2e45ad4c0a160ef45aefeee407f70fee47c2f101e22abc0bc08df1",
+    "gate4-schema-rollback.json": "c95bad6f1bf884e90300daf91fb7c1176027933221107941f85967db857eb214"
+  },
+  "limitations": [
+    "formal database SELECT only; no production import",
+    "SQL acceptance uses local isolated databases",
+    "synthetic invalid flat packages exercise rejection only and are not approved source artifacts"
+  ]
+}

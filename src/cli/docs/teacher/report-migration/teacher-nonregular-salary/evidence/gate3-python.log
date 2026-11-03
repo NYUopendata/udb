@@ -1,0 +1,8 @@
+test_mapping_without_declared_skip_preserves_existing_data_start (test_teacher_nonregular_salary_normalization.TeacherNonRegularSalaryNormalizationTests) ... ok
+test_tvedb_declared_two_leading_rows_are_skipped_without_consuming_data (test_teacher_nonregular_salary_normalization.TeacherNonRegularSalaryNormalizationTests) ... ok
+test_tvedb_skipped_rows_keep_original_values_and_reasons (test_teacher_nonregular_salary_normalization.TeacherNonRegularSalaryNormalizationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

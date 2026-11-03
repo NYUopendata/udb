@@ -1,0 +1,105 @@
+schema: ipweb.teacher.derived-report-contract.v1
+id: teacher.stat_university_regular_teacher_prepared_by_degree
+version: 0.0.1
+status: SUPERSEDED_BY_src_cli_docs_contracts_teacher_prepared_degree_contract_yaml
+report: 教1-5
+runtime_changes: none
+classification: derived_no_new_importer_no_reimport
+depends_on:
+  importer: ../../../contracts/teacher-stat-teacher-integration.contract.yaml
+  importer_version: 1.0.5
+  numeric_buckets: ../../../contracts/teacher-prepared-total.contract.yaml
+  numeric_version: 1.0.0
+proposal:
+  pure_function: tools/acceptance/report_oracles/teacher_integration.py#appointment_degree_totals
+  input: exact17_readonly_raw_rows
+  output_key: [year, literal_PadLeft4_school, appointment, degree_code]
+  output_fields: inherit_exact14_numeric_appointment_totals
+  composition: map_degree_then_group_and_delegate_appointment_totals
+  width_guard: before_index12
+  appointment_guard: inherit_known_Chinese_appointment_for_Full
+  input_mutation: forbidden
+degree_mapping:
+  博士: D
+  碩士: M
+  學士: B
+  副學士: B1
+  其他: O
+unknown_degree:
+  code: ''
+  labels_merge: true
+  SQL_name: 其他
+  distinct_from_explicit_O: true
+  raw_專科: unknown_empty_code_not_new_B1_alias
+legacy:
+  mapping: ImportExcel/OpenDataInputModel/Teacher/StatTeacherReportStatistics/Education.cs
+  actual_call: FrmStatTeacherIntegation_250_252_direct_Execute_78_EducationId_no_Validate
+  view: OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW
+  consumer: IP_Web.Domain.Teacher/ServiceLayer/StatUniversityRegularTeacherPreparedByDegreeService.cs
+  consumer_behavior: audit_N_public_Y_degree_filter_year_school_sort
+  source: STAT_TEACHER_INTEGATION_STATISTICS
+  raw_filter: Full
+  joins: original_inner_period_university_mtl_nonAir
+  period: DISTINCT_key_year_semester_final_group_no_semester
+  mtl_case: notCurrent_groupkey_else_key_NULLstate_else
+  view_columns: 27
+  numeric_columns: 14
+  metadata_columns: [YEAR, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID, BUILD_TYPE_NAME, UNIVERSITY_TYPE_NAME, UNIVERSITY_ID, UNIVERSITY_NAME, OFFICIAL_POST_ID, OFFICIAL_POST, DEGREE, DEGREE_NAME, ACTIVE, UNIVERSITY_KEY]
+  degree_name_case: M_碩士_D_博士_B_學士_B1_副學士_else_其他
+source_profiles:
+  stat:
+    profile: profile-f1b606cedc6c02b2
+    sheet: 1-5
+    sha256: 9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507
+    data_rows: 471
+    metadata: 6
+    numeric: 68
+    cells: 32028
+    label_proposal: summary_專科_compares_to_raw_副學士_profile_only
+    mapping_authority: PENDING_ROOT_REVIEW_NOT_APPROVED
+    label_rows: 35
+    affected_nonzero_buckets: 49
+    category_count: 54
+    direct_comparison_differences: 49
+    hypothesis_comparison_differences: 0
+    hypothesis_uncovered_raw_buckets: 0
+  technical:
+    profile: profile-850e206a813c78cb
+    sheet: 教1-5
+    sha256: d4742f2a57929174b2b16d2dd30b7b5cf79f3e7430016a7454eb31087bbc886c
+    data_rows: 426
+    metadata: 7
+    numeric: 14
+    cells: 5964
+    direct_comparison_differences: 0
+acceptance_proposal:
+  fixture: existing_two_114_batches_no_reset_no_reimport_no_publish
+  expected_groups: 777
+  numeric_cells: 10878
+  metadata_cells: 10101
+  total: 83298
+  comparison: exact27_multiset_unique_degree_identity_actual_catalog_ordinals
+  immutable_snapshots: [target, SYS_SEQ, SYS_RPT_MST, SYS_B_UNIVERSITY, OPENDATA_B_SBRD_UNIVERSITY_MTL]
+  SQL_relations: original6_plus_unknown_empty_degree_and_explicit_O_empty_two_groups_same_label
+  formal_reference: SNAPSHOT_BOOTSTRAP_PASS_SOURCE_REPLAY_NOT_RUN
+formal_degree_reference:
+  evidence: formal-degree-reference-2026-10-07.json
+  level_bootstrap_evidence: level-bootstrap-verification-2026-10-07.json
+  level_bootstrap_sql: verify-level-bootstrap.sql
+  formal_level_B1: {table: SSYS_COMBOBOX_LIST, data_type: LEVEL, name: 副學士, active: "Y"}
+  formal_level_專科_alias: absent
+  formal_114_B1: {label: 副學士, schools: 35, view_groups: 37, teachers: 54}
+  source_summary_114: {label: 專科, candidate_teachers: 54}
+  school_total_comparison: {schools: 35, mismatches: 0, mapping_decision: NOT_DECIDED}
+  acceptance_database: IPWEB_TEACHER_REAL_LEVEL_20261007
+  target_rows_after_bootstrap: 0
+  business_equivalence: NOT_DECIDED
+gates:
+  mapping: PENDING
+  contract_QA: ROOT_APPROVED_PURE_LEGACY_RULES_PROFILE_MAPPING_SEPARATE
+  red: ROOT_VALID_RED_17_PASS
+  locked_test_sha256: 7c034b8ac18b602abad6feb38dd002db6bb0d1405df05a177ee7e7952260312f
+  stub_sha256: fe15302a795ed31d63c218562e9bcd8bfa46fc8f8150e57fcc170f380446d388
+  fill: GREEN_17_FULL_PYTHON278_ROOT_PURE_REVIEW_PASS
+  SQL: RAW_TECH27_COLUMNS_8RELATIONS_PASS_STAT_PROFILE_PENDING
+  commit: NOT_RUN

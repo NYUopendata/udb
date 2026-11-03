@@ -1,0 +1,343 @@
+{
+  "schema": "teacher13.gate4.replay.v1",
+  "cases": [
+    {
+      "case": "full",
+      "before": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 0,
+        "digestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueNaturalKeys": 0,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "main-first",
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "633815f6fea030b8ea8ce05775368343f48ad6b100af7108ed743bb3922c817e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 792,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/main-first.stdout.json"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 792,
+        "businessCellsCompared": 6336,
+        "mismatches": 0,
+        "activeY": 0,
+        "activeN": 792
+      }
+    },
+    {
+      "case": "repeat",
+      "before": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "main-repeat",
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "exit": 0,
+        "stdoutSha256": "620f3a4558f649162b8296b85c6cf7c4500736f0a4a51303ef75e877a6267ff6",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 0,
+          "ignored": 792,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/main-repeat.stdout.json"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 792,
+        "businessCellsCompared": 6336,
+        "mismatches": 0,
+        "activeY": 0,
+        "activeN": 792
+      }
+    },
+    {
+      "case": "partial",
+      "before": {
+        "database": "IPWEB_TEACHER13_PARTIAL_20261012",
+        "count": 2,
+        "digestSha256": "2911d7e6dc37f09313717af1ebd400a00583c9b2f31ac803552ff5aaa050f06d",
+        "activeY": 2,
+        "activeN": 0,
+        "uniqueNaturalKeys": 2,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "partial",
+        "database": "IPWEB_TEACHER13_PARTIAL_20261012",
+        "exit": 0,
+        "stdoutSha256": "1d34a1c110d7a37a4f6a749877aa263530ff6491b7d9b0dd0c75200d221ce4c7",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 790,
+          "ignored": 2,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/partial.stdout.json"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_PARTIAL_20261012",
+        "count": 792,
+        "digestSha256": "11f37352dabaa6c0d9f96e29fff52e8d8467984f39a34b5843836fcd311dc587",
+        "activeY": 2,
+        "activeN": 790,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704673,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 792,
+        "businessCellsCompared": 6336,
+        "mismatches": 0,
+        "activeY": 2,
+        "activeN": 790
+      }
+    },
+    {
+      "case": "different_existing",
+      "before": {
+        "database": "IPWEB_TEACHER13_DIFF_20261012",
+        "count": 1,
+        "digestSha256": "a56b6ab7276a399b61f3f61a44e0e9e7653539a3e7683942ba01009dd239cbe4",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueNaturalKeys": 1,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "diff",
+        "database": "IPWEB_TEACHER13_DIFF_20261012",
+        "exit": 2,
+        "stdoutSha256": "184276ea516873444f7e26c2d1b3062972444207d6db64c2284f52b378177677",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "rejected",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 0,
+          "ignored": 0,
+          "rejected": 792,
+          "rolledBack": 0
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/diff.stdout.json"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_DIFF_20261012",
+        "count": 1,
+        "digestSha256": "a56b6ab7276a399b61f3f61a44e0e9e7653539a3e7683942ba01009dd239cbe4",
+        "activeY": 1,
+        "activeN": 0,
+        "uniqueNaturalKeys": 1,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      }
+    },
+    {
+      "case": "duplicate_existing",
+      "before": {
+        "database": "IPWEB_TEACHER13_DUP_20261012",
+        "count": 2,
+        "digestSha256": "2d78ea2f96890685d536dc060cec52a4a77bd20c4c1cdc452837fbe202f3c8e2",
+        "activeY": 2,
+        "activeN": 0,
+        "uniqueNaturalKeys": 1,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      },
+      "run": {
+        "label": "duplicate-existing",
+        "database": "IPWEB_TEACHER13_DUP_20261012",
+        "exit": 2,
+        "stdoutSha256": "d8fbe3c252f96f69365e550de61e1330a800d7de12fd91723c7d4ed1ebddaef6",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "rejected",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 0,
+          "ignored": 0,
+          "rejected": 792,
+          "rolledBack": 0
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/duplicate-existing.stdout.json"
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_DUP_20261012",
+        "count": 2,
+        "digestSha256": "2d78ea2f96890685d536dc060cec52a4a77bd20c4c1cdc452837fbe202f3c8e2",
+        "activeY": 2,
+        "activeN": 0,
+        "uniqueNaturalKeys": 1,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      }
+    },
+    {
+      "case": "fault_rollback_retry",
+      "before": {
+        "database": "IPWEB_TEACHER13_FAULT_20261012",
+        "count": 0,
+        "digestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueNaturalKeys": 0,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      },
+      "fault": {
+        "label": "fault",
+        "database": "IPWEB_TEACHER13_FAULT_20261012",
+        "exit": 2,
+        "stdoutSha256": "6681f7404beae0cbf9357f3bd116da4f8aeb4e0b828f770e54a86639ab1bfaab",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "rolled_back",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 0,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 792
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/fault.stdout.json"
+      },
+      "afterFault": {
+        "database": "IPWEB_TEACHER13_FAULT_20261012",
+        "count": 0,
+        "digestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "activeY": 0,
+        "activeN": 0,
+        "uniqueNaturalKeys": 0,
+        "sequenceNowValue": 321703883,
+        "formalWrites": 0
+      },
+      "retry": {
+        "label": "fault-retry",
+        "database": "IPWEB_TEACHER13_FAULT_20261012",
+        "exit": 0,
+        "stdoutSha256": "633815f6fea030b8ea8ce05775368343f48ad6b100af7108ed743bb3922c817e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transactionStatus": "committed",
+        "totals": {
+          "original": 198,
+          "expanded": 792,
+          "written": 792,
+          "ignored": 0,
+          "rejected": 0,
+          "rolledBack": 0
+        },
+        "errorCode": null,
+        "issues": 0,
+        "localStdout": "/tmp/udb-teacher13-gate4/fault-retry.stdout.json"
+      },
+      "afterRetry": {
+        "database": "IPWEB_TEACHER13_FAULT_20261012",
+        "count": 792,
+        "digestSha256": "a4d671147d3b8364b58f88e261a2294e98fcf65fa9a5b584df2a9747c1668cd6",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "oracle": {
+        "rowsCompared": 792,
+        "businessCellsCompared": 6336,
+        "mismatches": 0,
+        "activeY": 0,
+        "activeN": 792
+      }
+    }
+  ],
+  "formalWrites": 0,
+  "previewOracle": {
+    "originalRowsCompared": 198,
+    "originalCellsCompared": 2178,
+    "targetsCompared": 792,
+    "targetCellsCompared": 9504,
+    "mismatches": 0,
+    "expectedDigestSha256": "f05fe78f51deeafccb95fc13145a19ccbf5278e7dec6015c4e1b633dd6e80f5f"
+  },
+  "preview": {
+    "label": "preview",
+    "database": "IPWEB_TEACHER13_MAIN_20261012",
+    "exit": 0,
+    "stdoutSha256": "70067e10078f1e5dcbda7bb9f6a94d09d91458b35b9519aae137a8e2f171bc02",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transactionStatus": "preview",
+    "totals": {
+      "original": 198,
+      "expanded": 792,
+      "written": 0,
+      "ignored": 0,
+      "rejected": 0,
+      "rolledBack": 0
+    },
+    "errorCode": null,
+    "issues": 0,
+    "localStdout": "/tmp/udb-teacher13-gate4/preview.stdout.json"
+  },
+  "result": "PASS"
+}

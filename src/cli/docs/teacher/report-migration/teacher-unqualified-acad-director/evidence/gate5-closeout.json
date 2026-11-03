@@ -1,0 +1,19 @@
+{
+  "schema": "ipweb.teacher12.gate5-closeout.v1",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "scope": "教12 114 學年度技職司與高教司後續平面檔 raw",
+  "gate1": "LOCKED",
+  "gate2": "21 valid assertion RED v3; original evidence retained",
+  "gate3": "CLI implementation and Observed Graph reviewed",
+  "gate4": "isolated SQL accepted; formal SELECT only; gate4-evidence.json",
+  "gate5_checks": {
+    "solution_build": {"exit": 0, "errors": 0, "warnings": 13, "log": "gate5-solution-build.log"},
+    "full_unit": {"exit": 0, "passed": 1525, "failed": 0, "skipped": 0, "trx": "teacher12-gate5-full-unit.trx"},
+    "architecture": {"exit": 0, "passed": 37, "failed": 0, "skipped": 0, "trx": "teacher12-gate5-full-architecture.trx"},
+    "inventory_json_syntax": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "not_in_scope": ["112/113 學年度", "衍生 view", "正式資料寫入", "部署與發布"],
+  "preserved_unrelated_work": "teacher-nonregular-count/evidence 的 13 個教11未追蹤 TRX"
+}

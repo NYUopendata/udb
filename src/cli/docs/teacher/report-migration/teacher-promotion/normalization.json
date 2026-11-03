@@ -1,0 +1,43 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-promotion-113-tvedb-third",
+      "fileNamePattern": "^113技專教7\\.專任教師升等通過人數及其通過比率\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教7專任教師升等 raw 技專",
+        "legacyForm": "FrmSirdRegularTeacherPromotionStatistics",
+        "table": "SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-promotion-113-tvedb",
+        "reportName": "teacher-promotion-raw"
+      },
+      "sourceHeaders": [["學年度", "學校代碼", "學校名稱", "是否為教育部全部授權自審學校", "升等方式", "申請升等人數", "升等教授人數", "升等副教授人數", "升等助理教授人數"]],
+      "headers": ["學年度", "學校代碼", "學校名稱", "是否為教育部全部授權自審學校", "升等方式", "申請升等人數", "升等教授人數", "升等副教授人數", "升等助理教授人數"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "dataRowPolicy": {"allowedTransforms": [], "range": "row_after_header_through_first_physical_blank"}
+    },
+    {
+      "id": "teacher-promotion-113-hedb-third",
+      "fileNamePattern": "^113-高教教7\\.專任教師升等通過人數及其通過比率\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教7專任教師升等 raw 高教",
+        "legacyForm": "FrmSirdRegularTeacherPromotionStatistics",
+        "table": "SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-promotion-113-hedb",
+        "reportName": "teacher-promotion-raw"
+      },
+      "sourceHeaders": [["學年度", "學校代碼", "學校名稱", "是否為教育部全部授權自審學校", "升等方式", "申請升等人數", "升等教授人數", "升等副教授人數", "升等助理教授人數"]],
+      "headers": ["學年度", "學校代碼", "學校名稱", "是否為教育部全部授權自審學校", "升等方式", "申請升等人數", "升等教授人數", "升等副教授人數", "升等助理教授人數"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "dataRowPolicy": {"allowedTransforms": [], "range": "row_after_header_through_first_physical_blank"}
+    }
+  ]
+}

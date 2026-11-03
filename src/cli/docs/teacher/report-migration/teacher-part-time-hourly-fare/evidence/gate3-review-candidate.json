@@ -1,0 +1,43 @@
+{
+  "schema": "teacher13.gate3-review-candidate.v1",
+  "status": "awaiting-main-agent-review",
+  "target": "teacher-part-time-hourly-fare",
+  "scope": "114 TVEDB+HEDB",
+  "sourceSnapshot": "gate3-source-snapshot.json",
+  "observedGraph": "../observed-graph.md",
+  "tests": {
+    "targeted": {
+      "passed": 24,
+      "failed": 0,
+      "exit": 0,
+      "log": "gate3-final-unit.log"
+    },
+    "allUnit": {
+      "passed": 1549,
+      "failed": 0,
+      "exit": 0,
+      "log": "gate3-allunit.log"
+    },
+    "architecture": {
+      "passed": 37,
+      "failed": 0,
+      "exit": 0,
+      "log": "gate3-architecture.log"
+    }
+  },
+  "preview": {
+    "exit": 0,
+    "original": 198,
+    "expanded": 792,
+    "written": 0,
+    "sha256": "70067e10078f1e5dcbda7bb9f6a94d09d91458b35b9519aae137a8e2f171bc02",
+    "summary": "gate3-final-preview-summary.json"
+  },
+  "schoolNames": {
+    "currentMatches": 96,
+    "different": 4,
+    "comparison": "gate3-school-name-compare.json"
+  },
+  "database": "HEIP_114_PRODUCTION SELECT-only; no write",
+  "unverified": "Gate4 isolated SQL insertion, rollback/retry, independent original-to-JSON/SQL reconciliation"
+}

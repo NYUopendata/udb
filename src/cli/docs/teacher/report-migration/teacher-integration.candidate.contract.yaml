@@ -1,0 +1,60 @@
+schema: ipweb.teacher.migration-candidate.v1
+version: 0.0.1
+status: superseded_historical_draft_not_runtime_authority
+superseded_by: ../../contracts/teacher-stat-teacher-integration.contract.yaml
+narrative: first-slice-review.md
+scope:
+  first_report: 教1-2
+  candidate_importer: StatTeacherIntegation
+  source_of_truth_candidate: 統計處專兼任教師整合數據
+  shared_target: STAT_TEACHER_INTEGATION_STATISTICS
+  dependency_reports: [教1-2, 教1-3, 教1-4, 教1-5]
+  source_profile_binding_status: pending_review
+  writes: new_dotnet_import_only
+  excludes: [publication, production_database, standalone_derived_report_importer]
+architecture:
+  pipeline: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  source_dto: readonly_flat_source_row
+  business_grain: one_source_detail_row
+  persistence_grain: one_integration_detail_row
+  queries: readonly_QueryService_Dapper
+  providers: [json, mssql]
+legacy_baseline:
+  source_worksheet: first
+  blank_row: stop_at_first_all_blank_row
+  source_text: formatted_then_trimmed
+  semester: '1'
+  university_query: Find_padded_id_current_false_first
+  period_query: first_matching_year_and_semester_ordered_by_period_key
+  count: signed_Int32_TryParse_fallback_zero
+  unknown_age: 0
+  unknown_education_rank_teacher_type: empty_string
+  unknown_employment: passthrough
+  unknown_appointment: None
+  validate_method_reachable: false
+  active: N
+  have_data: Y
+  serial: 1
+  audit_user: Robot
+  business_sequence: SEQ_RPT
+  bulk_mapping: ordinal
+  bulk_keep_identity: false
+identity:
+  production_metadata: NOT_VERIFIED
+  no_sys_seq_to_identity_inference: true
+  offline_overlay_requires_explicit_assumption: true
+decisions_pending:
+  - whether_to_include_legacy_post_import_rank_updates
+  - approved_reference_fixture_provenance
+  - full_source_to_report_comparison_and_version_selection
+gates:
+  reverse: partial
+  baseline: not_run
+  contract_review: not_passed
+  qa_review: not_passed
+  red: not_run
+  fill: not_started
+  roslyn: not_run
+  green: not_run
+  source_acceptance: not_run
+  sql_acceptance: not_run

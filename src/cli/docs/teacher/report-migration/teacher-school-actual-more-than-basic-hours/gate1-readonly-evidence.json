@@ -1,0 +1,117 @@
+{
+  "source_sha256": "8b8810aa911c11f78ecdca9b58b95b929ab9bfc8accb61da173746ff83aa25a5",
+  "source_read_only": true,
+  "raw_rows": 8849,
+  "school_rows": 520,
+  "school_by_period": [
+    {
+      "year": 111,
+      "semester": 2,
+      "rows": 261
+    },
+    {
+      "year": 112,
+      "semester": 1,
+      "rows": 259
+    }
+  ],
+  "school_source_groups": 520,
+  "school_source_value_differences": 0,
+  "school_source_totals": [
+    2444,
+    18505,
+    4624,
+    0
+  ],
+  "school_source_reason_blank_cells": [
+    282,
+    11,
+    237,
+    520
+  ],
+  "school_source_reason_explicit_zero_cells": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "mode": "SELECT only; rollback and close; no formal writes",
+  "catalog": "HEIP_114_PRODUCTION",
+  "view_definition_sha256": "da6461c433863f601d459f391eb0df9ded705f915b6cf855a5efc82d54d06bd5",
+  "formal_view_rows": 1104,
+  "formal_active_counts": {
+    "Y": 1104
+  },
+  "source_keys_missing_from_view": 0,
+  "view_keys_not_in_source": 584,
+  "shared_key_value_differences": 0,
+  "shared_key_school_name_differences": 19,
+  "school_name_difference_examples": [
+    {
+      "school_code": "1002",
+      "source_name": "輔仁大學",
+      "view_name": "輔仁大學學校財團法人輔仁大學"
+    },
+    {
+      "school_code": "1013",
+      "source_name": "華梵大學",
+      "view_name": "華梵學校財團法人華梵大學"
+    },
+    {
+      "school_code": "1125",
+      "source_name": "中信金融管理學院",
+      "view_name": "中信學校財團法人中信金融管理學院"
+    }
+  ],
+  "source_school_codes": 74,
+  "current_active_reference_counts": {
+    "1": 74
+  },
+  "source_codes_with_old_reference": [
+    "0007"
+  ],
+  "mtl_reference_counts": {
+    "1": 74
+  },
+  "non_current_mtl_school_codes": [
+    "1058",
+    "1067",
+    "1195",
+    "1R04"
+  ],
+  "historical_key_examples": {
+    "0007": {
+      "source_code": "0007",
+      "raw_ref_keys": [
+        "0000000A4983",
+        "00001820B2E6"
+      ],
+      "view_output_key": "000012CE61A3"
+    },
+    "1195": {
+      "source_code": "1195",
+      "raw_ref_keys": [
+        "0000000BA6D2"
+      ],
+      "view_output_key": "00002090C5F7"
+    }
+  },
+  "formal_raw_summary": [
+    {
+      "yr": 111,
+      "semester": 2,
+      "data_source": "MOE",
+      "active": "Y",
+      "rows_count": 29180,
+      "total": 22121
+    },
+    {
+      "yr": 112,
+      "semester": 1,
+      "data_source": "MOE",
+      "active": "Y",
+      "rows_count": 29932,
+      "total": 23193
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "teacher10.gate4.partial.v1",
+  "database": "IPWEB_TEACHER10_PARTIAL_20261008",
+  "runs": [
+    {
+      "source": "tvedb",
+      "exitCode": 0,
+      "transactionStatus": "committed",
+      "totals": {
+        "originalRows": 119,
+        "written": 475,
+        "ready": 0,
+        "ignored": 1,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 1
+      },
+      "issueCount": 1,
+      "rankStatuses": {
+        "ignored": 1,
+        "written": 3
+      },
+      "detailSha256": "4e1facee6db4125fb4c58f14149a0f3ec1a73a9deb545c7b15a5c955beb056c6",
+      "stderrPresent": false
+    },
+    {
+      "source": "hedb",
+      "exitCode": 0,
+      "transactionStatus": "committed",
+      "totals": {
+        "originalRows": 148,
+        "written": 591,
+        "ready": 0,
+        "ignored": 1,
+        "rejected": 0,
+        "rolledBack": 0,
+        "valueDifferences": 1
+      },
+      "issueCount": 1,
+      "rankStatuses": {
+        "written": 3,
+        "ignored": 1
+      },
+      "detailSha256": "11600e1282a542d4735816a6b0c1614d761be5b021e9e191d1f8cd2a6e18e929",
+      "stderrPresent": false
+    }
+  ],
+  "formalWrites": 0
+}

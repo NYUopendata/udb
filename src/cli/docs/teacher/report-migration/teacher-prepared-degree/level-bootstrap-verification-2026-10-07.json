@@ -1,0 +1,72 @@
+{
+  "schema": "ipweb.teacher.level-bootstrap-verification.v1",
+  "verifiedAt": "2026-10-07T02:38:21.316449+00:00",
+  "sourceDatabase": "HEIP_114_PRODUCTION",
+  "formalAccess": "SELECT_only",
+  "container": "udb-acceptance-teacher-level-complete-20261007",
+  "database": "IPWEB_TEACHER_REAL_LEVEL_20261007",
+  "port": 14351,
+  "bootstrapSqlSha256": "d310286082973aa411ba2b250e3a872db16bc8d8ad71ba21f7bef1ae3048d326",
+  "snapshotManifestSha256": "41d4c444cc5816c52393f5e1940612a21c10450c0edb246d0baa66349543ebf9",
+  "levelVerificationSqlSha256": "542f27407379d4645e36dc71d2ae5a308ff9772dca64b962b95b59efa617397a",
+  "formalLevelRows": [
+    {
+      "code": "B1",
+      "name": "副學士",
+      "active": "Y"
+    },
+    {
+      "code": "B",
+      "name": "學士",
+      "active": "Y"
+    },
+    {
+      "code": "C",
+      "name": "大學二年制(或二技)",
+      "active": "N"
+    },
+    {
+      "code": "M",
+      "name": "碩士",
+      "active": "Y"
+    },
+    {
+      "code": "D",
+      "name": "博士",
+      "active": "Y"
+    },
+    {
+      "code": "BD",
+      "name": "學士及碩士",
+      "active": "Y"
+    },
+    {
+      "code": "5",
+      "name": "五專",
+      "active": "N"
+    },
+    {
+      "code": "2",
+      "name": "二專",
+      "active": "N"
+    },
+    {
+      "code": "X",
+      "name": "學士後第二專長學士班",
+      "active": "N"
+    }
+  ],
+  "levelRowsMatchFormal": true,
+  "allNineTablesColumnKeyIndexAndReferenceRowParity": true,
+  "threeFormalViewsPresent": true,
+  "degreeViewNonblankLinesMatchFormal": true,
+  "teacherTargetRows": 0,
+  "degreeViewRows": 0,
+  "positiveGuard": "PASS",
+  "wrongB1LabelGuard": "REJECTED",
+  "rollbackRestoredB1": true,
+  "viewUsesLevelReference": false,
+  "degreeViewB1LabelSource": "CASE_on_EDUCATION",
+  "statSpecialtyAlias": "NOT_APPROVED_NOT_SEEDED",
+  "sourceReplay": "NOT_RUN"
+}

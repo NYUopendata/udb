@@ -1,0 +1,46 @@
+schema: ipweb.teacher.acceptance-bootstrap-proposal.v1
+artifact_scope: this_locked_source_fixture_only_not_generic_IntegrationTests
+status: root_approved_created_schema_and_Dapper_gate_pass
+database: IPWEB_TEACHER_ACCEPTANCE_20261003
+container: udb-acceptance-teacher-20261003
+port: 14347
+formal_reference: NOT_RUN
+source: normalization.json_bound_original_workbook
+shared_schema: ../../../contracts/shared-acceptance-db-bootstrap.contract.yaml
+source_seed:
+  scope: all_147_unique_school_ids_from_17_column_detail
+  school_key: UT_prefix_plus_original_padded_code
+  provenance: simulated_identity_from_source_not_formal_database
+  duplicates: reject_conflicting_metadata_not_last_wins
+  university_kind: {公立: Public, 私立: Private}
+  university_type: {一般大學: Reg, 技專校院: Tech, 宗教研修: Rel}
+  period: {year: 114, semester: 1, key: P11400000001}
+  current: simulated_Current_active_Y_is_old_N_all_reference_rows
+dependencies:
+  - {table: SYS_B_UNIVERSITY, role: school_lookup_and_report_view, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md}
+  - {table: OPENDATA_B_SBRD_UNIVERSITY_MTL, role: school_lookup_and_report_view, shape: isolated_projection_table, ddl: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md}
+  - {table: SYS_B_PERIOD, role: readonly_period_query_INT_columns, ddl: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md}
+  - {table: SYS_RPT_MST, role: report_view_join, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md}
+  - {table: SYS_SEQ, role: business_sequence_transaction, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md}
+  - {table: SSYS_COMBOBOX_LIST, role: shared_baseline_only_no_teacher_callsite, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md}
+  - {table: SYS_SYSTEM_DET, role: shared_baseline_only_no_teacher_callsite, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md}
+  - {table: STAT_TEACHER_INTEGATION_STATISTICS, role: only_import_target_empty, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_TEACHER_INTEGATION_STATISTICS.md}
+  - {table: STAT_TEACHER_STATISTICS, role: before110_view_compile_dependency_empty_no_import, ddl: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_TEACHER_STATISTICS.md}
+view:
+  name: OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
+  ddl: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW.md
+  policy: exact_existing_definition_including_both_union_branches_no_predicate_changes
+overlays:
+  target_RPT_SEQ: IDENTITY_7001_7_explicit_offline_assumption
+  reference_collation: Chinese_Taiwan_Stroke_CI_AS_CP950_assumption
+  business_sequence_start: shared_NOW_VALUE_0_independent_from_identity
+runner_safety:
+  - root_SQL_review_before_core_operations_execution
+  - loopback_dedicated_new_container_no_existing_volume
+  - explicitly_override_Opendata_Ulist_environment_connections
+  - verify_DB_NAME_server_port_before_JSON_lookup_or_MSSQL_run
+  - no_formal_connection_no_publish_no_target_reset
+post_bootstrap_materialization_test:
+  test: StatTeacherIntegrationPeriodSqlTests
+  policy: reusable_loopback_fixture_native_INT_rows_to_string_record_no_task_date_count_port_seed_constants
+  execution: PASS_1_actual_SQL_test_after_root_container_approval

@@ -1,0 +1,277 @@
+{
+  "mode": "formal SELECT only",
+  "source": {
+    "flat": {
+      "sha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c",
+      "sheet": "工作表1",
+      "size": [
+        148,
+        11
+      ],
+      "row_range": [
+        2,
+        148
+      ],
+      "effective_rows": 147,
+      "unique_codes": 147
+    },
+    "announcement": {
+      "sha256": "202417b6e6dde8fedc0d45e6697d5d8685e8d11a413c7d77ab00e91fc8914eef",
+      "sheet": "114-教15",
+      "size": [
+        175,
+        17
+      ],
+      "row_range": [
+        5,
+        151
+      ],
+      "effective_rows": 147,
+      "unique_codes": 147
+    },
+    "flat_only": [],
+    "announcement_only": [],
+    "compared_detail_cells": 882,
+    "detail_mismatches": [],
+    "flat_blank_detail_cells": 0,
+    "flat_noninteger_detail_cells": 0,
+    "flat_negative_detail_cells": 0,
+    "flat_detail_min": 0,
+    "flat_detail_max": 1041,
+    "flat_count_totals": {
+      "fired:Y": 7727,
+      "fired:N": 1753,
+      "rehired:Y": 21723,
+      "rehired:N": 9110,
+      "new:Y": 7030,
+      "new:N": 1997
+    },
+    "announcement_subtotal_mismatches": [],
+    "announcement_subtotal_min": 0,
+    "announcement_subtotal_max": 1514
+  },
+  "formal": {
+    "database": "HEIP_114_PRODUCTION",
+    "table": "dbo.sird_part_time_teacher_recruitment",
+    "columns": [
+      {
+        "name": "rpt_seq",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": true
+      },
+      {
+        "name": "serial_number",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "year",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "data_source",
+        "type_name": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "university_key",
+        "type_name": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "situation",
+        "type_name": "varchar",
+        "max_length": 20,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "major_job",
+        "type_name": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "count",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "active",
+        "type_name": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "trx_date",
+        "type_name": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "trx_user",
+        "type_name": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "is_identity": false
+      },
+      {
+        "name": "trx_user_serial_key",
+        "type_name": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "is_identity": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "pk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": true,
+        "column_name": "rpt_seq",
+        "key_ordinal": 1
+      },
+      {
+        "name": "uk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "serial_number",
+        "key_ordinal": 1
+      },
+      {
+        "name": "uk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "year",
+        "key_ordinal": 2
+      },
+      {
+        "name": "uk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "data_source",
+        "key_ordinal": 3
+      },
+      {
+        "name": "uk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "university_key",
+        "key_ordinal": 4
+      },
+      {
+        "name": "uk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "situation",
+        "key_ordinal": 5
+      },
+      {
+        "name": "uk_sird_part_time_teacher_recruitment",
+        "is_unique": true,
+        "is_primary_key": false,
+        "column_name": "major_job",
+        "key_ordinal": 6
+      }
+    ],
+    "defaults": 0,
+    "foreign_keys": 0,
+    "rows": 882,
+    "business_keys": 882,
+    "missing": 0,
+    "extra": 0,
+    "value_mismatches": 0,
+    "source_values": {
+      "MOE": 882
+    },
+    "active_values": {
+      "Y": 882
+    },
+    "serial_values": {
+      "1": 882
+    },
+    "noncurrent_university_rows": 6,
+    "unmapped_university_rows": 0,
+    "source_codes_with_unique_current_reference": 147,
+    "source_current_reference_anomalies": {},
+    "school_0007_source_name": "國立陽明交通大學",
+    "school_0007_references": [
+      {
+        "UNIVERSITY_ID": "0007",
+        "UNIVERSITY_NAME": "國立陽明交通大學",
+        "UNIVERSITY_KEY": "00001820B2E6",
+        "UNIVERSITY_SERIAL_KEY": 1,
+        "ACTIVE": "Y",
+        "IS_OLD": "N"
+      },
+      {
+        "UNIVERSITY_ID": "0007",
+        "UNIVERSITY_NAME": "國立陽明交通大學",
+        "UNIVERSITY_KEY": "0000000A4983",
+        "UNIVERSITY_SERIAL_KEY": 1,
+        "ACTIVE": "Y",
+        "IS_OLD": "Y"
+      }
+    ],
+    "school_0007_existing_rows": [
+      {
+        "university_key": "0000000A4983",
+        "situation": "fired",
+        "major_job": "N",
+        "count": 16,
+        "active": "Y"
+      },
+      {
+        "university_key": "0000000A4983",
+        "situation": "fired",
+        "major_job": "Y",
+        "count": 310,
+        "active": "Y"
+      },
+      {
+        "university_key": "0000000A4983",
+        "situation": "new",
+        "major_job": "N",
+        "count": 17,
+        "active": "Y"
+      },
+      {
+        "university_key": "0000000A4983",
+        "situation": "new",
+        "major_job": "Y",
+        "count": 360,
+        "active": "Y"
+      },
+      {
+        "university_key": "0000000A4983",
+        "situation": "rehired",
+        "major_job": "N",
+        "count": 89,
+        "active": "Y"
+      },
+      {
+        "university_key": "0000000A4983",
+        "situation": "rehired",
+        "major_job": "Y",
+        "count": 582,
+        "active": "Y"
+      }
+    ]
+  }
+}

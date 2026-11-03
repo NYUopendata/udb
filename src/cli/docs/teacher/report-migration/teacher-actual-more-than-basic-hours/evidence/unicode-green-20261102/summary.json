@@ -1,0 +1,132 @@
+{
+  "phase": "green",
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherActualMoreThanBasicHoursWriteStages.cs": "253ea46257878b0ca6ac5d3639d348e5b4d1aa1f8193b090695a3cedbc5a0426",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs": "075376920f6213fb2b76d4d09df5e4b3e3d006235010b7baef346f9ef9f47842"
+  },
+  "sourceUnchanged": true,
+  "buildExit": 0,
+  "discoveryExit": 0,
+  "testExit": 0,
+  "counters": {
+    "total": "20",
+    "executed": "20",
+    "passed": "20",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "tests": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"varchar\", length: 150, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 150, accepted: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"varchar\", length: 150, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 300, collation: \"Latin1_General_100_BIN2\", alreadyExists: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 151, accepted: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 200, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 300, collation: \"Latin1_General_100_BIN2\", alreadyExists: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: \"資料系\", expectedWritten: 0)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 200, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"varchar\", length: 150, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: null, length: 0, collation: null, expected: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: \"資料系\", expectedWritten: 4)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 302, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 300, collation: \"Latin1_General_100_BIN2\", expected: False)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: \"nvarchar\", length: 300, collation: \"Chinese_Taiwan_Stroke_CI_AS\", expected: True)",
+      "outcome": "Passed",
+      "message": null
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: \"nvarchar\", length: 200, collation: \"Chinese_Taiwan_Stroke_CI_AS\", alreadyExists: False)",
+      "outcome": "Passed",
+      "message": null
+    }
+  ],
+  "trxSha256": "67859b386d039a5a4da19bddc1ffac8d48e4d8fe88c0cac34d76fafc108d2952"
+}

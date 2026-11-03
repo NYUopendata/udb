@@ -1,0 +1,12 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "-c",
+  "Release",
+  "--no-build",
+  "--nologo",
+  "--list-tests",
+  "--filter",
+  "FullyQualifiedName~TeacherWorkingAfterRetirement"
+]

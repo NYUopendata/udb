@@ -1,0 +1,29 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-employment-counselor-113-tvedb-third",
+      "fileNamePattern": "^113技專專、兼任輔導人員數\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {"titleZh": "教8專兼任輔導人員 raw 技專", "legacyForm": "FrmSirdEmployMentCounselor", "table": "SIRD_EMPLOYMENT_COUNSELOR"},
+      "output": {"fileNamePrefix": "teacher-employment-counselor-113-tvedb", "reportName": "teacher-employment-counselor-raw"},
+      "sourceHeaders": [["學年度", "學期", "學校代碼", "學校名稱", "專兼任", "是否具有專業證照", "輔導人員數", "就業輔導人員數"]],
+      "headers": ["學年度", "學期", "學校代碼", "學校名稱", "專兼任", "是否具有專業證照", "輔導人員數", "就業輔導人員數"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "dataRowPolicy": {"allowedTransforms": [], "range": "row_after_header_through_first_physical_blank"}
+    },
+    {
+      "id": "teacher-employment-counselor-113-hedb-third",
+      "fileNamePattern": "^113-高教專、兼任輔導人員數\\.xlsx$",
+      "sheetName": "工作表2",
+      "target": {"titleZh": "教8專兼任輔導人員 raw 高教", "legacyForm": "FrmSirdEmployMentCounselor", "table": "SIRD_EMPLOYMENT_COUNSELOR"},
+      "output": {"fileNamePrefix": "teacher-employment-counselor-113-hedb", "reportName": "teacher-employment-counselor-raw"},
+      "sourceHeaders": [["學年度", "學期", "學校代碼", "學校名稱", "專兼任", "是否具有專業證照", "輔導人員數", "就業輔導人員數"]],
+      "headers": ["學年度", "學期", "學校代碼", "學校名稱", "專兼任", "是否具有專業證照", "輔導人員數", "就業輔導人員數"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "dataRowPolicy": {"allowedTransforms": [], "range": "row_after_header_through_first_physical_blank"}
+    }
+  ]
+}

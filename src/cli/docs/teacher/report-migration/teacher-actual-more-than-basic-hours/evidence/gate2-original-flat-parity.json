@@ -1,0 +1,79 @@
+{
+  "mode": "independent original Excel to normalized flat Excel; openpyxl read-only",
+  "sources": {
+    "TVEDB": {
+      "source_sha256": "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd4fb90d9e23b1ec",
+      "flat_sha256": "acb256d07d850ebd8726ea6dc91e2713fc77157fb0971bb60eddc1bc1abf5c79",
+      "manifest_sha256": "c0b62b3af9f9b7a861ae3f68dc61cef1497110a0a7466c3954290e1e6e809ef2",
+      "validation_report_sha256": "7f1eb9538f4c764d3072336ba11815488db7a1afc9284bd6876145463efe42de",
+      "source_start_row": 8,
+      "source_end_row": 5463,
+      "original_rows_compared": 5456,
+      "columns_compared": 13,
+      "cells_compared": 70928,
+      "different_cells_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "manifest_data_checksum": "34dd2bbf4b7262d847ccc5ae7c22b9b2696c7d9d3a7851d24164aad67662267c",
+      "manifest_source_data_checksum": "34dd2bbf4b7262d847ccc5ae7c22b9b2696c7d9d3a7851d24164aad67662267c",
+      "manifest_config_sha256": "ef631e9a635e1286e133bff7c6cf1e46e3c5b5ea02ad8ad09a0ff0f981c30055",
+      "manifest_applied_transforms": [
+        "skipLeadingSourceRows"
+      ],
+      "manifest_row_mapping": {
+        "kind": "contiguous",
+        "outputStartRow": 2,
+        "sourceStartRow": 8,
+        "count": 5456
+      },
+      "validation_report_success": true
+    },
+    "MOE": {
+      "source_sha256": "5517c7a6696078f843f024e55e5b5916a2f24bc3b358ac73b2d509094d5b81e5",
+      "flat_sha256": "d20b1f4d95e0d7f02ee47f4a561ba322dd70fdfc866e1352f45fe7b41dac4b53",
+      "manifest_sha256": "b99f2f4a05b15f7457d22af563cde985f64c0a116ef62e0b8562fdd07dcd9725",
+      "validation_report_sha256": "9c0ca2c3ed4b9b3e991b6a4dd74fab7d3ae797199dc21d6206899b60834564d9",
+      "source_start_row": 2,
+      "source_end_row": 20498,
+      "original_rows_compared": 20497,
+      "columns_compared": 11,
+      "cells_compared": 225467,
+      "different_cells_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "manifest_data_checksum": "debd782b6106ac31fe103a4eabd1d86ebdd4e0eb3d77c5775481754d5eed5ab2",
+      "manifest_source_data_checksum": "debd782b6106ac31fe103a4eabd1d86ebdd4e0eb3d77c5775481754d5eed5ab2",
+      "manifest_config_sha256": "36a05a1bc8995e7b90f8c21a0807c1e113da9d7ad0951eda478083b18220d36d",
+      "manifest_applied_transforms": [],
+      "manifest_row_mapping": {
+        "kind": "contiguous",
+        "outputStartRow": 2,
+        "sourceStartRow": 2,
+        "count": 20497
+      },
+      "validation_report_success": true
+    }
+  }
+}

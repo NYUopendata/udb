@@ -1,0 +1,10 @@
+[
+  "python3",
+  "src/cli/tools/excel/normalize_excel.py",
+  "--source",
+  "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/教13.技專私立學校兼任教師鐘點費.xlsx",
+  "--config",
+  "src/cli/docs/teacher/report-migration/teacher-part-time-hourly-fare/normalization-tvedb.json",
+  "--out",
+  "/tmp/udb-teacher13-gate2/tvedb"
+]

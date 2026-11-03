@@ -1,0 +1,246 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(defect: "header") [3 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 25
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(defect: "source") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 25
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(defect: "rows") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 25
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(defect: "sheet") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 25
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_02_wrong_flat_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(index: 8, bad: "2147483648") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Int32 index, String bad) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 77
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(index: 7, bad: "-1") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Int32 index, String bad) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 77
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(index: 5, bad: "") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Int32 index, String bad) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 77
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(index: 6, bad: "1.5") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Int32 index, String bad) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 77
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_05_bad_count_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_11_issue_csv_preserves_raw_value_and_header [< 1 ms]
+  Error Message:
+   Assert.StartsWith() Failure: String start does not match
+String:         ""
+Expected start: "source_row,university_id,column_name,raw_"···
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_11_issue_csv_preserves_raw_value_and_header() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 138
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_06_duplicate_source_school_rejects [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_06_duplicate_source_school_rejects() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 87
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(defect: "source_rows") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 50
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(defect: "mapping") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 50
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(defect: "output") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 50
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(defect: "report") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 50
+   at InvokeStub_TeacherPartTimeRecruitmentContractTests.T15_RED_03B_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_01_approved_flat_contract_is_accepted [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_01_approved_flat_contract_is_accepted() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 11
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03_manifest_report_and_source_rows_are_verified [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_03_manifest_report_and_source_rows_are_verified() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 37
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(defect: "manifest", diagnostic: "manifest") [14 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教15 Gate 2 pending\n"
+Not found: "manifest"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs:line 49
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_09_different_count_rejects_existing_key [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_09_different_count_rejects_existing_key() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 121
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(defect: "config", diagnostic: "config") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教15 Gate 2 pending\n"
+Not found: "config"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs:line 49
+   at InvokeStub_TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(defect: "errors", diagnostic: "error-output") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教15 Gate 2 pending\n"
+Not found: "error-output"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs:line 49
+   at InvokeStub_TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_04_school_expands_six_situation_major_job_targets [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 6
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_04_school_expands_six_situation_major_job_targets() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 60
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(defect: "raw", diagnostic: "normalized") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教15 Gate 2 pending\n"
+Not found: "normalized"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs:line 49
+   at InvokeStub_TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_10_old_key_conflict_reports_both_keys_and_count [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_10_old_key_conflict_reports_both_keys_and_count() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 127
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(defect: "target", diagnostic: "target") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教15 Gate 2 pending\n"
+Not found: "target"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs:line 49
+   at InvokeStub_TeacherPartTimeRecruitmentCommandTests.T15_RED_C02_invalid_cli_artifact_rejects_before_importer(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_06B_wrong_year_rejects_with_source_row [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_06B_wrong_year_rejects_with_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 96
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_07_missing_school_reference_reports_original_row [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_07_missing_school_reference_reports_original_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 105
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C01_normalized_artifact_reaches_importer [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   64
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentCommandTests.T15_RED_C01_normalized_artifact_reaches_importer() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentCommandTests.cs:line 24
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_08_same_count_ignores_existing_active_y [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeRecruitmentContractTests.T15_RED_08_same_count_ignores_existing_active_y() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeRecruitmentContractTests.cs:line 114
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+WARNING: Overwriting results file: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-recruitment/evidence/teacher15-gate2-red.trx
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-recruitment/evidence/teacher15-gate2-red.trx
+
+Failed!  - Failed:    28, Passed:     0, Skipped:     0, Total:    28, Duration: 53 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

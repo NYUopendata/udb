@@ -1,0 +1,6 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/bin/Debug/net10.0/IPWeb.AccountingImport.ArchitectureTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/evidence/teacher18-gate3-architecture.trx
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/evidence/teacher18-gate3-architecture.trx
+
+Passed!  - Failed:     0, Passed:    37, Skipped:     0, Total:    37, Duration: 4 s - IPWeb.AccountingImport.ArchitectureTests.dll (net10.0)

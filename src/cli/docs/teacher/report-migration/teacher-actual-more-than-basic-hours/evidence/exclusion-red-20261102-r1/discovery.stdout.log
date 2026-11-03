@@ -1,0 +1,4 @@
+src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py::test_public_cli_preserves_complete_excluded_rows[tvedb]
+src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/oracle/test_public_exclusions.py::test_public_cli_preserves_complete_excluded_rows[moe]
+
+2 tests collected in 0.18s

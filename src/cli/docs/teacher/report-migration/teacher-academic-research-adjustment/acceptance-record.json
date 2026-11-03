@@ -1,0 +1,100 @@
+{
+  "schema": "teacher17.acceptance.v1",
+  "report": "教17.私立學校調整學術研究加給情形-以「校」統計",
+  "status": "ISOLATED_114_RAW_PASS_FORMAL_WRITE_NOT_RUN",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "implementationCommit": "92c8b4b6f9bf86d57702cdd85c42d688ddaec629",
+  "approvedSource": {
+    "batch": "11410",
+    "unit": "教育部人事室",
+    "file": "11410/資訊公開/教育部/人事室/教17.私立學校調整學術研究加給情形.xlsx",
+    "sheet": "工作表1",
+    "sourceRows": 200,
+    "periods": {
+      "113下": 100,
+      "114上": 100
+    },
+    "sha256": "797f3eb2b172044d58103fb6ddaaaed8e54e3eb69b67fef5ecf22c80b9ef0149"
+  },
+  "target": {
+    "table": "dbo.sird_payment_of_academic_research",
+    "rawRows": 200,
+    "dataSource": "MOE",
+    "newActive": "N",
+    "businessKey": [
+      "period_key",
+      "data_source",
+      "university_key"
+    ],
+    "sameValue": "ignore_preserve_existing_active",
+    "differentValue": "reject_batch"
+  },
+  "originalOracle": {
+    "pythonFlatCells": 1800,
+    "cliOriginalCells": 1800,
+    "cliTargetFields": 1800,
+    "isolatedSqlRows": 200,
+    "mismatches": 0
+  },
+  "isolated": {
+    "endpoint": "127.0.0.1:14352",
+    "allowlist": [
+      "IPWEB_TEACHER17_DIFF_20261012",
+      "IPWEB_TEACHER17_FAULT_20261012",
+      "IPWEB_TEACHER17_MAIN_20261012",
+      "IPWEB_TEACHER17_OLDKEY_20261012",
+      "IPWEB_TEACHER17_PARTIAL_20261012",
+      "IPWEB_TEACHER17_YBOOT_20261012"
+    ],
+    "schemaDatabases": 6,
+    "schemaMismatches": 0,
+    "replayCases": 12,
+    "schemaEvidence": "evidence/gate4-schema-comparison.json",
+    "replayEvidence": "evidence/gate4-replay-summary.json",
+    "runEvidence": "evidence/gate4-run-summary.json"
+  },
+  "tests": {
+    "targeted": {
+      "exit": 0,
+      "total": 52,
+      "passed": 52,
+      "failed": 0,
+      "sha256": "f0306b8204ca76a583130a6ba2f1d48528e1d64d067394398c0a8f1269d11c10"
+    },
+    "full-unit": {
+      "exit": 0,
+      "total": 1713,
+      "passed": 1713,
+      "failed": 0,
+      "sha256": "6e8c0160496935e9b59163a0ffae8e325b81d9adf10417953289b8ffdf78b967"
+    },
+    "architecture": {
+      "exit": 0,
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "sha256": "f4cb4990e35d28a513bf842b23b3bb8442ae916d7d4d337cf0b4c90252137ff8"
+    }
+  },
+  "solutionBuild": {
+    "exit": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "formal": {
+    "database": "HEIP_114_PRODUCTION",
+    "access": "SELECT only",
+    "writes": 0,
+    "actualImport": "NOT_RUN"
+  },
+  "limits": [
+    "112／113 年來源未遷移",
+    "1141208 公告僅版本對照",
+    "衍生 view 未驗收",
+    "正式資料匯入、發布及部署未執行"
+  ],
+  "contractRef": "contract-candidate.md",
+  "gate4RecordRef": "gate4-isolated-replay-record.md",
+  "handoffRef": "handoff.md"
+}

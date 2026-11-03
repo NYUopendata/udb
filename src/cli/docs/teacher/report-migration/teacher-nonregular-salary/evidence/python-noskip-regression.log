@@ -1,0 +1,11 @@
+test_declared_fractional_ratio_columns_become_percentage_points (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_existing_mapping_without_value_transforms_is_unchanged (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_halfway_ratio_rounds_away_from_zero (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_integral_source_ratio_and_rounded_near_one_have_distinct_rendering (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_invalid_ratio_is_preserved_and_reported_with_source_row (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+test_report_records_original_and_normalized_ratio_values (test_teacher_private_inside_salary_normalization.TeacherPrivateInsideSalaryNormalizationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.334s
+
+OK

@@ -1,0 +1,83 @@
+{
+  "schema": "teacher7.observed-graph-scan.v1",
+  "method": "Exact source-text call and boundary pattern scan with line numbers and SHA-256",
+  "expectedGraph": "expected-graph.md",
+  "stageCount": 7,
+  "stages": [
+    {
+      "stage": "ReadSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionImporter.cs",
+      "lines": [
+        24,
+        26
+      ]
+    },
+    {
+      "stage": "Validate",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionImporter.cs",
+      "lines": [
+        99,
+        102
+      ]
+    },
+    {
+      "stage": "ApplyBusinessRules",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionContractBoundary.cs",
+      "lines": [
+        67,
+        139
+      ]
+    },
+    {
+      "stage": "ShapeTarget",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionContractBoundary.cs",
+      "lines": [
+        92
+      ]
+    },
+    {
+      "stage": "PrepareWrite",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionImporter.cs",
+      "lines": [
+        31,
+        139
+      ]
+    },
+    {
+      "stage": "Commit",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionImporter.cs",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "stage": "ProjectResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionImporter.cs",
+      "lines": [
+        60
+      ]
+    }
+  ],
+  "checks": {
+    "programRouteLine": 6,
+    "targetPolicyLine": 45,
+    "bothSourcesLine": 13,
+    "preparedCollisionLine": 32,
+    "sqlReadExistingLine": 105,
+    "sqlSequenceLine": 119,
+    "sqlInsertLine": 124,
+    "sqlCommitLine": 126,
+    "exclusiveLockLine": 37,
+    "naturalKeyLine": 103
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "64efbab40430e80127afaec3e3548cb6ea6616a25ce49b216a05a343bacaf5a3",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherPromotionCommand.cs": "09032cd18162e505c476c82602fe73eb94b50e86feb5d86913fa4098de63ea8d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionImporter.cs": "103230b82807facde4e7e0ba0bbc7fb66446940215e5d45486e9b98f0bd3ce7f",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionBatchBoundary.cs": "0634c6d04438b9b32a4bac4a8d75bf944ab0ca562aafcda64a3dbd18537aa15d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionContractBoundary.cs": "4e56d6350bb916706d5f04569817e4d6a27312b18cadcd9b2c1ea709b1d1cc28",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherPromotionWriteStages.cs": "804a541ba15da527ab7ab84be5b39d95bac1036de17bf0d051f9b931b2f145f4"
+  },
+  "result": "MATCH",
+  "limits": "Static source locations establish registration and call/write order only; isolated SQL and original-oracle acceptance establish effects."
+}

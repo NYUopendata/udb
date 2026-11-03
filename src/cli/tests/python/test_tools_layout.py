@@ -27,6 +27,8 @@ def test_tool_responsibilities_are_separated():
     assert REQUIRED_VERIFIERS <= {p.name for p in (TOOLS / "acceptance").glob("verify_*_mssql_acceptance.py")}
     assert (TOOLS / "acceptance/bootstrap_acceptance_db.py").is_file()
     assert (TOOLS / "acceptance/snapshot_student_references.py").is_file()
+    assert (TOOLS / "acceptance/snapshot_teacher_references.py").is_file()
+    assert (TOOLS / "acceptance/verify_teacher_prepared_degree.py").is_file()
     assert (TOOLS / "acceptance/research_industry_acceptance.py").is_file()
     assert (TOOLS / "acceptance/research_derived_acceptance.py").is_file()
     assert {p.name for p in (TOOLS / "excel").glob("*.py")} == {"normalize_excel.py"}

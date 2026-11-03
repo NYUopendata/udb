@@ -1,0 +1,23 @@
+{
+  "schema": "teacher17.gate4.bootstrap.v1",
+  "database": "IPWEB_TEACHER17_YBOOT_20261012",
+  "endpoint": "127.0.0.1:14352",
+  "targetColumns": 12,
+  "targetColumnMetadataSha256": "5f81c682c7f7d6da16a7f9d503472b853e1bafc3fdfff30271660c6f796b18d8",
+  "targetUniqueColumns": [
+    "serial_number",
+    "period_key",
+    "data_source",
+    "university_key",
+    "adjustment"
+  ],
+  "targetIndexMetadataSha256": "538984662c3646c2c8a008096ab3ca745e9774bd3d836296b1a45adec579a6de",
+  "periodRows": 2,
+  "periodSha256": "2e9d97f10d86cd247200e193e3d6201c1e3096e3be68c25a47795713aa4eb8b8",
+  "schoolReferenceRows": 101,
+  "schoolReferenceSha256": "95cc2a0027308c5883455290cb7b3ea714f1ee3f8f385009a74ce3c5b86001d6",
+  "currentSchoolCount": 100,
+  "targetRows": 0,
+  "formalAccess": "SELECT only",
+  "formalWrites": 0
+}

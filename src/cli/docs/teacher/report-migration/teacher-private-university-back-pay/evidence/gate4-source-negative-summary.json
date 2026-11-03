@@ -1,0 +1,46 @@
+{
+  "schema": "teacher18.gate4.negative.v1",
+  "formalWrites": 0,
+  "cases": [
+    {
+      "case": "duplicate_source_key",
+      "exit": 2,
+      "issueRows": 1,
+      "issueXlsxSha256": "58f2f7131e1ea20e22d6e2c354796fe4736769335e5ff62588e0df3bce7abc96",
+      "flatSha256": "390929ccb3a51f9ef50f5835eb97382816a58822a6f6fc3f3c24284b2831996e",
+      "rejectedAt": "approved-source-checksum",
+      "targetBeforeSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d",
+      "targetAfterSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d"
+    },
+    {
+      "case": "illegal_flag",
+      "exit": 2,
+      "issueRows": 1,
+      "issueXlsxSha256": "56e8b24a5d79ff044c11b1ff1421b6f8cfb4254b6a9eb0fd13a8166afa06024f",
+      "flatSha256": "a9ad285143ed36a8b24532381f5a83aa1e1d066b459d2dadcf7330e0613cfdbe",
+      "rejectedAt": "approved-source-checksum",
+      "targetBeforeSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d",
+      "targetAfterSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d"
+    },
+    {
+      "case": "blank_reason",
+      "exit": 2,
+      "issueRows": 1,
+      "issueXlsxSha256": "84a27108c4f76a8acdd16b624c0f2ab64d2279c36e1211199325bfe0f3de45ff",
+      "flatSha256": "ee91d317d3ad2030b2f1e5bb00d638b22ee701813eac583f918657c77dd804b5",
+      "rejectedAt": "approved-source-checksum",
+      "targetBeforeSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d",
+      "targetAfterSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d"
+    },
+    {
+      "case": "overlong_start",
+      "exit": 2,
+      "issueRows": 1,
+      "issueXlsxSha256": "22b1664b85ac6f0e1a014eab12b7758ce9ea79dd0d2a417d15c7b8d09f71325a",
+      "flatSha256": "7f36d246ac6628372034f763b69f713ef91c2367003a0971c17c60741168ae20",
+      "rejectedAt": "approved-source-checksum",
+      "targetBeforeSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d",
+      "targetAfterSha256": "de20a36d868e3b86c740171a5fd9e4067a2861f45295288b8d7b87515517c45d"
+    }
+  ]
+}

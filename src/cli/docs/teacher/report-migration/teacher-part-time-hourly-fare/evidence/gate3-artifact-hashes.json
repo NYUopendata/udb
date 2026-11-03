@@ -1,0 +1,26 @@
+{
+  "final-unit-trx": {
+    "sha256": "889081e9609d9aac9f2fe05a3351add9712bb9b4ac9070ebfa54720a3c82b4bc",
+    "bytes": 40393
+  },
+  "architecture-trx": {
+    "sha256": "a848d9212de329605b3fd82921b73c25c61dd0b6edfa84436d1e334ed3fb7bfb",
+    "bytes": 64184
+  },
+  "allunit-trx": {
+    "sha256": "642036daaa9afb3f0eb79f592e7fac2f966f750d3ce323b9a7b5734595bfa325",
+    "bytes": 2433284
+  },
+  "final-preview": {
+    "sha256": "70067e10078f1e5dcbda7bb9f6a94d09d91458b35b9519aae137a8e2f171bc02",
+    "bytes": 396445
+  },
+  "preview-summary": {
+    "sha256": "97fb67f64e4f74226edbeba57cf542023bfbabc7b9ab59662107835665b95ea1",
+    "bytes": 1028
+  },
+  "school-name-compare": {
+    "sha256": "ff14ceecdb4fe4a8c67c6e4be845061a4ac60a05ac83616e480d3203004486c4",
+    "bytes": 663
+  }
+}

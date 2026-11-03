@@ -1,0 +1,71 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-nonregular-count-114-hedb-correction",
+      "fileNamePattern": "^教11\\.\\ 教育部編制外專任教師數及其比率\\-以「校」統計\\(每年10月\\)\\ \\-\\ 修正\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教11 編制外專任教師數及其比率 raw",
+        "legacyForm": "FrmMoeNonRegularTeacherStatistics",
+        "table": "MOE_NON_REGULAR_TEACHER_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-nonregular-count-114-hedb-correction",
+        "reportName": "teacher-nonregular-count-raw"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼",
+          "學校名稱",
+          "教師類別",
+          "專任教師數(不含其它教師)",
+          "編制外總數",
+          "編制外教授",
+          "編制外副教授",
+          "編制外助理教授",
+          "編制外講師",
+          "編制外專任教師比率%"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校代碼",
+        "學校名稱",
+        "教師類別",
+        "專任教師數(不含其它教師)",
+        "編制外總數",
+        "編制外教授",
+        "編制外副教授",
+        "編制外助理教授",
+        "編制外講師",
+        "編制外專任教師比率%"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

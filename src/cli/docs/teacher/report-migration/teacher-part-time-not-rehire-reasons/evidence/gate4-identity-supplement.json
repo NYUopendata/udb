@@ -1,0 +1,149 @@
+{
+  "schema": "teacher16.gate4.identity-supplement.v1",
+  "mode": "post hoc SELECT only",
+  "historicalIdentityBeforeAfterCaptured": false,
+  "databases": [
+    {
+      "database": "IPWEB_TEACHER16_MAIN_20261012",
+      "case": "MAIN",
+      "rows": 2646,
+      "distinctIdentity": 2646,
+      "minRptSeq": 1,
+      "maxRptSeq": 2646,
+      "lastValue": 2646,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    },
+    {
+      "database": "IPWEB_TEACHER16_YBOOT_20261012",
+      "case": "YBOOT",
+      "rows": 2646,
+      "distinctIdentity": 2646,
+      "minRptSeq": 1,
+      "maxRptSeq": 2646,
+      "lastValue": 2646,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    },
+    {
+      "database": "IPWEB_TEACHER16_PARTIAL_20261012",
+      "case": "PARTIAL",
+      "rows": 2646,
+      "distinctIdentity": 2646,
+      "minRptSeq": 1,
+      "maxRptSeq": 2646,
+      "lastValue": 2646,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    },
+    {
+      "database": "IPWEB_TEACHER16_DIFF_20261012",
+      "case": "DIFF",
+      "rows": 1,
+      "distinctIdentity": 1,
+      "minRptSeq": 1,
+      "maxRptSeq": 1,
+      "lastValue": 1,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    },
+    {
+      "database": "IPWEB_TEACHER16_OLDKEY_20261012",
+      "case": "OLDKEY",
+      "rows": 18,
+      "distinctIdentity": 18,
+      "minRptSeq": 1,
+      "maxRptSeq": 18,
+      "lastValue": 18,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    },
+    {
+      "database": "IPWEB_TEACHER16_FAULT_20261012",
+      "case": "FAULT",
+      "rows": 2646,
+      "distinctIdentity": 2646,
+      "minRptSeq": 19,
+      "maxRptSeq": 2664,
+      "lastValue": 2664,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    },
+    {
+      "database": "IPWEB_TEACHER16_SOURCE_20261012",
+      "case": "SOURCE",
+      "rows": 0,
+      "distinctIdentity": 0,
+      "minRptSeq": null,
+      "maxRptSeq": null,
+      "lastValue": null,
+      "seedValue": 1,
+      "incrementValue": 1,
+      "identityUnique": true,
+      "historicalBeforeAfterIdentity": "not captured during original run",
+      "currentRowsMatchLastCapturedRowSnapshot": true
+    }
+  ],
+  "csvChecks": {
+    "oldkey": {
+      "rows": 1,
+      "sha256": "bf75ad1b5d385688b4c8a7e904dbdcdf9537b16e140958f4e86c1bb2878ac73e",
+      "sourceRows": [
+        8
+      ],
+      "columns": [
+        "學校代碼"
+      ],
+      "reasonTokens": [
+        "00001820B2E6",
+        "0000000A4983",
+        "18 筆",
+        "整批拒絕"
+      ]
+    },
+    "multi_invalid": {
+      "rows": 5,
+      "sha256": "c59e775735680c62e1cdef75ca2945ba7d7e97cc832f268a824ef8b848a8a120",
+      "sourceRows": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "columns": [
+        "僅規劃單一學期開課",
+        "課程調整無開課需求",
+        "兼任教師專業與課程不符",
+        "原開設課程改由專任教師授課",
+        "總計"
+      ],
+      "reasons": [
+        "int_nonnegative",
+        "int_nonnegative",
+        "int_nonnegative",
+        "int_nonnegative",
+        "total_mismatch"
+      ]
+    }
+  },
+  "formalWrites": 0
+}

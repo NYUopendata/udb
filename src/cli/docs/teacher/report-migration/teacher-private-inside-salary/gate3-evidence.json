@@ -1,0 +1,33 @@
+{
+  "schema": "teacher9.gate3-evidence.v1",
+  "status": "awaiting-main-agent-review",
+  "scope": "implementation and JSON preview; no SQL write yet",
+  "checks": {
+    "python": {
+      "passed": 6,
+      "total": 6
+    },
+    "teacher9Dotnet": {
+      "passed": 23,
+      "total": 23
+    },
+    "architecture": {
+      "passed": 37,
+      "total": 37
+    },
+    "cliJsonPreview": {
+      "originalRows": 100,
+      "ready": 400,
+      "issues": 0,
+      "transactionStatus": "preview"
+    }
+  },
+  "files": {
+    "normalization.json": "0b7886114071b1b5b5357ece9bac159816de254f509aef5aab5aa4f468281776",
+    "observed-graph.md": "1017aef680282539782f1f11b68774e3f99afab8c1c2530f8456aba1ef2d99e6",
+    "evidence/python-gate3-green.log": "303939bb575fc4bb73e2b6b468cae69bc5843d37b408cc43b435e3f203204d1d",
+    "evidence/dotnet-gate3-green.log": "f6834d5436dd1d284cb9d06c1e49f5fbcdd5089fc1f9328290ae208b4884d037",
+    "evidence/architecture-gate3-green.log": "2ed5d5dd22bdff48c3375040bf04aa53325f4f77d4b1b86abb5dd6fdbe7e5949",
+    "evidence/cli-gate3-json-smoke.json": "a663ae7584c42e5a5584e90485aa0222ff008ea2e26224c2977dc4a5b56f197a"
+  }
+}

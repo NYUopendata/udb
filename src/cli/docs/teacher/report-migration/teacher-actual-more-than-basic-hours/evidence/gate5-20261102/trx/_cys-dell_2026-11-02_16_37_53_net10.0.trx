@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f1965d3e-e8b1-4ba1-8e75-de43195c3bff" name="@cys-dell 2026-11-02 16:37:53" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-02T16:37:53.8700205+08:00" queuing="2026-11-02T16:37:53.8700206+08:00" start="2026-11-02T16:37:50.9213194+08:00" finish="2026-11-02T16:37:53.8766968+08:00" />
+  <TestSettings name="default" id="4a4a0b6f-c5c2-4da1-bf4c-a806be33c13a">
+    <Deployment runDeploymentRoot="_cys-dell_2026-11-02_16_37_53" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d5738a05-913d-4e4f-9f92-80514a82a00a" testId="70b73237-9f8b-6bcf-7fe5-e84278100273" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Non_seed_executor_cannot_call_stage_behavior_directly" computerName="cys-dell" duration="00:00:00.1401737" startTime="2026-11-02T16:37:53.5980357+08:00" endTime="2026-11-02T16:37:53.7382866+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5738a05-913d-4e4f-9f92-80514a82a00a" />
+    <UnitTestResult executionId="89ae80c9-ede9-4fb9-9e4e-d399bf0cc138" testId="15fda27f-37b8-cd71-0100-74c5d69ac960" testName="IPWeb.AccountingImport.AnalyzerTests.ContractShapeAnalyzerTests.DataContract_class_that_is_not_record_reports_diagnostic" computerName="cys-dell" duration="00:00:00.1951154" startTime="2026-11-02T16:37:52.8594648+08:00" endTime="2026-11-02T16:37:53.0404120+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89ae80c9-ede9-4fb9-9e4e-d399bf0cc138" />
+    <UnitTestResult executionId="01bcd816-33e4-40a7-a167-18e6410f4ede" testId="6d524390-de9d-b064-70ff-48f82d6458a1" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Seed_stage_adapter_wrapper_call_reports_diagnostic" computerName="cys-dell" duration="00:00:00.0987154" startTime="2026-11-02T16:37:53.4987394+08:00" endTime="2026-11-02T16:37:53.5974662+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01bcd816-33e4-40a7-a167-18e6410f4ede" />
+    <UnitTestResult executionId="bc46cc42-e6ca-4b9c-b6f2-16a763fbea39" testId="8c651cd9-7bbe-b53a-f0d1-a6050d02c065" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Direct_stage_execute_call_reports_diagnostic" computerName="cys-dell" duration="00:00:00.1781039" startTime="2026-11-02T16:37:53.0831468+08:00" endTime="2026-11-02T16:37:53.2612162+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc46cc42-e6ca-4b9c-b6f2-16a763fbea39" />
+    <UnitTestResult executionId="85c6a75f-41f0-485d-9157-815c054e945e" testId="0a98b37a-8896-9fbf-a425-0fb7a7b5c43b" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Stage_no_longer_requires_local_istage_contract" computerName="cys-dell" duration="00:00:00.0895231" startTime="2026-11-02T16:37:53.3968760+08:00" endTime="2026-11-02T16:37:53.4982200+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85c6a75f-41f0-485d-9157-815c054e945e" />
+    <UnitTestResult executionId="ac1d65a0-ac96-4778-9aee-7fff34494af5" testId="1838d6ec-bc69-b1a3-d1ae-82c6a91e6005" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Unsealed_stage_reports_diagnostic" computerName="cys-dell" duration="00:00:01.3051743" startTime="2026-11-02T16:37:51.5277962+08:00" endTime="2026-11-02T16:37:52.8470663+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac1d65a0-ac96-4778-9aee-7fff34494af5" />
+    <UnitTestResult executionId="3cd58b0a-9c1d-4cd9-b738-d566fdd2def4" testId="95302290-9f29-c134-de13-a8720e8cd59f" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Pure_stage_with_forbidden_dependency_reports_diagnostic" computerName="cys-dell" duration="00:00:00.1344408" startTime="2026-11-02T16:37:53.2617963+08:00" endTime="2026-11-02T16:37:53.3963178+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cd58b0a-9c1d-4cd9-b738-d566fdd2def4" />
+    <UnitTestResult executionId="572b49a3-cb63-4578-8bc0-5ba47bf88293" testId="b86613aa-d47c-b429-4939-dbe0b6ea0a13" testName="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Direct_seed_stage_interface_implementation_does_not_report_direct_execute" computerName="cys-dell" duration="00:00:00.2366223" startTime="2026-11-02T16:37:52.8595218+08:00" endTime="2026-11-02T16:37:53.0825697+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="572b49a3-cb63-4578-8bc0-5ba47bf88293" />
+    <UnitTestResult executionId="d0ea7815-a1fa-432e-855a-64641a7cafb1" testId="0597692a-882a-ca29-e1b5-537c24be498e" testName="IPWeb.AccountingImport.AnalyzerTests.ContractShapeAnalyzerTests.DataContract_with_mutable_public_setter_reports_diagnostic" computerName="cys-dell" duration="00:00:01.3052201" startTime="2026-11-02T16:37:51.5264318+08:00" endTime="2026-11-02T16:37:52.8424117+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0ea7815-a1fa-432e-855a-64641a7cafb1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Unsealed_stage_reports_diagnostic" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="1838d6ec-bc69-b1a3-d1ae-82c6a91e6005">
+      <Execution id="ac1d65a0-ac96-4778-9aee-7fff34494af5" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Unsealed_stage_reports_diagnostic" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Direct_stage_execute_call_reports_diagnostic" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="8c651cd9-7bbe-b53a-f0d1-a6050d02c065">
+      <Execution id="bc46cc42-e6ca-4b9c-b6f2-16a763fbea39" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Direct_stage_execute_call_reports_diagnostic" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Pure_stage_with_forbidden_dependency_reports_diagnostic" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="95302290-9f29-c134-de13-a8720e8cd59f">
+      <Execution id="3cd58b0a-9c1d-4cd9-b738-d566fdd2def4" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Pure_stage_with_forbidden_dependency_reports_diagnostic" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Seed_stage_adapter_wrapper_call_reports_diagnostic" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="6d524390-de9d-b064-70ff-48f82d6458a1">
+      <Execution id="01bcd816-33e4-40a7-a167-18e6410f4ede" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Seed_stage_adapter_wrapper_call_reports_diagnostic" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.ContractShapeAnalyzerTests.DataContract_with_mutable_public_setter_reports_diagnostic" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="0597692a-882a-ca29-e1b5-537c24be498e">
+      <Execution id="d0ea7815-a1fa-432e-855a-64641a7cafb1" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.ContractShapeAnalyzerTests" name="DataContract_with_mutable_public_setter_reports_diagnostic" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Stage_no_longer_requires_local_istage_contract" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="0a98b37a-8896-9fbf-a425-0fb7a7b5c43b">
+      <Execution id="85c6a75f-41f0-485d-9157-815c054e945e" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Stage_no_longer_requires_local_istage_contract" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Non_seed_executor_cannot_call_stage_behavior_directly" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="70b73237-9f8b-6bcf-7fe5-e84278100273">
+      <Execution id="d5738a05-913d-4e4f-9f92-80514a82a00a" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Non_seed_executor_cannot_call_stage_behavior_directly" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests.Direct_seed_stage_interface_implementation_does_not_report_direct_execute" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="b86613aa-d47c-b429-4939-dbe0b6ea0a13">
+      <Execution id="572b49a3-cb63-4578-8bc0-5ba47bf88293" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.StageAnalyzerTests" name="Direct_seed_stage_interface_implementation_does_not_report_direct_execute" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.AnalyzerTests.ContractShapeAnalyzerTests.DataContract_class_that_is_not_record_reports_diagnostic" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.analyzertests/bin/release/net10.0/ipweb.accountingimport.analyzertests.dll" id="15fda27f-37b8-cd71-0100-74c5d69ac960">
+      <Execution id="89ae80c9-ede9-4fb9-9e4e-d399bf0cc138" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/bin/Release/net10.0/IPWeb.AccountingImport.AnalyzerTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.AnalyzerTests.ContractShapeAnalyzerTests" name="DataContract_class_that_is_not_record_reports_diagnostic" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="70b73237-9f8b-6bcf-7fe5-e84278100273" executionId="d5738a05-913d-4e4f-9f92-80514a82a00a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15fda27f-37b8-cd71-0100-74c5d69ac960" executionId="89ae80c9-ede9-4fb9-9e4e-d399bf0cc138" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d524390-de9d-b064-70ff-48f82d6458a1" executionId="01bcd816-33e4-40a7-a167-18e6410f4ede" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8c651cd9-7bbe-b53a-f0d1-a6050d02c065" executionId="bc46cc42-e6ca-4b9c-b6f2-16a763fbea39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a98b37a-8896-9fbf-a425-0fb7a7b5c43b" executionId="85c6a75f-41f0-485d-9157-815c054e945e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1838d6ec-bc69-b1a3-d1ae-82c6a91e6005" executionId="ac1d65a0-ac96-4778-9aee-7fff34494af5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95302290-9f29-c134-de13-a8720e8cd59f" executionId="3cd58b0a-9c1d-4cd9-b738-d566fdd2def4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b86613aa-d47c-b429-4939-dbe0b6ea0a13" executionId="572b49a3-cb63-4578-8bc0-5ba47bf88293" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0597692a-882a-ca29-e1b5-537c24be498e" executionId="d0ea7815-a1fa-432e-855a-64641a7cafb1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)
+[xUnit.net 00:00:00.08]   Discovering: IPWeb.AccountingImport.AnalyzerTests
+[xUnit.net 00:00:00.12]   Discovered:  IPWeb.AccountingImport.AnalyzerTests
+[xUnit.net 00:00:00.15]   Starting:    IPWeb.AccountingImport.AnalyzerTests
+[xUnit.net 00:00:02.38]   Finished:    IPWeb.AccountingImport.AnalyzerTests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,174 @@
+{
+  "schema": "ipweb.teacher18.gate2-red-review.v1",
+  "testCount": 32,
+  "outcomes": {
+    "Failed": 32
+  },
+  "assertionFailureCount": 32,
+  "testHostOrEnvironmentFailures": 0,
+  "unexpectedPasses": 0,
+  "trxSha256": "1ed73f53c06ea10a54b41b421a7e98441a7285ad31a2aa20261fdf63ed00a531",
+  "sourceSnapshotUnchanged": true,
+  "tests": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_08_missing_current_school_reference_reports_source_row",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 5, value: \"\\n■否\", column: \"是否積欠專任教師薪資情形\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 9, value: \"\", column: \"欠薪理由\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: \"report\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: \"sheet\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_09_same_values_ignore_existing_active_y",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_15_cli_requires_normalized_input_and_xlsx_issue_output",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: \"mapping\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_11_missing_existing_row_inserts_active_n",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 6, value: \"\", column: \"開始積欠時間\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_14_unattributed_issue_keeps_ten_original_cells_empty",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.True() Failure"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 0, value: \"115\", column: \"學年度\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: \"flag\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: \"rows\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(flag: \"是\", expected: \"Y\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Single() Failure: The collection was empty"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: \"source_rows\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: \"last\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_07_duplicate_source_key_rejects",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: \"header\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(flag: \"否\", expected: \"N\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Single() Failure: The collection was empty"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 3, value: \"\", column: \"學校代碼\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: \"start\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_03_manifest_and_lineage_are_verified",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.True() Failure"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_12_any_old_key_existing_rejects_with_both_keys",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_13_xlsx_issue_contains_complete_original_row_and_diagnostics",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.True() Failure"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: \"source\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: \"improvement\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: \"reason\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Equal() Failure: Strings differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_01_approved_source_contract_is_accepted",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.True() Failure"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 7, value: \"12345678901234567890\", column: \"最後積欠時間\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: \"output\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 5, value: \"\", column: \"是否積欠專任教師薪資情形\")",
+      "outcome": "Failed",
+      "failureFirstLine": "Assert.Throws() Failure: No exception was thrown"
+    }
+  ]
+}

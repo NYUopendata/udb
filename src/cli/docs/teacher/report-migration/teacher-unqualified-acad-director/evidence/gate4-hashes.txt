@@ -1,0 +1,5 @@
+c308217e51fa7a3653c55ff8c856953012aa1242a0070cc90e83ec9794f41f73  src/cli/tools/acceptance/verify_teacher_unqualified_acad_director_mssql_acceptance.py
+ce7bc3437329f3f7a735f114220cb4a55e22c1e67b1e8197ac554221bbbd9bc2  src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/gate4-evidence.json
+a4433dd700962a5de21ecda64df3ee02a0af2fce1b89fe56d1d532032fb67606  src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/gate4-final-run.log
+e4045407e6f5dfa71641bd34529a98d227c17483bfe852d6b6a0153843e8fbfb  src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/gate4-initial-evidence.json
+a4433dd700962a5de21ecda64df3ee02a0af2fce1b89fe56d1d532032fb67606  src/cli/docs/teacher/report-migration/teacher-unqualified-acad-director/evidence/gate4-initial-run.log

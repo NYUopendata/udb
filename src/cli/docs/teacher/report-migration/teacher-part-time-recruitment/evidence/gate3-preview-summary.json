@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "494c45288f94d18e919ddc801a873b5cb84a4be489531276b4ede23b65a5603c",
+  "previewSha256": "6601341db7d2d6aa63d35e03ee0b992f9dc3af68f1f6338efa9e85d1317dff3a",
+  "sourceRows": 147,
+  "sourceCellsChecked": 1617,
+  "targetRowsChecked": 882,
+  "targetFieldsChecked": 7938,
+  "mismatches": 0,
+  "school0007TargetKey": "00001820B2E6",
+  "totals": {
+    "fired:Y": 7727,
+    "fired:N": 1753,
+    "rehired:Y": 21723,
+    "rehired:N": 9110,
+    "new:Y": 7030,
+    "new:N": 1997
+  },
+  "formalMode": "reference SELECT only"
+}

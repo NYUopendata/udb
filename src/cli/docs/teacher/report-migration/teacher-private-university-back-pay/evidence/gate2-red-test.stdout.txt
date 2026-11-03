@@ -1,0 +1,519 @@
+Build started 10/13/2026 08:27:43.
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.7)
+[xUnit.net 00:00:00.09]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.31]   Discovered:  IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.33]   Starting:    IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.38]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.38]                  ↓ (pos 0)
+[xUnit.net 00:00:00.38]       Expected: "rejected"
+[xUnit.net 00:00:00.38]       Actual:   "pending"
+[xUnit.net 00:00:00.38]                  ↑ (pos 0)
+[xUnit.net 00:00:00.38]       Stack Trace:
+[xUnit.net 00:00:00.38]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(118,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.38]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(118,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(118,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(118,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.39]                  ↓ (pos 0)
+[xUnit.net 00:00:00.39]       Expected: "rejected"
+[xUnit.net 00:00:00.39]       Actual:   "pending"
+[xUnit.net 00:00:00.39]                  ↑ (pos 0)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(118,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.39]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.39]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.39]       Stack Trace:
+[xUnit.net 00:00:00.39]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.39]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+[xUnit.net 00:00:00.39]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "reason") [12 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 118
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "flag") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 118
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "improvement") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 118
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "last") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 118
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(field: "start") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 118
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_10_any_different_business_value_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 6, value: "", column: "開始積欠時間") [2 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 5, value: "\n■否", column: "是否積欠專任教師薪資情形") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 3, value: "", column: "學校代碼") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 0, value: "115", column: "學年度") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(76,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(44,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(44,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(44,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(44,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(26,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(26,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 5, value: "", column: "是否積欠專任教師薪資情形") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 7, value: "12345678901234567890", column: "最後積欠時間") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(index: 9, value: "", column: "欠薪理由") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Int32 index, String value, String column) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 76
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_06_invalid_cell_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "report") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 44
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "output") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 44
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "mapping") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 44
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(defect: "source_rows") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 44
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_04_tampered_artifact_or_lineage_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "header") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 26
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "rows") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 26
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(26,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(26,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect)
+[xUnit.net 00:00:00.41]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(Object, Span`1)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.41]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.41]                  ↓ (pos 0)
+[xUnit.net 00:00:00.41]       Expected: "ignored"
+[xUnit.net 00:00:00.41]       Actual:   "pending"
+[xUnit.net 00:00:00.41]                  ↑ (pos 0)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(100,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_09_same_values_ignore_existing_active_y()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(86,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_07_duplicate_source_key_rejects()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(93,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_08_missing_current_school_reference_reports_source_row()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.41]       Expected: 2
+[xUnit.net 00:00:00.41]       Actual:   64
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(192,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_15_cli_requires_normalized_input_and_xlsx_issue_output()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.41]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(128,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_12_any_old_key_existing_rejects_with_both_keys()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.41]                  ↓ (pos 0)
+[xUnit.net 00:00:00.41]       Expected: "inserted"
+[xUnit.net 00:00:00.41]       Actual:   "pending"
+[xUnit.net 00:00:00.41]                  ↑ (pos 0)
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(123,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_11_missing_existing_row_inserts_active_n()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.True() Failure
+[xUnit.net 00:00:00.41]       Expected: True
+[xUnit.net 00:00:00.41]       Actual:   False
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(140,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_13_xlsx_issue_contains_complete_original_row_and_diagnostics()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "source") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 26
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(defect: "sheet") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 26
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_02_wrong_source_contract_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_09_same_values_ignore_existing_active_y [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_09_same_values_ignore_existing_active_y() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 100
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_07_duplicate_source_key_rejects [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_07_duplicate_source_key_rejects() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 86
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_08_missing_current_school_reference_reports_source_row [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_08_missing_current_school_reference_reports_source_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 93
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_15_cli_requires_normalized_input_and_xlsx_issue_output [3 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 2
+Actual:   64
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_15_cli_requires_normalized_input_and_xlsx_issue_output() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 192
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_12_any_old_key_existing_rejects_with_both_keys [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_12_any_old_key_existing_rejects_with_both_keys() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 128
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_11_missing_existing_row_inserts_active_n [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "inserted"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_11_missing_existing_row_inserts_active_n() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 123
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_13_xlsx_issue_contains_complete_original_row_and_diagnostics [15 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_13_xlsx_issue_contains_complete_original_row_and_diagnostics() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 140
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.41]       Assert.True() Failure
+[xUnit.net 00:00:00.41]       Expected: True
+[xUnit.net 00:00:00.41]       Actual:   False
+[xUnit.net 00:00:00.41]       Stack Trace:
+[xUnit.net 00:00:00.41]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(12,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_01_approved_source_contract_is_accepted()
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.42]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.42]       Stack Trace:
+[xUnit.net 00:00:00.42]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(55,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(String flag, String expected)
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.42]       Assert.Single() Failure: The collection was empty
+[xUnit.net 00:00:00.42]       Stack Trace:
+[xUnit.net 00:00:00.42]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(55,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(String flag, String expected)
+[xUnit.net 00:00:00.42]            at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(Object, Span`1)
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.42]       Assert.True() Failure
+[xUnit.net 00:00:00.42]       Expected: True
+[xUnit.net 00:00:00.42]       Actual:   False
+[xUnit.net 00:00:00.42]       Stack Trace:
+[xUnit.net 00:00:00.42]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(35,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_03_manifest_and_lineage_are_verified()
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.42]       Assert.True() Failure
+[xUnit.net 00:00:00.42]       Expected: True
+[xUnit.net 00:00:00.42]       Actual:   False
+[xUnit.net 00:00:00.42]       Stack Trace:
+[xUnit.net 00:00:00.42]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs(160,0): at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_14_unattributed_issue_keeps_ten_original_cells_empty()
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.42]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.42]   Finished:    IPWeb.AccountingImport.UnitTests
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_01_approved_source_contract_is_accepted [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_01_approved_source_contract_is_accepted() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 12
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(flag: "是", expected: "Y") [1 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(String flag, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 55
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(flag: "否", expected: "N") [< 1 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(String flag, String expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 55
+   at InvokeStub_TeacherPrivateUniversityBackPayContractTests.T18_RED_05_flag_and_four_literal_hyphens_shape_one_row(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_03_manifest_and_lineage_are_verified [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_03_manifest_and_lineage_are_verified() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 35
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_14_unattributed_issue_keeps_ten_original_cells_empty [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPrivateUniversityBackPayContractTests.T18_RED_14_unattributed_issue_keeps_ten_original_cells_empty() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPrivateUniversityBackPayContractTests.cs:line 160
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-private-university-back-pay/evidence/teacher18-gate2-red.trx
+
+Total tests: 32
+     Failed: 32
+ Total time: 0.7767 Seconds
+     1>Project "/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj" on node 1 (VSTest target(s)).
+     1>_VSTestConsole:
+         MSB4181: The "VSTestTask" task returned false but did not log an error.
+     1>Done Building Project "/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj" (VSTest target(s)) -- FAILED.
+
+Build FAILED.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.19

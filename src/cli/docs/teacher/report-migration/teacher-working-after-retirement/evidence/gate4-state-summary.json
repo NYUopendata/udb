@@ -1,0 +1,118 @@
+{
+  "schema": "teacher14.gate4.state.v1",
+  "databases": [
+    {
+      "database": "IPWEB_TEACHER14_MAIN_20261012",
+      "state": {
+        "database": "IPWEB_TEACHER14_MAIN_20261012",
+        "count": 300,
+        "rowsSha256": "c7a5f149cac63417264aa1e213730b5d1386105b63f1a8320fd6180069cc90b6",
+        "identityLastValue": 300,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "checks": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "rptSeqUnique": true,
+        "trxDateFormat": "yyyy/MM/dd HH:mm:ss",
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 0,
+        "activeN": 300
+      }
+    },
+    {
+      "database": "IPWEB_TEACHER14_YBOOT_20261012",
+      "state": {
+        "database": "IPWEB_TEACHER14_YBOOT_20261012",
+        "count": 300,
+        "rowsSha256": "87c5cc87144f31f51be34bf6123fbb58224e5386c1dacff3cb215b48c6d7b04e",
+        "identityLastValue": 300,
+        "activeY": 300,
+        "activeN": 0,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "checks": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "rptSeqUnique": true,
+        "trxDateFormat": "yyyy/MM/dd HH:mm:ss",
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 300,
+        "activeN": 0
+      }
+    },
+    {
+      "database": "IPWEB_TEACHER14_PARTIAL_20261012",
+      "state": {
+        "database": "IPWEB_TEACHER14_PARTIAL_20261012",
+        "count": 300,
+        "rowsSha256": "f04cae9793d76c307c5756b59e8b54765065bb5c71642e8559dcd21e7299940e",
+        "identityLastValue": 300,
+        "activeY": 150,
+        "activeN": 150,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "checks": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "rptSeqUnique": true,
+        "trxDateFormat": "yyyy/MM/dd HH:mm:ss",
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 150,
+        "activeN": 150
+      }
+    },
+    {
+      "database": "IPWEB_TEACHER14_FAULT_20261012",
+      "state": {
+        "database": "IPWEB_TEACHER14_FAULT_20261012",
+        "count": 300,
+        "rowsSha256": "3d80035006d0a8b77faaf941680f822c90ac1df24f59ffb28075e70183ecfde6",
+        "identityLastValue": 303,
+        "activeY": 0,
+        "activeN": 300,
+        "distinctBusinessKeys": 300,
+        "formalWrites": 0
+      },
+      "checks": {
+        "rowsCompared": 300,
+        "businessCellsCompared": 1800,
+        "schemaColumnsCompared": 11,
+        "rptSeqUnique": true,
+        "trxDateFormat": "yyyy/MM/dd HH:mm:ss",
+        "mismatches": 0,
+        "positionTotals": {
+          "regular": 427,
+          "vocational": 76,
+          "research": 1
+        },
+        "activeY": 0,
+        "activeN": 300
+      }
+    }
+  ],
+  "formalWrites": 0
+}

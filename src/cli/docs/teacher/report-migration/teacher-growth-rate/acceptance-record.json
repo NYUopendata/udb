@@ -1,0 +1,93 @@
+{
+  "schema": "teacher6.raw-isolated-acceptance.v1",
+  "status": "PASS_WITH_DISCLOSED_LIMITS",
+  "scope": "114 統計處教6單表工作表2；STAT_REGULAR_TEACHER_GROWTH_RATE raw 匯入",
+  "sourceSha256": "35f8b69c6637a3ee81a9bf113d7db1109e740777bcf92ee0d731085e4049c6fa",
+  "environment": {
+    "formal": "HEIP_114_PRODUCTION 僅查 schema metadata 與來源 master 參照；正式資料 0 寫入",
+    "isolated": "127.0.0.1:14349 上新建 IPWEB_TEACHER6_20261008；從已驗教師隔離快照複製 206 筆來源 master 與 SYS_SEQ；目標表依正式 metadata 建置",
+    "rollback": "127.0.0.1:14349 上另建 IPWEB_TEACHER6_ROLLBACK_20261008；保留 1 筆 113 年既存資料，真 SQL CHECK 約束注入故障後移除再重試"
+  },
+  "schemaComparison": {
+    "formalColumns": 19,
+    "mainColumnShapeEqual": true,
+    "rollbackColumnShapeEqual": true,
+    "identityPrimaryKeyAndUniqueColumnsEqual": true,
+    "sourceMasterUniqueMatches": 147,
+    "sourceMasterMissing": 0,
+    "sourceMasterAmbiguous": 0
+  },
+  "preprocessing": {
+    "sourceRows": 147,
+    "originalOoxmlToFlatCellsCompared": 1776,
+    "lexicalDifferences": 0,
+    "rateCellsProjectedToDecimal10_4": 441,
+    "rateProjectionDifferences": 0
+  },
+  "jsonPreview": {
+    "processExit": 0,
+    "sourceRows": 147,
+    "writtenRows": 0,
+    "targetRowsBeforeFirstInsert": 0,
+    "sourceToJsonFieldsCompared": 2646,
+    "fieldDifferences": 0,
+    "sourceCountSums": [41649, 42310, 42939, 43841],
+    "jsonCountSums": [41649, 42310, 42939, 43841]
+  },
+  "firstInsert": {
+    "processExit": 0,
+    "writtenRows": 147,
+    "targetRowsAfter": 147,
+    "sourceToSqlFieldsCompared": 2793,
+    "fieldDifferences": 0,
+    "identityDistinct": 147,
+    "businessKeyDistinct": 147,
+    "sqlCountSums": [41649, 42310, 42939, 43841],
+    "sourceAndSqlRateSums": ["-268.3400", "-373.9600", "-396.0100"],
+    "sequenceBefore": 147,
+    "sequenceAfter": 294
+  },
+  "repeatImport": {
+    "processExit": 2,
+    "outcome": "same year/source/school/Full rejected as entire batch",
+    "rowsBeforeAndAfter": 147,
+    "checksumBeforeAndAfter": 478828956,
+    "sequenceBeforeAndAfter": 294
+  },
+  "actualSqlFailureAndRetry": {
+    "fault": "untrusted CHECK (CURRENT_TEACHER_COUNT < 0) added to isolated rollback target after seeding 1 existing 113 row; BulkCopy CheckConstraints caused SQL insert failure",
+    "faultProcessExit": 2,
+    "existingRowsBeforeAndAfterFault": 1,
+    "existingChecksumBeforeAndAfterFault": 1279778634,
+    "sequenceBeforeAndAfterFault": 147,
+    "constraintRemovedBeforeRetry": true,
+    "retryProcessExit": 0,
+    "retryNewRows": 147,
+    "existingRowsAfterRetry": 1,
+    "totalRowsAfterRetry": 148,
+    "retryBusinessFieldDifferencesFromFirstInsert": 0,
+    "sequenceAfterRetry": 294
+  },
+  "tests": {
+    "cliBuildExit": 0,
+    "unitPassed": 1367,
+    "unitFailed": 0,
+    "sourceUniversityLookupPassed": 3,
+    "architecturePassed": 37,
+    "observedGraph": "MATCH"
+  },
+  "evidence": {
+    "preprocessing": "preprocessing-evidence.md",
+    "behaviorRed": "red-evidence.json",
+    "observedGraph": "observed-graph.json",
+    "validationLogsArchive": "evidence/implementation-validation-logs.tar.gz",
+    "validationLogsArchiveSha256": "6ab927063e816fee7766733a3931bad5a891b03fbb41e17118d96fc1212a528c",
+    "isolatedSummariesArchive": "evidence/isolated-acceptance-summaries.tar.gz",
+    "isolatedSummariesArchiveSha256": "9ac80b617ff7a65ed60f2d879801032c30569bed305de57eda10e2e81f256c7a"
+  },
+  "limits": [
+    "formal database schema and source master were read only; formal target table data was not queried or written",
+    "isolated source master uses an earlier verified 206-row snapshot and may differ from current formal state",
+    "derived report view, ACTIVE publication, 112 and 113 source years were not accepted"
+  ]
+}

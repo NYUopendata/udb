@@ -1,0 +1,10 @@
+  IPWeb.AccountingImport.Analyzers -> /home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Analyzers/bin/Debug/netstandard2.0/IPWeb.AccountingImport.Analyzers.dll
+  IPWeb.AccountingImport.Contracts -> /home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Contracts/bin/Debug/net10.0/IPWeb.AccountingImport.Contracts.dll
+  IP.Report.Domain -> /home/cys/core/projects/udb-teacher/src/cli/src/IP.Report.Domain/bin/Debug/net10.0/IP.Report.Domain.dll
+  IPWeb.AccountingImport.Cli -> /home/cys/core/projects/udb-teacher/src/cli/src/IPWeb.AccountingImport.Cli/bin/Debug/net10.0/IPWeb.AccountingImport.Cli.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.45

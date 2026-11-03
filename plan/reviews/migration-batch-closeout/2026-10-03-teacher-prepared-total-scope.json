@@ -1,0 +1,47 @@
+{
+  "schema": "ipweb.teacher.slice-closeout-scope.v1",
+  "report": "教1-3",
+  "status": "ROOT_PASS_WITH_DISCLOSED_LIMITS_COMMIT_APPROVED",
+  "files": [
+    "plan/reviews/migration-batch-closeout/2026-10-03-teacher-prepared-total-second-agent-review-prompt.md",
+    "src/cli/docs/contracts/CHANGELOG.md",
+    "src/cli/docs/contracts/narratives/teacher-prepared-total.md",
+    "src/cli/docs/contracts/teacher-prepared-total.contract.yaml",
+    "src/cli/docs/teacher/report-migration/inventory.json",
+    "src/cli/docs/teacher/report-migration/teacher-migration-checklist.md",
+    "src/cli/docs/teacher/report-migration/teacher-prepared-total/candidate.contract.yaml",
+    "src/cli/docs/teacher/report-migration/teacher-prepared-total/green-and-regression-evidence.md",
+    "src/cli/docs/teacher/report-migration/teacher-prepared-total/isolated-acceptance.json",
+    "src/cli/docs/teacher/report-migration/teacher-prepared-total/red-evidence.json",
+    "src/cli/docs/teacher/report-migration/teacher-prepared-total/reverse-and-QA.md",
+    "src/cli/docs/teacher/report-migration/teacher-prepared-total/sql-acceptance-plan.md",
+    "src/cli/tests/python/test_teacher_prepared_total_oracle.py",
+    "src/cli/tools/acceptance/report_oracles/teacher_integration.py",
+    "plan/reviews/migration-batch-closeout/2026-10-03-teacher-prepared-total-scope.json",
+    "plan/reviews/migration-batch-closeout/2026-10-03-teacher-prepared-total-second-agent-review.md"
+  ],
+  "hashPolicy": "Review/scope membership recorded without circular self-hashes",
+  "cachedDiffCheck": "PASS",
+  "hooks": {
+    "coreHooksPath": "unset",
+    "resolved": "/home/cys/core/projects/udb/.git/hooks",
+    "preCommit": "absent_no_active_hook"
+  },
+  "build": {
+    "fresh": true,
+    "diagnostics": 0,
+    "log": "src/cli/.local/teacher-prepared-total-full-green/build-log.json"
+  },
+  "tests": {
+    "python": 240,
+    "teacherPreparedCases": 13,
+    "runnerExit": 0
+  },
+  "runtime": {
+    "modified": false,
+    "verifiedSourceHashes": 12,
+    "priorBindings": 7
+  },
+  "sql": "PASS_WITH_DISCLOSED_LIMITS",
+  "push": "NOT_AUTHORIZED"
+}

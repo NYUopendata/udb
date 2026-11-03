@@ -1,0 +1,27 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-unqualified-acad-director-114-tvedb",
+      "fileNamePattern": "^教12\\. 學校學術主管不符合聘任資格統計表-以「校」統計\\.xlsx$",
+      "sheetName": "工作表1",
+      "target": {
+        "titleZh": "教12 學校學術主管不符合聘任資格 raw",
+        "legacyForm": "FrmSirdUniversityUnqualifiedAcadDirector",
+        "table": "SIRD_UNQUALIFIED_ACAD_DIRECTOR"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-unqualified-acad-director-114-tvedb",
+        "reportName": "teacher-unqualified-acad-director-raw"
+      },
+      "sourceHeaders": [["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "單位主管類別", "單位名稱", "備註"]],
+      "headers": ["學年度", "設立別", "學校類別", "學校代碼", "學校名稱", "單位主管類別", "單位名稱", "備註"],
+      "stopBefore": [],
+      "columnMapping": [1, 2, 3, 4, 5, 6, 7, 8],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  "dotnet",
+  "test",
+  "/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-build",
+  "--filter",
+  "FullyQualifiedName~TeacherActualMoreThanBasicHoursUnicodeTests",
+  "--logger",
+  "trx;LogFileName=unicode.trx",
+  "--results-directory",
+  "/home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-actual-more-than-basic-hours/evidence/unicode-green-20261102",
+  "-v:q"
+]

@@ -1,0 +1,21 @@
+{
+  "sourceSha256": "bc5b6389e6fdc025fc1ae8ad8b37d70a80593b6a71d1e305ad94f1a7319903bb",
+  "configSha256": "93f2a2eeeb56d8f71ac7c457b30118d772493b9eb2558d5d0ed76b0d956d0a7f",
+  "outputSha256": "cb3fd3c73e93ebf997e0ca106de39f71e7ad642791fd05f07cdc9d0de9f3d166",
+  "validationReportSha256": "e95c81c3469f6c670cbdf1acb84462582c65f47a9e6beb1e3fb024c1bd77e192",
+  "sourceRows": 100,
+  "normalizedRows": 100,
+  "comparedCellsIncludingHeader": 909,
+  "comparedDataCells": 900,
+  "mismatches": 0,
+  "representation": "original integer cells compared as base-10 text; source text compared exactly",
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 100
+  },
+  "reportSuccess": true,
+  "reportChecksPassed": 7,
+  "isolatedRows": 0
+}

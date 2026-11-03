@@ -1,0 +1,3 @@
+*.trx
+gate3-preview.stdout.json
+*.errors.csv

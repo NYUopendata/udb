@@ -1,0 +1,13 @@
+{
+  "paths": {
+    "src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/contract-candidate.md": "fb5400e164772fb72fecc956d15c413e970f78abb664263a190a88395b4bad38",
+    "src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-tvedb.json": "cfb3443d6e6f69d16a9758ef368bbc818243916bab1d576d5341cb80336a64b7",
+    "src/cli/docs/teacher/report-migration/teacher-basic-teach-hours/normalization-moe.json": "38cbc4f99dba19790bae9cb955f16d37683da2adcf0e323d4759c3f1c370389e",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherBasicTeachHoursContractBoundary.cs": "b8574de9be0a9a838a01088a149a3e6121e56a124829844bf5c35916defb8501",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherBasicTeachHoursCommand.cs": "951652cc9ca8ff816bbaddac66ca9def9db3a0570795cde3907fef2a12da3c94",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "8efe388d8dca42a0a1feca0ba1e2d3cf218d6becd04b977b4173c9fa7f839aec",
+    "src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherBasicTeachHoursContractTests.cs": "5a34d0975cdc8bc40983fc1ceba79cd03d65ca10f717d47180431bbb96fc23d9"
+  },
+  "version": "v2 before build/discovery/test",
+  "history": "v1 evidence preserved"
+}

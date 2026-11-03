@@ -1,0 +1,473 @@
+{
+  "captured_utc": "2026-10-13T00:57:37.659375+00:00",
+  "mode": "SELECT-only formal snapshot; rollback on close",
+  "sources": {
+    "moe_first": {
+      "sha256": "08099de43bc018edb9df19275f5e73406e7f7ceb3e5148a12467fb870266ce2e",
+      "school_period_rows": 149
+    },
+    "moe_second": {
+      "sha256": "f576f80fad35e4fad230f3ac283d4db82276486315d582807df0307b3fe80539",
+      "school_period_rows": 149
+    },
+    "tvedb": {
+      "sha256": "eb6141821d996daf86a71b727851bffa9b8c19a824d4138015014f1318f155f2",
+      "school_period_rows": 147
+    }
+  },
+  "query_summary": [
+    "SELECT DB_NAME()",
+    "SELECT sys.columns JOIN sys.types WHERE object_id = target",
+    "SELECT sys.indexes JOIN sys.index_columns JOIN sys.columns WHERE object_id = target",
+    "SELECT COUNT(*) FROM sys.default_constraints/sys.foreign_keys/sys.check_constraints",
+    "SELECT SYS_RPT_MST WHERE (year, semester) = (113,2) or (114,1)",
+    "SELECT target JOIN SYS_RPT_MST LEFT JOIN SYS_B_UNIVERSITY for two periods",
+    "SELECT SYS_B_UNIVERSITY for source school codes",
+    "SELECT sys.sql_modules for report view definition"
+  ],
+  "catalog": "HEIP_114_PRODUCTION",
+  "columns": [
+    {
+      "column_id": 1,
+      "name": "rpt_seq",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": true,
+      "collation_name": null
+    },
+    {
+      "column_id": 2,
+      "name": "serial_number",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": null
+    },
+    {
+      "column_id": 3,
+      "name": "period_key",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 4,
+      "name": "data_source",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 5,
+      "name": "university_key",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 6,
+      "name": "class",
+      "type_name": "varchar",
+      "max_length": 30,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 7,
+      "name": "hours",
+      "type_name": "decimal",
+      "max_length": 9,
+      "precision": 10,
+      "scale": 2,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": null
+    },
+    {
+      "column_id": 8,
+      "name": "active",
+      "type_name": "varchar",
+      "max_length": 1,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 9,
+      "name": "trx_date",
+      "type_name": "varchar",
+      "max_length": 19,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 10,
+      "name": "trx_user",
+      "type_name": "varchar",
+      "max_length": 12,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    {
+      "column_id": 11,
+      "name": "trx_user_serial_key",
+      "type_name": "int",
+      "max_length": 4,
+      "precision": 10,
+      "scale": 0,
+      "is_nullable": false,
+      "is_identity": false,
+      "collation_name": null
+    }
+  ],
+  "indexes": [
+    {
+      "name": "pk_sird_regular_teacher_teaching_hours",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "key_ordinal": 1,
+      "column_name": "rpt_seq"
+    },
+    {
+      "name": "uk_sird_regular_teacher_teaching_hours",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "key_ordinal": 1,
+      "column_name": "serial_number"
+    },
+    {
+      "name": "uk_sird_regular_teacher_teaching_hours",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "key_ordinal": 2,
+      "column_name": "period_key"
+    },
+    {
+      "name": "uk_sird_regular_teacher_teaching_hours",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "key_ordinal": 3,
+      "column_name": "data_source"
+    },
+    {
+      "name": "uk_sird_regular_teacher_teaching_hours",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "key_ordinal": 4,
+      "column_name": "university_key"
+    },
+    {
+      "name": "uk_sird_regular_teacher_teaching_hours",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "key_ordinal": 5,
+      "column_name": "class"
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "default",
+      "n": 0
+    },
+    {
+      "kind": "foreign_key",
+      "n": 0
+    },
+    {
+      "kind": "check",
+      "n": 0
+    }
+  ],
+  "periods": [
+    {
+      "year": 113,
+      "semester": 2,
+      "n": 1,
+      "min_key": "00001F02B421",
+      "max_key": "00001F02B421"
+    },
+    {
+      "year": 114,
+      "semester": 1,
+      "n": 1,
+      "min_key": "00002090C5F2",
+      "max_key": "00002090C5F2"
+    }
+  ],
+  "existing": {
+    "raw_rows": 1176,
+    "by_period_source_class_active": [
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "MOE",
+        "class": "Assistant Prof",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "677.50"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "MOE",
+        "class": "Associate Prof",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "663.00"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "MOE",
+        "class": "Lecturer",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "741.50"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "MOE",
+        "class": "Prof",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "593.50"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "TVEDB",
+        "class": "Assistant Prof",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "744.00"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "TVEDB",
+        "class": "Associate Prof",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "693.00"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "TVEDB",
+        "class": "Lecturer",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "822.00"
+      },
+      {
+        "year": 113,
+        "semester": 2,
+        "data_source": "TVEDB",
+        "class": "Prof",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "617.00"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "MOE",
+        "class": "Assistant Prof",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "677.50"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "MOE",
+        "class": "Associate Prof",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "663.00"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "MOE",
+        "class": "Lecturer",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "742.50"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "MOE",
+        "class": "Prof",
+        "active": "Y",
+        "rows": 74,
+        "sum_hours": "593.50"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "TVEDB",
+        "class": "Assistant Prof",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "747.00"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "TVEDB",
+        "class": "Associate Prof",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "695.00"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "TVEDB",
+        "class": "Lecturer",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "824.00"
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "data_source": "TVEDB",
+        "class": "Prof",
+        "active": "Y",
+        "rows": 73,
+        "sum_hours": "619.00"
+      }
+    ],
+    "serial_numbers": {
+      "1": 1176
+    },
+    "old_reference_rows_by_code": {
+      "0007": 8
+    },
+    "incomplete_school_period_groups": 0
+  },
+  "moe_first_comparison": {
+    "source_groups": 149,
+    "formal_groups": 148,
+    "common_groups": 147,
+    "source_only_keys": [
+      [
+        113,
+        2,
+        "1195"
+      ],
+      [
+        113,
+        2,
+        "1R04"
+      ]
+    ],
+    "formal_only_keys": [
+      [
+        113,
+        2,
+        "1085"
+      ]
+    ],
+    "different_value_keys": []
+  },
+  "moe_second_comparison": {
+    "source_groups": 149,
+    "formal_groups": 148,
+    "common_groups": 148,
+    "source_only_keys": [
+      [
+        113,
+        2,
+        "1R04"
+      ]
+    ],
+    "formal_only_keys": [],
+    "different_value_keys": []
+  },
+  "tvedb_comparison": {
+    "source_groups": 147,
+    "formal_groups": 146,
+    "common_groups": 146,
+    "source_only_keys": [
+      [
+        113,
+        2,
+        "1148"
+      ]
+    ],
+    "formal_only_keys": [],
+    "different_value_keys": []
+  },
+  "reference_count_anomalies": [],
+  "current_reference_for_difference_keys": {
+    "1195": 1,
+    "1085": 1,
+    "1R04": 1,
+    "1148": 1
+  },
+  "old_0007_source_value_match": {
+    "formal_old_rows": 8,
+    "source_periods": [
+      {
+        "year": 113,
+        "semester": 2,
+        "all_four_values_equal": true
+      },
+      {
+        "year": 114,
+        "semester": 1,
+        "all_four_values_equal": true
+      }
+    ]
+  },
+  "view": {
+    "exists": true,
+    "definition_sha256": "516eac7cceea9da402d8fe6bbbd82aa68d61b8903e6ac179080b18feede23082",
+    "class_predicates": [
+      "class = 'Prof'",
+      "class = 'Associate Prof'",
+      "class = 'Assistant Prof'",
+      "class = 'Lecturer'"
+    ]
+  }
+}

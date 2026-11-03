@@ -1,0 +1,126 @@
+{
+  "schema": "teacher11.gate5-closeout.v1",
+  "status": "SCOPED_COMMIT_READY_MAIN_REVIEW_AFTER_COMMIT",
+  "worktree": "/home/cys/core/projects/udb-teacher",
+  "branch": "refactor/teacher",
+  "scope": "114 academic year TVEDB + HEDB main/correction 教11 raw only",
+  "formalWrites": 0,
+  "gate4EvidenceSha256": "eaa75d6a0fde56e0809fe27c954060f75cbee440150fc46921c282a7499fd5f5",
+  "checks": {
+    "fullSolutionBuild": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 13
+    },
+    "fullUnit": {
+      "exit": 0,
+      "counters": {
+        "total": "1504",
+        "executed": "1504",
+        "passed": "1504",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    "architecture": {
+      "exit": 0,
+      "counters": {
+        "total": "37",
+        "executed": "37",
+        "passed": "37",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    "teacher11Python": {
+      "exit": 0,
+      "passed": 1
+    },
+    "gitDiffCheck": {
+      "exit": 0
+    },
+    "preCommitHook": {
+      "path": "/home/cys/core/projects/udb/.git/hooks/pre-commit",
+      "enabled": false
+    }
+  },
+  "staging": {
+    "pathCount": 108,
+    "pathsSha256": "a31f47f1494b576bc151838128d25416c0f1b72243da8d7a4e472a6146410e23",
+    "containsOriginalXlsx": false,
+    "containsLocalPreview": false,
+    "rawLogsTrxVersioned": false,
+    "rawLogsTrxRetainedLocally": 42,
+    "connectionSecretMatches": 0,
+    "originalLogsAndTrxLocalOnly": true
+  },
+  "files": {
+    "gate5-full-build.log": {
+      "sha256": "2c5ea96315f2d9c42fb224a5103136de8bf3bebb8db78df6447e0a18a184b6b6",
+      "size": 14612
+    },
+    "gate5-full-build.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate5-unit.log": {
+      "sha256": "1d82f22a7a6bc05aa087fe27fd4767d47629ecee6c3af1cb1b980a0accce4a9c",
+      "size": 524
+    },
+    "gate5-unit.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate5-architecture.log": {
+      "sha256": "e8310f776c650479d572dcf11065fc51beb6980bbf725da2f08af3f4203a8f3a",
+      "size": 553
+    },
+    "gate5-architecture.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "gate5-python.log": {
+      "sha256": "c346f1228fe88f4ab3cb336ffa610dc3a34ec7c7bb7d05df7a1c222f2d928881",
+      "size": 98
+    },
+    "gate5-python.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    "teacher11-gate5-full-unit.trx": {
+      "sha256": "ee1be32264c12efb0c24f0719bcbf54860b314f2acb712008b466d1a0a3ff3bf",
+      "size": 2360053
+    },
+    "teacher11-gate5-full-architecture.trx": {
+      "sha256": "1114d1d91850d9f4cff845e1b14c1c081436a87d23eae75011dc92a64fe81479",
+      "size": 64184
+    }
+  },
+  "limits": [
+    "112 and 113 years not accepted",
+    "derived view not accepted",
+    "formal import and publication not performed"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "ipweb.teacher.normalized-sheet.v1",
+  "configId": "teacher-basic-teach-hours-114-tvedb",
+  "generatedUtc": "2026-10-13T01:02:23.020670+00:00",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)教19~教21(技職悅音)-回填.xlsx",
+  "sourceSha256": "5376ca612cad4c5a2ae0aad86fccfc9c683303c152f2dfffbd4fb90d9e23b1ec",
+  "sourceSheet": "教19",
+  "sourceHeaderRows": [
+    2,
+    3
+  ],
+  "sourceDataStartRow": 6,
+  "sourceDataEndRow": 152,
+  "sourceDataChecksum": "3484e718e7e61d33c5d14045b0eb1922f031398119d70740286c44ef975a0bca",
+  "outputPath": "/tmp/udb-teacher19-gate2/tvedb/teacher-basic-teach-hours-114-tvedb-teacher-basic-teach-hours-raw-教19-teacher-basic-teach-hours-114-tvedb-3484e718e7e6.normalized.xlsx",
+  "outputSha256": "ac878f4c21ee92b61ad801f8c8bd8b79c83fe72cbb15a707078d0a83584be8d8",
+  "outputFileNamePrefix": "teacher-basic-teach-hours-114-tvedb",
+  "outputReportName": "teacher-basic-teach-hours-raw",
+  "headers": [
+    "學年度",
+    "學期",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "教授",
+    "副教授",
+    "助理教授",
+    "講師"
+  ],
+  "dataRowCount": 147,
+  "dataChecksum": "3484e718e7e61d33c5d14045b0eb1922f031398119d70740286c44ef975a0bca",
+  "expectedDataChecksum": "3484e718e7e61d33c5d14045b0eb1922f031398119d70740286c44ef975a0bca",
+  "allowedDataRowTransforms": [
+    "skipLeadingSourceRows"
+  ],
+  "appliedDataRowTransforms": [
+    "skipLeadingSourceRows"
+  ],
+  "configSha256": "cfb3443d6e6f69d16a9758ef368bbc818243916bab1d576d5341cb80336a64b7",
+  "validationReportSha256": "50f4a15cbd800fb4febd426176c05e9b5ece0aa66cfa187ffa0b32d51f687bdc",
+  "columnMapping": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 6,
+    "count": 147
+  },
+  "declaredLeadingSourceRowsToSkip": 2,
+  "skippedSourceRowCount": 2
+}

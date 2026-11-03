@@ -1,0 +1,13 @@
+{
+  "cwd": "/home/cys/core/projects/udb-teacher",
+  "argv": [
+    "python3",
+    "src/cli/tools/excel/normalize_excel.py",
+    "--source",
+    "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/人事室/教17.私立學校調整學術研究加給情形.xlsx",
+    "--config",
+    "src/cli/docs/teacher/report-migration/teacher-academic-research-adjustment/normalization-moe.json",
+    "--out",
+    "/tmp/udb-teacher17-gate2/moe"
+  ]
+}

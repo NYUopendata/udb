@@ -1,0 +1,13 @@
+{
+  "formalOperations": "SELECT sys.identity_columns only",
+  "formalWrites": 0,
+  "capturedUtc": "2026-11-02T08:23:37.885442+00:00",
+  "identity": [
+    {
+      "name": "rpt_seq",
+      "seed_value": 1,
+      "increment_value": 1,
+      "last_value": 545868
+    }
+  ]
+}

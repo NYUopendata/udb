@@ -1,0 +1,325 @@
+{
+  "schema": "teacher9.formal-schema-readonly-snapshot.v1",
+  "checkedUtc": "2026-10-08T06:38:40.563062+00:00",
+  "database": "HEIP_114_PRODUCTION",
+  "target": "dbo.MOE_TEACHER_AVG_SALARY",
+  "objectIdPresent": true,
+  "method": "ImportExcel/App.config HEIP_Conn parsed in memory; SELECT-only sys.* queries; no connection details recorded; no writes",
+  "queries": {
+    "columns": {
+      "sql": "SELECT c.column_id,c.name,t.name AS type_name,c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,c.collation_name FROM sys.columns c JOIN sys.types t ON c.user_type_id=t.user_type_id WHERE c.object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY') ORDER BY c.column_id",
+      "rows": [
+        {
+          "column_id": 1,
+          "name": "RPT_SEQ",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": true,
+          "collation_name": null
+        },
+        {
+          "column_id": 2,
+          "name": "NON_REGULAR_AVG_SALARY_KEY",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 3,
+          "name": "NON_REGULAR_AVG_SALARY_SERIAL_KEY",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null
+        },
+        {
+          "column_id": 4,
+          "name": "YEAR",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null
+        },
+        {
+          "column_id": 5,
+          "name": "DATA_SOURCE",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 6,
+          "name": "UNIVERSITY_KEY",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 7,
+          "name": "OFFICIAL_POST",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 8,
+          "name": "TEACHER_KIND",
+          "type_name": "varchar",
+          "max_length": 35,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 9,
+          "name": "CONTRACT_RANK",
+          "type_name": "varchar",
+          "max_length": 25,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 10,
+          "name": "AVG_SALARY",
+          "type_name": "varchar",
+          "max_length": 10,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": true,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 11,
+          "name": "AVG_RATIO",
+          "type_name": "varchar",
+          "max_length": 10,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": true,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 12,
+          "name": "HAVE_DATA",
+          "type_name": "varchar",
+          "max_length": 1,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 13,
+          "name": "ACTIVE",
+          "type_name": "varchar",
+          "max_length": 1,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 14,
+          "name": "TRX_DATE",
+          "type_name": "varchar",
+          "max_length": 19,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 15,
+          "name": "TRX_USER_KEY",
+          "type_name": "varchar",
+          "max_length": 12,
+          "precision": 0,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": "Chinese_Taiwan_Stroke_CI_AS"
+        },
+        {
+          "column_id": 16,
+          "name": "TRX_USER_SERIAL_KEY",
+          "type_name": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "is_nullable": false,
+          "is_identity": false,
+          "collation_name": null
+        }
+      ]
+    },
+    "identity": {
+      "sql": "SELECT c.name AS column_name,ic.seed_value,ic.increment_value,ic.last_value FROM sys.identity_columns ic JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id WHERE ic.object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY')",
+      "rows": [
+        {
+          "column_name": "RPT_SEQ",
+          "seed_value": "b'\\x01\\x00\\x00\\x00'",
+          "increment_value": "b'\\x01\\x00\\x00\\x00'",
+          "last_value": "b'|\\xc1\\x00\\x00'"
+        }
+      ]
+    },
+    "indexes": {
+      "sql": "SELECT i.name,i.index_id,i.is_unique,i.is_primary_key,i.is_unique_constraint,i.type_desc,i.has_filter,i.filter_definition,ic.key_ordinal,ic.is_included_column,c.name AS column_name FROM sys.indexes i JOIN sys.index_columns ic ON ic.object_id=i.object_id AND ic.index_id=i.index_id JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id WHERE i.object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY') ORDER BY i.index_id,ic.index_column_id",
+      "rows": [
+        {
+          "name": "PK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 1,
+          "is_unique": true,
+          "is_primary_key": true,
+          "is_unique_constraint": false,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 1,
+          "is_included_column": false,
+          "column_name": "RPT_SEQ"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 1,
+          "is_included_column": false,
+          "column_name": "YEAR"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 2,
+          "is_included_column": false,
+          "column_name": "DATA_SOURCE"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 3,
+          "is_included_column": false,
+          "column_name": "UNIVERSITY_KEY"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 4,
+          "is_included_column": false,
+          "column_name": "OFFICIAL_POST"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 5,
+          "is_included_column": false,
+          "column_name": "TEACHER_KIND"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "index_id": 2,
+          "is_unique": true,
+          "is_primary_key": false,
+          "is_unique_constraint": true,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "filter_definition": null,
+          "key_ordinal": 6,
+          "is_included_column": false,
+          "column_name": "CONTRACT_RANK"
+        }
+      ]
+    },
+    "keyConstraints": {
+      "sql": "SELECT kc.name,kc.type_desc,i.name AS index_name FROM sys.key_constraints kc JOIN sys.indexes i ON i.object_id=kc.parent_object_id AND i.index_id=kc.unique_index_id WHERE kc.parent_object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY') ORDER BY kc.name",
+      "rows": [
+        {
+          "name": "PK_MOE_TEACHER_AVG_SALARY",
+          "type_desc": "PRIMARY_KEY_CONSTRAINT",
+          "index_name": "PK_MOE_TEACHER_AVG_SALARY"
+        },
+        {
+          "name": "UK_MOE_TEACHER_AVG_SALARY",
+          "type_desc": "UNIQUE_CONSTRAINT",
+          "index_name": "UK_MOE_TEACHER_AVG_SALARY"
+        }
+      ]
+    },
+    "checkConstraints": {
+      "sql": "SELECT name,definition,is_disabled,is_not_trusted FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY') ORDER BY name",
+      "rows": []
+    },
+    "defaultConstraints": {
+      "sql": "SELECT dc.name,c.name AS column_name,dc.definition FROM sys.default_constraints dc JOIN sys.columns c ON c.object_id=dc.parent_object_id AND c.column_id=dc.parent_column_id WHERE dc.parent_object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY') ORDER BY dc.name",
+      "rows": []
+    },
+    "foreignKeys": {
+      "sql": "SELECT name,referenced_object_id,is_disabled,is_not_trusted FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID('dbo.MOE_TEACHER_AVG_SALARY') ORDER BY name",
+      "rows": []
+    }
+  }
+}

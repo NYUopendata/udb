@@ -1,0 +1,8 @@
+{
+  "testsExit": 0,
+  "testSha256": "5c01513410fee1296c417f701ab7935de867cb4dc889016d81e169bdb8eaaea2",
+  "sameTestAsRed": true,
+  "runtimeSha256": "3652dd02fd7cc02e59c8e28b1f1b2ab11837817e2f4756e21cb4def93823cbfa",
+  "junitSha256": "5428829c57fad5fc307fa1a553bc5479e19e0eab2be0c8dd783b3d428ee48c0b",
+  "expectedCases": 2
+}

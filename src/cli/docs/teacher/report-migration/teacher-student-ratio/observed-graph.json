@@ -1,0 +1,74 @@
+{
+  "schema": "teacher5.observed-graph-scan.v1",
+  "method": "Exact source-text call and registration pattern scan with line numbers and SHA-256",
+  "expectedGraph": "expected-graph.md",
+  "stageCount": 7,
+  "stages": [
+    {
+      "stage": "ReadSource",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        21,
+        27
+      ]
+    },
+    {
+      "stage": "Validate",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        30
+      ]
+    },
+    {
+      "stage": "ApplyBusinessRules",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        32
+      ]
+    },
+    {
+      "stage": "ShapeTarget",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        34
+      ]
+    },
+    {
+      "stage": "PrepareWrite",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        36
+      ]
+    },
+    {
+      "stage": "Commit",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        57
+      ]
+    },
+    {
+      "stage": "ProjectResult",
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs",
+      "lines": [
+        60
+      ]
+    }
+  ],
+  "checks": {
+    "programRouteLine": 6,
+    "targetPolicyLine": 35,
+    "sqlDuplicateLine": 113,
+    "sqlSequenceLine": 115,
+    "sqlInsertLine": 118,
+    "sqlCommitLine": 119
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Program.cs": "c0ff265ce0f3d98fe2cfc6b285d5404690843b1685d771e655e7f9cffd467f46",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherStudentRatioCommand.cs": "5c8bbec60d47c2bb8d217aee01dfc13fbf4db6d0d88527ea3536af8ceb9ff7fe",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioImporter.cs": "51d9ecffa1d8bcb5163f905fdcf2be6074a6a881cbcc1cbfc2ad1c1bc9ab03a8",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Teacher/TeacherStudentRatioWriteStages.cs": "9b1ffbc283d112a6f4e152a87e109c172f9bb2b4a5f0929febcd39fbd30bfb6e"
+  },
+  "result": "MATCH",
+  "limits": "Static text scan confirms only listed call order and route/policy patterns. It does not prove runtime branches, dataflow, or transaction effects; unit and isolated SQL acceptance cover those separately."
+}

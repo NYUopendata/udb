@@ -1,0 +1,270 @@
+Test run for /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Release/net10.0/IPWeb.AccountingImport.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_12_manifest_and_report_with_all_hashes_and_row_map_are_accepted [19 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_12_manifest_and_report_with_all_hashes_and_row_map_are_accepted() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 126
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C01_normalized_artifacts_and_error_path_reach_importer [12 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   64
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C01_normalized_artifacts_and_error_path_reach_importer() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs:line 27
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_14_bad_original_row_map_is_rejected [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_14_bad_original_row_map_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 145
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "errors", diagnostic: "error-output") [2 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教16命令骨架待實作。\n"
+Not found: "error-output"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs:line 65
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "config", diagnostic: "config") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教16命令骨架待實作。\n"
+Not found: "config"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs:line 65
+   at InvokeStub_TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "configSha256") [2 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 138
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "target", diagnostic: "target") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教16命令骨架待實作。\n"
+Not found: "target"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs:line 65
+   at InvokeStub_TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "validationReportSha256") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 138
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "outputSha256") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 138
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(field: "sourceSha256") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(String field) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 138
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_13_each_artifact_hash_mismatch_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_10_no_old_key_allows_current_key [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_10_no_old_key_allows_current_key() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 112
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "manifest", diagnostic: "manifest") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教16命令骨架待實作。\n"
+Not found: "manifest"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs:line 65
+   at InvokeStub_TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_01_approved_114_flat_source_is_accepted [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_01_approved_114_flat_source_is_accepted() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 13
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(defect: "raw", diagnostic: "normalized") [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "教16命令骨架待實作。\n"
+Not found: "normalized"
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(String defect, String diagnostic) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsCommandTests.cs:line 65
+   at InvokeStub_TeacherPartTimeNotRehireReasonsCommandTests.T16_RED_C02_bad_cli_input_rejects_before_importer_with_diagnostic(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_05_duplicate_school_source_is_rejected [1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_05_duplicate_school_source_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 73
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 5, value: "") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 63
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 8, value: "2147483648") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 63
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 7, value: "-1") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 63
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 6, value: "1.5") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 63
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(column: 5, value: "9") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Int32 column, String value) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 63
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_04_bad_integer_or_total_rejects_with_original_row_and_column(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "sheet") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 27
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "row_count") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 27
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "source") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 27
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(defect: "header") [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(String defect) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 27
+   at InvokeStub_TeacherPartTimeNotRehireReasonsContractTests.T16_RED_02_wrong_source_sheet_row_count_or_header_rejects(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_07_same_count_ignores_existing_active_y [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "ignored"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_07_same_count_ignores_existing_active_y() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 90
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_08_different_count_rejects_existing_key [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "rejected"
+Actual:   "pending"
+           ↑ (pos 0)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_08_different_count_rejects_existing_key() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 97
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_03_each_school_expands_18_reason_codes_and_preserves_zero [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 18
+Actual:   0
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_03_each_school_expands_18_reason_codes_and_preserves_zero() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 38
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_15_failed_conversion_report_is_rejected [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_15_failed_conversion_report_is_rejected() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 151
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_11_issue_csv_has_original_row_school_column_value_reason [< 1 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    ""
+Not found: "source_row,university_id,column_name,raw_"···
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_11_issue_csv_has_original_row_school_column_value_reason() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 120
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_09_old_key_conflict_blocks_current_key_and_names_both_keys [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_09_old_key_conflict_blocks_current_key_and_names_both_keys() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 103
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_06_missing_school_reference_is_rejected_with_original_row [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+  Stack Trace:
+     at IPWeb.AccountingImport.UnitTests.TeacherPartTimeNotRehireReasonsContractTests.T16_RED_06_missing_school_reference_is_rejected_with_original_row() in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherPartTimeNotRehireReasonsContractTests.cs:line 81
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/cys/core/projects/udb-teacher/src/cli/docs/teacher/report-migration/teacher-part-time-not-rehire-reasons/evidence/teacher16-gate2-red.trx
+
+Failed!  - Failed:    31, Passed:     0, Skipped:     0, Total:    31, Duration: 73 ms - IPWeb.AccountingImport.UnitTests.dll (net10.0)

@@ -1,0 +1,110 @@
+{
+  "schema": "ipweb.teacher.degree-formal-reference-acceptance.v1",
+  "queriedAt": "2026-10-07T02:28:19.177323+00:00",
+  "sourceDatabase": "HEIP_114_PRODUCTION",
+  "access": "SELECT_only",
+  "productionWrites": 0,
+  "report": "教1-5",
+  "dimension": "學歷或學位",
+  "notSchoolSystem": true,
+  "formal114ViewByDegree": [
+    {
+      "code": "B",
+      "label": "學士",
+      "groups": 159,
+      "teachers": 1011
+    },
+    {
+      "code": "B1",
+      "label": "副學士",
+      "groups": 37,
+      "teachers": 54
+    },
+    {
+      "code": "D",
+      "label": "博士",
+      "groups": 273,
+      "teachers": 34390
+    },
+    {
+      "code": "M",
+      "label": "碩士",
+      "groups": 266,
+      "teachers": 6107
+    },
+    {
+      "code": "O",
+      "label": "其他",
+      "groups": 42,
+      "teachers": 87
+    }
+  ],
+  "formal114FullRawByEducation": [
+    {
+      "code": "B",
+      "rows": 703,
+      "teachers": 1011
+    },
+    {
+      "code": "B1",
+      "rows": 53,
+      "teachers": 54
+    },
+    {
+      "code": "D",
+      "rows": 25503,
+      "teachers": 34390
+    },
+    {
+      "code": "M",
+      "rows": 4994,
+      "teachers": 6107
+    },
+    {
+      "code": "O",
+      "rows": 86,
+      "teachers": 87
+    }
+  ],
+  "schoolSystemReferenceMatchingDegreeLabels": 0,
+  "summarySourceLabel": "專科",
+  "summaryCandidateCount": 54,
+  "summaryCandidateStatus": "UNAPPROVED_PROFILE_ONLY_MAPPING",
+  "acceptanceContainer": "udb-acceptance-teacher-degree-real-20261007",
+  "acceptanceDatabase": "IPWEB_TEACHER_REAL_DEGREE_20261007",
+  "port": 14350,
+  "snapshotManifestSha256": "d44a0bd55f25abf1adff431e3e5b4b4d1c05525d7bd0eeda493782e403f0470b",
+  "bootstrapSqlSha256": "63db855b2a1d9ac8786a7b21f2e7a656b7c781f7f42ad0e913ed6a64cd184e5c",
+  "degreeViewFormalSha256": "fb7aee71a91f4cfb80c6055b5d84018f54e0a7f205962a3c7be26773cac7f1f5",
+  "degreeViewLocalSha256": "dc58fbf0cda3e2618068a5d7fe8c3843e3005a7cb757b573e6126e6f520afdeb",
+  "degreeViewNonblankLinesEqual": true,
+  "targetRows": 0,
+  "degreeViewRows": 0,
+  "formalSourceReplay": "NOT_RUN",
+  "businessEquivalence": "NOT_DECIDED",
+  "formal114B1DistinctSchools": 35,
+  "statSummarySpecialtyRows": 35,
+  "formalVsStatSchoolTotals": {
+    "comparedSchools": 35,
+    "totalTeachers": 54,
+    "mismatches": 0,
+    "comparison": "school_id_and_total_only",
+    "mappingDecision": "NOT_DECIDED"
+  },
+  "formalLevelReference": {
+    "table": "SSYS_COMBOBOX_LIST",
+    "dataType": "LEVEL",
+    "code": "B1",
+    "name": "副學士",
+    "active": "Y",
+    "sameRowInAcceptanceContainer": true,
+    "specialtyAliasRows": 0
+  },
+  "priorIsolatedAcceptance": {
+    "container": "udb-acceptance-teacher-20261003",
+    "importedBatches": 2,
+    "formal114B1TeacherCountPerBatch": 54,
+    "observedB1TeacherCount": 108,
+    "viewGroups": 37
+  }
+}

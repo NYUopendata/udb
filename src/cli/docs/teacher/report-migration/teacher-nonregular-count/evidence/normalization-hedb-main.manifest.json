@@ -1,0 +1,61 @@
+{
+  "schema": "ipweb.teacher.normalized-sheet.v1",
+  "configId": "teacher-nonregular-count-114-hedb-main",
+  "generatedUtc": "2026-10-08T09:24:16.475271+00:00",
+  "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/高教司/教11. 教育部編制外專任教師數及其比率-以「校」統計(每年10月).xlsx",
+  "sourceSha256": "fb1dd3f63b13a4e9641d80355c1a6342e49522606159371e33d88295805ad3cc",
+  "sourceSheet": "工作表2",
+  "sourceHeaderRows": [
+    1
+  ],
+  "sourceDataStartRow": 2,
+  "sourceDataEndRow": 223,
+  "sourceDataChecksum": "c8d6882cb8614d01b1302a37ac65d8f09e23f2a65d57a1eced7389408908f851",
+  "outputPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-nonregular-count-gate2/hedb-main/teacher-nonregular-count-114-hedb-main-teacher-nonregular-count-raw-工作表2-teacher-nonregular-count-114-hedb-main-c8d6882cb861.normalized.xlsx",
+  "outputSha256": "89da05abc05f2fba1a6726b74433deb33a07c9cbdc2e217699ed4c8e011058ad",
+  "outputFileNamePrefix": "teacher-nonregular-count-114-hedb-main",
+  "outputReportName": "teacher-nonregular-count-raw",
+  "headers": [
+    "學年度",
+    "設立別",
+    "學校類別",
+    "學校代碼",
+    "學校名稱",
+    "教師類別",
+    "專任教師數(不含其它教師)",
+    "編制外總數",
+    "編制外教授",
+    "編制外副教授",
+    "編制外助理教授",
+    "編制外講師",
+    "編制外專任教師比率%"
+  ],
+  "dataRowCount": 222,
+  "dataChecksum": "c8d6882cb8614d01b1302a37ac65d8f09e23f2a65d57a1eced7389408908f851",
+  "expectedDataChecksum": "c8d6882cb8614d01b1302a37ac65d8f09e23f2a65d57a1eced7389408908f851",
+  "allowedDataRowTransforms": [],
+  "appliedDataRowTransforms": [],
+  "configSha256": "eb3e497721c2707f8d8c60fa6f0efd93304345cb030d3166ee9240ca990065a5",
+  "validationReportSha256": "cf38bd4473e48a49e6ffa421ac94ea5b8cf34ab7366ebbc9f1e3fc08081ad181",
+  "columnMapping": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "sourceRowMapping": {
+    "kind": "contiguous",
+    "outputStartRow": 2,
+    "sourceStartRow": 2,
+    "count": 222
+  }
+}

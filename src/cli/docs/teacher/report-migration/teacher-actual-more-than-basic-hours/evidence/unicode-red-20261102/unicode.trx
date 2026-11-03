@@ -1,0 +1,497 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="59b0ffc7-f124-4584-897a-759b7347da8e" name="@cys-dell 2026-11-02 16:17:05" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-02T16:17:05.3207970+08:00" queuing="2026-11-02T16:17:05.3207970+08:00" start="2026-11-02T16:17:04.4475719+08:00" finish="2026-11-02T16:17:05.3519147+08:00" />
+  <TestSettings name="default" id="d95ac863-3db7-43bd-8d43-9424eacff63c">
+    <Deployment runDeploymentRoot="_cys-dell_2026-11-02_16_17_05" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a4b7d575-e93b-40c8-aea6-35282fe50267" testId="b5bce614-c130-7d24-b504-096197985432" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: &quot;資料系&quot;, expectedWritten: 4)" computerName="cys-dell" duration="00:00:00.0004869" startTime="2026-11-02T16:17:05.2982785+08:00" endTime="2026-11-02T16:17:05.2983162+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4b7d575-e93b-40c8-aea6-35282fe50267" />
+    <UnitTestResult executionId="6666cc57-5b84-4de9-84a3-e3076f089cff" testId="d6487d2a-ce5d-cec1-f1a9-0990a1270587" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Latin1_General_100_BIN2&quot;, expected: False)" computerName="cys-dell" duration="00:00:00.0000179" startTime="2026-11-02T16:17:05.2962653+08:00" endTime="2026-11-02T16:17:05.2963051+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6666cc57-5b84-4de9-84a3-e3076f089cff">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: False
+Actual:   True</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 20
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0f0b10f5-30a4-4d6f-8f96-da1860633499" testId="6d302bdf-6a4a-f79a-e063-a0c8fab2c9d7" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;varchar&quot;, length: 150, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: False)" computerName="cys-dell" duration="00:00:00.0006625" startTime="2026-11-02T16:17:05.2953879+08:00" endTime="2026-11-02T16:17:05.2954243+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f0b10f5-30a4-4d6f-8f96-da1860633499">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: False
+Actual:   True</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 20
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="09235d86-775b-463b-9e66-7614a542d5fe" testId="33fb8ad9-80f2-b63b-bebb-4c70e797fa1b" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 150, accepted: True)" computerName="cys-dell" duration="00:00:00.0041837" startTime="2026-11-02T16:17:05.2950947+08:00" endTime="2026-11-02T16:17:05.2951447+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09235d86-775b-463b-9e66-7614a542d5fe" />
+    <UnitTestResult executionId="fbe94fdf-1cc1-4523-8517-0ff673e009b2" testId="d6dc1fd3-2265-6979-ddfd-ea2108c9fc56" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 151, accepted: False)" computerName="cys-dell" duration="00:00:00.0044599" startTime="2026-11-02T16:17:05.2941509+08:00" endTime="2026-11-02T16:17:05.2944102+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fbe94fdf-1cc1-4523-8517-0ff673e009b2" />
+    <UnitTestResult executionId="63fb3016-2d39-4865-8cfe-ebca55aa773f" testId="51e8b422-2db6-38fc-f2c5-da3900dfd937" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 302, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: False)" computerName="cys-dell" duration="00:00:00.0000174" startTime="2026-11-02T16:17:05.2965136+08:00" endTime="2026-11-02T16:17:05.2965510+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63fb3016-2d39-4865-8cfe-ebca55aa773f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: False
+Actual:   True</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 20
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3c0dc050-9de5-4447-b86f-433fb61b5040" testId="9a6ef1da-ce35-694b-95e2-b4c5de885ba6" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 200, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: True)" computerName="cys-dell" duration="00:00:00.0914600" startTime="2026-11-02T16:17:05.1484919+08:00" endTime="2026-11-02T16:17:05.2529427+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c0dc050-9de5-4447-b86f-433fb61b5040">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="42d4b234-2493-4e3a-9683-a85045c2cb28" testId="e8560f92-7518-4934-fc27-ab477ae19104" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: &quot;資料系&quot;, expectedWritten: 0)" computerName="cys-dell" duration="00:00:00.0072008" startTime="2026-11-02T16:17:05.2981446+08:00" endTime="2026-11-02T16:17:05.2981959+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42d4b234-2493-4e3a-9683-a85045c2cb28" />
+    <UnitTestResult executionId="bdd55297-9548-413a-9cfb-00eeea4be04a" testId="9d8087a9-9a35-24b2-dc96-66680cc3c1ee" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: True)" computerName="cys-dell" duration="00:00:00.0087488" startTime="2026-11-02T16:17:05.2677515+08:00" endTime="2026-11-02T16:17:05.2678313+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bdd55297-9548-413a-9cfb-00eeea4be04a">
+      <Output>
+        <ErrorInfo>
+          <Message>NSubstitute.Exceptions.CallSequenceNotFoundException : 
+Expected to receive these calls in order:
+
+    ReadDepartmentStorage(Substitute.IAccountingDbContext|023f4bb9)
+    ValidateReferences(Substitute.IAccountingDbContext|023f4bb9, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+    ReadExisting(Substitute.IAccountingDbContext|023f4bb9, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursTargetRow&gt;)
+
+Actually received matching calls in this order:
+
+    ValidateReferences(Substitute.IAccountingDbContext|023f4bb9, &lt;&gt;z__ReadOnlySingleElementList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+    ReadExisting(Substitute.IAccountingDbContext|023f4bb9, TeacherActualMoreThanBasicHoursTargetRow[])
+
+*** Note: calls to property getters are not considered part of the query. ***</Message>
+          <StackTrace>   at NSubstitute.Core.SequenceChecking.SequenceInOrderAssertion.Assert(IQueryResults queryResult)
+   at NSubstitute.Received.InOrder(Action calls)
+   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 59
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cd4eedf4-48bb-4416-90e3-0e6f12089072" testId="c288016c-3bd4-b75a-698d-a5d498d159db" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: False)" computerName="cys-dell" duration="00:00:00.0002376" startTime="2026-11-02T16:17:05.2658920+08:00" endTime="2026-11-02T16:17:05.2659301+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd4eedf4-48bb-4416-90e3-0e6f12089072">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2cbaea7c-608d-4ee0-9173-32c2f099b338" testId="49c67d47-6095-abcf-e25d-78527838a063" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;varchar&quot;, length: 150, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: False)" computerName="cys-dell" duration="00:00:00.0001454" startTime="2026-11-02T16:17:05.2656255+08:00" endTime="2026-11-02T16:17:05.2656563+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2cbaea7c-608d-4ee0-9173-32c2f099b338">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="36554808-c52f-44e6-b110-fe235867445a" testId="3762d1d0-204f-d6db-aaf4-d9c470c75d95" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;varchar&quot;, length: 150, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: True)" computerName="cys-dell" duration="00:00:00.0002055" startTime="2026-11-02T16:17:05.2650703+08:00" endTime="2026-11-02T16:17:05.2651073+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36554808-c52f-44e6-b110-fe235867445a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bb027c94-7ea5-45e7-8f78-f2e3cc8f759a" testId="21cff56d-b3cf-4585-fabf-e9ad0e6ed217" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: True)" computerName="cys-dell" duration="00:00:00.0020583" startTime="2026-11-02T16:17:05.2952737+08:00" endTime="2026-11-02T16:17:05.2953163+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb027c94-7ea5-45e7-8f78-f2e3cc8f759a" />
+    <UnitTestResult executionId="3be147d6-7f13-4309-977d-ecb33207545f" testId="783a46b9-fcfa-400b-bbd8-3c8284cee8cf" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Latin1_General_100_BIN2&quot;, alreadyExists: False)" computerName="cys-dell" duration="00:00:00.0001208" startTime="2026-11-02T16:17:05.2664074+08:00" endTime="2026-11-02T16:17:05.2664425+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3be147d6-7f13-4309-977d-ecb33207545f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ceef2e2c-2ab2-4ef7-bbd5-563689ca42c2" testId="2ea3a547-9945-01a8-907b-68e486f32e1e" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: True)" computerName="cys-dell" duration="00:00:00.0001353" startTime="2026-11-02T16:17:05.2661548+08:00" endTime="2026-11-02T16:17:05.2661851+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ceef2e2c-2ab2-4ef7-bbd5-563689ca42c2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ade92d28-91ca-43d4-9b4f-2b9904c39bce" testId="cfb4a999-cffd-bef1-062f-6a6897b206ee" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: False)" computerName="cys-dell" duration="00:00:00.0005181" startTime="2026-11-02T16:17:05.2933409+08:00" endTime="2026-11-02T16:17:05.2934003+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ade92d28-91ca-43d4-9b4f-2b9904c39bce">
+      <Output>
+        <ErrorInfo>
+          <Message>NSubstitute.Exceptions.CallSequenceNotFoundException : 
+Expected to receive these calls in order:
+
+    ReadDepartmentStorage(Substitute.IAccountingDbContext|02d26c25)
+    ValidateReferences(Substitute.IAccountingDbContext|02d26c25, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+    ReadExisting(Substitute.IAccountingDbContext|02d26c25, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursTargetRow&gt;)
+
+Actually received matching calls in this order:
+
+    ValidateReferences(Substitute.IAccountingDbContext|02d26c25, &lt;&gt;z__ReadOnlySingleElementList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+    ReadExisting(Substitute.IAccountingDbContext|02d26c25, TeacherActualMoreThanBasicHoursTargetRow[])
+
+*** Note: calls to property getters are not considered part of the query. ***</Message>
+          <StackTrace>   at NSubstitute.Core.SequenceChecking.SequenceInOrderAssertion.Assert(IQueryResults queryResult)
+   at NSubstitute.Received.InOrder(Action calls)
+   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 59
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2bef6f89-faeb-4507-91f1-8ad22c11a095" testId="342aa5df-77ce-9e26-9602-de5226a24851" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: null, length: 0, collation: null, expected: False)" computerName="cys-dell" duration="00:00:00.0000344" startTime="2026-11-02T16:17:05.2956756+08:00" endTime="2026-11-02T16:17:05.2957137+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2bef6f89-faeb-4507-91f1-8ad22c11a095">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: False
+Actual:   True</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 20
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b04a0595-54ae-43b8-90b7-1fe3b1534fcc" testId="789c33c3-4f02-3ce8-2270-30e6bca5cc71" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 200, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: False)" computerName="cys-dell" duration="00:00:00.0000196" startTime="2026-11-02T16:17:05.2960133+08:00" endTime="2026-11-02T16:17:05.2960501+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b04a0595-54ae-43b8-90b7-1fe3b1534fcc">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ
+Expected: False
+Actual:   True</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 20
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="50429f6e-ee1a-402c-8cf0-11280e688b0f" testId="e4df604a-9ef8-58a8-8149-f4ca45ceba0c" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Latin1_General_100_BIN2&quot;, alreadyExists: True)" computerName="cys-dell" duration="00:00:00.0001587" startTime="2026-11-02T16:17:05.2653784+08:00" endTime="2026-11-02T16:17:05.2654099+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50429f6e-ee1a-402c-8cf0-11280e688b0f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ca51e5f6-0c4d-4667-9484-dafd4a913576" testId="94fd78fe-7a02-b00e-c603-85ea334a71e0" testName="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 200, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: False)" computerName="cys-dell" duration="00:00:00.0016230" startTime="2026-11-02T16:17:05.2642705+08:00" endTime="2026-11-02T16:17:05.2643418+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca51e5f6-0c4d-4667-9484-dafd4a913576">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)</Message>
+          <StackTrace>   at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists) in /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs:line 38
+   at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="c288016c-3bd4-b75a-698d-a5d498d159db">
+      <Execution id="cd4eedf4-48bb-4416-90e3-0e6f12089072" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="2ea3a547-9945-01a8-907b-68e486f32e1e">
+      <Execution id="ceef2e2c-2ab2-4ef7-bbd5-563689ca42c2" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 151, accepted: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="d6dc1fd3-2265-6979-ddfd-ea2108c9fc56">
+      <Execution id="fbe94fdf-1cc1-4523-8517-0ff673e009b2" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Latin1_General_100_BIN2&quot;, alreadyExists: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="e4df604a-9ef8-58a8-8149-f4ca45ceba0c">
+      <Execution id="50429f6e-ee1a-402c-8cf0-11280e688b0f" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="9d8087a9-9a35-24b2-dc96-66680cc3c1ee">
+      <Execution id="bdd55297-9548-413a-9cfb-00eeea4be04a" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Latin1_General_100_BIN2&quot;, expected: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="d6487d2a-ce5d-cec1-f1a9-0990a1270587">
+      <Execution id="6666cc57-5b84-4de9-84a3-e3076f089cff" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 200, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="94fd78fe-7a02-b00e-c603-85ea334a71e0">
+      <Execution id="ca51e5f6-0c4d-4667-9484-dafd4a913576" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 200, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="9a6ef1da-ce35-694b-95e2-b4c5de885ba6">
+      <Execution id="3c0dc050-9de5-4447-b86f-433fb61b5040" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 200, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="789c33c3-4f02-3ce8-2270-30e6bca5cc71">
+      <Execution id="b04a0595-54ae-43b8-90b7-1fe3b1534fcc" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="cfb4a999-cffd-bef1-062f-6a6897b206ee">
+      <Execution id="ade92d28-91ca-43d4-9b4f-2b9904c39bce" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;varchar&quot;, length: 150, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="49c67d47-6095-abcf-e25d-78527838a063">
+      <Execution id="2cbaea7c-608d-4ee0-9173-32c2f099b338" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;varchar&quot;, length: 150, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, alreadyExists: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="3762d1d0-204f-d6db-aaf4-d9c470c75d95">
+      <Execution id="36554808-c52f-44e6-b110-fe235867445a" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: null, length: 0, collation: null, expected: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="342aa5df-77ce-9e26-9602-de5226a24851">
+      <Execution id="2bef6f89-faeb-4507-91f1-8ad22c11a095" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: &quot;資料系&quot;, expectedWritten: 0)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="e8560f92-7518-4934-fc27-ab477ae19104">
+      <Execution id="42d4b234-2493-4e3a-9683-a85045c2cb28" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement(units: 150, accepted: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="33fb8ad9-80f2-b63b-bebb-4c70e797fa1b">
+      <Execution id="09235d86-775b-463b-9e66-7614a542d5fe" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_06_department_capacity_uses_utf16_units_without_glyph_replacement" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Latin1_General_100_BIN2&quot;, alreadyExists: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="783a46b9-fcfa-400b-bbd8-3c8284cee8cf">
+      <Execution id="3be147d6-7f13-4309-977d-ecb33207545f" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source(existingName: &quot;資料系&quot;, expectedWritten: 4)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="b5bce614-c130-7d24-b504-096197985432">
+      <Execution id="a4b7d575-e93b-40c8-aea6-35282fe50267" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_05_strict_glyph_group_keeps_existing_and_never_folds_source" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 302, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="51e8b422-2db6-38fc-f2c5-da3900dfd937">
+      <Execution id="63fb3016-2d39-4865-8cfe-ebca55aa773f" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;varchar&quot;, length: 150, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: False)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="6d302bdf-6a4a-f79a-e063-a0c8fab2c9d7">
+      <Execution id="0f0b10f5-30a4-4d6f-8f96-da1860633499" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation" />
+    </UnitTest>
+    <UnitTest name="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: &quot;nvarchar&quot;, length: 300, collation: &quot;Chinese_Taiwan_Stroke_CI_AS&quot;, expected: True)" storage="/home/cys/core/projects/udb-teacher/src/cli/tests/ipweb.accountingimport.unittests/bin/debug/net10.0/ipweb.accountingimport.unittests.dll" id="21cff56d-b3cf-4585-fabf-e9ad0e6ed217">
+      <Execution id="bb027c94-7ea5-45e7-8f78-f2e3cc8f759a" />
+      <TestMethod codeBase="/home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/bin/Debug/net10.0/IPWeb.AccountingImport.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests" name="T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b5bce614-c130-7d24-b504-096197985432" executionId="a4b7d575-e93b-40c8-aea6-35282fe50267" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6487d2a-ce5d-cec1-f1a9-0990a1270587" executionId="6666cc57-5b84-4de9-84a3-e3076f089cff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d302bdf-6a4a-f79a-e063-a0c8fab2c9d7" executionId="0f0b10f5-30a4-4d6f-8f96-da1860633499" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="33fb8ad9-80f2-b63b-bebb-4c70e797fa1b" executionId="09235d86-775b-463b-9e66-7614a542d5fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6dc1fd3-2265-6979-ddfd-ea2108c9fc56" executionId="fbe94fdf-1cc1-4523-8517-0ff673e009b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="51e8b422-2db6-38fc-f2c5-da3900dfd937" executionId="63fb3016-2d39-4865-8cfe-ebca55aa773f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a6ef1da-ce35-694b-95e2-b4c5de885ba6" executionId="3c0dc050-9de5-4447-b86f-433fb61b5040" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e8560f92-7518-4934-fc27-ab477ae19104" executionId="42d4b234-2493-4e3a-9683-a85045c2cb28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d8087a9-9a35-24b2-dc96-66680cc3c1ee" executionId="bdd55297-9548-413a-9cfb-00eeea4be04a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c288016c-3bd4-b75a-698d-a5d498d159db" executionId="cd4eedf4-48bb-4416-90e3-0e6f12089072" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49c67d47-6095-abcf-e25d-78527838a063" executionId="2cbaea7c-608d-4ee0-9173-32c2f099b338" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3762d1d0-204f-d6db-aaf4-d9c470c75d95" executionId="36554808-c52f-44e6-b110-fe235867445a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21cff56d-b3cf-4585-fabf-e9ad0e6ed217" executionId="bb027c94-7ea5-45e7-8f78-f2e3cc8f759a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="783a46b9-fcfa-400b-bbd8-3c8284cee8cf" executionId="3be147d6-7f13-4309-977d-ecb33207545f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ea3a547-9945-01a8-907b-68e486f32e1e" executionId="ceef2e2c-2ab2-4ef7-bbd5-563689ca42c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cfb4a999-cffd-bef1-062f-6a6897b206ee" executionId="ade92d28-91ca-43d4-9b4f-2b9904c39bce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="342aa5df-77ce-9e26-9602-de5226a24851" executionId="2bef6f89-faeb-4507-91f1-8ad22c11a095" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="789c33c3-4f02-3ce8-2270-30e6bca5cc71" executionId="b04a0595-54ae-43b8-90b7-1fe3b1534fcc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4df604a-9ef8-58a8-8149-f4ca45ceba0c" executionId="50429f6e-ee1a-402c-8cf0-11280e688b0f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94fd78fe-7a02-b00e-c603-85ea334a71e0" executionId="ca51e5f6-0c4d-4667-9484-dafd4a913576" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="20" executed="20" passed="5" failed="15" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)
+[xUnit.net 00:00:00.10]   Discovering: IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.31]   Discovered:  IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.34]   Starting:    IPWeb.AccountingImport.UnitTests
+[xUnit.net 00:00:00.47]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.47]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.47]       Stack Trace:
+[xUnit.net 00:00:00.47]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.47]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.47]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.48]       Expected: typeof(System.IO.InvalidDataException)
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(38,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(String type, Int32 length, String collation, Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(Object, Span`1)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]       NSubstitute.Exceptions.CallSequenceNotFoundException : 
+[xUnit.net 00:00:00.48]       Expected to receive these calls in order:
+[xUnit.net 00:00:00.48]       
+[xUnit.net 00:00:00.48]           ReadDepartmentStorage(Substitute.IAccountingDbContext|023f4bb9)
+[xUnit.net 00:00:00.48]           ValidateReferences(Substitute.IAccountingDbContext|023f4bb9, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+[xUnit.net 00:00:00.48]           ReadExisting(Substitute.IAccountingDbContext|023f4bb9, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursTargetRow&gt;)
+[xUnit.net 00:00:00.48]       
+[xUnit.net 00:00:00.48]       Actually received matching calls in this order:
+[xUnit.net 00:00:00.48]       
+[xUnit.net 00:00:00.48]           ValidateReferences(Substitute.IAccountingDbContext|023f4bb9, &lt;&gt;z__ReadOnlySingleElementList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+[xUnit.net 00:00:00.48]           ReadExisting(Substitute.IAccountingDbContext|023f4bb9, TeacherActualMoreThanBasicHoursTargetRow[])
+[xUnit.net 00:00:00.48]       
+[xUnit.net 00:00:00.48]       *** Note: calls to property getters are not considered part of the query. ***
+[xUnit.net 00:00:00.48]       Stack Trace:
+[xUnit.net 00:00:00.48]            at NSubstitute.Core.SequenceChecking.SequenceInOrderAssertion.Assert(IQueryResults queryResult)
+[xUnit.net 00:00:00.48]            at NSubstitute.Received.InOrder(Action calls)
+[xUnit.net 00:00:00.48]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(59,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(Boolean alreadyExists)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.48]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.51]       NSubstitute.Exceptions.CallSequenceNotFoundException : 
+[xUnit.net 00:00:00.51]       Expected to receive these calls in order:
+[xUnit.net 00:00:00.51]       
+[xUnit.net 00:00:00.51]           ReadDepartmentStorage(Substitute.IAccountingDbContext|02d26c25)
+[xUnit.net 00:00:00.51]           ValidateReferences(Substitute.IAccountingDbContext|02d26c25, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+[xUnit.net 00:00:00.51]           ReadExisting(Substitute.IAccountingDbContext|02d26c25, any IReadOnlyList&lt;TeacherActualMoreThanBasicHoursTargetRow&gt;)
+[xUnit.net 00:00:00.51]       
+[xUnit.net 00:00:00.51]       Actually received matching calls in this order:
+[xUnit.net 00:00:00.51]       
+[xUnit.net 00:00:00.51]           ValidateReferences(Substitute.IAccountingDbContext|02d26c25, &lt;&gt;z__ReadOnlySingleElementList&lt;TeacherActualMoreThanBasicHoursProcessGroup&gt;)
+[xUnit.net 00:00:00.51]           ReadExisting(Substitute.IAccountingDbContext|02d26c25, TeacherActualMoreThanBasicHoursTargetRow[])
+[xUnit.net 00:00:00.51]       
+[xUnit.net 00:00:00.51]       *** Note: calls to property getters are not considered part of the query. ***
+[xUnit.net 00:00:00.51]       Stack Trace:
+[xUnit.net 00:00:00.51]            at NSubstitute.Core.SequenceChecking.SequenceInOrderAssertion.Assert(IQueryResults queryResult)
+[xUnit.net 00:00:00.51]            at NSubstitute.Received.InOrder(Action calls)
+[xUnit.net 00:00:00.51]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(59,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(Boolean alreadyExists)
+[xUnit.net 00:00:00.51]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(Object, Span`1)
+[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.51]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.51]       Expected: False
+[xUnit.net 00:00:00.51]       Actual:   True
+[xUnit.net 00:00:00.51]       Stack Trace:
+[xUnit.net 00:00:00.51]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(20,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected)
+[xUnit.net 00:00:00.51]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.51]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.51]       Expected: False
+[xUnit.net 00:00:00.51]       Actual:   True
+[xUnit.net 00:00:00.51]       Stack Trace:
+[xUnit.net 00:00:00.51]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(20,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected)
+[xUnit.net 00:00:00.51]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.51]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.51]       Expected: False
+[xUnit.net 00:00:00.51]       Actual:   True
+[xUnit.net 00:00:00.51]       Stack Trace:
+[xUnit.net 00:00:00.51]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(20,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected)
+[xUnit.net 00:00:00.51]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.51]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.51]       Expected: False
+[xUnit.net 00:00:00.51]       Actual:   True
+[xUnit.net 00:00:00.51]       Stack Trace:
+[xUnit.net 00:00:00.51]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(20,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected)
+[xUnit.net 00:00:00.51]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.51]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.51]       Expected: False
+[xUnit.net 00:00:00.51]       Actual:   True
+[xUnit.net 00:00:00.51]       Stack Trace:
+[xUnit.net 00:00:00.51]         /home/cys/core/projects/udb-teacher/src/cli/tests/IPWeb.AccountingImport.UnitTests/TeacherActualMoreThanBasicHoursUnicodeTests.cs(20,0): at IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(String type, Int32 length, String collation, Boolean expected)
+[xUnit.net 00:00:00.51]            at InvokeStub_TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(Object, Span`1)
+[xUnit.net 00:00:00.51]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.51]   Finished:    IPWeb.AccountingImport.UnitTests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2553795+08:00">
+        <Text>[xUnit.net 00:00:00.47]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: "nvarchar", length: 200, collation: "Chinese_Taiwan_Stroke_CI_AS", alreadyExists: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2647049+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: "nvarchar", length: 200, collation: "Chinese_Taiwan_Stroke_CI_AS", alreadyExists: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2652543+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: "varchar", length: 150, collation: "Chinese_Taiwan_Stroke_CI_AS", alreadyExists: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2654867+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: "nvarchar", length: 300, collation: "Latin1_General_100_BIN2", alreadyExists: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2657433+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: "varchar", length: 150, collation: "Chinese_Taiwan_Stroke_CI_AS", alreadyExists: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2660412+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2662487+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: null, length: 0, collation: null, alreadyExists: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2665406+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(type: "nvarchar", length: 300, collation: "Latin1_General_100_BIN2", alreadyExists: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.2682303+08:00">
+        <Text>[xUnit.net 00:00:00.48]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.3257226+08:00">
+        <Text>[xUnit.net 00:00:00.51]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(alreadyExists: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.3257923+08:00">
+        <Text>[xUnit.net 00:00:00.51]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: "varchar", length: 150, collation: "Chinese_Taiwan_Stroke_CI_AS", expected: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.3258101+08:00">
+        <Text>[xUnit.net 00:00:00.51]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: null, length: 0, collation: null, expected: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.3258350+08:00">
+        <Text>[xUnit.net 00:00:00.51]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: "nvarchar", length: 200, collation: "Chinese_Taiwan_Stroke_CI_AS", expected: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.3258548+08:00">
+        <Text>[xUnit.net 00:00:00.51]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: "nvarchar", length: 300, collation: "Latin1_General_100_BIN2", expected: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="cys-dell" outcome="Error" timestamp="2026-11-02T16:17:05.3258714+08:00">
+        <Text>[xUnit.net 00:00:00.51]     IPWeb.AccountingImport.UnitTests.TeacherActualMoreThanBasicHoursUnicodeTests.T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(type: "nvarchar", length: 302, collation: "Chinese_Taiwan_Stroke_CI_AS", expected: False) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

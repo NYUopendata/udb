@@ -1,0 +1,12 @@
+[
+  "dotnet",
+  "test",
+  "src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+  "--no-restore",
+  "--filter",
+  "FullyQualifiedName~TeacherPartTimeHourlyFare",
+  "--logger",
+  "trx;LogFileName=teacher13-gate3-final.trx",
+  "-v",
+  "quiet"
+]

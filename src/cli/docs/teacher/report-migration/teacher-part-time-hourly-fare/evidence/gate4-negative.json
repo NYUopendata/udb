@@ -1,0 +1,106 @@
+{
+  "schema": "teacher13.gate4.negative.v1",
+  "cases": [
+    {
+      "case": "source-duplicate",
+      "artifactHashes": {
+        "normalizedSha256": "52b953c9e58de986416d839d0e0fd62771bfe5c0a49885b711600034520a3c40",
+        "manifestSha256": "72c5b495f66f4d02ee46c012ae2cccf9f642f31919cc449d114f855cd02c2301",
+        "reportSha256": "d4a6ed02042c7f017a3b2d8c88a983f8849f7a141d89313389947b0bb6d27a53"
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeHourlyFareValidationFailed",
+      "message": "教13來源業務鍵重複：tvedb:2、tvedb:3",
+      "issues": 198,
+      "stdoutSha256": "46332036335d91dbdf3c712a1bdaae10cdb8b36aeeba3137c5dd027c9067f2e5",
+      "before": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      }
+    },
+    {
+      "case": "salary-blank",
+      "artifactHashes": {
+        "normalizedSha256": "5105ebc40bb08b33b2df0e04ed74cebe740c53fa053b7aff5aa91a867c79f5fa",
+        "manifestSha256": "9abbc2e3fc07a8d50f3859a37b9e51bb1e928c85b11a717709e456bcf7b51067",
+        "reportSha256": "d4a6ed02042c7f017a3b2d8c88a983f8849f7a141d89313389947b0bb6d27a53"
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeHourlyFareValidationFailed",
+      "message": "教13 tvedb:19 第 8 欄教授薪額須為整數",
+      "issues": 198,
+      "stdoutSha256": "0febaba76bd2b61f35e31213f3a5b3036eaf9094745fbf510f51713dd52e7a33",
+      "before": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      }
+    },
+    {
+      "case": "salary-noninteger",
+      "artifactHashes": {
+        "normalizedSha256": "486fdf221f387f03ae9f2517100246c9cbc546bc690ef023db87230157e1f39a",
+        "manifestSha256": "a67af0a1ea19f72ef17c75510d225f49857a86bdeb139db4118aa5ce430908fa",
+        "reportSha256": "d4a6ed02042c7f017a3b2d8c88a983f8849f7a141d89313389947b0bb6d27a53"
+      },
+      "exit": 2,
+      "errorCode": "TeacherPartTimeHourlyFareValidationFailed",
+      "message": "教13 tvedb:20 第 9 欄副教授薪額須為整數",
+      "issues": 198,
+      "stdoutSha256": "246a0989044deade357601b08df66117cfe28090c0da4ad9466352b389662dd2",
+      "before": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      },
+      "after": {
+        "database": "IPWEB_TEACHER13_MAIN_20261012",
+        "count": 792,
+        "digestSha256": "8b84d44f8b2f4930baa0e92b302012c8ab115e9a72e3da5ec309f3c170e69cbc",
+        "activeY": 0,
+        "activeN": 792,
+        "uniqueNaturalKeys": 792,
+        "sequenceNowValue": 321704675,
+        "formalWrites": 0
+      }
+    }
+  ],
+  "formalWrites": 0,
+  "result": "PASS"
+}

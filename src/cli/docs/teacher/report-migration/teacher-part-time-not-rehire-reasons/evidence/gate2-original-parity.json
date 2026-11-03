@@ -1,0 +1,16 @@
+{
+  "original_sha256": "b7ff9ca17cad678b7268f5c42666fe54524cad7a7972960cfc9a536ae05cf8b9",
+  "normalized_sha256": "03403dc292bfd772ce79dec9f4db4f0b946f73b2b0c8705bc12ff0d32c5a539e",
+  "manifest_sha256": "09ab8d0c8d696ed59b629610e2d64a93458c2f2fb4393c01b9ab20b5a0e2b588",
+  "report_sha256": "00bb056d7a56ad9c1b0a357bd916c346c555251d45b31e53b0623e96c0e2649a",
+  "source_rows": [
+    2,
+    148
+  ],
+  "data_rows": 147,
+  "compared_data_cells": 3528,
+  "compared_header_cells": 24,
+  "header_mismatches": [],
+  "data_mismatches": [],
+  "manifest_hashes_match": true
+}

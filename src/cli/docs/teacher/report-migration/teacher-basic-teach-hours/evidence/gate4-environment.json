@@ -1,0 +1,27 @@
+{
+  "capturedUtc": "2026-10-13T01:18:22.993714+00:00",
+  "formal": {
+    "catalog": "HEIP_114_PRODUCTION",
+    "access": "SELECT-only",
+    "serverVersion": "Microsoft SQL Server 2019 (RTM-CU32-GDR) (KB5068404) - 15.0.4455.2 (X64) "
+  },
+  "isolated": {
+    "catalog": "IPWEB_TEACHER19_MAIN_20261013",
+    "endpoint": "127.0.0.1:14352",
+    "serverVersion": "Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) ",
+    "container": "udb-acceptance-teacher12-20261012",
+    "containerId": "6ffca218de50",
+    "imageId": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "allowlist": [
+      "IPWEB_TEACHER19_DIFF_20261013",
+      "IPWEB_TEACHER19_DOUBLEKEY_20261013",
+      "IPWEB_TEACHER19_FAULT_20261013",
+      "IPWEB_TEACHER19_INCOMPLETE_20261013",
+      "IPWEB_TEACHER19_MAIN_20261013",
+      "IPWEB_TEACHER19_OLDKEY_20261013",
+      "IPWEB_TEACHER19_PARTIAL_20261013"
+    ]
+  },
+  "formalWrites": 0,
+  "credentialsStored": false
+}

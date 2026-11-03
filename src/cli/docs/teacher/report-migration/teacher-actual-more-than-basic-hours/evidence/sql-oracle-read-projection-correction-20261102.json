@@ -1,0 +1,17 @@
+{
+  "status": "ORACLE_READ_CORRECTION_NOT_RUNTIME_CHANGE",
+  "failedCheck": "empty first-round original-to-SQL source row 2531 key missing",
+  "column": "isced_id varchar(12) Chinese_Taiwan_Stroke_CI_AS",
+  "actualStoredCp950Hex": "b068b3f5bec7aed5",
+  "sourceCodepoints": [
+    "U+9000",
+    "U+5834",
+    "U+5B78",
+    "U+6821"
+  ],
+  "castNvarcharReadMatchesSource": true,
+  "cause": "pymssql UTF-8 SELECT varchar returns CP950 bytes as Latin1 codepoints; SQL nvarchar projection returns source Unicode correctly",
+  "correction": "SELECT textual columns converted to nvarchar for oracle transport only; stored data and expected original remain unchanged",
+  "databaseReset": false,
+  "priorReceipts": "retained; their data hashes use raw driver projection, later receipt hashes use explicit Unicode projection"
+}

@@ -1,0 +1,1 @@
+{"schema": "teacher11.gate4.schema-compare.v1", "database": "IPWEB_TEACHER11_MAIN_20261008", "formalSchemaSnapshotSha256": "1bd063d4870fcadd1ecb7eaab80a20b4c3a3355983a43b9ac5ef0aa63bbbd261", "columns": 19, "indexColumns": 5, "sourceMasterRows": 206, "schemaMatchesFormal": true, "formalWrites": 0, "result": "PASS"}

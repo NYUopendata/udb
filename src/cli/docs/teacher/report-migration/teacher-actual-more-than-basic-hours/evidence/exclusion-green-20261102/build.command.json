@@ -1,0 +1,7 @@
+[
+  "dotnet",
+  "build",
+  "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+  "--no-restore",
+  "-v:q"
+]

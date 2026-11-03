@@ -1,0 +1,78 @@
+{
+  "schema": "teacher7.preprocessing-evidence.v1",
+  "status": "PASS",
+  "configSha256": "2144cef8912ad4daa8fec5b071106c557a079fa1a79ead79dcffe6c34cfc18ae",
+  "command": "python3 src/cli/tools/excel/normalize_excel.py --source <each approved original> --config src/cli/docs/teacher/report-migration/teacher-promotion/normalization.json --out src/cli/.local/teacher-promotion-preprocessing-20261008",
+  "sources": [
+    {
+      "mappingId": "teacher-promotion-113-hedb-third",
+      "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/高教/第三次/教職類/113-高教教7.專任教師升等通過人數及其通過比率.xlsx",
+      "sourceSha256": "06ec22601ee05bb23f21f111c130c2f79009d5a235c1bff1170ea1be9720b63a",
+      "sourceSheet": "工作表1",
+      "sourceDataRows": 145,
+      "outputPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-promotion-preprocessing-20261008/teacher-promotion-113-hedb-teacher-promotion-raw-工作表1-teacher-promotion-113-hedb-third-efde4dc990b8.normalized.xlsx",
+      "outputSha256": "05128b9e97d0d28f0cd131ddae4fb54a5505726e0f6b231a66a7f0bde304f43b",
+      "manifestPath": "src/cli/.local/teacher-promotion-preprocessing-20261008/teacher-promotion-113-hedb-teacher-promotion-raw-工作表1-teacher-promotion-113-hedb-third-efde4dc990b8.manifest.json",
+      "manifestSha256": "88bb009ad062b2abd861b19ddd1b7e17ef40a9a6053a2acce5bcbd30f36f4c67",
+      "validationReportPath": "src/cli/.local/teacher-promotion-preprocessing-20261008/teacher-promotion-113-hedb-teacher-promotion-raw-工作表1-teacher-promotion-113-hedb-third-efde4dc990b8.validation-report.json",
+      "validationReportSha256": "cdb998912f142e42d41534c8f56a721f0352d6b3c0749dc5307f36057fc49c73",
+      "sourceRowMapping": {
+        "kind": "contiguous",
+        "outputStartRow": 2,
+        "sourceStartRow": 2,
+        "count": 145
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "cellDifferencesIncludingHeader": 0,
+      "trailingSpacePromotionCellsOriginal": 14,
+      "trailingSpacePromotionCellsOutput": 14,
+      "isolatedRows": 0
+    },
+    {
+      "mappingId": "teacher-promotion-113-tvedb-third",
+      "sourcePath": "/home/cys/external/plan-work/匯入資料/11410/資訊公開/技專/第三次/教職類/113技專教7.專任教師升等通過人數及其通過比率.xlsx",
+      "sourceSha256": "50aaba22bf295fcdc97e8a1fef1d7a51bd3f019fef69ab6d923482d9245b5152",
+      "sourceSheet": "工作表1",
+      "sourceDataRows": 167,
+      "outputPath": "/home/cys/core/projects/udb-teacher/src/cli/.local/teacher-promotion-preprocessing-20261008/teacher-promotion-113-tvedb-teacher-promotion-raw-工作表1-teacher-promotion-113-tvedb-third-54e09e76b42a.normalized.xlsx",
+      "outputSha256": "f57f55d4cdbd33685c2dbe4ea63c586c46de86268457a8fb9c86b6a04ae78369",
+      "manifestPath": "src/cli/.local/teacher-promotion-preprocessing-20261008/teacher-promotion-113-tvedb-teacher-promotion-raw-工作表1-teacher-promotion-113-tvedb-third-54e09e76b42a.manifest.json",
+      "manifestSha256": "295a6260645fe906e6ba06caf29a2338bf21067ae4dd0808e634062fb02d3670",
+      "validationReportPath": "src/cli/.local/teacher-promotion-preprocessing-20261008/teacher-promotion-113-tvedb-teacher-promotion-raw-工作表1-teacher-promotion-113-tvedb-third-54e09e76b42a.validation-report.json",
+      "validationReportSha256": "10394f01f6a53b3b14371f8e84196d39248f793c3acd1c24f8ad39239cef64b6",
+      "sourceRowMapping": {
+        "kind": "contiguous",
+        "outputStartRow": 2,
+        "sourceStartRow": 2,
+        "count": 167
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "cellDifferencesIncludingHeader": 0,
+      "trailingSpacePromotionCellsOriginal": 0,
+      "trailingSpacePromotionCellsOutput": 0,
+      "isolatedRows": 0
+    }
+  ],
+  "combinedSourceRows": 312,
+  "note": "OOXML source/output matrix compared cell by cell; generated local artifacts remain under src/cli/.local."
+}

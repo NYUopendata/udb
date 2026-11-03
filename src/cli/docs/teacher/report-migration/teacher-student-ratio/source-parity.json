@@ -1,0 +1,167 @@
+{
+  "schema": "teacher5.readonly-source-parity.v1",
+  "years": [
+    {
+      "year": "112",
+      "summary": {
+        "relativePath": "11210/資訊公開/統計處/教職類/教5.日間學制生師比-以「校」統計.xlsx",
+        "sheet": "工作表1",
+        "sha256": "94c97bcdf4e0eaa14b163cbc0bb54cea635fbed6219180504a6538b6ace40784",
+        "worksheetRows": 154,
+        "worksheetColumns": 8,
+        "headerRow": 1,
+        "validRows": 153,
+        "blankRowsAfterHeader": 0
+      },
+      "compilation": {
+        "relativePath": "11210/資訊公開/統計處/(1階)統計處_112學年公開指標資料_(教師類).xlsx",
+        "sheet": "教5",
+        "sha256": "6d62ac8d850181b95b0fc9882c8f63a0368cacd25b0b5a3f7d231daba3667c4b",
+        "worksheetRows": 159,
+        "worksheetColumns": 8,
+        "headerRow": 3,
+        "validRows": 153,
+        "blankRowsAfterHeader": 3
+      },
+      "onlySummarySchoolCodes": [],
+      "onlyCompilationSchoolCodes": [],
+      "fieldDifferenceCounts": {
+        "year": 0,
+        "build": 0,
+        "type": 0,
+        "code": 0,
+        "name": 0,
+        "students": 0,
+        "teachers": 0,
+        "ratio": 0
+      },
+      "fieldDifferenceExampleSchoolCodes": {},
+      "summaryRatioCheck": {
+        "rows": 153,
+        "zeroTeachers": 0,
+        "rounded2Matches": 153,
+        "rounded2Mismatches": 0,
+        "rawExactMatches": 17,
+        "rawExactMismatches": 136,
+        "mismatchSchoolCodes": []
+      },
+      "compilationRatioCheck": {
+        "rows": 153,
+        "zeroTeachers": 0,
+        "rounded2Matches": 153,
+        "rounded2Mismatches": 0,
+        "rawExactMatches": 17,
+        "rawExactMismatches": 136,
+        "mismatchSchoolCodes": []
+      }
+    },
+    {
+      "year": "113",
+      "summary": {
+        "relativePath": "11310/資訊公開/教育部/統計處/教職類/教5.日間學制生師比-以「校」統計.xlsx",
+        "sheet": "工作表2",
+        "sha256": "b3453ee69ca86284497201be6753552d09fa3f6bccae4629d312f466a5b0a046",
+        "worksheetRows": 149,
+        "worksheetColumns": 8,
+        "headerRow": 1,
+        "validRows": 148,
+        "blankRowsAfterHeader": 0
+      },
+      "compilation": {
+        "relativePath": "11310/資訊公開/教育部/統計處/TO平台_113學年公開指標資料_(教師類).xlsx",
+        "sheet": "教5",
+        "sha256": "7c2d73336c703e2152467f769ee5e8661496986bc9327f159a10a2330cff1e4c",
+        "worksheetRows": 1000,
+        "worksheetColumns": 26,
+        "headerRow": 3,
+        "validRows": 148,
+        "blankRowsAfterHeader": 849
+      },
+      "onlySummarySchoolCodes": [],
+      "onlyCompilationSchoolCodes": [],
+      "fieldDifferenceCounts": {
+        "year": 0,
+        "build": 0,
+        "type": 0,
+        "code": 0,
+        "name": 0,
+        "students": 0,
+        "teachers": 0,
+        "ratio": 0
+      },
+      "fieldDifferenceExampleSchoolCodes": {},
+      "summaryRatioCheck": {
+        "rows": 148,
+        "zeroTeachers": 0,
+        "rounded2Matches": 148,
+        "rounded2Mismatches": 0,
+        "rawExactMatches": 17,
+        "rawExactMismatches": 131,
+        "mismatchSchoolCodes": []
+      },
+      "compilationRatioCheck": {
+        "rows": 148,
+        "zeroTeachers": 0,
+        "rounded2Matches": 148,
+        "rounded2Mismatches": 0,
+        "rawExactMatches": 17,
+        "rawExactMismatches": 131,
+        "mismatchSchoolCodes": []
+      }
+    },
+    {
+      "year": "114",
+      "summary": {
+        "relativePath": "11410/資訊公開/教育部/統計處/教職類/教5.日間學制生師比-以「校」統計.xlsx",
+        "sheet": "工作表1",
+        "sha256": "2baadbb424016e39a1252107f9aebfd4814dd2a0f3df72d9b5a56aacdc6fce16",
+        "worksheetRows": 148,
+        "worksheetColumns": 8,
+        "headerRow": 1,
+        "validRows": 147,
+        "blankRowsAfterHeader": 0
+      },
+      "compilation": {
+        "relativePath": "11410/資訊公開/教育部/統計處/TO平台PART1_114學年公開指標資料_(教師類).xlsx",
+        "sheet": "教5",
+        "sha256": "9884ff07191c83ed02b20d53ca552d669baac455bb81f0edccecdf66cd1f0507",
+        "worksheetRows": 150,
+        "worksheetColumns": 8,
+        "headerRow": 3,
+        "validRows": 147,
+        "blankRowsAfterHeader": 0
+      },
+      "onlySummarySchoolCodes": [],
+      "onlyCompilationSchoolCodes": [],
+      "fieldDifferenceCounts": {
+        "year": 0,
+        "build": 0,
+        "type": 0,
+        "code": 0,
+        "name": 0,
+        "students": 0,
+        "teachers": 0,
+        "ratio": 0
+      },
+      "fieldDifferenceExampleSchoolCodes": {},
+      "summaryRatioCheck": {
+        "rows": 147,
+        "zeroTeachers": 0,
+        "rounded2Matches": 147,
+        "rounded2Mismatches": 0,
+        "rawExactMatches": 12,
+        "rawExactMismatches": 135,
+        "mismatchSchoolCodes": []
+      },
+      "compilationRatioCheck": {
+        "rows": 147,
+        "zeroTeachers": 0,
+        "rounded2Matches": 147,
+        "rounded2Mismatches": 0,
+        "rawExactMatches": 12,
+        "rawExactMismatches": 135,
+        "mismatchSchoolCodes": []
+      }
+    }
+  ]
+}

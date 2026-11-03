@@ -1,0 +1,328 @@
+{
+  "schema": "teacher21.gate4.unicode-summary.v1",
+  "status": "candidate_pending_parent_review",
+  "scenarios": [
+    {
+      "label": "unicode-main-tvedb-first",
+      "database": "IPWEB_TEACHER21_UMAIN_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UMAIN_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 4208,
+        "expanded": 33664,
+        "written": 33664,
+        "ignored": 0
+      },
+      "tableRows": 33664,
+      "tableHours": "36128.20",
+      "active": {
+        "N": 33664
+      },
+      "stdoutSha256": "af518ba367a39496b5045907b4f164699d76ad80b07e1afe18a92ac17b119424",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-main-moe-first",
+      "database": "IPWEB_TEACHER21_UMAIN_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UMAIN_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 7404,
+        "expanded": 59232,
+        "written": 59232,
+        "ignored": 0
+      },
+      "tableRows": 92896,
+      "tableHours": "100212.59",
+      "active": {
+        "N": 92896
+      },
+      "stdoutSha256": "7119a727b67667448b246761dbaa847f12028a2dc5cbb9ddaa1b17aa54e543c8",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-main-tvedb-same",
+      "database": "IPWEB_TEACHER21_UMAIN_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UMAIN_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 4208,
+        "expanded": 33664,
+        "written": 0,
+        "ignored": 33664
+      },
+      "tableRows": 92896,
+      "tableHours": "100212.59",
+      "active": {
+        "N": 92896
+      },
+      "stdoutSha256": "5340b27f6e0243c7044dae7145b8a1003889b4895ab99fb5d12824ccf51178b3",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-main-moe-same",
+      "database": "IPWEB_TEACHER21_UMAIN_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UMAIN_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 7404,
+        "expanded": 59232,
+        "written": 0,
+        "ignored": 59232
+      },
+      "tableRows": 92896,
+      "tableHours": "100212.59",
+      "active": {
+        "N": 92896
+      },
+      "stdoutSha256": "a96cc360fa16530503558ba607b40c1e017908601b7b3876673858dc546fab54",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-oldkey-same",
+      "database": "IPWEB_TEACHER21_UOLD_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UOLD_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 4208,
+        "expanded": 33664,
+        "written": 33656,
+        "ignored": 8
+      },
+      "tableRows": 33664,
+      "tableHours": "36128.20",
+      "active": {
+        "N": 33656,
+        "Y": 8
+      },
+      "stdoutSha256": "276f1ab5aaa570989f0fe35b9c6d748c15593dba8dcc5dbbacbbc9743908ce63",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-diff-reject",
+      "database": "IPWEB_TEACHER21_UDIFF_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UDIFF_20261013"
+      },
+      "exit": 2,
+      "success": false,
+      "totals": null,
+      "tableRows": 8,
+      "tableHours": "3.39",
+      "active": {
+        "Y": 8
+      },
+      "stdoutSha256": "f8837ea5bcd6d29514deb9fef331951f73a09e3e7f0f9188b533b2ea87e75f1a",
+      "issuesSha256": "70f8722d02d327976258cf3babc4d04f235f1fcddbc969fd401647e3c4a97967"
+    },
+    {
+      "label": "unicode-partial-complete",
+      "database": "IPWEB_TEACHER21_UPARTIAL_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UPARTIAL_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 7404,
+        "expanded": 59232,
+        "written": 59224,
+        "ignored": 8
+      },
+      "tableRows": 59232,
+      "tableHours": "64084.39",
+      "active": {
+        "N": 59224,
+        "Y": 8
+      },
+      "stdoutSha256": "9da44e7efb282eb2008dc8dfa7f8f18db4938d79e1cdf85a0537e5f7baefeb74",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-fault-reject",
+      "database": "IPWEB_TEACHER21_UFAULT_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UFAULT_20261013"
+      },
+      "exit": 2,
+      "success": false,
+      "totals": null,
+      "tableRows": 8,
+      "tableHours": "2.39",
+      "active": {
+        "Y": 8
+      },
+      "stdoutSha256": "583735d29d9811961e606ca9a883e1153d4a78bb26f84ebc9273a55143d6fc16",
+      "issuesSha256": "86d84449815a6c91ba872530556c0fd71a7c7add59ae8582ec914efeb7e38c64"
+    },
+    {
+      "label": "unicode-fault-retry",
+      "database": "IPWEB_TEACHER21_UFAULT_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UFAULT_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 7404,
+        "expanded": 59232,
+        "written": 59224,
+        "ignored": 8
+      },
+      "tableRows": 59232,
+      "tableHours": "64084.39",
+      "active": {
+        "N": 59224,
+        "Y": 8
+      },
+      "stdoutSha256": "9da44e7efb282eb2008dc8dfa7f8f18db4938d79e1cdf85a0537e5f7baefeb74",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-incomplete-reject",
+      "database": "IPWEB_TEACHER21_UINCOMP_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UINCOMP_20261013"
+      },
+      "exit": 2,
+      "success": false,
+      "totals": null,
+      "tableRows": 7,
+      "tableHours": "6.00",
+      "active": {
+        "Y": 7
+      },
+      "stdoutSha256": "81b19580286bd1edf39cec70fa834d83b05bd81b2354f21de276e1f452048832",
+      "issuesSha256": "e7f098f8ba9f9759dd7572d3bcc24616804e85970e2c576208647483acdb89df"
+    },
+    {
+      "label": "unicode-dual-reject",
+      "database": "IPWEB_TEACHER21_UDUAL_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UDUAL_20261013"
+      },
+      "exit": 2,
+      "success": false,
+      "totals": null,
+      "tableRows": 16,
+      "tableHours": "12.00",
+      "active": {
+        "Y": 16
+      },
+      "stdoutSha256": "032e2df4d903d95171eb5f2877b33483ec2931e5383e3b86ba67f78c9e4bb280",
+      "issuesSha256": "9712b7a6d0b43a11a9e8c1d027223a38505376a7d53c861950f6ecf63e91153d"
+    },
+    {
+      "label": "unicode-transition-tvedb",
+      "database": "IPWEB_TEACHER21_UTRANS_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UTRANS_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 4208,
+        "expanded": 33664,
+        "written": 33632,
+        "ignored": 32
+      },
+      "tableRows": 33680,
+      "tableHours": "36135.20",
+      "active": {
+        "N": 33632,
+        "Y": 48
+      },
+      "stdoutSha256": "ba143715d822da250a91e975bccd1f00edd49cc340428bd113e958cac2264732",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "unicode-transition-moe",
+      "database": "IPWEB_TEACHER21_UTRANS_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_UTRANS_20261013"
+      },
+      "exit": 0,
+      "success": true,
+      "totals": {
+        "original": 7404,
+        "expanded": 59232,
+        "written": 59216,
+        "ignored": 16
+      },
+      "tableRows": 92896,
+      "tableHours": "100212.59",
+      "active": {
+        "N": 92848,
+        "Y": 48
+      },
+      "stdoutSha256": "9264133188291d638caa7d73206841c8b406e53dac055b23c8b5c10492f51190",
+      "issuesSha256": "faeef156321b2c7a722f8d2dfe7a9792348ac0125edd898d956ed1b7ed3a83b6"
+    },
+    {
+      "label": "old-varchar-guard-reject",
+      "database": "IPWEB_TEACHER21_MAIN_20261013",
+      "dsn": {
+        "host": "127.0.0.1,14352",
+        "catalog": "IPWEB_TEACHER21_MAIN_20261013"
+      },
+      "exit": 2,
+      "success": false,
+      "totals": null,
+      "tableRows": 92896,
+      "tableHours": "100212.59",
+      "active": {
+        "N": 92896
+      },
+      "stdoutSha256": "e519f1a7b0a7b5299dde02709107326abecf55193d4fb2451136e197f6ef9d84",
+      "issuesSha256": "b209975a5a29afb7331b2dfdee2dde6178eb0a33adbc8984ecf63176e3e1ca4b"
+    }
+  ],
+  "evidenceSha256": {
+    "gate4-oracle.json": "b67ba2d87021922444aa227563919980c77cbb270dc49d22bf96d689e4979129",
+    "gate4-unicode-main-sql-oracle.json": "6bc2c5f44ae9f1b24fbad415d737834a45464ba37d9687a31145e57c96d17081",
+    "gate4-unicode-old-sql-oracle.json": "325bc259ab8a9c40a6bccee63dbfec06cf215f0163e3bdcb0604c17209435945",
+    "gate4-unicode-partial-sql-oracle.json": "3c178750c3efea9b6533d9be9bc2985b91821dff5d46e3dc84c12acc3f9db9f9",
+    "gate4-unicode-fault-sql-oracle.json": "9fd1fd7776c1d8964e2aee8b7d1501c5dc2830385f8e9b5022ae775e0fea0606",
+    "gate4-unicode-transition-sql-oracle.json": "e5366d14e0b40e1fad2c79b5e8f34983caeaec51d313125d7fdff2e604aa59c2",
+    "gate4-unicode-schema-comparison.json": "01e95dbb92523f2bbe4f018c5c95c4c0c2c73221c94dfb7f7fae603d2eb7820b",
+    "gate4-unicode-existing-collision-check.json": "6a3964bde884fab1d8bb88eacb95549d2479ecc327046f593b0e3f44576b5438",
+    "gate4-unicode-formal-six-values.json": "835b4b5f893c23311a13c9f7ed05d2bc2f006b4c465d40f578baedc449267151",
+    "gate4-formal-final-select.json": "f0d12e1db091511798fac535c16a51885c157595be129994aefe997273e34366",
+    "gate4-unicode-red.log": "05ec14b8cde0427e200019d9cb6081eb6c67350bac42bc9585e4cfc60eb641cc",
+    "gate4-unicode-green.log": "fb66ae1116de3b80f2d73f3021dbf45ddefe0b0be4e7fa51003a9222fdc2453a",
+    "gate4-final-unit.log": "07d8f7a92883cf14ca14c83642f37ea79f91feac05f44137310aee62b664f376",
+    "gate4-final-python.log": "a5db3f6e342fd14462dd80864a539db7f119f3d6e576a5e156740bae11c14c3d",
+    "gate4-final-architecture.log": "5e04d6aca16e7a26b29a1a9e61328452b35a893338676866d9c724c5e765cb58"
+  },
+  "formalAccess": "SELECT only",
+  "formalWrites": 0,
+  "oldVarcharMainPreserved": true
+}

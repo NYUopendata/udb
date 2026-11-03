@@ -1,0 +1,17 @@
+{
+  "schema": "teacher5.source-flat-verification.v1",
+  "command": "dotnet run --project src/cli/docs/teacher/report-migration/teacher-student-ratio/oracle/VerifySourceFlat.csproj -- '/home/cys/external/plan-work/匯入資料/11410/資訊公開/教育部/統計處/教職類/教5.日間學制生師比-以「校」統計.xlsx' src/cli/.local/teacher-student-ratio-contract-check/*.normalized.xlsx src/cli/.local/teacher-student-ratio-contract-check/*.manifest.json src/cli/docs/teacher/report-migration/teacher-student-ratio/normalization.json",
+  "processExit": 0,
+  "result": {
+    "schema": "teacher5.real-source-flat-check.v1",
+    "result": "PASS",
+    "verifiedRows": 147,
+    "sourceSha256": "2baadbb424016e39a1252107f9aebfd4814dd2a0f3df72d9b5a56aacdc6fce16",
+    "normalizedSha256": "b4f6f381e34657c4e3c93db9ba81871b58fa523a606421f48faf09e55796a17b",
+    "manifestSha256": "7ee670be1038056cf36ec21fbdec3cfbee859f3dec6fd051a0a80dd8aca5ad84",
+    "configSha256": "e818e1259d3c1e898b65402a73d33426626c17d2497d68082504bae9ebbd39ab",
+    "sourceDataChecksum": "6aa958b4ac8a29f1056ce210a6eb7864a679a3a99fcd51730c12f019b833c077"
+  },
+  "oracleSourceSha256": "3ddacfdf4f087dcb90012df78e3aceea0c591bf4e1c78852efaa2a3ca3f10341",
+  "limits": "This verifies original-to-flat and manifest for the local 114 original. It does not prove CLI JSON, SQL, or formal database write."
+}
