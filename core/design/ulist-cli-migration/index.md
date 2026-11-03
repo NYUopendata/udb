@@ -7,7 +7,9 @@
 
 **先達成邏輯與功能等價；規則以程式碼為主，文件僅參考，已明確指定的調整另列例外。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
-**目前QA（I31）：67個案例已逐項對照，65項已證、1項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
+**目前QA（I32）：67個案例已逐項對照，65項已證、1項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
+
+I32依使用者核定修正院主管檢查：院內有未停招學系、非不分院且無院主管即報錯，與系主管缺漏無關。394一般／85容器測試通過，詳[I32證據](evidence/implementation-college-manager-i32.json)。
 
 I30依使用者核定加入「每校至少一個校本部」有效檢查，規則為`MainCampusCanNotBeEmpty.Apply`（UL-R04）；實作與驗證範圍見[本批證據](evidence/implementation-main-campus-i30.json)。
 

@@ -19,9 +19,9 @@ public sealed class RuleBoundaryTests
     [InlineData(false, true, "學院", RuleOutcome.Violated)]
     [InlineData(false, true, "不分院", RuleOutcome.NotApplicable)]
     [InlineData(false, true, null, RuleOutcome.Indeterminate)]
-    public void CollegeManager_UsesPerCollegeDepartmentFlag(bool hasManager, bool missing, string? name, RuleOutcome expected)
+    public void CollegeManager_RequiresManagerOnlyForRecruitingCollege(bool hasManager, bool hasRecruitingDepartment, string? name, RuleOutcome expected)
     {
-        var result = CollegeManagerCanNotBeEmpty.Apply(hasManager, missing, name);
+        var result = CollegeManagerCanNotBeEmpty.Apply(hasManager, hasRecruitingDepartment, name);
         Assert.Equal(expected, result.Outcome);
         if (expected == RuleOutcome.Violated) Assert.Equal("ERROR_COL_M", Assert.Single(result.Issues).ErrorKind);
     }

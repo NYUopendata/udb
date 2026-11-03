@@ -54,13 +54,13 @@ internal static class ImportCandidateQuality
         {
             var group = children[college.Key].Where(c => c.Table == "SYS_B_COLLEGE_GROUP").Select(c => departments[(CandidateKey)c.Values["DEPARTMENT_KEY"]!]).ToArray();
             if (group.Length == 0) Add(college, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系", "college-department-empty");
-            var anyMissing = false;
+            var hasRecruitingDepartment = false;
             foreach (var department in group)
             {
                 var programs = children[department.Key].Where(c => c.Table == "SYS_B_DEP_DET").ToArray();
+                if (programs.Any(c => S(c, "STATUS") == "Y")) hasRecruitingDepartment = true;
                 var managerRule = DepartmentManagerCanNotBeEmpty.Apply(HasManager(department.Key, "SYS_B_DEP_TEA"),
                     programs.Select(c => new DepartmentProgram(S(c, "STATUS"), S(c, "SchoolSystemType"))).ToArray());
-                if (managerRule.Outcome == RuleOutcome.Violated) anyMissing = true;
                 foreach (var issue in managerRule.Issues) Add(department, "SYS_B_DEP_TEA", "D_MANAGER", issue.ErrorKind, issue.Message, issue.CheckId, rule: issue.RuleId);
                 if (programs.Length == 0) Add(department, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制", "program-empty");
                 foreach (var program in programs)
@@ -71,7 +71,7 @@ internal static class ImportCandidateQuality
                     foreach (var issue in duration.Issues) Add(program, "SYS_B_DEP_DET", "U_DEP_DET", issue.ErrorKind, issue.Message, issue.CheckId, rule: issue.RuleId, eligibility: eligibility);
                 }
             }
-            var collegeRule = CollegeManagerCanNotBeEmpty.Apply(HasManager(college.Key, "SYS_B_COL_TEA"), anyMissing, S(college, "COLLEGE_NAME"));
+            var collegeRule = CollegeManagerCanNotBeEmpty.Apply(HasManager(college.Key, "SYS_B_COL_TEA"), hasRecruitingDepartment, S(college, "COLLEGE_NAME"));
             foreach (var issue in collegeRule.Issues) Add(college, "SYS_B_COL_TEA", "C_MANAGER", issue.ErrorKind, issue.Message, issue.CheckId, rule: issue.RuleId);
         }
         return result.AsReadOnly();

@@ -6,7 +6,7 @@
 
 I30核定校本部修正後重新通過360項一般／79項容器測試，詳[I30證據](evidence/implementation-main-campus-i30.json)。R04已更新；以下I25全量數字保留為歷史結果，不宣稱已重跑全量。
 
-I31核定全部網址檢查，最新382項一般／81項容器測試通過；新增R20～R22，合計67項案例（65已證／1部分／1未證）。
+I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20～R22。I32核定院主管獨立招生檢查，最新394項一般／85項容器測試通過，更新R08；合計仍為67項案例（65已證／1部分／1未證）。
 
 ## 執行與證據邊界
 
@@ -51,7 +51,7 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | R05 | 已證 | [聯絡primitive][contacts]空／無／合法／非法；[代理規則][business]本列姓名與另一姓名空／不同值；[候選][candidate]IS_AGENT=Y且AGENT_NAME取TEACHER_NAME。 |
 | R06 | 已證 | [專長primitive][contacts]空／問號與當量分開，251及emoji的UTF-16容量；[教師產製][material-plan]250／251；[真實SQL容量][storage]450／451及250／251，不截斷。 |
 | R07 | 已證 | [原年限測試][business]Y／N、零值、不分及NULL區分；I17[候選案例][boundaries]Y／N／未知問號、3.5年及0學分，保留小數與精度調整診斷，Y有2筆issue、N／未知無issue；Additional含不分系只影響輸出資格。原Form品質oracle逐項一致。 |
-| R08 | 已證 | [投影][projection]缺字典、重複字典首筆與診斷；[主管邊界][rule-boundary]院旗標反例；[原碼品質][quality]副校長／Y／N／不分院各自預期，不把院主管旗標自行修正。 |
+| R08 | 已證 | [投影][projection]缺字典、重複字典首筆與診斷；I32依使用者核定修正院主管獨立招生條件。[院主管案例](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CollegeManagerQualityTests.cs)驗有／無院系主管、Y／N、不分院、單位類別、多學制、缺／拒絕學制與跨院隔離；原迴圈保留，核定差異另計。[容器案例](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/CollegeManagerDatabaseTests.cs)驗資料鍵、錯誤表、ledger、Excel及重送。 |
 | R09 | 已證 | I17[角色案例][boundaries]校長President、副校長V_President、兩詞並存仍先副校長、主任Manager、三路教師Teacher；每來源只有一筆正常教師候選，原Form品質結果一致。[WRONG投影][projection]仍保留原始角色。 |
 | R10 | 已證 | I18[文件差異案例][document-rules]三路離職教師仍Accepted且EMPLOYED_STATE原文保留；校外教學仍Accepted且UNIVERSITY_TYPE=2。每案業務欄位與實際原Reader／AppService／DataTable投影相等。對照[格式儲存格](evidence/format-cells.json)表9／10／11第5列及表3第5列；沒有依文件額外刪列。 |
 | R11 | 已證 | I18[匯入案例][document-rules]對內招生／特殊專班及Y／N均保留學制候選與兩分類欄，逐欄對原碼；[書冊SQL][book-db]同時有兩種標籤但STATUS=Y仍列學系及學士，改N才移除學院而保留學校。格式目錄第4列、表4第7列的文件排除不覆蓋原ExportDoc以STATUS篩選的條件；不延伸成完整DOCX驗收。 |

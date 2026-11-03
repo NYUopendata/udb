@@ -88,7 +88,7 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R03 | UniversityMustHaveFoundingHistory | 沿革集合；至少一創校事件 |
 | UL-R04 | MainCampusCanNotBeEmpty | I30使用者核定修正：每校可匯入校區至少一筆分類代碼0；沒有時記「無校本部」品質問題，與公函Y／N及缺全部校區分開 |
 | UL-R05 | DepartmentManagerCanNotBeEmpty | 無Manager且任一學制Stop=Y、類別為一般系所或院設班別/學位學程；依程式 |
-| UL-R06 | CollegeManagerCanNotBeEmpty | 依程式無院主管＋缺系主管所觸發旗標＋名稱不含不分院；旗標疑點另列 |
+| UL-R06 | CollegeManagerCanNotBeEmpty | I32核定：無院主管＋院內至少一系有STATUS=Y學制＋名稱不含不分院；不依賴系主管缺漏或學制單位類別 |
 | UL-R07 | ContactFormatMustBeValid | Phone／Fax／Email 各自結果及 sentinel |
 | UL-R08 | PersonNameMustBeReadable | 姓名空值／問號／HTML實體依明訂政策 |
 | UL-R09 | ExpertiseMustBeReadable | 專長空值、未知值、疑似亂碼，不等同長度 |
@@ -114,11 +114,11 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | 系主管 | 任一學制符合Stop=Y且指定類別 | 結果 |
 |---|---|---|
 | 存在 | 任意 | Passed |
-| 不存在 | 是 | Violated／ERROR_DEP_M，並設定供學院判斷的累積旗標 |
+| 不存在 | 是 | Violated／ERROR_DEP_M；系主管結果不參與院主管判斷 |
 | 不存在 | 否 | NotApplicable |
 | 前置資料無法解析 | 無法求值 | Indeterminate，屬技術資料缺口，不假冒已知合法值 |
 
-類別集合為「一般系所」「院設班別/學位學程」。來源未供值時須重現reader及模型的空值結果，不把文件要求變成新條件。學院規則保留原本旗標的計算順序與作用範圍；是否修正旗標另列行為提案。已指定的IssueDispositionPolicy決定候選寫入。
+類別集合為「一般系所」「院設班別/學位學程」。來源未供值時須重現reader及模型的空值結果，不把文件要求變成新條件。I32依使用者核定，學院直接按其已接受學系／學制的STATUS=Y判斷是否仍招生，不再累積缺系主管旗標；全停招、不分院或已有院主管不產ERROR_COL_M。已指定的IssueDispositionPolicy決定候選寫入。
 
 ## 錯誤與交易
 

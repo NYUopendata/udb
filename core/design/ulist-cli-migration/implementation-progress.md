@@ -318,3 +318,12 @@ I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMin
 - 一般382項、全新容器81項、獨立Python產物檢查6項全部通過；Release build／publish零警告零錯誤，容器移除已確認。HTTP驗收使用受控本機伺服器；真正CLI以不轉送的本機代理處理合成網址。新案例R20～R22使清單為67項（65已證／1部分／1未證）。[I31證據](evidence/implementation-url-accessibility-i31.json)及[規則](url-accessibility.md)保留細節。
 - 完整驗收runner同步支援UrlChecks及來源覆蓋對帳，舊品質oracle另核對核定URL錯誤數量，其他原錯誤仍須逐值相等。本批未重跑13來源／149校四命令全量或實連所有真實網站；不能宣稱真實網站全部可達。表示錯誤而無法產生標準列的儲存格仍是前處理拒絕，不聲稱完成網路檢查。
 - 正式DB未存取、不push；保留其他工作檔與Excel lock。下一輪可使用新validate取得真實輸入的當下網址清單，提交仍限獨立容器驗收；QA-01完整來源資格、B07／B09逐頁版面與其他未核定格式差異仍未結案。
+
+## I32：院主管獨立依招生狀態檢查
+
+- 使用者明確指定「學院內仍有一個學系且沒有停招、學院不是不分院、沒有主管時回報學院無任何學院主管」，並指示修正。UL-R06改用所屬可匯入學系中是否有STATUS=Y學制；不依賴系主管缺漏，也不套系主管的單位類別篩選。已有院主管、全停招、不分院或沒有可用學制時不產此錯誤；缺學制仍有原本的獨立問題。
+- Application使用已建立的院→系→學制關聯，在記憶體彙整，不新增DB查詢；CollegeManagerCanNotBeEmpty.Apply保留純規則介面，參數改名hasRecruitingDepartment。系主管規則、主管角色分類及其他品質條件不改。
+- 每院一筆Quality，來源與DATA_KEY指向學院，維持SYS_B_COL_TEA／C_MANAGER／ERROR_COL_M及「學院無任何學院主管」。容器驗證SBR_IMPORT_ERROR、ledger、Excel定位與同批重送不新增；舊收據不回寫，新validate或依修訂批流程才套用新規則。
+- Legacy原始碼與自動擷取迴圈保持不變。測試adapter從舊College物件獨立判斷，將新增錯誤列ApprovedCollegeManagerRecruitingDepartment；不使用新版規則產expected，不宣稱與原缺系主管旗標完全相同。
+- 有效RED重現系主管已齊仍漏院主管；初版跨院fixture外部ID超長造成測試資料被拒，改為短ID後再取得正確RED。修正後394一般測試、85全新容器測試與Release build／publish通過，零警告零錯誤，容器已移除。新增12個一般案例、4個容器案例；R08更新，67案例總數不變。詳[I32證據](evidence/implementation-college-manager-i32.json)。
+- 本批未存取正式資料庫、未重跑13來源／149校四命令全量或真實網址連線；其他未核定規則不擴張。保留無關工作檔，不push。下一輪仍有QA-01完整來源資格、B07／B09逐頁版面與最新全量回放；不將本批測試當整體結案。若測例失敗先定位來源／關聯／規則，不修改舊原碼或預期來迎合新版；任何正式寫入需求不在本輪界線內。

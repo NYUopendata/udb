@@ -128,6 +128,19 @@ namespace IPWeb.Ulist.LegacyOracle
             {
                 OriginalQualityIssue Issue(string table,string form,string kind,string message)=>new(item.Source.SourceRowId,
                     byObject[item.School].Source.SourceRowId,item.Source.SourceRowId+":"+item.Kind,table,form,kind,message);
+                // Approved college rule: derive eligibility from the original object graph,
+                // independently of the product rule and the old missing-department-manager flag.
+                if(item.Entity is College college && !college.Employees.Any(t=>t.Type=="Manager")
+                    && !college.Name.Contains("不分院")
+                    && college.Departments.Any(d=>d.SystemList.Any(s=>s.Stop=="Y")))
+                {
+                    var issue=Issue("SYS_B_COL_TEA","C_MANAGER","ERROR_COL_M","學院無任何學院主管");
+                    if(!expected.Contains(issue))
+                    {
+                        expected.Add(issue);
+                        differences["ApprovedCollegeManagerRecruitingDepartment"]=differences.GetValueOrDefault("ApprovedCollegeManagerRecruitingDepartment")+1;
+                    }
+                }
                 if(item.Entity is Location campus)
                 {
                     var issue=Issue("SYS_B_UNIVERSITY_AREA","U_AREA","ERROR_AREA_ID","郵遞區號錯誤");

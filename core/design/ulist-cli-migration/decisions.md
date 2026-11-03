@@ -27,7 +27,7 @@
 
 ## 調查已釐清
 
-- 系主管仍按舊招生狀態與類別判斷，院主管按實際旗標條件；不以文件改成全面必填。
+- 系主管仍按舊招生狀態與類別判斷。I32使用者核定院主管按「院內有未停招學系＋非不分院＋無院主管」獨立判斷，不再依賴系主管缺漏；仍非無條件必填。
 - 不分系0年限：匯入仍產issue，但GetEduSystemInfoError依Additional／系名／Comment含不分系排除對外錯誤列；兩個階段分開建模。
 - FrmTeacherQuery整理資料；差異Form直接讀基礎教師與關聯表，沒有Teacher Query前置依賴。前期ACTIVE=Y是公開baseline線索，新版指定baseline並驗證範圍。
 - 缺人員ID不能只因格式Null=N就新增拒絕：依程式允許內部鍵產生；外部ID保留空值，SourceRowId區分每一列。
