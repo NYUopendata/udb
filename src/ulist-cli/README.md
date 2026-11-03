@@ -87,6 +87,8 @@ src/ulist-cli/artifacts/publish/ulist import --mode validate \
 
 候選投影涵蓋17張匯入表；另2張目標表屬後續差異及教師查詢命令。正常教師450字與WRONG教師100字容量分開，decimal非法標記不變0、溢位拒絕、numeric(18,0)精度變化另列結果。品質規則由具名Domain物件執行，保留角色分類先後、重複錯誤及未執行的學院教師分支；六碼郵遞區號、35中文字當量與代理姓名保留已指定例外。SQL escape不加入資料值，單引號依N09保留原貌。
 
+學分與修業年限若無法以decimal精確表示，會列`CreditValue.Precision`／`StudyDuration.Precision`並拒絕該列，保留原文；不接受解析器默默捨入或下溢成0。可精確表示的2.5等數值仍依現有numeric(18,0)契約寫入，並保留`Storage.DecimalRounding`提醒，兩者是不同階段的問題。
+
 校區外部ID重複依舊模型保留首筆，其他來源列記AcceptedExistingParent；空ID則依Location.Create的獨立身份行為保留每筆。候選建立後再次檢查每校一Y，防止唯一Y因父參照重用或欄位拒絕而消失。實際技專5065兩筆ID同為0，投影後會丟Y，已將兩筆列待修正；沒有擴大元培核定跳過範圍。元培四筆仍各有跳過原因。
 
 ## 完整匯入提交及恢復

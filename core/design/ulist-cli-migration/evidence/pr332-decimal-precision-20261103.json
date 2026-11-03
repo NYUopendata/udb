@@ -1,0 +1,28 @@
+{
+  "pr": 332,
+  "review_threads": [
+    "PRRT_kwDOLj6Da86zBMgQ",
+    "PRRT_kwDOLj6Da86zBMhW"
+  ],
+  "reproduced_failures_before_fix": 7,
+  "new_unit_cases": 16,
+  "new_database_cases": 3,
+  "full_unit_passed": 573,
+  "full_container_passed": 137,
+  "source_precision_audit": [
+    {
+      "provider": "高教",
+      "numeric_cells_checked": 20178,
+      "nonnumeric_cells": 60,
+      "not_exactly_representable": []
+    },
+    {
+      "provider": "技專",
+      "numeric_cells_checked": 9291,
+      "nonnumeric_cells": 0,
+      "not_exactly_representable": []
+    }
+  ],
+  "numeric_18_0_rounding_policy_changed": false,
+  "production_database_modified": false
+}
