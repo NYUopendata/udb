@@ -1,0 +1,94 @@
+{
+  "boundary": "I35",
+  "status": "CollegeSchoolFieldsImplementedAndVerified",
+  "base_commit": "cbf6e44f93c1ae64451cf6fc2b106b6536eef7d8",
+  "user_authorization": "做學校本身為學院時",
+  "rule": {
+    "id": "UL-R25",
+    "classification": "Legacy AddUniversityRow UNIVERSITY_SORT=Col; 專科 overrides 學院",
+    "scope": "Accepted derived colleges; existing first representative selection preserved",
+    "required_values": {
+      "校庫學院唯一識別碼": "無",
+      "學院名稱": "無"
+    },
+    "disposition": "Quality",
+    "table": "SYS_B_COLLEGE",
+    "form": "U_COLLEGE",
+    "error_kind": "ERROR_COL",
+    "message": "學校本身為學院時，校庫學院唯一識別碼及學院名稱須皆為無",
+    "data_key": "College key",
+    "rewrites_source": false,
+    "extra_database_queries": 0
+  },
+  "verification": {
+    "unit_passed": 415,
+    "unit_failed": 0,
+    "container_passed": 95,
+    "container_failed": 0,
+    "new_unit_cases": 12,
+    "new_container_cases": 5,
+    "initial_red_failed": 6,
+    "initial_red_passed": 4,
+    "focused_passed_before_two_extra_cases": 10,
+    "release_build_warnings": 0,
+    "release_build_errors": 0,
+    "publish_passed": true,
+    "initial_container_failure": "CS0136 local sheet variable collision in new integration test; renamed and full container rerun passed"
+  },
+  "approved_difference": "ApprovedCollegeSchoolFields",
+  "legacy_original_modified": false,
+  "production_database_accessed": false,
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "95815b55288f14a1f808324ba63aac9e047b9e10eea936287d323ab1acfb6085",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "case_audit": {
+    "total": 69,
+    "verified": 67,
+    "partial": 1,
+    "unverified": 1,
+    "new_cases": [
+      "R24"
+    ]
+  },
+  "source_hashes": {
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/CollegeSchoolFieldsMustBeNone.cs": "d4596f2dd64010af4128a9b9fae13cfd3363d75e8fccf3fc9c0f9a1692ef4d5a",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs": "2c42fe51ae56718b0361e53b68233880329d7ad7a68ef888befb30a3c64a6b56",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyQuality.Adapter.cs": "972bad13c478ff506204ea6e4c05d30a5cbbb8245a446772b70351350eb77688",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CollegeSchoolQualityTests.cs": "34e5e4ab71d21390eee741af554f67123e565a4773b0be1eeee1bc25cf81019e",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/CollegeSchoolDatabaseTests.cs": "d68bde74db408aa3fdc79d8f21f23d49d09da7e58786d2f6f1f15c73bb06cd46"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i35-red-no-restore.log": "2a57a9f82ceaa9010e9b4c5312054662943dab7eb0d1d68b189a3a369bafcf90",
+    "/tmp/ulist-i35-focused.log": "3f8dffa8f0aff2d7fc9fac7ed3abb2317f72df1c1d4a6442518921c19d91db11",
+    "/tmp/ulist-i35-verify.log": "1597bb90b225a017411652356c745d6a5adb3010f7dc6594c45ed54d4223f52d",
+    "/tmp/ulist-i35-container.log": "287c94a5bbda2a788bd064792887d19e9697d9ec1ed6fd813f957c5d64815bf2",
+    "/tmp/ulist-i35-container-final.log": "a2420248dc3a3d8b840832d31dfdcdb7ed8bc987dce5b87095f7fde3a0702ae8",
+    "/tmp/ulist-i35-container-final.json": "7c54a6c1f4b98667a2f7229e5faa5944cbbbf2cd474263f01bd4294822905af2",
+    "/tmp/ulist-i35-container-final-trx/container.trx": "8ad23b52d43633b84b14a0548f856870d7f88e9594512fffdadb0e5e60cb25f9"
+  },
+  "limitations": [
+    "Full 13-source / 149-school four-command acceptance was not rerun.",
+    "Real website sweep was not executed.",
+    "Existing committed receipts retain archived results.",
+    "Validation uses accepted derived college representatives; source eligibility QA-01 is still open.",
+    "B07/B09 visual acceptance and four other business-rule gaps remain."
+  ]
+}

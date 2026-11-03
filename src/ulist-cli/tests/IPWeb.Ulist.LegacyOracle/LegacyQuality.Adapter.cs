@@ -137,6 +137,17 @@ namespace IPWeb.Ulist.LegacyOracle
             {
                 OriginalQualityIssue Issue(string table,string form,string kind,string message)=>new(item.Source.SourceRowId,
                     byObject[item.School].Source.SourceRowId,item.Source.SourceRowId+":"+item.Kind,table,form,kind,message);
+                // Read the classification produced by the untouched AddUniversityRow.
+                if(item.Entity is College collegeFields
+                    && InsertUniversityDataTable.Rows.Cast<DataRow>().Any(r=>
+                        ReferenceEquals(schoolKeys[(string)r["UNIVERSITY_KEY"]].School,item.School)
+                        && (string)r["UNIVERSITY_SORT"]=="Col")
+                    && (collegeFields.CUSTOMIEZ_COLLEGE_ID!="無" || collegeFields.Name!="無"))
+                {
+                    expected.Add(Issue("SYS_B_COLLEGE","U_COLLEGE","ERROR_COL",
+                        "學校本身為學院時，校庫學院唯一識別碼及學院名稱須皆為無"));
+                    differences["ApprovedCollegeSchoolFields"]=differences.GetValueOrDefault("ApprovedCollegeSchoolFields")+1;
+                }
                 // Approved college rule: derive eligibility from the original object graph,
                 // independently of the product rule and the old missing-department-manager flag.
                 if(item.Entity is College college && !college.Employees.Any(t=>t.Type=="Manager")

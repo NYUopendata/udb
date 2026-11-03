@@ -107,6 +107,7 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R22 | BookRowSelection | 依ExportDoc實際條件選取；只將版本硬編碼改成section |
 | UL-R23 | UrlMustBeReachable | 全部標準網址欄位批次HTTP檢查，結果與品質處置分開；詳[網址檢查](url-accessibility.md) |
 | UL-R24 | UniversityTeacherCanNotBeEmpty | 每校至少一名已接受的校聘／院聘／系聘Teacher；主管、WRONG及拒絕列不計，缺少時產一筆校級「學校無任何師資」品質問題 |
+| UL-R25 | CollegeSchoolFieldsMustBeNone | 沿用舊分類Col的學校，其正常衍生學院識別碼與名稱須皆為「無」；每個不符學院一筆品質問題，保留原值與關聯 |
 
 ### DepartmentManagerCanNotBeEmpty 決策表
 

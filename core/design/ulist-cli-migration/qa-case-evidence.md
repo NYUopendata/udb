@@ -1,12 +1,12 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)原64個CaseId、I31新增3項及I34新增1項，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)原64個CaseId、I31新增3項、I34新增1項及I35新增1項，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
 「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I25沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 I30核定校本部修正後重新通過360項一般／79項容器測試，詳[I30證據](evidence/implementation-main-campus-i30.json)。R04已更新；以下I25全量數字保留為歷史結果，不宣稱已重跑全量。
 
-I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20～R22。I32核定院主管獨立招生檢查，最新394項一般／85項容器測試通過，更新R08。I34新增R23校級師資規則，最新403一般／90容器測試通過；合計68項案例（66已證／1部分／1未證）。
+I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20～R22。I32核定院主管獨立招生檢查，最新394項一般／85項容器測試通過，更新R08。I34新增R23校級師資規則，最新403一般／90容器測試通過；I35新增R24學院欄位規則，最新415一般／95容器測試通過；合計69項案例（67已證／1部分／1未證）。
 
 ## 執行與證據邊界
 
@@ -21,7 +21,7 @@ I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20
 
 I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I25已改用產品OpenXML adapter並執行實際CLI。[I25最新證據](evidence/implementation-book-docx.json)包含兩次失敗、快照根因、有效RED→GREEN與最終全量通過。I25當時64案例為62已證／1部分／1未證；I31現況見上方新增案例說明。
 
-## 68個案例（含I31新增3項及I34新增1項）
+## 69個案例（含I31新增3項、I34新增1項及I35新增1項）
 
 ### 標準化與讀取
 
@@ -77,6 +77,12 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
 |---|---|---|
 | R23 | 已證 | [一般案例](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/UniversityTeacherQualityTests.cs)驗三路任一教師、僅主管、WRONG／拒絕列、品質問題仍計入、跨校／來源隔離及拒絕學校；舊物件獨立計算核定差異。[容器案例](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/UniversityTeacherDatabaseTests.cs)驗校級錯誤鍵、ledger、Excel、資料仍匯入及重送不增錯。詳[I34證據](evidence/implementation-university-teacher-i34.json)。 |
+
+### I35學校本身為學院
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| R24 | 已證 | [一般案例](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CollegeSchoolQualityTests.cs)驗兩欄皆無、單／雙欄不符、空值、-、原校名分類優先序、多學院及跨校、拒絕學校；舊分類產物及College物件獨立核對核定差異。[容器案例](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/CollegeSchoolDatabaseTests.cs)驗學院鍵／學校鍵、原值保留、ledger、Excel及重送。範圍是沿用既有來源關聯選出的正常衍生學院，未改首筆代表規則。詳[I35證據](evidence/implementation-college-school-i35.json)。 |
 
 ### 資料庫與結果產物
 
@@ -140,13 +146,13 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06工具目標與缺表回滾由I21補足，不把模型庫等同正式實寫。 |
 | QA-04 | 列明契約缺口已解除 | 狀態／提交／issue／exit對照與恢復介面已固定。I20實際import進程補足有issue重送、查證連線仍失敗時null、報告補齊再重送及基準不可用仍恢復；全部表／配號及報告不重寫。I18 M05已有不同operation競爭同一舊selection；三store TCP原證據仍保留界限。此結論不代表其他書冊或scope案例完成。 |
 | QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；I25已解除新版商業授權相依並驗完整DOCX內容；PMingLiU實際渲染仍待驗收。 |
-| QA-06 | 部分解除 | 原64個ID、I31新增3項及I34新增1項已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
+| QA-06 | 部分解除 | 原64個ID、I31新增3項、I34新增1項及I35新增1項已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
 
 ## I17更正與剩餘工作
 
 I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
 
-目前68項案例：66項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
+目前69項案例：67項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
 
 ## 下一輪順序與停止條件
 

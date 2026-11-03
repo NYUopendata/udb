@@ -20,6 +20,7 @@ I15直接執行舊`FrmRptQueryImport.ImportUniversity`的逐校迴圈，補足18
 | 校本部有效檢查（I30） | 在未修改的舊迴圈結果外，以舊Organization物件的Locations.Any(Category.Id==0)獨立計算核定差異；新版使用具名MainCampusCanNotBeEmpty.Apply | 合成案例與容器驗證；未重新統計全量來源 |
 | 學院主管獨立檢查（I32） | 在原結果外，由舊College物件的主管、院名及所屬學制STATUS=Y獨立判斷，補上原缺系主管旗標漏報，列ApprovedCollegeManagerRecruitingDepartment | 合成案例與容器驗證；未重新統計全量來源 |
 | 每校至少一名師資（I34） | 由舊Organization的校聘、院聘及系聘物件獨立確認Teacher是否存在；無時新增校級問題，列ApprovedUniversityTeacherRequired | 合成案例與容器驗證；未重新統計全量來源 |
+| 學校本身為學院（I35） | 從未改動的AddUniversityRow產物讀UNIVERSITY_SORT，再由舊College物件檢查識別碼／名稱；列ApprovedCollegeSchoolFields，不修改舊錯誤集合 | 合成案例與容器驗證；未重新統計全量來源 |
 | 公函與代理姓名 | 沿用I13的明示人工補值替代；元培只跳過公函自動補值，代理姓名取本人 | 不放寬其他品質檢查 |
 
 舊迴圈產生69筆問題，加上兩項已核定格式差異112筆，合計181筆。以來源列、學校來源、DataKey token、表名、form、kind及訊息七項組合比較完整多重集合，差異為零。先前只證明「報告與DB相同」的限制由這個明確範圍取代，不能擴張為全部輸入資格已由舊Form判定。

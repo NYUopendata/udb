@@ -56,9 +56,15 @@ internal static class ImportCandidateQuality
                 group["SYS_B_UNIVERSITY_AREA"].Any(), HasManager(school.Key, "SYS_B_UNI_TEA"), group["SYS_B_COLLEGE"].Any()))
                 Add(school, issue.Table, issue.Form, issue.Kind, issue.Message, issue.CheckId, rule: "LegacyUniversityQuality", emptyDataKey: true);
         }
+        var schools = byTable["SYS_B_UNIVERSITY"].ToDictionary(c => c.Key);
         var departments = byTable["SYS_B_DEPARTMENT"].ToDictionary(c => c.Key);
         foreach (var college in byTable["SYS_B_COLLEGE"])
         {
+            var school = schools[(CandidateKey)college.Values["UNIVERSITY_KEY"]!];
+            foreach (var issue in CollegeSchoolFieldsMustBeNone.Apply(S(school, "UNIVERSITY_SORT"),
+                S(college, "CUSTOMIEZ_COLLEGE_ID"), S(college, "COLLEGE_NAME")).Issues)
+                Add(college, "SYS_B_COLLEGE", "U_COLLEGE", issue.ErrorKind, issue.Message, issue.CheckId,
+                    column: "校庫學院唯一識別碼、學院名稱", rule: issue.RuleId);
             var group = children[college.Key].Where(c => c.Table == "SYS_B_COLLEGE_GROUP").Select(c => departments[(CandidateKey)c.Values["DEPARTMENT_KEY"]!]).ToArray();
             if (group.Length == 0) Add(college, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系", "college-department-empty");
             var hasRecruitingDepartment = false;
