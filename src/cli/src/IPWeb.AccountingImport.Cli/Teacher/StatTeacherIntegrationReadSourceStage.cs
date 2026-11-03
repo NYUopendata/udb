@@ -92,6 +92,7 @@ public sealed class StatTeacherIntegrationReadSourceStage(StatTeacherIntegration
                 || !string.Equals(Hash(path), root.GetProperty("sourceSha256").GetString(), StringComparison.OrdinalIgnoreCase)
                 || !string.Equals(Hash(request.FilePath), root.GetProperty("outputSha256").GetString(), StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException();
+            VerifyValidationReport(request.SourceManifestPath!, root, path, sourceSheet, configHash!);
             return (path, dataRows, sourceSheet);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException or KeyNotFoundException or InvalidOperationException or ArgumentException or FormatException)
@@ -99,6 +100,43 @@ public sealed class StatTeacherIntegrationReadSourceStage(StatTeacherIntegration
             throw new AccountingImportException([new("SourceProvenanceMismatch", "Source and normalized workbook hashes must match the normalization manifest.", null, null)]);
         }
     }
+    private static void VerifyValidationReport(string manifestPath, JsonElement manifest, string sourcePath, string sourceSheet, string configHash)
+    {
+        var reportPath = manifestPath.EndsWith(".manifest.json", StringComparison.Ordinal)
+            ? manifestPath[..^".manifest.json".Length] + ".validation-report.json"
+            : Path.Combine(Path.GetDirectoryName(manifestPath) ?? "", "validation-report.json");
+        // Hash and parse the same bytes so the validated report is the report we inspect.
+        var bytes = File.ReadAllBytes(reportPath);
+        if (!string.Equals(Convert.ToHexString(SHA256.HashData(bytes)),
+                manifest.GetProperty("validationReportSha256").GetString(), StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException();
+        using var document = JsonDocument.Parse(bytes);
+        var report = document.RootElement;
+        if (report.GetProperty("schema").GetString() != "ipweb.teacher.normalization-validation.v1"
+            || !report.GetProperty("success").GetBoolean()
+            || !SameAbsolutePath(report.GetProperty("manifestPath").GetString(), manifestPath)
+            || !SameAbsolutePath(report.GetProperty("sourcePath").GetString(), sourcePath)
+            || report.GetProperty("sourceSheet").GetString() != sourceSheet
+            || !string.Equals(report.GetProperty("configSha256").GetString(), configHash, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException();
+        var required = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "source_file_unchanged", "data_row_count_preserved", "data_cell_checksum_preserved",
+            "source_data_rows_match_allowed_transforms", "source_data_checksum_recorded",
+            "single_header_row", "definition_sections_removed"
+        };
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var check in report.GetProperty("checks").EnumerateArray())
+        {
+            var name = check.GetProperty("name").GetString();
+            if (string.IsNullOrWhiteSpace(name) || !seen.Add(name) || !check.GetProperty("passed").GetBoolean())
+                throw new InvalidDataException();
+        }
+        if (!required.IsSubsetOf(seen)) throw new InvalidDataException();
+    }
+    private static bool SameAbsolutePath(string? actual, string expected)
+        => !string.IsNullOrWhiteSpace(actual) && Path.IsPathFullyQualified(actual)
+            && string.Equals(Path.GetFullPath(actual), Path.GetFullPath(expected), StringComparison.Ordinal);
     private static bool IsSha256(string? value) => value is not null && Regex.IsMatch(value, "^[0-9a-fA-F]{64}$");
     private static string Hash(string path)
     {

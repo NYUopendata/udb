@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -21,19 +22,53 @@ public sealed class StatTeacherIntegrationProvenanceTests
     [InlineData("headers")]
     [InlineData("columnMapping")]
     [InlineData("sourceRowMapping")]
-    public void Noncanonical_normalization_manifest_is_rejected_before_lookup(string broken)
+    [InlineData("reportMissing")]
+    [InlineData("reportHash")]
+    [InlineData("reportSchema")]
+    [InlineData("reportFailed")]
+    [InlineData("reportManifest")]
+    [InlineData("reportSource")]
+    [InlineData("reportSheet")]
+    [InlineData("reportConfig")]
+    [InlineData("checksMissing")]
+    [InlineData("checkFailed")]
+    [InlineData("checkDuplicate")]
+    [InlineData("reportMalformed")]
+    [InlineData("valid")]
+    [InlineData("validNamedReport")]
+    public void Normalization_report_and_manifest_are_verified_before_lookup(string broken)
     {
         var dir = Directory.CreateTempSubdirectory("teacher-normalization-boundary-").FullName;
         try
         {
             var source = Path.Combine(dir, "source.xlsx");
             var normalized = Path.Combine(dir, "normalized.xlsx");
-            var manifest = Path.Combine(dir, "manifest.json");
+            var manifest = Path.Combine(dir, broken == "validNamedReport" ? "source.manifest.json" : "manifest.json");
             File.WriteAllText(source, "source");
             WriteWorkbook(normalized);
             string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+            var reportPath = Path.Combine(dir, broken == "validNamedReport" ? "source.validation-report.json" : "validation-report.json");
+            var checkNames = new[] { "source_file_unchanged", "data_row_count_preserved", "data_cell_checksum_preserved",
+                "source_data_rows_match_allowed_transforms", "source_data_checksum_recorded", "single_header_row", "definition_sections_removed" };
+            var report = new JsonObject
+            {
+                ["schema"] = broken == "reportSchema" ? "unknown" : "ipweb.teacher.normalization-validation.v1",
+                ["success"] = broken != "reportFailed",
+                ["manifestPath"] = broken == "reportManifest" ? source : manifest,
+                ["sourcePath"] = broken == "reportSource" ? normalized : source,
+                ["sourceSheet"] = broken == "reportSheet" ? "other" : "工作表1",
+                ["configSha256"] = new string(broken == "reportConfig" ? 'c' : 'b', 64),
+                ["checks"] = new JsonArray(checkNames.Select(name => (JsonNode)new JsonObject
+                { ["name"] = name, ["passed"] = !(name == "source_file_unchanged" && broken is "checkFailed" or "reportFailed") }).ToArray()),
+            };
+            if (broken == "checksMissing") report["checks"]!.AsArray().RemoveAt(0);
+            if (broken == "checkDuplicate") report["checks"]!.AsArray().Add(report["checks"]![0]!.DeepClone());
+            File.WriteAllText(reportPath, broken == "reportMalformed" ? "{" : report.ToJsonString());
+            var reportHash = Hash(reportPath);
+            if (broken == "reportMissing") File.Delete(reportPath);
             File.WriteAllText(manifest, JsonSerializer.Serialize(new
             {
+                validationReportSha256 = broken == "reportHash" ? new string('0', 64) : reportHash,
                 schema = broken == "schema" ? "unknown" : "ipweb.teacher.normalized-sheet.v1",
                 configId = broken == "configId" ? "other" : "stat-teacher-integration-114",
                 sourcePath = source,
@@ -58,6 +93,13 @@ public sealed class StatTeacherIntegrationProvenanceTests
                 dataRowCount = 1,
             }));
             var lookup = new Lookup();
+            if (broken is "valid" or "validNamedReport")
+            {
+                Assert.Throws<InvalidOperationException>(() => new StatTeacherIntegrationReadSourceStage(new(), lookup, lookup)
+                    .Execute(new(normalized, "工作表1", true, "json", manifest, OutputPath: Path.Combine(dir, "out.json"))));
+                Assert.Equal(1, lookup.Calls);
+                return;
+            }
             var error = Assert.Throws<AccountingImportException>(() =>
                 new StatTeacherIntegrationReadSourceStage(new(), lookup, lookup)
                     .Execute(new(normalized, "工作表1", true, "json", manifest, OutputPath: Path.Combine(dir, "out.json"))));
