@@ -86,7 +86,7 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R01 | ParentOrganizationMustExist | 校／院／系／單位外部鍵，阻止孤兒關係 |
 | UL-R02 | SourceRecordMustRemainIndependent | 每個來源教師列獨立；同次操作重送保護不等於按人員去重 |
 | UL-R03 | UniversityMustHaveFoundingHistory | 沿革集合；至少一創校事件 |
-| UL-R04 | UniversityMustHaveMainCampus | 校區集合；空集合與缺校本部分開 |
+| UL-R04 | MainCampusCanNotBeEmpty | I30使用者核定修正：每校可匯入校區至少一筆分類代碼0；沒有時記「無校本部」品質問題，與公函Y／N及缺全部校區分開 |
 | UL-R05 | DepartmentManagerCanNotBeEmpty | 無Manager且任一學制Stop=Y、類別為一般系所或院設班別/學位學程；依程式 |
 | UL-R06 | CollegeManagerCanNotBeEmpty | 依程式無院主管＋缺系主管所觸發旗標＋名稱不含不分院；旗標疑點另列 |
 | UL-R07 | ContactFormatMustBeValid | Phone／Fax／Email 各自結果及 sentinel |

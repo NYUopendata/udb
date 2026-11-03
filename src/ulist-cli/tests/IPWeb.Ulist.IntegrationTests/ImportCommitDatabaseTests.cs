@@ -1,7 +1,10 @@
 using System.Data;
 using System.Globalization;
+using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
 using IPWeb.Ulist.Application;
 using IPWeb.Ulist.Infrastructure;
 using Microsoft.Data.SqlClient;
@@ -34,7 +37,7 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
             await clear.ExecuteNonQueryAsync();
         }
     }
-    internal static PreparedImport Prepared(string batch = "batch-a", string section = "third", bool rejectSchool = false)
+    internal static PreparedImport Prepared(string batch = "batch-a", string section = "third", bool rejectSchool = false, string campusCategory = "校本部")
     {
         var root = Path.Combine(AppContext.BaseDirectory,"Fixtures","standard-package");
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"manifest.json")));
@@ -44,7 +47,7 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
         p = p with { Scope = p.Scope with { BatchId = batch, Section = section } };
         void Change(string sheet, Dictionary<string,string?> changes) => p = p with { Tables = p.Tables.Select(t => t.Schema.Name != sheet ? t : new StandardSourceTable(t.Schema,
             t.Rows.Select(r => new StandardSourceRow(r.Schema,r.RowNumber,r.Schema.Headers.Select((h,i) => changes.GetValueOrDefault(h,r.Values[i])))).ToArray())).ToArray() };
-        Change("校區", new() { ["校區分類"]="校本部",["郵遞區號"]="001234" });
+        Change("校區", new() { ["校區分類"]=campusCategory,["郵遞區號"]="001234" });
         Change("行政單位", new() { ["是否獨立聘任教師"]="是",["是否有獨立研究成效者"]="否",["單位類型"]="一級行政單位" });
         Change("學制", new() { ["畢業學分"]="1.5",["一般修業年限"]="1.25",["最高修業年限"]="4",["學制代碼"]="B" });
         foreach(var sheet in new[]{"行政主管","學院主管","系所主管"}) Change(sheet, new(){["是否代理"]="否"});
@@ -62,6 +65,48 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
     private static ImportCommitRequest Request(PreparedImport p,string? replace=null) => ImportCommitIdentity.Create(p.Package,new(),[],replace);
     private static Func<ImportCommitReceipt,IReadOnlyList<ImportRowMap>,CancellationToken,Task<byte[]>> Report(PreparedImport p)
         => (receipt,map,ct)=>new CommittedImportReport().BuildAsync(p,receipt,map,ct);
+
+    [Theory]
+    [InlineData("校本部", 0)]
+    [InlineData("分部", 1)]
+    public async Task MainCampusQualityPersistsToSchoolErrorAndExcelWithoutBlockingImport(string category, int missing)
+    {
+        var p = Prepared(campusCategory: category);
+        var school = p.Package.Tables.Single(t => t.Schema.Name == "學校").Rows.Single();
+        var store = new SqlImportBatchStore(connectionString);
+        var saved = await store.CommitAsync(p, Request(p), Report(p));
+        Assert.Equal(1, await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY"));
+        Assert.Equal(1, await ScalarAsync("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY_AREA WHERE COL_OF_LEETER='Y'"));
+        Assert.Equal(missing, await ScalarAsync("""
+            SELECT COUNT(*) FROM dbo.SBR_IMPORT_ERROR E
+            JOIN dbo.SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY=E.UNIVERSITY_KEY
+            WHERE E.COMMENT=N'無校本部' AND E.DATA_KEY=''
+            AND E.TABLE_NAME='SYS_B_UNIVERSITY_AREA' AND E.ERROR_DATA_FORM='U_AREA' AND E.ERROR_DATA_KIND='ERROR_ADDRESS'
+            """));
+        using var zip = new ZipArchive(new MemoryStream(saved.ReportArchive), ZipArchiveMode.Read);
+        using var bytes = new MemoryStream();
+        using (var entry = zip.GetEntry("import-result.xlsx")!.Open()) await entry.CopyToAsync(bytes);
+        bytes.Position = 0;
+        using var workbook = SpreadsheetDocument.Open(bytes, false);
+        var bookPart = workbook.WorkbookPart ?? throw new InvalidDataException("MissingWorkbook");
+        var sheet = (bookPart.Workbook ?? throw new InvalidDataException("MissingWorkbookRoot")).Descendants<Sheet>().Single(s => s.Name == "Issues");
+        var part = (WorksheetPart)bookPart.GetPartById(sheet.Id!);
+        var rows = (part.Worksheet ?? throw new InvalidDataException("MissingWorksheet")).Descendants<Row>().Select(r => r.Elements<Cell>().Select(c => c.InnerText).ToArray())
+            .Where(r => r.Length > 9 && r[9] == "無校本部").ToArray();
+        Assert.Equal(missing, rows.Length);
+        if (missing == 1)
+        {
+            var row = Assert.Single(rows);
+            Assert.Equal(school.SourceRowId, row[0]);
+            Assert.Equal("UL-R04", row[7]);
+            Assert.Equal("校區分類", row[8]);
+            Assert.Equal("Quality", row[10]);
+        }
+        var replay = await store.CommitAsync(p, Request(p), (_, _, _) => throw new Exception("MustNotRebuild"));
+        Assert.True(replay.AlreadyImported);
+        Assert.Equal(saved.ReportArchive, replay.ReportArchive);
+        Assert.Equal(missing, await ScalarAsync("SELECT COUNT(*) FROM dbo.SBR_IMPORT_ERROR WHERE COMMENT=N'無校本部'"));
+    }
 
     [Theory]
     [InlineData(CommitFault.BeforeRequest)]

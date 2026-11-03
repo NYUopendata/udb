@@ -46,7 +46,6 @@ public static class UniversityImportQuality
             Add("SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校區資料", "campus-empty-in-comment");
             Add("SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "學校無任何校區", "campus-empty-in-import");
         }
-        // Legacy Where(...) == null never emits a main-campus issue.
         if (!hasManager) Add("SYS_B_UNI_TEA", "U_MANAGER", "ERROR_UNI_M", "學校無任何行政主管", "school-manager");
         if (!hasCollege) Add("SYS_B_COLLEGE", "U_COLLEGE", "ERROR_COL", "學校無任何學院", "college-empty");
         return issues.AsReadOnly();

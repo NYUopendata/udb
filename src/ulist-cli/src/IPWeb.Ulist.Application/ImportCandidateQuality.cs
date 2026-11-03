@@ -41,6 +41,10 @@ internal static class ImportCandidateQuality
         foreach (var school in byTable["SYS_B_UNIVERSITY"])
         {
             var group = children[school.Key].ToLookup(c => c.Table);
+            var mainCampus = MainCampusCanNotBeEmpty.Apply(group["SYS_B_UNIVERSITY_AREA"].Select(c => S(c, "UNIVERSITY_TYPE")));
+            foreach (var issue in mainCampus.Issues)
+                Add(school, "SYS_B_UNIVERSITY_AREA", "U_AREA", issue.ErrorKind, issue.Message, issue.CheckId,
+                    column: "校區分類", rule: issue.RuleId, emptyDataKey: true);
             foreach (var issue in UniversityImportQuality.Apply(S(school, "COMMENT"), group["SYS_B_UNIVERSITY_DETAIL"].Select(c => S(c, "MODFIY_TYPE")).ToArray(),
                 group["SYS_B_UNIVERSITY_AREA"].Any(), HasManager(school.Key, "SYS_B_UNI_TEA"), group["SYS_B_COLLEGE"].Any()))
                 Add(school, issue.Table, issue.Form, issue.Kind, issue.Message, issue.CheckId, rule: "LegacyUniversityQuality", emptyDataKey: true);

@@ -115,6 +115,15 @@ namespace IPWeb.Ulist.LegacyOracle
                         (string)row["TABLE_NAME"],(string)row["ERROR_DATA_FORM"],(string)row["ERROR_DATA_KIND"],(string)row["COMMENT"]));
                 }
             var expected=original.ToList();var differences=new Dictionary<string,int>();
+            // Approved correction: retain the untouched legacy result, then independently
+            // check each original school object instead of reproducing Where(...) == null.
+            foreach(var school in schools)
+            {
+                if(school.School.Locations.Any(c=>c.Category.Id==0))continue;
+                expected.Add(new(school.Source.SourceRowId,school.Source.SourceRowId,"",
+                    "SYS_B_UNIVERSITY_AREA","U_AREA","ERROR_ADDRESS","無校本部"));
+                differences["ApprovedMainCampusRequired"]=differences.GetValueOrDefault("ApprovedMainCampusRequired")+1;
+            }
             foreach(var item in tracked)
             {
                 OriginalQualityIssue Issue(string table,string form,string kind,string message)=>new(item.Source.SourceRowId,

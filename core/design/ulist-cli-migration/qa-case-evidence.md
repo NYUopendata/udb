@@ -4,6 +4,8 @@
 
 「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I25沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
+I30核定校本部修正後重新通過360項一般／79項容器測試，詳[I30證據](evidence/implementation-main-campus-i30.json)。R04已更新；以下I25全量數字保留為歷史結果，不宣稱已重跑全量。
+
 ## 執行與證據邊界
 
 - T0：Python最新一般測試為I19的27項；I25未修改或重跑轉換器，重用I14由13份原始檔重新清洗並獨立逐格核對的完整標準套件，驗證輸入hash未變。
@@ -43,7 +45,7 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | R01 | 已證 | [BusinessRuleTests][business]主管存在／缺失、Y／N、一般／院設班別／空類別／NULL明列四種結果；違反只對應ERROR_DEP_M。[邊界測試][rule-boundary]另保留Any遇NULL的順序。 |
 | R02 | 已證 | [來源關聯][relations]三路教師／主管重複來源均保留；[候選][candidate]相同人員ID兩筆不同鍵；I16[13主管案例][managers]三路各13筆同名同ID仍有13教師及13關係。不主張人員主檔去重。 |
 | R03 | 已證 | [來源關聯][relations]母資料缺失／被拒、跨校跨院不誤接及[投影][projection]無孤兒；I17[順序案例][boundaries]反轉母子表及列，逐欄業務值／來源處置／問題重複基數不變，兩筆教師均接指定系鍵。前提為父ID唯一；重複父ID仍依原碼取首筆，不擴張為任意重排不變。 |
-| R04 | 已證 | [原碼品質測試][quality]空子集合產8筆原問題，含兩筆不同缺校區訊息；不新增Where==null永遠不成立的「無校本部」。I15原Form迴圈執行，正常物件品質與181筆存庫錯誤一致。 |
+| R04 | 已證 | I30依使用者核定新增UL-R04：[校本部測試](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/MainCampusQualityTests.cs)覆蓋分類、空集合、被拒與跨校隔離；[原碼品質測試][quality]保留8筆舊問題，另計1筆核定「無校本部」。容器比對品質錯誤、Excel及重送見[I30證據](evidence/implementation-main-campus-i30.json)。I15的181筆為修正前歷史證據，本輪未重跑全量來源。 |
 | R05 | 已證 | [聯絡primitive][contacts]空／無／合法／非法；[代理規則][business]本列姓名與另一姓名空／不同值；[候選][candidate]IS_AGENT=Y且AGENT_NAME取TEACHER_NAME。 |
 | R06 | 已證 | [專長primitive][contacts]空／問號與當量分開，251及emoji的UTF-16容量；[教師產製][material-plan]250／251；[真實SQL容量][storage]450／451及250／251，不截斷。 |
 | R07 | 已證 | [原年限測試][business]Y／N、零值、不分及NULL區分；I17[候選案例][boundaries]Y／N／未知問號、3.5年及0學分，保留小數與精度調整診斷，Y有2筆issue、N／未知無issue；Additional含不分系只影響輸出資格。原Form品質oracle逐項一致。 |

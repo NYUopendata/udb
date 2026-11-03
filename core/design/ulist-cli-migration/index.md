@@ -9,6 +9,8 @@
 
 **目前QA（I25）：64個案例已逐項對照，62項已證、1項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
 
+I30依使用者核定加入「每校至少一個校本部」有效檢查，規則為`MainCampusCanNotBeEmpty.Apply`（UL-R04）；實作與驗證範圍見[本批證據](evidence/implementation-main-campus-i30.json)。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。

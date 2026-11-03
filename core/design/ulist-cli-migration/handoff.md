@@ -2,7 +2,7 @@
 
 ## 當前邊界
 
-最新I29已依使用者指示下載PMingLiU 6.90並驗證內部字型名稱及fontconfig解析。I28的缺字型資源條件已解除；實際逐頁驗收尚未執行，整體仍未完成。後續渲染必須帶入本頁末段的`FONTCONFIG_FILE`，見[下載證據](evidence/font-resource-download-i29.json)。
+最新I30新增有效校本部檢查（UL-R04），依使用者核定取代新版對舊缺陷的相容行為；詳細處置與驗證見末段及[I30證據](evidence/implementation-main-campus-i30.json)。I29的PMingLiU資源已可用，QA-01完整來源資格與B07／B09逐頁驗收仍待完成。
 
 最近產品變更I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
 
@@ -303,3 +303,12 @@ I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMin
 - 原程式只指定字型名稱，未鎖版本；本次取得6.90，不宣稱與舊操作主機的字型檔完全相同。下載來源、套件／字型hash及內部metadata見[下載證據](evidence/font-resource-download-i29.json)。EXE／TTC保留在repository外，不加入Git。
 - I28的缺字型資源條件已解除；B07／B09仍待實際渲染與舊／新版逐頁檢查，本次沒有新增頁面驗收結論，也未更動產品的`FontRenderingVerified=false`。現有62已證／1部分／1未證不變。
 - 本批僅下載、字型辨識與交接文件更新，未存取資料庫、未重跑功能測試、不push。下一步使用上述環境設定及既有私有DOCX，驗證長姓名／簡史／多頁表格、缺字截字、聯絡欄與孤章。
+
+## I30：核定新增有效校本部檢查
+
+- 使用者明示「新版的新增校本部有效檢查，驗證可用則移除舊流程使用的方式」。新增`MainCampusCanNotBeEmpty.Apply`（UL-R04），每校可匯入校區至少一筆分類0（本部／校本部）。空集合、僅分校、未知分類或校本部被拒時產生一筆校級「無校本部」品質問題；公函Y不等於校本部，校本部為N仍可通過，允許多筆校本部。
+- Application按學校關聯分組呼叫，使用已預取的候選清單，不新增DB查詢；錯誤以學校來源定位，DATA_KEY空、SYS_B_UNIVERSITY_AREA／U_AREA／ERROR_ADDRESS，進入SBR_IMPORT_ERROR及結果Excel。沿用品質問題可匯入的既有處置，不改成整校拒絕。被拒的學校不產生孤兒錯誤。
+- 新版已移除保留舊失效判斷的相容處理及「不應報無校本部」斷言。legacy原碼與生成的原迴圈保留歷史基準；oracle另從原Organization校區物件獨立判斷，列ApprovedMainCampusRequired，不呼叫新版規則計算期望。
+- 驗收含有／無校本部、空集合、拒絕校區、跨校隔離、多筆校本部、分類與公函旗標獨立，以及容器中的錯誤表／Excel／重送。360項一般測試、79項全新容器測試及Release build／publish通過，零警告零錯誤，容器移除已確認。執行結果及失敗迭代見[I30證據](evidence/implementation-main-campus-i30.json)。原全量181個品質問題屬I25以前證據，本批未重跑13份原始資料或149校全量；不得沿用舊數字當成本版新結果。
+- 正式DB未存取；全部DB驗收只在新建loopback容器。原始輸入、使用者開啟Excel的lock檔與其他工作檔不動；不push。既有收據／封存報告不回寫，舊批重送仍取原結果；要對既有來源套用新規則，使用validate或依既有修訂批流程重新匯入。
+- 下一輪：本項核定修正與其他格式差異分開。QA-01完整來源選入資格的獨立證據、B07／B09逐頁版面仍待處理，不因本批完成宣稱整體完成。PMingLiU已於I29可用，不再列為缺資源。

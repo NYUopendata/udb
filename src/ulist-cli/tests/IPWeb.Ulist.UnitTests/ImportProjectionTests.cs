@@ -96,7 +96,8 @@ public sealed class ImportProjectionTests
         campuses = campuses with { Rows = campuses.Rows.Select(r => r with { Status = "Unresolved", DeliveryFlag = null }).ToArray() };
         var plan = Plan(p, campuses);
         Assert.DoesNotContain(plan.Candidates, c => c.Table == "SYS_B_UNIVERSITY_AREA");
-        Assert.Equal(2, plan.Issues.Count(i => i.LegacyKind == "ERROR_ADDRESS"));
+        Assert.Equal(3, plan.Issues.Count(i => i.LegacyKind == "ERROR_ADDRESS"));
+        Assert.Single(plan.Issues, i => i.Code == "UL-R04" && i.Message == "無校本部");
     }
     [Fact]
     public void DecimalOverflowIsRejected_ZeroRuleKeepsRepeatedIssuesAndReportEligibility()
@@ -124,7 +125,22 @@ public sealed class ImportProjectionTests
         var p = AddCampus(ImportCandidateTests.Change(ValidFixture(), "校區", new() { ["校庫校區唯一識別碼"] = null }));
         var campuses = ImportCandidateTests.Campuses(p);
         campuses = campuses with { Rows = campuses.Rows.Select((r,i) => r with { DeliveryFlag = i == 0 ? "Y" : "N" }).ToArray() };
-        Assert.Equal(2, Plan(p, campuses).Candidates.Count(c => c.Table == "SYS_B_UNIVERSITY_AREA"));
+        var plan = Plan(p, campuses);
+        Assert.Equal(2, plan.Candidates.Count(c => c.Table == "SYS_B_UNIVERSITY_AREA"));
+        Assert.DoesNotContain(plan.Issues, i => i.Code == "UL-R04");
+    }
+    [Fact]
+    public void MainCampusMayHaveDeliveryNWhenBranchHasTheOnlyDeliveryY()
+    {
+        var p = AddCampus(ImportCandidateTests.Change(ValidFixture(), "校區", new() { ["校庫校區唯一識別碼"] = null }));
+        p = p with { Tables = p.Tables.Select(t => t.Schema.Name != "校區" ? t : new StandardSourceTable(t.Schema,
+            t.Rows.Select((r, index) => new StandardSourceRow(r.Schema, r.RowNumber,
+                r.Schema.Headers.Select((h, i) => h == "校區分類" && index == 1 ? "分部" : r.Values[i]))).ToArray())).ToArray() };
+        var campuses = ImportCandidateTests.Campuses(p);
+        campuses = campuses with { Rows = campuses.Rows.Select((r, i) => r with { DeliveryFlag = i == 0 ? "N" : "Y" }).ToArray() };
+        var plan = Plan(p, campuses);
+        Assert.Equal(2, plan.Candidates.Count(c => c.Table == "SYS_B_UNIVERSITY_AREA"));
+        Assert.DoesNotContain(plan.Issues, i => i.Code == "UL-R04");
     }
     [Fact]
     public void DuplicateCampusIdCannotDiscardTheOnlyDeliveryY()

@@ -8,7 +8,7 @@ public sealed class LegacyQualityTests
 {
     /// Given：學校簡史含「#」與「<br>」，沿革、校區、學院及所有人員表均為明示空表。
     /// When：對這所學校建立匯入品質結果。
-    /// Then：保留原碼八筆錯誤，包括兩個不同的缺校區訊息；不新增永遠不成立的「無校本部」。
+    /// Then：保留原碼八筆錯誤，另依核定修正新增一筆「無校本部」。
     [Fact]
     public void R04_SchoolWithoutChildrenKeepsBothCampusMessagesAndOriginalCommentChecks()
     {
@@ -21,12 +21,13 @@ public sealed class LegacyQualityTests
         var comparison=QualityComparison.Compare(p,plan,references,campuses);
         Assert.Empty(comparison.Mismatches);
         Assert.Equal(8,comparison.OriginalIssueCount);
-        Assert.Equal(8,comparison.ExpectedIssueCount);
+        Assert.Equal(9,comparison.ExpectedIssueCount);
         Assert.Contains(comparison.ExpectedIssues,i=>i.Message=="無校區資料");
         Assert.Contains(comparison.ExpectedIssues,i=>i.Message=="學校無任何校區");
-        Assert.DoesNotContain(comparison.ExpectedIssues,i=>i.Message=="無校本部");
+        Assert.DoesNotContain(plan.Candidates,c=>c.Table=="SYS_B_UNIVERSITY_AREA");
+        Assert.Single(comparison.ExpectedIssues,i=>i.Message=="無校本部");
         Assert.All(comparison.ExpectedIssues,i=>Assert.Equal("",i.DataKeyToken));
-        Assert.Empty(comparison.ApprovedDifferences);
+        Assert.Equal(1,comparison.ApprovedDifferences["ApprovedMainCampusRequired"]);
     }
 
     /// Given：主管姓名含問號、校區五碼郵遞區號、學制三數值為零且明示Y／N狀態，兩筆相同教師來源。
@@ -60,6 +61,7 @@ public sealed class LegacyQualityTests
         Assert.Equal(missingDepartment,comparison.ExpectedIssues.Count(i=>i.Kind=="ERROR_DEP_M"));
         Assert.Equal(missingCollege,comparison.ExpectedIssues.Count(i=>i.Kind=="ERROR_COL_M"));
         Assert.Equal(presidents ? 0 : 2,comparison.ExpectedIssues.Count(i=>i.Message=="學院主管姓名亂碼"));
-        Assert.DoesNotContain(comparison.ExpectedIssues,i=>i.Message=="無校本部");
+        Assert.Single(comparison.ExpectedIssues,i=>i.Message=="無校本部");
+        Assert.Equal(1,comparison.ApprovedDifferences["ApprovedMainCampusRequired"]);
     }
 }
