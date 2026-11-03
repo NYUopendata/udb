@@ -7,7 +7,7 @@
 
 **先達成邏輯與功能等價；規則以程式碼為主，文件僅參考，已明確指定的調整另列例外。** 最新決定及查核見 [程式碼優先與六項決定](code-priority-decisions.md)。
 
-**目前QA（I25）：64個案例已逐項對照，62項已證、1項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
+**目前QA（I31）：67個案例已逐項對照，65項已證、1項部分、1項未證；完整驗收尚未完成。** 見[案例與證據](qa-case-evidence.md)。原[QA準備度審查](qa-readiness-review.md)保留為P6歷史紀錄，六項發現的最新處置另列於案例對照。
 
 I30依使用者核定加入「每校至少一個校本部」有效檢查，規則為`MainCampusCanNotBeEmpty.Apply`（UL-R04）；實作與驗證範圍見[本批證據](evidence/implementation-main-campus-i30.json)。
 
@@ -41,7 +41,7 @@ I30依使用者核定加入「每校至少一個校本部」有效檢查，規�
 | [campus-enrichment.md](campus-enrichment.md) | 校區人工補值、實際欄名及上一期baseline查證 |
 | [Python轉換器](../../../tools/ulist-normalize/README.md) | 兩來源profile、NULL清洗、產物與獨立逐格回放 |
 | [qa-readiness-review.md](qa-readiness-review.md) | 可實作範圍、6項缺口、逐項解除條件與新發現的DDL／View證據 |
-| [qa-case-evidence.md](qa-case-evidence.md) | 64案例實際斷言、執行證據、2項尚未完整證明的情境及六項QA處置 |
+| [qa-case-evidence.md](qa-case-evidence.md) | 67案例實際斷言、執行證據、2項尚未完整證明的情境及六項QA處置 |
 | [code-priority-decisions.md](code-priority-decisions.md) | 六項已確認決定、Teacher Query／差異實際流程、不分系0年限與撤回推論 |
 | [format-reference.md](format-reference.md) | OpenInfo最新年度格式、原檔下載連結、規則與版本差異 |
 | [legacy-analysis.md](legacy-analysis.md) | 舊流程、可沿用規則與不能直接沿用的行為 |
@@ -60,6 +60,7 @@ I30依使用者核定加入「每校至少一個校本部」有效檢查，規�
 | [reference-unicode-correction.md](reference-unicode-correction.md) | Big5參照匯出修正與歷史容器fixture限制 |
 | [書冊元件相容性](book-renderer-compatibility.md) | 舊元件私人研究及OpenXML替換依據 |
 | [book.md](book.md) | 書冊原SQL／完整DOCX等價、快照修正與字型／版面待驗收範圍 |
+| [url-accessibility.md](url-accessibility.md) | 全部網址欄位可達性、HTTP結果、品質處置與重送封存 |
 | [commands.md](commands.md) | 四命令介面、結果與副作用 |
 | [acceptance-plan.md](acceptance-plan.md) | BDD情境、原始來源回放與獨立驗收證據 |
 | [execution-plan.md](execution-plan.md) | WI00～WI09，每批七要素與提交邊界 |

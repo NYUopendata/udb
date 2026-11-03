@@ -1,10 +1,12 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)全部64個CaseId，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)原64個CaseId及I31新增3項，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
 「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I25沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 I30核定校本部修正後重新通過360項一般／79項容器測試，詳[I30證據](evidence/implementation-main-campus-i30.json)。R04已更新；以下I25全量數字保留為歷史結果，不宣稱已重跑全量。
+
+I31核定全部網址檢查，最新382項一般／81項容器測試通過；新增R20～R22，合計67項案例（65已證／1部分／1未證）。
 
 ## 執行與證據邊界
 
@@ -17,9 +19,9 @@ I30核定校本部修正後重新通過360項一般／79項容器測試，詳[I3
 
 重現命令：`src/ulist-cli/scripts/verify.sh`；在安裝[固定Python依賴](../../../tools/ulist-normalize/requirements.txt)的環境執行 `python -m unittest discover -s tools/ulist-normalize/tests -v`；`python3 docker/ulist-import-mssql/test-full-schema.py --output <新私人路徑>`。完整資料與字典重播見[連續驗收](command-sequence-acceptance.md)。I16執行產物見[歷史摘要](evidence/implementation-qa-cases.json)，I17執行與更正見[前批摘要](evidence/implementation-qa-boundaries.json)，I18執行見[排除差異摘要](evidence/implementation-qa-exclusions.json)，I19執行見[欄位與scope摘要](evidence/implementation-qa-fields-scope.json)，I20執行見[進程摘要](evidence/implementation-qa-cli-process.json)，I21執行見[目標與排序摘要](evidence/implementation-qa-target-order.json)，I22執行見[跨範圍保留摘要](evidence/implementation-qa-scope-preservation.json)，I23執行見[書冊依賴摘要](evidence/implementation-qa-book-dependencies.json)。
 
-I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I25已改用產品OpenXML adapter並執行實際CLI。[I25最新證據](evidence/implementation-book-docx.json)包含兩次失敗、快照根因、有效RED→GREEN與最終全量通過。64案例目前62已證／1部分／1未證。
+I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I25已改用產品OpenXML adapter並執行實際CLI。[I25最新證據](evidence/implementation-book-docx.json)包含兩次失敗、快照根因、有效RED→GREEN與最終全量通過。I25當時64案例為62已證／1部分／1未證；I31現況見上方新增案例說明。
 
-## 64個案例
+## 67個案例（含I31新增3項）
 
 ### 標準化與讀取
 
@@ -61,6 +63,14 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | R17 | 已證 | [PrimitiveTests][primitive]連結原Shared類別對照，系碼6～8、講師Instructor、YesOrNo、學年／學期各有literal expected；不照矛盾Spec改寫。 |
 | R18 | 已證 | [聯絡／專長][contacts]同值格式一致且反覆讀取不變；[投影][projection]院教師與系教師相同值仍依各路必填分支給不同issue；無法解析保留raw。 |
 | R19 | 已證 | [PrimitiveTests][primitive]兩個class實例相等、hash一致、型別敏感；[架構][architecture-test]所有具體primitive sealed且無setter；R02／R12證明值相同不合併教師來源。 |
+
+### I31全部網址可達性
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| R20 | 已證 | UrlInspectionTests逐欄核對標準契約、共用觀察、拒絕來源與完整覆蓋；包含非HTTP與未提供。 |
+| R21 | 已證 | HttpUrlAccessibilityTests使用真正本機HTTP驗證狀態、重新導向、逾時與不讀body；取消／併發另有測試。沒有全量真實網站連線結論。 |
+| R22 | 已證 | UrlInspectionDatabaseTests核對存庫、Excel／JSON與共用觀察；ImportCliProcessDatabaseTests真正CLI封存及重送不重查網路。詳[I31證據](evidence/implementation-url-accessibility-i31.json)。 |
 
 ### 資料庫與結果產物
 
@@ -124,13 +134,13 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06工具目標與缺表回滾由I21補足，不把模型庫等同正式實寫。 |
 | QA-04 | 列明契約缺口已解除 | 狀態／提交／issue／exit對照與恢復介面已固定。I20實際import進程補足有issue重送、查證連線仍失敗時null、報告補齊再重送及基準不可用仍恢復；全部表／配號及報告不重寫。I18 M05已有不同operation競爭同一舊selection；三store TCP原證據仍保留界限。此結論不代表其他書冊或scope案例完成。 |
 | QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；I25已解除新版商業授權相依並驗完整DOCX內容；PMingLiU實際渲染仍待驗收。 |
-| QA-06 | 部分解除 | 全部64個ID已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
+| QA-06 | 部分解除 | 原64個ID及I31新增3項已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
 
 ## I17更正與剩餘工作
 
 I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
 
-目前62項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
+目前67項案例：65項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
 
 ## 下一輪順序與停止條件
 

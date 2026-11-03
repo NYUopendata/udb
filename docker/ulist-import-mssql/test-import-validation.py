@@ -11,6 +11,7 @@ import tempfile
 import time
 import openpyxl
 import pymssql
+from verify_import_urls import verify_url_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -107,7 +108,8 @@ def run(package, reference_path, campus_path, output, skips):
             with (package/'provenance.jsonl').open() as stream:
                 for line in stream: original_ids.add(json.loads(line)['source_row_id'])
             workbook = openpyxl.load_workbook(results/'import-result.xlsx', read_only=True)
-            assert workbook.sheetnames == ['Summary','Accepted','Excluded','Rejected','Issues']
+            assert workbook.sheetnames == ['Summary','Accepted','Excluded','Rejected','Issues','UrlChecks']
+            url_verification = verify_url_checks(package, workbook, result)
             reported = []
             for sheet in ('Accepted','Excluded','Rejected'):
                 reported.extend(row[0] for row in list(workbook[sheet].values)[1:])
@@ -125,7 +127,7 @@ def run(package, reference_path, campus_path, output, skips):
             assert hashes=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in package.iterdir() if p.is_file()}
             report = dict(status='Passed', mode='validate', container_only=True, production_used_for_acceptance=False,
                 database_unchanged=True, read_only_account_write_denial_verified=True, input_hashes_unchanged=True,
-                source_ids_independently_conserved=True, source_rows=len(original_ids), elapsed_seconds=round(elapsed,3),
+                source_ids_independently_conserved=True, source_rows=len(original_ids), elapsed_seconds=round(elapsed,3), url_checks=url_verification,
                 exit_code=process.returncode, image_id=image, result=result,
                 reference_sha256=hashlib.sha256(reference_path.read_bytes()).hexdigest(), campus_sha256=hashlib.sha256(campus_path.read_bytes()).hexdigest(),
                 complete_import_commit_tested=False)

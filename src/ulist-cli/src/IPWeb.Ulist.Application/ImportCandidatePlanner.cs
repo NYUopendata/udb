@@ -6,7 +6,7 @@ namespace IPWeb.Ulist.Application;
 public sealed class ImportCandidatePlanner(IImportStorageContract storage)
 {
     public ImportCandidatePlan Build(VerifiedImportPackage package, ImportReferenceSnapshot references,
-        CampusComparison campuses, DateTimeOffset now)
+        CampusComparison campuses, DateTimeOffset now, ImportUrlInspection? urlInspection = null)
     {
         if (string.IsNullOrWhiteSpace(references.PeriodKey)) throw new InvalidOperationException("ImportPeriodMissing");
         var rows = package.Tables.SelectMany(t => t.Rows).ToArray();
@@ -144,7 +144,30 @@ public sealed class ImportCandidatePlanner(IImportStorageContract storage)
             foreach (var candidate in wrong) if (Fits(candidate)) candidates.Add(candidate);
         }
         var normal = candidates.Where(c => !c.Table.EndsWith("_WRONG", StringComparison.Ordinal)).ToArray();
-        var quality = ImportCandidateQuality.Apply(normal, byId, relationById);
+        var quality = ImportCandidateQuality.Apply(normal, byId, relationById).ToList();
+        if (urlInspection is not null)
+        {
+            var urlTables = InspectImportUrls.Fields.Select(f => f.Table).ToHashSet(StringComparer.Ordinal);
+            var urlTargets = normal.Where(c => urlTables.Contains(c.Table)).ToLookup(c => (c.SourceRowId, c.Table));
+            var expectedFields = InspectImportUrls.Fields.SelectMany(f => package.Tables.Single(t => t.Schema.Name == f.Sheet).Rows
+                .Select(r => (r.SourceRowId, f.Column))).ToHashSet();
+            if (urlInspection.Rows.Count != expectedFields.Count || !expectedFields.SetEquals(urlInspection.Rows.Select(r => (r.SourceRowId, r.Column))))
+                throw new InvalidOperationException("UrlInspectionCoverageMismatch");
+            foreach (var check in urlInspection.Rows)
+            {
+                var source = byId[check.SourceRowId];
+                if (check.OriginalValue != source[check.Column]) throw new InvalidOperationException("UrlInspectionSourceMismatch");
+                var field = InspectImportUrls.Fields.Single(f => f.Sheet == source.Schema.Name && f.Column == check.Column);
+                var target = urlTargets[(source.SourceRowId, field.Table)].SingleOrDefault();
+                foreach (var issue in UrlMustBeReachable.Apply(check.Result.Status).Issues)
+                {
+                    var detail = new CandidateIssue(source.SourceRowId, issue.RuleId, field.Column, issue.Message,
+                        "Quality", field.Table, field.Form, issue.ErrorKind, issue.CheckId);
+                    if (target is null) issues.Add(detail);
+                    else quality.Add(new(detail, field.Sheet == "學校" ? null : target.Key));
+                }
+            }
+        }
         issues.AddRange(quality.Select(q => q.Issue));
         foreach (var item in quality)
         {

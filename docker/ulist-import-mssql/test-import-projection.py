@@ -26,24 +26,36 @@ def verify_quality(cursor, oracle, verification):
     columns=('SourceRowId','UniversitySourceRowId','DataKeyToken','Table','Form','Kind','Message')
     expected=Counter(tuple(row[k] for k in columns) for row in (json.loads(line) for line in path.read_text().splitlines()))
     cursor.execute('''SELECT m.SOURCE_ROW_ID,u.SOURCE_ROW_ID,d.TOKEN,t.TABLE_NAME,t.ERROR_DATA_FORM,t.ERROR_DATA_KIND,
-        CONVERT(nvarchar(max),t.COMMENT),t.DATA_KEY
+        CONVERT(nvarchar(max),t.COMMENT),t.DATA_KEY,
+        CASE WHEN EXISTS (SELECT 1 FROM dbo.ULIST_IMPORT_ISSUE i
+            WHERE i.BATCH_ID=m.BATCH_ID AND i.SOURCE_ROW_ID=m.SOURCE_ROW_ID AND i.CODE='UL-R23'
+            AND i.LEGACY_TABLE=t.TABLE_NAME AND i.LEGACY_FORM=t.ERROR_DATA_FORM
+            AND i.LEGACY_KIND=t.ERROR_DATA_KIND AND i.MESSAGE=CONVERT(nvarchar(max),t.COMMENT)) THEN 1 ELSE 0 END
         FROM dbo.SBR_IMPORT_ERROR t
         JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_KEY=t.IMPORT_ERROR_KEY AND m.TARGET_TABLE='SBR_IMPORT_ERROR'
         LEFT JOIN dbo.ULIST_IMPORT_ROW_MAP u ON u.BATCH_ID=m.BATCH_ID AND u.TARGET_KEY=t.UNIVERSITY_KEY AND u.TARGET_TABLE='SYS_B_UNIVERSITY'
         LEFT JOIN dbo.ULIST_IMPORT_ROW_MAP d ON d.BATCH_ID=m.BATCH_ID AND d.TARGET_KEY=t.DATA_KEY
         WHERE m.BATCH_ID=%s''',(verification['Scope']['BatchId'],))
-    actual=Counter()
+    actual=Counter(); url_issues=0
     for row in cursor.fetchall():
         assert row[1] is not None,'QualityUniversityReferenceMissing'
         if row[7]=='':assert row[2] is None
         else:assert row[2] is not None,'QualityDataReferenceMissing'
-        actual[(row[0],row[1],row[2] or '',*row[3:7])]+=1
+        if row[8]: url_issues+=1
+        else: actual[(row[0],row[1],row[2] or '',*row[3:7])]+=1
+    # Network observations have no legacy equivalent. Parent verifies full source/Excel/ledger
+    # coverage; here require exactly one stored URL error per accepted target, without dropping extra rows.
+    cursor.execute('''SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ISSUE i
+        JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.BATCH_ID=i.BATCH_ID AND m.SOURCE_ROW_ID=i.SOURCE_ROW_ID AND m.TARGET_TABLE=i.LEGACY_TABLE
+        WHERE i.BATCH_ID=%s AND i.CODE='UL-R23' ''',(verification['Scope']['BatchId'],))
+    assert url_issues==cursor.fetchone()[0], 'UrlQualityTargetCountMismatch'
     assert actual==expected,'OriginalQualityIssueMismatch'
     assert sum(actual.values())==quality['ExpectedIssueCount']==quality['ActualIssueCount']
     return dict(original_loop_executed=True,normal_membership_supplied_by_candidate_plan=True,
                 original_issues=quality['OriginalIssueCount'],verified_issues=sum(actual.values()),
                 fields_compared=list(columns),all_values_references_and_multiplicity_equal=True,
-                approved_differences=quality['ApprovedDifferences'],expected_sha256=quality['ExpectedIssuesSha256'])
+                approved_differences=quality['ApprovedDifferences'],expected_sha256=quality['ExpectedIssuesSha256'],
+                approved_url_issue_rows_verified_separately=url_issues)
 
 
 def verify(port, reader_password, results, oracle):

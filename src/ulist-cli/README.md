@@ -1,6 +1,6 @@
 # 一覽表CLI
 
-與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book已接通查詢、內容與DOCX adapter；完整書冊與渲染仍待資源及驗收。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
+與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book已接通查詢、內容與DOCX adapter；完整書冊逐頁版面仍待驗收。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
 
@@ -83,7 +83,7 @@ src/ulist-cli/artifacts/publish/ulist import --mode validate \
 
 相同BatchId與相同輸入／基準選項／skip決定重送，直接恢復原receipt及報告，不重查基準或重插。不同內容同BatchId回exit6；新修訂需新BatchId並明示`--replace-batch <目前選定批次>`，舊列與人工資料保留。其他section不受影響。
 
-提交後報告寫不出時回exit5及Committed=true，以同一命令及可用目錄重送即可恢復。已存在且完全相同的報告不重寫；不同內容不覆蓋。有issue的原批重送仍回exit2；提交狀態不能確認時回exit4及Committed=null。原五sheet報告另附receipt.json、row-map.jsonl。完整語意與限制見[交易設計](../../core/design/ulist-cli-migration/import-commit.md)。
+提交後報告寫不出時回exit5及Committed=true，以同一命令及可用目錄重送即可恢復。已存在且完全相同的報告不重寫；不同內容不覆蓋。有issue的原批重送仍回exit2；提交狀態不能確認時回exit4及Committed=null。六張工作表（含UrlChecks）的報告另附receipt.json、row-map.jsonl。完整語意與限制見[交易設計](../../core/design/ulist-cli-migration/import-commit.md)。
 
 I7實際全量容器提交200,963筆業務／關聯／錯誤記錄，107,074來源全部可追蹤；重送未重配號或新增。Python獨立核對教師來源欄位、學制小數及issue欄位；未執行原WinForms全欄位oracle，不將部分逐值比對稱為全部業務等價。
 
@@ -130,3 +130,7 @@ src/ulist-cli/artifacts/publish/ulist creat-book --year 114 --semester 1 \
 manifest版本為`ulist.book-result.v2`，記錄產出元件、版型、模型與檔案hash，並明示`FontRenderingVerified=false`。Created表示整套檔案已發布；實際字型與逐頁版面必須另作驗收，不能只憑OOXML宣告判定無缺字或截頁。最新執行證據與剩餘範圍見[書冊設計](../../core/design/ulist-cli-migration/book.md)。
 
 原碼欄位驗收見[匯入欄位對照](../../core/design/ulist-cli-migration/import-field-equivalence.md)。`scripts/verify.sh`會先檢查test-only legacy方法擷取是否漂移；全量ProjectionReplay與容器runner另依該文件執行。它們不增加產品命令，也不連正式DB。
+
+## 全部網址可達性
+
+完整import的validate／commit預設檢查學校、行政單位與學系的全部網址欄位，結果Excel新增UrlChecks，保留每個來源的HTTP狀態、最終URL及檢查時間；未提供不算成功。相同網址本批只檢查一次（重新導向除外），預設8個併發、每網址10秒、最多5次重新導向。失敗列品質問題，首次提交封存結果；重送不重新連線。詳[規則與驗證](../../core/design/ulist-cli-migration/url-accessibility.md)。

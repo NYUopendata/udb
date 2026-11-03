@@ -105,6 +105,7 @@ Seed `IUnitOfWork` 沒有明示 SQL transaction 控制；新版另由 `IUlistWri
 | UL-R20 | PostalCodeMustHaveSixDigits | 使用者指定6碼數字文字，保留前導零 |
 | UL-R21 | ExpertiseMustMeetReportingLength | 使用者指定中文／標點1、英文0.5，上限35；不截字 |
 | UL-R22 | BookRowSelection | 依ExportDoc實際條件選取；只將版本硬編碼改成section |
+| UL-R23 | UrlMustBeReachable | 全部標準網址欄位批次HTTP檢查，結果與品質處置分開；詳[網址檢查](url-accessibility.md) |
 
 ### DepartmentManagerCanNotBeEmpty 決策表
 

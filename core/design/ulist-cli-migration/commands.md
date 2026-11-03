@@ -32,9 +32,11 @@ ulist import --input standard.xlsx --manifest manifest.json
 - 結構錯誤全批拒絕；身份／父關聯無效拒絕該列與無法掛接子列；一般品質issue保留候選資料及結果。SQL所有本批表同一交易。
 - 每個教師／主管來源列建立獨立內部記錄；相同姓名、外部ID或內容不合併、不去重。SourceRowId只是來源追蹤與重送保護，不是跨期人員ID。
 - `validate`已實作，只讀參照不取號；`commit`寫候選、WRONG／issue及receipt。保持ACTIVE=N，不呼叫其他三命令。
-- `import-result.xlsx`含Summary、Accepted、Excluded、Rejected、Issues；Excluded僅用於程式碼或使用者明定的排除，不因Excel說明自行排除。完整Issues保留，另記舊錯誤輸出是否呈現及理由，不刪除不分系原有issue。
+- `import-result.xlsx`含Summary、Accepted、Excluded、Rejected、Issues、UrlChecks；Excluded僅用於程式碼或使用者明定的排除，不因Excel說明自行排除。完整Issues保留，另記舊錯誤輸出是否呈現及理由，不刪除不分系原有issue。
 - 相同batch重跑回receipt、不重插；不同內容為新BatchId。同來源／年度／學期／section修訂須明示`--replace-batch <old-id>`，原子更新選定批次對應，保留舊資料及人工紀錄。first、second、third可並存，不互相替換。
 - 替換只是本CLI批次選擇及候選版本替換，不包含網站發布或人工檢核狀態轉移。未明示替換時回Conflict。
+
+全部網址欄位在validate／首次commit執行可達性檢查，結果含成功與失敗，詳[網址檢查](url-accessibility.md)。
 
 詳細交易與重送證據見[匯入交易與恢復](import-commit.md)。同批有issue時重送仍回exit2，避免將原有問題當作已消失。報告發布失敗回exit5／Committed=true，使用同一命令及可用結果目錄恢復。
 

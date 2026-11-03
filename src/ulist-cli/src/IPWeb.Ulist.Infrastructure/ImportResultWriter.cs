@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -46,9 +47,12 @@ public sealed class ImportResultWriter
                 SourceRows = package.Origins.Count, Issues = plan.Issues.Count,
                 CampusBaseline = new { prepared.Campuses.Baseline.Year, prepared.Campuses.Baseline.Semester, prepared.Campuses.Baseline.Section },
                 prepared.Campuses.SkippedSchools,
+                UrlInspectionStatus = prepared.UrlInspection is null ? "NotRun" : "Completed",
+                prepared.UrlInspection,
                 OriginalValues = "原始值、清洗步驟及拒絕原文請依來源列識別碼查閱輸入套件provenance.jsonl；本報告不截斷原文。"
             };
-            File.WriteAllText(Path.Combine(staging, "import-result.json"), JsonSerializer.Serialize(summary, new JsonSerializerOptions { WriteIndented = true }));
+            File.WriteAllText(Path.Combine(staging, "import-result.json"), JsonSerializer.Serialize(summary,
+                new JsonSerializerOptions { WriteIndented = true, Converters = { new JsonStringEnumConverter() } }));
             WriteWorkbook(Path.Combine(staging, "import-result.xlsx"), prepared, status, receipt is not null);
             if (receipt is not null)
             {
@@ -122,6 +126,16 @@ public sealed class ImportResultWriter
                 var o = origins[i.SourceRowId];
                 return new string?[] { i.SourceRowId, o.Provider, o.SourceId, o.SourceSheet, o.SourceRow.ToString(CultureInfo.InvariantCulture), o.StandardSheet,
                     o.StandardRow?.ToString(CultureInfo.InvariantCulture), i.Code, i.Column, i.Message, i.Disposition, i.LegacyTable, i.LegacyForm, i.LegacyKind, i.CheckId, i.ReportEligibility };
+            }));
+        Sheet("UrlChecks", ["來源列識別碼", "來源單位", "來源檔識別", "來源工作表", "來源列", "標準工作表", "標準列",
+            "欄位", "原始網址", "檢查網址", "結果", "HTTP狀態碼", "最終網址", "錯誤類型", "檢查時間UTC"],
+            (prepared.UrlInspection?.Rows ?? []).Select(check =>
+            {
+                var o = origins[check.SourceRowId];
+                return new string?[] { check.SourceRowId, o.Provider, o.SourceId, o.SourceSheet, o.SourceRow.ToString(CultureInfo.InvariantCulture),
+                    o.StandardSheet, o.StandardRow?.ToString(CultureInfo.InvariantCulture), check.Column, check.OriginalValue,
+                    check.RequestUrl, check.Result.Status.ToString(), check.Result.HttpStatus?.ToString(CultureInfo.InvariantCulture),
+                    check.Result.FinalUrl, check.Result.Error, check.Result.CheckedAtUtc.ToString("O", CultureInfo.InvariantCulture) };
             }));
         workbook.Workbook.Save();
     }

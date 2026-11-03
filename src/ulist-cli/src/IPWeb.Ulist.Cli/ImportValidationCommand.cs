@@ -40,7 +40,9 @@ public static class ImportValidationCommand
             if (mode == "validate" && (Directory.Exists(destination) || File.Exists(destination))) throw new ArgumentException("ResultDirectoryExists");
             var connection = Environment.GetEnvironmentVariable(options["--connection-env"]);
             if (string.IsNullOrEmpty(connection)) throw new ArgumentException("ConnectionEnvironmentMissing");
-            var service = new PrepareImportService(new SqlImportReferenceQueryService(connection), new SqlCampusQueryService(connection), new ImportStorageContract());
+            using var http = HttpUrlAccessibilityProbe.CreateClient();
+            var service = new PrepareImportService(new SqlImportReferenceQueryService(connection), new SqlCampusQueryService(connection),
+                new ImportStorageContract(), new HttpUrlAccessibilityProbe(http));
             var baseline = new CampusQueryScope(options.ContainsKey("--baseline-year") ? Integer("--baseline-year", "") : null,
                 options.ContainsKey("--baseline-semester") ? Integer("--baseline-semester", "") : null);
             if (mode == "commit")

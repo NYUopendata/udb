@@ -2,7 +2,7 @@
 
 ## 當前邊界
 
-最新I30新增有效校本部檢查（UL-R04），依使用者核定取代新版對舊缺陷的相容行為；詳細處置與驗證見末段及[I30證據](evidence/implementation-main-campus-i30.json)。I29的PMingLiU資源已可用，QA-01完整來源資格與B07／B09逐頁驗收仍待完成。
+最新I31已完成所有標準網址欄位的HTTP可達性檢查與結果封存，382一般／81容器／6產物檢查通過；見[I31證據](evidence/implementation-url-accessibility-i31.json)及末段。I30校本部修正保留，I29字型可用；QA-01完整來源資格與B07／B09逐頁驗收仍未完成。
 
 最近產品變更I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
 
@@ -312,3 +312,12 @@ I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMin
 - 驗收含有／無校本部、空集合、拒絕校區、跨校隔離、多筆校本部、分類與公函旗標獨立，以及容器中的錯誤表／Excel／重送。360項一般測試、79項全新容器測試及Release build／publish通過，零警告零錯誤，容器移除已確認。執行結果及失敗迭代見[I30證據](evidence/implementation-main-campus-i30.json)。原全量181個品質問題屬I25以前證據，本批未重跑13份原始資料或149校全量；不得沿用舊數字當成本版新結果。
 - 正式DB未存取；全部DB驗收只在新建loopback容器。原始輸入、使用者開啟Excel的lock檔與其他工作檔不動；不push。既有收據／封存報告不回寫，舊批重送仍取原結果；要對既有來源套用新規則，使用validate或依既有修訂批流程重新匯入。
 - 下一輪：本項核定修正與其他格式差異分開。QA-01完整來源選入資格的獨立證據、B07／B09逐頁版面仍待處理，不因本批完成宣稱整體完成。PMingLiU已於I29可用，不再列為缺資源。
+
+## I31：全部網址欄位可達性檢查
+
+- 使用者明確要求「網址可達性，所有的url都需要被檢驗」。完整import的validate與首次commit納入學校／行政單位／學系全部網址欄位，包括後續拒絕來源；純校區比較不當作完整匯入。每個欄位保留結果，相同正規URL僅共用網路觀察。
+- 新增不可變HttpWebsiteAddress、純規則UrlMustBeReachable.Apply（UL-R23）、IUrlAccessibilityProbe與HTTP adapter。Prepare在寫入交易前完成，預設8併發、每網址連同redirect共10秒、最多5次redirect；不額外存取DB。僅HTTP／HTTPS，正常驗憑證、不送應用程式帳密、不存Cookie。空／無／-／NULL列NotProvided，不冒充成功。
+- 結果Excel新增UrlChecks，JSON同步保存來源、HTTP碼、最終URL、錯誤分類與時間；失敗進Issues／ledger，有正常目標者另進SBR_IMPORT_ERROR。拒絕來源不製造孤兒鍵。既有7檔封存不增檔，同批重送與報告恢復不重查網路；舊收據不回寫。
+- 一般382項、全新容器81項、獨立Python產物檢查6項全部通過；Release build／publish零警告零錯誤，容器移除已確認。HTTP驗收使用受控本機伺服器；真正CLI以不轉送的本機代理處理合成網址。新案例R20～R22使清單為67項（65已證／1部分／1未證）。[I31證據](evidence/implementation-url-accessibility-i31.json)及[規則](url-accessibility.md)保留細節。
+- 完整驗收runner同步支援UrlChecks及來源覆蓋對帳，舊品質oracle另核對核定URL錯誤數量，其他原錯誤仍須逐值相等。本批未重跑13來源／149校四命令全量或實連所有真實網站；不能宣稱真實網站全部可達。表示錯誤而無法產生標準列的儲存格仍是前處理拒絕，不聲稱完成網路檢查。
+- 正式DB未存取、不push；保留其他工作檔與Excel lock。下一輪可使用新validate取得真實輸入的當下網址清單，提交仍限獨立容器驗收；QA-01完整來源資格、B07／B09逐頁版面與其他未核定格式差異仍未結案。

@@ -13,6 +13,7 @@ import tempfile
 import time
 import openpyxl
 import pymssql
+from verify_import_urls import verify_url_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -117,7 +118,8 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
             with (package/'provenance.jsonl').open() as stream:
                 for line in stream: original_ids.add(json.loads(line)['source_row_id'])
             workbook = openpyxl.load_workbook(results/'import-result.xlsx', read_only=True)
-            assert workbook.sheetnames == ['Summary','Accepted','Excluded','Rejected','Issues']
+            assert workbook.sheetnames == ['Summary','Accepted','Excluded','Rejected','Issues','UrlChecks']
+            url_verification = verify_url_checks(package, workbook, result)
             reported = []
             for sheet in ('Accepted','Excluded','Rejected'):
                 reported.extend(row[0] for row in list(workbook[sheet].values)[1:])
@@ -210,7 +212,7 @@ def run(package, reference_path, campus_path, output, skips, after_import=None):
             derived = after_import(port,password,reader_password,child_env,manifest,results) if after_import else None
             report = dict(derived_acceptance=derived,status='Passed', mode='commit', container_only=True, production_used_for_acceptance=False,
                 only_candidate_rows_added=True, replay_does_not_allocate_or_write=True,
-                source_row_map_verified=True, issues_all_fields_verified=True,
+                source_row_map_verified=True, issues_all_fields_verified=True, url_checks=url_verification,
                 teacher_source_fields_verified=checked_teachers, program_decimals_verified=checked_programs, campus_county_fields_verified=checked_counties, city_reference_round_trip_verified=True, published_schools_preserved=True, read_only_account_write_denial_verified=True, input_hashes_unchanged=True,
                 source_ids_independently_conserved=True, source_rows=len(original_ids), elapsed_seconds=round(elapsed,3),
                 exit_code=process.returncode, image_id=image, result=result,

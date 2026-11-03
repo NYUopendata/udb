@@ -24,10 +24,14 @@ public sealed class ImportValidationWorkflowTests
         {
             Rows = [new("TVEDB", "0001", campusSource["校區名稱"], campusSource["地址"], "Y", "school", "campus")]
         });
-        var prepared = await new PrepareImportService(query, campusQuery, new ImportStorageContract())
+        var urls = Substitute.For<IUrlAccessibilityProbe>();
+        urls.CheckAsync(Arg.Any<Uri>(), Arg.Any<CancellationToken>()).Returns(
+            new UrlProbeResult(IPWeb.Ulist.Domain.Rules.UrlCheckStatus.Accessible, "http://synthetic.test/", 200, null, DateTimeOffset.UnixEpoch));
+        var prepared = await new PrepareImportService(query, campusQuery, new ImportStorageContract(), urls)
             .ExecuteAsync(package, DateTimeOffset.UnixEpoch, new(), []);
         await query.Received(1).ReadAsync(package.Scope, Arg.Any<CancellationToken>());
         await campusQuery.Received(1).ReadPublishedSecondAsync(Arg.Any<CampusQueryScope>(), Arg.Any<CancellationToken>());
+        Assert.Equal(3, prepared.UrlInspection!.Rows.Count);
         var folder = Path.Combine(Path.GetTempPath(), "ulist-report-test-" + Guid.NewGuid().ToString("N"));
         try
         {
@@ -37,7 +41,7 @@ public sealed class ImportValidationWorkflowTests
             Assert.Empty(new OpenXmlValidator().Validate(document));
             var workbook = document.WorkbookPart!;
             var sheets = workbook.Workbook!.Sheets!.Elements<Sheet>().ToArray();
-            Assert.Equal(new[] { "Summary", "Accepted", "Excluded", "Rejected", "Issues" }, sheets.Select(s => s.Name!.Value));
+            Assert.Equal(new[] { "Summary", "Accepted", "Excluded", "Rejected", "Issues", "UrlChecks" }, sheets.Select(s => s.Name!.Value));
             var dispositionRows = sheets.Where(s => s.Name!.Value is "Accepted" or "Excluded" or "Rejected")
                 .SelectMany(s => ((WorksheetPart)workbook.GetPartById(s.Id!)).Worksheet!.Descendants<Row>().Skip(1)).ToArray();
             Assert.Equal(package.Origins.Count, dispositionRows.Length);

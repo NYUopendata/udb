@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using IPWeb.Ulist.Application;
 using IPWeb.Ulist.Infrastructure;
+using IPWeb.Ulist.TestSupport;
 using Microsoft.Data.SqlClient;
 
 namespace IPWeb.Ulist.IntegrationTests;
@@ -13,11 +14,13 @@ namespace IPWeb.Ulist.IntegrationTests;
 public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
 {
     private readonly ImportCommitDatabaseTests database=new();
+    private LoopbackHttpServer http = null!;
     private string connection="",root="";
     private string Output=>Path.Combine(root,"result");
     public async Task InitializeAsync()
     {
         await database.InitializeAsync();
+        http = new LoopbackHttpServer();
         connection=await File.ReadAllTextAsync(Environment.GetEnvironmentVariable("ULIST_CONTAINER_CONNECTION_FILE")!);
         root=Path.Combine(Path.GetTempPath(),"ulist-cli-process-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
@@ -33,6 +36,7 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
     public async Task DisposeAsync()
     {
         await database.DisposeAsync();
+        await http.DisposeAsync();
         if(Directory.Exists(root))Directory.Delete(root,true);
     }
 
@@ -50,6 +54,10 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
         if(replace is not null){start.ArgumentList.Add("--replace-batch");start.ArgumentList.Add(replace);}
         start.Environment["ULIST_PROCESS_TEST_CONNECTION"]=target;
         start.Environment["DOTNET_EnableDiagnostics"]="0";
+        // All synthetic URLs terminate at this test server; it never forwards CONNECT or GET externally.
+        foreach (var name in new[] { "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy" })
+            start.Environment[name] = http.BaseUrl;
+        start.Environment["NO_PROXY"] = ""; start.Environment["no_proxy"] = "";
         if(temporary is not null)start.Environment["TMPDIR"]=temporary;
         using var child=Process.Start(start)!;
         var stdout=child.StandardOutput.ReadToEndAsync();var stderr=child.StandardError.ReadToEndAsync();
@@ -106,6 +114,25 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
         Assert.Equal(2,await Number("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY"));
         var mappings=await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP");Assert.True(mappings>5);
         Assert.Equal(1000+mappings,await Number("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+    }
+
+    [Fact]
+    public async Task RealCliArchivesAllUrlChecksAndReplayDoesNotAccessNetworkAgain()
+    {
+        AssertOutcome(await RunAsync(connection), 2, "CommittedWithIssues", true);
+        using var report = JsonDocument.Parse(File.ReadAllText(Path.Combine(Output, "import-result.json")));
+        Assert.Equal("Completed", report.RootElement.GetProperty("UrlInspectionStatus").GetString());
+        var checks = report.RootElement.GetProperty("UrlInspection").GetProperty("Rows");
+        // The standard synthetic package has one school and one department; unit sheet is explicitly empty.
+        Assert.Equal(2, checks.GetArrayLength());
+        Assert.Contains(checks.EnumerateArray(), x => x.GetProperty("Column").GetString() == "學校網址");
+        Assert.Contains(checks.EnumerateArray(), x => x.GetProperty("Column").GetString() == "學系網址");
+        Assert.NotEmpty(http.Requests);
+        var requests = http.Requests.Count;
+        var before = await Snapshot(); var files = ReportFiles(Output);
+        AssertOutcome(await RunAsync(connection), 2, "AlreadyImported", true);
+        Assert.Equal(requests, http.Requests.Count);
+        AssertSame(before, await Snapshot()); Assert.Equal(files, ReportFiles(Output));
     }
 
     [Fact]
