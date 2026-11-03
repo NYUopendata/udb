@@ -4,12 +4,12 @@ namespace IPWeb.Ulist.Cli;
 
 public static class CliHost
 {
-    private static readonly string[] Commands = ["import", "expertise-diff", "create-material-view", "creat-book", "export-errors", "remove", "approve"];
+    private static readonly string[] Commands = ["import", "expertise-diff", "create-material-view", "creat-book", "export-errors", "remove", "approve", "period"];
     public static int Run(string[] args, TextWriter output, TextWriter error)
     {
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
-            output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book|export-errors|remove|approve> [options]");
+            output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book|export-errors|remove|approve|period> [options]");
             output.WriteLine("一覽表獨立CLI。書冊產出DOCX，保留版型指定字型；資料庫驗收限隔離容器。");
             return 0;
         }
@@ -18,6 +18,7 @@ public static class CliHost
             output.WriteLine(JsonSerializer.Serialize(new CommandResult("InvalidArguments", "", "未知命令；使用--help查詢", false)));
             return 3;
         }
+        if (args[0] == "period") return PeriodCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args is [_, "--help"])
         {
             if (args[0] is "remove" or "approve")

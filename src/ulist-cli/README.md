@@ -1,5 +1,17 @@
 # 一覽表CLI
 
+## 快速補建期間
+
+```sh
+# ULIST_CONNECTION 為已設定的連線環境變數；預設預覽學期0、1、2。
+ulist period create --year 115 --connection-env ULIST_CONNECTION
+ulist period create --year 115 --connection-env ULIST_CONNECTION --mode commit
+# 只補第一學期
+ulist period create --year 115 --semester 1 --connection-env ULIST_CONNECTION --mode commit
+```
+
+僅補缺少的期間；重跑保留既有鍵與資料。預設稽核操作者為Robot，可用`--operator`指定。遇到既有重複或停用期間則回報衝突；配號與新增共同交易回滾。此命令不依賴一覽表批次管理表，也不建立資料表。行為與退出碼見[期間建立契約](../../core/design/ulist-cli-migration/period-create.md)。
+
 與資訊公開CLI獨立的.NET 10專案。import已可用`--mode validate`執行完整套件檢查、候選投影與錯誤Excel輸出；另保留唯讀校區比對子流程。`--mode commit`已接通批次交易、重送及結果恢復；`expertise-diff`已支援report／commit、比較Excel及QC提交恢復。`create-material-view`支援preview／commit、教師查詢資料與報告恢復；creat-book已接通查詢、內容與DOCX adapter；完整書冊逐頁版面仍待驗收。`export-errors`已支援兩來源分校／彙總／內部及拒絕來源補充報表。完整規劃與進度見[遷移索引](../../core/design/ulist-cli-migration/index.md)。
 
 從repository根目錄執行：
