@@ -2,6 +2,8 @@
 
 ## 當前邊界
 
+I38（2026-11-03）：獨立行政檢核Excel命令已記錄為[ULIST-REPORT-01](../../../external/issues/ulist-error-report-command-inventory-issue.md)，狀態needs_inventory。先完整盤點舊查詢、工作表／欄位、分檔及新版拒絕來源，再設計與實作；export-errors僅為暫定名稱，目前匯入結果Excel尚未等同舊行政報表。
+
 I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記錄於[ULIST-DEFERRED-01](../../../external/issues/ulist-all-departments-not-recruiting-issue.md)、[ULIST-DEFERRED-02](../../../external/issues/ulist-administrative-manager-count-issue.md)、[ULIST-DEFERRED-03](../../../external/issues/ulist-failed-teachers-mandatory-review-issue.md)。保留未完成狀態，待使用者明確指示才恢復；QA-01、B07／B09與最新全量回放不在本次擱置範圍。
 
 最新I36已完成全欄HTML編碼拒絕與完整編碼補強，435一般／96容器測試通過；見[I36證據](evidence/implementation-html-encoding-i36.json)及末段。I35學院欄位規則保留。I34每校師資規則保留。I32院主管修正保留。I31網址檢查、I30校本部修正保留，I29字型可用；QA-01完整來源資格、B07／B09逐頁驗收與最新全量回放仍未完成。
@@ -374,3 +376,11 @@ I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMin
 I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記錄於[ULIST-DEFERRED-01](../../../external/issues/ulist-all-departments-not-recruiting-issue.md)、[ULIST-DEFERRED-02](../../../external/issues/ulist-administrative-manager-count-issue.md)、[ULIST-DEFERRED-03](../../../external/issues/ulist-failed-teachers-mandatory-review-issue.md)。保留未完成狀態，待使用者明確指示才恢復；QA-01、B07／B09與最新全量回放不在本次擱置範圍。
 
 本輪只新增issue及更新索引、規則清單與交接，不修改產品行為或既有驗收證據。最新產品測試仍為I36的435一般／96容器通過，未在本輪重跑；本輪核對文件連結、狀態與git diff。未存取資料庫，不push，無關工作檔保留。
+
+## I38：記錄獨立錯誤報表命令與先行盤點
+
+I38（2026-11-03）：獨立行政檢核Excel命令已記錄為[ULIST-REPORT-01](../../../external/issues/ulist-error-report-command-inventory-issue.md)，狀態needs_inventory。先完整盤點舊查詢、工作表／欄位、分檔及新版拒絕來源，再設計與實作；export-errors僅為暫定名稱，目前匯入結果Excel尚未等同舊行政報表。
+
+本批只完成紀錄，未實作命令或完成全部盤點。issue列出舊輸出入口、SQL／模型、檔案組織、scope與批次、新版拒絕來源的原值取得及驗收基準；須區分舊宣告類別與實際輸出分支。既有三組規則仍擱置，報表追溯不等於恢復全部失敗教師入QC，寄信亦不納入。
+
+已同步external/issues索引、遷移大綱與交接；本輪驗證文件連結及git diff，不修改產品或資料庫、不重跑產品測試，不push。最新產品證據維持I36的435一般／96容器通過；後續盤點與實作各自更新worklog、handoff及原子提交。

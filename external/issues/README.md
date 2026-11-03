@@ -8,6 +8,12 @@
 - 已完成、已轉移或只需保留來源鏈的內容移到 `external/issues/archived/`
 - 若某份文件已成為正式維護的計畫、規格或決策，應升格到 `core/` 對應子目錄，而不是長期停留在 `external/issues/`
 
+## 一覽表CLI待盤點事項
+
+| Issue | 事項 | 狀態 |
+|---|---|---|
+| [ULIST-REPORT-01](ulist-error-report-command-inventory-issue.md) | 獨立行政檢核Excel命令；先盤點舊查詢、格式及新版拒絕來源 | needs_inventory |
+
 ## 一覽表CLI暫時擱置事項
 
 2026-11-03依使用者指定暫時擱置；保留未完成狀態，待明確指示恢復。
