@@ -19,6 +19,7 @@ public sealed class SqlMaterialStore(string connectionString, Func<CancellationT
     }
     private static async Task<StoredMaterial?> ReadAsync(SqlConnection c,SqlTransaction? t,string id,MaterialRequest request,CancellationToken ct)
     {
+        await SqlBatchLifecycleStore.EnsureNotRemovedAsync(c,t,request.Scope.BatchId,ct);
         await using var q=new SqlCommand("SELECT RECEIPT_JSON,REPORT_ARCHIVE,ARCHIVE_SHA256 FROM dbo.ULIST_MATERIAL_OPERATION WHERE OPERATION_ID=@id",c,t);
         q.Parameters.Add("@id",SqlDbType.Char,64).Value=id;await using var r=await q.ExecuteReaderAsync(ct);
         if(!await r.ReadAsync(ct))return null;

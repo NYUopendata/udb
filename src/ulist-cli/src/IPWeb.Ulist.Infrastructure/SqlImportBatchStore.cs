@@ -31,6 +31,7 @@ public sealed class SqlImportBatchStore(string connectionString, Func<string, Ca
     }
     private static async Task<StoredImport?> ReadAsync(SqlConnection connection, SqlTransaction? transaction, ImportCommitRequest request, CancellationToken ct)
     {
+        await SqlBatchLifecycleStore.EnsureNotRemovedAsync(connection,transaction,request.Scope.BatchId,ct);
         await using var query = new SqlCommand("SELECT REQUEST_FINGERPRINT,RECEIPT_JSON,REPORT_ARCHIVE,ARCHIVE_SHA256 FROM dbo.ULIST_IMPORT_BATCH WHERE BATCH_ID=@batch", connection, transaction);
         query.Parameters.Add("@batch", SqlDbType.NVarChar, 128).Value = request.Scope.BatchId;
         await using var reader = await query.ExecuteReaderAsync(ct);

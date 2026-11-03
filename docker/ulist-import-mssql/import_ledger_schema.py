@@ -14,7 +14,7 @@ def load():
     previous, suffix = compatibility.split('CREATE TABLE dbo.ULIST_IMPORT_SOURCE_RESULT', 1)
     if definitions != previous.strip():
         raise ValueError('CoreSchemaCompatibilityDrift')
-    return core, 'CREATE TABLE dbo.ULIST_IMPORT_SOURCE_RESULT' + suffix
+    return core, 'CREATE TABLE dbo.ULIST_IMPORT_SOURCE_RESULT' + suffix + '\n' + (ROOT / 'core/operations/database/ulist/002-create-batch-operation.sql').read_text()
 
 
 def verify_installation_failures(connection, core):

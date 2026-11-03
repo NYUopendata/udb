@@ -151,3 +151,14 @@ src/ulist-cli/artifacts/publish/ulist export-errors \
 整批完成才發布目錄，拒絕覆蓋。`error-export.json`記錄範圍、快照、檔案hash與工作表列數；成功匯出回exit0／Committed=false，報表中有錯誤不表示匯出失敗。`--snapshot <SnapshotHash>`可鎖定查詢結果；被取代批次或快照不同回exit6，參數／套件問題回3，技術問題回4。
 
 I41：463一般測試、100新容器測試通過，包含真正import→唯讀export-errors、4筆HTML拒絕原值、全DB資料hash與HTTP請求數不變。尚未重跑最新13檔149校完整來源及歷史行政Excel逐格基準。詳細[盤點、格式與驗收範圍](../../core/design/ulist-cli-migration/error-export.md)。
+
+## 批次公開與移除
+
+```sh
+src/ulist-cli/artifacts/publish/ulist approve --batch batch-id --mode preview --connection-env ULIST_TEST_CONNECTION
+src/ulist-cli/artifacts/publish/ulist remove --batch batch-id --mode preview --connection-env ULIST_TEST_CONNECTION
+```
+
+改為`--mode commit`執行；年度、學期及section由批次取得。可指定`--operation <GUID>`保存重試身分，輸出JSON列出每張表的所屬／影響列數。approve只將正常業務與目前選定教師整理資料的ACTIVE由N改Y，WRONG、錯誤、QC與CHECK_STATUS不變。remove刪除該批及衍生列，保留歷史收據／對照；批次外引用會整筆拒絕，已移除BatchId不可重新使用。
+
+升級前需安裝[操作紀錄表DDL](../../core/operations/database/ulist/002-create-batch-operation.sql)，CLI不自動建表。所有功能驗收僅使用容器；完整交易、重試、退出碼及限制見[批次命令設計](../../core/design/ulist-cli-migration/batch-lifecycle.md)。

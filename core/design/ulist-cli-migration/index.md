@@ -33,11 +33,13 @@ I42（2026-11-03）：使用者確認維持SELECTION的年度／學期／section
 
 I42驗收完成：463一般／103新容器測試通過，Release build／publish零警告錯誤。交付的唯讀檢視SQL實跑確認22欄、8個主鍵欄位、2個FK；建表中途失敗及衝突物件保護通過，容器移除已驗證。詳[I42證據](evidence/implementation-batch-core-i42.json)。
 
+I43（2026-11-03）：完成指定批次`remove`／`approve`，只需batch、mode及connection-env；年度／學期／section讀取批次主檔。使用者核定approve正常業務與目前選定教師整理資料，WRONG／錯誤／QC／CHECK_STATUS不變。新增操作收據表，原三張核心表不變；詳[批次命令與DDL](batch-lifecycle.md)。472一般／119新容器測試通過，Release build／publish零警告錯誤，容器移除已驗證，正式DB未存取。見[I43證據](evidence/implementation-batch-lifecycle-i43.json)。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
 - CLI 與目前資訊公開 `src/cli/` 分開 solution、建置、測試與發佈。
-- 原四個命令：`import`、`expertise-diff`、`create-material-view`、`creat-book`；I41新增獨立`export-errors`。保留使用者指定的 `creat-book` 拼字。
+- 原四個命令：`import`、`expertise-diff`、`create-material-view`、`creat-book`；I41新增獨立`export-errors`，I43新增`remove`與`approve`。保留使用者指定的 `creat-book` 拼字。
 - 固定欄位規格使用共用、不可變的class primitive參考型別；各角色業務規則分開。
 - 重要業務判斷具名且可獨立測試，例如 `DepartmentManagerCanNotBeEmpty.Apply`。
 - 從 `plan-work` 原始資料走完整驗收；以受控 CREATE TABLE／參照資料建立可拋棄 Docker SQL Server。

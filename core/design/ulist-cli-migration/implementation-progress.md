@@ -427,3 +427,16 @@ I42（2026-11-03）：使用者確認維持SELECTION的年度／學期／section
 I42驗收完成：463一般／103新容器測試通過，Release build／publish零警告錯誤。交付的唯讀檢視SQL實跑確認22欄、8個主鍵欄位、2個FK；建表中途失敗及衝突物件保護通過，容器移除已驗證。詳[I42證據](evidence/implementation-batch-core-i42.json)。
 
 唯讀檢視新增實測時抓出欄位總數誤列23，已修正為22（10＋5＋7）；DDL欄位完全未變。最終證據使用container-verified版本，早期container及container-final僅為過程紀錄。已完成Python語法、DDL相容性及文件連結檢查；本批不push，不執行正式庫DDL。
+
+
+## I43：指定批次移除與公開
+
+I43（2026-11-03）：完成指定批次`remove`／`approve`，只需batch、mode及connection-env；年度／學期／section讀取批次主檔。使用者核定approve正常業務與目前選定教師整理資料，WRONG／錯誤／QC／CHECK_STATUS不變。新增操作收據表，原三張核心表不變；詳[批次命令與DDL](batch-lifecycle.md)。472一般／119新容器測試通過，Release build／publish零警告錯誤，容器移除已驗證，正式DB未存取。見[I43證據](evidence/implementation-batch-lifecycle-i43.json)。
+
+remove刪除17張匯入表所屬列與本批全部material／expertise衍生列，僅解除匹配selection；保留原收據、來源、對照及archive作歷史證據。ULIST_BATCH_OPERATION保存remove標記、各表計數、UTC及登入身分；已移除BatchId不可重新import／approve／恢復下游收據，重新匯入必須新BatchId。
+
+兩命令共用既有匯入交易鎖及Serializable交易，preview全庫hash不變，commit資料與稽核同交易。固定目標白名單，無效表名／鍵欄、目標缺失／歧義、跨批共用鍵及已知批次外引用拒絕；不刪人工相依資料。approve只處理N→Y，既有Y不改，日後新產製資料仍為N，需再次明確公開。
+
+新增9項一般及16項容器案例，涵蓋真正CLI、未知／大小寫批次、其他批次與歷史投影隔離、人工QCT引用阻擋、錯誤映射、全交易回滾、並行移除／公開、兩命令各三種提交網路故障與GUID重試。首輪抓出SQL參數化暫存表作用域、第二輪抓出collation衝突，修正後v3全119通過；不把失敗過程當驗收。
+
+下一輪部署新版前必須安裝002操作紀錄DDL及既有必要ledger；本輪未執行正式DDL／寫入、不push。此為新功能合成驗收，未重跑13來源149校最新全量、歷史行政Excel及DOCX逐頁驗收；三組擱置規則維持原狀。必要schema、所有權或容器身份不明時停止相依寫入，保留失敗證據後修正；不得擅自擴大到批次外資料。

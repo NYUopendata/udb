@@ -4,12 +4,12 @@ namespace IPWeb.Ulist.Cli;
 
 public static class CliHost
 {
-    private static readonly string[] Commands = ["import", "expertise-diff", "create-material-view", "creat-book", "export-errors"];
+    private static readonly string[] Commands = ["import", "expertise-diff", "create-material-view", "creat-book", "export-errors", "remove", "approve"];
     public static int Run(string[] args, TextWriter output, TextWriter error)
     {
         if (args.Length == 0 || args is ["--help"] or ["-h"])
         {
-            output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book|export-errors> [options]");
+            output.WriteLine("ulist <import|expertise-diff|create-material-view|creat-book|export-errors|remove|approve> [options]");
             output.WriteLine("一覽表獨立CLI。書冊產出DOCX，保留版型指定字型；資料庫驗收限隔離容器。");
             return 0;
         }
@@ -20,6 +20,13 @@ public static class CliHost
         }
         if (args is [_, "--help"])
         {
+            if (args[0] is "remove" or "approve")
+            {
+                output.WriteLine($"ulist {args[0]} --batch <import-batch> --mode <preview|commit> --connection-env <name> [--operation <guid>]");
+                output.WriteLine("整批操作，年度及section由批次取得。preview唯讀；commit保存操作收據，可用同一--operation重試。");
+                output.WriteLine(args[0]=="approve" ? "正常資料及目前選定教師整理資料ACTIVE N→Y；不變更WRONG、錯誤、QC及CHECK_STATUS。" : "移除批次及衍生資料；保留歷史收據／對照，批次外引用會拒絕刪除，已移除批次不得重新使用。");
+                return 0;
+            }
             if (args[0] == "import")
             {
                 output.WriteLine("ulist import --mode <validate|commit> --input <standard.xlsx> --manifest <manifest.json> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --connection-env <name> --result-dir <directory> [--skip-campus-schools TVEDB:5009]");
@@ -61,6 +68,7 @@ public static class CliHost
         if (args[0] == "create-material-view") return MaterialCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "creat-book") return BookCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
         if (args[0] == "export-errors") return ErrorReportCommand.RunAsync(args[1..], output).GetAwaiter().GetResult();
+        if (args[0] is "remove" or "approve") return BatchLifecycleCommand.RunAsync(args[0],args[1..],output).GetAwaiter().GetResult();
         throw new InvalidOperationException("KnownCommandDispatchMissing");
     }
 }
