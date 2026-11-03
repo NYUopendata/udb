@@ -119,6 +119,15 @@ namespace IPWeb.Ulist.LegacyOracle
             // check each original school object instead of reproducing Where(...) == null.
             foreach(var school in schools)
             {
+                var staff=school.School.EmployeeList
+                    .Concat(school.School.Colleges.SelectMany(c=>c.Employees))
+                    .Concat(school.School.Colleges.SelectMany(c=>c.Departments).SelectMany(d=>d.Employees));
+                if(!staff.Any(t=>t.Type=="Teacher"))
+                {
+                    expected.Add(new(school.Source.SourceRowId,school.Source.SourceRowId,"",
+                        "SYS_B_TEACHER","U_TEACHER","ERROR_TEACHER","學校無任何師資"));
+                    differences["ApprovedUniversityTeacherRequired"]=differences.GetValueOrDefault("ApprovedUniversityTeacherRequired")+1;
+                }
                 if(school.School.Locations.Any(c=>c.Category.Id==0))continue;
                 expected.Add(new(school.Source.SourceRowId,school.Source.SourceRowId,"",
                     "SYS_B_UNIVERSITY_AREA","U_AREA","ERROR_ADDRESS","無校本部"));

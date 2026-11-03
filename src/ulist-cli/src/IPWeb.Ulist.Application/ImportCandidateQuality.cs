@@ -22,6 +22,10 @@ internal static class ImportCandidateQuality
         TelecomNumber Fax(DatabaseCandidate c) => TelecomNumber.Parse(S(c, "AREA_FAX_NUMBER"), S(c, "FAX"), "").Value!;
         bool HasManager(CandidateKey parent, string relationTable) => children[parent].Where(c => c.Table == relationTable)
             .Any(c => teachers.TryGetValue((CandidateKey)c.Values["TEACHER_KEY"]!, out var teacher) && S(teacher, "TEACHER_TYPE") == "Manager");
+        // Normal candidates have already passed parent closure. Group the three
+        // teacher paths by their resolved school source, preserving provider isolation.
+        var schoolsWithTeachers = teachers.Values.Where(c => S(c, "TEACHER_TYPE") == "Teacher")
+            .Select(c => relations[c.SourceRowId].SchoolSourceRowId!).ToHashSet(StringComparer.Ordinal);
         foreach (var c in byTable["SYS_B_TEACHER"])
         {
             var path = ImportRowProjector.TeacherPath(source[c.SourceRowId]);
@@ -41,6 +45,9 @@ internal static class ImportCandidateQuality
         foreach (var school in byTable["SYS_B_UNIVERSITY"])
         {
             var group = children[school.Key].ToLookup(c => c.Table);
+            foreach (var issue in UniversityTeacherCanNotBeEmpty.Apply(schoolsWithTeachers.Contains(school.SourceRowId)).Issues)
+                Add(school, "SYS_B_TEACHER", "U_TEACHER", issue.ErrorKind, issue.Message, issue.CheckId,
+                    rule: issue.RuleId, emptyDataKey: true);
             var mainCampus = MainCampusCanNotBeEmpty.Apply(group["SYS_B_UNIVERSITY_AREA"].Select(c => S(c, "UNIVERSITY_TYPE")));
             foreach (var issue in mainCampus.Issues)
                 Add(school, "SYS_B_UNIVERSITY_AREA", "U_AREA", issue.ErrorKind, issue.Message, issue.CheckId,

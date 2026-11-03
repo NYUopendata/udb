@@ -1,0 +1,96 @@
+{
+  "boundary": "I34",
+  "status": "UniversityTeacherRequiredImplementedAndVerified",
+  "base_commit": "869d873ce3d3b6701bedccf31f2265c49b933a53",
+  "user_authorization": "每校至少一名師資",
+  "rule": {
+    "id": "UL-R24",
+    "teacher_paths": [
+      "University",
+      "College",
+      "Department"
+    ],
+    "accepted_role": "Teacher",
+    "counts_quality_issue_teachers": true,
+    "requires_published": false,
+    "counts_managers": false,
+    "counts_wrong_or_rejected": false,
+    "school_identity": "Resolved source identity including provider",
+    "disposition": "Quality",
+    "table": "SYS_B_TEACHER",
+    "form": "U_TEACHER",
+    "error_kind": "ERROR_TEACHER",
+    "message": "學校無任何師資",
+    "data_key": "",
+    "extra_database_queries": 0
+  },
+  "verification": {
+    "unit_passed": 403,
+    "unit_failed": 0,
+    "container_passed": 90,
+    "container_failed": 0,
+    "new_unit_cases": 9,
+    "new_container_cases": 5,
+    "focused_passed": 14,
+    "red_failed": 4,
+    "red_passed": 5,
+    "release_build_warnings": 0,
+    "release_build_errors": 0,
+    "publish_passed": true
+  },
+  "approved_difference": "ApprovedUniversityTeacherRequired",
+  "legacy_original_modified": false,
+  "production_database_accessed": false,
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "c6fce99469bf74cb3d2faf64775bb4d98891fd3b33ca79a2a772cf96f3197f6c",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "case_audit": {
+    "total": 68,
+    "verified": 66,
+    "partial": 1,
+    "unverified": 1,
+    "new_cases": [
+      "R23"
+    ]
+  },
+  "source_hashes": {
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/UniversityTeacherCanNotBeEmpty.cs": "0e4ba949508aa25d7475bf9e1755fa296823104612729731f914d30f98e83ced",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs": "b56cfd5ab1fb5d4bb32fe7172276b433b4a68cf2250846f5a0644f81122b09e1",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/UniversityTeacherQualityTests.cs": "7a8eea776f546fba87f534f29014e21713f8cd87c0d966553f89dba537bf8c5b",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyQualityTests.cs": "5fbaa777cd0d1909befa866a4987007081b9b378c977bbcb8ba4392c7d55d774",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyQuality.Adapter.cs": "555e546f4d09b571d1dd018164a600b6012860960105fd6e70e36712094aacbb",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/UniversityTeacherDatabaseTests.cs": "b5b5fe5f975bae441dc40b4b2b3564482580b830988bab176b3f4fe0c6a705c0"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i34-red.log": "87434962ea48e92db5efc98985583eb7e1e04a9c96c8af8718567c5d3a1f5b51",
+    "/tmp/ulist-i34-focused.log": "b474702ddf0bd11e155f29807c54ea0daeb367a22e7089823ea11b72aae295ac",
+    "/tmp/ulist-i34-verify.log": "5caf6d386a86ba38c70ac489df8f3930be9366870de550a73150d37522469e94",
+    "/tmp/ulist-i34-container.log": "524448b84e19648351553435c77d28ed500ba3830ebd770538a2e36906125420",
+    "/tmp/ulist-i34-container.json": "5ce33acc38462717eaab6dd2c1f9d860e1a652dfa37f05657d1265c37ac3c3f4",
+    "/tmp/ulist-i34-container-trx/container.trx": "86e2697feaa9f38e15cdf6ed7547589ce31fb0f87eaa06caf0d972c26de43642"
+  },
+  "limitations": [
+    "Full 13-source / 149-school four-command acceptance was not rerun.",
+    "Real website sweep was not executed.",
+    "Existing committed receipts keep their archived results.",
+    "QA-01 source eligibility, B07/B09 visual acceptance and five remaining business-rule gaps are not closed."
+  ]
+}

@@ -19,6 +19,7 @@ I15直接執行舊`FrmRptQueryImport.ImportUniversity`的逐校迴圈，補足18
 | 專長35中文字當量 | 獨立掃描原始標準文字的Unicode碼點；英文字母半字，其餘一字。按原角色改寫後的Teacher加入問題 | 增加110筆 |
 | 校本部有效檢查（I30） | 在未修改的舊迴圈結果外，以舊Organization物件的Locations.Any(Category.Id==0)獨立計算核定差異；新版使用具名MainCampusCanNotBeEmpty.Apply | 合成案例與容器驗證；未重新統計全量來源 |
 | 學院主管獨立檢查（I32） | 在原結果外，由舊College物件的主管、院名及所屬學制STATUS=Y獨立判斷，補上原缺系主管旗標漏報，列ApprovedCollegeManagerRecruitingDepartment | 合成案例與容器驗證；未重新統計全量來源 |
+| 每校至少一名師資（I34） | 由舊Organization的校聘、院聘及系聘物件獨立確認Teacher是否存在；無時新增校級問題，列ApprovedUniversityTeacherRequired | 合成案例與容器驗證；未重新統計全量來源 |
 | 公函與代理姓名 | 沿用I13的明示人工補值替代；元培只跳過公函自動補值，代理姓名取本人 | 不放寬其他品質檢查 |
 
 舊迴圈產生69筆問題，加上兩項已核定格式差異112筆，合計181筆。以來源列、學校來源、DataKey token、表名、form、kind及訊息七項組合比較完整多重集合，差異為零。先前只證明「報告與DB相同」的限制由這個明確範圍取代，不能擴張為全部輸入資格已由舊Form判定。
@@ -27,7 +28,7 @@ I15直接執行舊`FrmRptQueryImport.ImportUniversity`的逐校迴圈，補足18
 
 [LegacyQualityTests](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyQualityTests.cs)包含五個執行案例：
 
-- 學校沒有任何子資料且簡史含`#<br>`，須保留八筆舊錯誤，包括兩個不同的缺校區訊息；I30起依核定修正另加一筆「無校本部」，原始八筆與核定新增各自計數。
+- 學校沒有任何子資料且簡史含`#<br>`，須保留八筆舊錯誤，包括兩個不同的缺校區訊息；I30起依核定修正另加一筆「無校本部」；I34再加一筆「學校無任何師資」，原始八筆與兩項核定新增各自計數。
 - 普通主管姓名含問號，學院主管重複產兩筆姓名錯誤；行政教師的亂碼／字數訊息也保留原重複分支。
 - 主管職稱改為副校長後，按原迴圈順序不再計入Manager；招生狀態Y且缺系主管時，連動系與院主管問題。
 - 狀態N不產上述缺主管與零年限問題；「不分院」只排除缺院主管問題，仍保留缺系主管。

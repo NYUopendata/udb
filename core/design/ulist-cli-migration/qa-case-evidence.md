@@ -1,12 +1,12 @@
 # 驗收案例與實際證據對照
 
-受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)原64個CaseId及I31新增3項，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
+受審基準為 `52496412d` 加 I25 OpenXML產檔與快照跨校分組修正。本頁保留[驗收計畫](acceptance-plan.md)原64個CaseId、I31新增3項及I34新增1項，沒有將情境綱要或測試總數當成全部通過。原[準備度審查](qa-readiness-review.md)是規劃階段紀錄，不回寫為當時已有產品證據。
 
 「已證」表示本列所列情境已有斷言與執行證據；「部分」表示有證據，但原案例仍有明列的變體或邊界未證；「未證」表示核心驗收尚未執行。已證不延伸為所有可能輸入均正確。涉及正式庫的證據只有先前唯讀擷取；I25沒有正式庫存取，所有資料庫測試均在全新loopback容器。
 
 I30核定校本部修正後重新通過360項一般／79項容器測試，詳[I30證據](evidence/implementation-main-campus-i30.json)。R04已更新；以下I25全量數字保留為歷史結果，不宣稱已重跑全量。
 
-I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20～R22。I32核定院主管獨立招生檢查，最新394項一般／85項容器測試通過，更新R08；合計仍為67項案例（65已證／1部分／1未證）。
+I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20～R22。I32核定院主管獨立招生檢查，最新394項一般／85項容器測試通過，更新R08。I34新增R23校級師資規則，最新403一般／90容器測試通過；合計68項案例（66已證／1部分／1未證）。
 
 ## 執行與證據邊界
 
@@ -21,7 +21,7 @@ I31核定全部網址檢查，382項一般／81項容器測試通過；新增R20
 
 I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I25已改用產品OpenXML adapter並執行實際CLI。[I25最新證據](evidence/implementation-book-docx.json)包含兩次失敗、快照根因、有效RED→GREEN與最終全量通過。I25當時64案例為62已證／1部分／1未證；I31現況見上方新增案例說明。
 
-## 67個案例（含I31新增3項）
+## 68個案例（含I31新增3項及I34新增1項）
 
 ### 標準化與讀取
 
@@ -47,7 +47,7 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | R01 | 已證 | [BusinessRuleTests][business]主管存在／缺失、Y／N、一般／院設班別／空類別／NULL明列四種結果；違反只對應ERROR_DEP_M。[邊界測試][rule-boundary]另保留Any遇NULL的順序。 |
 | R02 | 已證 | [來源關聯][relations]三路教師／主管重複來源均保留；[候選][candidate]相同人員ID兩筆不同鍵；I16[13主管案例][managers]三路各13筆同名同ID仍有13教師及13關係。不主張人員主檔去重。 |
 | R03 | 已證 | [來源關聯][relations]母資料缺失／被拒、跨校跨院不誤接及[投影][projection]無孤兒；I17[順序案例][boundaries]反轉母子表及列，逐欄業務值／來源處置／問題重複基數不變，兩筆教師均接指定系鍵。前提為父ID唯一；重複父ID仍依原碼取首筆，不擴張為任意重排不變。 |
-| R04 | 已證 | I30依使用者核定新增UL-R04：[校本部測試](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/MainCampusQualityTests.cs)覆蓋分類、空集合、被拒與跨校隔離；[原碼品質測試][quality]保留8筆舊問題，另計1筆核定「無校本部」。容器比對品質錯誤、Excel及重送見[I30證據](evidence/implementation-main-campus-i30.json)。I15的181筆為修正前歷史證據，本輪未重跑全量來源。 |
+| R04 | 已證 | I30依使用者核定新增UL-R04：[校本部測試](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/MainCampusQualityTests.cs)覆蓋分類、空集合、被拒與跨校隔離；[原碼品質測試][quality]保留8筆舊問題，另計1筆核定「無校本部」；I34再加1筆「學校無任何師資」，舊問題數不改。容器比對品質錯誤、Excel及重送見[I30證據](evidence/implementation-main-campus-i30.json)。I15的181筆為修正前歷史證據，本輪未重跑全量來源。 |
 | R05 | 已證 | [聯絡primitive][contacts]空／無／合法／非法；[代理規則][business]本列姓名與另一姓名空／不同值；[候選][candidate]IS_AGENT=Y且AGENT_NAME取TEACHER_NAME。 |
 | R06 | 已證 | [專長primitive][contacts]空／問號與當量分開，251及emoji的UTF-16容量；[教師產製][material-plan]250／251；[真實SQL容量][storage]450／451及250／251，不截斷。 |
 | R07 | 已證 | [原年限測試][business]Y／N、零值、不分及NULL區分；I17[候選案例][boundaries]Y／N／未知問號、3.5年及0學分，保留小數與精度調整診斷，Y有2筆issue、N／未知無issue；Additional含不分系只影響輸出資格。原Form品質oracle逐項一致。 |
@@ -71,6 +71,12 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | R20 | 已證 | UrlInspectionTests逐欄核對標準契約、共用觀察、拒絕來源與完整覆蓋；包含非HTTP與未提供。 |
 | R21 | 已證 | HttpUrlAccessibilityTests使用真正本機HTTP驗證狀態、重新導向、逾時與不讀body；取消／併發另有測試。沒有全量真實網站連線結論。 |
 | R22 | 已證 | UrlInspectionDatabaseTests核對存庫、Excel／JSON與共用觀察；ImportCliProcessDatabaseTests真正CLI封存及重送不重查網路。詳[I31證據](evidence/implementation-url-accessibility-i31.json)。 |
+
+### I34每校至少一名師資
+
+| ID | 判定 | 已核對的斷言、證據與剩餘範圍 |
+|---|---|---|
+| R23 | 已證 | [一般案例](../../../src/ulist-cli/tests/IPWeb.Ulist.UnitTests/UniversityTeacherQualityTests.cs)驗三路任一教師、僅主管、WRONG／拒絕列、品質問題仍計入、跨校／來源隔離及拒絕學校；舊物件獨立計算核定差異。[容器案例](../../../src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/UniversityTeacherDatabaseTests.cs)驗校級錯誤鍵、ledger、Excel、資料仍匯入及重送不增錯。詳[I34證據](evidence/implementation-university-teacher-i34.json)。 |
 
 ### 資料庫與結果產物
 
@@ -134,13 +140,13 @@ I24[舊元件私人探測](book-renderer-compatibility.md)保留研究邊界；I
 | QA-03 | 此項設計缺口已解除 | 正式唯讀metadata封存、26表415欄容器回讀、identity與12碼配號、numeric精度變化、450／250容量、ledger及替換實寫。D04碰撞已由I17補足，D06工具目標與缺表回滾由I21補足，不把模型庫等同正式實寫。 |
 | QA-04 | 列明契約缺口已解除 | 狀態／提交／issue／exit對照與恢復介面已固定。I20實際import進程補足有issue重送、查證連線仍失敗時null、報告補齊再重送及基準不可用仍恢復；全部表／配號及報告不重寫。I18 M05已有不同operation競爭同一舊selection；三store TCP原證據仍保留界限。此結論不代表其他書冊或scope案例完成。 |
 | QA-05 | 部分解除 | 已採現有View封存的五段UNION ALL及原排序條件，first全量／third合成BookModel已核對。B05年度／section／批次矩陣已由I19補足；I25已解除新版商業授權相依並驗完整DOCX內容；PMingLiU實際渲染仍待驗收。 |
-| QA-06 | 部分解除 | 原64個ID及I31新增3項已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
+| QA-06 | 部分解除 | 原64個ID、I31新增3項及I34新增1項已映射到實際斷言、邊界、命令及剩餘情境；I16補7項Python案例與三路13主管；I17補N09／R03／R07／R09／D04，並更正I16對報告執行順序的誤判。I18補R10／R11／M05，I19補R14／B05，I20補D09／D10，I21補D06／M02，I22補D07，I23補B06，I25補B02／B03／B04／B08並按新介面重驗B06。表中「部分／未證」不得視為測試已完成。 |
 
 ## I17更正與剩餘工作
 
 I16曾誤判報告失敗測試被教師寫入故障遮蔽。重新讀取SqlImportBatchStore.CommitAsync確認buildReport在InsertBatch及bulk之前，原failReport=true已可觸發報告失敗。I16新增callback／錯誤訊息／全表斷言仍有效，但不稱原分支缺測；歷史摘要與交接已加上更正。
 
-目前67項案例：65項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
+目前68項案例：66項已證、1項部分、1項未證。剩餘案例為B07／B09，均需要實際字型及逐頁視覺證據。
 
 ## 下一輪順序與停止條件
 
