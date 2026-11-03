@@ -1,0 +1,118 @@
+{
+  "boundary": "I36",
+  "status": "AllStandardFieldsHtmlEncodingRejectionImplementedAndVerified",
+  "base_commit": "a9c738e894d4f1ad18f351f37cade759e0588852",
+  "user_authorization": [
+    "剩餘第3項：所有欄位拒絕HTML編碼",
+    "補齊完整編碼（建議）：也拒絕 &amp;、&nbsp;、&#123;、&#x4E00;"
+  ],
+  "rule": {
+    "id": "UL-R26",
+    "original_pattern": "(?<!&)(?:\\b(?:[a-z]{2,8}\\d{0,2})|#[0-9a-f]+);",
+    "approved_additional_pattern": "&(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#[xX][0-9A-Fa-f]+);",
+    "match_semantics": "Either pattern; semicolon required; no entity dictionary restriction",
+    "scope": "Every cell of structurally verified standard rows before conversion, parent reuse or projection",
+    "sheets": 12,
+    "column_positions": 255,
+    "disposition": "Rejected",
+    "error_kind": "ERROR_HTML",
+    "issues_per_offending_cell": 1,
+    "decode_or_rewrite": false,
+    "business_candidates_for_rejected_source": false,
+    "persistence": "ULIST_IMPORT_ISSUE and ULIST_IMPORT_SOURCE_RESULT; no synthetic SBR_IMPORT_ERROR key for rejected source",
+    "extra_database_queries": 0,
+    "regex_timeout_ms": 1000,
+    "timeout_disposition": "Rejected / Indeterminate rule result"
+  },
+  "verification": {
+    "unit_passed": 435,
+    "unit_failed": 0,
+    "container_passed": 96,
+    "container_failed": 0,
+    "new_unit_cases": 20,
+    "new_container_cases": 1,
+    "initial_red_failed": 13,
+    "initial_red_passed": 6,
+    "initial_green_fixture_failure": "Empty history sheet had no row to inject; added synthetic history to coverage test, did not alter product rule",
+    "release_build_warnings": 0,
+    "release_build_errors": 0,
+    "publish_passed": true,
+    "default_fixture_semantic_hash_unchanged": true,
+    "html_synthetic_rows": 7,
+    "html_teacher_rows": 5,
+    "real_cli_rejected_teacher_rows": 4,
+    "real_cli_rejected_fields": 5,
+    "real_cli_accepted_teachers": 1,
+    "real_cli_validate_database_unchanged": true,
+    "real_cli_commit_and_excel_verified": true,
+    "real_cli_replay_all_tables_reports_network_unchanged": true
+  },
+  "production_database_accessed": false,
+  "python_product_validation_changed": false,
+  "legacy_original_modified": false,
+  "legacy_quality_oracle_modified": false,
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "33bca22d8bd9618b03e653e77e8d059bf74d132d739a1f41fac7ddcce0782002",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "case_audit": {
+    "total": 70,
+    "verified": 68,
+    "partial": 1,
+    "unverified": 1,
+    "new_cases": [
+      "R25"
+    ]
+  },
+  "source_hashes": {
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/HtmlEncodingMustBeAbsent.cs": "16672dbc5f652589fc501c112bcaca5ddeb37164102b3555c87fe5ae9013909e",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidatePlanner.cs": "993734183edf00021146eec3ce776209238b7e968e90ff065d331bb6fbe86d0f",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/HtmlEncodingImportTests.cs": "f0bc2e8bedcef25eee10d1f835e47e4a94d8b5d6c00d163438ddf6d72b0143e4",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs": "e7ad784fe883264454c62c0cf69561ae3ba4b5181af44d276ef6931c5e2bd046",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj": "34a2ccf8af733f50d963e0131a521eb35c5d4c3d9bef10fcd28e68f82467c662",
+    "tools/ulist-normalize/tests/build_special_text_fixture.py": "902dc296b54118f3a2e75081c324d06ca183db5151ed737d788e43c41317d732"
+  },
+  "synthetic_fixture_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/html-encoding-package/manifest.json": "5da879c0525e5a982dfc25a28c4875bfc8cea2df039d0ab1192c42a268010905",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/html-encoding-package/normalization-errors.xlsx": "1cd03fdaa6cf734f73f3f68d9c7ffde1a6269db8c47c2a30d030b68d1e025df0",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/html-encoding-package/normalization-result.json": "7de3c52fe7e8592d2fce43c962dc97f0c9200414046f5d3c6a70161a5a96b125",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/html-encoding-package/provenance.jsonl": "20489a71e3f0faa3c17a53924c4c133fe7d548bf6eef6e2dcb82311db9173212",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/Fixtures/html-encoding-package/standard.xlsx": "9d1544db396aafbc8c7a7d5ddb7e58bc7b3179bdb8d12038bd29da5ae7dd7b4b"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i36-red.log": "b18aa8a6def56b5111db5a3a9c334597e41e2aec0aec57a19f47ecf6431afbe1",
+    "/tmp/ulist-i36-focused.log": "1c59a3e46c1f026fbdaec097e64803f51497a68dda322090abfed492e5656c12",
+    "/tmp/ulist-i36-focused-final.log": "0bd7e24bf87ce6543381c878b9f16798e277d0c00276fbce30fe0c9355d0cd7e",
+    "/tmp/ulist-i36-verify.log": "50821508b3160133ed126e1399ef74f52df78ed5ba450c61286abc777287f679",
+    "/tmp/ulist-i36-fixture.log": "19309c1685b8585a828e499e0e67117037d0c504f4280686682878086e6131f6",
+    "/tmp/ulist-i36-default-fixture.log": "19309c1685b8585a828e499e0e67117037d0c504f4280686682878086e6131f6",
+    "/tmp/ulist-i36-container.log": "b13c5c68e6666f262ca2dd9c9aee9d057e9269a3fba2725cc59cc4848c0d3623",
+    "/tmp/ulist-i36-container.json": "7e0faf36bac9e7f4478f1e3e0dc10698572d1c8ca4e4a0420029c9c5d66e690c",
+    "/tmp/ulist-i36-container-trx/container.trx": "d3028cdf37344f1f46790ba9ce891174b9846d106c8cc8a5eff150b78317f349"
+  },
+  "limitations": [
+    "Full 13-source / 149-school four-command acceptance was not rerun.",
+    "Real website sweep was not executed; test network was loopback only.",
+    "Existing receipts retain archived results.",
+    "Structural source or scope errors may be rejected by the package reader before UL-R26.",
+    "This is encoded-text detection with terminating semicolons, not HTML-tag sanitization.",
+    "QA-01 full source eligibility, B07/B09 visual acceptance and three other business-rule gaps remain."
+  ]
+}

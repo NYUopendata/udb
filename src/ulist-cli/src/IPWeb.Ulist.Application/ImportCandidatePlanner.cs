@@ -31,6 +31,16 @@ public sealed class ImportCandidatePlanner(IImportStorageContract storage)
         var rejected = new HashSet<string>(StringComparer.Ordinal);
         foreach (var row in rows)
         {
+            // Inspect every source cell before conversion, parent reuse or WRONG
+            // projection can hide it. Keep all offending columns, once per cell.
+            for (var column = 0; column < row.Schema.Headers.Count; column++)
+                foreach (var issue in HtmlEncodingMustBeAbsent.Apply(row.Values[column]).Issues)
+                {
+                    rejected.Add(row.SourceRowId);
+                    issues.Add(new(row.SourceRowId, issue.RuleId, row.Schema.Headers[column], issue.Message,
+                        "Rejected", LegacyKind: issue.ErrorKind, CheckId: issue.CheckId));
+                }
+            if (rejected.Contains(row.SourceRowId)) continue;
             try { fields.Add(row.SourceRowId, ImportRowProjector.Fields(row, references)); }
             catch (ImportFieldException e)
             {

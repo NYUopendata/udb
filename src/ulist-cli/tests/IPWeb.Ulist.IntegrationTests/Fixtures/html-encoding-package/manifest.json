@@ -1,0 +1,215 @@
+{
+  "schema_version": "ulist.standard-manifest.v1",
+  "contract_sha256": "36ed529643ec5835923318a5a1797fc94f05dafec27e233dd0c1ba8a03078351",
+  "year": 114,
+  "semester": 1,
+  "section": "third",
+  "batch_id": "synthetic-html-encoding",
+  "semantic_sha256": "e4b284f8e6366779684f1c9febbcee63d842d9e7d129b506213f3ac6175cbb73",
+  "content_fingerprint": "900f681b5672319bc8fd2384bc37e97d2799b9d9c75ee409e2ab078c8ac8df5a",
+  "decimal_encoding": "invariant_text",
+  "cleaning_policy": "trim-whitespace-null-to-dash-v2",
+  "missing_value_marker": "-",
+  "sources": [
+    {
+      "id": "t01",
+      "provider": "TVEDB",
+      "path": "synthetic/t01.xlsx",
+      "sha256": "95bbbd011aae23cbfa0808128db5a152096bba0d81e58257e06f35193ee728be",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "學校"
+      ]
+    },
+    {
+      "id": "t02",
+      "provider": "TVEDB",
+      "path": "synthetic/t02.xlsx",
+      "sha256": "afc815afd2b033a8f8db9071adc8506748b1e15f54d818ddc35dd611b42c3df0",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "沿革"
+      ]
+    },
+    {
+      "id": "t03",
+      "provider": "TVEDB",
+      "path": "synthetic/t03.xlsx",
+      "sha256": "27f8b195ea72baa5b03fbbfa80767657e0e445fd4a6569417047dafb96878b66",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "校區"
+      ]
+    },
+    {
+      "id": "t04",
+      "provider": "TVEDB",
+      "path": "synthetic/t04.xlsx",
+      "sha256": "d3fbdc432b9ea064ee5608f84fd01868ce8754e82d4fc1acbc852de4b0700532",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "學系"
+      ]
+    },
+    {
+      "id": "t05",
+      "provider": "TVEDB",
+      "path": "synthetic/t05.xlsx",
+      "sha256": "6434881486e460ef5b8a062828dd800d6331acc18ae4024fdd085bbe28f8e7ec",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "學制"
+      ]
+    },
+    {
+      "id": "t06",
+      "provider": "TVEDB",
+      "path": "synthetic/t06.xlsx",
+      "sha256": "b3662761247152910393c4c1369e70877e0ebd21cd2676605aa496ecd53d1a94",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "行政單位"
+      ]
+    },
+    {
+      "id": "t07",
+      "provider": "TVEDB",
+      "path": "synthetic/t07.xlsx",
+      "sha256": "9409264751416dda4e1c54aa7d9e1092ae67324243e75510de20c57cd830f60b",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "行政主管"
+      ]
+    },
+    {
+      "id": "t08",
+      "provider": "TVEDB",
+      "path": "synthetic/t08.xlsx",
+      "sha256": "1f8d844b9b8caf37ee305b2d8b6430cabfbb643fdabb0f6b1796e8853f0d4f5d",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "學院主管"
+      ]
+    },
+    {
+      "id": "t09",
+      "provider": "TVEDB",
+      "path": "synthetic/t09.xlsx",
+      "sha256": "b000cbed61f6c6fc8926a37fc4bc46ba21f2b64785e3372656135e05e1056e71",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "系所主管"
+      ]
+    },
+    {
+      "id": "t10",
+      "provider": "TVEDB",
+      "path": "synthetic/t10.xlsx",
+      "sha256": "6c9f39c1a6daed6ac1b033000a4dddfa1ea18179fa584a8344308f3a671270b7",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "行政教師"
+      ]
+    },
+    {
+      "id": "t11",
+      "provider": "TVEDB",
+      "path": "synthetic/t11.xlsx",
+      "sha256": "5bf9a789a70659e501167ead4918129c90d09fae352b50d0f2c57e8de99ab95b",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "院聘教師"
+      ]
+    },
+    {
+      "id": "t12",
+      "provider": "TVEDB",
+      "path": "synthetic/t12.xlsx",
+      "sha256": "42eda986ee7f07426329181e3562ea4fc6b6958b4c89430304fa607fd5dafefa",
+      "profile": "tvedb-114-v1",
+      "profile_sha256": "5ed26d0f200971d9b7fd2caf8cacdd76fd31ab528a05129aa20c46c7207c1a4c",
+      "tables": [
+        "系聘教師"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "name": "學校",
+      "rows": 1,
+      "declared_empty": false
+    },
+    {
+      "name": "沿革",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "校區",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "學系",
+      "rows": 1,
+      "declared_empty": false
+    },
+    {
+      "name": "學制",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "行政單位",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "行政主管",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "學院主管",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "系所主管",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "行政教師",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "院聘教師",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "系聘教師",
+      "rows": 5,
+      "declared_empty": false
+    }
+  ],
+  "artifacts": {
+    "standard.xlsx": "9d1544db396aafbc8c7a7d5ddb7e58bc7b3179bdb8d12038bd29da5ae7dd7b4b",
+    "provenance.jsonl": "20489a71e3f0faa3c17a53924c4c133fe7d548bf6eef6e2dcb82311db9173212",
+    "normalization-errors.xlsx": "1cd03fdaa6cf734f73f3f68d9c7ffde1a6269db8c47c2a30d030b68d1e025df0",
+    "normalization-result.json": "7de3c52fe7e8592d2fce43c962dc97f0c9200414046f5d3c6a70161a5a96b125"
+  }
+}

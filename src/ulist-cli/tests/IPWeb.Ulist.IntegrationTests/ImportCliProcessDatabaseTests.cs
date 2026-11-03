@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
 using IPWeb.Ulist.Application;
 using IPWeb.Ulist.Infrastructure;
 using IPWeb.Ulist.TestSupport;
@@ -41,12 +43,13 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
     }
 
     private sealed record CliResult(int ExitCode,JsonElement Output);
-    private async Task<CliResult> RunAsync(string target,string? temporary=null,string mode="commit",string? replace=null)
+    private async Task<CliResult> RunAsync(string target,string? temporary=null,string mode="commit",string? replace=null,
+        string fixtureName="special-text-package")
     {
         // Published afresh by the container runner, never a stale working-tree artifact.
         var dll=Environment.GetEnvironmentVariable("ULIST_CONTAINER_CLI_DLL") ?? throw new InvalidOperationException("FreshCliRequired");
         Assert.True(File.Exists(dll));
-        var fixture=Path.Combine(AppContext.BaseDirectory,"Fixtures","special-text-package");
+        var fixture=Path.Combine(AppContext.BaseDirectory,"Fixtures",fixtureName);
         var start=new ProcessStartInfo("dotnet"){RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
         foreach(var argument in new[]{dll,"import","--input",Path.Combine(fixture,"standard.xlsx"),"--manifest",Path.Combine(fixture,"manifest.json"),
             "--year","114","--semester","1","--section","third","--source","TVEDB","--mode",mode,
@@ -114,6 +117,52 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
         Assert.Equal(2,await Number("SELECT COUNT(*) FROM dbo.SYS_B_UNIVERSITY"));
         var mappings=await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP");Assert.True(mappings>5);
         Assert.Equal(1000+mappings,await Number("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'"));
+    }
+
+    [Fact]
+    [Trait("CaseId", "R25")]
+    public async Task RealCliRejectsHtmlEncodedCellsFromPythonExcelAndArchivesEveryColumnWithoutRewriting()
+    {
+        const string fixtureName = "html-encoding-package";
+        var fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", fixtureName);
+        var package = new StandardImportPackageReader().Read(Path.Combine(fixture, "standard.xlsx"), Path.Combine(fixture, "manifest.json"),
+            new(114, 1, "third", "synthetic-html-encoding"));
+        var teachers = package.Tables.Single(t => t.Schema.Name == "系聘教師").Rows;
+        Assert.Equal(new[] { "&amp;", "&nbsp;", "&#123;", "&#x4E00;", "一般 & 文字" }, teachers.Select(r => r.Text("教師姓名")));
+        Assert.Equal("&AMP;", teachers[0].Text("學術專長"));
+        var expected = teachers.Take(4).Select(r => r.SourceRowId + ":教師姓名")
+            .Append(teachers[0].SourceRowId + ":學術專長").Order(StringComparer.Ordinal).ToArray();
+        void AssertReport()
+        {
+            using var workbook = SpreadsheetDocument.Open(Path.Combine(Output, "import-result.xlsx"), false);
+            var part = workbook.WorkbookPart!;
+            string[][] Rows(string name)
+            {
+                var sheet = part.Workbook!.Descendants<Sheet>().Single(s => s.Name == name);
+                return ((WorksheetPart)part.GetPartById(sheet.Id!)).Worksheet!.Descendants<Row>().Skip(1)
+                    .Select(r => r.Elements<Cell>().Select(c => c.InnerText).ToArray()).ToArray();
+            }
+            var issues = Rows("Issues").Where(r => r[7] == "UL-R26").ToArray();
+            Assert.Equal(expected, issues.Select(r => r[0] + ":" + r[8]).Order(StringComparer.Ordinal));
+            Assert.All(issues, r => { Assert.Equal("Rejected", r[10]); Assert.Equal("系聘教師", r[5]); Assert.NotEmpty(r[4]); });
+            Assert.Equal(teachers.Take(4).Select(r => r.SourceRowId).Order(), Rows("Rejected").Select(r => r[0]).Order());
+        }
+        var before = await Snapshot();
+        AssertOutcome(await RunAsync(connection, mode: "validate", fixtureName: fixtureName), 2, "ValidatedWithIssues", false);
+        AssertSame(before, await Snapshot());
+        AssertReport();
+        Directory.Delete(Output, true);
+        AssertOutcome(await RunAsync(connection, fixtureName: fixtureName), 2, "CommittedWithIssues", true);
+        AssertReport();
+        Assert.Equal(1, await Number("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER WHERE TEACHER_NAME=N'一般 & 文字'"));
+        Assert.Equal(1, await Number("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER"));
+        Assert.Equal(0, await Number("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER_WRONG"));
+        Assert.Equal(5, await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ISSUE WHERE CODE='UL-R26' AND DISPOSITION='Rejected'"));
+        Assert.Equal(4, await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_SOURCE_RESULT WHERE DISPOSITION='Rejected'"));
+        Assert.Equal(0, await Number("SELECT COUNT(*) FROM dbo.ULIST_IMPORT_ROW_MAP M JOIN dbo.ULIST_IMPORT_ISSUE I ON I.BATCH_ID=M.BATCH_ID AND I.SOURCE_ROW_ID=M.SOURCE_ROW_ID WHERE I.CODE='UL-R26'"));
+        var once = await Snapshot(); var reports = ReportFiles(Output); var requests = http.Requests.Count;
+        AssertOutcome(await RunAsync(connection, fixtureName: fixtureName), 2, "AlreadyImported", true);
+        AssertSame(once, await Snapshot()); Assert.Equal(reports, ReportFiles(Output)); Assert.Equal(requests, http.Requests.Count);
     }
 
     [Fact]

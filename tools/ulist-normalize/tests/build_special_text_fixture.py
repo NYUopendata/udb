@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""N09: create synthetic source workbooks and run the real normalizer."""
+"""N09 / R25: create synthetic source workbooks and run the real normalizer."""
 import argparse
 import hashlib
 import json
@@ -14,10 +14,12 @@ sys.path.insert(0, str(TOOL_ROOT))
 from normalize_ulist import normalize, CONTRACT_PATH
 
 
-def build(output):
+def build(output, html_encoding=False):
     profile = json.loads((TOOL_ROOT/'profiles/tvedb-114-v1.json').read_text())
     contract = json.loads(CONTRACT_PATH.read_text())
     names = ["O'Brien", '<b>系所 & 研究</b>', 'ＡＢＣ１２３', '研究😀', '=1+1']
+    if html_encoding:
+        names = ['&amp;', '&nbsp;', '&#123;', '&#x4E00;', '一般 & 文字']
     common = {'校庫學校唯一識別碼': '0001', '學校代碼': '0001', '學校中文名稱': '合成測試大學',
               '學校名稱': '合成測試大學', '國私立': '國立', '學校類別': '一般大學',
               '學校網址': 'https://school.test', '學校簡史': '合成簡史',
@@ -34,7 +36,9 @@ def build(output):
             sheet.append([c['header'] for c in spec['columns']])
             if name in ('學校', '學系', '系聘教師'):
                 for teacher_name in names if name == '系聘教師' else ['']:
-                    row = [teacher_name if c['target']=='教師姓名' else common.get(c['target'], '') for c in spec['columns']]
+                    row = [teacher_name if c['target']=='教師姓名' else
+                           '&AMP;' if html_encoding and teacher_name == '&amp;' and c['target']=='學術專長' else
+                           common.get(c['target'], '') for c in spec['columns']]
                     sheet.append(row)
                     for cell in sheet[sheet.max_row]:
                         if isinstance(cell.value, str): cell.data_type = 's'
@@ -43,7 +47,7 @@ def build(output):
                                 path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
         request = folder/'request.json'
         request.write_text(json.dumps(dict(schema_version='ulist.source-manifest.v1', year=114, semester=1,
-                                            section='third', batch_id='synthetic-special-text', sources=sources), ensure_ascii=False))
+                                            section='third', batch_id='synthetic-html-encoding' if html_encoding else 'synthetic-special-text', sources=sources), ensure_ascii=False))
         result = normalize(request, output)
     path = output/'manifest.json'
     manifest = json.loads(path.read_text())
@@ -57,4 +61,6 @@ def build(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    build(parser.parse_args().output)
+    parser.add_argument('--html-encoding', action='store_true')
+    args = parser.parse_args()
+    build(args.output, args.html_encoding)
