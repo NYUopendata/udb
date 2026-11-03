@@ -2,6 +2,8 @@
 
 ## 當前邊界
 
+I44（2026-11-03）：使用者指定本機部署，已安裝`/home/cys/.local/bin/ulist`，PATH可直接呼叫。`/home/cys/.local/share/udb/ulist/current`指向`releases/c5339927c95ca787f07aff1e42d11fe811c73861`；版本化目錄保留deployment.json及全部檔案hash。主程式與I43容器驗收hash相同；62個產物hash、七命令help及七項缺參數拒絕皆由工作樹外驗證。產品程式未改，未重跑一般／容器全套測試，沿用I43證據；正式DB未存取、未建表，未設定連線。詳[本機部署證據](evidence/deployment-local-i44.json)。
+
 I43（2026-11-03）：完成指定批次`remove`／`approve`，只需batch、mode及connection-env；年度／學期／section讀取批次主檔。使用者核定approve正常業務與目前選定教師整理資料，WRONG／錯誤／QC／CHECK_STATUS不變。新增操作收據表，原三張核心表不變；詳[批次命令與DDL](batch-lifecycle.md)。472一般／119新容器測試通過，Release build／publish零警告錯誤，容器移除已驗證，正式DB未存取。見[I43證據](evidence/implementation-batch-lifecycle-i43.json)。
 
 升級先安裝002操作紀錄DDL；remove保留歷史收據／對照，以操作收據作永久移除標記。不得手動清除後重用BatchId。所有測試僅容器，正式DB未存取；本批完成atomic commit，不push。完整範圍與退出碼以命令設計文件為準。

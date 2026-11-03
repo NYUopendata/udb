@@ -440,3 +440,10 @@ remove刪除17張匯入表所屬列與本批全部material／expertise衍生列�
 新增9項一般及16項容器案例，涵蓋真正CLI、未知／大小寫批次、其他批次與歷史投影隔離、人工QCT引用阻擋、錯誤映射、全交易回滾、並行移除／公開、兩命令各三種提交網路故障與GUID重試。首輪抓出SQL參數化暫存表作用域、第二輪抓出collation衝突，修正後v3全119通過；不把失敗過程當驗收。
 
 下一輪部署新版前必須安裝002操作紀錄DDL及既有必要ledger；本輪未執行正式DDL／寫入、不push。此為新功能合成驗收，未重跑13來源149校最新全量、歷史行政Excel及DOCX逐頁驗收；三組擱置規則維持原狀。必要schema、所有權或容器身份不明時停止相依寫入，保留失敗證據後修正；不得擅自擴大到批次外資料。
+
+
+## I44：本機CLI部署
+
+I44（2026-11-03）：使用者指定本機部署，已安裝`/home/cys/.local/bin/ulist`，PATH可直接呼叫。`/home/cys/.local/share/udb/ulist/current`指向`releases/c5339927c95ca787f07aff1e42d11fe811c73861`；版本化目錄保留deployment.json及全部檔案hash。主程式與I43容器驗收hash相同；62個產物hash、七命令help及七項缺參數拒絕皆由工作樹外驗證。產品程式未改，未重跑一般／容器全套測試，沿用I43證據；正式DB未存取、未建表，未設定連線。詳[本機部署證據](evidence/deployment-local-i44.json)。
+
+這是首次本機安裝，沒有前一release可切回。日後升級採新release並切換current；不可刪除既有font-resources。CLI入口保留呼叫者工作目錄與參數，沒有自動連線或建表。資料庫命令仍需明確connection-env及已初始化相依schema；正式庫寫入限制不因安裝解除。
