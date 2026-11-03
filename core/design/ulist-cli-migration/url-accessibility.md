@@ -21,6 +21,9 @@ I31依使用者「網址可達性，所有的url都需要被檢驗」新增。`i
 - GET以ResponseHeadersRead取得回應，不讀取整份網頁內容。2xx為Accessible；401、403、404、429、5xx等保留實際HTTP碼並列HttpError，不把存取限制解釋為網站不存在。
 - 明確跟隨301／302／303／307／308，最多5次；每個網址包含所有重新導向共用10秒上限，超時列Timeout。未提供或不合法的重新導向列InvalidRedirect，超次數列RedirectLimit。
 - DNS、TLS或其他連線失敗列ConnectionError，保留HttpRequestError分類。正常驗證憑證，不關閉驗證，不使用應用程式資料庫帳密；不保存Cookie。
+- 建立連線時驗證DNS回傳的全部IP；本機、私有、鏈路本地、共用、保留與特殊用途位址均阻擋，IPv4映射IPv6亦同。任何不允許的位址使該目的地回報DestinationBlocked；不將它誤列為HTTP失敗或已確認不可達。
+- 直接連到驗證過的IP，不再交由其他元件重新解析主機名稱。每個新連線及重新導向的新目的地均套用同一政策；TLS主機名稱與憑證驗證保留。正式HTTP傳輸不使用環境代理，避免代理端重新解析繞過目的IP限制。
+- 非公開目的地政策採保守範圍，包含IPv4特殊用途、IPv6非全球單播及轉換／文件網段；允許公開位址不代表網站內容可信。
 - 片段識別符不影響HTTP請求，去除片段後按正規URL精確共用本批結果；路徑大小寫與query仍區分。最多8個同時請求，不做無限制重試；每個來源欄位仍各有結果，與教師資料去重無關。
 
 可達性是該時間點的HTTP觀察，不能證明網頁內容正確、沒有登入頁或軟性404。NotProvided與InvalidUrl不能被計入已成功連線。
@@ -48,3 +51,5 @@ I31依使用者「網址可達性，所有的url都需要被檢驗」新增。`i
 一般測試382項、全新容器測試81項通過，Release build／publish零警告零錯誤。HTTP測試只用本機受控端點；CLI合成網址經本機測試代理終止，沒有轉送至外部網站。正式DB未存取。完整驗收工具新增來源→UrlChecks→Issues對帳；舊碼品質比對將UL-R23另驗target數量，保留原品質逐值比較，不拿變動的外部網站狀態當舊碼答案。
 
 本批未對149校真實網站作全量連線，也未重跑13份原始來源的完整四命令驗收；不得宣稱所有真實網站目前可達。詳[I31證據](evidence/implementation-url-accessibility-i31.json)。
+
+PR #332補上預設本機阻擋、IPv4別名／映射、DNS私有及混合結果、DNS重綁定與重新導向的測試。隔離CLI測試須明示`ULIST_CONTAINER_HTTP_TEST_PROXY`，僅允許loopback SQL Server的`UlistSchemaAcceptance`資料庫及loopback HTTP代理，且只能請求`.test`合成網址。一般`HTTP_PROXY`等環境變數不會啟用這個例外；正式來源無法透過Excel開啟例外。

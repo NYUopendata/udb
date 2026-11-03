@@ -1,0 +1,52 @@
+{
+  "pr": 332,
+  "review_threads": [
+    "PRRT_kwDOLj6Da86zBMg8"
+  ],
+  "reproduced_failures_before_fix": 1,
+  "new_unit_cases": 43,
+  "new_database_cases": 1,
+  "full_unit_passed": 573,
+  "full_container_passed": 137,
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "c3c4218f7f6465d6a9aa5fb3c6b8c241008acd35093eca5c53dcd3b43da32763",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "error_report_schema_round_trip": true,
+    "error_report_extra_tables": 2,
+    "error_report_extra_columns": 33,
+    "core_ddl_sha256": "3663e5e405820b75c912c531d611312099f1de4ae97132a19f67cfe6faece627",
+    "core_installation_checks": {
+      "mid_install_failure_rolled_back": true,
+      "conflicting_object_preserved": true
+    },
+    "core_schema_inspection": {
+      "columns": 22,
+      "primary_key_columns": 8,
+      "foreign_keys": 2
+    },
+    "container_removed_verified": true
+  },
+  "production_database_modified": false,
+  "policy": "Validate every resolved address, pin socket connection to validated IP, apply on new connections including redirects; production does not use environment proxies.",
+  "test_exception": "Explicit loopback proxy, loopback UlistSchemaAcceptance database and .test hosts only.",
+  "sources": [
+    "https://learn.microsoft.com/dotnet/api/system.net.http.socketshttphandler.connectcallback",
+    "https://www.iana.org/assignments/iana-ipv4-special-registry"
+  ]
+}

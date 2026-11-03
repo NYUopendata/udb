@@ -45,7 +45,7 @@ public static class ImportValidationCommand
             if (mode == "validate" && (Directory.Exists(destination) || File.Exists(destination))) throw new ArgumentException("ResultDirectoryExists");
             var connection = Environment.GetEnvironmentVariable(options["--connection-env"]);
             if (string.IsNullOrEmpty(connection)) throw new ArgumentException("ConnectionEnvironmentMissing");
-            using var http = HttpUrlAccessibilityProbe.CreateClient();
+            using var http = ImportHttpClientFactory.Create(connection, Environment.GetEnvironmentVariable("ULIST_CONTAINER_HTTP_TEST_PROXY"));
             var reuseReader = reuseRequested ? new ValidatedUrlInspectionReader(Path.GetFullPath(options["--reuse-url-results"]),
                 TimeSpan.FromMinutes(maxAgeMinutes)) : null;
             var service = new PrepareImportService(new SqlImportReferenceQueryService(connection), new SqlCampusQueryService(connection),

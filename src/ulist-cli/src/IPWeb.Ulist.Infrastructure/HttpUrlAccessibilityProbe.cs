@@ -8,10 +8,15 @@ namespace IPWeb.Ulist.Infrastructure;
 /// <summary>GET只讀回應標頭；每個網址含重新導向共用逾時，憑證照常驗證，不帶入應用程式帳密。</summary>
 public sealed class HttpUrlAccessibilityProbe(HttpClient client, TimeSpan? timeout = null, int maxRedirects = 5) : IUrlAccessibilityProbe
 {
-    public static HttpClient CreateClient() => new(new HttpClientHandler
+    public static HttpClient CreateClient(PublicHttpConnection? connection = null)
     {
-        AllowAutoRedirect = false, UseCookies = false, UseDefaultCredentials = false
-    }) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+        var transport = connection ?? new PublicHttpConnection();
+        return new(new SocketsHttpHandler
+        {
+            AllowAutoRedirect = false, UseCookies = false, UseProxy = false,
+            ConnectCallback = (context, ct) => transport.ConnectAsync(context.DnsEndPoint, ct)
+        }) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+    }
 
     public async Task<UrlProbeResult> CheckAsync(Uri uri, CancellationToken cancellationToken)
     {
@@ -45,6 +50,11 @@ public sealed class HttpUrlAccessibilityProbe(HttpClient client, TimeSpan? timeo
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         { return Result(UrlCheckStatus.Timeout, error: "RequestTimeout"); }
         catch (HttpRequestException e)
-        { cancellationToken.ThrowIfCancellationRequested(); return Result(UrlCheckStatus.ConnectionError, error: e.HttpRequestError.ToString()); }
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            for (Exception? cause = e; cause is not null; cause = cause.InnerException)
+                if (cause is HttpDestinationBlockedException) return Result(UrlCheckStatus.DestinationBlocked, error: "HttpDestinationBlocked");
+            return Result(UrlCheckStatus.ConnectionError, error: e.HttpRequestError.ToString());
+        }
     }
 }

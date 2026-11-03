@@ -149,6 +149,8 @@ manifest版本為`ulist.book-result.v2`，記錄產出元件、版型、模型�
 
 完整import的validate／commit預設檢查學校、行政單位與學系的全部網址欄位，結果Excel新增UrlChecks，保留每個來源的HTTP狀態、最終URL及檢查時間；未提供不算成功。相同網址本批只檢查一次（重新導向除外），預設8個併發、每網址10秒、最多5次重新導向。失敗列品質問題，首次提交封存結果；重送不重新連線。詳[規則與驗證](../../core/design/ulist-cli-migration/url-accessibility.md)。
 
+正式檢查僅連到公開IP：DNS全部回應及每次新連線均驗證，直接連已驗證IP以防DNS重綁定，重新導向同樣受限。不使用環境HTTP代理；本機、內網、metadata等被政策攔截時記錄`DestinationBlocked`，表示未發出該目的地請求，而不是宣稱網站不存在。隔離測試代理須另明示設定，限制見網址檢核契約。
+
 先執行validate再提交時，可在原commit命令加上：
 
 ```sh

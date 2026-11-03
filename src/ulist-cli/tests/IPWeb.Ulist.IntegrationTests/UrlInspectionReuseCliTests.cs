@@ -35,6 +35,7 @@ public sealed class UrlInspectionReuseCliTests : IAsyncLifetime
             start.ArgumentList.Add(arg);
         if (reuse is not null) { start.ArgumentList.Add("--reuse-url-results"); start.ArgumentList.Add(reuse); }
         start.Environment["ULIST_REUSE_TEST"] = connection;
+        start.Environment["ULIST_CONTAINER_HTTP_TEST_PROXY"] = http.BaseUrl;
         foreach (var key in new[] { "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy" }) start.Environment[key] = http.BaseUrl;
         start.Environment["NO_PROXY"] = ""; start.Environment["no_proxy"] = "";
         using var child = Process.Start(start)!;

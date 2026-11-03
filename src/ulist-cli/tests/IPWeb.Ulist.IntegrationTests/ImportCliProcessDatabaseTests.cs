@@ -56,6 +56,7 @@ public sealed class ImportCliProcessDatabaseTests : IAsyncLifetime
             "--connection-env","ULIST_PROCESS_TEST_CONNECTION","--result-dir",Output})start.ArgumentList.Add(argument);
         if(replace is not null){start.ArgumentList.Add("--replace-batch");start.ArgumentList.Add(replace);}
         start.Environment["ULIST_PROCESS_TEST_CONNECTION"]=target;
+        start.Environment["ULIST_CONTAINER_HTTP_TEST_PROXY"] = http.BaseUrl;
         start.Environment["DOTNET_EnableDiagnostics"]="0";
         // All synthetic URLs terminate at this test server; it never forwards CONNECT or GET externally.
         foreach (var name in new[] { "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy" })

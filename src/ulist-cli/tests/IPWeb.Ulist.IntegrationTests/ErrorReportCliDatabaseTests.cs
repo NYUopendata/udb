@@ -27,6 +27,7 @@ public sealed class ErrorReportCliDatabaseTests : IAsyncLifetime
         var start = new ProcessStartInfo("dotnet") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
         foreach (var a in args) start.ArgumentList.Add(a);
         start.Environment["ULIST_ERROR_TEST"] = connectionOverride ?? connection;
+        start.Environment["ULIST_CONTAINER_HTTP_TEST_PROXY"] = http.BaseUrl;
         foreach (var key in new[] { "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy" }) start.Environment[key] = http.BaseUrl;
         start.Environment["NO_PROXY"] = ""; start.Environment["no_proxy"] = "";
         using var process = Process.Start(start)!;
