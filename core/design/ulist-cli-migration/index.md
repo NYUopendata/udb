@@ -1,6 +1,6 @@
 # 一覽表獨立 CLI 遷移規劃
 
-狀態：規劃交付完成；產品已驗至DOCX內容，整體驗收受字型資源阻塞。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book已實際產出完整DOCX並核對內容，實際字型與逐頁渲染尚未驗收。
+狀態：規劃交付完成；產品已驗至DOCX內容，PMingLiU 6.90已下載並確認可用，逐頁版面尚待驗收。已完成獨立CLI基礎、Python清洗、CLI校區比對、26表schema／配號及完整import validate／commit／錯誤Excel／重送恢復；全部來源已在容器提交並核對。expertise-diff已完成比較、QC交易與報告恢復；create-material-view已完成教師查詢產製及恢復，creat-book已實際產出完整DOCX並核對內容，實際字型與逐頁渲染尚未驗收。
 分支：`docs/ulist-cli-migration-plan`；來源基準：`1bc147c40`。
 
 將高教與技專原始 Excel 先轉成一致的匯入活頁簿，再由獨立建置的一覽表 CLI 匯入、回報錯誤、比對教師專長、建立教師查詢資料及產製書冊。
@@ -27,6 +27,8 @@
 - [書面格式調整.docx](references/openinfo/一覽表書面格式調整.docx)
 
 115檔名的內容仍為114.09.24版，與114檔案SHA-256相同；版本判讀、已確定規則及規格衝突見 [格式分析](format-reference.md)。
+
+字型資源已於I29下載至本機，來源、版本、hash及渲染環境設定見[下載證據](evidence/font-resource-download-i29.json)與[交接文件](handoff.md)。字型可用不代表B07／B09逐頁驗收已完成。
 
 ## 導覽
 

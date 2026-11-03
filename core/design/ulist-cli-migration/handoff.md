@@ -2,7 +2,7 @@
 
 ## 當前邊界
 
-最新I28已連續三個goal turn確認B07／B09缺實際PMingLiU，沒有可等待的驗收程序或可自主解除的資源。整體未完成，依goal規則標記blocked；取得可用字型位置／渲染環境後才恢復逐頁驗收。見末段及[阻塞稽核](evidence/completion-resource-blocked-i28.json)。
+最新I29已依使用者指示下載PMingLiU 6.90並驗證內部字型名稱及fontconfig解析。I28的缺字型資源條件已解除；實際逐頁驗收尚未執行，整體仍未完成。後續渲染必須帶入本頁末段的`FONTCONFIG_FILE`，見[下載證據](evidence/font-resource-download-i29.json)。
 
 最近產品變更I25已完成OpenXML書冊adapter、跨校交錯快照修正及同容器四個實際CLI命令至完整DOCX內容驗收。64案例62已證／1部分／1未證，剩B07／B09實際PMingLiU及逐頁版面；新版GemBox授權已不需要。348一般／77新容器測試通過，Python27項沿用I19，完整標準套件沿用I14而未重跑Python。正式庫未存取。前一commit為`52496412d`，本批SHA由git log取得；詳[I25證據](evidence/implementation-book-docx.json)及本頁末段。
 
@@ -293,3 +293,13 @@ I27、I28均無新增功能或驗收進展。兩次實際fc-list確認仍無PMin
 剩B07／B09必須使用實際字型進行舊／新版逐頁比較。現有348一般、77容器測試、149校15份DOCX及62已證案例保持；本輪不重跑、不存取資料庫、不改產品。目標未完成，依規則標記blocked，停止無意義的重複確認。字型問題已提出，不重問；GemBox授權不再需要。
 
 恢復條件是取得先前詢問的可用字型位置或具備該字型的可存取渲染環境，再執行長姓名／簡史／多頁表格、缺字截字、聯絡欄及孤章檢查。不可改用其他字型或縮小完成定義。[阻塞稽核證據](evidence/completion-resource-blocked-i28.json)保留I27／I28觀察；無正式庫寫入、不push，其他工作檔與stash保留。
+
+## I29：下載並確認 PMingLiU 字型
+
+使用者指示「下載」後，已從原微軟 HKSCS2004 套件的 Internet Archive 封存取得檔案；原微軟下載連結目前回傳404。套件SHA-256與[Fontist公式](https://github.com/fontist/formulas/blob/v5/Formulas/mingliu.yml)一致，只解壓字型，未執行安裝程式。
+
+- 私有資源目錄：`/home/cys/.local/share/udb/ulist/font-resources/hkscs2004-6.90`；`fonts/MINGLIU.TTC`的第1號face為PMingLiU（新細明體），內部版本6.90。另保留`MINGLIUB.TTC`的ExtB字型。
+- 渲染程序需設定`FONTCONFIG_FILE=/home/cys/.local/share/udb/ulist/font-resources/hkscs2004-6.90/fonts.conf`。實際`fc-match PMingLiU`已命中上述TTC第1號face；沒有變更全域字型安裝，不能再以未帶此設定的`fc-list`判定資源不存在。
+- 原程式只指定字型名稱，未鎖版本；本次取得6.90，不宣稱與舊操作主機的字型檔完全相同。下載來源、套件／字型hash及內部metadata見[下載證據](evidence/font-resource-download-i29.json)。EXE／TTC保留在repository外，不加入Git。
+- I28的缺字型資源條件已解除；B07／B09仍待實際渲染與舊／新版逐頁檢查，本次沒有新增頁面驗收結論，也未更動產品的`FontRenderingVerified=false`。現有62已證／1部分／1未證不變。
+- 本批僅下載、字型辨識與交接文件更新，未存取資料庫、未重跑功能測試、不push。下一步使用上述環境設定及既有私有DOCX，驗證長姓名／簡史／多頁表格、缺字截字、聯絡欄與孤章。

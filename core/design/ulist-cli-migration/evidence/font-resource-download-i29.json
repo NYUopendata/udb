@@ -1,0 +1,82 @@
+{
+  "downloaded_at_utc": "2026-11-03T00:11:27.895719+00:00",
+  "download_url": "https://web.archive.org/web/20200705160237if_/https://download.microsoft.com/download/6/1/4/6149F613-738D-4292-A6EB-65B9F50AFCB6/HKSCS2004-x86.EXE",
+  "original_url": "https://download.microsoft.com/download/6/1/4/6149F613-738D-4292-A6EB-65B9F50AFCB6/HKSCS2004-x86.EXE",
+  "original_url_status": 404,
+  "expected_sha256_source": "https://raw.githubusercontent.com/fontist/formulas/v5/Formulas/mingliu.yml",
+  "sha256": "19d791a72ff7b268a2d128cc334520b716633fd5e11579794a975be88ce9babe",
+  "bytes": 26484072,
+  "package_executed": false,
+  "formula_sha256": "7aa21762a168a949cd18eae71bb77ab3d3cb92798fde788a209238fc57d3d208",
+  "fonts": [
+    {
+      "file": "/home/cys/.local/share/udb/ulist/font-resources/hkscs2004-6.90/fonts/MINGLIU.TTC",
+      "bytes": 32215796,
+      "sha256": "a727ed15c04f4f2843b5f3700fa5ae18db0e953f9c9b11a33a761a1a5cf6d021",
+      "faces": [
+        {
+          "index": 0,
+          "family": "MingLiU",
+          "full_name": "MingLiU",
+          "version": "Version 6.90",
+          "glyphs": 34046
+        },
+        {
+          "index": 1,
+          "family": "PMingLiU",
+          "full_name": "PMingLiU",
+          "version": "Version 6.90",
+          "glyphs": 34046
+        },
+        {
+          "index": 2,
+          "family": "MingLiU_HKSCS",
+          "full_name": "MingLiU_HKSCS",
+          "version": "Version 6.90",
+          "glyphs": 34046
+        }
+      ]
+    },
+    {
+      "file": "/home/cys/.local/share/udb/ulist/font-resources/hkscs2004-6.90/fonts/MINGLIUB.TTC",
+      "bytes": 33804376,
+      "sha256": "efd3e2d18e0d1b1309c6859bd0d03653ef2d24248328076acc74ec5b0cc83112",
+      "faces": [
+        {
+          "index": 0,
+          "family": "MingLiU-ExtB",
+          "full_name": "MingLiU-ExtB",
+          "version": "Version 6.90",
+          "glyphs": 44875
+        },
+        {
+          "index": 1,
+          "family": "PMingLiU-ExtB",
+          "full_name": "PMingLiU-ExtB",
+          "version": "Version 6.90",
+          "glyphs": 44875
+        },
+        {
+          "index": 2,
+          "family": "MingLiU_HKSCS-ExtB",
+          "full_name": "MingLiU_HKSCS-ExtB",
+          "version": "Version 6.90",
+          "glyphs": 44875
+        }
+      ]
+    }
+  ],
+  "fontconfig": "/home/cys/.local/share/udb/ulist/font-resources/hkscs2004-6.90/fonts.conf",
+  "font_match": "PMingLiU,新細明體|/home/cys/.local/share/udb/ulist/font-resources/hkscs2004-6.90/fonts/MINGLIU.TTC|1",
+  "system_font_installation_changed": false,
+  "iteration": "I29",
+  "status": "FontResourceAvailable",
+  "font_rendering_verified": false,
+  "visual_acceptance_pending": [
+    "B07",
+    "B09"
+  ],
+  "database_accessed": false,
+  "font_binary_committed": false,
+  "legacy_font_version_pinned": false
+}
