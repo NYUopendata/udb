@@ -23,6 +23,8 @@ I37（2026-11-03）：使用者指定將剩餘三組規則暫時擱置，已記�
 
 I38（2026-11-03）：獨立行政檢核Excel命令已記錄為[ULIST-REPORT-01](../../../external/issues/ulist-error-report-command-inventory-issue.md)，狀態needs_inventory。先完整盤點舊查詢、工作表／欄位、分檔及新版拒絕來源，再設計與實作；export-errors僅為暫定名稱，目前匯入結果Excel尚未等同舊行政報表。
 
+I39（2026-11-03）：已完成[行政錯誤輸出盤點與設計](error-export.md)，追到16種報表、214個欄位位置及原SQL；正式庫僅唯讀取得缺少5表共64欄metadata。舊版分校／彙總只處理高教，技專範圍已詢問；新版query、拒絕來源補充與真正CLI驗收仍待完成。
+
 ## 使用者已指定的範圍
 
 - Python 統一兩種來源；每張標準資料表只有第 1 列標題，第 2 列起為資料，欄名與順序一致。
@@ -48,6 +50,7 @@ I38（2026-11-03）：獨立行政檢核Excel命令已記錄為[ULIST-REPORT-01]
 
 | 文件 | 用途 |
 |---|---|
+| [行政錯誤輸出](error-export.md) | 16種報表／214欄、原SQL、來源缺口及獨立命令驗收設計 |
 | [獨立建置驗收](evidence/implementation-independent-build.json) | 兩套CLI分別建置／publish、命令參數修正與測試證據 |
 | [最新業務規則比對](business-rule-review-i33.md) | I33建立、I37更新12組規則：9組已有實作、3組依使用者指示暫時擱置，另列4件驗收收尾 |
 | [implementation-progress.md](implementation-progress.md) | 實作批次、實測範圍、剩餘工作及重現命令 |

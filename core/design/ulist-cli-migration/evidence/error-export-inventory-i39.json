@@ -1,0 +1,1786 @@
+{
+  "schema_version": "ulist.error-export-inventory.v1",
+  "evidence_kind": "static_source_only",
+  "source_files": [
+    {
+      "path": "ImportExcel/Queries/ErrorExport/AbstractErrorItem.cs",
+      "sha256": "12179d7d4f75a0b67d007146d6b5257dd4be6772926d8ee706342dd0f5f34e32"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/AdminManagerInfoError.cs",
+      "sha256": "8cfcabc844f32bc1eb49f4dc8428aea7f21ab4d2af3b462f414264f27e1a7803"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/CanNotImportDepartment.cs",
+      "sha256": "835a5f9564c8da2ac1cf47a3303debc62609e3eecd7de66c1f076fdd75b51536"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/CanNotImportEduSystem.cs",
+      "sha256": "6c1613122c6e61737bd1320357a124e4c63a6a467d36fb75f28725fd6e9e8d8e"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/CanNotImportManager.cs",
+      "sha256": "89908a338d783322610bcc8fcd0ae8079ea2bd483cd15edbba16092f5b4e816e"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/CanNotImportTeacher.cs",
+      "sha256": "c0a5ee7a64373f90ac40b289bc433226d01e717eb7a56374f72cef2fbd3f84e1"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/CollegeNotHaveManager.cs",
+      "sha256": "74fa4397a074099f938b99a5e5606501cfc7c9bc434af273d914a47c856905bc"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/DepartmentInfoError.cs",
+      "sha256": "0591d438ad06cf771c641499b4459b528ef1665b3e3ab67c20d211dc435e1346"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/DepartmentManagerInfoError.cs",
+      "sha256": "0f1fd5814187ce22e7fb63012a0d62b31abb4279fdeda94bd80dfff227d25cbc"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/DepartmentNotHaveManager.cs",
+      "sha256": "cf6c86398f4282f24259f1306ad6c6e3ae517acced139d0ce005139eb700e7e9"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/DepartmentTeacherInfoError.cs",
+      "sha256": "fe4c89780d300764f983b9e43dbbb2615f3e14c904271b63559b39e58b24facf"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/DepartmentWebAddress.cs",
+      "sha256": "920073dbdde37befab77e4ca5adb8f710c80a08a127174b5bc262bb60ddd3618"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/EduSystemInfoError.cs",
+      "sha256": "820e46f3d5af248c8da9a7b9284b023ecf518c7b1e3632f494fe2ccc263cff87"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/ExpertiseErrorViewModel.cs",
+      "sha256": "6e97557352555f14ea5d3c60563f165f69eaa409487dd035777d5dec82109bde"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/IErrorExport.cs",
+      "sha256": "6b58f265755d29027776f3b760350e2c2d5887a5211af41368d4bc41f96a1b99"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+      "sha256": "a5f7e5b73854c30afe4af4078554885caa81d2a33d93c5d8c3cb7a3d45acb157"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UnitInfoError.cs",
+      "sha256": "268bb26cddc9a693843bea33577b75aedc91a3875aec67ef9fd881bd855dce5b"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UnitTeacherInfoError.cs",
+      "sha256": "0da29df1a49f3b9f7c28ab83cdcb3658bba080e54a973511e6d81def060d79ab"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UnitWebAddressError.cs",
+      "sha256": "fe292feb198e85ef6af28e76d25bd52fdab73cf8e3686680c1998cce5f268a3a"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UniversityWebAddressError.cs",
+      "sha256": "5727f737b89a70e0cbae004327b6594cf488a5f76d59d2670864001917c8fd4e"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmUlistErrorExport.cs",
+      "sha256": "b2dbba10939776427b036cfdb4ecdc9e86e6638699de33fa59a095165704d57e"
+    }
+  ],
+  "hardcoded_year": 114,
+  "hardcoded_section": "FIRST",
+  "hardcoded_wrong_after": "2025/11/06",
+  "declared_order": [
+    "學術專長錯誤",
+    "學術主管無法匯入",
+    "學制無法匯入",
+    "教師無法匯入",
+    "學校網址連結無效",
+    "學系無任何主管",
+    "學系資料欄位格式錯誤",
+    "學系網址連結無效",
+    "學制資料欄位格式錯誤",
+    "行政主管資料欄位格式錯誤",
+    "學院無任何學院主管",
+    "學系主管資料欄位格式錯誤",
+    "一級行政單位教師資料欄位格式錯誤",
+    "學系教師資料欄位格式錯誤",
+    "行政單位及各類中心基本資料表欄位格式錯誤",
+    "行政單位及各類中心網址連結無效"
+  ],
+  "school_and_total_order": [
+    "學術專長錯誤",
+    "學校網址連結無效",
+    "學系資料欄位格式錯誤",
+    "學系網址連結無效",
+    "學制資料欄位格式錯誤",
+    "行政主管資料欄位格式錯誤",
+    "學系主管資料欄位格式錯誤",
+    "一級行政單位教師資料欄位格式錯誤",
+    "學系教師資料欄位格式錯誤",
+    "行政單位及各類中心基本資料表欄位格式錯誤",
+    "行政單位及各類中心網址連結無效"
+  ],
+  "internal_order": [
+    "學術主管無法匯入",
+    "學制無法匯入",
+    "教師無法匯入",
+    "學系無任何主管",
+    "學院無任何學院主管"
+  ],
+  "reports": [
+    {
+      "sheet": "學術專長錯誤",
+      "group": "school_and_total",
+      "method": "GetExpertiseError",
+      "method_line": 40,
+      "model": "ExpertiseErrorList",
+      "model_path": "ImportExcel/Queries/ErrorExport/ExpertiseErrorViewModel.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "學年度",
+          "property": "Year",
+          "assignment": "dr[\"學年度\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "單位名稱",
+          "property": "Unit",
+          "assignment": "dr[\"單位名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "校庫教師唯一識別碼",
+          "property": "TeacherKey",
+          "assignment": "dr[\"校庫教師唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "教師姓名",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師姓名\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "學術專長",
+          "property": "Expertise",
+          "assignment": "dr[\"學術專長\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "錯誤欄位",
+          "property": "ErrorColumn",
+          "assignment": "dr[\"錯誤欄位\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "錯誤原因代碼",
+          "property": "ErrorCode",
+          "assignment": "dr[\"錯誤原因代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "錯誤原因名稱",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "備註",
+          "property": "Comment",
+          "assignment": "dr[\"備註\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "檢核人員",
+          "property": "VerifyBy",
+          "assignment": "dr[\"檢核人員\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "檢核時間",
+          "property": "VerifiedDate",
+          "assignment": "dr[\"檢核時間\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表1-1教師基本資料表\" : \"教1.專兼任教師明細表\"",
+      "sql": "SELECT\nP.YEAR as 學年度,\nu.CUSTOMIEZ_UNIVERSITY_ID as 校庫學校唯一識別碼,\nU.UNIVERSITY_ID as 學校代碼,\nU.UNIVERSITY_NAME as 學校名稱,\nUNIT_NAME as 單位名稱,\nT.CUSTOMIEZ_TEACHER_ID as 校庫教師唯一識別碼,\nT.TEACHER_NAME as 教師姓名,\nT.EXPERTISE as 學術專長,\nSL1.DATA_NAME as 錯誤欄位,\nSN.DATA_ID as 錯誤原因代碼,\nSN.DATA_NAME as 錯誤原因名稱,\nQCTE.COMMENT as 備註,\nUR.USER_NAME as 檢核人員,\nqcte.TRX_DATE as 檢核時間\nFROM QC_TEACHER_EXPERTISE QCT\nLEFT JOIN SYS_B_PERIOD P ON QCT.PERIOD_KEY=P.PERIOD_KEY\nLEFT JOIN SYS_B_UNIVERSITY U ON QCT.UNIVERSITY_KEY=U.UNIVERSITY_KEY\nLEFT JOIN SYS_B_TEACHER T ON QCT.TEACHER_KEY=T.TEACHER_KEY\nLEFT JOIN QCT_EXPERTISE_ERROR QCTE ON QCT.TEACHER_KEY=QCTE.TEACHER_KEY\nINNER JOIN SYS_B_USER UR ON QCTE.TRX_USER_KEY=UR.USER_KEY\nLEFT JOIN SSYS_COMBOBOX_LIST SN ON SN.DATA_ID = QCTE.ERROR_ID AND DATA_TYPE = 'SKILL_ERROR_CODE'\nLEFT JOIN SSYS_COMBOBOX_LIST SL1 ON SL1.DATA_ID = QCTE.ERROR_COLUMN AND SL1.DATA_TYPE = 'CHECK_COLUMN'\nWHERE P.YEAR={_year} AND QCTE.ERROR_ID !='A' and u.UNIVERSITY_KEY='{universityKey}'\nORDER BY U.UNIVERSITY_ID",
+      "referenced_tables": [
+        "QCT_EXPERTISE_ERROR",
+        "QC_TEACHER_EXPERTISE",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_USER"
+      ],
+      "missing_from_container_schema": [
+        "QCT_EXPERTISE_ERROR",
+        "SYS_B_USER"
+      ],
+      "distinct": false,
+      "order_by": "U.UNIVERSITY_ID"
+    },
+    {
+      "sheet": "學術主管無法匯入",
+      "group": "internal",
+      "method": "GetCanNotImportManager",
+      "method_line": 94,
+      "model": "CanNotImportManager",
+      "model_path": "ImportExcel/Queries/ErrorExport/CanNotImportManager.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "學年度",
+          "property": "Year",
+          "assignment": "dr[\"學年度\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校統計處代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校統計處代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "校庫單位唯一識別碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"校庫單位唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"學系名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "教師名稱",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "職稱",
+          "property": "JobTitle",
+          "assignment": "dr[\"職稱\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "電話區碼",
+          "property": "AreaPhoneNumber",
+          "assignment": "dr[\"電話區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "電話號碼",
+          "property": "PhoneNumber",
+          "assignment": "dr[\"電話號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "分機號碼",
+          "property": "Extension",
+          "assignment": "dr[\"分機號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "傳真區碼",
+          "property": "AreaFax",
+          "assignment": "dr[\"傳真區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "傳真號碼",
+          "property": "Fax",
+          "assignment": "dr[\"傳真號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 16,
+          "header": "公務電子郵件信箱",
+          "property": "Email",
+          "assignment": "dr[\"公務電子郵件信箱\"].ToString().Trim()"
+        },
+        {
+          "position": 17,
+          "header": "錯誤原因",
+          "property": "Comment",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 18,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType.Contains(\"Tech\") ? \"表13-6.學校系所資料\" : \"職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "SELECT DISTINCT\nRM.YEAR AS 學年度\n,U.UNIVERSITY_ID AS 學校統計處代碼\n,TW.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,TW.CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼\n,case when TW.CUSTOMIEZ_COLLEGE_NAME='' then tw.ORGAN else TW.CUSTOMIEZ_COLLEGE_NAME end  AS 學院名稱\n,TW.CUSTOMIEZ_DEPARTMENT_ID AS 校庫單位唯一識別碼\n,TW.CUSTOMIEZ_DEPARTMENT_NAME AS 學系名稱\n,TW.CUSTOMIEZ_TEACHER_ID AS 校庫學術主管唯一識別碼\n,TEACHER_NAME AS 教師名稱\n,JOB_TITLE AS 職稱\n,AREA_PHONE_NUMBER AS 電話區碼\n,PHONE AS 電話號碼\n,EXTENSION AS 分機號碼\n,AREA_FAX_NUMBER AS 傳真區碼\n,FAX AS 傳真號碼\n,EMAIL AS 公務電子郵件信箱\n,case when TW.CUSTOMIEZ_DEPARTMENT_ID='' then '學系資料無此學院' else '學系資料無此學系' end As 錯誤原因\n,TW.TRX_DATE\nFROM\nSYS_B_TEACHER_WRONG TW\nJOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nWHERE  TEACHER_TYPE = 'Manager' AND U.IMPORT_TYPE = 'FIRST'\nAND RM.YEAR = '{_year}' and tw.TRX_DATE>'{_trxDate}'\nand u.university_type in ({universityType})  AND DATA_SOURCE = '{GetDataSource(universityType)}'  --and u.UNIVERSITY_KEY='{universityKey}'\nORDER BY RM.YEAR,U.UNIVERSITY_ID,TW.CUSTOMIEZ_COLLEGE_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,TW.CUSTOMIEZ_TEACHER_ID",
+      "referenced_tables": [
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER_WRONG",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "RM.YEAR,U.UNIVERSITY_ID,TW.CUSTOMIEZ_COLLEGE_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,TW.CUSTOMIEZ_TEACHER_ID"
+    },
+    {
+      "sheet": "學制無法匯入",
+      "group": "internal",
+      "method": "GetCanNotImportEduSystem",
+      "method_line": 154,
+      "model": "CanNotImportEduSystem",
+      "model_path": "ImportExcel/Queries/ErrorExport/CanNotImportEduSystem.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"學系名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "學制班別",
+          "property": "Class",
+          "assignment": "dr[\"DEP_CLASS_NAME\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "學制代碼",
+          "property": "EduSystemId",
+          "assignment": "dr[\"SCHOOL_SYSTEM\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "學制名稱",
+          "property": "EduSystemName",
+          "assignment": "dr[\"學制名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "學位",
+          "property": "Level",
+          "assignment": "dr[\"DATA_ID\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "畢業學分",
+          "property": "GraduateCredit",
+          "assignment": "dr[\"畢業學分\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "一般修業年限",
+          "property": "RequireYear",
+          "assignment": "dr[\"一般修業年限\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "最高修業年限",
+          "property": "MaxRequireYear",
+          "assignment": "dr[\"最高修業年限\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "學制狀態",
+          "property": "Status",
+          "assignment": "dr[\"學制狀態\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim() + \"請確認學系資料\""
+        },
+        {
+          "position": 16,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType.Contains(\"Tech\") ? \"表13-6.學校系所資料\" : \"職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "SELECT\nTW.CUSTOMIEZ_UNIVERSITY_ID AS  校庫學校唯一識別碼,\ntw.UniversityName as 學校名稱,\nTW.CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼\n,tw.CollegeName as 學院名稱\n,TW.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼\n,tw.DepartmentName as 學系名稱\n,tw.DEP_CLASS_NAME\n,sd.SCHOOL_SYSTEM\n,TW.DEP_DET_NAME AS 學制名稱\n,sd.DATA_ID\n,TW.REQUIRED_CREDIT AS 畢業學分\n,TW.REQUIRED_YEAR AS 一般修業年限\n,TW.MAX_REQUIRED_YEAR AS 最高修業年限\n,tw.STATUS as 學制狀態\n,TW.COMMENT as 錯誤原因\nFROM SYS_B_DEP_DET_WRONG TW\njoin SYS_SYSTEM_DET sd on sd.SYSTEM_DET_KEY=tw.DEP_DET_ID\nJOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID\nWHERE\nTW.DATA_SOURCE = '{GetDataSource(universityType)}' AND\nTW.TRX_DATE>'{_trxDate}'  AND  STATUS = 'Y'\n-- AND u.UNIVERSITY_KEY='{universityKey}'",
+      "referenced_tables": [
+        "SYS_B_DEP_DET_WRONG",
+        "SYS_B_UNIVERSITY",
+        "SYS_SYSTEM_DET"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": false,
+      "order_by": null
+    },
+    {
+      "sheet": "教師無法匯入",
+      "group": "internal",
+      "method": "GetCanNotImportTeacher",
+      "method_line": 213,
+      "model": "CanNotImportTeacher",
+      "model_path": "ImportExcel/Queries/ErrorExport/CanNotImportTeacher.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校統計處代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"學系名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "校庫教師唯一識別碼",
+          "property": "TeacherSourceId",
+          "assignment": "dr[\"校庫教師唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "教師名稱",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "性別",
+          "property": "Gender",
+          "assignment": "dr[\"性別\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "聘書職級",
+          "property": "Rank",
+          "assignment": "dr[\"聘書職級\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "借調",
+          "property": "Transfer",
+          "assignment": "dr[\"借調\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "最高學歷",
+          "property": "EducationRank",
+          "assignment": "dr[\"最高學歷\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "學術專長及研究",
+          "property": "Expertise",
+          "assignment": "dr[\"學術專長及研究\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 16,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType.Contains(\"Tech\") ? \"表13-6.學校系所資料\" : \"職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "SELECT DISTINCT\n--RM.YEAR AS 學年度,\nU.CUSTOMIEZ_UNIVERSITY_ID as 校庫學校唯一識別碼\n,U.UNIVERSITY_ID AS 學校統計處代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,TW.CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼\n,case when TW.CUSTOMIEZ_COLLEGE_NAME='' then tw.ORGAN else TW.CUSTOMIEZ_COLLEGE_NAME end AS 學院名稱\n,TW.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼\n,case when TW.CUSTOMIEZ_DEPARTMENT_ID !='' then TW.ORGAN else TW.CUSTOMIEZ_DEPARTMENT_NAME end AS 學系名稱\n,TW.CUSTOMIEZ_TEACHER_ID AS 校庫教師唯一識別碼\n,TEACHER_NAME AS 教師名稱\n,case when tw.GENDER='male' then '男' else\n\tcase when tw.GENDER='female' then '女'  else '-'\n\tend\nend as 性別\n,RANK AS 聘書職級\n,tw.TRANSFER as 借調\n,EDUCATION_RANK AS 最高學歷\n,EXPERTISE AS 學術專長及研究\n,'學系資料無此學院/學系'  AS 錯誤原因\n,tw.trx_date\nFROM\nSYS_B_TEACHER_WRONG TW\nJOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID\njoin SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY\nWHERE  TEACHER_TYPE = 'Teacher'\nAND tw.TRX_DATE>'{_trxDate}'\nAND DATA_SOURCE = '{GetDataSource(universityType)}'\nAND p.YEAR = '{_year}'\nAND U.IMPORT_TYPE = 'FIRST'\n-- and u.UNIVERSITY_KEY='{universityKey}'\nORDER BY U.UNIVERSITY_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,RANK ",
+      "referenced_tables": [
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER_WRONG",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "U.UNIVERSITY_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,RANK"
+    },
+    {
+      "sheet": "學校網址連結無效",
+      "group": "school_and_total",
+      "method": "GetUniversityWebAddressError",
+      "method_line": 852,
+      "model": "UniversityWebAddressError",
+      "model_path": "ImportExcel/Queries/ErrorExport/UniversityWebAddressError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"UniversityId\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"UNIVERSITY_ID\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"UNIVERSITY_NAME\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "學校網址",
+          "property": "WebAddress",
+          "assignment": "dr[\"WebAddress\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "可存取",
+          "property": "IsAccess",
+          "assignment": "dr[\"IsAccess\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"Reason\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == @\"Tech\" ? \"表13-1.學校基本資料表\" : \"基本資料1.學校基本資料表\"",
+      "sql": "select distinct uwr.UniversityId,u.UNIVERSITY_ID,u.UNIVERSITY_NAME\n,uwr.WebAddress\n,uwr.IsAccess\n,'無效連結' as Reason\nfrom UniversityWebAddressError uwr\nleft join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME\nleft join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY\nwhere p.YEAR={_year} and u.IMPORT_TYPE='first'\nand u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'",
+      "referenced_tables": [
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "UniversityWebAddressError"
+      ],
+      "missing_from_container_schema": [
+        "UniversityWebAddressError"
+      ],
+      "distinct": true,
+      "order_by": null
+    },
+    {
+      "sheet": "學系無任何主管",
+      "group": "internal",
+      "method": "GetDepartmentNotHaveManager",
+      "method_line": 276,
+      "model": "DepartmentNotHaveManager",
+      "model_path": "ImportExcel/Queries/ErrorExport/DepartmentNotHaveManager.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "sourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentSourceId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "學系代碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"學系代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"學系名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType.Contains(\"Tech\") ? \"表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表\" : \"職2.校長、一級行政主管及學術主管明細資料表\"",
+      "sql": "SELECT DISTINCT\nRM.YEAR as 學年度,\nU.CUSTOMIEZ_UNIVERSITY_ID as 校庫學校唯一識別碼,\nU.UNIVERSITY_NAME as 學校名稱,\nC.CUSTOMIEZ_COLLEGE_ID as 校庫學院唯一識別碼,\nC.COLLEGE_NAME as 學院名稱,\nD.CUSTOMIEZ_DEPARTMENT_ID as 校庫學系唯一識別碼,\nD.DEPARTMENT_ID as 學系代碼,\nD.DEPARTMENT_NAME as 學系名稱\n,IE.COMMENT as 錯誤原因\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.PERIOD_KEY\nJOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY\nJOIN SYS_B_COLLEGE_GROUP CG ON C.COLLEGE_KEY=CG.COLLEGE_KEY\nJOIN SYS_B_DEPARTMENT D ON CG.DEPARTMENT_KEY=D.DEPARTMENT_KEY\nWHERE U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}' AND U.UNIVERSITY_TYPE IN ({universityType})\n-- and u.UNIVERSITY_KEY='{universityKey}'\nAND IE.TABLE_NAME='SYS_B_DEP_TEA' AND D.DEPARTMENT_KEY=IE.DATA_KEY\nAND IE.ERROR_DATA_KIND='ERROR_DEP_M'\nORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,C.CUSTOMIEZ_COLLEGE_ID,D.DEPARTMENT_ID",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "U.CUSTOMIEZ_UNIVERSITY_ID,C.CUSTOMIEZ_COLLEGE_ID,D.DEPARTMENT_ID"
+    },
+    {
+      "sheet": "學系資料欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetDepartmentInfoError",
+      "method_line": 321,
+      "model": "DepartmentInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/DepartmentInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentSourceId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "學系代碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"學系代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"學系名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "電子郵件",
+          "property": "Email",
+          "assignment": "dr[\"電子郵件\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "電話區碼",
+          "property": "AreaPhoneNumber",
+          "assignment": "dr[\"電話區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "電話號碼",
+          "property": "Phone",
+          "assignment": "dr[\"電話號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "分機號碼",
+          "property": "Extension",
+          "assignment": "dr[\"分機號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "傳真區碼",
+          "property": "AreaFax",
+          "assignment": "dr[\"傳真區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "傳真號碼",
+          "property": "Fax",
+          "assignment": "dr[\"傳真號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "學系網址",
+          "property": "WebAddress",
+          "assignment": "dr[\"學系網址\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 16,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表13-6.學校系所資料\" : \"職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "SELECT DISTINCT\nU.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,c.CUSTOMIEZ_COLLEGE_ID as 校庫學院唯一識別碼\n,c.COLLEGE_NAME as 學院名稱\n,d.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼\n,d.ISCED_ID as 學系代碼\n,d.department_name as 學系名稱\n,E_MAIL AS 電子郵件\n,AREA_PHONE_NUMBER AS 電話區碼\n,PHONE AS 電話號碼\n,EXTENSION AS 分機號碼\n,AREA_FAX_NUMBER AS 傳真區碼\n,FAX AS 傳真號碼\n,d.WEB_ADDRESS AS 學系網址\n, stuff((\nSELECT ', ' + IE.COMMENT FROM SBR_IMPORT_ERROR IE\nWHERE TABLE_NAME = 'SYS_B_DEPARTMENT' and IE.DATA_KEY = d.DEPARTMENT_KEY FOR XML PATH('')),1,1,'') AS 錯誤原因\n,IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY --AND U.ACTIVE = 'N'\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_DEPARTMENT d ON IE.DATA_KEY = d.DEPARTMENT_KEY\njoin SYS_B_COLLEGE_GROUP cg on d.DEPARTMENT_KEY=cg.DEPARTMENT_KEY\njoin SYS_B_COLLEGE c on cg.COLLEGE_KEY=c.COLLEGE_KEY\nJOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'\nWHERE\nTABLE_NAME = 'SYS_B_DEPARTMENT'\nAND U.IMPORT_TYPE = 'FIRST'\nAND RM.YEAR = '{_year}'\nand u.university_type ='{universityType}'\nand u.UNIVERSITY_KEY='{universityKey}'\nand d.WEB_ADDRESS not like '%無%'\nORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,d.CUSTOMIEZ_DEPARTMENT_ID",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "U.CUSTOMIEZ_UNIVERSITY_ID,d.CUSTOMIEZ_DEPARTMENT_ID"
+    },
+    {
+      "sheet": "學系網址連結無效",
+      "group": "school_and_total",
+      "method": "GetDepartmentWebAddress",
+      "method_line": 778,
+      "model": "DepartmentWebAddressError",
+      "model_path": "ImportExcel/Queries/ErrorExport/DepartmentWebAddress.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"UniversityId\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"UNIVERSITY_ID\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"UNIVERSITY_NAME\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"CollegeId\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"CollegeName\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentSourceId",
+          "assignment": "dr[\"DepartmentSourceId\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "學系代碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"DepartmentId\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"DepartmentName\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "學系網址",
+          "property": "WebAddress",
+          "assignment": "dr[\"WebAddress\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "可存取",
+          "property": "IsAccess",
+          "assignment": "dr[\"IsAccess\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"Reason\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表13-6.學校系所資料\" : \"職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "select distinct dwr.UniversityId,u.UNIVERSITY_ID,u.UNIVERSITY_NAME\n,dwr.CollegeId\n,dwr.CollegeName\n,dwr.DepartmentSourceId\n,dwr.DepartmentId\n,dwr.DepartmentName\n,dwr.WebAddress\n,dwr.IsAccess\n,'無效連結' as Reason\nfrom DepartmentWebAddressError dwr\nleft join SYS_B_UNIVERSITY u on dwr.UniversiName=u.UNIVERSITY_NAME\nleft join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY\nwhere p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'",
+      "referenced_tables": [
+        "DepartmentWebAddressError",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [
+        "DepartmentWebAddressError"
+      ],
+      "distinct": true,
+      "order_by": null
+    },
+    {
+      "sheet": "學制資料欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetEduSystemInfoError",
+      "method_line": 386,
+      "model": "EduSystemInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/EduSystemInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "UniversitySourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentSourceId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "學系代碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"學系代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"學系名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "班別名稱",
+          "property": "Class",
+          "assignment": "dr[\"班別名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "學制名稱",
+          "property": "EdusystemName",
+          "assignment": "dr[\"學制名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "學位",
+          "property": "Level",
+          "assignment": "dr[\"DATA_ID\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "畢業學分",
+          "property": "GraduateCredit",
+          "assignment": "dr[\"畢業學分\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "一般修業年限",
+          "property": "RequireYear",
+          "assignment": "dr[\"一般修業年限\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "最高修業年限",
+          "property": "MaxRequireYear",
+          "assignment": "dr[\"最高修業年限\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "學制狀態",
+          "property": "Status",
+          "assignment": "dr[\"學制狀態\"].ToString().Trim()"
+        },
+        {
+          "position": 16,
+          "header": "補充說明",
+          "property": "Comment",
+          "assignment": "dr[\"補充說明\"].ToString().Trim()"
+        },
+        {
+          "position": 17,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 18,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表13-8.學校學制資料表\" : \"基本資料6.學校系、所、學位學程、特殊專班、境外專班等基本資料表\"",
+      "sql": "SELECT DISTINCT\nu.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_ID AS 學校代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,c.CUSTOMIEZ_COLLEGE_ID as 校庫學院唯一識別碼\n,c.COLLEGE_NAME as 學院名稱\n,d.CUSTOMIEZ_DEPARTMENT_ID as 校庫學系唯一識別碼\n,d.ISCED_ID as 學系代碼\n,d.department_name as 學系名稱\n,DEP_CLASS_NAME AS 班別名稱\n,DEP_DET_NAME AS 學制名稱\n,ssd.DATA_ID\n,REQUIRED_CREDIT AS 畢業學分\n,REQUIRED_YEAR AS 一般修業年限\n,MAX_REQUIRED_YEAR AS 最高修業年限\n,sd.STATUS as 學制狀態\n,sd.COMMENT as 補充說明\n,'畢業學分或修業年限為0,且無補充說明' as 錯誤原因\n--,IE.COMMENT AS 錯誤原因\n,IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_DEP_DET sd ON IE.DATA_KEY = sd.DEP_DET_KEY\njoin SYS_SYSTEM_DET ssd on sd.DEP_DET_ID=ssd.SYSTEM_DET_KEY\nJOIN SYS_B_DEPARTMENT d ON d.DEPARTMENT_KEY = sd.DEPARTMENT_KEY\njoin SYS_B_COLLEGE_GROUP cg on d.DEPARTMENT_KEY=cg.DEPARTMENT_KEY\njoin SYS_B_COLLEGE c on cg.COLLEGE_KEY=c.COLLEGE_KEY\nWHERE TABLE_NAME = 'SYS_B_DEP_DET'\nAND U.IMPORT_TYPE = 'FIRST'\nAND RM.YEAR = '{_year}'\nAND sd.STATUS = 'Y'\nand u.university_type ='{universityType}'\nand u.UNIVERSITY_KEY='{universityKey}'\nand sd.Additional not like '%不分系%'\nand d.DEPARTMENT_NAME not like '%不分系%'\nand sd.COMMENT not like '%不分系%'\nORDER BY U.UNIVERSITY_ID,d.CUSTOMIEZ_DEPARTMENT_ID",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_SYSTEM_DET"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "U.UNIVERSITY_ID,d.CUSTOMIEZ_DEPARTMENT_ID"
+    },
+    {
+      "sheet": "行政主管資料欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetAdminManagerInfoError",
+      "method_line": 457,
+      "model": "AdminManagerInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/AdminManagerInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫行政主管唯一識別碼",
+          "property": "TeacherSourceId",
+          "assignment": "dr[\"校庫行政主管唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "教師姓名",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師姓名\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "單位名稱",
+          "property": "Unit",
+          "assignment": "dr[\"單位名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "職稱",
+          "property": "JobTitle",
+          "assignment": "dr[\"職稱\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "電話區碼",
+          "property": "AreaPhone",
+          "assignment": "dr[\"電話區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "電話號碼",
+          "property": "Phone",
+          "assignment": "dr[\"電話號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "分機號碼",
+          "property": "Extension",
+          "assignment": "dr[\"分機號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "傳真區碼",
+          "property": "AreaFax",
+          "assignment": "dr[\"傳真區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "傳真號碼",
+          "property": "Fax",
+          "assignment": "dr[\"傳真號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "公務電子郵件信箱",
+          "property": "Email",
+          "assignment": "dr[\"公務電子郵件信箱\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表\" : \"職2.校長、一級行政主管及學術主管明細資料表\"",
+      "sql": "SELECT\nU.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_ID AS 學校代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,SYS_B_TEACHER.CUSTOMIEZ_TEACHER_ID AS 校庫行政主管唯一識別碼\n,SYS_B_TEACHER.TEACHER_NAME AS 教師姓名\n,ORGAN AS 單位名稱\n,JOB_TITLE AS 職稱\n,SYS_B_TEACHER.AREA_PHONE_NUMBER AS 電話區碼\n,SYS_B_TEACHER.PHONE AS 電話號碼\n,SYS_B_TEACHER.EXTENSION AS 分機號碼\n,SYS_B_TEACHER.AREA_FAX_NUMBER AS 傳真區碼\n,SYS_B_TEACHER.FAX AS 傳真號碼\n,SYS_B_TEACHER.EMAIL AS 公務電子郵件信箱\n,IE.COMMENT AS 錯誤原因\n,IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_UNI_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY\nJOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE in ('Manager','V_President','President')\nJOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'\nWHERE TABLE_NAME = 'SYS_B_UNI_TEA'\nAND U.IMPORT_TYPE = 'FIRST'\nAND RM.YEAR = '{_year}'\nand u.university_type='{universityType}'\nand u.UNIVERSITY_KEY='{universityKey}'\nORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,SYS_B_TEACHER.CUSTOMIEZ_TEACHER_ID",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNI_TEA"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": false,
+      "order_by": "U.CUSTOMIEZ_UNIVERSITY_ID,SYS_B_TEACHER.CUSTOMIEZ_TEACHER_ID"
+    },
+    {
+      "sheet": "學院無任何學院主管",
+      "group": "internal",
+      "method": "GetCollegeNotHaveManager",
+      "method_line": 515,
+      "model": "CollegeNotHaveManager",
+      "model_path": "ImportExcel/Queries/ErrorExport/CollegeNotHaveManager.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校統計處代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校統計處代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫學院唯一識別碼",
+          "property": "CollegeId",
+          "assignment": "dr[\"校庫學院唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "學院名稱",
+          "property": "CollegeName",
+          "assignment": "dr[\"學院名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType.Contains(\"Tech\") ? \"表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表\" : \"職2.校長、一級行政主管及學術主管明細資料表\"",
+      "sql": "select\n U.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n, U.UNIVERSITY_ID AS 學校統計處代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼\n,COLLEGE_NAME AS 學院名稱\n,IE.COMMENT AS 錯誤原因\n,IE.TRX_DATE\nfrom SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_COLLEGE ON IE.DATA_KEY = SYS_B_COLLEGE.COLLEGE_KEY\nWHERE TABLE_NAME = 'SYS_B_COL_TEA'\nAND U.IMPORT_TYPE = 'FIRST'\nAND RM.YEAR = '{_year}'\nAND U.UNIVERSITY_TYPE  in ({universityType})\n-- and u.UNIVERSITY_KEY='{universityKey}'\nand ie.comment = '學院無任何學院主管' AND U.UNIVERSITY_SORT='Uni'",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_COLLEGE",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": false,
+      "order_by": null
+    },
+    {
+      "sheet": "學系主管資料欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetDepartmentManagerInfoError",
+      "method_line": 555,
+      "model": "DepartmentManagerInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/DepartmentManagerInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校統計處代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校統計處代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentSourceId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "單位代碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"單位代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "單位名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"單位名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "校庫學術主管唯一識別碼",
+          "property": "TeacherSourceId",
+          "assignment": "dr[\"校庫學術主管唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "教師姓名",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師姓名\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "電話區碼",
+          "property": "AreaPhone",
+          "assignment": "dr[\"電話區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "電話號碼",
+          "property": "Phone",
+          "assignment": "dr[\"電話號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "分機號碼",
+          "property": "Extension",
+          "assignment": "dr[\"分機號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "傳真區碼",
+          "property": "AreaFax",
+          "assignment": "dr[\"傳真區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "傳真號碼",
+          "property": "Fax",
+          "assignment": "dr[\"傳真號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "公務電子郵件信箱",
+          "property": "Email",
+          "assignment": "dr[\"公務電子郵件信箱\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 16,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表\" : \"職2.校長、一級行政主管及學術主管明細資料表\"",
+      "sql": "SELECT DISTINCT\nU.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_ID AS 學校統計處代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,SYS_B_DEPARTMENT.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼\n,SYS_B_DEPARTMENT.ISCED_ID as 單位代碼\n,SYS_B_DEPARTMENT.department_name as 單位名稱\n,SYS_B_TEACHER.CUSTOMIEZ_TEACHER_ID AS 校庫學術主管唯一識別碼\n,SYS_B_TEACHER.TEACHER_NAME AS 教師姓名\n,SYS_B_TEACHER.AREA_PHONE_NUMBER AS 電話區碼\n,SYS_B_TEACHER.PHONE AS 電話號碼\n,SYS_B_TEACHER.EXTENSION AS 分機號碼\n,SYS_B_TEACHER.AREA_FAX_NUMBER AS 傳真區碼\n,SYS_B_TEACHER.FAX AS 傳真號碼\n,SYS_B_TEACHER.EMAIL AS 公務電子郵件信箱\n,IE.COMMENT AS 錯誤原因\n, IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_DEP_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY\nJOIN SYS_B_DEPARTMENT ON DT.DEPARTMENT_KEY = SYS_B_DEPARTMENT.DEPARTMENT_KEY\nJOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='Manager'\nJOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'\nWHERE TABLE_NAME = 'SYS_B_DEP_TEA' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}'\nand u.university_type='{universityType}'\nand  u.UNIVERSITY_KEY='{universityKey}'\n",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": null
+    },
+    {
+      "sheet": "一級行政單位教師資料欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetUnitTeacherInfoError",
+      "method_line": 614,
+      "model": "UnitTeacherInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/UnitTeacherInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校統計處代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫教師唯一識別碼",
+          "property": "TeacherSourceId",
+          "assignment": "dr[\"校庫教師唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "教師姓名",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師姓名\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "單位名稱",
+          "property": "Unit",
+          "assignment": "dr[\"單位名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "聘書職級",
+          "property": "Rank",
+          "assignment": "dr[\"聘書職級\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "最高學歷",
+          "property": "Education",
+          "assignment": "dr[\"最高學歷\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "學術專長及研究",
+          "property": "Expertise",
+          "assignment": "dr[\"學術專長及研究\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表1-1教師基本資料表\" : \"教1.專兼任教師明細表\"",
+      "sql": "SELECT DISTINCT\nU.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_ID AS 學校統計處代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,SYS_B_TEACHER.CUSTOMIEZ_TEACHER_ID AS 校庫教師唯一識別碼\n,SYS_B_TEACHER.TEACHER_NAME AS 教師姓名\n,ORGAN AS 單位名稱\n,RANK AS 聘書職級\n,EDUCATION_RANK AS 最高學歷\n,EXPERTISE AS 學術專長及研究\n,IE.COMMENT AS 錯誤原因\n,IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_UNI_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY\n--JOIN SYS_B_DEPARTMENT ON DT.DEPARTMENT_KEY = SYS_B_DEPARTMENT.DEPARTMENT_KEY\nJOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='TEACHER'\nJOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'\nWHERE TABLE_NAME = 'SYS_B_UNI_TEA' AND U.IMPORT_TYPE = 'FIRST'\nAND RM.YEAR = '{_year}'\nand u.university_type='{universityType}'\nand  u.UNIVERSITY_KEY='{universityKey}'\nORDER BY U.CUSTOMIEZ_UNIVERSITY_ID\n",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNI_TEA"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "U.CUSTOMIEZ_UNIVERSITY_ID"
+    },
+    {
+      "sheet": "學系教師資料欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetDepartmentTeacherInfoError",
+      "method_line": 665,
+      "model": "DepartmentTeacherInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/DepartmentTeacherInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校統計處代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校統計處代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫學系唯一識別碼",
+          "property": "DepartmentSourceId",
+          "assignment": "dr[\"校庫學系唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "學系代碼",
+          "property": "DepartmentId",
+          "assignment": "dr[\"學系代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "學系名稱",
+          "property": "DepartmentName",
+          "assignment": "dr[\"單位名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "教師姓名",
+          "property": "TeacherName",
+          "assignment": "dr[\"教師姓名\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "聘書職級",
+          "property": "Rank",
+          "assignment": "dr[\"聘書職級\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "學術專長",
+          "property": "Expertise",
+          "assignment": "dr[\"學術專長\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "最高畢業學歷學位",
+          "property": "Education",
+          "assignment": "dr[\"最高畢業學歷學位\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == \"Tech\" ? \"表1-1教師基本資料表\" : \"教1.專兼任教師明細表\"",
+      "sql": "SELECT DISTINCT\nU.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,U.UNIVERSITY_ID AS 學校統計處代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,SYS_B_DEPARTMENT.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼\n,SYS_B_DEPARTMENT.DEPARTMENT_ID as 學系代碼\n,SYS_B_DEPARTMENT.department_name as 單位名稱\n,SYS_B_TEACHER.TEACHER_NAME AS 教師姓名\n,RANK as 聘書職級\n,EXPERTISE as 學術專長\n,EDUCATION_RANK as 最高畢業學歷學位\n,IE.COMMENT AS 錯誤原因\n,IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nJOIN SYS_B_DEP_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY\nJOIN SYS_B_DEPARTMENT ON DT.DEPARTMENT_KEY = SYS_B_DEPARTMENT.DEPARTMENT_KEY\nJOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='TEACHER'\nJOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'\nWHERE TABLE_NAME = 'SYS_B_DEP_TEA' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}'\nand u.university_type='{universityType}'\nand  u.UNIVERSITY_KEY='{universityKey}'\nORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,SYS_B_DEPARTMENT.CUSTOMIEZ_DEPARTMENT_ID\n",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": "U.CUSTOMIEZ_UNIVERSITY_ID,SYS_B_DEPARTMENT.CUSTOMIEZ_DEPARTMENT_ID"
+    },
+    {
+      "sheet": "行政單位及各類中心基本資料表欄位格式錯誤",
+      "group": "school_and_total",
+      "method": "GetUnitInfoError",
+      "method_line": 717,
+      "model": "UnitInfoError",
+      "model_path": "ImportExcel/Queries/ErrorExport/UnitInfoError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"校庫學校唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"學校代碼\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"學校名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫單位唯一識別碼",
+          "property": "UnitSourceId",
+          "assignment": "dr[\"校庫單位唯一識別碼\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "單位名稱",
+          "property": "UnitName",
+          "assignment": "dr[\"單位名稱\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "單位類型",
+          "property": "UnitType",
+          "assignment": "dr[\"單位類型\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "電話區碼",
+          "property": "AreaPhone",
+          "assignment": "dr[\"電話區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "電話號碼",
+          "property": "Phone",
+          "assignment": "dr[\"電話號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "分機號碼",
+          "property": "Extension",
+          "assignment": "dr[\"分機號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 10,
+          "header": "傳真區碼",
+          "property": "AreaFax",
+          "assignment": "dr[\"傳真區碼\"].ToString().Trim()"
+        },
+        {
+          "position": 11,
+          "header": "傳真號碼",
+          "property": "Fax",
+          "assignment": "dr[\"傳真號碼\"].ToString().Trim()"
+        },
+        {
+          "position": 12,
+          "header": "電子郵件",
+          "property": "Email",
+          "assignment": "dr[\"電子郵件\"].ToString().Trim()"
+        },
+        {
+          "position": 13,
+          "header": "單位網址",
+          "property": "WebAddress",
+          "assignment": "dr[\"單位網址\"].ToString().Trim()"
+        },
+        {
+          "position": 14,
+          "header": "是否獨立聘任教師",
+          "property": "IndependentEngage",
+          "assignment": "dr[\"是否獨立聘任教師\"].ToString().Trim()"
+        },
+        {
+          "position": 15,
+          "header": "是否有獨立研究成效者",
+          "property": "IndependentResearch",
+          "assignment": "dr[\"是否有獨立研究成效者\"].ToString().Trim()"
+        },
+        {
+          "position": 16,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"錯誤原因\"].ToString().Trim()"
+        },
+        {
+          "position": 17,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == @\"Tech\" ? \"表13-4.學校行政單位及各類中心基本資料表\" : \"基本資料7.行政單位及各類中心基本資料表、職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "SELECT DISTINCT\nU.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼\n,u.UNIVERSITY_ID as 學校代碼\n,U.UNIVERSITY_NAME AS 學校名稱\n,A.CUSTOMIEZ_UNIT_ID AS 校庫單位唯一識別碼\n,A.UNIT_NAME AS 單位名稱\n,A.UNIT_TYPE AS 單位類型\n,AREA_PHONE_NUMBER AS 電話區碼\n,A.PHONE AS 電話號碼\n,A.EXTENSION AS 分機號碼\n,A.AREA_FAX_NUMBER AS 傳真區碼\n,A.FAX AS 傳真號碼\n,E_MAIL AS 電子郵件\n,A.WEB_ADDRESS AS 單位網址\n,INDEPENDENT_ENGAGE AS 是否獨立聘任教師\n,INDEPENDENT_RESEARCH AS 是否有獨立研究成效者\n, stuff((\nSELECT ', ' + IE.COMMENT FROM SBR_IMPORT_ERROR IE\nWHERE IE.UNIVERSITY_KEY = A.UNIVERSITY_KEY AND IE.DATA_KEY = A.UNIT_KEY FOR XML PATH('')),1,1,'') AS 錯誤原因\n,IE.TRX_DATE\nFROM SBR_IMPORT_ERROR IE\nJOIN SYS_B_UNIT A ON ie.data_KEY=A.unit_key\nJOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY --and u.active = 'n'\nJOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key\nWHERE TABLE_NAME = 'SYS_B_UNIT' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}'\nand u.university_type='{universityType}'\nand  u.UNIVERSITY_KEY='{universityKey}'\nand a.WEB_ADDRESS!='本單位無專門網址'\n",
+      "referenced_tables": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIT",
+        "SYS_B_UNIVERSITY"
+      ],
+      "missing_from_container_schema": [],
+      "distinct": true,
+      "order_by": null
+    },
+    {
+      "sheet": "行政單位及各類中心網址連結無效",
+      "group": "school_and_total",
+      "method": "GetUnitWebAddressError",
+      "method_line": 818,
+      "model": "UnitWebAddressError",
+      "model_path": "ImportExcel/Queries/ErrorExport/UnitWebAddressError.cs",
+      "columns": [
+        {
+          "position": 1,
+          "header": "校庫學校唯一識別碼",
+          "property": "SourceId",
+          "assignment": "dr[\"UniversityId\"].ToString().Trim()"
+        },
+        {
+          "position": 2,
+          "header": "學校代碼",
+          "property": "UniversityId",
+          "assignment": "dr[\"UNIVERSITY_ID\"].ToString().Trim()"
+        },
+        {
+          "position": 3,
+          "header": "學校名稱",
+          "property": "UniversityName",
+          "assignment": "dr[\"UNIVERSITY_NAME\"].ToString().Trim()"
+        },
+        {
+          "position": 4,
+          "header": "校庫單位唯一識別碼",
+          "property": "UnitId",
+          "assignment": "dr[\"unitId\"].ToString().Trim()"
+        },
+        {
+          "position": 5,
+          "header": "單位名稱",
+          "property": "UnitName",
+          "assignment": "dr[\"Unitname\"].ToString().Trim()"
+        },
+        {
+          "position": 6,
+          "header": "單位網址",
+          "property": "WebAddress",
+          "assignment": "dr[\"WebAddress\"].ToString().Trim()"
+        },
+        {
+          "position": 7,
+          "header": "可存取",
+          "property": "IsAccess",
+          "assignment": "dr[\"IsAccess\"].ToString().Trim()"
+        },
+        {
+          "position": 8,
+          "header": "錯誤原因",
+          "property": "Reason",
+          "assignment": "dr[\"Reason\"].ToString().Trim()"
+        },
+        {
+          "position": 9,
+          "header": "來源資料表",
+          "property": "SourceTable",
+          "assignment": "sourceTableName"
+        }
+      ],
+      "source_table_expression": "universityType == @\"Tech\" ? \"表13-4.學校行政單位及各類中心基本資料表\" : \"基本資料7.行政單位及各類中心基本資料表、職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表\"",
+      "sql": "select distinct uwr.UniversityId,u.UNIVERSITY_ID,u.UNIVERSITY_NAME\n,uwr.unitId\n,uwr.Unitname\n,uwr.WebAddress\n,uwr.IsAccess\n,'無效連結' as Reason\nfrom UnitWebAddressError uwr\nleft join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME\nleft join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY\nwhere p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'",
+      "referenced_tables": [
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "UnitWebAddressError"
+      ],
+      "missing_from_container_schema": [
+        "UnitWebAddressError"
+      ],
+      "distinct": true,
+      "order_by": null
+    }
+  ],
+  "dormant": {
+    "model": "CanNotImportDepartment",
+    "header_count": 15,
+    "value_count": 14,
+    "query": "GetCanNotImportDepartment returns null; no output branch"
+  },
+  "database_queried": false,
+  "output_equivalence_verified": false
+}

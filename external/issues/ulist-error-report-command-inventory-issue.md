@@ -4,7 +4,7 @@
 
 - item_type: `issue`
 - issue_id: `ULIST-REPORT-01`
-- status: `needs_inventory`（已記錄，須先完成盤點）
+- status: `inventory_complete`（I39完成原碼／schema盤點，實作與驗收未完成）
 - decision_date: `2026-11-03`
 - source: 使用者確認討論獨立命令後指示「先記錄下來，要先盤點 atomic coding commit」
 - baseline_commit: `dd8ca2ff6`
@@ -16,7 +16,7 @@
 
 目前新版匯入報告包含Summary、Accepted、Excluded、Rejected、Issues、UrlChecks，主要提供來源座標、規則與處置。舊版按錯誤種類分工作表，帶學校、院系、教師等業務欄位，另有分校、彙總及內部報表。兩者格式尚未等價；既有測試證明的資料庫／結果一致性，不能當成舊版報表格式驗收。
 
-上述是初步程式查核，尚未完成所有工作表、欄位與查詢分支的逐項盤點。
+I39已完成逐項盤點：[報表設計與驗收](../../core/design/ulist-cli-migration/error-export.md)、[16表214欄與原SQL](../../core/design/ulist-cli-migration/evidence/error-export-inventory-i39.json)、[唯讀schema metadata](../../core/design/ulist-cli-migration/evidence/error-export-schema-i39.json)。技專分校／彙總範圍待使用者答覆；query與CLI尚未實作。
 
 ## 必須先完成的盤點
 
@@ -33,7 +33,7 @@
 
 ## 邊界與後續執行
 
-- 本批只記錄需求及盤點清單，不實作新命令，不宣稱盤點已完成。完成盤點後再形成可審查的命令、查詢與Excel輸出設計。
+- I38只記錄需求；I39已完成原碼盤點與可審查設計。後續分界為欄位契約／writer、batch query／來源追溯、CLI／容器驗收，不把盤點完成當成命令完成。
 - 舊程式及SQL為第一依據；以參數化查詢支援指定範圍。新命令預期唯讀查詢並輸出檔案，匯入當次報告維持既有責任。
 - 舊流程包含寄信，寄信不因報表遷移而自動納入。未獲明確指示不得發送郵件或通知。
 - 正式DB只能唯讀查schema／必要基準；資料庫功能驗收只在隔離容器。原始資料、憑證及含個資報表不得加入Git。
