@@ -69,3 +69,5 @@
 - [W11c：Python原生來源與執行簽章核對](worklogs/W11c.md)
 
 - [W11d：Python分類原始證據與結果核對](worklogs/W11d.md)
+
+- [W11e：Python舊備註與同案分類證據核對](worklogs/W11e.md)

@@ -5,7 +5,7 @@ using IPWeb.Ulist.Domain.ExpertiseReview;
 namespace IPWeb.Ulist.Infrastructure.ExpertiseReview;
 
 public enum LegacyPythonDecisionStatus { Verified,SourceIncomplete,MissingResponse,RequestMismatch,ResultMismatch,InvalidRecord }
-public sealed record LegacyPythonDecisionCheck(LegacyPythonDecisionStatus Status,Classification? Classification,JsonElement? Usage)
+public sealed record LegacyPythonDecisionCheck(LegacyPythonDecisionStatus Status,Classification? Classification,JsonElement? Usage,string CaseId,string? RunSignature)
 {
     public string CostSource=>"LegacyPython";
     public string CostStatus=>"Incomplete";
@@ -15,12 +15,13 @@ public static class LegacyPythonDecisionVerifier
     public static LegacyPythonDecisionCheck Verify(LegacyPythonSourceSnapshot source,string caseId,JsonElement nativeResult,
         JsonElement request,JsonElement? response)
     {
-        JsonElement? usage=null;
-        LegacyPythonDecisionCheck Failed(LegacyPythonDecisionStatus status)=>new(status,null,usage);
+        JsonElement? usage=null;string? signature=null;
+        LegacyPythonDecisionCheck Failed(LegacyPythonDecisionStatus status)=>new(status,null,usage,caseId,signature);
         try
         {
             var item=source.Cases.SingleOrDefault(c=>c.CaseId==caseId);
             if(item?.Mapping is null)return Failed(LegacyPythonDecisionStatus.SourceIncomplete);
+            signature=Text(source.Run,"signature");
             LegacyPythonJson.Canonical(nativeResult);LegacyPythonJson.Canonical(request);
             if(response is JsonElement raw)
             {
@@ -68,7 +69,7 @@ public static class LegacyPythonDecisionVerifier
             foreach(var key in new[]{"case_id","mode","method","method_version","executor","elapsed_seconds","timestamp"})
                 expected[key]=nativeResult.GetProperty(key);
             if(!JsonElement.DeepEquals(nativeResult,JsonSerializer.SerializeToElement(expected)))return Failed(LegacyPythonDecisionStatus.ResultMismatch);
-            return new(LegacyPythonDecisionStatus.Verified,final,usage);
+            return new(LegacyPythonDecisionStatus.Verified,final,usage,caseId,signature);
         }
         catch(Exception ex) when(ex is InvalidDataException or JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException or FormatException or OverflowException)
         {return Failed(LegacyPythonDecisionStatus.InvalidRecord);}

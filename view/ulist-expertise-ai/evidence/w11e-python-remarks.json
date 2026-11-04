@@ -1,0 +1,453 @@
+{
+  "boundary": "W11e",
+  "base_commit": "e51264e58631316814e9e4e025ebabd1c8cfb1c9",
+  "scope": "B04舊備註job、request_signature與原始證據逐欄核對，同案分類證據綁定",
+  "red": {
+    "path": "/tmp/ulist-ai-w11e-red.trx",
+    "sha256": "702fe5fc765a8985ba5ec7585b135810a43d3069b611d7cd11a2eff93221dad4",
+    "counters": {
+      "total": "37",
+      "executed": "37",
+      "passed": "0",
+      "failed": "37",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.WrongJobDoesNotAttachToAnotherOption(kind: \"single-multi\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"evidence\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.UnverifiedDecisionCannotAuthorizeRemarkEvidence",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"note\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"usage\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 14)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 12)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"supported\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 1)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"extra\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.MissingResponseRemainsUnknownAndDoesNotFabricateUsage",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 10)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 11)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 15)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 8)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"response-id\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 7)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 3)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.WrongJobDoesNotAttachToAnotherOption(kind: \"job\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"instructions\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestSignatureCannotBeReusedAcrossMethods",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 3)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"input\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 13)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 9)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.WrongJobDoesNotAttachToAnotherOption(kind: \"code\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"schema\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 5)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 6)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"review\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 4)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 1)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"extra\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "integration_gap": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11e-binding-red.trx",
+      "sha256": "8d00b78bb82568934c19213e1bbab90033919ca32f456ab8cebc3fa6076ffaf9",
+      "counters": {
+        "total": "2",
+        "executed": "2",
+        "passed": "0",
+        "failed": "2",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ClassificationProofMustBelongToSameCaseAndRun(otherRun: False)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ClassificationProofMustBelongToSameCaseAndRun(otherRun: True)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "observed": "分類check未攜帶/檢查case與run簽章，其他案件或RUN的Verified結果可被備註誤用；兩個反例失敗。",
+    "correction": "分類check攜帶CaseId/RunSignature；備註要求與目前來源完全一致，再驗合法選項與job。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11e-unit.trx",
+    "sha256": "f330308218b30fee7e69f182de1f5cf836549c60d17d37cd89acf09b1dd11610",
+    "counters": {
+      "total": "1342",
+      "executed": "1342",
+      "passed": "1342",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"evidence\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 11)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 12)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ClassificationProofMustBelongToSameCaseAndRun(otherRun: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 4)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 7)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"supported\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 14)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.WrongJobDoesNotAttachToAnotherOption(kind: \"code\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"note\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"input\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"review\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 9)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"response-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 5)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"instructions\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.WrongJobDoesNotAttachToAnotherOption(kind: \"job\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.MissingResponseRemainsUnknownAndDoesNotFabricateUsage",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"schema\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 10)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"usage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestSignatureCannotBeReusedAcrossMethods",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 15)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ClassificationProofMustBelongToSameCaseAndRun(otherRun: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.UnverifiedDecisionCannotAuthorizeRemarkEvidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 8)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 13)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 6)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.ForgedResultIsRejected(field: \"extra\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.LegacyAcceptanceDoesNotRelaxCurrentGeneratedRemarkRules(index: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.NativeRemarkJobSignatureAndResultMatchWithoutTruncation(index: 16)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.RequestMustMatchOriginalSourceAndLegacyInstructions(field: \"extra\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonRemarkVerifierTests.WrongJobDoesNotAttachToAnotherOption(kind: \"single-multi\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11e-build.log",
+    "sha256": "b760057145b2c70b585f3ea14006ffdc18bf06ea0280ae61c703e36274281543",
+    "result": "passed; zero warnings/errors"
+  },
+  "oracle": {
+    "fixture": "src/ulist-cli/tests/ExpertiseReviewOracle/python-remarks.json",
+    "sha256": "6429a0fa352817a0284d03426d8e41e27c13598acc2bc1547091a86ee1518d23",
+    "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "source_hashes": {
+      "expertise/remarks.py": "5b2f60034c056695ea279d05741daba069de09bdeb4f2130be16c41f753de78e",
+      "expertise/remark_methods.py": "457f605bb24e20ad00a88138ed95e470df7779aa6964db7b7bd3d2d105b5f157"
+    },
+    "sources_sha256": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c",
+    "decisions_sha256": "c77c083e0bf5d8f0c727554ae9f7c271644fb61dfd7604ac0d2e9031ed77f660",
+    "variants": [
+      "single-A-200",
+      "single-A-nonbmp",
+      "per-option-A-76",
+      "per-option-A-symbol",
+      "per-option-D-valid",
+      "per-option-K-valid",
+      "per-option-REVIEW-valid",
+      "single-A-201",
+      "single-A-quote",
+      "single-A-unsupported",
+      "single-A-refusal",
+      "single-A-incomplete",
+      "single-A-missing-usage",
+      "per-option-D-missing-current",
+      "single-A-missing-flag",
+      "single-A-blank",
+      "per-option-K-ascii"
+    ],
+    "method": "凍結remark_method.jobs、remarks.parse_response與dataset.digest產17組請求/簽章/成果；含ASCII字數36.0、200非BMP、201錯誤、舊符號、拒答及缺usage，不呼叫API或DB。"
+  },
+  "sql": "本輪未修改或重跑SQL；最近W08c 254 SQL/15 DDL不構成B04 SQL證據。",
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "dce40ff8a419167b36d31e56024944a3242e489012006f147448892fad6d0c1e",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonDecisionVerifier.cs": "d3950ae225f504bfa3ddefa5a7f11456657b83c099741bc8c48593039a529e3e",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonRemarkVerifier.cs": "2879b5bf0787dc3f79076f342c2a90207419b298fc6947f93732a07d2001e911",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonRemarkParser.cs": "93b335827c09ee2c2f8634b5d0fc82f79665b409405ecb29d7e1ee57ac16bb80",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonRemarkVerifierTests.cs": "5a827399526c0df830de6f8779789f3ffc79f1f914e5b8530d440423987ff3e1",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "1f46cb3901e820d5828a2eb2c9572a1a910b4f612ca2526a8cfe41833195d8a5",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_remarks.py": "e3ec021da4d354fdecfefc63fd262e6e31a732665d8552f1215d2617ee2f4f14",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/python-remarks.json": "6429a0fa352817a0284d03426d8e41e27c13598acc2bc1547091a86ee1518d23"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11e只完成單job備註證據；成果陣列/journal覆蓋順序、逐案檔案接線、SQL report/commit與CLI仍待完成。",
+    "Verified不是模型成功；舊備註依200碼點規則保留，現行生成75碼點及純文字限制不變。",
+    "正式manifest、Windows環境、費率來源與全量／正式切換／退役仍待完成。"
+  ]
+}

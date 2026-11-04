@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result；備註成果解析、SQL report／commit 與 CLI 尚未接入，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；成果陣列／journal 接線、SQL report／commit 與 CLI 尚未完成，不構成 B04 驗收完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -30,3 +30,7 @@ prepared.pending_count、順序 case_id 與 manifest 案例全集須一致。準
 W11d 分類核對先依原 prepared、方法／模型與舊遮蔽規則重建 request，再由原 response 重算分類與 K 合併，逐欄比對 Python result（含 model_result、code_sources、usage 及 response_id）。case／method／mode／executor 與時間欄格式須合法；額外欄位、重複 JSON 欄位或內容差異拒絕。舊版請求僅作離線核對，不以此重新發送；新 API 流程仍沿用新版遮蔽。
 
 Verified 只表示原始證據與 Python 成果一致；分類仍可能為 error／refusal，不能當作完成。解析失敗仍獨立保留原 response 的 usage，缺 usage 保持未知。舊程式未保留完整 HTTP 重試歷程，因此本層一律標 CostSource=LegacyPython、CostStatus=Incomplete，不建立 ATTEMPT，不推估缺失用量／費用。缺 response 為 MissingResponse；來源不完整、request 不符、result 不符及格式錯誤分別列例外。呼叫端必須提供 W11b 已核對且重新按原 hash 讀取的檔案；本層不取代檔案或 SQL 提交核對。
+
+W11e 備註逐 job 核對 single／per-option v1、case_id、job_id、code 與 request_signature；分類證據須為同案、同 RUN 簽章且分類成功，不能借用其他案件的驗證結果。依舊原文／準則重建請求；single 簽章只含 payload，per-option 含 payload／method／version。K 的字數在內嵌 JSON 中保留 Python 整數／浮點格式，包含 ASCII 字母時可能為 36.0，不以 36 取代。
+
+舊備註解析獨立於現行生成流程，依凍結 1–200 Unicode 碼點與引用／複核規則核對，保留舊符號及非 BMP；201 碼點仍依舊程式判錯，原 response 不裁切。request／result 全欄比對，拒答／解析失敗保留原狀態與 raw usage；成本維持 LegacyPython／Incomplete。獨立測試同一份 76／200 字或含舊符號的回應，確認現行生成仍拒絕。成果陣列、journal 覆蓋順序、逐案檔案與 SQL 接線另行驗證。

@@ -5,12 +5,12 @@
 
 ## Current State
 
-W11d完成B04分類request/response/result語意核對及K合併，13組Python獨立成果、38新測試通過。解析失敗保留raw usage，成本一律LegacyPython/Incomplete；略過結果比對9項負向控制有效。1302一般測試、建置零警告錯誤。SQL最近W08c 254項／15 DDL，本輪未重跑。整體遷移未完成。
+W11e完成B04單job舊備註、request_signature及全欄核對；17組Python獨立成果、40新測試通過。補分類證據CaseId/RunSignature綁定，兩個實際反例由RED轉通過；新生成75字限制保持。1342一般測試、建置零警告錯誤。SQL最近W08c 254項/15 DDL，本輪未重跑。整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 接續W11備註results/journal原生語意，連接manifest逐案檔案與結果陣列，再接SQL report/commit及CLI。LegacyPythonDecisionVerifier需接收依原hash重讀的檔案；Verified可能仍為error/refusal，不當完成。缺usage不補造attempt，status/export不得將零ATTEMPT誤示零費用。
+- 接續W11成果陣列與journal覆蓋順序、manifest逐案檔案接線，再接SQL report/commit與CLI。沿原hash讀取，保留總數、過期與例外；Verified的error/refusal不當完成，LegacyPython/Incomplete不當零費用，不補造ATTEMPT，也不能將承接RUN交給run補派HTTP。
 - 完成網站E03/E05與E08、全量回放及Windows驗收，再依D18處理切換與退役；每明確邊界更新worklog/handoff並原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -39,6 +39,7 @@ W11d完成B04分類request/response/result語意核對及K合併，13組Python�
 - W11b VerifiedCases僅指manifest所列檔案hash通過；不是模型成功或可提交數。共用檔失效影響全部，單案失效只影響該案；解析／commit仍須重讀原參照，不把報告當成檔案鎖。
 - W11c以Python原格式核source_hash與run.signature，不使用新RUN的.NET canonical hash。只承接production/openai、choice/predicate v1；多行context與原文不trim，缺原文留NULL並列SourceIncomplete。通過來源不等於分類／備註成果完成。
 - W11d離線重建舊版request，不重新送出；結果與raw response逐欄對照含model_result/usage。原Python未保留完整HTTP重試歷程，成本LegacyPython/Incomplete，不補造ATTEMPT。Verified僅表示證據一致。
+- W11e舊備註parser隔離於現行生成；1–200碼點及舊符號原樣核對，201依舊程式判錯但raw不裁切。備註須使用同CaseId與RunSignature的Verified分類，single/per-option簽章不同，K內嵌JSON保留Python整數/浮點格式。
 
 ## Unresolved Blockers
 
@@ -50,19 +51,21 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w11d-python-decisions.json`
+- `core/design/ulist-expertise-ai/evidence/w11e-python-remarks.json`
 
 ## File Refs
 
 - `core/design/ulist-expertise-ai/contracts/python-import.md`
 - `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonDecisionVerifier.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonDecisionVerifierTests.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonRemarkVerifier.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonRemarkParser.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonRemarkVerifierTests.cs`
 - `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_decisions.py`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/python-decisions.json`
+- `src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_remarks.py`
+- `src/ulist-cli/tests/ExpertiseReviewOracle/python-remarks.json`
 
 ## Command Refs
 
-- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_decisions.py --baseline /home/cys/core/projects/udb-spike-decision-api --sources src/ulist-cli/tests/ExpertiseReviewOracle/python-source.json --output src/ulist-cli/tests/ExpertiseReviewOracle/python-decisions.json`
+- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_remarks.py --baseline /home/cys/core/projects/udb-spike-decision-api --sources src/ulist-cli/tests/ExpertiseReviewOracle/python-source.json --decisions src/ulist-cli/tests/ExpertiseReviewOracle/python-decisions.json --output src/ulist-cli/tests/ExpertiseReviewOracle/python-remarks.json`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
