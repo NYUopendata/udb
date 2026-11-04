@@ -5,13 +5,13 @@
 
 ## Current State
 
-W01/W02完成；W05 Domain及W03a SQL已分邊界提交。W03整體仍缺網站相容，W05完整策略接線／14個API封包oracle仍待；下一步W06設定凍結／SQL執行器。
+W01/W02完成；W03a、W05a/b及W06a已完成獨立邊界。最新803一般測試通過。下一步W06b案件SQL查詢與RUN原子保存／恢復，再逐次執行器、API與CLI。
 
 ## Next Recommended Actions
 
-- W06先固定部署設定、自動載入與作業快照，缺失／無效拒絕建RUN；已建RUN不受設定檔修改影響。
-- 依storage契約接隔離SQL prepare、run lease、逐次attempt及恢復；再接API adapters。
-- W09網站EF/LOG與同案人工流程、W10派工計數仍需Windows驗證。
+- W06b核對實際QC/ROW_MAP及批次provider來源，測正常/WRONG、period歧義、重複QC與缺批次拒絕。
+- SQL原子prepare保存設定／規則／原文快照；相同RUN_KEY重送恢復，驗DB提交結果不明與單RUN鎖。
+- W07仍需驗14個未覆蓋封包oracle與HTTP失敗；W09/W10網站相容仍需Windows驗證。
 
 ## Guardrails / Decisions to Preserve
 
@@ -29,16 +29,17 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w03a-storage.json`
+- `core/design/ulist-expertise-ai/evidence/w06a-preparation.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/storage.md`
-- `docker/ulist-import-mssql/06-expertise-review.sql`
-- `docker/ulist-import-mssql/test-expertise-review-schema.py`
+- `core/design/ulist-expertise-ai/contracts/preparation.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewSettingsFile.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewPreparationTests.cs`
 
 ## Command Refs
 
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w03a-green2.json`
+- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-restore --filter FullyQualifiedName~ReviewPreparationTests`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`

@@ -11,3 +11,5 @@
 - [W05b：備註規則與多選策略等價](worklogs/W05b.md)
 
 - [W03a：三張AI表與nullable來源欄隔離驗收](worklogs/W03a.md)
+
+- [W06a：部署設定與不可變審查快照](worklogs/W06a.md)
