@@ -1,14 +1,41 @@
-# 學術專長 Decisions + Responses API 回測
+# 學術專長 Decisions + Responses API 正式處理與回測
 
-從 `slnOpenInfo/Web.config` 的 `IP_Conn` 讀取 `IP_114_PRODUCTION`，用 106–113 年歷史人工判例建立 context，抽取 100 筆 114 年 FIRST 與 113 年 SECOND 專長不同、已有人工判定的資料，產生 Excel。資料庫操作只有 SELECT。
+## 正式處理（production）
 
-目前已準備好真實資料的判例與 100 筆樣本。`run` 預設讀取環境變數 `OPENAI_API_KEY`，呼叫正式 Decisions 與 Responses API；缺少 key 時直接報錯，不會改用模擬。離線模擬須明確指定 `--mode mock`。
+正式流程可接收 `expertise-diff --mode commit` 的 operation ID，或直接指定一個以上匯入批次 ID；後者透過既有 `ULIST_IMPORT_ROW_MAP` 對應資料，只納入 `QC_TEACHER_EXPERTISE.ACTIVE='Y' AND CHECK_STATUS='N'` 的待檢核列。資料庫查詢只有 SELECT；不讀取 `QCT_EXPERTISE_ERROR`，也不載入歷史人工標籤或備註。API只收到去年／今年專長文字與固定分類準則，使用本機流水號作案例識別，不會收到姓名、教師識別碼、QC key、人工標籤或備註。
+
+```sh
+python3 Scripts/ExpertiseCheck/expertise_check.py prepare \
+  --operation <expertise-diff-commit-operation-id>
+python3 Scripts/ExpertiseCheck/expertise_check.py run
+```
+
+若資料庫未建 operation ledger，使用來源批次建立正式輸入：
+
+```sh
+python3 Scripts/ExpertiseCheck/expertise_check.py prepare \
+  --batch <ULIST_IMPORT_ROW_MAP.BATCH_ID> [--batch <another-batch-id>] \
+  --year <year> --expected-count <pending-qc-count> --output <private-output-directory>
+python3 Scripts/ExpertiseCheck/expertise_check.py run --decisions-only --output <private-output-directory>
+```
+
+`prepare` 預設輸出到 `Scripts/ExpertiseCheck/expertise-output/production/`；目錄非空時會拒絕覆寫，需用 `--output` 指定新的目錄。確認 `OPENAI_API_KEY` 已設定後，`run` 預設呼叫 Decisions 與 Responses API並產生費用；Responses 備註預設以 8 路並行處理，可用 `--responses-workers` 調整為 1 至 32。完成備註逐筆寫入 `results.jsonl`，中斷後沿用同一輸出目錄可接續；失敗後加 `--retry-errors` 只重試失敗列。只跑分類可加 `--decisions-only`。
+
+正式 Excel 位於 `<output>/openai/results.xlsx`，以「中立資料／AI處理／人工處理」分區。人工分類與人工備註欄留空供本批次覆核；AI要求人工確認、失敗、拒答或備註未完成／不支持分類的列會標黃。摘要只列處理數量與耗時，不產生準確率或混淆矩陣。
+
+35字由Python依原始今年專長先行檢查；超過35中文字當量加入K，K不送進Decisions，其餘類別仍照常判斷。ASCII英文字母每字0.5，其餘每字1。
+
+## 實驗回測（非正式日常流程）
+
+歷史實驗命令改為 `backtest-prepare`、`backtest-run`、`backtest-summarize`。回測會讀歷史人工判例並將模型結果與標籤比較；正式流程不使用這些實驗資料與報表。
+
+回測使用 `IP_Conn` 讀取 `IP_114_PRODUCTION`，以 106–113 年歷史人工判例建立 context，抽取 100 筆 114 年 FIRST 與 113 年 SECOND 專長不同、已有人工判定的資料。資料庫操作只有 SELECT。`run` 預設讀取環境變數 `OPENAI_API_KEY`，呼叫正式 Decisions 與 Responses API；缺少 key 時直接報錯，不會改用模擬。離線模擬須明確指定 `--mode mock`。
 
 目前使用 **v4 精簡語意判準**，預設目錄為 `Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4/`。context與錯誤選項說明只包含判斷準則、分類界線、例外與短例；筆數、原始備註、案例索引及執行過程保留在本地分析檔，不送給模型。舊版本保留供比較。
 
 ## 執行流程
 
-context、選項說明與100筆樣本已備妥。日常實驗只執行 `run`，不必再次分析歷史或抽樣。
+context、選項說明與100筆樣本已備妥。回測續跑執行 `backtest-run`，不必再次分析歷史或抽樣。
 
 執行流程只保留三層：Python機械檢核 → Decisions分類 → Responses產生備註，再匯出Excel。第四層Decisions複核及其 `review` 指令已移除；既有實驗結果保留供查閱。需人工確認的REVIEW與黃色列標示繼續保留。
 
@@ -44,7 +71,7 @@ context與classification-guide的產生器及檢閱文件已移除K。讀取舊p
 在 repository 根目錄執行。現有環境已具備套件，沿用已保存的樣本即可，不必重讀 production。若環境已設定 `OPENAI_API_KEY`，直接執行：
 
 ```sh
-python3 Scripts/ExpertiseCheck/expertise_check.py run
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-run
 ```
 
 此命令會使用預設 v4 資料，正式呼叫 API 並產生費用。若尚未設定 key，可在 zsh 中輸入：
@@ -54,7 +81,7 @@ python3 Scripts/ExpertiseCheck/expertise_check.py run
 read -rs 'OPENAI_API_KEY?OpenAI API key: '
 printf '\n'
 export OPENAI_API_KEY
-python3 Scripts/ExpertiseCheck/expertise_check.py run --output Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-run --output Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4
 unset OPENAI_API_KEY
 ```
 
@@ -65,7 +92,7 @@ Excel「回測結果」以兩層表頭分為「中立資料」「AI處理」「�
 遇到 401、403、400、404 或餘額不足會停止後續呼叫，保存已完成結果並匯出部分報告。修正 key、權限或額度後，執行：
 
 ```sh
-python3 Scripts/ExpertiseCheck/expertise_check.py run --retry-errors --output Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-run --retry-errors --output Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4
 ```
 
 預設choice＋single每個案例一次 `/v1/decisions`、分類成功後再一次 `/v1/responses`，100筆完整執行通常共200次呼叫；暫時性失敗各最多重試兩次。兩階段都有獨立 request、response 與結果記錄。已完成列不重送，備註失敗可單獨接續，不重做分類。若遠端已處理但本地尚未收到或落盤就中斷，重試仍可能重複計費；本工具不保證遠端 exactly-once。
@@ -75,7 +102,7 @@ python3 Scripts/ExpertiseCheck/expertise_check.py run --retry-errors --output Sc
 ## 明確選用離線模擬
 
 ```sh
-python3 Scripts/ExpertiseCheck/expertise_check.py run --mode mock --output Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-run --mode mock --output Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4
 ```
 
 結果：`Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4/mock/results.xlsx`。不用 key、完全不呼叫外部 API。模擬器使用少量固定文字規則產生合法的 Decisions 回應，機率是假值，執行者為 `MOCK/rules-v1`。模擬器不解讀 context，因此不能用各版 mock 結果比較 context 的優劣。報表不將模擬結果計算成模型準確率。
@@ -110,7 +137,7 @@ Responses依這些判準產生每案200字以內的備註、支持原分類與�
 離線重建新版（需新的輸出目錄）：
 
 ```sh
-python3 Scripts/ExpertiseCheck/expertise_check.py summarize \
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-summarize \
   --snapshot Scripts/ExpertiseCheck/expertise-output/source.json \
   --prepared Scripts/ExpertiseCheck/expertise-output/backtest-114-113/prepared.json \
   --output Scripts/ExpertiseCheck/expertise-output/another-v4
@@ -131,15 +158,15 @@ python3 -m pip install -r Scripts/ExpertiseCheck/expertise/requirements.txt
 直接從 production 擷取，或使用本次已保存的快照。重建請使用新目錄，避免覆蓋既有實驗：
 
 ```sh
-python3 Scripts/ExpertiseCheck/expertise_check.py prepare --year 114 --baseline 113 --count 100 \
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-prepare --year 114 --baseline 113 --count 100 \
   --output Scripts/ExpertiseCheck/expertise-output/another-run
 
 # 離線重建（相同快照、參數與 seed 會選出相同樣本）
-python3 Scripts/ExpertiseCheck/expertise_check.py prepare \
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-prepare \
   --snapshot Scripts/ExpertiseCheck/expertise-output/source.json \
   --output Scripts/ExpertiseCheck/expertise-output/offline-replay
 
-python3 Scripts/ExpertiseCheck/expertise_check.py run --mode mock \
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-run --mode mock \
   --output Scripts/ExpertiseCheck/expertise-output/offline-replay
 ```
 
@@ -159,7 +186,7 @@ python3 Scripts/ExpertiseCheck/expertise_check.py run --mode mock \
 
 ## 判例與分析產物
 
-初版分析產物位於 `Scripts/ExpertiseCheck/expertise-output/backtest-114-113/`，目前預設執行目錄為 `Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4/`：
+初版分析產物位於 `Scripts/ExpertiseCheck/expertise-output/backtest-114-113/`，回測預設執行目錄為 `Scripts/ExpertiseCheck/expertise-output/backtest-114-113-v4/`：
 
 | 檔案 | 用途 |
 | --- | --- |
@@ -191,7 +218,7 @@ context 的標準為實驗初稿；特徵共現不等於已證實的必然規則
 例如正式執行多標籤及逐選項備註（會產生費用）：
 
 ```sh
-python3 Scripts/ExpertiseCheck/expertise_check.py run --method predicate --remark-method per-option
+python3 Scripts/ExpertiseCheck/expertise_check.py backtest-run --method predicate --remark-method per-option
 ```
 
 離線驗證加上 `--mode mock`。單選仍可使用原本的 `run` 指令；同一規則版本的已完成結果不重送。若要把新的判準送給API，仍須建立包含新context的prepared.json，不會自動讀取檢閱文件。

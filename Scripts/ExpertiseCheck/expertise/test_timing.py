@@ -31,7 +31,7 @@ class TimingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             cli.write_json(path/'prepared.json', prepare(source_fixture(), count=8))
-            command = ['run', '--mode', 'mock', '--output', str(path)]
+            command = ['run', '--responses-workers', '1', '--mode', 'mock', '--output', str(path)]
             console = io.StringIO()
             with patch.object(cli.time, 'monotonic', side_effect=lambda: now[0]), \
                  patch.object(decision, 'mock_response', side_effect=timed_decision), \

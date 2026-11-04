@@ -1,5 +1,6 @@
 """Excel 可檢視輸出與回測指標；模擬不呈現為模型準確率。"""
 from collections import Counter
+import json
 from .remark_methods import selected_codes
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -229,5 +230,97 @@ def export(prepared, results, mode, output, remarks=None, timing=None):
             ["本次Responses沿用筆數", timing["responses_reused"]],
             ["計時說明", "本次計時包含階段內讀寫、檢查及重試等待；沿用結果不重算原呼叫耗時。每筆耗時保留其原處理記錄。"],
             ["完整耗時", "含Excel寫入的總耗時與Excel輸出耗時見終端及summary.json的timing。"]])
+    wb.save(output)
+    return summary
+
+
+def export_production(prepared, results, mode, output, remarks=None, timing=None):
+    """正式輸出：不讀取或計算歷史人工標籤、準確率及混淆矩陣。"""
+    by_id = {r["case_id"]: r for r in results}
+    remark_by_id = {r["case_id"]: r for r in (remarks or [])}
+    wb = Workbook()
+    wb.remove(wb.active)
+    headers = ["案例", "年度", "學校", "學校代碼", "單位", "教師姓名", "去年學術專長", "今年學術專長",
+               "AI分類", "選項機率", "AI備註", "備註引用原文", "備註支持分類", "AI需人工確認",
+               "AI處理狀態", "人工分類", "人工備註", "需複核", "複核原因"]
+    yes_no = {True: "是", False: "否", None: "未判定"}
+    rows, flagged = [], []
+    for row in prepared["samples"]:
+        result = by_id.get(row["case_id"], {})
+        remark = remark_by_id.get(row["case_id"], {})
+        codes = selected_codes(result)
+        status = result.get("status", "pending")
+        remark_status = remark.get("status", "pending" if status == "ok" else "skipped") if remarks is not None else "disabled"
+        reasons = []
+        if status != "ok": reasons.append("AI分類" + {"error": "失敗", "refusal": "拒答", "pending": "未完成"}.get(status, status))
+        if "REVIEW" in codes: reasons.append("AI分類待人工確認")
+        if "K" in codes: reasons.append("Python字數檢核超過35字，請複核")
+        if remarks is not None and remark_status not in ("ok",): reasons.append("AI備註" + {"error": "失敗", "refusal": "拒答", "pending": "未完成", "skipped": "未執行"}.get(remark_status, remark_status))
+        if remark.get("category_supported") is False: reasons.append("AI備註不支持分類")
+        if remark.get("needs_review") is True: reasons.append("AI備註要求人工確認")
+        flagged.append(bool(reasons))
+        category = "｜".join(filter(None, ["、".join(codes), "；".join(prepared["options"].get(c, "待人工確認") for c in codes)])) or "未取得分類"
+        if result.get("length_check", {}).get("exceeded"):
+            category += f"（Python字數檢核：{result['length_check']['reporting_length']:g}中文字當量，超過35字）"
+        probabilities = result.get("probabilities", {})
+        probability_text = "；".join(f"{code}：{value:.2%}" for code, value in probabilities.items())
+        if not probability_text and result.get("probability") is not None:
+            probability_text = f"{result['probability']:.2%}"
+        evidence = "；".join(e.get("field", "").replace("previous_expertise", "去年專長").replace("current_expertise", "今年專長")
+                              + "：「" + e.get("quote", "") + "」" for e in remark.get("evidence", []))
+        rows.append([row["case_id"], row["year"], row["university"], row["university_id"], row["unit"], row["teacher_name"],
+                     row["previous"] or "", row["current_text"] or "", category, probability_text,
+                     remark.get("note", "尚未生成備註" if status == "ok" else "未取得有效分類。"), evidence,
+                     yes_no[remark.get("category_supported")], yes_no[remark.get("needs_review")],
+                     "分類：" + status + "；備註：" + remark_status,
+                     "", "", "是" if reasons else "否", "；".join(reasons)])
+    ws = sheet(wb, "正式檢核", headers, rows)
+    ws.insert_rows(1)
+    for title, start, end, color in [("中立資料", 1, 8, "475569"), ("AI處理", 9, 15, "1D4ED8"),
+                                    ("人工處理", 16, 19, "047857")]:
+        ws.merge_cells(start_row=1, start_column=start, end_row=1, end_column=end)
+        ws.cell(1, start, title)
+        for cells in ws.iter_rows(min_row=1, max_row=2, min_col=start, max_col=end):
+            for cell in cells:
+                cell.fill = PatternFill("solid", fgColor=color)
+                cell.font = Font(bold=True, color="FFFFFF", size=12)
+                cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    for number, needs_review in enumerate(flagged, 3):
+        ws.row_dimensions[number].height = 90
+        if needs_review:
+            for cell in ws[number]: cell.fill = PatternFill("solid", fgColor="FFF2CC")
+    for index, width in enumerate([26, 10, 24, 14, 24, 14, 42, 42, 34, 28, 60, 48, 16, 16, 25, 24, 40, 12, 48], 1):
+        ws.column_dimensions[get_column_letter(index)].width = width
+    ws.freeze_panes = "G3"
+    ws.auto_filter.ref = f"A2:S{ws.max_row}"
+    ws.sheet_view.showGridLines = False
+    ws.sheet_view.zoomScale = 85
+    wb.move_sheet(ws, offset=-wb.index(ws))
+    sheet(wb, "閱讀說明", ["項目", "說明"], [
+        ["資料範圍", (f"僅處理 commit {prepared['operation_id']} 中" if prepared.get("operation_id") else
+                         "僅處理指定匯入批次所對應的 QC 列") + "仍為 ACTIVE='Y' 且 CHECK_STATUS='N' 的資料。"],
+        ["API輸入", "僅送去年與今年學術專長文字及固定分類準則；不送教師姓名、識別碼或人工標籤／備註。"],
+        ["人工處理", "人工分類與人工備註欄留空，供本次後續覆核填寫。"],
+        ["黃色整列", "AI要求人工確認、分類未完成／失敗／拒答，或備註未完成／不支持分類時標示。"],
+        ["字數規則", "Python先檢查今年文字；超過35中文字當量時加入K，再送其它類別判斷。ASCII英文字母每字0.5，其餘每字1。"],
+        ["機率", "顯示API回傳選項機率，非經校準的正確率。"],
+    ])
+    summary = dict(profile="production", operation_id=prepared["operation_id"], year=prepared["year"],
+                   batch_ids=prepared.get("batch_ids"),
+                   total=len(prepared["samples"]), completed=sum(r.get("status") == "ok" for r in results),
+                   pending=max(0, len(prepared["samples"]) - len(results)),
+                   errors=sum(r.get("status") == "error" for r in results),
+                   needs_review=sum(flagged), mode=mode, timing=timing or {})
+    if remarks is not None:
+        eligible = {r["case_id"] for r in results if r.get("status") == "ok"}
+        active = [r for r in remarks if r.get("case_id") in eligible]
+        summary.update(remarks_expected=len(eligible),
+                       remarks_completed=sum(r.get("status") not in ("pending", "error", "refusal") for r in active),
+                       remarks_pending=sum(r.get("status") == "pending" for r in active) + len(eligible) - len(active),
+                       remarks_errors=sum(r.get("status") == "error" for r in active),
+                       remarks_refusals=sum(r.get("status") == "refusal" for r in active),
+                       remarks_need_review=sum(r.get("needs_review", True) for r in active))
+    sheet(wb, "執行摘要", ["項目", "值"], [[key, json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else value]
+                                             for key, value in summary.items()])
     wb.save(output)
     return summary

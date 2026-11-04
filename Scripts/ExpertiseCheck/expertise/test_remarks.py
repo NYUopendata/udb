@@ -95,7 +95,7 @@ class RemarkTests(unittest.TestCase):
                 remark_calls.append(row['case_id'])
                 if len(remark_calls)==3: raise FatalAPIError('HTTP 401')
                 return remarks.mock_response(payload, row)
-            command = ['run','--output',str(path)]
+            command = ['run', '--responses-workers', '1','--output',str(path)]
             with patch.dict(os.environ, {'OPENAI_API_KEY':'fake-key'}), contextlib.redirect_stdout(io.StringIO()), \
                  patch.object(decision,'post_request', side_effect=decision_api), \
                  patch.object(remarks,'post_request', side_effect=remark_api):
@@ -120,7 +120,7 @@ class RemarkTests(unittest.TestCase):
     def test_existing_decisions_only_mock_can_add_remarks_offline(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory); cli.write_json(path/'prepared.json',self.prepared)
-            command = ['run','--mode','mock','--output',str(path)]
+            command = ['run', '--responses-workers', '1','--mode','mock','--output',str(path)]
             with patch('urllib.request.build_opener', side_effect=AssertionError('no network')), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(cli.main(command+['--decisions-only']),0)
                 before = (path/'mock/results.json').read_bytes()

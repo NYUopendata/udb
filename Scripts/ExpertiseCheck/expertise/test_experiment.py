@@ -175,7 +175,7 @@ class CorpusTests(unittest.TestCase):
             source.write_text(json.dumps(src));frozen.write_text(json.dumps(prepared))
             before=frozen.read_bytes()
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(cli.main(['summarize','--snapshot',str(source),'--prepared',str(frozen),'--output',str(out)]),0)
+                self.assertEqual(cli.main(['backtest-summarize','--snapshot',str(source),'--prepared',str(frozen),'--output',str(out)]),0)
                 self.assertEqual(cli.main(['run','--mode','mock','--output',str(out)]),0)
             revised=json.loads((out/'prepared.json').read_text())
             self.assertEqual(prepared['samples'],revised['samples'])
@@ -226,7 +226,7 @@ class EndToEndTests(unittest.TestCase):
             path=Path(directory);source=path/'source.json';output=path/'out'
             source.write_text(json.dumps(source_fixture(),ensure_ascii=False))
             with contextlib.redirect_stdout(io.StringIO()), patch("urllib.request.build_opener", side_effect=AssertionError("mock cannot use network")):
-                self.assertEqual(cli.main(["prepare","--snapshot",str(source),"--count","8","--output",str(output)]),0)
+                self.assertEqual(cli.main(["backtest-prepare","--snapshot",str(source),"--count","8","--output",str(output)]),0)
                 command=["run","--mode","mock","--output",str(output)]
                 self.assertEqual(cli.main(command),0)
                 before=(output/'mock/results.json').read_bytes()
