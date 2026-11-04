@@ -28,6 +28,8 @@ public sealed class SqlReviewRunLeaseProvider(string connectionString, ReviewLea
             await using(var command=new SqlCommand("""
                 IF NOT EXISTS(SELECT 1 FROM dbo.QC_EXPERTISE_AI_RUN WHERE RUN_ID=@id AND SCHEMA_VERSION=1)
                     THROW 51093, 'ExpertiseReview.RunUnavailable', 1;
+                IF EXISTS(SELECT 1 FROM dbo.QC_EXPERTISE_AI_RUN WHERE RUN_ID=@id AND JSON_VALUE(SCOPE_JSON,'$.origin')='LegacyPython')
+                    THROW 51094, 'ExpertiseReview.LegacyRunNotExecutable', 1;
                 DECLARE @result int;
                 EXEC @result=sys.sp_getapplock @Resource=@resource,@LockMode='Exclusive',@LockOwner='Session',@LockTimeout=0;
                 SELECT @result,@@SPID;
@@ -44,6 +46,10 @@ public sealed class SqlReviewRunLeaseProvider(string connectionString, ReviewLea
             lease=new SqlReviewRunLease(connection,runId,session,policy,clock??TimeProvider.System);
             await lease.CheckAsync(timeout.Token);
             return lease;
+        }
+        catch(SqlException ex) when(ex.Number==51094)
+        {
+            await connection.DisposeAsync();throw new ArgumentException("ExpertiseReview.LegacyRunNotExecutable");
         }
         catch(SqlException ex) when(ex.Number==51093)
         {
@@ -114,7 +120,7 @@ internal sealed class SqlReviewRunLease : IReviewRunLease
                 throw new ReviewRunLeaseLostException(ReviewLeaseLossReason.ConnectionChanged);
             await using(var command=new SqlCommand("""
                 SELECT @@SPID,APPLOCK_MODE(N'public',@resource,N'Session'),
-                    CASE WHEN EXISTS(SELECT 1 FROM dbo.QC_EXPERTISE_AI_RUN WHERE RUN_ID=@id AND SCHEMA_VERSION=1) THEN 1 ELSE 0 END;
+                    CASE WHEN EXISTS(SELECT 1 FROM dbo.QC_EXPERTISE_AI_RUN WHERE RUN_ID=@id AND SCHEMA_VERSION=1 AND ISNULL(JSON_VALUE(SCOPE_JSON,'$.origin'),'')<>'LegacyPython') THEN 1 ELSE 0 END;
                 """,connection){CommandTimeout=(int)Math.Ceiling(policy.ProbeTimeout.TotalSeconds)})
             {
                 command.Parameters.Add("@resource",SqlDbType.NVarChar,255).Value=SqlReviewRunLeaseProvider.Resource(RunId);

@@ -50,3 +50,9 @@ W11h report 合併 manifest 原檔證據、W11g 全部 SQL observation 與唯一
 先核完整候選集合，再判來源及身分。來源不完整或證據失敗的案件，仍使用可辨識的原 qc_key 保留唯一候選 RPT_SEQ；多案指同一目標全部列 DuplicateTarget，不因一案缺原文或缺檔而放行另一案。沒有可辨識來源時可產全案例外，不為此要求資料庫連線。
 
 公開 report 只含 case_id、QC.RPT_SEQ、狀態、計數與 hash，不包含教師鍵、原文、備註或 request／response。MissingFiles／HashMismatchFiles 是檔案數；IncompleteCostCases 是 Eligible 中成本不完整案件數，不代表例外案件已知費用。保留 LegacyPython／Incomplete，不補造 attempt 或金額。ReportHash 綁定 manifest、成果證據、全部 SQL observation、來源連案與各案判定；未改判定但候選內容改變也須失效。commit 必須在寫入交易前重讀檔案，交易內重讀 SQL 後重建相同 report 核對，不把先前報告當鎖。
+
+W11i 承接快照使用 Origin=LegacyPython、schemaVersion=1，保存在既有 RUN／RESULT JSON 欄位；不偽裝為可執行的 PreparedReview。RunKey 由來源種類、版本與 manifest hash 決定；RUN 的 InputHash 綁定整份承接快照及投影，Python 原 source_hash／run.signature 保留於原生 prepared／run。Scope 保留 manifest 與 report；Settings 保留原方法／模型，無備註設定維持 NULL。RulesHash 仍按 Python 原規則計算。
+
+RESULT 的 LocalJson 分開保存舊來源與匯入時 TargetAtImport、Stale 及 report hash；ModelJson 保留驗證過的分類、逐項備註、原生結果、usage 與彙整。PREVIOUS_TEXT／CURRENT_TEXT 使用舊原文，不以現況覆蓋。Stale 強制 NEEDS_REVIEW；備註 76／200 字依歷史契約保留，費用 LegacyPython／Incomplete，不建立 ATTEMPT。只有 Eligible 寫入快照，例外保留於 report；零 Eligible 不產生空 RUN。快照讀回核對整份 hash、JSON 結構、原生身份、來源連案及所有投影欄位。
+
+一般 RUN 讀取與 lease 取得遇到 LegacyPython 均回 LegacyRunNotExecutable；已有 lease 的 origin 若改變即失去資格，不能繞過正常入口派工。專用歷史讀取器可讀回既有 SQL 欄位並核快照，一般 RUN 不誤認為歷史資料。本邊界的 SQL 快照由測試 fixture 寫入，尚未實作產品 commit、重送／修復／提交不明或 CLI status／export 的歷史分支，不構成 B04 提交完成。

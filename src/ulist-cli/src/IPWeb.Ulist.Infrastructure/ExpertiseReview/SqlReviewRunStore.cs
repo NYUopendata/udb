@@ -119,7 +119,7 @@ public sealed class SqlReviewRunStore(string connectionString) : IReviewRunStore
     private static async Task<StoredReviewRun?> ReadAsync(SqlConnection connection, SqlTransaction transaction, string key, CancellationToken ct)
     {
         await using var query = new SqlCommand("""
-            SELECT RUN_ID,STATUS,SCHEMA_VERSION,SCOPE_JSON,INPUT_HASH,RULES_HASH,RULES_SNAPSHOT,SETTINGS_JSON
+            SELECT RUN_ID,STATUS,SCHEMA_VERSION,SCOPE_JSON,INPUT_HASH,RULES_HASH,RULES_SNAPSHOT,SETTINGS_JSON,JSON_VALUE(SCOPE_JSON,'$.origin')
             FROM dbo.QC_EXPERTISE_AI_RUN WHERE RUN_KEY=@key;
             SELECT r.RESULT_ID,r.QC_RPT_SEQ,r.INPUT_HASH,r.PREVIOUS_TEXT,r.CURRENT_TEXT,r.LOCAL_CHECK_JSON,
                    r.DECISION_STATUS,r.REMARK_STATUS,r.ROW_VERSION
@@ -132,6 +132,8 @@ public sealed class SqlReviewRunStore(string connectionString) : IReviewRunStore
         var id=reader.GetGuid(0); var status=reader.GetString(1); var version=reader.GetInt32(2);
         var scope=reader.GetString(3); var inputHash=reader.GetString(4); var rulesHash=reader.GetString(5);
         var rules=reader.GetString(6); var settings=reader.GetString(7);
+        if(!reader.IsDBNull(8)&&reader.GetString(8)==LegacyPythonImportSnapshots.Origin)
+            throw new ArgumentException("ExpertiseReview.LegacyRunNotExecutable");
         try
         {
             if (version != 1) throw Corrupt();

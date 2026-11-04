@@ -11,6 +11,9 @@ public sealed class LegacyPythonImportReportDatabaseTests : IAsyncLifetime
     private readonly LegacyPythonReportFixture fixture=new();
     private string connection="";
     private ReviewArtifactRef manifest=null!;
+    internal string Connection=>connection;
+    internal LegacyPythonReportFixture Fixture=>fixture;
+    internal ReviewArtifactRef Manifest=>manifest;
     private async Task Execute(string sql)
     {await using var c=new SqlConnection(connection);await c.OpenAsync();await using var q=new SqlCommand(sql,c);await q.ExecuteNonQueryAsync();}
     public async Task InitializeAsync()
@@ -43,7 +46,11 @@ public sealed class LegacyPythonImportReportDatabaseTests : IAsyncLifetime
         q.Parameters.Add("@c2",SqlDbType.NVarChar,-1).Value=samples[1]!["current_text"]!.GetValue<string>();
         await q.ExecuteNonQueryAsync();
     }
-    public Task DisposeAsync(){fixture.Dispose();return Task.CompletedTask;}
+    public async Task DisposeAsync()
+    {
+        try {await Execute("DELETE dbo.QC_TEACHER_EXPERTISE WHERE RPT_SEQ BETWEEN 100 AND 102; DELETE dbo.ULIST_IMPORT_ROW_MAP WHERE BATCH_ID IN('batch1','batch2'); DELETE dbo.ULIST_IMPORT_BATCH WHERE BATCH_ID IN('batch1','batch2')");}
+        finally {fixture.Dispose();}
+    }
     private Task<LegacyPythonImportReport> Report()=>new SqlLegacyPythonImportReporter(fixture.Root,connection).ReportAsync(manifest.Path,manifest.Sha256);
     [Fact]
     public async Task NativePackageThroughSqlProducesStablePrivateReport()

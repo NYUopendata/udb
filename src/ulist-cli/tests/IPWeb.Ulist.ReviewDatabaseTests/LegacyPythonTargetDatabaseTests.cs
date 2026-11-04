@@ -77,8 +77,8 @@ public sealed class LegacyPythonTargetDatabaseTests : IAsyncLifetime
         {
             "teacher-key-case"=>"UPDATE dbo.SYS_B_TEACHER_WRONG SET TEACHER_WRONG_KEY='SHARED'",
             "school-key-case"=>"UPDATE dbo.SYS_B_UNIVERSITY SET UNIVERSITY_KEY='UT' WHERE UNIVERSITY_KEY='ut'",
-            "map-key-case"=>"UPDATE dbo.ULIST_IMPORT_ROW_MAP SET TARGET_KEY='SHARED' WHERE TARGET_TABLE='SYS_B_TEACHER_WRONG'",
-            "map-table-case"=>"UPDATE dbo.ULIST_IMPORT_ROW_MAP SET TARGET_TABLE='sys_b_teacher_wrong' WHERE TARGET_TABLE='SYS_B_TEACHER_WRONG'",
+            "map-key-case"=>"UPDATE dbo.ULIST_IMPORT_ROW_MAP SET TARGET_KEY='SHARED' WHERE TARGET_TABLE='SYS_B_TEACHER_WRONG' AND BATCH_ID='case-batch'",
+            "map-table-case"=>"UPDATE dbo.ULIST_IMPORT_ROW_MAP SET TARGET_TABLE='sys_b_teacher_wrong' WHERE TARGET_TABLE='SYS_B_TEACHER_WRONG' AND BATCH_ID='case-batch'",
             _=>"UPDATE dbo.SYS_B_PERIOD SET PERIOD_KEY='P115'"
         });
         var row=Assert.Single((await Read("qc102")).Rows);

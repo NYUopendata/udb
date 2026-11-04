@@ -77,3 +77,5 @@
 - [W11g：Python承接SQL目標快照與身分核對](worklogs/W11g.md)
 
 - [W11h：Python成果與SQL唯一連案report合併](worklogs/W11h.md)
+
+- [W11i：Python歷史快照讀回與禁止派工](worklogs/W11i.md)
