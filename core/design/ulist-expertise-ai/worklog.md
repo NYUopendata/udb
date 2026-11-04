@@ -61,3 +61,5 @@
 - [W08b：Review Excel匯出與證據排他發布](worklogs/W08b.md)
 
 - [W08c：非空CLI跨程序中斷與恢復驗收](worklogs/W08c.md)
+
+- [W11a：Python成果唯一連案與report指紋](worklogs/W11a.md)

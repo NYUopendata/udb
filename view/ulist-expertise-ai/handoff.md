@@ -5,13 +5,13 @@
 
 ## Current State
 
-W08c新增11項獨立CLI程序驗收：合成TLS、非空完成續跑、Ctrl+C／強制終止、Unknown明示重試、落檔後恢復及HTTP退出碼。1179一般、254 SQL、15 DDL通過，建置零警告錯誤；憑證驗證負向控制有效。整體遷移未完成。
+W11a完成B04唯一QC連案、過期保留、來源歧義／重複目標例外、總數守恆及report指紋。31新案例通過；1210一般測試、建置零警告錯誤。取第一筆QC負向控制有效。SQL最近為W08c 254項、15 DDL，本輪未重跑。整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 接W11 B04 manifest核對與import-python report/commit，完成正式費率來源、全量報表回放；保留人工欄備份、零HTTP及舊成果不裁切要求。
-- 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
+- 實作W11 manifest逐檔hash核對、凍結Python成果解析、SQL report/commit與CLI。commit必須重查report指紋；零HTTP、舊備註不裁切、缺usage不補造attempt，使用正式manifest前先合成包驗收。
+- 完成網站E03/E05與E08、全量回放及Windows驗收，再依D18處理切換與退役；每明確邊界更新worklog/handoff並原子提交。
 
 ## Guardrails / Decisions to Preserve
 
@@ -21,7 +21,6 @@ W08c新增11項獨立CLI程序驗收：合成TLS、非空完成續跑、Ctrl+C�
 - ReviewHttpOutcome.Received僅表示完整HTTP回應；NotSent僅用於送出前已取消，開始Send後故障保守Unknown，不自動重試。response.Http可空以讀舊收據，metadata不得當模型成功證明。
 - 原產品COMMIT包裝已通過真實TCP驗證；四份mutation檔完全還原，不可把臨時一般例外版本提交。
 - 舊lease失效永久；提交不明先以新連線核對自然鍵，不盲目再發HTTP或新增attempt。
-- 這些測試用合成已解析projection與新lease；跨程序CLI/raw response重建仍須W07/W08驗收。
 - 測試代理Encrypt=Optional僅限marker核對的loopback測試庫；正式加密及憑證設定不由測試決定。
 - 保留41項既有修改，不推送；B04不可用backtest替代正式manifest。
 - 判讀Status為null僅表示須繼續語意解析；未知費用保留NULL。已知費用合計須搭配未知筆數，不當成完整帳單。報價由request收據凍結，無報價不猜價格。
@@ -36,6 +35,7 @@ W08c新增11項獨立CLI程序驗收：合成TLS、非空完成續跑、Ctrl+C�
 - 新快照可選UnitName/UniversityCode來自QC.UNIT_NAME與SYS_B_UNIVERSITY.UNIVERSITY_ID，未凍結舊值不猜補，NULL省略維持舊hash；API輸入不含新欄。export僅review格式，既有檔案需overwrite並備份。
 - Unix File.Move(false)已重現兩個成功發布者；收據與新報表改同目錄hard link排他發布，禁止不安全fallback。超Excel容量或不合法XML文字不裁切，停止發布並保留原檔。
 - W08c僅新增測試；TLS代理僅本機且無上游，憑證信任限子程序環境。正式transport未改；所有輸出為審查記錄，禁止表情符號。
+- B04以原qc_key尋找整個候選集合，唯一才核身份；不以教師或原文縮小歧義。已知舊來源對現況NULL列UnverifiableSource，兩個case指同一QC全部列DuplicateTarget。Stale可歷史承接，禁止當現行建議。
 
 ## Unresolved Blockers
 
@@ -47,16 +47,16 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w08c-cli-process.json`
+- `core/design/ulist-expertise-ai/evidence/w11a-python-mapping.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/cli.md`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliProcessRecoveryTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewHttpsProxy.cs`
+- `core/design/ulist-expertise-ai/contracts/python-import.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/LegacyPythonMapping.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonMappingTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
+- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --filter FullyQualifiedName~LegacyPythonMappingTests`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w08c-final-sql.json --store-tests --case-tests`

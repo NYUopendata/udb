@@ -1,0 +1,358 @@
+{
+  "boundary": "W11a",
+  "base_commit": "6a313bc010a944b4209343a88f9bd61594e562af",
+  "scope": "B04案件唯一連結、過期標記、例外守恆與report指紋",
+  "red": {
+    "path": "/tmp/ulist-ai-w11a-red.trx",
+    "sha256": "ace2a46f7940f4ba2332ddd9cd7df51911bd02b65bc960b7707ab6cffe409d99",
+    "counters": {
+      "total": "31",
+      "executed": "31",
+      "passed": "0",
+      "failed": "31",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"checked\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.TwoLegacyCasesCannotSilentlyOverwriteOneTarget",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.KnownLegacySourceCannotBeGuessedWhenCurrentLinkIsNull(field: \"batch\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"period\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.MissingLegacyMetadataStaysNullAndFullTextIsHashedWithoutTrimming",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"current\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"teacher\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"year\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"previous\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"qc-key\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"source-table\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.MixedReportConservesTotalAndDoesNotExposeOriginalText",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"duplicate-target\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.AmbiguousQcCannotBeNarrowedByTeacherOrOriginalText",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.KnownLegacySourceCannotBeGuessedWhenCurrentLinkIsNull(field: \"row\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"active\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"row\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ReportHashBindsManifestRulesSourceAndCurrentTargetButNotEnumerationOrder",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.UniqueQcMapsWithoutUsingTeacherAsCaseIdentity",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"duplicate-case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"university\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"provider\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"batch\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.AmbiguousCandidateChangeInvalidatesReportHash",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"hash\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.KnownLegacySourceCannotBeGuessedWhenCurrentLinkIsNull(field: \"provider\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.SameTeacherNeverSubstitutesForMissingQc",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.DuplicateClaimRemainsAnExceptionEvenIfOneClaimHasWrongIdentity",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.OperationSnapshotWithoutBatchCanUseItsUniqueQcAndPeriod",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"table\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"case-id\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "negative_control": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11a-ambiguous-red.trx",
+      "sha256": "df33d6f6a908350f8d85c5563bf7c613df49c179a6bceae6bb879eda49310cd4",
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "0",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.AmbiguousQcCannotBeNarrowedByTeacherOrOriginalText",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "mutation": "移除QC多筆拒絕，改取第一筆；預期AmbiguousQc卻得到Ready，測試確實失敗；實作已還原。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11a-unit.trx",
+    "sha256": "45d60588597e0df59058fd6c1397cfe75c6d5e6ba35b966942729c902712380a",
+    "counters": {
+      "total": "1210",
+      "executed": "1210",
+      "passed": "1210",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"teacher\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.KnownLegacySourceCannotBeGuessedWhenCurrentLinkIsNull(field: \"row\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"previous\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.AmbiguousCandidateChangeInvalidatesReportHash",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.SameTeacherNeverSubstitutesForMissingQc",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.DuplicateClaimRemainsAnExceptionEvenIfOneClaimHasWrongIdentity",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.MixedReportConservesTotalAndDoesNotExposeOriginalText",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.AmbiguousQcCannotBeNarrowedByTeacherOrOriginalText",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.MissingLegacyMetadataStaysNullAndFullTextIsHashedWithoutTrimming",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"batch\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"current\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.OperationSnapshotWithoutBatchCanUseItsUniqueQcAndPeriod",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"source-table\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"year\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ReportHashBindsManifestRulesSourceAndCurrentTargetButNotEnumerationOrder",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.TwoLegacyCasesCannotSilentlyOverwriteOneTarget",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.KnownLegacySourceCannotBeGuessedWhenCurrentLinkIsNull(field: \"batch\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"row\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"university\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"duplicate-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"table\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"duplicate-target\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"checked\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"hash\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.KnownLegacySourceCannotBeGuessedWhenCurrentLinkIsNull(field: \"provider\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"case-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.IdentityMismatchIsAnException(field: \"provider\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.InvalidInputCannotProduceAnApprovalHash(variant: \"qc-key\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.UniqueQcMapsWithoutUsingTeacherAsCaseIdentity",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonMappingTests.ChangedTextOrManualStateIsRetainedAsStale(field: \"active\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11a-final-build.log",
+    "sha256": "68c721018ca3165dc1c0f8f142bbee5062c2a655363b8cca8c0582704437d765",
+    "result": "passed; zero warnings/errors"
+  },
+  "baseline_inspection": {
+    "commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "path": "Scripts/ExpertiseCheck/expertise/database.py",
+    "sha256": "31f3a9aa553c0d71f18566b73fc65501cd74b1966c6b5c9046aa0ea1d8eb2410",
+    "findings": "extract_operation與extract_batches保存qc_key，不保存RPT_SEQ；batch與operation的可用來源欄不同。"
+  },
+  "sql": "本輪未修改SQL或執行器，未重跑SQL；最近證據為W08c 254 SQL及15 DDL，不能視為B04 SQL驗收。",
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "16e30e76890fc36c7c1ed3e59e8576e3afa3d8c2ee2b48387618f7df119a3edb",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/LegacyPythonMapping.cs": "6417419e8e17f390006b5970c58cb036823c06e26663bd08b8b77dcecf9ac9f2",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonMappingTests.cs": "eb51d9b0027bad15d5b0f990f81586174b78bb5bd78f4d61a89b74c67e54a1c8"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11a只完成純連案及report指紋；尚未讀取manifest檔案、解析舊成果或連接SQL report/commit與CLI。",
+    "Eligible含Ready/Stale，不代表已匯入成功；commit仍須重讀檔案與QC並核對report指紋。",
+    "正式manifest、Windows環境、費率來源及全量／正式切換／退役仍待完成。"
+  ]
+}
