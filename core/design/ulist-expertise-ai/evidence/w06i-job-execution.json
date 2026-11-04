@@ -1,0 +1,215 @@
+{
+  "boundary": "W06i",
+  "base_commit": "254e45d8225362759d1d4ab9f450ef9ca5166aee",
+  "scope": "分類／逐選項job的既有嘗試對帳、有限重試與未知確認",
+  "red_sql": {
+    "path": "/tmp/ulist-ai-w06i-red-sql-tests/run-store.trx",
+    "sha256": "cf3b70291ca95f9574a5853fbd76e8edbdc05a1912c682c2d5ccafd74e878d1c",
+    "counters": {
+      "total": "214",
+      "executed": "214",
+      "passed": "204",
+      "failed": "10",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"401\", stop: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.RetryWaitsUntilProviderDeadlineAndSuccessfulResumeAddsNoHttp",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"invalid\", stop: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"refusal\", stop: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.CancellationDuringDelayRegistersNoNextAttemptAndNewOwnerUsesOriginalDeadline",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.RetryLimitComesFromFrozenRunAndCannotResetOnResume",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"quota\", stop: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.ExplicitUnknownRetryAuthorizesOnlyTheNamedAttempt",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.SavedSuccessIsReconciledBeforeAnyNewDispatch",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"403\", stop: True)",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w06i-unit.trx",
+    "sha256": "8c87186c5b970ca4fd37b20d4722667d4a29f2d6dcdaba5da2611b14d5a7c17c",
+    "counters": {
+      "total": "1139",
+      "executed": "1139",
+      "passed": "1139",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": []
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w06i-final-sql-tests/run-store.trx",
+    "sha256": "80631dc56386c0beb7a8daaba9c5ad81cac10546d96e3e1e8c3608020fe769cc",
+    "counters": {
+      "total": "217",
+      "executed": "217",
+      "passed": "217",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"401\", stop: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"invalid\", stop: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"refusal\", stop: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.ExplicitUnknownRetryAuthorizesOnlyTheNamedAttempt",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.RetryLimitComesFromFrozenRunAndCannotResetOnResume",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"quota\", stop: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.SelectedRemarkJobCompletesAndResumesWithoutAnotherHttp",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.IncompleteUnknownConfirmationCreatesNoNextAttempt(acknowledge: True, reason: \" \")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.FatalRefusalAndInvalidAnswerNeverRetry(variant: \"403\", stop: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.CancellationDuringDelayRegistersNoNextAttemptAndNewOwnerUsesOriginalDeadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.RetryWaitsUntilProviderDeadlineAndSuccessfulResumeAddsNoHttp",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.SavedSuccessIsReconciledBeforeAnyNewDispatch",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewJobRunnerDatabaseTests.IncompleteUnknownConfirmationCreatesNoNextAttempt(acknowledge: False, reason: \"已核對仍未知\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06i-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w06i-build.log",
+    "sha256": "7eaf1ee09e411c78bc520789e506f8efbf66a2e8b68d84beb17328042a7f1531",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/job-execution.md": "97a1c11fb085c9d40b4642c13269950c11e2fbe156d804176613cd618c84b516",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewJobRunner.cs": "889a0643524fe6afe8ad8094738885034488672c17d780747083750b0d2a64df",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewJobRunnerDatabaseTests.cs": "1231a31c9bec7ed82b17bd8cba70aa5eeb4067c14cc907d7d0f32440f8fac608"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash不列已驗證"
+  },
+  "limitations": [
+    "本次為單一job有限重試，RUN層狀態／排程、Responses並行及fatal停止其他job與在飛行者收尾尚未完成。",
+    "StopDispatch為回傳訊號，不代表全RUN已停止；跨程序CLI中斷演練及AC06／AC15全流程仍待驗。",
+    "正式費率來源、Windows網站、B04正式manifest、正式切換與退役仍未完成；未呼叫付費API、正式寫入或推送。"
+  ]
+}

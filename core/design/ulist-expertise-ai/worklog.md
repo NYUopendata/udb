@@ -47,3 +47,5 @@
 - [W06g：單次派工與中斷證據保存](worklogs/W06g.md)
 
 - [W06h：新持鎖者收據對帳與結果恢復](worklogs/W06h.md)
+
+- [W06i：單一job有限重試與未知確認](worklogs/W06i.md)

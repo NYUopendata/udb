@@ -1,0 +1,138 @@
+using System.Text.Json;
+using IPWeb.Ulist.Application.ExpertiseReview;
+using IPWeb.Ulist.Infrastructure.ExpertiseReview;
+namespace IPWeb.Ulist.ReviewDatabaseTests;
+
+public sealed class ReviewJobRunnerDatabaseTests : IDisposable
+{
+    private readonly string root=Path.Combine(Path.GetTempPath(),"ulist-job-"+Guid.NewGuid().ToString("N"));
+    public ReviewJobRunnerDatabaseTests()=>Directory.CreateDirectory(root);
+    public void Dispose()=>Directory.Delete(root,true);
+    private ReviewArtifactStore Artifacts=>new(root);
+    private sealed class Transport(Func<int,ReviewHttpExchange> send) : IReviewTransport
+    {
+        public List<DateTimeOffset> Sent {get;}=[];
+        public Task<ReviewHttpExchange> SendAsync(ReviewStage stage,ReadOnlyMemory<byte> body,int timeoutSeconds,CancellationToken ct=default)
+        {ct.ThrowIfCancellationRequested();Sent.Add(DateTimeOffset.UtcNow);return Task.FromResult(send(Sent.Count));}
+    }
+    private sealed record Fixture(string Cs,StoredReviewRun Run,IReviewRunLease Lease,ReviewJob Job,byte[] Body,byte[] Success);
+    private async Task<Fixture> Setup(int max=3)
+    {
+        var cs=await ReviewRunDatabaseTests.ConnectionAsync();var initial=ReviewRunDatabaseTests.Snapshot(1);
+        var settings=ReviewPreparation.ParseSettings(initial.SettingsJson);
+        var snapshot=ReviewPreparation.Prepare(new(115,"first","all",["batch-1"],1),initial.Cases.Select(x=>x.Source with{CurrentText="短文"}),
+            settings with{Execution=settings.Execution with{MaxAttempts=max}},JsonSerializer.Deserialize<ReviewRules>(initial.RulesJson,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase})!);
+        var run=await new SqlReviewRunStore(cs).SaveAsync(snapshot,"test");var lease=await new SqlReviewRunLeaseProvider(cs).AcquireAsync(run.RunId);
+        var item=snapshot.Cases[0];var body=ReviewRequestBuilder.Decision(snapshot,item.CaseId);
+        var success=JsonSerializer.SerializeToUtf8Bytes(new{answers=new[]{new{name=item.CaseId,type="choice",choice="A",confidence=.9,probabilities=new[]{new{value="A",probability=.9},new{value="REVIEW",probability=.1}}}}});
+        return new(cs,run,lease,new(run.Results[0].ResultId,ReviewStage.Decision,""),body,success);
+    }
+    private ReviewJobRunner Runner(Fixture f,IReviewRunLease lease,IReviewTransport transport)
+    {
+        var attempts=new SqlReviewAttemptStore(lease,Artifacts);var results=new SqlReviewResultStore(lease,Artifacts);var evaluator=new ReviewAttemptEvaluator(Artifacts);
+        return new(lease,Artifacts,attempts,results,new(lease,Artifacts,attempts,results,evaluator,transport),new(lease,Artifacts,attempts,results,evaluator));
+    }
+    private static ReviewHttpExchange Received(byte[] body,int status=200,string? retry=null)=>new(body,new(ReviewHttpOutcome.Received,12,status,RetryAfter:retry,CompletedAt:DateTimeOffset.UtcNow));
+    [Fact]
+    public async Task RetryWaitsUntilProviderDeadlineAndSuccessfulResumeAddsNoHttp()
+    {
+        var f=await Setup();await using var lease=f.Lease;DateTimeOffset deadline=default;
+        var transport=new Transport(n=>{var reply=Received(n==1?[123,125]:f.Success,n==1?429:200,n==1?"1":null);if(n==1)deadline=reply.Metadata.CompletedAt!.Value.AddSeconds(1);return reply;});
+        var runner=Runner(f,lease,transport);var result=await runner.RunAsync(f.Run,f.Job,f.Body,"test");
+        Assert.Equal(ReviewAttemptStatus.Succeeded,result.Attempt!.Completion.Status);Assert.Equal(2,transport.Sent.Count);Assert.True(transport.Sent[1]>=deadline);
+        Assert.Equal(2,result.Attempt.Start.Key.Number);Assert.False(result.StopDispatch);Assert.False(result.EvidenceRequired);
+        var again=await runner.RunAsync(f.Run,f.Job,f.Body,"test");Assert.Equal(result.Result.RowVersion,again.Result.RowVersion);Assert.Equal(2,transport.Sent.Count);
+    }
+    [Fact]
+    public async Task RetryLimitComesFromFrozenRunAndCannotResetOnResume()
+    {
+        var f=await Setup(2);await using var lease=f.Lease;var transport=new Transport(_=>Received([123,125],503,"0"));
+        var runner=Runner(f,lease,transport);var result=await runner.RunAsync(f.Run,f.Job,f.Body,"test");
+        Assert.Equal(ReviewAttemptStatus.RetryableFailure,result.Attempt!.Completion.Status);Assert.Equal(2,result.Attempt.Start.Key.Number);
+        Assert.Equal(2,transport.Sent.Count);await runner.RunAsync(f.Run,f.Job,f.Body,"test");Assert.Equal(2,transport.Sent.Count);
+        Assert.Null(await new SqlReviewAttemptStore(lease,Artifacts).GetAsync(new(f.Job,3)));
+    }
+    [Theory]
+    [InlineData("401",true)]
+    [InlineData("403",true)]
+    [InlineData("quota",true)]
+    [InlineData("refusal",false)]
+    [InlineData("invalid",false)]
+    public async Task FatalRefusalAndInvalidAnswerNeverRetry(string variant,bool stop)
+    {
+        var f=await Setup();await using var lease=f.Lease;
+        var body=variant=="quota"?JsonSerializer.SerializeToUtf8Bytes(new{error=new{code="insufficient_quota"}})
+            :variant=="refusal"?JsonSerializer.SerializeToUtf8Bytes(new{answers=new[]{new{name=f.Run.Snapshot.Cases[0].CaseId,type="refusal"}}}):new byte[]{123,125};
+        var transport=new Transport(_=>Received(body,variant switch{"401"=>401,"403"=>403,"quota"=>429,_=>200},"0"));
+        var runner=Runner(f,lease,transport);var result=await runner.RunAsync(f.Run,f.Job,f.Body,"test");
+        Assert.Equal(stop,result.StopDispatch);Assert.Single(transport.Sent);
+        await runner.RunAsync(f.Run,f.Job,f.Body,"test");Assert.Single(transport.Sent);
+    }
+    [Fact]
+    public async Task ExplicitUnknownRetryAuthorizesOnlyTheNamedAttempt()
+    {
+        var f=await Setup();await using var lease=f.Lease;
+        var transport=new Transport(_=>new([],new(ReviewHttpOutcome.Unknown,12,ErrorCode:"Timeout",CompletedAt:DateTimeOffset.UtcNow)));
+        var runner=Runner(f,lease,transport);var first=await runner.RunAsync(f.Run,f.Job,f.Body,"test");
+        Assert.True(first.EvidenceRequired);Assert.Single(transport.Sent);
+        await runner.RunAsync(f.Run,f.Job,f.Body,"test");Assert.Single(transport.Sent);
+        var confirmation=new ReviewUnknownRetry(new(f.Job,1),"已核對仍未知",true);
+        var retried=await runner.RunAsync(f.Run,f.Job,f.Body,"test",unknownRetry:confirmation);
+        Assert.True(retried.EvidenceRequired);Assert.Equal(2,transport.Sent.Count);Assert.Equal(2,retried.Attempt!.Start.Key.Number);
+        var receipt=await Artifacts.ReadJsonAsync<ReviewRequestReceipt>(retried.Attempt.Start.RequestArtifact!);
+        Assert.Equal(confirmation.Reason,receipt.UnknownRetryReason);Assert.True(receipt.AcknowledgePossibleDuplicateCost);
+        await runner.RunAsync(f.Run,f.Job,f.Body,"test",unknownRetry:confirmation);Assert.Equal(2,transport.Sent.Count);
+    }
+    [Fact]
+    public async Task CancellationDuringDelayRegistersNoNextAttemptAndNewOwnerUsesOriginalDeadline()
+    {
+        var f=await Setup();await using var original=f.Lease;using var cancellation=new CancellationTokenSource();DateTimeOffset deadline=default;
+        var transport=new Transport(_=>{var reply=Received([123,125],429,"1");deadline=reply.Metadata.CompletedAt!.Value.AddSeconds(1);cancellation.CancelAfter(200);return reply;});
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>Runner(f,f.Lease,transport).RunAsync(f.Run,f.Job,f.Body,"test",ct:cancellation.Token));
+        Assert.Single(transport.Sent);Assert.Null(await new SqlReviewAttemptStore(f.Lease,Artifacts).GetAsync(new(f.Job,2)));
+        await f.Lease.DisposeAsync();await using var next=await new SqlReviewRunLeaseProvider(f.Cs).AcquireAsync(f.Run.RunId);
+        var successful=new Transport(_=>Received(f.Success));
+        var resumed=await Runner(f,next,successful).RunAsync(f.Run,f.Job,f.Body,"test");
+        Assert.Equal(ReviewAttemptStatus.Succeeded,resumed.Attempt!.Completion.Status);Assert.True(Assert.Single(successful.Sent)>=deadline);
+    }
+    [Fact]
+    public async Task SavedSuccessIsReconciledBeforeAnyNewDispatch()
+    {
+        var f=await Setup();var key=new ReviewAttemptKey(f.Job,1);var item=f.Run.Snapshot.Cases[0];
+        var reference=await Artifacts.WriteJsonAsync("saved-request",new ReviewRequestReceipt(1,f.Run.RunId,f.Lease.OwnerId,key,item.InputHash,"test",f.Body));
+        var started=await new SqlReviewAttemptStore(f.Lease,Artifacts).StartAsync(reference,f.Run.Results[0].RowVersion);
+        var reply=Received(f.Success);
+        await Artifacts.WriteJsonAsync($"{f.Run.RunId:N}/{reference.Sha256}/response.json",new ReviewResponseReceipt(1,f.Run.RunId,key,started.Attempt!.RequestHash,reply.Body,reply.Metadata));
+        await f.Lease.DisposeAsync();await using var next=await new SqlReviewRunLeaseProvider(f.Cs).AcquireAsync(f.Run.RunId);
+        var transport=new Transport(_=>throw new InvalidOperationException("must not dispatch"));
+        var result=await Runner(f,next,transport).RunAsync(f.Run,f.Job,f.Body,"test");
+        Assert.Equal(ReviewAttemptStatus.Succeeded,result.Attempt!.Completion.Status);Assert.Empty(transport.Sent);
+    }
+    [Theory]
+    [InlineData(false,"已核對仍未知")]
+    [InlineData(true," ")]
+    public async Task IncompleteUnknownConfirmationCreatesNoNextAttempt(bool acknowledge,string reason)
+    {
+        var f=await Setup();await using var lease=f.Lease;
+        var transport=new Transport(_=>new([],new(ReviewHttpOutcome.Unknown,12,ErrorCode:"Timeout",CompletedAt:DateTimeOffset.UtcNow)));
+        var runner=Runner(f,lease,transport);await runner.RunAsync(f.Run,f.Job,f.Body,"test");
+        var error=await Assert.ThrowsAsync<ReviewAttemptConflictException>(()=>runner.RunAsync(f.Run,f.Job,f.Body,"test",unknownRetry:new(new(f.Job,1),reason,acknowledge)));
+        Assert.Equal("ExpertiseReview.UnknownRetryConfirmationRequired",error.Message);Assert.Single(transport.Sent);
+        Assert.Null(await new SqlReviewAttemptStore(lease,Artifacts).GetAsync(new(f.Job,2)));
+    }
+    [Fact]
+    public async Task SelectedRemarkJobCompletesAndResumesWithoutAnotherHttp()
+    {
+        var f=await Setup();await using var lease=f.Lease;
+        var decisionTransport=new Transport(_=>Received(f.Success));
+        var decision=await Runner(f,lease,decisionTransport).RunAsync(f.Run,f.Job,f.Body,"test");
+        var job=new ReviewJob(f.Job.ResultId,ReviewStage.Remarks,"A");
+        var request=ReviewRequestBuilder.Remark(f.Run.Snapshot,f.Run.Snapshot.Cases[0].CaseId,decision.Result.Classification!,"A");
+        var text=JsonSerializer.Serialize(new{remark="短文內容明確",category_supported=true,needs_review=false,evidence=new[]{new{field="current_expertise",quote="短文"}}});
+        var response=JsonSerializer.SerializeToUtf8Bytes(new{status="completed",output=new[]{new{type="message",status="completed",content=new[]{new{type="output_text",text}}}}});
+        var transport=new Transport(_=>Received(response));var runner=Runner(f,lease,transport);
+        var result=await runner.RunAsync(f.Run,job,request,"test");
+        Assert.Equal("ok",result.Result.RemarkAggregate!.Status);Assert.Equal("短文內容明確",Assert.Single(result.Result.Projection.Remarks).Result.Note);
+        var replay=await runner.RunAsync(f.Run,job,request,"test");Assert.Single(transport.Sent);Assert.Equal(result.Result.RowVersion,replay.Result.RowVersion);
+    }
+}
