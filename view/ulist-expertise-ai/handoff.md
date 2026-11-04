@@ -5,13 +5,13 @@
 
 ## Current State
 
-W01/W02完成；W03a、W05a/b、W06a及W06b1完成獨立邊界。最新13項RUN資料庫測試、15項DDL檢查、803一般測試通過；W06整體仍未完成。
+W06b2案件來源查詢完成獨立邊界。最新51項SQL測試、15項DDL檢查、811一般測試通過；查詢與保存尚未原子整合，W06整體未完成。
 
 ## Next Recommended Actions
 
-- W06b2實作案件SQL查詢：核對QC/ROW_MAP、批次provider、正常/WRONG、period歧義、重複QC與缺批次拒絕；不猜來源。
-- 接prepare查詢與保存交易邊界，再做執行協調鎖、逐次嘗試／恢復；補COMMIT連線中斷真正fault injection。
-- W07仍需14個封包oracle與HTTP失敗契約；W09/W10網站相容仍需Windows驗證。
+- W06b3把查詢與RUN保存整合，驗兩步間原文／QC人工狀態變更不能產生不一致RUN；保持重送原快照語意。
+- 完成單RUN執行協調鎖、失鎖停派工、逐次attempt與恢復；補真正COMMIT斷線fault injection。
+- W07接14個未覆蓋封包oracle、HTTP失敗及API輸入隱私驗證；W09/W10另需Windows網站驗證。
 
 ## Guardrails / Decisions to Preserve
 
@@ -29,20 +29,21 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06b1-run-persistence.json`
+- `core/design/ulist-expertise-ai/evidence/w06b2-case-query.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/run-persistence.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunStore.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStore.cs`
+- `core/design/ulist-expertise-ai/contracts/case-query.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewCaseQuery.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewCaseQuery.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCaseDatabaseTests.cs`
 - `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunDatabaseTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/IPWeb.Ulist.ReviewDatabaseTests.csproj`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/packages.lock.json`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewQueryScopeTests.cs`
 - `docker/ulist-import-mssql/test-expertise-review-schema.py`
 
 ## Command Refs
 
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06b1-green3.json --store-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06b2-final.json --store-tests --case-tests`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`

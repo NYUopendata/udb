@@ -12,10 +12,11 @@ public sealed record ReviewSettings(int SchemaVersion, ReviewDecisionSettings De
     ReviewExecutionSettings Execution, int ProtocolVersion = 1, int LengthCheckVersion = 2);
 public sealed record ReviewRules(int SchemaVersion, string Context, IReadOnlyDictionary<string,string> Options,
     IReadOnlyDictionary<string,string> Standards);
-public sealed record ReviewScope(int Year, string Section, string Source, IReadOnlyList<string> BatchIds, int ExpectedCount);
+public sealed record ReviewScope(int Year, string Section, string Source, IReadOnlyList<string> BatchIds, int ExpectedCount,
+    string? ResolvedPeriodKey = null, int? ResolvedSemester = null);
 public sealed record ReviewCase(int QcRptSeq, string BatchId, string Provider, string DataSource, int Year, string Section,
     string PeriodKey, string UniversityKey, string TeacherKey, string? TeacherName, string? TeacherSourceId,
-    string? UniversityName, string PreviousText, string CurrentText, string Active, string CheckStatus);
+    string? UniversityName, string PreviousText, string CurrentText, string Active, string CheckStatus, string? SourceRowId = null);
 public sealed record ReviewApiInput(string PreviousExpertise, string CurrentExpertise);
 public sealed record FrozenReviewCase(string CaseId, ReviewCase Source, ReviewApiInput ApiInput, string InputHash, string ApiInputHash);
 public sealed record PreparedReview(string RunKey, string InputHash, string RulesHash, string SettingsHash,
@@ -55,18 +56,7 @@ public static class ReviewPreparation
     public static PreparedReview Prepare(ReviewScope scope, IEnumerable<ReviewCase> cases, ReviewSettings settings,
         ReviewRules rules)
     {
-        ValidateSettings(settings);
-        if (scope.Year <= 0 || scope.Section is not ("first" or "second" or "third")
-            || scope.Source is not ("HEDB" or "TVEDB" or "all") || scope.ExpectedCount < 0
-            || scope.BatchIds is null || scope.BatchIds.Count == 0
-            || scope.BatchIds.Any(b => !Token(b, 128)))
-            throw new ArgumentException("ExpertiseReview.ScopeInvalid");
-        if (rules.SchemaVersion != 1 || string.IsNullOrWhiteSpace(rules.Context)
-            || rules.Options is null || rules.Standards is null || !rules.Options.ContainsKey("A")
-            || !rules.Standards.TryGetValue("REVIEW", out var review) || string.IsNullOrWhiteSpace(review)
-            || rules.Options.Any(x => !KnownCodes.Contains(x.Key) || string.IsNullOrWhiteSpace(x.Value)
-                || !rules.Standards.TryGetValue(x.Key, out var rule) || string.IsNullOrWhiteSpace(rule)))
-            throw new ArgumentException("ExpertiseReview.RulesInvalid");
+        ValidateInputs(scope, settings, rules);
         var batches = scope.BatchIds.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
         var rows = cases.OrderBy(c => c.QcRptSeq).ToArray();
         if (rows.Length != scope.ExpectedCount || rows.Select(c => c.QcRptSeq).Distinct().Count() != rows.Length
@@ -79,6 +69,8 @@ public static class ReviewPreparation
                 || scope.Source != "all" && row.Provider != scope.Source
                 || row.DataSource is not ("SYS_B_TEACHER" or "SYS_B_TEACHER_WRONG")
                 || !Token(row.PeriodKey, 12) || !Token(row.UniversityKey, 12) || !Token(row.TeacherKey, 12)
+                || scope.ResolvedPeriodKey is not null && scope.ResolvedPeriodKey != row.PeriodKey
+                || row.SourceRowId is not null && !Token(row.SourceRowId, 64)
                 || row.PreviousText is null || row.CurrentText is null || row.Active != "Y" || row.CheckStatus != "N")
                 throw new ArgumentException("ExpertiseReview.CaseOutsideScope");
         }
@@ -98,6 +90,24 @@ public static class ReviewPreparation
         var settingsHash = Hash(settingsJson);
         var key = Hash(CanonicalJson(new { SchemaVersion = 1, Scope = JsonSerializer.Deserialize<JsonElement>(scopeJson), InputHash = inputHash, RulesHash = rulesHash, SettingsHash = settingsHash }));
         return new(key, inputHash, rulesHash, settingsHash, scopeJson, rulesJson, settingsJson, Array.AsReadOnly(frozen));
+    }
+
+    public static void ValidateInputs(ReviewScope scope, ReviewSettings settings, ReviewRules rules)
+    {
+        ValidateSettings(settings);
+        if (scope.Year <= 0 || scope.Section is not ("first" or "second" or "third")
+            || scope.Source is not ("HEDB" or "TVEDB" or "all") || scope.ExpectedCount < 0
+            || scope.BatchIds is null || scope.BatchIds.Count == 0
+            || scope.BatchIds.Any(b => !Token(b, 128))
+            || (scope.ResolvedPeriodKey is null) != (scope.ResolvedSemester is null)
+            || scope.ResolvedPeriodKey is not null && !Token(scope.ResolvedPeriodKey, 12))
+            throw new ArgumentException("ExpertiseReview.ScopeInvalid");
+        if (rules.SchemaVersion != 1 || string.IsNullOrWhiteSpace(rules.Context)
+            || rules.Options is null || rules.Standards is null || !rules.Options.ContainsKey("A")
+            || !rules.Standards.TryGetValue("REVIEW", out var review) || string.IsNullOrWhiteSpace(review)
+            || rules.Options.Any(x => !KnownCodes.Contains(x.Key) || string.IsNullOrWhiteSpace(x.Value)
+                || !rules.Standards.TryGetValue(x.Key, out var rule) || string.IsNullOrWhiteSpace(rule)))
+            throw new ArgumentException("ExpertiseReview.RulesInvalid");
     }
 
     public static string CanonicalJson<T>(T value)

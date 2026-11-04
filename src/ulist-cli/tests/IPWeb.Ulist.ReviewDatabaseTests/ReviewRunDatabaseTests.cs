@@ -9,7 +9,7 @@ namespace IPWeb.Ulist.ReviewDatabaseTests;
 
 public sealed class ReviewRunDatabaseTests
 {
-    private static async Task<string> ConnectionAsync()
+    internal static async Task<string> ConnectionAsync()
     {
         var path = Environment.GetEnvironmentVariable("ULIST_AI_CONNECTION_FILE")
             ?? throw new InvalidOperationException("IsolatedAiContainerRequired");

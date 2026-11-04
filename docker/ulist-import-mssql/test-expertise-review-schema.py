@@ -102,11 +102,11 @@ def check(c,ddl):
     checks.append('no_deferred_tables')
     return checks
 
-def run(output, store_tests=False):
+def run(output, store_tests=False, case_tests=False):
     if output.exists(): raise ValueError('OutputAlreadyExists')
     name='ulist-ai-schema-'+secrets.token_hex(4); password='UlistA9!'+secrets.token_hex(24)
     image=docker('image','inspect','mcr.microsoft.com/mssql/server:2022-latest','--format','{{.Id}}')
-    report={'boundary':'W06b1' if store_tests else 'W03a','image':image,'status':'failed','checks':[],'ddl_sha256':hashlib.sha256(DDL.read_bytes()).hexdigest()}
+    report={'boundary':'W06b2' if case_tests else 'W06b1' if store_tests else 'W03a','image':image,'status':'failed','checks':[],'ddl_sha256':hashlib.sha256(DDL.read_bytes()).hexdigest()}
     try:
         with tempfile.TemporaryDirectory(prefix='ulist-ai-schema-') as private:
             env=Path(private)/'container.env'; env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD='+password+'\nMSSQL_PID=Developer\nMSSQL_MEMORY_LIMIT_MB=1536\n'); env.chmod(0o600)
@@ -136,7 +136,14 @@ def run(output, store_tests=False):
                     execute(conn,'DROP VIEW dbo.QC_EXPERTISE_AI_RESULT')
                     report['checks'].append('conflicting_object_preserved')
                 report['checks']+=check(conn,ddl)
-                if store_tests:
+                if store_tests or case_tests:
+                    if case_tests:
+                        from generate_schema import generate
+                        metadata=json.loads((HERE/'full-schema-source.json').read_text())
+                        names=['SYS_B_TEACHER','SYS_B_TEACHER_WRONG','SYS_B_PERIOD','SYS_B_UNIVERSITY']
+                        metadata['tables']={key:value for key,value in metadata['tables'].items() if key in names}
+                        execute(conn,generate(metadata))
+                        report['case_source_schema_sha256']=hashlib.sha256(json.dumps(metadata,sort_keys=True).encode()).hexdigest()
                     execute(conn,"EXEC sys.sp_addextendedproperty @name=N'UlistAcceptancePurpose', @value=N'ai-run-write'")
                     connection_file=Path(private)/'connection.txt'
                     connection_file.write_text(f'Server=127.0.0.1,{port};Database={DB};User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True;Pooling=False')
@@ -144,7 +151,7 @@ def run(output, store_tests=False):
                     results=output.parent/(output.stem+'-tests')
                     env=dict(os.environ,ULIST_AI_CONNECTION_FILE=str(connection_file))
                     command=['dotnet','test',str(ROOT/'src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests'),'--no-restore',
-                        '--filter','FullyQualifiedName~ReviewRunDatabaseTests','--logger','trx;LogFileName=run-store.trx','--results-directory',str(results)]
+                        '--filter',('FullyQualifiedName~ReviewDatabaseTests' if store_tests and case_tests else 'FullyQualifiedName~ReviewCaseDatabaseTests' if case_tests else 'FullyQualifiedName~ReviewRunDatabaseTests'),'--logger','trx;LogFileName=run-store.trx','--results-directory',str(results)]
                     completed=subprocess.run(command,env=env,cwd=ROOT)
                     report['store_test_exit_code']=completed.returncode
                     report['store_test_results']=str(results/'run-store.trx')
@@ -162,4 +169,4 @@ def run(output, store_tests=False):
         print(json.dumps(report,ensure_ascii=False))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); parser.add_argument('--store-tests',action='store_true'); args=parser.parse_args(); run(args.output,args.store_tests)
+    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); parser.add_argument('--store-tests',action='store_true'); parser.add_argument('--case-tests',action='store_true'); args=parser.parse_args(); run(args.output,args.store_tests,args.case_tests)
