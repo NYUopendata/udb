@@ -59,3 +59,5 @@
 - [W08a：審查CLI準備、執行與狀態入口](worklogs/W08a.md)
 
 - [W08b：Review Excel匯出與證據排他發布](worklogs/W08b.md)
+
+- [W08c：非空CLI跨程序中斷與恢復驗收](worklogs/W08c.md)

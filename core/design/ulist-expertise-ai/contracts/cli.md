@@ -26,4 +26,4 @@
 
 非 help stdout 僅一份 JSON，屬性沿用 CLI 的 PascalCase。prepare／status 為同一摘要結構；run 另含 Result 計數及 Settings，狀態列舉輸出文字。stderr 僅穩定診斷，不含原文、連線字串、金鑰或原始例外。費用未具報價時為未知；KnownCosts 不代表完整帳單，不新增自動預算停止。
 
-W08a 的獨立程序測試只證 prepare／status 及空 RUN 續跑；非空真實 API、跨程序中斷、Excel 與 B04 仍須後續案例證明。
+W08c 以獨立 CLI 程序、隔離 SQL 與本機合成 TLS 服務驗證非空 RUN：完成後續跑零 HTTP；Ctrl+C／強制終止後 Unknown 不自動重送，明示確認才新增 attempt；回應落檔後中斷可恢復且不重送分類。401／403 結束為 Failed（4），429／503 新增 attempt 後完成（0），拒答／無效回應保持 Partial（2）。不信任憑證時不能進入應用 HTTP；關閉憑證驗證的負向控制確實失敗。此證據不涵蓋真實供應商、Windows、正式批次或全量驗收。

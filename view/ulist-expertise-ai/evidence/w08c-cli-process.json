@@ -1,0 +1,351 @@
+{
+  "boundary": "W08c",
+  "base_commit": "6d9c0da8efaa4f6170bce27c394458952e38bf85",
+  "scope": "非空實際CLI程序、TLS傳送與SQL中斷恢復；僅測試及審查文件",
+  "red": {
+    "path": "/tmp/ulist-ai-w08c-red-sql-tests/run-store.trx",
+    "sha256": "6c2a52a41d7ad1d34eca1163d8f164ad19e4c211c54f0109077deabf6c8fddeb",
+    "counters": {
+      "total": "254",
+      "executed": "254",
+      "passed": "253",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.RefusalAndInvalidReplyRemainPartialWithoutRemarkHttp(refusal: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.FatalHttpStopsTheProcessRunWithFailedExit(status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.TemporaryHttpCreatesDistinctAttemptAndThenCompletes(status: 429)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.NonemptyRunUsesRealTlsAndCompletedProcessResumeMakesNoHttp",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.RefusalAndInvalidReplyRemainPartialWithoutRemarkHttp(refusal: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.FatalHttpStopsTheProcessRunWithFailedExit(status: 401)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.InterruptedRemarkRequiresExplicitUnknownRetryAcrossProcesses(graceful: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.SavedResponseSurvivesKilledProcessBeforeSqlCompletionWithoutHttpReplay",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.UntrustedTlsCannotCompleteOrReachApplicationHttp",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.TemporaryHttpCreatesDistinctAttemptAndThenCompletes(status: 503)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.InterruptedRemarkRequiresExplicitUnknownRetryAcrossProcesses(graceful: False)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "negative_control": "暫時忽略TLS憑證驗證時，UntrustedTlsCannotCompleteOrReachApplicationHttp預期exit 2卻得到0；1失敗253通過。正式transport已逐byte還原HEAD後重新建置及驗證。",
+  "unit": {
+    "path": "/tmp/ulist-ai-w08c-unit.trx",
+    "sha256": "bcf59eeb93d7b43906fd99a96f6cd1117159ea4b2845cacf786b457eda9289e7",
+    "counters": {
+      "total": "1179",
+      "executed": "1179",
+      "passed": "1179",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": []
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w08c-final-sql-tests/run-store.trx",
+    "sha256": "94583440bf53a543aac9e4ba6638ec637da4a5de02a4b91a5e736bc31919bade",
+    "counters": {
+      "total": "254",
+      "executed": "254",
+      "passed": "254",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.NonemptyRunUsesRealTlsAndCompletedProcessResumeMakesNoHttp",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "completed-resume",
+            "Requests": [
+              "/v1/decisions",
+              "/v1/responses"
+            ],
+            "Status": "Completed",
+            "Attempts": 2,
+            "CompletedCases": 1,
+            "UnknownCostAttempts": 2
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.UntrustedTlsCannotCompleteOrReachApplicationHttp",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "terminal-without-retry",
+            "Requests": [],
+            "Status": "Partial",
+            "Attempts": 1,
+            "CompletedCases": 0,
+            "UnknownCostAttempts": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.FatalHttpStopsTheProcessRunWithFailedExit(status: 403)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "fatal-403",
+            "Requests": [
+              "/v1/decisions"
+            ],
+            "Status": "Failed",
+            "Attempts": 1,
+            "CompletedCases": 0,
+            "UnknownCostAttempts": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.RefusalAndInvalidReplyRemainPartialWithoutRemarkHttp(refusal: True)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "terminal-without-retry",
+            "Requests": [
+              "/v1/decisions"
+            ],
+            "Status": "Partial",
+            "Attempts": 1,
+            "CompletedCases": 0,
+            "UnknownCostAttempts": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.TemporaryHttpCreatesDistinctAttemptAndThenCompletes(status: 429)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "retry-429",
+            "Requests": [
+              "/v1/decisions",
+              "/v1/decisions",
+              "/v1/responses"
+            ],
+            "Status": "Completed",
+            "Attempts": 3,
+            "CompletedCases": 1,
+            "UnknownCostAttempts": 3
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.InterruptedRemarkRequiresExplicitUnknownRetryAcrossProcesses(graceful: False)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "killed-unknown-retry",
+            "Requests": [
+              "/v1/decisions",
+              "/v1/responses",
+              "/v1/responses"
+            ],
+            "Status": "Completed",
+            "Attempts": 3,
+            "CompletedCases": 1,
+            "UnknownCostAttempts": 3
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.RefusalAndInvalidReplyRemainPartialWithoutRemarkHttp(refusal: False)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "terminal-without-retry",
+            "Requests": [
+              "/v1/decisions"
+            ],
+            "Status": "Partial",
+            "Attempts": 1,
+            "CompletedCases": 0,
+            "UnknownCostAttempts": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.InterruptedRemarkRequiresExplicitUnknownRetryAcrossProcesses(graceful: True)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "ctrl-c-unknown-retry",
+            "Requests": [
+              "/v1/decisions",
+              "/v1/responses",
+              "/v1/responses"
+            ],
+            "Status": "Completed",
+            "Attempts": 3,
+            "CompletedCases": 1,
+            "UnknownCostAttempts": 3
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.TemporaryHttpCreatesDistinctAttemptAndThenCompletes(status: 503)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "retry-503",
+            "Requests": [
+              "/v1/decisions",
+              "/v1/decisions",
+              "/v1/responses"
+            ],
+            "Status": "Completed",
+            "Attempts": 3,
+            "CompletedCases": 1,
+            "UnknownCostAttempts": 3
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.SavedResponseSurvivesKilledProcessBeforeSqlCompletionWithoutHttpReplay",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "saved-response-recovery",
+            "Requests": [
+              "/v1/decisions",
+              "/v1/responses"
+            ],
+            "Status": "Completed",
+            "Attempts": 2,
+            "CompletedCases": 1,
+            "UnknownCostAttempts": 2
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliProcessRecoveryTests.FatalHttpStopsTheProcessRunWithFailedExit(status: 401)",
+        "outcome": "Passed",
+        "evidence": [
+          {
+            "scenario": "fatal-401",
+            "Requests": [
+              "/v1/decisions"
+            ],
+            "Status": "Failed",
+            "Attempts": 1,
+            "CompletedCases": 0,
+            "UnknownCostAttempts": 1
+          }
+        ]
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w08c-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w08c-build.log",
+    "sha256": "68bd51da64d6f18b571af6793ed6082a1dd625699042efe707f7a25d8c5dbb25",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/cli.md": "a28de6c87086eaeac0994edfb7694637104be26d7c7f65bd91ee61a12d226f36",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliProcessRecoveryTests.cs": "5f13b4854cedec74c7a95aef928d36dec715fd34fe2160c73354c91883465c7a",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewHttpsProxy.cs": "17959132bcaabff10d515d64551fc051a9d2fe35ee222f51b5970f0a9a445f44"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "本機合成TLS服務沒有上游連線，未驗真實供應商、Windows程序訊號或正式批次。",
+    "import-python、正式費率來源與全量16,720案例仍待驗。",
+    "網站/E08、B04正式manifest、正式切換與Python退役未完成；未正式寫入、付費呼叫或推送。"
+  ]
+}

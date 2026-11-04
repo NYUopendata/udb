@@ -5,12 +5,12 @@
 
 ## Current State
 
-W08b review Excel/export已接；13組Python正式報表逐欄等價、新快照凍結單位／學校碼、備份與公式防護通過。1179一般、243 SQL、15 DDL通過；Unix新檔競態已修，針對並行發布重驗10輪。整體遷移未完成。
+W08c新增11項獨立CLI程序驗收：合成TLS、非空完成續跑、Ctrl+C／強制終止、Unknown明示重試、落檔後恢復及HTTP退出碼。1179一般、254 SQL、15 DDL通過，建置零警告錯誤；憑證驗證負向控制有效。整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 完成非空假HTTP跨程序中斷與退出碼驗收、全量報表回放；接W11 B04 manifest核對與import-python report/commit。保留人工欄備份、零HTTP及舊成果不裁切要求。
+- 接W11 B04 manifest核對與import-python report/commit，完成正式費率來源、全量報表回放；保留人工欄備份、零HTTP及舊成果不裁切要求。
 - 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -35,6 +35,7 @@ W08b review Excel/export已接；13組Python正式報表逐欄等價、新快照
 - CLI入口為CliEntrypoint，既有CliHost與41項既有變更不改；prepare讀部署settings/rules，run只讀RUN快照。OPENAI_API_KEY不放命令列；無報價費用未知，status費用依幣別及未知筆數分列。
 - 新快照可選UnitName/UniversityCode來自QC.UNIT_NAME與SYS_B_UNIVERSITY.UNIVERSITY_ID，未凍結舊值不猜補，NULL省略維持舊hash；API輸入不含新欄。export僅review格式，既有檔案需overwrite並備份。
 - Unix File.Move(false)已重現兩個成功發布者；收據與新報表改同目錄hard link排他發布，禁止不安全fallback。超Excel容量或不合法XML文字不裁切，停止發布並保留原檔。
+- W08c僅新增測試；TLS代理僅本機且無上游，憑證信任限子程序環境。正式transport未改；所有輸出為審查記錄，禁止表情符號。
 
 ## Unresolved Blockers
 
@@ -46,35 +47,16 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w08b-export.json`
+- `core/design/ulist-expertise-ai/evidence/w08c-cli-process.json`
 
 ## File Refs
 
 - `core/design/ulist-expertise-ai/contracts/cli.md`
-- `core/design/ulist-expertise-ai/contracts/review-export.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewReportRow.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewArtifactStore.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewFilePublication.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewWorkbook.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewExportQuery.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewCaseQuery.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewResultStore.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Cli/CliEntrypoint.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewReportRowTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewWorkbookTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewPreparationTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseReviewCommandTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCaseDatabaseTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliDatabaseTests.cs`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/generate_report.py`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/report.json`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliProcessRecoveryTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewHttpsProxy.cs`
 
 ## Command Refs
 
-- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate_report.py --baseline /home/cys/core/projects/udb-spike-decision-api --output src/ulist-cli/tests/ExpertiseReviewOracle/report.json`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w08b-verified-sql.json --store-tests --case-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w08c-final-sql.json --store-tests --case-tests`
