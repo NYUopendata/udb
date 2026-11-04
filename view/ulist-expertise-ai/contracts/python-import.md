@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；成果陣列／journal 接線、SQL report／commit 與 CLI 尚未完成，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；SQL report／commit 與 CLI 尚未完成，不構成 B04 驗收完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -33,4 +33,10 @@ Verified 只表示原始證據與 Python 成果一致；分類仍可能為 error
 
 W11e 備註逐 job 核對 single／per-option v1、case_id、job_id、code 與 request_signature；分類證據須為同案、同 RUN 簽章且分類成功，不能借用其他案件的驗證結果。依舊原文／準則重建請求；single 簽章只含 payload，per-option 含 payload／method／version。K 的字數在內嵌 JSON 中保留 Python 整數／浮點格式，包含 ASCII 字母時可能為 36.0，不以 36 取代。
 
-舊備註解析獨立於現行生成流程，依凍結 1–200 Unicode 碼點與引用／複核規則核對，保留舊符號及非 BMP；201 碼點仍依舊程式判錯，原 response 不裁切。request／result 全欄比對，拒答／解析失敗保留原狀態與 raw usage；成本維持 LegacyPython／Incomplete。獨立測試同一份 76／200 字或含舊符號的回應，確認現行生成仍拒絕。成果陣列、journal 覆蓋順序、逐案檔案與 SQL 接線另行驗證。
+舊備註解析獨立於現行生成流程，依凍結 1–200 Unicode 碼點與引用／複核規則核對，保留舊符號及非 BMP；201 碼點仍依舊程式判錯，原 response 不裁切。request／result 全欄比對，拒答／解析失敗保留原狀態與 raw usage；成本維持 LegacyPython／Incomplete。獨立測試同一份 76／200 字或含舊符號的回應，確認現行生成仍拒絕。成果陣列、journal 與逐案檔案由 W11f 整合驗證；SQL 接線仍待完成。
+
+W11f 僅讀 manifest 宣告檔案，按原 hash 重新讀取並核對成果。分類重複／缺失、備註重複及無法對應的 job 列案內例外；無法歸案的結果或不同備註方法／模型列全部案例例外。跨案 artifact 不得借用；已宣告但未能對應成果的檔案列例外。可選 length-check 檔須與已驗證分類的內嵌結果一致。
+
+journal 依 Python splitlines 與實際行序處理，同 job 最後有效行覆蓋先前成果，不按 timestamp 排序。JSON 語法不完整的行保留行號及原行 SHA256；可解析但無法歸案的行不得略過。per-option 依分類順序彙整，未執行且未宣告證據的 job 保持 pending；single 保留原備註，不加代碼前綴。
+
+EvidenceReport 的 VerifiedCases 表示證據一致；CompletedCases 另要求分類及備註均為 ok。DecisionRecords／RemarkRecords 計算通過核對的個別紀錄，案件後續失敗時仍可保留已核對部分，不代表已匯入。VerifiedCases + Exceptions = Total。EvidenceHash 綁定逐檔報告指紋、備註設定、案例判定及略過行指紋；報告含內部原始快照，不得直接作 stdout 公開輸出。取消須拋出取消結果，不回傳部分核准；提交仍須重新驗證檔案及 QC。

@@ -1,0 +1,418 @@
+{
+  "boundary": "W11f",
+  "base_commit": "1e463d83b7d12cceb12c4a718c81b9bafa4b1eb7",
+  "scope": "B04成果陣列、journal及逐案原始檔案離線整合",
+  "red": {
+    "path": "/tmp/ulist-ai-w11f-red.trx",
+    "sha256": "94114b5b859ad4ae68377dda5ab4ff6d561695d3457060ac69c40be29a856182",
+    "counters": {
+      "total": "20",
+      "executed": "20",
+      "passed": "0",
+      "failed": "20",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.SharedFailurePreservesManifestTotalAsExceptions",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"duplicate-decision\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"hash\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"duplicate-remark\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.MissingUnexecutedRemarkRemainsPendingWithoutInventingEvidence",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 4)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 3)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"missing\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"foreign-case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"malformed-record\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DecisionsOnlyDoesNotGuessRemarkSettingsOrReadUndeclaredFiles",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.MisassignedArtifactCannotBeBorrowedFromAnotherCase",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WrongJobIsNotIgnoredAsAnUnrelatedRow",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"undeclared\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"mixed-method\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ChangedArtifactInvalidatesEvidenceHash",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 1)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"missing-decision\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "integration_gap": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11f-length-red.trx",
+      "sha256": "3b4b06f3ebdae74d79563096817dd8b75294e4a44e3848f9b447bc2fc3ec6812",
+      "counters": {
+        "total": "27",
+        "executed": "27",
+        "passed": "26",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.MisassignedArtifactCannotBeBorrowedFromAnotherCase",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.MissingUnexecutedRemarkRemainsPendingWithoutInventingEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"hash\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 3)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"missing-decision\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WrongJobIsNotIgnoredAsAnUnrelatedRow",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 2)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ParseableButUnassignableJournalIsNotSkipped(line: \"{\\\"case_id\\\":\\\"case_99999\\\",\\\"job_id\\\":\\\"case_9999\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ParseableButUnassignableJournalIsNotSkipped(line: \"{}\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 0)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.SinglePreservesUnprefixedHistoricalNoteAndLeavesMissingCasePending",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ParseableButUnassignableJournalIsNotSkipped(line: \"null\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DeclaredLengthCheckMustMatchVerifiedDecision(corrupt: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.SharedFailurePreservesManifestTotalAsExceptions",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"mixed-method\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"undeclared\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.CancellationDoesNotReturnPartialApproval",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DeclaredLengthCheckMustMatchVerifiedDecision(corrupt: False)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 4)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ChangedArtifactInvalidatesEvidenceHash",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"malformed-record\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"foreign-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DecisionsOnlyDoesNotGuessRemarkSettingsOrReadUndeclaredFiles",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"duplicate-remark\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"duplicate-decision\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "observed": "已宣告且合法的length-check檔被誤列為未使用artifact。",
+    "correction": "與已驗證分類內嵌length_check逐欄比對；正確通過，異動列例外。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11f-unit.trx",
+    "sha256": "4435b287f55c9f0a471f02dd38a3229e4a3b5d860f31be1bb1c36e9af9348f61",
+    "counters": {
+      "total": "1369",
+      "executed": "1369",
+      "passed": "1369",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"missing\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ParseableButUnassignableJournalIsNotSkipped(line: \"{}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"undeclared\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.CancellationDoesNotReturnPartialApproval",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.MissingUnexecutedRemarkRemainsPendingWithoutInventingEvidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DecisionsOnlyDoesNotGuessRemarkSettingsOrReadUndeclaredFiles",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DeclaredLengthCheckMustMatchVerifiedDecision(corrupt: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ChangedArtifactInvalidatesEvidenceHash",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.SharedFailurePreservesManifestTotalAsExceptions",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"mixed-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ParseableButUnassignableJournalIsNotSkipped(line: \"{\\\"case_id\\\":\\\"case_99999\\\",\\\"job_id\\\":\\\"case_9999\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"missing-decision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.SinglePreservesUnprefixedHistoricalNoteAndRejectsMultiCodeCase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WrongJobIsNotIgnoredAsAnUnrelatedRow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ArtifactFailureOnlyExcludesItsCase(variant: \"hash\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"duplicate-decision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.MisassignedArtifactCannotBeBorrowedFromAnotherCase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"foreign-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ResultInventoryProblemsAreCountedWithoutDroppingOtherCases(variant: \"duplicate-remark\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.UnassignableOrMixedInventoryNeverSilentlyDisappears(variant: \"malformed-record\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.WholePackageMatchesFrozenJournalAndAggregateSemantics(scenario: 4)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.DeclaredLengthCheckMustMatchVerifiedDecision(corrupt: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonEvidenceReaderTests.ParseableButUnassignableJournalIsNotSkipped(line: \"null\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11f-build.log",
+    "sha256": "7e329a2afb418aee6545a63a413cfe29e4cc2376aa1d543e28b2adf30642f583",
+    "result": "passed; zero warnings/errors"
+  },
+  "oracle": {
+    "fixture": "src/ulist-cli/tests/ExpertiseReviewOracle/python-journal.json",
+    "sha256": "05ae7daeeb1bf326381ce83a4f5881b1b8af4af7257f706b3028e54b8f821285",
+    "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "source_sha256": "80cafc8682c040b293c82fa2d1c2342e2e2a1b58122e8e60d2811ae5c20988bb",
+    "fixture_hashes": {
+      "python-source.json": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c",
+      "python-decisions.json": "c77c083e0bf5d8f0c727554ae9f7c271644fb61dfd7604ac0d2e9031ed77f660",
+      "python-remarks.json": "6429a0fa352817a0284d03426d8e41e27c13598acc2bc1547091a86ee1518d23"
+    },
+    "variants": [
+      "none",
+      "journal-wins",
+      "line-order",
+      "truncated-tail",
+      "unicode-line-break"
+    ],
+    "method": "實際凍結run_remarks(stop=True)核journal順序、截斷尾行、Unicode分行及彙整；post_request置入禁止呼叫斷言，兩次產物逐位元組相同。"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "4b2bd05e2d41dddd791e076dccaaacac0a8ed5e30823d2814c1d63a8b4199735",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonEvidenceReader.cs": "3a91f23688d0061f66b2ee444822c8857216e5954cdf237cf1c1599f13084364",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonEvidenceReaderTests.cs": "f988d462c5151b9eecd147293a8feb871d3dd0f476f7b7ee03688149d6dbf1c5",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "5e7dd5425945204def985248d3c1cbf0b93bc88328d78b275044ec7210f1f9b2",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_journal.py": "3d94365ad46ee460abab1bf6c7943c2053751229abaf99d6926f1fa815514fde",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/python-journal.json": "05ae7daeeb1bf326381ce83a4f5881b1b8af4af7257f706b3028e54b8f821285"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11f完成離線成果包整合；SQL report/commit、重入及CLI import-python尚未完成，不構成B04驗收。",
+    "正式manifest、Windows環境、費率來源、全量驗證、正式切換及Python退役仍待完成。",
+    "本輪無SQL或HTTP；最近W08c 254 SQL測試與15 DDL不能代替B04 SQL證據。"
+  ]
+}
