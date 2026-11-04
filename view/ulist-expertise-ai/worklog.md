@@ -7,3 +7,5 @@
 - [W02：凍結離線等價契約與Python獨立oracle](worklogs/W02.md)
 
 - [W05a：字數與分類規則有效RED至Python等價](worklogs/W05a.md)
+
+- [W05b：備註規則與多選策略等價](worklogs/W05b.md)

@@ -1,0 +1,78 @@
+{
+  "boundary": "W05b",
+  "scope": "D05/D06：備註語意驗證、逐選項工作、彙整與遮蔽；API封包解析仍待W07",
+  "runs": [
+    {
+      "phase": "red",
+      "counters": {
+        "total": "36",
+        "executed": "36",
+        "passed": "0",
+        "failed": "36",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "21c4e587b13e840816aee0bfa0865460794e96dd3091b048e1f022f13338a608"
+    },
+    {
+      "phase": "green",
+      "counters": {
+        "total": "36",
+        "executed": "36",
+        "passed": "36",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "5bf6e9fb19400586ba9d7b5041143d71aa5a5c47867c58cfbbfa00d0cf053367"
+    },
+    {
+      "phase": "full",
+      "counters": {
+        "total": "762",
+        "executed": "762",
+        "passed": "762",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "4a6913b5d6e9c90e302156437283d8dc723327500e9410e5432255ddc1c8aac1"
+    }
+  ],
+  "build_log_sha256": "a32747ddd9e6f3b590f67444068242d9132b2a40e5806d02ba18f9ff6c08e6e5",
+  "remaining_oracle_cases": "14 wire format/response parsing cases remain for W07; 146/160 oracle cases covered by W05a/W05b plus 8 focused domain tests",
+  "pending": [
+    "choice/Responses wire parsing",
+    "HTTP/SQL/website and production acceptance"
+  ]
+}
