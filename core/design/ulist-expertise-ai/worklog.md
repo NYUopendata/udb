@@ -43,3 +43,5 @@
 - [W07d：回應判讀與逐次費用](worklogs/W07d.md)
 
 - [W07e：保存收據到嘗試終態與結果彙整](worklogs/W07e.md)
+
+- [W06g：單次派工與中斷證據保存](worklogs/W06g.md)

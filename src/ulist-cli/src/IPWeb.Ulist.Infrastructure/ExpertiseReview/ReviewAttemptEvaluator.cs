@@ -4,26 +4,18 @@ using IPWeb.Ulist.Application.ExpertiseReview;
 using IPWeb.Ulist.Domain.ExpertiseReview;
 namespace IPWeb.Ulist.Infrastructure.ExpertiseReview;
 
-public sealed class ReviewAttemptEvaluator(ReviewArtifactStore artifacts)
+public sealed class ReviewAttemptEvaluator(ReviewArtifactStore artifacts) : IReviewAttemptEvaluator
 {
-    public async Task<ReviewEvaluatedAttempt> EvaluateAsync(StoredReviewRun run, StoredReviewAttemptStart started,
-        ReviewArtifactRef response, ReviewResultState? state = null, CancellationToken ct = default)
+    public void ValidateRequest(StoredReviewRun run,ReviewRequestReceipt request,ReviewResultState? state=null)
     {
         static ReviewAttemptConflictException Mismatch()=>new("AttemptEvidenceMismatch");
-        if(started.RequestArtifact is null)throw Mismatch();
-        var request=await artifacts.ReadJsonAsync<ReviewRequestReceipt>(started.RequestArtifact,ct);
-        var receipt=await artifacts.ReadJsonAsync<ReviewResponseReceipt>(response,ct);
-        if(request.SchemaVersion!=1||receipt.SchemaVersion!=1||request.RunId!=run.RunId||receipt.RunId!=run.RunId
-            ||request.Attempt!=started.Key||receipt.Attempt!=started.Key||request.Body is null
-            ||Convert.ToHexStringLower(SHA256.HashData(request.Body))!=started.RequestHash||receipt.RequestHash!=started.RequestHash)
-            throw Mismatch();
-        var row=run.Results.SingleOrDefault(x=>x.ResultId==started.Key.Job.ResultId)??throw Mismatch();
+        if(request.SchemaVersion!=1||request.RunId!=run.RunId||request.Attempt is null||request.Attempt.Job is null||request.Body is null)throw Mismatch();
+        var row=run.Results.SingleOrDefault(x=>x.ResultId==request.Attempt.Job.ResultId)??throw Mismatch();
         var frozen=run.Snapshot.Cases.SingleOrDefault(x=>x.Source.QcRptSeq==row.QcRptSeq)??throw Mismatch();
         if(request.InputHash!=frozen.InputHash)throw Mismatch();
         var settings=ReviewPreparation.ParseSettings(run.Snapshot.SettingsJson);
-        if(started.Key.Number<1||started.Key.Number>settings.Execution.MaxAttempts)throw Mismatch();
-        var rules=JsonSerializer.Deserialize<ReviewRules>(run.Snapshot.RulesJson,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase})!;
-        var job=started.Key.Job;
+        if(request.Attempt.Number<1||request.Attempt.Number>settings.Execution.MaxAttempts)throw Mismatch();
+        var job=request.Attempt.Job;
         byte[] expected;
         if(job.Stage==ReviewStage.Decision)
         {
@@ -38,6 +30,22 @@ public sealed class ReviewAttemptEvaluator(ReviewArtifactStore artifacts)
         }
         else throw Mismatch();
         if(!request.Body.AsSpan().SequenceEqual(expected))throw Mismatch();
+    }
+    public async Task<ReviewEvaluatedAttempt> EvaluateAsync(StoredReviewRun run, StoredReviewAttemptStart started,
+        ReviewArtifactRef response, ReviewResultState? state = null, CancellationToken ct = default)
+    {
+        static ReviewAttemptConflictException Mismatch()=>new("AttemptEvidenceMismatch");
+        if(started.RequestArtifact is null)throw Mismatch();
+        var request=await artifacts.ReadJsonAsync<ReviewRequestReceipt>(started.RequestArtifact,ct);
+        var receipt=await artifacts.ReadJsonAsync<ReviewResponseReceipt>(response,ct);
+        if(request.SchemaVersion!=1||receipt.SchemaVersion!=1||request.RunId!=run.RunId||receipt.RunId!=run.RunId
+            ||request.Attempt!=started.Key||receipt.Attempt!=started.Key||request.Body is null
+            ||Convert.ToHexStringLower(SHA256.HashData(request.Body))!=started.RequestHash||receipt.RequestHash!=started.RequestHash)
+            throw Mismatch();
+        ValidateRequest(run,request,state);
+        var settings=ReviewPreparation.ParseSettings(run.Snapshot.SettingsJson);
+        var rules=JsonSerializer.Deserialize<ReviewRules>(run.Snapshot.RulesJson,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase})!;
+        var job=request.Attempt.Job;
         var assessment=ReviewResponseInspector.Inspect(receipt,request.Price,
             job.Stage==ReviewStage.Decision?settings.Decision.Model:settings.Remarks.Model,settings.Execution.MaxAttempts);
         var status=assessment.Status;var error=assessment.ErrorCode;

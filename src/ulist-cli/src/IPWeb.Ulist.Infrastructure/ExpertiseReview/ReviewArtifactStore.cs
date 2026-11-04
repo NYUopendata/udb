@@ -7,7 +7,7 @@ using IPWeb.Ulist.Application.ExpertiseReview;
 namespace IPWeb.Ulist.Infrastructure.ExpertiseReview;
 
 /// <summary>Only explicitly configured private artifacts; never overwrite conflicting evidence.</summary>
-public sealed class ReviewArtifactStore
+public sealed class ReviewArtifactStore : IReviewArtifactStore
 {
     private readonly string root;
     private static readonly JsonSerializerOptions Json=new()

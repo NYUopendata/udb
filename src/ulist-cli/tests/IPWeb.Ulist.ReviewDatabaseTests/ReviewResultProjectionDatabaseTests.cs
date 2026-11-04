@@ -45,13 +45,21 @@ public sealed class ReviewResultProjectionDatabaseTests : IDisposable
                 :ReviewRequestBuilder.Remark(f.Run.Snapshot,item.CaseId,state!.Classification!,code);
             var request=new ReviewRequestReceipt(1,f.Run.RunId,lease.OwnerId,key,item.InputHash,"test",payload);
             var requestRef=await Artifacts.WriteJsonAsync(stage+"/request",request);
-            var started=await f.Attempts.StartAsync(requestRef,state?.RowVersion??f.Run.Results[0].RowVersion);
-            var responseRef=await Artifacts.WriteJsonAsync(stage+"/response",new ReviewResponseReceipt(1,f.Run.RunId,key,started.Attempt!.RequestHash,body,
-                new(ReviewHttpOutcome.Received,12,200,CompletedAt:DateTimeOffset.UtcNow)));
-            var evaluation=await new ReviewAttemptEvaluator(Artifacts).EvaluateAsync(f.Run,started.Attempt,responseRef,state);
-            Assert.Equal(ReviewAttemptStatus.Succeeded,evaluation.Completion.Status);
-            await f.Attempts.FinishAsync(key,evaluation.Completion);
-            return(evaluation,new(key,responseRef));
+            var calls=0;
+            var transport=new DelegateTransport(async()=>
+            {
+                calls++;
+                Assert.Equal(ReviewAttemptStatus.Started,(await f.Attempts.GetAsync(key))!.Completion.Status);
+                await lease.CheckAsync();
+                return new(body,new(ReviewHttpOutcome.Received,12,200,CompletedAt:DateTimeOffset.UtcNow));
+            });
+            var executor=new ReviewAttemptExecutor(lease,Artifacts,f.Attempts,f.Results,new ReviewAttemptEvaluator(Artifacts),transport);
+            var executed=await executor.ExecuteAsync(f.Run,requestRef);
+            Assert.Equal(ReviewAttemptStatus.Succeeded,executed.Evaluation!.Completion.Status);
+            var duplicate=await executor.ExecuteAsync(f.Run,requestRef);
+            Assert.Equal(ReviewAttemptStartDisposition.AlreadyRecorded,duplicate.Disposition);Assert.Equal(1,calls);
+            Assert.Equal(executed.Result!.RowVersion,duplicate.Result!.RowVersion);
+            return(executed.Evaluation,new(key,executed.Evaluation.Completion.ResponseArtifact!));
         }
         var decisionBody=JsonSerializer.SerializeToUtf8Bytes(new{answers=new[]{new{name=item.CaseId,type="choice",choice="D",confidence=.9,
             probabilities=new[]{new{value="A",probability=.05},new{value="D",probability=.9},new{value="REVIEW",probability=.05}}}}});
@@ -67,6 +75,38 @@ public sealed class ReviewResultProjectionDatabaseTests : IDisposable
         Assert.Equal("短文符合待修正條件",Assert.Single(current.RemarkAggregate.Items).Result.Note);
         var replay=await f.Results.ProjectAsync(id,projection,current.RowVersion);Assert.Equal(current.RowVersion,replay.RowVersion);
         Assert.Equal(human,await HumanHash(f));
+    }
+    private sealed class DelegateTransport(Func<Task<ReviewHttpExchange>> send) : IReviewTransport
+    {
+        public Task<ReviewHttpExchange> SendAsync(ReviewStage stage,ReadOnlyMemory<byte> body,int timeoutSeconds,CancellationToken ct=default)=>send();
+    }
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ReceivedResponseIsSavedAfterCancellationOrLeaseLoss(bool loseLease)
+    {
+        var f=await Setup();await using var lease=f.Lease;using var cancellation=new CancellationTokenSource();
+        var item=f.Run.Snapshot.Cases[0];var key=new ReviewAttemptKey(new(f.Run.Results[0].ResultId,ReviewStage.Decision,""),1);
+        var request=new ReviewRequestReceipt(1,f.Run.RunId,lease.OwnerId,key,item.InputHash,"test",ReviewRequestBuilder.Decision(f.Run.Snapshot,item.CaseId));
+        var reference=await Artifacts.WriteJsonAsync("request",request);var calls=0;
+        var transport=new DelegateTransport(async()=>
+        {
+            calls++;Assert.Equal(ReviewAttemptStatus.Started,(await f.Attempts.GetAsync(key))!.Completion.Status);
+            if(loseLease)await lease.DisposeAsync();else cancellation.Cancel();
+            return new([123,125],new(ReviewHttpOutcome.Received,12,200,CompletedAt:DateTimeOffset.UtcNow));
+        });
+        var executor=new ReviewAttemptExecutor(lease,Artifacts,f.Attempts,f.Results,new ReviewAttemptEvaluator(Artifacts),transport);
+        if(loseLease)await Assert.ThrowsAsync<ReviewRunLeaseLostException>(()=>executor.ExecuteAsync(f.Run,reference,cancellation.Token));
+        else Assert.Equal(ReviewAttemptStatus.InvalidResponse,(await executor.ExecuteAsync(f.Run,reference,cancellation.Token)).Evaluation!.Completion.Status);
+        var path=$"{f.Run.RunId:N}/{reference.Sha256}/response.json";
+        var bytes=await File.ReadAllBytesAsync(Path.Combine(root,path));
+        var saved=await Artifacts.ReadJsonAsync<ReviewResponseReceipt>(new(path,Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes))));
+        Assert.Equal(new byte[]{123,125},saved.Body);Assert.Equal(key,saved.Attempt);Assert.Equal(1,calls);
+        if(loseLease)
+        {
+            await using var next=await new SqlReviewRunLeaseProvider(f.Cs).AcquireAsync(f.Run.RunId);
+            Assert.Equal(ReviewAttemptStatus.Started,(await new SqlReviewAttemptStore(next,Artifacts).GetAsync(key))!.Completion.Status);
+        }
     }
     private static async Task Error(string code,Func<Task> action)
         =>Assert.Equal("ExpertiseReview."+code,(await Assert.ThrowsAsync<ReviewAttemptConflictException>(action)).Message);

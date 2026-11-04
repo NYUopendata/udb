@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IPWeb.Ulist.Infrastructure.ExpertiseReview;
 
-public sealed partial class SqlReviewAttemptStore
+public sealed partial class SqlReviewAttemptStore : IReviewAttemptStore
 {
     private readonly SqlReviewRunLease lease;
     private readonly ReviewArtifactStore artifacts;
