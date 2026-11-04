@@ -81,3 +81,5 @@
 - [W11i：Python歷史快照讀回與禁止派工](worklogs/W11i.md)
 
 - [W11j：Python成果原子提交與修復對帳](worklogs/W11j.md)
+
+- [W11k：CLI承接與歷史查詢匯出](worklogs/W11k.md)

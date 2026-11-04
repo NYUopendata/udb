@@ -1,0 +1,316 @@
+{
+  "boundary": "W11k",
+  "base_commit": "a4038201f3236ab291171bf9a3e55d043a77415b",
+  "scope": "B04 CLI report/commit與歷史status/export，保留歷史備註及未知費用",
+  "red": {
+    "path": "/tmp/ulist-ai-w11k-red.trx",
+    "sha256": "64450cd488799d60060bc786d574a66c1800e6a748505d38e8fcc85d4b325186",
+    "counters": {
+      "total": "14",
+      "executed": "14",
+      "passed": "10",
+      "failed": "4",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.SummaryPreservesUnknownHistoricalAttemptsAndSettings(noRemarks: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.IncompleteInvocationIsRejected(action: \"commit\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--remark-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.SummaryPreservesUnknownHistoricalAttemptsAndSettings(noRemarks: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.HelpHasExplicitBoundaryWithoutRemovedFlags(action: \"commit\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--decision-model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.LegacyWorkbookUsesNativeNamesAndPreservesLongRemark",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.StalePresentationPreservesOriginalTextAndMarksReview",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.IncompleteInvocationIsRejected(action: \"unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.IncompleteInvocationIsRejected(action: \"report\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--decision-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--remark-model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.HelpHasExplicitBoundaryWithoutRemovedFlags(action: \"report\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11k-unit.trx",
+    "sha256": "17b69d5f0510636af4c9c2406b9467ffb9e58e21381595885fdb09cfe233a687",
+    "counters": {
+      "total": "1421",
+      "executed": "1421",
+      "passed": "1421",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.IncompleteInvocationIsRejected(action: \"unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--decision-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.IncompleteInvocationIsRejected(action: \"report\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.HelpHasExplicitBoundaryWithoutRemovedFlags(action: \"report\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--decision-model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--remark-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.IncompleteInvocationIsRejected(action: \"commit\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.SummaryPreservesUnknownHistoricalAttemptsAndSettings(noRemarks: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.StalePresentationPreservesOriginalTextAndMarksReview",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.HelpHasExplicitBoundaryWithoutRemovedFlags(action: \"commit\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.LegacyWorkbookUsesNativeNamesAndPreservesLongRemark",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPresentationTests.SummaryPreservesUnknownHistoricalAttemptsAndSettings(noRemarks: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonCommandTests.RemovedOrUnknownFlagsAreRejected(option: \"--remark-model\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "initial_sql": {
+    "path": "/tmp/ulist-ai-w11k-sql-tests/run-store.trx",
+    "sha256": "b8a80b1ad4888aaf7130202c0da1b44bbb330203b0b82bd66d5339f955962344",
+    "counters": {
+      "total": "324",
+      "executed": "324",
+      "passed": "324",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ChangedReportReturnsConflictWithoutCreatingRun(change: \"artifact\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ImportStatusExportAndRepeatUseRealProcessesWithZeroHttp(partial: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ImportStatusExportAndRepeatUseRealProcessesWithZeroHttp(partial: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ChangedReportReturnsConflictWithoutCreatingRun(change: \"target\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w11k-final-sql-tests/run-store.trx",
+    "sha256": "1808c7add2e936fe4554f04324af157dcbb0755259f8e656d9708be69e824fc4",
+    "counters": {
+      "total": "327",
+      "executed": "327",
+      "passed": "327",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ImportStatusExportAndRepeatUseRealProcessesWithZeroHttp(partial: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.CommitUnknownReturnsKeyAndCanBeReconciledInNewProcess(fault: BeforeRequest)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ChangedReportReturnsConflictWithoutCreatingRun(change: \"artifact\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.CommitUnknownReturnsKeyAndCanBeReconciledInNewProcess(fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ChangedReportReturnsConflictWithoutCreatingRun(change: \"target\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.ImportStatusExportAndRepeatUseRealProcessesWithZeroHttp(partial: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCliDatabaseTests.CommitUnknownReturnsKeyAndCanBeReconciledInNewProcess(fault: AfterResponse)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w11k-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11k-build.log",
+    "sha256": "c2829f3e77e96b7104640a12d991ae4d1a46ddc9bb22a5a111caa1e394083fc6",
+    "result": "passed; zero warnings/errors"
+  },
+  "acceptance": {
+    "AC13": "實際CLI完整/缺檔承接、追加修復、重送不變RESULT_ID與rowversion；檔案/目標變動衝突6且不建RUN；人工資料不變、零ATTEMPT。",
+    "AC11": "歷史四工作表保留原生姓名/原文與76字既有備註，標歷史來源與費用Incomplete；拒絕隱含覆寫，明示覆寫先備份；既有報表回歸通過。",
+    "AC15": "三種真實COMMIT邊界斷線由CLI回4及RunKey；新程序查詢/重送守恆，不盲目新增。",
+    "AC16": "14一般測試核help、非法/移除參數及歷史摘要；7 SQL案例核實際CLI stdout隱私與0/2/3/4/6退出碼。",
+    "zero_http": "每個新增CLI子程序設定本機無上游HTTP代理與合成金鑰，完成後TcpListener.Pending=false；歷史run拒絕。原artifact移除、部署settings/rules缺檔時仍能status/export。"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/cli.md": "a7dd080ff24dc5792014ac166c1f196c9ba9781981e2e790880341465af390d0",
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "8be97d5f58dbc2ac022e727e0afd5b0777810d8e22c0bf9bc3d7f7ed3d9d83af",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewReportRow.cs": "2516a1a4573fb4a3216368eaeeaef1f074f972d3b188c1c6c1794dee6ea06cb5",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs": "86d52a6631df7262bebde3b299c3ce19863732e1b463a1bb0f5165904241192a",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/LegacyPythonImportCommand.cs": "be3bdabd3c1d203e30be7a0d56adb873ede42970166dac3ae088ff55a40dd811",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonReviewPresentation.cs": "6e9a7f0ff386592115dd1f629fb08e8f3073a2f0d80fecb2a4f18356b847268f",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewWorkbook.cs": "5f2c1222b038866adfdd4a2e92fc025a978e564c9459300275de0fae97ac170e",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonPresentationTests.cs": "3158a7c5276fcfa92d3ffded5ff5d4bf44533f1cc4cd448790e6c4e1e12d235f",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonCommandTests.cs": "a0590a092305807bbcea68b512b427da7aa9128064e2fe62fcbbcc94565e6b7d",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonCliDatabaseTests.cs": "c8402e4e02c6128d962dd9129f0d69baf0f88f9aa3069d3481ced6adf96f044a"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11k完成合成資料的CLI承接、歷史查詢/匯出及跨程序對帳；正式B04 manifest尚未驗收。",
+    "費率來源、網站E03/E05與E08、全量回放、Windows驗收、正式切換及Python退役仍待完成。"
+  ]
+}

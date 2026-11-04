@@ -13,10 +13,10 @@
 - [ ] W05 Domain與策略（W05a/b與W07a覆蓋160個oracle案例，156等價、4個依新備註規則差異；策略接線待驗）
 - [ ] W06 SQL儲存、恢復與執行器（W06a–f設定／原子prepare／協調鎖／收據／彙整及COMMIT故障驗證完成；254項SQL、1179項一般測試通過；AI備註依使用者改為75字且禁止表情符號，W06g–k單次派工、收據恢復、job有限重試、共用停止、RUN狀態與受限排程已驗；W06l新增RUN狀態COMMIT故障已驗，W08c合成TLS跨程序CLI中斷及恢復已驗）
 - [ ] W07 API adapters與逐次費用（W07a–e封包解析、白名單請求、單次HTTP、費用公式與收據到終態判讀完成；RUN重試排程已接，正式費率來源待接）
-- [ ] W08 CLI與審查Excel（W08a prepare/run/status、W08b review Excel/export已接；13組Python報表逐欄、非空pending匯出與覆寫備份已驗，W08c非空合成TLS中斷、續跑與退出碼已驗；import-python、正式API及全量驗收待完成）
+- [ ] W08 CLI與審查Excel（W08a prepare/run/status、W08b review Excel/export已接；13組Python報表逐欄、非空pending匯出與覆寫備份已驗，W08c非空合成TLS中斷、續跑與退出碼已驗；W11k已接import-python與歷史查詢/匯出；正式API及全量驗收待完成）
 - [ ] W09 新案關聯、E03來源契約及E05來源欄
 - [ ] W10 E08派工與完成數
-- [ ] W11 B04既有Python成果承接（W11a連案31案例、W11b manifest逐檔hash27案例、W11c原生prepared/run簽章27案例、W11d分類成果38案例、W11e逐項備註40案例、W11f成果陣列/journal與逐案檔案27案例、W11g SQL目標快照24案例、W11h report合併14一般/12 SQL、W11i歷史快照及派工阻擋24一般/11 SQL、W11j提交/修復/COMMIT故障19 SQL案例通過；CLI承接及歷史status/export尚未完成）
+- [ ] W11 B04既有Python成果承接（W11a連案31案例、W11b manifest逐檔hash27案例、W11c原生prepared/run簽章27案例、W11d分類成果38案例、W11e逐項備註40案例、W11f成果陣列/journal與逐案檔案27案例、W11g SQL目標快照24案例、W11h report合併14一般/12 SQL、W11i歷史快照及派工阻擋24一般/11 SQL、W11j提交/修復/COMMIT故障19 SQL案例通過；W11k CLI承接及歷史status/export新增14一般/7 SQL案例通過；正式manifest尚未驗收）
 - [ ] W12 選定範圍驗收與部署演練
 - [ ] W13 正式切換與成果承接收據
 - [ ] W14 E14 Python正式入口退役

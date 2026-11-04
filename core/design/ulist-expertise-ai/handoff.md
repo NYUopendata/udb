@@ -5,12 +5,12 @@
 
 ## Current State
 
-W11j完成B04產品commit、並行重送、缺檔追加修復及三種真實COMMIT斷線對帳；19新SQL案例通過。一般1407、SQL320及15 DDL通過，建置零警告錯誤，隔離容器移除。CLI import-python與歷史status/export、正式manifest及整體遷移未完成。
+W11k已接CLI import-python report/commit與歷史status/export；14新增一般、7新增SQL案例通過。一般1421、SQL327及15 DDL通過，建置零警告錯誤，隔離容器移除。正式B04 manifest及整體遷移尚未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 接CLI import-python report/commit及歷史status/export：直接使用report、committer及專用reader，不重建PreparedReview，不將零ATTEMPT當零費用。明列累計Imported與本次Added，提交不明先按RunKey對帳；補實際CLI跨程序、合法/非法參數、stdout隱私與退出碼驗證。
+- 完成16,720及另一非固定筆數全流程回放，核案例/job/Excel筆數、耗時及記憶體；正式B04 manifest到位後依原hash執行report及受控承接。
 - 完成網站E03/E05與E08、全量回放及Windows驗收，再依D18處理切換與退役；每明確邊界更新worklog/handoff並原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -43,8 +43,9 @@ W11j完成B04產品commit、並行重送、缺檔追加修復及三種真實COMM
 - W11f journal依實際行序最後有效紀錄覆蓋；略過無法解析行須留行號/hash，可解析卻無法歸案列例外。檔案限當案manifest，未執行備註可pending；Verified不等於Completed或已匯入。
 - W11g保留inactive/checked與全部同QC鍵候選；source JOIN歧義/缺失不是MissingQc。SQL collation可能不分大小寫，必須核原始教師/學校/period/ROW_MAP鍵。快照尚非完整report或可提交核准。
 - W11h EvidenceStatus與MappingStatus分列；Eligible需Verified且Ready/Stale。不完整來源或失敗證據仍保留可辨識QC候選並參與DuplicateTarget。公開report不含原文/教師鍵；ReportHash綁所有候選，commit仍須交易內重新核對。
-- W11i LegacyPython snapshot不重建PreparedReview；一般reader與lease拒絕，持有中origin變更使lease失效。舊原文與TargetAtImport分開，備註不裁切；專用reader驗InputHash與所有投影。尚無產品commit，SQL新增列僅測試fixture。
+- W11i LegacyPython snapshot不重建PreparedReview；一般reader與lease拒絕，持有中origin變更使lease失效。舊原文與TargetAtImport分開，備註不裁切；專用reader驗InputHash與所有投影。產品commit已由W11j接入。
 - W11j只有新增Eligible案件會寫入；相同manifest重送不變更既有RESULT/rowversion。追加修復保留舊快照與report，Actions記實際新增；Imported為累計，Added為本次。COMMIT不明用RunKey新連線對帳，禁止盲目新增；QC目標變更回LegacyImportConflict。
+- W11k歷史status/export使用保存的原生快照，原檔可離線；Attempts及EstimatedCost未知為null，備註設定缺失不猜job數。歷史run拒絕且零HTTP，匯入時Stale不代表現況；舊備註原樣保留。
 
 ## Unresolved Blockers
 
@@ -56,17 +57,23 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w11j-python-commit.json`
+- `core/design/ulist-expertise-ai/evidence/w11k-python-cli.json`
 
 ## File Refs
 
+- `core/design/ulist-expertise-ai/contracts/cli.md`
 - `core/design/ulist-expertise-ai/contracts/python-import.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonImportSnapshot.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlLegacyPythonImportCommitter.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonCommitDatabaseTests.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewReportRow.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Cli/LegacyPythonImportCommand.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonReviewPresentation.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewWorkbook.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonPresentationTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonCommandTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonCliDatabaseTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w11j-final-sql.json --store-tests --case-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w11k-final-sql.json --store-tests --case-tests`

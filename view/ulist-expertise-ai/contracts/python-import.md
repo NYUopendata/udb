@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；W11h 已合併唯讀 SQL report；W11j 已完成產品提交／重入及缺檔修復；CLI 尚未完成，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；W11h 已合併唯讀 SQL report；W11j 已完成產品提交／重入及缺檔修復；W11k 已接 CLI 與歷史查詢／匯出；正式 manifest 尚未驗收，不構成 B04 全部完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -15,9 +15,9 @@
 
 鍵值、原文採精確比較，不 trim 或正規化。未提供的舊來源保持 NULL；已知來源必須核對，不猜舊 NULL 批次。來源快照與候選集合先複製，依 case_id／RPT_SEQ 排序；報告以版本、manifest hash、舊規則 hash、來源 hash、候選 hash 及判定產生 ReportHash。歧義候選的異動也使指紋改變。
 
-report 只列 case_id、QC.RPT_SEQ、狀態與 hash，不輸出教師鍵或原文。Eligible 包含 Ready 與 Stale；Stale 是 Eligible 子集。`Eligible + Exceptions = Total`；Eligible 不是已匯入成功數。commit 必須重讀檔案及 QC，重建 report 並核對 ReportHash，才可進入寫入；本輪尚未實作此提交步驟。
+report 只列 case_id、QC.RPT_SEQ、狀態與 hash，不輸出教師鍵或原文。Eligible 包含 Ready 與 Stale；Stale 是 Eligible 子集。`Eligible + Exceptions = Total`；Eligible 不是已匯入成功數。commit 必須重讀檔案及 QC，重建 report 並核對 ReportHash，才可進入寫入。
 
-後續仍須驗證 manifest 與每個檔案 hash、Python 結果／規則與原文一致性、缺檔及成本不完整、重送與中斷恢復；僅寫 AI 表，零 HTTP。舊備註完整保留，不套新生成的 75 字限制或裁切；缺用量標 LegacyPython／Incomplete，不補造 ATTEMPT。正式 manifest 未到位時，可用合成包驗實作，但不得宣稱正式承接完成。
+承接須驗證 manifest 與每個檔案 hash、Python 結果／規則與原文一致性、缺檔及成本不完整、重送與中斷恢復；僅寫 AI 表，零 HTTP。舊備註完整保留，不套新生成的 75 字限制或裁切；缺用量標 LegacyPython／Incomplete，不補造 ATTEMPT。正式 manifest 未到位時，可用合成包驗實作，但不得宣稱正式承接完成。
 
 W11b manifest（schemaVersion=1）固定 baselineCommit=`096546cfc6bd17f29f9f9f1825c03f3f88916daf`；prepared、run、decisions 為必要檔案參照，remarks、remarkJournal 可空。每個參照含 path／sha256，cases 每項含 caseId／artifacts。清單不可有重複 caseId、重複路徑、未知或重複 JSON 欄位。只接受受控目錄內相對路徑，禁止符號連結與越界，不自動搜尋未列檔案。
 
@@ -63,4 +63,6 @@ W11j commit 重新依 manifest hash 讀取證據；取得 manifest 對應 apploc
 
 提交收據 Imported 是此 manifest 累計已保存案件，Added 是本次新增；Imported + Exceptions = Total。既有成果不因後來缺檔而刪除，因此收據 Imported 可大於當次 report 的 Eligible，兩者不得混用。沒有 Eligible 且沒有既有成果時不建空 RUN。RUN 完成狀態由已保存案件全集及分類／備註狀態判定，不由最後一次 report 的當下缺檔數決定。
 
-COMMIT 送出前失敗須回滾；COMMIT 回應不明沿用 CommitOutcomeUnknown 與 RunKey，使用新連線查歷史讀取器對帳，再按 manifest 重送，不盲目增加成果。真實 TCP 故障測試涵蓋送出前中斷、已提交但回應遺失，以及回應遺失且原端點無法重連；新建及修復的 RESULT 插入失敗均驗證整筆交易回滾。CLI import-python、歷史 status／export 及正式 manifest 驗收仍待接續。
+COMMIT 送出前失敗須回滾；COMMIT 回應不明沿用 CommitOutcomeUnknown 與 RunKey，使用新連線查歷史讀取器對帳，再按 manifest 重送，不盲目增加成果。真實 TCP 故障測試涵蓋送出前中斷、已提交但回應遺失，以及回應遺失且原端點無法重連；新建及修復的 RESULT 插入失敗均驗證整筆交易回滾。CLI import-python 與歷史 status／export 由 W11k 接入；正式 manifest 驗收仍待接續。
+
+W11k CLI 參數、stdout 與退出碼見 [CLI契約](cli.md)。歷史摘要分開案例與 job；原始嘗試次數未知，不用零 ATTEMPT 代替。報表共用既有四工作表、純文字儲存及原子發布，使用原生快照，不轉造 PreparedReview、不查現況補姓名。保留超過新規則75字的既有備註；過期僅標示匯入時判定，所有歷史成果均不代表現行建議。status／export 不需要原始檔案或部署模型設定，run 拒絕歷史 RUN。

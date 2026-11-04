@@ -15,7 +15,8 @@ public static class ExpertiseReviewCommand
         try
         {
             if(args.Length==0||args is ["--help"])
-            {output.WriteLine("ulist expertise-review <prepare|run|status|export> --help");return 0;}
+            {output.WriteLine("ulist expertise-review <prepare|run|status|export|import-python> --help");return 0;}
+            if(args[0]=="import-python")return await LegacyPythonImportCommand.RunAsync(args[1..],output,ct);
             var action=args[0];
             var required=action switch
             {
@@ -69,7 +70,25 @@ public static class ExpertiseReviewCommand
                 {return Write("ConfigurationUnavailable",3);}
                 run=await new SqlReviewPreparationService(connection).PrepareAsync(scope!,settings,rules,actor!,ct);
             }
-            else run=await new SqlReviewRunStore(connection).FindByKeyAsync(options["--run-key"],ct)??throw new ArgumentException();
+            else
+            {
+                var legacy=await new SqlLegacyPythonImportStore(connection).FindByKeyAsync(options["--run-key"],ct);
+                if(legacy is not null)
+                {
+                    if(action=="run")return Write("LegacyRunNotExecutable",3);
+                    if(action=="status")
+                    {output.WriteLine(JsonSerializer.Serialize(LegacyPythonReviewPresentation.Summary(legacy)));return 0;}
+                    try
+                    {
+                        var receipt=await new ReviewWorkbook().PublishAsync(legacy,options.GetValueOrDefault("--output","自動化學術專長審查結果.xlsx"),options.ContainsKey("--overwrite"),ct);
+                        output.WriteLine(JsonSerializer.Serialize(new{Status="Exported",legacy.RunId,RunKey=legacy.Snapshot.RunKey,Receipt=receipt}));return 0;
+                    }
+                    catch(ReviewExportConflictException){return Write("ExportExists",6);}
+                    catch(OperationCanceledException){throw;}
+                    catch(Exception ex) when(ex is not OutOfMemoryException){return Write("ReportPending",5);}
+                }
+                run=await new SqlReviewRunStore(connection).FindByKeyAsync(options["--run-key"],ct)??throw new ArgumentException();
+            }
             if(action=="export")
             {
                 try
@@ -103,6 +122,8 @@ public static class ExpertiseReviewCommand
         catch(ReviewCommitOutcomeUnknownException ex){output.WriteLine(JsonSerializer.Serialize(new{Status="CommitOutcomeUnknown",ex.RunKey}));return 4;}
         catch(Exception ex) when(ex is ReviewAttemptCommitUnknownException or ReviewResultCommitUnknownException or ReviewRunStateCommitUnknownException)
         {return Write("CommitOutcomeUnknown",4);}
+        catch(InvalidDataException ex) when(ex.Message is "ExpertiseReview.LegacyReportChanged" or "ExpertiseReview.LegacyEvidenceChanged" or "ExpertiseReview.LegacyImportConflict")
+        {return Write("ReviewConflict",6);}
         catch(ReviewRunBusyException){return Write("RunBusy",6);}
         catch(ReviewRunLeaseLostException){return Write("RunLeaseLost",6);}
         catch(ReviewAttemptConflictException){return Write("ReviewConflict",6);}

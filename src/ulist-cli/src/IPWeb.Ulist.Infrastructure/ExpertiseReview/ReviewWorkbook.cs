@@ -12,6 +12,9 @@ public sealed class ReviewExportConflictException() : Exception("ExpertiseReview
 public sealed record ReviewExportReceipt(string Sha256,int Cases,bool Replaced,string? Backup);
 public sealed class ReviewWorkbook
 {
+    public void Build(Stream stream,StoredLegacyPythonImport snapshot)=>Build(stream,LegacyPythonReviewPresentation.Workbook(snapshot));
+    public Task<ReviewExportReceipt> PublishAsync(StoredLegacyPythonImport snapshot,string path,bool overwrite,CancellationToken ct=default)
+        =>PublishAsync(s=>Build(s,snapshot),snapshot.Results.Count,path,overwrite,ct);
     public void Build(Stream stream,ReviewExportSnapshot snapshot)
     {
         var run=snapshot.Run;var states=snapshot.Results.ToDictionary(x=>x.ResultId);
@@ -19,6 +22,18 @@ public sealed class ReviewWorkbook
         var rules=JsonSerializer.Deserialize<ReviewRules>(run.Snapshot.RulesJson,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase})!;
         var frozen=run.Snapshot.Cases.ToDictionary(x=>x.Source.QcRptSeq);
         if(states.Count!=run.Results.Count||run.Results.Any(x=>!states.ContainsKey(x.ResultId)))throw new InvalidDataException("ExpertiseReview.ExportSnapshotMismatch");
+        var cases=run.Results.Select(row=>
+        {
+            var item=frozen[row.QcRptSeq];var state=states[row.ResultId];
+            return new ReviewWorkbookCase(item.CaseId,ReviewReportRow.Create(item,item.Source.UnitName,item.Source.UniversityCode,
+                state.Classification,state.RemarkAggregate,rules.Options),state.RemarkAggregate);
+        }).ToArray();
+        Build(stream,new ReviewWorkbookData(run.RunId,run.Snapshot.RunKey,cases,
+            settings.Decision.Method+" / "+settings.Decision.Model,settings.Remarks.Method+" / "+settings.Remarks.Model,
+            "以RUN凍結案件與原文為準，未讀取歷史人工答案。舊快照未凍結單位或學校代碼時留空，不查現況補值。",[]));
+    }
+    private static void Build(Stream stream,ReviewWorkbookData data)
+    {
         using var doc=SpreadsheetDocument.Create(stream,SpreadsheetDocumentType.Workbook,true);
         var book=doc.AddWorkbookPart();book.Workbook=new Workbook(new Sheets());
         var styles=book.AddNewPart<WorkbookStylesPart>();
@@ -65,36 +80,34 @@ public sealed class ReviewWorkbook
         {
             var groups=Enumerable.Repeat("",19).ToArray();groups[0]="中立資料";groups[8]="AI處理";groups[15]="人工處理";
             yield return(groups,1);yield return(ReviewReportRow.Headers,1);
-            foreach(var row in run.Results)
-            {
-                var item=frozen[row.QcRptSeq];var state=states[row.ResultId];
-                var report=ReviewReportRow.Create(item,item.Source.UnitName,item.Source.UniversityCode,state.Classification,state.RemarkAggregate,rules.Options);
-                yield return(report.Values,report.NeedsReview?4u:0u);
-            }
+            foreach(var item in data.Cases)
+                yield return(item.Row.Values,item.Row.NeedsReview?4u:0u);
         }
         Sheet("正式檢核",Rows(),true);
         IEnumerable<(IReadOnlyList<string>,uint)> Options()
         {
             yield return(new[]{"案例","選項","狀態","備註","支持分類","需人工確認","引用原文"},1);
-            foreach(var row in run.Results)foreach(var item in states[row.ResultId].RemarkAggregate?.Items??[])
-                yield return(new[]{frozen[row.QcRptSeq].CaseId,item.Code,item.Result.Status,item.Result.Note,item.Result.CategorySupported?.ToString()??"未判定",
+            foreach(var row in data.Cases)foreach(var item in row.Remark?.Items??[])
+                yield return(new[]{row.CaseId,item.Code,item.Result.Status,item.Result.Note,item.Result.CategorySupported?.ToString()??"未判定",
                     item.Result.NeedsReview.ToString(),string.Join("；",item.Result.Evidence.Select(x=>x.Field+"：「"+x.Quote+"」"))},item.Result.NeedsReview||item.Result.Status!="ok"?4u:0u);
         }
         Sheet("逐選項備註",Options());
         Sheet("閱讀說明",new (IReadOnlyList<string>,uint)[]{(new[]{"項目","說明"},1),
-            (new[]{"資料範圍","以RUN凍結案件與原文為準，未讀取歷史人工答案。舊快照未凍結單位或學校代碼時留空，不查現況補值。"},0),
+            (new[]{"資料範圍",data.ScopeNote},0),
             (new[]{"人工處理","人工分類與備註留空，供本次後續覆核填寫；既有檔案僅在明示覆寫且備份後替換。"},0),
             (new[]{"字數規則","沿用Python基準：ASCII英文字母0.5，其餘Unicode碼點1；超過35加入K。報表保留基準標示文字。"},0),
             (new[]{"機率","選項機率不是已校準正確率；predicate獨立機率不要求加總為1。"},0)});
-        Sheet("執行摘要",new (IReadOnlyList<string>,uint)[]{(new[]{"項目","值"},1),(new[]{"RUN_ID",run.RunId.ToString()},0),
-            (new[]{"RUN_KEY",run.Snapshot.RunKey},0),(new[]{"案例數",run.Results.Count.ToString(CultureInfo.InvariantCulture)},0),
-            (new[]{"分類方法／模型",settings.Decision.Method+" / "+settings.Decision.Model},0),(new[]{"備註方法／模型",settings.Remarks.Method+" / "+settings.Remarks.Model},0)});
+        Sheet("執行摘要",new (IReadOnlyList<string>,uint)[]{(new[]{"項目","值"},1),(new[]{"RUN_ID",data.RunId.ToString()},0),
+            (new[]{"RUN_KEY",data.RunKey},0),(new[]{"案例數",data.Cases.Count.ToString(CultureInfo.InvariantCulture)},0),
+            (new[]{"分類方法／模型",data.Decision},0),(new[]{"備註方法／模型",data.Remarks},0)}.Concat(data.ExtraSummary.Select(x=>((IReadOnlyList<string>)new[]{x.Key,x.Value},0u))));
         book.Workbook.Save();
     }
     private static Fill Fill(string rgb)=>new(new PatternFill(new ForegroundColor{Rgb="FF"+rgb}){PatternType=PatternValues.Solid});
     private static CellFormat Style(uint font,uint fill)=>new(new Alignment{Vertical=VerticalAlignmentValues.Top,WrapText=true}){FontId=font,FillId=fill,BorderId=0,ApplyFill=true,ApplyFont=true,ApplyAlignment=true};
     private static string Column(int n){var s="";while(n>0){n--;s=(char)('A'+n%26)+s;n/=26;}return s;}
-    public async Task<ReviewExportReceipt> PublishAsync(ReviewExportSnapshot snapshot,string path,bool overwrite,CancellationToken ct=default)
+    public Task<ReviewExportReceipt> PublishAsync(ReviewExportSnapshot snapshot,string path,bool overwrite,CancellationToken ct=default)
+        =>PublishAsync(s=>Build(s,snapshot),snapshot.Results.Count,path,overwrite,ct);
+    private static async Task<ReviewExportReceipt> PublishAsync(Action<Stream> build,int count,string path,bool overwrite,CancellationToken ct)
     {
         path=Path.GetFullPath(path);var directory=Path.GetDirectoryName(path)!;
         if(!Directory.Exists(directory)||Directory.Exists(path))throw new ArgumentException("ExpertiseReview.ExportPathInvalid");
@@ -102,7 +115,7 @@ public sealed class ReviewWorkbook
         var temp=Path.Combine(directory,".review-"+Guid.NewGuid().ToString("N")+".tmp");string? backup=null;
         try
         {
-            await using(var stream=PrivateFile(temp)){Build(stream,snapshot);await stream.FlushAsync(ct);stream.Flush(true);}
+            await using(var stream=PrivateFile(temp)){build(stream);await stream.FlushAsync(ct);stream.Flush(true);}
             var hash=Convert.ToHexStringLower(SHA256.HashData(await File.ReadAllBytesAsync(temp,ct)));
             if(File.Exists(path))
             {
@@ -119,7 +132,7 @@ public sealed class ReviewWorkbook
                 try{ReviewFilePublication.PublishNew(temp,path);}
                 catch(IOException) when(File.Exists(path)){throw new ReviewExportConflictException();}
             }
-            return new(hash,snapshot.Results.Count,backup is not null,backup is null?null:Path.GetFileName(backup));
+            return new(hash,count,backup is not null,backup is null?null:Path.GetFileName(backup));
         }
         finally{if(File.Exists(temp))File.Delete(temp);}
     }

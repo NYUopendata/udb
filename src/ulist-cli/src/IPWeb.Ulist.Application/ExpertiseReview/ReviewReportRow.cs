@@ -1,11 +1,15 @@
 using System.Globalization;
 using IPWeb.Ulist.Domain.ExpertiseReview;
 namespace IPWeb.Ulist.Application.ExpertiseReview;
+public sealed record ReviewReportSource(string CaseId,int Year,string? UniversityName,string? UniversityCode,string? UnitName,string? TeacherName,string PreviousText,string CurrentText);
 public sealed record ReviewReportRow(IReadOnlyList<string> Values,bool NeedsReview)
 {
     public static readonly IReadOnlyList<string> Headers=Array.AsReadOnly(new[]{"案例","年度","學校","學校代碼","單位","教師姓名","去年學術專長","今年學術專長",
         "AI分類","選項機率","AI備註","備註引用原文","備註支持分類","AI需人工確認","AI處理狀態","人工分類","人工備註","需複核","複核原因"});
     public static ReviewReportRow Create(FrozenReviewCase item,string? unit,string? universityCode,Classification? classification,RemarkAggregate? remark,IReadOnlyDictionary<string,string> options)
+        =>Create(new ReviewReportSource(item.CaseId,item.Source.Year,item.Source.UniversityName,universityCode,unit,item.Source.TeacherName,
+            item.Source.PreviousText,item.Source.CurrentText),classification,remark,options);
+    public static ReviewReportRow Create(ReviewReportSource source,Classification? classification,RemarkAggregate? remark,IReadOnlyDictionary<string,string> options)
     {
         var status=classification?.Status??"pending";var remarkStatus=remark?.Status??(status=="ok"?"pending":"skipped");
         var codes=classification?.Codes??[];var reasons=new List<string>();
@@ -25,8 +29,7 @@ public sealed record ReviewReportRow(IReadOnlyList<string> Values,bool NeedsRevi
         if(probabilities.Length==0&&classification?.Probability is double probability)probabilities=Percent(probability);
         var evidence=string.Join("；",(remark?.Evidence??[]).Select(e=>e.Field.Replace("previous_expertise","去年專長",StringComparison.Ordinal)
             .Replace("current_expertise","今年專長",StringComparison.Ordinal)+"：「"+e.Quote+"」"));
-        var source=item.Source;
-        return new(new[]{item.CaseId,source.Year.ToString(CultureInfo.InvariantCulture),source.UniversityName??"",universityCode??"",unit??"",source.TeacherName??"",
+        return new(new[]{source.CaseId,source.Year.ToString(CultureInfo.InvariantCulture),source.UniversityName??"",source.UniversityCode??"",source.UnitName??"",source.TeacherName??"",
             source.PreviousText,source.CurrentText,category,probabilities,remark?.Note??(status=="ok"?"尚未生成備註":"未取得有效分類。"),evidence,
             YesNo(remark?.CategorySupported),YesNo(remark?.NeedsReview),"分類："+status+"；備註："+remarkStatus,"","",reasons.Count>0?"是":"否",string.Join("；",reasons)},reasons.Count>0);
     }
