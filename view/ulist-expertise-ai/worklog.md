@@ -9,3 +9,5 @@
 - [W05a：字數與分類規則有效RED至Python等價](worklogs/W05a.md)
 
 - [W05b：備註規則與多選策略等價](worklogs/W05b.md)
+
+- [W03a：三張AI表與nullable來源欄隔離驗收](worklogs/W03a.md)

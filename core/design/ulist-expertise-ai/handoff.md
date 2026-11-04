@@ -5,13 +5,13 @@
 
 ## Current State
 
-W01/W02及W05a/W05b Domain邊界完成；W05策略接線與完整AC01仍待W07解析。下一步W03三表與nullable欄契約／隔離驗證，再W06執行器及W07 adapters。
+W01/W02完成；W05 Domain及W03a SQL已分邊界提交。W03整體仍缺網站相容，W05完整策略接線／14個API封包oracle仍待；下一步W06設定凍結／SQL執行器。
 
 ## Next Recommended Actions
 
-- 固定三表、FK/唯一性、nullable來源欄及LOG契約，隔離容器有效RED→GREEN。
-- 保留14個API封包oracle待W07，不能降低AC01驗收。
-- B04正式成果路徑已向使用者詢問；Windows網站環境及正式模型／預算仍待確認。
+- W06先固定部署設定、自動載入與作業快照，缺失／無效拒絕建RUN；已建RUN不受設定檔修改影響。
+- 依storage契約接隔離SQL prepare、run lease、逐次attempt及恢復；再接API adapters。
+- W09網站EF/LOG與同案人工流程、W10派工計數仍需Windows驗證。
 
 ## Guardrails / Decisions to Preserve
 
@@ -29,15 +29,16 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w05b-remarks.json`
+- `core/design/ulist-expertise-ai/evidence/w03a-storage.json`
 
 ## File Refs
 
-- `src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/Remarks.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseRemarkRulesTests.cs`
+- `core/design/ulist-expertise-ai/contracts/storage.md`
+- `docker/ulist-import-mssql/06-expertise-review.sql`
+- `docker/ulist-import-mssql/test-expertise-review-schema.py`
 
 ## Command Refs
 
-- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-restore --filter FullyQualifiedName~ExpertiseRemarkRulesTests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w03a-green2.json`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
