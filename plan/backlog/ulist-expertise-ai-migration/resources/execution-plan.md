@@ -11,7 +11,7 @@
 - [x] W02 等價契約與fixtures（160個合成oracle案例；.NET等價驗收待W05/W07）
 - [ ] W03 三張AI表、選定欄位與ERD（W03a隔離SQL通過；網站相容待驗）
 - [ ] W05 Domain與策略（W05a/b完成146個oracle案例；封包解析與策略接線待驗）
-- [ ] W06 SQL儲存、恢復與執行器（W06a設定／快照、W06b1–b3原子prepare及W06c1協調鎖完成；W06c2a收據檔案與W06c2b Started登錄完成；105項SQL、846項一般測試通過，Finish／彙整與實際派工待接）
+- [ ] W06 SQL儲存、恢復與執行器（W06a設定／快照、W06b1–b3原子prepare及W06c1協調鎖完成；W06c2a–c收據檔案、Started及Finish保存完成；144項SQL、846項一般測試通過，RESULT彙整、COMMIT斷線對帳與實際派工待接）
 - [ ] W07 API adapters與逐次費用
 - [ ] W08 CLI與審查Excel
 - [ ] W09 新案關聯、E03來源契約及E05來源欄

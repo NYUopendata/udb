@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IPWeb.Ulist.Infrastructure.ExpertiseReview;
 
-public sealed class SqlReviewAttemptStore
+public sealed partial class SqlReviewAttemptStore
 {
     private readonly SqlReviewRunLease lease;
     private readonly ReviewArtifactStore artifacts;
@@ -84,7 +84,8 @@ public sealed class SqlReviewAttemptStore
                 if(items.RootElement.ValueKind!=JsonValueKind.Array)throw Conflict("AttemptResultInvalid");
                 completed|=items.RootElement.EnumerateArray().Any(x=>x.GetProperty("code").GetString()==key.Job.OptionCode && x.GetProperty("result").GetProperty("status").GetString()=="ok");
             }
-            if(completed || last?.Status=="Succeeded")return new ReviewAttemptStart(ReviewAttemptStartDisposition.JobComplete,last);
+            var succeeded=await Read(c,tx,key.Job,null,t,true);
+            if(completed || succeeded is not null)return new ReviewAttemptStart(ReviewAttemptStartDisposition.JobComplete,succeeded??last);
             if(receipt.OwnerId!=lease.OwnerId)throw Conflict("AttemptOwnerMismatch");
             if(expectedRowVersion is not {Length:8} || !version.AsSpan().SequenceEqual(expectedRowVersion))throw Conflict("ResultVersionConflict");
             if(key.Number>settings.Execution.MaxAttempts)throw Conflict("AttemptLimitReached");
@@ -142,14 +143,16 @@ public sealed class SqlReviewAttemptStore
         =>Read(c,tx,job,null,ct);
     private static Task<StoredReviewAttemptStart?> ReadNumber(SqlConnection c,SqlTransaction tx,ReviewAttemptKey key,CancellationToken ct)
         =>Read(c,tx,key.Job,key.Number,ct);
-    private static async Task<StoredReviewAttemptStart?> Read(SqlConnection c,SqlTransaction? tx,ReviewJob job,int? number,CancellationToken ct)
+    private static async Task<StoredReviewAttemptStart?> Read(SqlConnection c,SqlTransaction? tx,ReviewJob job,int? number,CancellationToken ct,bool successfulOnly=false)
     {
         await using var q=new SqlCommand("""
             SELECT TOP(1) ATTEMPT_ID,ATTEMPT_NO,STATUS,REQUEST_HASH,REQUEST_ARTIFACT_PATH,REQUEST_ARTIFACT_SHA256,STARTED_AT
             FROM dbo.QC_EXPERTISE_AI_ATTEMPT
             WHERE RESULT_ID=@result AND STAGE=@stage AND OPTION_CODE=@option AND (@number IS NULL OR ATTEMPT_NO=@number)
+            AND (@successOnly=0 OR STATUS='Succeeded')
             ORDER BY ATTEMPT_NO DESC;
             """,c,tx);
+        q.Parameters.Add("@successOnly",SqlDbType.Bit).Value=successfulOnly;
         AddJob(q,job);q.Parameters.Add("@number",SqlDbType.Int).Value=(object?)number??DBNull.Value;
         await using var reader=await q.ExecuteReaderAsync(ct);if(!await reader.ReadAsync(ct))return null;
         return new(reader.GetInt64(0),new(job,reader.GetInt32(1)),reader.GetString(2),reader.GetString(3),

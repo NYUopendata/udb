@@ -25,3 +25,5 @@
 - [W06c2a：attempt收據原子保存與hash驗證](worklogs/W06c2a.md)
 
 - [W06c2b：持鎖Started登錄與重試准入](worklogs/W06c2b.md)
+
+- [W06c2c：attempt終態、逐次費用與收據對帳](worklogs/W06c2c.md)

@@ -19,3 +19,9 @@ public sealed class ReviewAttemptCommitUnknownException(Guid runId, ReviewAttemp
     public Guid RunId { get; } = runId;
     public ReviewAttemptKey Key { get; } = key;
 }
+
+public enum ReviewAttemptStatus { Started, Succeeded, RetryableFailure, FatalFailure, Refused, InvalidResponse, Unknown, ArtifactPending }
+public sealed record ReviewAttemptCompletion(ReviewAttemptStatus Status, long? ElapsedMs = null, int? HttpStatus = null,
+    string? ErrorCode = null, string? ProviderRequestId = null, string? UsageJson = null, decimal? EstimatedCost = null,
+    string? Currency = null, string? PriceVersion = null, ReviewArtifactRef? ResponseArtifact = null);
+public sealed record StoredReviewAttempt(StoredReviewAttemptStart Start, ReviewAttemptCompletion Completion, DateTimeOffset? FinishedAt);

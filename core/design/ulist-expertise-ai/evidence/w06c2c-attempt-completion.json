@@ -1,0 +1,831 @@
+{
+  "boundary": "W06c2c",
+  "base_commit": "068bcec22e0911b4bc8cbe64a47b1bbe128e5a66",
+  "scope": "AC07逐次保存與AC15收據對帳子集合，含AC06已成功job阻止新增嘗試",
+  "runs": [
+    {
+      "phase": "red",
+      "path": "/tmp/ulist-ai-w06c2c-red-tests/run-store.trx",
+      "sha256": "27bc595ab79eb39afc2e04acb8b8b8e571c4b55b83c3c19b4c4d7bed99073d90",
+      "counters": {
+        "total": "132",
+        "executed": "132",
+        "passed": "105",
+        "failed": "27",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "completion_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"usage\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0331228"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"array\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0483774"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"response\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.4282863"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"elapsed\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0325806"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.SuccessfulTerminalOutcomeCannotBeReplacedOrEnriched",
+          "outcome": "Failed",
+          "duration": "00:00:00.0341654"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: FatalFailure)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0332591"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: ArtifactPending)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0328444"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"version\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0361780"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"http\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0364972"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"overflow\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0427002"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"started\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0357677"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"request\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0480238"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.KnownMetadataCannotBeErasedOrChangedDuringReconciliation",
+          "outcome": "Failed",
+          "duration": "00:00:00.0491180"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"currency\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0428442"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"job\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0394443"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"run\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0371082"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"price\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0366227"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: RetryableFailure)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0507688"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Succeeded)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0330524"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: InvalidResponse)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0307460"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.LostOwnerCannotFinishButNewOwnerCanReconcileExistingResponse",
+          "outcome": "Failed",
+          "duration": "00:00:00.0344704"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"provider\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0324390"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"rounding\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0467244"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.MissingUsageAndCostStayNullEvenAfterInvalidResponse",
+          "outcome": "Failed",
+          "duration": "00:00:00.0359695"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: Unknown)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0324747"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"negative\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0317838"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Refused)",
+          "outcome": "Failed",
+          "duration": "00:00:00.0363693"
+        }
+      ]
+    },
+    {
+      "phase": "green",
+      "path": "/tmp/ulist-ai-w06c2c-green-tests/run-store.trx",
+      "sha256": "a751c021796488af756e55d9d77d05a34165eb26449a811d51f0ea83b9849226",
+      "counters": {
+        "total": "132",
+        "executed": "132",
+        "passed": "132",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "completion_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"job\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0334387"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"http\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0281403"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"request\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0324247"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"version\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0632829"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: RetryableFailure)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0403518"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"run\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0349432"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"rounding\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0361053"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: FatalFailure)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0379915"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"started\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0356800"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.MissingUsageAndCostStayNullEvenAfterInvalidResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0306156"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: ArtifactPending)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0319943"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"usage\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0351908"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: Unknown)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0327651"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"response\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0551517"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.LostOwnerCannotFinishButNewOwnerCanReconcileExistingResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0362002"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Refused)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0399046"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: InvalidResponse)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0382704"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"overflow\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0418300"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.SuccessfulTerminalOutcomeCannotBeReplacedOrEnriched",
+          "outcome": "Passed",
+          "duration": "00:00:00.0433737"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"currency\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0392719"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"price\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0308698"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"array\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0375619"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"provider\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0360833"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Succeeded)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0501937"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.KnownMetadataCannotBeErasedOrChangedDuringReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0386058"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"negative\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0340087"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"elapsed\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0293390"
+        }
+      ]
+    },
+    {
+      "phase": "reconcile-red",
+      "path": "/tmp/ulist-ai-w06c2c-reconcile-red-tests/run-store.trx",
+      "sha256": "9a2fce008ebbd518292c0e5e525bc6973fb308b30f741a5fd2998b6d43122d86",
+      "counters": {
+        "total": "141",
+        "executed": "141",
+        "passed": "140",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "completion_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: ArtifactPending)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0442685"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"started\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0392808"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"provider\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0331549"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ConcurrentDifferentOutcomesKeepOneTerminalWinner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0387720"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"request\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0349455"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"response\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.4397706"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.KnownMetadataCannotBeErasedOrChangedDuringReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0430554"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: InvalidResponse)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0505024"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"price\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0364941"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"negative\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0331909"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.MissingUsageAndCostStayNullEvenAfterInvalidResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0389331"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.TamperedResponseDoesNotFinishOrDiscardStarted",
+          "outcome": "Passed",
+          "duration": "00:00:00.0365274"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Succeeded)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0475809"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: FatalFailure)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0432232"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: RetryableFailure)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0429613"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.LateRecoveredSuccessStopsNewRetryEvenWhenLatestAttemptFailed",
+          "outcome": "Failed",
+          "duration": "00:00:00.0686089"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"usage\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0426257"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Refused)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0405827"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"rounding\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0362679"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"job\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0312018"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ExplicitZeroAndLargestExactCostArePreserved",
+          "outcome": "Passed",
+          "duration": "00:00:00.0582862"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"array\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0401942"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.SuccessfulTerminalOutcomeCannotBeReplacedOrEnriched",
+          "outcome": "Passed",
+          "duration": "00:00:00.0416338"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.MissingAttemptAndOtherRunsCannotBeFinishedOrReadAsOwn",
+          "outcome": "Passed",
+          "duration": "00:00:00.0599030"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.LostOwnerCannotFinishButNewOwnerCanReconcileExistingResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0457015"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"version\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0462819"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"elapsed\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0325468"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"http\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0318643"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: Unknown)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0438259"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.AmbiguousOrInvalidUsageCannotBecomeCostEvidence(usage: \"{\\\"nested\\\":{\\\"tokens\\\":1,\\\"tokens\\\":2}}\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0376767"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.FailedAndSuccessfulRetriesKeepSeparateUsageAndAdditiveCost",
+          "outcome": "Passed",
+          "duration": "00:00:00.0535264"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.AmbiguousOrInvalidUsageCannotBecomeCostEvidence(usage: \"{\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0314951"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.AmbiguousOrInvalidUsageCannotBecomeCostEvidence(usage: \"{\\\"tokens\\\":1,\\\"tokens\\\":2}\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0437202"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"run\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0328842"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"currency\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0346896"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"overflow\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0371687"
+        }
+      ]
+    },
+    {
+      "phase": "final",
+      "path": "/tmp/ulist-ai-w06c2c-final-tests/run-store.trx",
+      "sha256": "0ca33bf0c0f16394ad8feab1567d53bb2fc455217e4ea56bd75dba46476dee4e",
+      "counters": {
+        "total": "144",
+        "executed": "144",
+        "passed": "144",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "completion_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: FatalFailure)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0458402"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"version\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0311766"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"started\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0279767"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.UpdateFailureRollsBackAllCompletionFieldsAndAllowsReceiptReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:00.1171658"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.LateRecoveredSuccessStopsNewRetryEvenWhenLatestAttemptFailed",
+          "outcome": "Passed",
+          "duration": "00:00:00.0420460"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"job\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0311509"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.MissingAttemptAndOtherRunsCannotBeFinishedOrReadAsOwn",
+          "outcome": "Passed",
+          "duration": "00:00:00.0451200"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"currency\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0266930"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.LostOwnerCannotFinishButNewOwnerCanReconcileExistingResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0440863"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: InvalidResponse)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0401409"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"rounding\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0320234"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: RetryableFailure)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0381057"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: ArtifactPending)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0371304"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.SuccessfulTerminalOutcomeCannotBeReplacedOrEnriched",
+          "outcome": "Passed",
+          "duration": "00:00:00.0409149"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.MissingUsageAndCostStayNullEvenAfterInvalidResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0326899"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Refused)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0381474"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.FailedAndSuccessfulRetriesKeepSeparateUsageAndAdditiveCost",
+          "outcome": "Passed",
+          "duration": "00:00:00.0542579"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"elapsed\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0404679"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.PersistedOutcomesKeepUsageCostRawBytesAndDoNotAggregate(status: Succeeded)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0385488"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ReconciliationFillsMissingEvidenceAndRetainsPriorErrorAndTime(status: Unknown)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0449620"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"empty\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0360314"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ExplicitZeroAndLargestExactCostArePreserved",
+          "outcome": "Passed",
+          "duration": "00:00:00.0524881"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.KnownMetadataCannotBeErasedOrChangedDuringReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0403892"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"provider\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0314903"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"array\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0326379"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.AmbiguousOrInvalidUsageCannotBecomeCostEvidence(usage: \"{\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0366058"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"request\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0326883"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"overflow\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0567620"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.CancelledFinishDoesNotChangeStartedOrConsumeResponse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0338131"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"price\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0290890"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"response\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0573244"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.TamperedResponseDoesNotFinishOrDiscardStarted",
+          "outcome": "Passed",
+          "duration": "00:00:00.0290119"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ResponseMustBindExactRunJobAndRequest(variant: \"run\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0372139"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.AmbiguousOrInvalidUsageCannotBecomeCostEvidence(usage: \"{\\\"tokens\\\":1,\\\"tokens\\\":2}\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0289210"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"usage\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0301636"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.ConcurrentDifferentOutcomesKeepOneTerminalWinner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0400164"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.AmbiguousOrInvalidUsageCannotBecomeCostEvidence(usage: \"{\\\"nested\\\":{\\\"tokens\\\":1,\\\"tokens\\\":2}}\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0279650"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"negative\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0483916"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptCompletionDatabaseTests.InvalidMetadataCannotFinishStarted(variant: \"http\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0312441"
+        }
+      ]
+    }
+  ],
+  "sql": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06c2c-final-tests/run-store.trx",
+    "container_removed": true
+  },
+  "unit_regression": {
+    "phase": "unit",
+    "path": "/tmp/ulist-ai-w06c2c-unit.trx",
+    "sha256": "23535e22a9fd7c7b5a7cc64be6c1226e01d5e1ec224ce3c89940a64b545ff7cf",
+    "counters": {
+      "total": "846",
+      "executed": "846",
+      "passed": "846",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "completion_cases": []
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w06c2c-build.log",
+    "sha256": "434129354a006a82d2b24a80eb1926e7878598c60331cec91c158a47e10aca0d",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/attempt-ledger.md": "999ec819d66ea34ba2a8ffffd4e46d309fae0da412bc7268e5d850cd7365e42f",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs": "b3dc19535d09720a1d17a6d90286ee892777a6793cd35b661bb9cb7b0cbb9e58",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewAttemptStore.cs": "d0ce25e6d247720b3214f2e1d3e151728571b253cd5fc20f179a5f428903cd60",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewAttemptStore.Completion.cs": "ce3890f037a0c6c60a44860f3018ebf8b7ef565ad53a8e2a0e53b509862deaa2",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewAttemptCompletionDatabaseTests.cs": "40cf7bd8930b9db731aeeef822afe3c07d2dfbc3908282d34d598b08475cb0cc"
+  },
+  "iterations": [
+    "27項Finish測試在可編譯stub有效RED，105項既有SQL通過；實作後132項通過。",
+    "擴充真實Start/Finish重試與並行等案例，LateRecoveredSuccessStopsNewRetryEvenWhenLatestAttemptFailed抓到Created而非JobComplete，1項RED。",
+    "修正Start檢查歷次成功、補空usage拒絕、UPDATE失敗回滾與取消，最終39項Finish測試及105項既有SQL共144項通過。"
+  ],
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "僅attempt終態保存與收據對帳；RESULT rowversion彙整、完整執行器、CLI及HTTP尚未接線，不能宣稱AC06/07/15完整通過。",
+    "usage形狀、成本容量與來源欄位完整性已驗；provider欄位語意、費率版本內容與計算公式待W07，不以任意非空JSON當真實usage來源證明。",
+    "失鎖、UPDATE錯誤回滾與預先取消已驗；COMMIT期間真實斷線、磁碟滿及HTTP中斷邊界仍待注入驗收。",
+    "Windows網站與B04正式manifest、正式模型／批次／預算／artifact及切換退役仍未完成。"
+  ]
+}
