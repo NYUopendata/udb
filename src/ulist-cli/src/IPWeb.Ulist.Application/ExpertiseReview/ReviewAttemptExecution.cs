@@ -22,8 +22,9 @@ public sealed record ReviewAttemptExecution(ReviewAttemptStartDisposition Dispos
     ReviewResultState? Result);
 
 public sealed class ReviewAttemptExecutor(IReviewRunLease lease,IReviewArtifactStore artifacts,IReviewAttemptStore attempts,
-    IReviewResultStore results,IReviewAttemptEvaluator evaluator,IReviewTransport transport)
+    IReviewResultStore results,IReviewAttemptEvaluator evaluator,IReviewTransport transport,ReviewDispatchControl? dispatchControl=null)
 {
+    internal ReviewDispatchControl? Dispatch=>dispatchControl;
     public async Task<ReviewAttemptExecution> ExecuteAsync(StoredReviewRun run,ReviewArtifactRef requestReference,CancellationToken ct=default)
     {
         ct.ThrowIfCancellationRequested();
@@ -34,6 +35,7 @@ public sealed class ReviewAttemptExecutor(IReviewRunLease lease,IReviewArtifactS
             ??throw new ReviewAttemptConflictException("AttemptResultUnavailable");
         evaluator.ValidateRequest(run,request,state);
         var settings=ReviewPreparation.ParseSettings(run.Snapshot.SettingsJson);
+        dispatchControl?.ThrowIfStopped();
         var start=await attempts.StartAsync(requestReference,state.RowVersion,dispatch.Token);
         if(start.Disposition!=ReviewAttemptStartDisposition.Created)return new(start.Disposition,null,state);
         await lease.CheckAsync(dispatch.Token);
@@ -41,7 +43,10 @@ public sealed class ReviewAttemptExecutor(IReviewRunLease lease,IReviewArtifactS
         ReviewHttpExchange exchange;
         try
         {
-            exchange=await transport.SendAsync(request.Attempt.Job.Stage,request.Body,settings.Execution.TimeoutSeconds,dispatch.Token);
+            Task<ReviewHttpExchange> Send()=>transport.SendAsync(request.Attempt.Job.Stage,request.Body,settings.Execution.TimeoutSeconds,dispatch.Token);
+            if(dispatchControl is null)exchange=await Send();
+            else if(dispatchControl.TrySend(Send,out var pending))exchange=await pending!;
+            else exchange=new([],new(ReviewHttpOutcome.NotSent,0,ErrorCode:"DispatchStopped",CompletedAt:DateTimeOffset.UtcNow));
         }
         catch(Exception)
         {
@@ -65,6 +70,7 @@ public sealed class ReviewAttemptExecutor(IReviewRunLease lease,IReviewArtifactS
             throw new InvalidOperationException("ExpertiseReview.ResponseArtifactUnavailable");
         }
         var evaluated=await evaluator.EvaluateAsync(run,start.Attempt,response,state,CancellationToken.None);
+        if(evaluated.Assessment.StopDispatch)dispatchControl?.Stop();
         await attempts.FinishAsync(request.Attempt,evaluated.Completion,CancellationToken.None);
         state=await ReviewAttemptEvidence.ProjectAsync(results,state,request.Attempt,evaluated,CancellationToken.None);
         return new(start.Disposition,evaluated,state);

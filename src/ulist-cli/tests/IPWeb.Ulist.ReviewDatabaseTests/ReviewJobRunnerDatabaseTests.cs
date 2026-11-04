@@ -16,23 +16,98 @@ public sealed class ReviewJobRunnerDatabaseTests : IDisposable
         {ct.ThrowIfCancellationRequested();Sent.Add(DateTimeOffset.UtcNow);return Task.FromResult(send(Sent.Count));}
     }
     private sealed record Fixture(string Cs,StoredReviewRun Run,IReviewRunLease Lease,ReviewJob Job,byte[] Body,byte[] Success);
-    private async Task<Fixture> Setup(int max=3)
+    private async Task<Fixture> Setup(int max=3,int count=1)
     {
-        var cs=await ReviewRunDatabaseTests.ConnectionAsync();var initial=ReviewRunDatabaseTests.Snapshot(1);
+        var cs=await ReviewRunDatabaseTests.ConnectionAsync();var initial=ReviewRunDatabaseTests.Snapshot(count);
         var settings=ReviewPreparation.ParseSettings(initial.SettingsJson);
-        var snapshot=ReviewPreparation.Prepare(new(115,"first","all",["batch-1"],1),initial.Cases.Select(x=>x.Source with{CurrentText="短文"}),
+        var snapshot=ReviewPreparation.Prepare(new(115,"first","all",["batch-1"],count),initial.Cases.Select(x=>x.Source with{CurrentText="短文"}),
             settings with{Execution=settings.Execution with{MaxAttempts=max}},JsonSerializer.Deserialize<ReviewRules>(initial.RulesJson,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase})!);
         var run=await new SqlReviewRunStore(cs).SaveAsync(snapshot,"test");var lease=await new SqlReviewRunLeaseProvider(cs).AcquireAsync(run.RunId);
         var item=snapshot.Cases[0];var body=ReviewRequestBuilder.Decision(snapshot,item.CaseId);
         var success=JsonSerializer.SerializeToUtf8Bytes(new{answers=new[]{new{name=item.CaseId,type="choice",choice="A",confidence=.9,probabilities=new[]{new{value="A",probability=.9},new{value="REVIEW",probability=.1}}}}});
         return new(cs,run,lease,new(run.Results[0].ResultId,ReviewStage.Decision,""),body,success);
     }
-    private ReviewJobRunner Runner(Fixture f,IReviewRunLease lease,IReviewTransport transport)
+    private ReviewJobRunner Runner(Fixture f,IReviewRunLease lease,IReviewTransport transport,ReviewDispatchControl? control=null)
     {
         var attempts=new SqlReviewAttemptStore(lease,Artifacts);var results=new SqlReviewResultStore(lease,Artifacts);var evaluator=new ReviewAttemptEvaluator(Artifacts);
-        return new(lease,Artifacts,attempts,results,new(lease,Artifacts,attempts,results,evaluator,transport),new(lease,Artifacts,attempts,results,evaluator));
+        return new(lease,Artifacts,attempts,results,new(lease,Artifacts,attempts,results,evaluator,transport,control),new(lease,Artifacts,attempts,results,evaluator));
     }
     private static ReviewHttpExchange Received(byte[] body,int status=200,string? retry=null)=>new(body,new(ReviewHttpOutcome.Received,12,status,RetryAfter:retry,CompletedAt:DateTimeOffset.UtcNow));
+    private sealed class ConcurrentTransport(Func<ReadOnlyMemory<byte>,Task<ReviewHttpExchange>> send) : IReviewTransport
+    {
+        public int Calls;
+        public Task<ReviewHttpExchange> SendAsync(ReviewStage stage,ReadOnlyMemory<byte> body,int timeoutSeconds,CancellationToken ct=default)
+        {Interlocked.Increment(ref Calls);return send(body);}
+    }
+    private sealed class StopAfterStart(SqlReviewAttemptStore inner,ReviewDispatchControl control) : IReviewAttemptStore
+    {
+        public async Task<ReviewAttemptStart> StartAsync(ReviewArtifactRef request,byte[] version,CancellationToken ct=default)
+        {var started=await inner.StartAsync(request,version,ct);control.Stop();return started;}
+        public Task<StoredReviewAttempt> FinishAsync(ReviewAttemptKey key,ReviewAttemptCompletion completion,CancellationToken ct=default)=>inner.FinishAsync(key,completion,ct);
+        public Task<StoredReviewAttempt?> GetAsync(ReviewAttemptKey key,CancellationToken ct=default)=>inner.GetAsync(key,ct);
+    }
+    [Fact]
+    public async Task StopAfterStartedPersistsNotSentWithoutCallingTransport()
+    {
+        var f=await Setup();await using var lease=f.Lease;using var control=new ReviewDispatchControl();
+        var attempts=new SqlReviewAttemptStore(lease,Artifacts);var key=new ReviewAttemptKey(f.Job,1);
+        var request=await Artifacts.WriteJsonAsync("before-stop",new ReviewRequestReceipt(1,f.Run.RunId,lease.OwnerId,key,f.Run.Snapshot.Cases[0].InputHash,"test",f.Body));
+        var transport=new Transport(_=>throw new InvalidOperationException("must not send"));
+        var executor=new ReviewAttemptExecutor(lease,Artifacts,new StopAfterStart(attempts,control),new SqlReviewResultStore(lease,Artifacts),new ReviewAttemptEvaluator(Artifacts),transport,control);
+        var executed=await executor.ExecuteAsync(f.Run,request);
+        Assert.Empty(transport.Sent);Assert.True(executed.Evaluation!.Assessment.StopDispatch);
+        Assert.Equal(ReviewAttemptStatus.RetryableFailure,executed.Evaluation.Completion.Status);
+        Assert.Equal("DispatchStopped",executed.Evaluation.Completion.ErrorCode);
+        var receipt=await Artifacts.ReadJsonAsync<ReviewResponseReceipt>(executed.Evaluation.Completion.ResponseArtifact!);
+        Assert.Equal(ReviewHttpOutcome.NotSent,receipt.Http!.Outcome);Assert.Empty(receipt.Body);
+        Assert.Equal(executed.Evaluation.Completion,(await attempts.GetAsync(key))!.Completion);
+    }
+    [Fact]
+    public async Task FatalClosesDispatchButAllowsInFlightResponseToFinish()
+    {
+        var f=await Setup(count:2);await using var lease=f.Lease;using var control=new ReviewDispatchControl();
+        var other=f.Run.Snapshot.Cases[1];var otherJob=new ReviewJob(f.Run.Results[1].ResultId,ReviewStage.Decision,"");
+        var otherBody=ReviewRequestBuilder.Decision(f.Run.Snapshot,other.CaseId);
+        var started=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var transport=new ConcurrentTransport(async body=>
+        {
+            if(body.Span.SequenceEqual(f.Body))return Received([123,125],401);
+            started.SetResult();await release.Task;
+            return Received(JsonSerializer.SerializeToUtf8Bytes(new{answers=new[]{new{name=other.CaseId,type="choice",choice="A",confidence=.9,probabilities=new[]{new{value="A",probability=.9},new{value="REVIEW",probability=.1}}}}}));
+        });
+        var runner=Runner(f,lease,transport,control);
+        var inFlight=runner.RunAsync(f.Run,otherJob,otherBody,"test");
+        try
+        {
+            await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            var fatal=await runner.RunAsync(f.Run,f.Job,f.Body,"test");
+            Assert.True(fatal.StopDispatch);Assert.True(control.IsStopped);Assert.False(inFlight.IsCompleted);
+        }
+        finally{release.TrySetResult();}
+        var finished=await inFlight;Assert.Equal(ReviewAttemptStatus.Succeeded,finished.Attempt!.Completion.Status);
+        var remarkJob=new ReviewJob(otherJob.ResultId,ReviewStage.Remarks,"A");
+        var remarkBody=ReviewRequestBuilder.Remark(f.Run.Snapshot,other.CaseId,finished.Result.Classification!,"A");
+        await Assert.ThrowsAsync<ReviewDispatchStoppedException>(()=>runner.RunAsync(f.Run,remarkJob,remarkBody,"test"));
+        Assert.Equal(2,transport.Calls);Assert.Null(await new SqlReviewAttemptStore(lease,Artifacts).GetAsync(new(remarkJob,1)));
+    }
+    [Fact]
+    public async Task FatalInterruptsAnotherJobsRetryWaitWithoutSecondAttempt()
+    {
+        var f=await Setup(count:2);await using var lease=f.Lease;using var control=new ReviewDispatchControl();
+        var transport=new ConcurrentTransport(body=>Task.FromResult(body.Span.SequenceEqual(f.Body)?Received([123,125],429,"3600"):Received([123,125],403)));
+        var runner=Runner(f,lease,transport,control);var waiting=runner.RunAsync(f.Run,f.Job,f.Body,"test");
+        var attempts=new SqlReviewAttemptStore(lease,Artifacts);var deadline=DateTimeOffset.UtcNow.AddSeconds(5);
+        while((await attempts.GetAsync(new(f.Job,1)))?.Completion.Status!=ReviewAttemptStatus.RetryableFailure)
+        {
+            Assert.True(DateTimeOffset.UtcNow<deadline);await Task.Delay(10);
+        }
+        var other=f.Run.Snapshot.Cases[1];var otherJob=new ReviewJob(f.Run.Results[1].ResultId,ReviewStage.Decision,"");
+        var fatal=await runner.RunAsync(f.Run,otherJob,ReviewRequestBuilder.Decision(f.Run.Snapshot,other.CaseId),"test");
+        Assert.True(fatal.StopDispatch);
+        await Assert.ThrowsAsync<ReviewDispatchStoppedException>(()=>waiting.WaitAsync(TimeSpan.FromSeconds(2)));
+        Assert.Equal(2,transport.Calls);Assert.Null(await attempts.GetAsync(new(f.Job,2)));
+    }
     [Fact]
     public async Task RetryWaitsUntilProviderDeadlineAndSuccessfulResumeAddsNoHttp()
     {

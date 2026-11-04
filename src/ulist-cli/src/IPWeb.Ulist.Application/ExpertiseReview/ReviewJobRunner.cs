@@ -34,7 +34,11 @@ public sealed class ReviewJobRunner(IReviewRunLease lease,IReviewArtifactStore a
             var recovery=await reconciler.ReconcileAsync(run,existing.Start.Key,ct);
             latest=recovery.Attempt;state=recovery.Result;assessment=recovery.Evaluation?.Assessment;
             if(Complete())return new(latest,state,false,false);
-            if(assessment?.StopDispatch==true)return new(latest,state,true,recovery.Disposition==ReviewRecoveryDisposition.EvidenceRequired);
+            if(assessment?.StopDispatch==true)
+            {
+                executor.Dispatch?.Stop();
+                return new(latest,state,true,recovery.Disposition==ReviewRecoveryDisposition.EvidenceRequired);
+            }
         }
         while(true)
         {
@@ -43,7 +47,8 @@ public sealed class ReviewJobRunner(IReviewRunLease lease,IReviewArtifactStore a
             if(latest is not null)
             {
                 var status=latest.Completion.Status;
-                if(status==ReviewAttemptStatus.FatalFailure||assessment?.StopDispatch==true)return new(latest,state,true,false);
+                if(status==ReviewAttemptStatus.FatalFailure||assessment?.StopDispatch==true)
+                {executor.Dispatch?.Stop();return new(latest,state,true,false);}
                 if(status==ReviewAttemptStatus.ArtifactPending)return new(latest,state,false,true);
                 if(status==ReviewAttemptStatus.Unknown)
                 {
@@ -57,7 +62,8 @@ public sealed class ReviewJobRunner(IReviewRunLease lease,IReviewArtifactStore a
                 {
                     if(latest.Start.Key.Number>=settings.Execution.MaxAttempts||assessment?.RetryNotBefore is not DateTimeOffset deadline)
                         return new(latest,state,false,false);
-                    while(deadline>DateTimeOffset.UtcNow)
+                    if(executor.Dispatch is not null)await executor.Dispatch.WaitUntilAsync(deadline,ct);
+                    else while(deadline>DateTimeOffset.UtcNow)
                     {
                         var remaining=deadline-DateTimeOffset.UtcNow;
                         if(remaining<=TimeSpan.Zero)break;
@@ -66,6 +72,7 @@ public sealed class ReviewJobRunner(IReviewRunLease lease,IReviewArtifactStore a
                 }
                 else return new(latest,state,false,false);
             }
+            executor.Dispatch?.ThrowIfStopped();
             var key=new ReviewAttemptKey(job,(latest?.Start.Key.Number??0)+1);
             var request=new ReviewRequestReceipt(1,run.RunId,lease.OwnerId,key,frozen.InputHash,actor,requestBody,reason,acknowledge,price);
             var path=$"{run.RunId:N}/requests/{ReviewPreparation.Hash(ReviewPreparation.CanonicalJson(request))}.json";

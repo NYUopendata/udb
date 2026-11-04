@@ -95,7 +95,8 @@ public static class ReviewResponseInspector
             var http=response.Http;
             if(http is null)return Result(ReviewAttemptStatus.Unknown,error:"HttpMetadataMissing");
             if(http.Outcome==ReviewHttpOutcome.Unknown)return Result(ReviewAttemptStatus.Unknown,error:http.ErrorCode is "Timeout" or "Cancelled"?http.ErrorCode:"TransportFailure");
-            if(http.Outcome==ReviewHttpOutcome.NotSent)return Result(ReviewAttemptStatus.RetryableFailure,error:"CancelledBeforeSend");
+            if(http.Outcome==ReviewHttpOutcome.NotSent)return Result(ReviewAttemptStatus.RetryableFailure,
+                http.ErrorCode=="DispatchStopped",error:http.ErrorCode=="DispatchStopped"?"DispatchStopped":"CancelledBeforeSend");
             if(http.Outcome!=ReviewHttpOutcome.Received||http.HttpStatus is null or <100 or >599)throw new ArgumentException("ExpertiseReview.ResponseAssessmentInvalid");
             var errorObject=Get(root,"error");
             if(QuotaCodes.Contains(Text(Get(errorObject,"code"))??"")||Text(Get(errorObject,"type"))=="insufficient_quota")
