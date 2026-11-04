@@ -1,0 +1,324 @@
+{
+  "boundary": "W11b",
+  "base_commit": "ffd73f89cdb3f388bdb6efe88818ebc877b1a7d7",
+  "scope": "B04明示manifest、逐檔hash、單案／共用檔案例外與核對指紋",
+  "red": {
+    "path": "/tmp/ulist-ai-w11b-red.trx",
+    "sha256": "3b01b6e54cee8703fcf883eed668e8a481153ecb8b485d2deef6c35abbeb33fa",
+    "counters": {
+      "total": "27",
+      "executed": "27",
+      "passed": "0",
+      "failed": "27",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingOrChangedCaseArtifactOnlyExcludesThatCase(changed: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"version\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"unknown-field\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DuplicatePropertiesAndMalformedJsonAreRejected(json: \"{\\\"schemaVersion\\\":1,\\\"schemaVersion\\\":1}\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingSharedArtifactMakesEveryCaseAnException(role: \"prepared\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"a\\\\b\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.SymlinkArtifactIsNotRead",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"unknown-ref-field\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingSharedArtifactMakesEveryCaseAnException(role: \"run\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"hash\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.EveryDeclaredFileIsVerifiedWithoutChangingOriginalBytes",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"duplicate-case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DirectoryInPlaceOfArtifactIsUnreadableNotVerified",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"baseline\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"../outside\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactStateChangesInvalidateReportHash",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"duplicate-file\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.CancellationDoesNotReturnPartialApproval",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DuplicatePropertiesAndMalformedJsonAreRejected(json: \"{\\\"prepared\\\":{\\\"path\\\":\\\"a\\\",\\\"path\\\":\\\"b\\\"}}\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DuplicatePropertiesAndMalformedJsonAreRejected(json: \"{truncated\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.OptionalRemarksAndJournalArePinnedWhenDeclared",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"/absolute\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingOrChangedCaseArtifactOnlyExcludesThatCase(changed: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.PinnedManifestRejectsChangedBytesBeforeReturningAReport",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"empty-case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingSharedArtifactMakesEveryCaseAnException(role: \"decisions\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"nested/../../outside\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "negative_control": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11b-hash-red.trx",
+      "sha256": "533190d76383608cf17f155d0ab1000afc7c2b3d10991a52e8b544949243f19d",
+      "counters": {
+        "total": "2",
+        "executed": "2",
+        "passed": "1",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingOrChangedCaseArtifactOnlyExcludesThatCase(changed: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingOrChangedCaseArtifactOnlyExcludesThatCase(changed: False)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "mutation": "以hash長度取代內容比對，變更檔案誤計2案例通過而非1；測試失敗後已逐byte還原。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11b-unit.trx",
+    "sha256": "3b0e25a8707d79817ea98552882152db331a9abc6c2b3c66f4ccdf7a9da8a44a",
+    "counters": {
+      "total": "1237",
+      "executed": "1237",
+      "passed": "1237",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DuplicatePropertiesAndMalformedJsonAreRejected(json: \"{truncated\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingSharedArtifactMakesEveryCaseAnException(role: \"prepared\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DirectoryInPlaceOfArtifactIsUnreadableNotVerified",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"empty-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"/absolute\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"unknown-ref-field\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingOrChangedCaseArtifactOnlyExcludesThatCase(changed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"unknown-field\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.CancellationDoesNotReturnPartialApproval",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"duplicate-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"version\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"a\\\\b\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"nested/../../outside\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.SymlinkArtifactIsNotRead",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingSharedArtifactMakesEveryCaseAnException(role: \"decisions\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DuplicatePropertiesAndMalformedJsonAreRejected(json: \"{\\\"prepared\\\":{\\\"path\\\":\\\"a\\\",\\\"path\\\":\\\"b\\\"}}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.OptionalRemarksAndJournalArePinnedWhenDeclared",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingOrChangedCaseArtifactOnlyExcludesThatCase(changed: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactTraversalIsRejected(path: \"../outside\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"duplicate-file\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.PinnedManifestRejectsChangedBytesBeforeReturningAReport",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.EveryDeclaredFileIsVerifiedWithoutChangingOriginalBytes",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.MissingSharedArtifactMakesEveryCaseAnException(role: \"run\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.ArtifactStateChangesInvalidateReportHash",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"baseline\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.DuplicatePropertiesAndMalformedJsonAreRejected(json: \"{\\\"schemaVersion\\\":1,\\\"schemaVersion\\\":1}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonPackageReaderTests.InvalidManifestCannotProduceAReport(variant: \"hash\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11b-build.log",
+    "sha256": "807187ba34fa365c704bd473b689e90e0d498f61e0371caa1eb1595ae4bd85f1",
+    "result": "passed; zero warnings/errors"
+  },
+  "sql": "本輪未修改SQL或執行器，未重跑SQL；最近W08c 254 SQL與15 DDL不構成B04 SQL證據。",
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "b9d3e987c11b01c66563b33c6d019a60aaeaae0b426e7c20baddd379d4706e33",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonPackageReader.cs": "89dc511ddbbeeaf2b8cbe3a08e3a3e38944e6e38ca7b303e3e893c0f3a392700",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonPackageReaderTests.cs": "19912c44249453930d5bd8b2f8cb6a633a22a5c7d4adab38322eb7774faad1c0"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "只驗manifest結構及逐檔位元組；合成檔案並非完整Python原生成果，尚未驗證prepared、run、分類及備註語意。",
+    "VerifiedCases不是可提交成功數；後續解析與commit須重讀原hash，尚未接入SQL report/commit或CLI。",
+    "正式manifest、Windows環境、費率來源與全量／正式切換／退役仍待完成。"
+  ]
+}

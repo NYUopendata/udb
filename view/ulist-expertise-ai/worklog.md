@@ -63,3 +63,5 @@
 - [W08c：非空CLI跨程序中斷與恢復驗收](worklogs/W08c.md)
 
 - [W11a：Python成果唯一連案與report指紋](worklogs/W11a.md)
+
+- [W11b：Python成果manifest與逐檔核對](worklogs/W11b.md)
