@@ -7,6 +7,7 @@ public sealed class ExpertiseReviewCommandTests
     [InlineData("prepare")]
     [InlineData("run")]
     [InlineData("status")]
+    [InlineData("export")]
     public async Task HelpHasNoRemovedModelOrMethodFlags(string action)
     {
         var output=new StringWriter();var error=new StringWriter();

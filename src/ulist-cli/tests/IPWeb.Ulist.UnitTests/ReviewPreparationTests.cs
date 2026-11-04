@@ -168,4 +168,20 @@ public sealed class ReviewPreparationTests
         }
         finally {Directory.Delete(path,true);}
     }
+    [Fact]
+    public void DisplayMetadataIsFrozenAndExcludedFromApiInputWhileLegacyNullsKeepCanonicalShape()
+    {
+        var rows=Cases;var settings=ReviewPreparation.ParseSettings(SettingsJson);
+        var original=ReviewPreparation.Prepare(Scope,rows,settings,Rules);
+        var legacy=ReviewPreparation.CanonicalJson(rows[0]);
+        Assert.DoesNotContain("unitName",legacy);Assert.DoesNotContain("universityCode",legacy);
+        rows[0]=rows[0] with{UnitName="frozen-unit",UniversityCode="001"};
+        var changed=ReviewPreparation.Prepare(Scope,rows,settings,Rules);
+        Assert.NotEqual(original.RunKey,changed.RunKey);
+        Assert.Equal(original.Cases[1].ApiInputHash,changed.Cases[1].ApiInputHash);
+        Assert.Equal("frozen-unit",changed.Cases[1].Source.UnitName);
+        var roundtrip=System.Text.Json.JsonSerializer.Deserialize<ReviewCase>(legacy,new System.Text.Json.JsonSerializerOptions{PropertyNamingPolicy=System.Text.Json.JsonNamingPolicy.CamelCase})!;
+        Assert.Equal(legacy,ReviewPreparation.CanonicalJson(roundtrip));
+    }
+
 }

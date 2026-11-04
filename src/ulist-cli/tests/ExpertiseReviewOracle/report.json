@@ -1,0 +1,697 @@
+{
+  "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+  "source_sha256": "b81025f7ddd13bcf10420dbc43d8bfde62e28614be4579a62f8f67e4e774f90e",
+  "headers": [
+    "案例",
+    "年度",
+    "學校",
+    "學校代碼",
+    "單位",
+    "教師姓名",
+    "去年學術專長",
+    "今年學術專長",
+    "AI分類",
+    "選項機率",
+    "AI備註",
+    "備註引用原文",
+    "備註支持分類",
+    "AI需人工確認",
+    "AI處理狀態",
+    "人工分類",
+    "人工備註",
+    "需複核",
+    "複核原因"
+  ],
+  "options": {
+    "A": "正確無誤",
+    "D": "錯字",
+    "K": "過長"
+  },
+  "cases": [
+    {
+      "name": "pending",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": null,
+      "remark": null,
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "未取得分類",
+        "",
+        "未取得有效分類。",
+        "",
+        "未判定",
+        "未判定",
+        "分類：pending；備註：skipped",
+        "",
+        "",
+        "是",
+        "AI分類未完成；AI備註未執行"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "choice",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "ok",
+        "note": "專長明確",
+        "category_supported": true,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "是",
+        "否",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "否",
+        ""
+      ],
+      "yellow": false
+    },
+    {
+      "name": "predicate",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "D",
+          "REVIEW"
+        ],
+        "probability": 0.9,
+        "probabilities": {
+          "A": 0.1,
+          "D": 0.85,
+          "REVIEW": 0.7
+        }
+      },
+      "remark": {
+        "status": "ok",
+        "note": "專長明確",
+        "category_supported": true,
+        "needs_review": true,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "D、REVIEW｜錯字；待人工確認",
+        "A：10.00%；D：85.00%；REVIEW：70.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "是",
+        "是",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "是",
+        "AI分類待人工確認；AI備註要求人工確認"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "length",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "D",
+          "K"
+        ],
+        "probability": null,
+        "probabilities": {
+          "D": 0.9
+        },
+        "length_check": {
+          "exceeded": true,
+          "reporting_length": 36
+        }
+      },
+      "remark": {
+        "status": "ok",
+        "note": "專長明確",
+        "category_supported": true,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+        "D、K｜錯字；過長（Python字數檢核：36中文字當量，超過35字）",
+        "D：90.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "是",
+        "否",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "是",
+        "Python字數檢核超過35字，請複核"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "refusal",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "refusal",
+        "codes": []
+      },
+      "remark": null,
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "未取得分類",
+        "",
+        "未取得有效分類。",
+        "",
+        "未判定",
+        "未判定",
+        "分類：refusal；備註：skipped",
+        "",
+        "",
+        "是",
+        "AI分類拒答；AI備註未執行"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "error",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "error",
+        "codes": []
+      },
+      "remark": null,
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "未取得分類",
+        "",
+        "未取得有效分類。",
+        "",
+        "未判定",
+        "未判定",
+        "分類：error；備註：skipped",
+        "",
+        "",
+        "是",
+        "AI分類失敗；AI備註未執行"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "remark-pending",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": null,
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "尚未生成備註",
+        "",
+        "未判定",
+        "未判定",
+        "分類：ok；備註：pending",
+        "",
+        "",
+        "是",
+        "AI備註未完成"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "remark-error",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "error",
+        "note": "專長明確",
+        "category_supported": true,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "是",
+        "否",
+        "分類：ok；備註：error",
+        "",
+        "",
+        "是",
+        "AI備註失敗"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "remark-refusal",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "refusal",
+        "note": "專長明確",
+        "category_supported": true,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "是",
+        "否",
+        "分類：ok；備註：refusal",
+        "",
+        "",
+        "是",
+        "AI備註拒答"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "unsupported",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "ok",
+        "note": "專長明確",
+        "category_supported": false,
+        "needs_review": true,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "否",
+        "是",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "是",
+        "AI備註不支持分類；AI備註要求人工確認"
+      ],
+      "yellow": true
+    },
+    {
+      "name": "unknown-support",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "ok",
+        "note": "專長明確",
+        "category_supported": null,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "專長明確",
+        "今年專長：「新專長」",
+        "未判定",
+        "否",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "否",
+        ""
+      ],
+      "yellow": false
+    },
+    {
+      "name": "formula",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "=HYPERLINK(\"https://invalid\")",
+        "teacher_name": "合成姓名",
+        "previous": "+SUM(1,2)",
+        "current_text": "@文字"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "ok",
+        "note": "=1+1",
+        "category_supported": true,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "current_expertise",
+            "quote": "新專長"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "=HYPERLINK(\"https://invalid\")",
+        "合成姓名",
+        "+SUM(1,2)",
+        "@文字",
+        "A｜正確無誤",
+        "90.00%",
+        "=1+1",
+        "今年專長：「新專長」",
+        "是",
+        "否",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "否",
+        ""
+      ],
+      "yellow": false
+    },
+    {
+      "name": "quote-field",
+      "row": {
+        "case_id": "case-000001",
+        "year": 115,
+        "university": "合成學校",
+        "university_id": "001",
+        "unit": "測試系",
+        "teacher_name": "合成姓名",
+        "previous": "舊專長",
+        "current_text": "新專長"
+      },
+      "result": {
+        "status": "ok",
+        "codes": [
+          "A"
+        ],
+        "probability": 0.9
+      },
+      "remark": {
+        "status": "ok",
+        "note": "專長明確",
+        "category_supported": true,
+        "needs_review": false,
+        "evidence": [
+          {
+            "field": "previous_expertise",
+            "quote": "舊專長"
+          },
+          {
+            "field": "current_expertise",
+            "quote": "新專長",
+            "code": "A"
+          }
+        ]
+      },
+      "expected": [
+        "case-000001",
+        "115",
+        "合成學校",
+        "001",
+        "測試系",
+        "合成姓名",
+        "舊專長",
+        "新專長",
+        "A｜正確無誤",
+        "90.00%",
+        "專長明確",
+        "去年專長：「舊專長」；今年專長：「新專長」",
+        "是",
+        "否",
+        "分類：ok；備註：ok",
+        "",
+        "",
+        "否",
+        ""
+      ],
+      "yellow": false
+    }
+  ]
+}

@@ -61,6 +61,7 @@ public sealed class ReviewCaseDatabaseTests : IAsyncLifetime
         Assert.Equal(" 去年普通研究 ",p.Cases[0].Source.PreviousText);
         Assert.Equal("另一案去年研究",p.Cases[1].Source.PreviousText);
         Assert.Equal(" 錯誤來源研究 ",p.Cases[2].Source.CurrentText);
+        Assert.Equal("unit",p.Cases[0].Source.UnitName);Assert.Equal("unit2",p.Cases[1].Source.UnitName);
         Assert.Equal("normal-row",p.Cases[0].Source.SourceRowId); Assert.Equal("wrong-row",p.Cases[2].Source.SourceRowId);
         Assert.Equal(" [已隱去] [已隱去] [已隱去] 量子😀 ",p.Cases[0].ApiInput.CurrentExpertise);
         Assert.Contains("\"resolvedPeriodKey\":\"p115\"",p.ScopeJson);Assert.Contains("\"resolvedSemester\":1",p.ScopeJson);

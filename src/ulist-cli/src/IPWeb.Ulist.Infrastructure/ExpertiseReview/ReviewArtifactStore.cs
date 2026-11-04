@@ -64,7 +64,7 @@ public sealed class ReviewArtifactStore : IReviewArtifactStore
                 await stream.WriteAsync(data,ct);await stream.FlushAsync(ct);stream.Flush(true);
             }
             ct.ThrowIfCancellationRequested();Resolve(relativePath);
-            try{File.Move(temp,path,false);}
+            try{ReviewFilePublication.PublishNew(temp,path);}
             catch(IOException) when(File.Exists(path)){return await ExistingAsync(relativePath,hash,ct);}
             return new(relativePath,hash);
         }

@@ -16,7 +16,7 @@ public sealed record ReviewScope(int Year, string Section, string Source, IReadO
     string? ResolvedPeriodKey = null, int? ResolvedSemester = null);
 public sealed record ReviewCase(int QcRptSeq, string BatchId, string Provider, string DataSource, int Year, string Section,
     string PeriodKey, string UniversityKey, string TeacherKey, string? TeacherName, string? TeacherSourceId,
-    string? UniversityName, string PreviousText, string CurrentText, string Active, string CheckStatus, string? SourceRowId = null);
+    string? UniversityName, string PreviousText, string CurrentText, string Active, string CheckStatus, string? SourceRowId = null, string? UnitName = null, string? UniversityCode = null);
 public sealed record ReviewApiInput(string PreviousExpertise, string CurrentExpertise);
 public sealed record FrozenReviewCase(string CaseId, ReviewCase Source, ReviewApiInput ApiInput, string InputHash, string ApiInputHash);
 public sealed record PreparedReview(string RunKey, string InputHash, string RulesHash, string SettingsHash,

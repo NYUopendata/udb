@@ -57,3 +57,5 @@
 - [W06l：RUN狀態提交故障與新持有者恢復](worklogs/W06l.md)
 
 - [W08a：審查CLI準備、執行與狀態入口](worklogs/W08a.md)
+
+- [W08b：Review Excel匯出與證據排他發布](worklogs/W08b.md)

@@ -11,9 +11,9 @@
 - [x] W02 等價契約與fixtures（160個合成oracle案例；.NET等價驗收待W05/W07）
 - [ ] W03 三張AI表、選定欄位與ERD（W03a隔離SQL通過；網站相容待驗）
 - [ ] W05 Domain與策略（W05a/b與W07a覆蓋160個oracle案例，156等價、4個依新備註規則差異；策略接線待驗）
-- [ ] W06 SQL儲存、恢復與執行器（W06a–f設定／原子prepare／協調鎖／收據／彙整及COMMIT故障驗證完成；243項SQL、1158項一般測試通過；AI備註依使用者改為75字且禁止表情符號，W06g–k單次派工、收據恢復、job有限重試、共用停止、RUN狀態與受限排程已驗；W06l新增RUN狀態COMMIT故障已驗，跨程序CLI演練待驗）
+- [ ] W06 SQL儲存、恢復與執行器（W06a–f設定／原子prepare／協調鎖／收據／彙整及COMMIT故障驗證完成；243項SQL、1179項一般測試通過；AI備註依使用者改為75字且禁止表情符號，W06g–k單次派工、收據恢復、job有限重試、共用停止、RUN狀態與受限排程已驗；W06l新增RUN狀態COMMIT故障已驗，跨程序CLI演練待驗）
 - [ ] W07 API adapters與逐次費用（W07a–e封包解析、白名單請求、單次HTTP、費用公式與收據到終態判讀完成；RUN重試排程已接，正式費率來源待接）
-- [ ] W08 CLI與審查Excel（W08a prepare/run/status已接；獨立程序驗prepare/status與空RUN續跑，export/import-python、非空中斷與全量驗收待完成）
+- [ ] W08 CLI與審查Excel（W08a prepare/run/status、W08b review Excel/export已接；13組Python報表逐欄、非空pending匯出與覆寫備份已驗，import-python、非空API中斷與全量驗收待完成）
 - [ ] W09 新案關聯、E03來源契約及E05來源欄
 - [ ] W10 E08派工與完成數
 - [ ] W11 B04既有Python成果承接

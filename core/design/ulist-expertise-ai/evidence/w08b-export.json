@@ -1,0 +1,398 @@
+{
+  "boundary": "W08b",
+  "base_commit": "30c46dd2460c59198ea7badf1ce6c1a57470f4a9",
+  "scope": "review Excel投影、SQL讀取與export發布；補凍結顯示欄並修正已重現的Unix新檔競態",
+  "red": {
+    "path": "/tmp/ulist-ai-w08b-red-valid.trx",
+    "sha256": "6266212f1f4ef03d7285d17e87c691b95896a431db29ee99dacf6522af09f82f",
+    "counters": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.AllProductionReportOracleRowsMatchPython",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w08b-final-unit-ok.trx",
+    "sha256": "2fb164f0b1691ace710332a10680c98ae07c89a09c6ae5bf38d72f6ccc86f6c6",
+    "counters": {
+      "total": "1179",
+      "executed": "1179",
+      "passed": "1179",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"error\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.WorkbookHasCanonicalColumnsAndFormulaTextAndValidOpenXml",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"quote-field\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"remark-refusal\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"remark-error\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.MultipleOptionRemarksRemainSeparateRows",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.ConcurrentExportsWithoutOverwritePublishExactlyOnce",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewPreparationTests.DisplayMetadataIsFrozenAndExcludedFromApiInputWhileLegacyNullsKeepCanonicalShape",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"unsupported\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"pending\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.ExistingManualWorkbookRequiresExplicitOverwriteAndExactBackup",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"refusal\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"choice\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentConflictingPublishHasExactlyOneWinner",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"formula\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.InvalidExcelTextNeverReplacesOriginalOrLeavesTemporaryFile(oversized: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"length\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentIdenticalPublishConvergesWithoutPendingFiles",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"remark-pending\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"unknown-support\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.InvalidExcelTextNeverReplacesOriginalOrLeavesTemporaryFile(oversized: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"predicate\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w08b-verified-sql-tests/run-store.trx",
+    "sha256": "63d5b6da848b530c9b16ecd1d1fc27a768d28fd504cd45e8365b151626f480de",
+    "counters": {
+      "total": "243",
+      "executed": "243",
+      "passed": "243",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.PrepareAndStatusUseRealProcessAndPreserveSnapshotOnRepeat",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.RunEmptySnapshotInNewProcessesIgnoresChangedDeploymentAndPreservesCompletion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.MissingApiKeyRejectsBeforeStartedOrRunStateMutation",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w08b-verified-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w08b-final-build-ok.log",
+    "sha256": "c1a023e782cfaab4f8a0a0b732f815dc463b6d12037d7ca89c8ac3bba1933d60",
+    "result": "passed; zero warnings/errors"
+  },
+  "oracle": {
+    "fixture": "src/ulist-cli/tests/ExpertiseReviewOracle/report.json",
+    "sha256": "90597f32631ec473b08266f28c3f061321c994d0351b1e981f1774a10555e843",
+    "cases": 13,
+    "baseline": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "method": "獨立執行凍結Python export_production後以openpyxl讀欄值及整列標黃；.NET逐案比對"
+  },
+  "publication_failure": {
+    "report": {
+      "path": "/tmp/ulist-ai-w08b-unit.trx",
+      "sha256": "131ade3d861be50b6182cceb901f048ebbb84c07e3fb9fb997f8122e7a18a162",
+      "counters": {
+        "total": "1175",
+        "executed": "1175",
+        "passed": "1174",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"pending\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.InvalidExcelTextNeverReplacesOriginalOrLeavesTemporaryFile(oversized: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"remark-error\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"unsupported\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"choice\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"length\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"unknown-support\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"error\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"quote-field\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"refusal\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"remark-pending\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.InvalidExcelTextNeverReplacesOriginalOrLeavesTemporaryFile(oversized: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.WorkbookHasCanonicalColumnsAndFormulaTextAndValidOpenXml",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"predicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentIdenticalPublishConvergesWithoutPendingFiles",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewWorkbookTests.ExistingManualWorkbookRequiresExplicitOverwriteAndExactBackup",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"remark-refusal\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewReportRowTests.ProductionReportOracleRowMatchesPython(name: \"formula\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentConflictingPublishHasExactlyOneWinner",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "observed": "ConcurrentConflictingPublishHasExactlyOneWinner實際觀察兩個不同內容的成功發布者",
+    "correction": "Unix以同目錄hard link原子排他建立；Windows保持原生不覆寫move，無不安全fallback",
+    "repetitions": [
+      {
+        "iteration": 1,
+        "exit_code": 0
+      },
+      {
+        "iteration": 2,
+        "exit_code": 0
+      },
+      {
+        "iteration": 3,
+        "exit_code": 0
+      },
+      {
+        "iteration": 4,
+        "exit_code": 0
+      },
+      {
+        "iteration": 5,
+        "exit_code": 0
+      },
+      {
+        "iteration": 6,
+        "exit_code": 0
+      },
+      {
+        "iteration": 7,
+        "exit_code": 0
+      },
+      {
+        "iteration": 8,
+        "exit_code": 0
+      },
+      {
+        "iteration": 9,
+        "exit_code": 0
+      },
+      {
+        "iteration": 10,
+        "exit_code": 0
+      }
+    ]
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/cli.md": "eef003792c72e75b0facf36a9e38612b928dd476e02067d52f1ea824ea27cb16",
+    "core/design/ulist-expertise-ai/contracts/review-export.md": "af7ec223bde5fb6a10cd41a20d6581775aa8e8584d56f2dc959bd20ef28f2fca",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs": "752700cb87eaeda0a565598303abed708b52ab7f379cba38ee087121fa0feef8",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewReportRow.cs": "cfcb019ba89c79d8f67d856dc6f196f1d412066b87f8e657b3dce3e588cf7cf3",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewArtifactStore.cs": "40e2ad3eed035b456232563a4847eb67d22935c41fd6f2c16b28dbd31d50759a",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewFilePublication.cs": "0e8d22a8be0edfa45fd289f631a62ce251868093648f77d2c6f0ae328bb33b2d",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewWorkbook.cs": "c0ea198183af3cc621fa9015d46cb920f6758df35c432733b6ee6601dbc3f8ec",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewExportQuery.cs": "49b8e531e9742aae881bdbb3fb24d1eb92ba993994cee462855d792a3d843eb8",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewCaseQuery.cs": "701ff257cba7a8ef9562d01d9fd54310b34a19933a44bb30de8b8c6a4205aeba",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewResultStore.cs": "a3131a17f364c5e6b01c365f669bbe76d5b2de72ea2aadb2be15aa524db54cad",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliEntrypoint.cs": "f9f7cc2fe3a1828a304947a80b118a8fccb5c4e0ef6b84acc8c066f29d0a224e",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs": "d92ac553cc5f10cefedcf739110d50fb06e8648d785646e01446e00077efa62b",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewReportRowTests.cs": "00e06c24eaf4dad559e53f8b3badbe9526c146a8991851d4eb5cd7f49e0ef055",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewWorkbookTests.cs": "7c00601575dd0c04deff27f423381d797200e415aaced92c6309cae2463c2805",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewPreparationTests.cs": "5f6d26ebb513aede13ef155c4b8da81b91ec53eafdef1afe0fb78f6eba1fae63",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseReviewCommandTests.cs": "45c3b730d1d30b60c6144545987938bdd3dd5272834db55bd420cbb82a459b8b",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "94d5cc7da121f630346efd63c33a799c0af53ae00cbcde530c8ed9630894a8ad",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCaseDatabaseTests.cs": "360d961175b7a5d0a6ad11877470ff7888430ff84088b65c4d5566d24ae0a0a6",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliDatabaseTests.cs": "f1af0d7eb5fe6be0aabe832238cdd56eff665d09e6cf75af181a1be55467c8e3",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/generate_report.py": "14e508901b9cc0dfbac3305f25156e08ce60ba596f350542eea8e21c0f614f4d",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/report.json": "90597f32631ec473b08266f28c3f061321c994d0351b1e981f1774a10555e843"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "import-python尚未實作；非空API跨程序中斷、正式費率來源與全量16,720案例仍待驗。",
+    "本輪未證明Windows Excel實際渲染或Windows發布分支，不能以Linux OpenXML結構檢查代替。",
+    "網站/E08、B04正式manifest、正式切換與Python退役未完成；未正式寫入、付費呼叫或推送。"
+  ]
+}

@@ -70,7 +70,7 @@ public sealed class SqlReviewCaseQuery(string connectionString) : IReviewCaseQue
                 || provider=="TVEDB" && Text(20)!="Tech")throw Invalid("CaseSourceInvalid");
             if(scope.Source!="all" && provider!=scope.Source)continue;
             rows.Add(new(qc,batch,provider,dataSource,scope.Year,scope.Section,period,Text(2)!,Text(3)!,
-                Text(16),Text(21),Text(19),Text(4)!,Text(15)!,Text(5)!,Text(6)!,sourceRow));
+                Text(16),Text(21),Text(19),Text(4)!,Text(15)!,Text(5)!,Text(6)!,sourceRow,Text(22),Text(23)));
         }
         return ReviewPreparation.Prepare(scope with {ResolvedPeriodKey=period,ResolvedSemester=semester},rows,settings,rules);
     }
@@ -103,7 +103,7 @@ public sealed class SqlReviewCaseQuery(string connectionString) : IReviewCaseQue
           CASE WHEN q.DATA_SOURCE='SYS_B_TEACHER' THEN n.EXPERTISE ELSE w.EXPERTISE END,
           CASE WHEN q.DATA_SOURCE='SYS_B_TEACHER' THEN n.TEACHER_NAME ELSE w.TEACHER_NAME END,n.IMPORT_TYPE,
           u.RPT_MST_KEY,u.UNIVERSITY_NAME,u.UNIVERSITY_TYPE,
-          CASE WHEN q.DATA_SOURCE='SYS_B_TEACHER' THEN n.CUSTOMIEZ_TEACHER_ID ELSE w.CUSTOMIEZ_TEACHER_ID END
+          CASE WHEN q.DATA_SOURCE='SYS_B_TEACHER' THEN n.CUSTOMIEZ_TEACHER_ID ELSE w.CUSTOMIEZ_TEACHER_ID END,q.UNIT_NAME,CAST(u.UNIVERSITY_ID AS nvarchar(30))
         FROM Candidates q
         LEFT JOIN dbo.ULIST_IMPORT_ROW_MAP m ON m.TARGET_KEY=q.TEACHER_KEY AND m.TARGET_TABLE=q.DATA_SOURCE
           AND (q.IMPORT_BATCH_ID IS NULL OR m.BATCH_ID=q.IMPORT_BATCH_ID)

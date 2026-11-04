@@ -46,6 +46,15 @@ public sealed class ReviewCliDatabaseTests : IDisposable
             File.WriteAllText(Path.Combine(root,"settings.json"),"not json");
             var status=await Command(cs,"status","--run-key",key);Assert.Equal(0,status.Code);Assert.Equal("Prepared",status.Json.GetProperty("Status").GetString());
             Assert.Equal(result.Json.GetRawText(),status.Json.GetRawText());
+            var report=Path.Combine(root,"review.xlsx");
+            var exported=await Command(cs,"export","--run-key",key,"--output",report);
+            Assert.Equal(0,exported.Code);Assert.Equal("Exported",exported.Json.GetProperty("Status").GetString());Assert.True(File.Exists(report));
+            Assert.Equal(3,exported.Json.GetProperty("Receipt").GetProperty("Cases").GetInt32());
+            var bytes=await File.ReadAllBytesAsync(report);
+            Assert.Equal(6,(await Command(cs,"export","--run-key",key,"--output",report)).Code);Assert.Equal(bytes,await File.ReadAllBytesAsync(report));
+            var replaced=await Command(cs,"export","--run-key",key,"--output",report,"--overwrite");Assert.Equal(0,replaced.Code);
+            Assert.Equal(bytes,await File.ReadAllBytesAsync(Path.Combine(root,replaced.Json.GetProperty("Receipt").GetProperty("Backup").GetString()!)));
+            Assert.Equal(0,(await Command(cs,"status","--run-key",key)).Json.GetProperty("Attempts").GetInt32());
             var invalid=await Command(cs,args);Assert.Equal(3,invalid.Code);Assert.Equal("ConfigurationUnavailable",invalid.Json.GetProperty("Status").GetString());
             Settings();var wrong=args.ToArray();wrong[Array.IndexOf(wrong,"--expected-count")+1]="2";
             Assert.Equal(3,(await Command(cs,wrong)).Code);

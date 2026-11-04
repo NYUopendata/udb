@@ -34,7 +34,7 @@ public sealed class SqlReviewResultStore : IReviewResultStore
         if(p.Model is not null)jobs.Add(Job(ReviewStage.Decision,""));
         if(!jobs.SetEquals(p.Sources.Select(x=>Job(x.Attempt.Job.Stage,x.Attempt.Job.OptionCode))))throw Error("ResultProjectionInvalid");
     }
-    private static ReviewResultState Calculate(long id,ReviewResultProjection p,FrozenReviewCase frozen,ReviewSettings settings,ReviewRules rules,byte[] version)
+    internal static ReviewResultState Calculate(long id,ReviewResultProjection p,FrozenReviewCase frozen,ReviewSettings settings,ReviewRules rules,byte[] version)
     {
         ValidateShape(id,p);
         if(p.Model is null)

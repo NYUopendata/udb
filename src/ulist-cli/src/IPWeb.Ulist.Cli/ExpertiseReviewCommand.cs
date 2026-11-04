@@ -15,26 +15,31 @@ public static class ExpertiseReviewCommand
         try
         {
             if(args.Length==0||args is ["--help"])
-            {output.WriteLine("ulist expertise-review <prepare|run|status> --help");return 0;}
+            {output.WriteLine("ulist expertise-review <prepare|run|status|export> --help");return 0;}
             var action=args[0];
             var required=action switch
             {
                 "prepare"=>new[]{"--year","--section","--source","--batch","--expected-count","--actor","--connection-env"},
                 "run"=>["--run-key","--actor","--artifact-dir","--connection-env"],
-                "status"=>["--run-key","--connection-env"],
+                "status" or "export"=>["--run-key","--connection-env"],
                 _=>throw new ArgumentException()
             };
             if(args is [_,"--help"])
             {
-                output.WriteLine("ulist expertise-review "+action+" "+string.Join(" ",required.Select(x=>x+" <value>"))+(action=="run"?" [--retry-unknown <confirmation.json>]":""));
+                output.WriteLine("ulist expertise-review "+action+" "+string.Join(" ",required.Select(x=>x+" <value>"))+(action=="run"?" [--retry-unknown <confirmation.json>]":action=="export"?" [--output <review.xlsx>] [--overwrite]":""));
                 output.WriteLine(action=="prepare"?"分類與備註設定由部署檔載入；批次以逗號分隔，筆數必須精確符合。"
-                    :action=="run"?"沿用RUN快照；原始收據寫入明示目錄，未知呼叫須以確認檔指定attempt及原因。":"唯讀狀態；案例、job與逐次費用分列，未知費用不當成零。");
+                    :action=="run"?"沿用RUN快照；原始收據寫入明示目錄，未知呼叫須以確認檔指定attempt及原因。":action=="export"?"唯讀產生內部review Excel；預設自動化學術專長審查結果.xlsx，明示覆寫才備份後替換，零HTTP。":"唯讀狀態；案例、job與逐次費用分列，未知費用不當成零。");
                 return 0;
             }
             var options=new Dictionary<string,string>(StringComparer.Ordinal);
-            for(var i=1;i<args.Length;i+=2)
-                if(i+1>=args.Length||(!required.Contains(args[i])&&!(action=="run"&&args[i]=="--retry-unknown"))
-                    ||string.IsNullOrWhiteSpace(args[i+1])||!options.TryAdd(args[i],args[i+1]))throw new ArgumentException();
+            for(var i=1;i<args.Length;i++)
+            {
+                var key=args[i];
+                if(action=="export"&&key=="--overwrite")
+                {if(!options.TryAdd(key,"true"))throw new ArgumentException();continue;}
+                if(i+1>=args.Length||(!required.Contains(key)&&!(action=="run"&&key=="--retry-unknown")&&!(action=="export"&&key=="--output"))
+                    ||string.IsNullOrWhiteSpace(args[i+1])||!options.TryAdd(key,args[++i]))throw new ArgumentException();
+            }
             if(required.Any(x=>!options.ContainsKey(x)))throw new ArgumentException();
             ReviewScope? scope=null;
             if(action=="prepare")
@@ -65,6 +70,18 @@ public static class ExpertiseReviewCommand
                 run=await new SqlReviewPreparationService(connection).PrepareAsync(scope!,settings,rules,actor!,ct);
             }
             else run=await new SqlReviewRunStore(connection).FindByKeyAsync(options["--run-key"],ct)??throw new ArgumentException();
+            if(action=="export")
+            {
+                try
+                {
+                    var snapshot=await new SqlReviewExportQuery(connection).ReadAsync(run,ct);
+                    var receipt=await new ReviewWorkbook().PublishAsync(snapshot,options.GetValueOrDefault("--output","自動化學術專長審查結果.xlsx"),options.ContainsKey("--overwrite"),ct);
+                    output.WriteLine(JsonSerializer.Serialize(new{Status="Exported",run.RunId,RunKey=run.Snapshot.RunKey,Receipt=receipt}));return 0;
+                }
+                catch(ReviewExportConflictException){return Write("ExportExists",6);}
+                catch(OperationCanceledException){throw;}
+                catch(Exception ex) when(ex is not OutOfMemoryException){return Write("ReportPending",5);}
+            }
             if(action=="run")
             {
                 var confirmations=options.TryGetValue("--retry-unknown",out var path)?Load<ReviewUnknownRetry[]>(path):[];
