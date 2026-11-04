@@ -106,7 +106,7 @@ def run(output, store_tests=False, case_tests=False):
     if output.exists(): raise ValueError('OutputAlreadyExists')
     name='ulist-ai-schema-'+secrets.token_hex(4); password='UlistA9!'+secrets.token_hex(24)
     image=docker('image','inspect','mcr.microsoft.com/mssql/server:2022-latest','--format','{{.Id}}')
-    report={'boundary':'W06b2' if case_tests else 'W06b1' if store_tests else 'W03a','image':image,'status':'failed','checks':[],'ddl_sha256':hashlib.sha256(DDL.read_bytes()).hexdigest()}
+    report={'suite':'expertise-review-database' if store_tests or case_tests else 'expertise-review-schema','image':image,'status':'failed','checks':[],'ddl_sha256':hashlib.sha256(DDL.read_bytes()).hexdigest()}
     try:
         with tempfile.TemporaryDirectory(prefix='ulist-ai-schema-') as private:
             env=Path(private)/'container.env'; env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD='+password+'\nMSSQL_PID=Developer\nMSSQL_MEMORY_LIMIT_MB=1536\n'); env.chmod(0o600)

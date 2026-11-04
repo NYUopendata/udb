@@ -8,9 +8,9 @@ namespace IPWeb.Ulist.ReviewDatabaseTests;
 public sealed class ReviewCaseDatabaseTests : IAsyncLifetime
 {
     private string connection = "";
-    private static ReviewScope Scope => new(115,"first","all",["case-batch","case-batch"],3);
-    private static ReviewSettings Settings => new(1,new("choice","fixture-decision"),new("per-option","fixture-remarks"),new());
-    private static ReviewRules Rules => new(1,"固定合成規則",new Dictionary<string,string>{{"A","無誤"}},
+    internal static ReviewScope Scope => new(115,"first","all",["case-batch","case-batch"],3);
+    internal static ReviewSettings Settings => new(1,new("choice","fixture-decision"),new("per-option","fixture-remarks"),new());
+    internal static ReviewRules Rules => new(1,"固定合成規則",new Dictionary<string,string>{{"A","無誤"}},
         new Dictionary<string,string>{{"A","無誤規則"},{"REVIEW","需人工複核"}});
     private Task<PreparedReview> Read(ReviewScope? scope = null)
         => new SqlReviewCaseQuery(connection).PrepareAsync(scope??Scope,Settings,Rules);

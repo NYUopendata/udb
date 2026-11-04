@@ -18,23 +18,25 @@ public sealed class SqlReviewRunStore(string connectionString) : IReviewRunStore
 
     public async Task<StoredReviewRun> SaveAsync(PreparedReview snapshot, string actor, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(actor) || actor.Length > 12 || actor != actor.Trim() || actor.Any(char.IsControl))
-            throw new ArgumentException("ExpertiseReview.ActorInvalid");
-        try
-        {
-            var rebuilt = Rebuild(snapshot.ScopeJson, snapshot.RulesJson, snapshot.SettingsJson, snapshot.Cases.Select(c => c.Source));
-            if (ReviewPreparation.CanonicalJson(snapshot) != ReviewPreparation.CanonicalJson(rebuilt)) throw Corrupt();
-        }
-        catch (Exception ex) when (IsSnapshotError(ex))
-        { throw new ArgumentException("ExpertiseReview.SnapshotInvalid"); }
-
+        Validate(snapshot, actor);
         await using var connection = new SqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.RepeatableRead, cancellationToken);
+        var saved = await SaveInTransactionAsync(connection, transaction, snapshot, actor, cancellationToken);
+        await CommitAsync(transaction, snapshot.RunKey, cancellationToken);
+        return saved;
+    }
+
+    internal static async Task<StoredReviewRun> SaveInTransactionAsync(SqlConnection connection, SqlTransaction transaction,
+        PreparedReview snapshot, string actor, CancellationToken cancellationToken)
+    {
+        Validate(snapshot, actor);
         await using (var gate = new SqlCommand("""
             DECLARE @result int;
             EXEC @result=sys.sp_getapplock @Resource=@resource, @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=10000;
             IF @result<0 THROW 51090, 'ExpertiseReview.PrepareLockUnavailable', 1;
+            EXEC @result=sys.sp_getapplock @Resource=N'ulist:ai:prepare:persist', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=10000;
+            IF @result<0 THROW 51092, 'ExpertiseReview.PersistenceLockUnavailable', 1;
             """, connection, transaction))
         {
             gate.Parameters.Add("@resource", SqlDbType.NVarChar, 255).Value = "ulist:ai:prepare:" + snapshot.RunKey;
@@ -73,10 +75,33 @@ public sealed class SqlReviewRunStore(string connectionString) : IReviewRunStore
             await insert.ExecuteNonQueryAsync(cancellationToken);
             saved = await ReadAsync(connection, transaction, snapshot.RunKey, cancellationToken) ?? throw Corrupt();
         }
-        // Only the commit call is uncertain; earlier failures are rolled back on disposal.
-        try { await transaction.CommitAsync(cancellationToken); }
-        catch (Exception ex) { throw new ReviewCommitOutcomeUnknownException(snapshot.RunKey, ex); }
         return saved;
+    }
+
+    internal static async Task CommitAsync(SqlTransaction transaction, string runKey, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        // Only an attempted commit is uncertain; earlier failures roll back on disposal.
+        try { await transaction.CommitAsync(cancellationToken); }
+        catch (Exception ex) { throw new ReviewCommitOutcomeUnknownException(runKey, ex); }
+    }
+
+    internal static void ValidateActor(string actor)
+    {
+        if (string.IsNullOrWhiteSpace(actor) || actor.Length > 12 || actor != actor.Trim() || actor.Any(char.IsControl))
+            throw new ArgumentException("ExpertiseReview.ActorInvalid");
+    }
+    private static void Validate(PreparedReview snapshot, string actor)
+    {
+        ValidateActor(actor);
+        try
+        {
+            var rebuilt = Rebuild(snapshot.ScopeJson, snapshot.RulesJson, snapshot.SettingsJson, snapshot.Cases.Select(c => c.Source));
+            if (ReviewPreparation.CanonicalJson(snapshot) != ReviewPreparation.CanonicalJson(rebuilt)) throw Corrupt();
+        }
+        catch (Exception ex) when (IsSnapshotError(ex))
+        { throw new ArgumentException("ExpertiseReview.SnapshotInvalid"); }
+
     }
 
     public async Task<StoredReviewRun?> FindByKeyAsync(string runKey, CancellationToken cancellationToken = default)

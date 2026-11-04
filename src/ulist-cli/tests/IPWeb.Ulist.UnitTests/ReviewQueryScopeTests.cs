@@ -41,4 +41,12 @@ public sealed class ReviewQueryScopeTests
         error=await Assert.ThrowsAsync<ArgumentException>(()=>query.PrepareAsync(Scope,Settings with {Decision=new("choice","")},Rules));
         Assert.Equal("ExpertiseReview.SettingsInvalid",error.Message);
     }
+    [Fact]
+    public async Task AtomicPrepareRejectsInvalidActorBeforeOpeningDatabase()
+    {
+        var service=new SqlReviewPreparationService("deliberately invalid connection string");
+        var error=await Assert.ThrowsAsync<ArgumentException>(()=>service.PrepareAsync(Scope,Settings,Rules,new string('x',13)));
+        Assert.Equal("ExpertiseReview.ActorInvalid",error.Message);
+    }
+
 }

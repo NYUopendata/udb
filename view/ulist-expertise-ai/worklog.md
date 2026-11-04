@@ -17,3 +17,5 @@
 - [W06b1：RUN原子保存、重送及快照讀回](worklogs/W06b1.md)
 
 - [W06b2：案件來源查詢與年度範圍驗證](worklogs/W06b2.md)
+
+- [W06b3：prepare查詢與保存同交易](worklogs/W06b3.md)

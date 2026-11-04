@@ -17,7 +17,7 @@ public sealed class SqlReviewCaseQuery(string connectionString) : IReviewCaseQue
         await t.CommitAsync(cancellationToken);return prepared;
     }
 
-    private static async Task<PreparedReview> ReadAsync(SqlConnection c,SqlTransaction t,ReviewScope scope,
+    internal static async Task<PreparedReview> ReadAsync(SqlConnection c,SqlTransaction t,ReviewScope scope,
         ReviewSettings settings,ReviewRules rules,CancellationToken ct)
     {
         await using var query=new SqlCommand(Sql,c,t){CommandTimeout=120};

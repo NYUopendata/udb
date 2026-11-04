@@ -11,4 +11,4 @@
 - 保留去年／今年完整原文與空白、姓名與來源識別供本地遮蔽；缺失原文拒絕，不補空字串。同教師多個 QC 保留為不同案件，expected-count 以 QC 案件數核對。選定 provider 以外的合法案件可排除，不可排除來源尚未確定的案件。
 - 快照 scope 增加內部 resolvedPeriodKey／resolvedSemester，零案件也凍結解析結果；不是新增 CLI 參數。ReviewCase 的 sourceRowId 為可空相容欄，舊快照省略時維持舊 hash；SQL 新查詢必須保存已證實值。
 
-查詢交易結束與 RUN 保存之間的變更偵測／原子整合另驗；本邊界不宣稱 prepare 端到端或網站相容驗收完成。
+本查詢API只產快照；產品 prepare 須使用 [W06b3原子整合](atomic-prepare.md)，不可先結束查詢交易再另開保存交易。CLI接線與網站相容驗收另驗。
