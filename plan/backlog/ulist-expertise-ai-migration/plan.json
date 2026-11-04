@@ -1,0 +1,39 @@
+{
+  "schema_version": "plan.authority.v2",
+  "project": "ulist-expertise-ai-migration",
+  "plan_role": "leaf",
+  "parent_project": "ulist-cli-migration",
+  "value_score": 80,
+  "queue_order": 1,
+  "created_at": "2026-11-04T00:00:00+08:00",
+  "scheduler_status": "queued",
+  "sequence": null,
+  "depends_on": [],
+  "status": "draft",
+  "current_stage": null,
+  "summary": "以離線回放驗證Python與CLI等價，新增正式命令與可恢復API執行。",
+  "plan_brief_ref": "plan/backlog/ulist-expertise-ai-migration/resources/plan-brief.md",
+  "resource_refs": [
+    "plan/backlog/ulist-expertise-ai-migration/resources/plan-brief.md",
+    "plan/backlog/ulist-expertise-ai-migration/resources/governance/decision-log.md",
+    "plan/backlog/ulist-expertise-ai-migration/resources/governance/verification-report.md"
+  ],
+  "checklist_refs": [
+    "plan/backlog/ulist-expertise-ai-migration/resources/checklists/plan-governance.json"
+  ],
+  "subplan_ids": [],
+  "workitem_ids": [],
+  "source_refs": {
+    "plan_brief": "plan/backlog/ulist-expertise-ai-migration/resources/plan-brief.md",
+    "decision_log": "plan/backlog/ulist-expertise-ai-migration/resources/governance/decision-log.md",
+    "verification_report": "plan/backlog/ulist-expertise-ai-migration/resources/governance/verification-report.md"
+  },
+  "review_state": "draft",
+  "subplan_status_summary": {},
+  "workitem_status_summary": {},
+  "checklist_status_summary": {
+    "pending": 2
+  },
+  "active_batch_id": null,
+  "next_recommended_action": "plan submit --project ulist-expertise-ai-migration"
+}
