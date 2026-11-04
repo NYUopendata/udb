@@ -61,10 +61,10 @@ public static class ExpertiseRemarkRules
             items.Select(i => i.Result.Timestamp).Order(StringComparer.Ordinal).LastOrDefault() ?? "");
     }
 
-    public static string Redact(string? text, string? teacherName, string? teacherSourceId, string? university)
+    public static string Redact(string? text, string? teacherName, string? teacherSourceId, string? university, string? teacherKey = null)
     {
         var result = text ?? "";
-        foreach (var value in new[] { teacherName, teacherSourceId, university })
+        foreach (var value in new[] { teacherName, teacherSourceId, university, teacherKey })
             if (!string.IsNullOrEmpty(value)) result = result.Replace(value, "[已隱去]", StringComparison.Ordinal);
         return result;
     }

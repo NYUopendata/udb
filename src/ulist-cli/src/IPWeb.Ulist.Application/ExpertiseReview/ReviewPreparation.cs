@@ -9,7 +9,7 @@ public sealed record ReviewDecisionSettings(string Method, string Model, double?
 public sealed record ReviewRemarkSettings(string Method, string Model);
 public sealed record ReviewExecutionSettings(int TimeoutSeconds = 45, int MaxAttempts = 3, int ResponsesWorkers = 8);
 public sealed record ReviewSettings(int SchemaVersion, ReviewDecisionSettings Decision, ReviewRemarkSettings Remarks,
-    ReviewExecutionSettings Execution, int ProtocolVersion = 1, int LengthCheckVersion = 2);
+    ReviewExecutionSettings Execution, int ProtocolVersion = 2, int LengthCheckVersion = 2);
 public sealed record ReviewRules(int SchemaVersion, string Context, IReadOnlyDictionary<string,string> Options,
     IReadOnlyDictionary<string,string> Standards);
 public sealed record ReviewScope(int Year, string Section, string Source, IReadOnlyList<string> BatchIds, int ExpectedCount,
@@ -43,7 +43,7 @@ public static class ReviewPreparation
                 new(decision["method"].GetString()!, decision["model"].GetString()!, threshold),
                 new(remarks["method"].GetString()!, remarks["model"].GetString()!),
                 new(IntOr(execution, "timeoutSeconds", 45), IntOr(execution, "maxAttempts", 3), IntOr(execution, "responsesWorkers", 8)),
-                IntOr(root, "protocolVersion", 1), IntOr(root, "lengthCheckVersion", 2));
+                IntOr(root, "protocolVersion", 2), IntOr(root, "lengthCheckVersion", 2));
             ValidateSettings(settings);
             return settings;
         }
@@ -77,8 +77,8 @@ public static class ReviewPreparation
         var frozen = rows.Select((row, index) =>
         {
             var input = new ReviewApiInput(
-                ExpertiseRemarkRules.Redact(row.PreviousText, row.TeacherName, row.TeacherSourceId, row.UniversityName),
-                ExpertiseRemarkRules.Redact(row.CurrentText, row.TeacherName, row.TeacherSourceId, row.UniversityName));
+                ExpertiseRemarkRules.Redact(row.PreviousText, row.TeacherName, row.TeacherSourceId, row.UniversityName, settings.ProtocolVersion == 1 ? null : row.TeacherKey),
+                ExpertiseRemarkRules.Redact(row.CurrentText, row.TeacherName, row.TeacherSourceId, row.UniversityName, settings.ProtocolVersion == 1 ? null : row.TeacherKey));
             return new FrozenReviewCase("case-" + (index + 1).ToString("D6", System.Globalization.CultureInfo.InvariantCulture),
                 row, input, Hash(CanonicalJson(row)), Hash(CanonicalJson(input)));
         }).ToArray();
@@ -148,7 +148,7 @@ public static class ReviewPreparation
         && text == text.Trim() && text.Length <= capacity && !text.Any(char.IsControl);
     private static void ValidateSettings(ReviewSettings settings)
     {
-        if (settings.SchemaVersion != 1 || settings.ProtocolVersion != 1 || settings.LengthCheckVersion != 2
+        if (settings.SchemaVersion != 1 || settings.ProtocolVersion is not (1 or 2) || settings.LengthCheckVersion != 2
             || settings.Decision is null || settings.Remarks is null || settings.Execution is null
             || settings.Decision.Method is not ("choice" or "predicate") || settings.Remarks.Method is not ("single" or "per-option")
             || !Token(settings.Decision.Model, 200) || !Token(settings.Remarks.Model, 200)

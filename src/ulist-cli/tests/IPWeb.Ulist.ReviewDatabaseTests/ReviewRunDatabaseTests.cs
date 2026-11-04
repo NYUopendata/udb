@@ -146,4 +146,22 @@ public sealed class ReviewRunDatabaseTests
         Assert.Equal(2,(await store.SaveAsync(p,"test")).Results.Count);
     }
 
+    [Fact]
+    public async Task LegacyProtocolSnapshotStillReadsAndNewProtocolHasSeparateRun()
+    {
+        var initial=Snapshot(1);var settings=ReviewPreparation.ParseSettings(initial.SettingsJson);
+        var rules=JsonSerializer.Deserialize<ReviewRules>(initial.RulesJson,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase})!;
+        var rows=initial.Cases.Select(x=>x.Source with{CurrentText="same-teacher 研究"}).ToArray();
+        var scope=new ReviewScope(115,"first","all",["batch-1"],1);
+        var legacy=ReviewPreparation.Prepare(scope,rows,settings with{ProtocolVersion=1},rules);
+        var current=ReviewPreparation.Prepare(scope,rows,settings,rules);
+        var store=new SqlReviewRunStore(await ConnectionAsync());
+        var oldRun=await store.SaveAsync(legacy,"test");var newRun=await store.SaveAsync(current,"test");
+        Assert.NotEqual(oldRun.RunId,newRun.RunId);
+        var read=(await store.FindByKeyAsync(legacy.RunKey))!;
+        Assert.Equal(ReviewPreparation.CanonicalJson(legacy),ReviewPreparation.CanonicalJson(read.Snapshot));
+        Assert.Equal("same-teacher 研究",read.Snapshot.Cases[0].ApiInput.CurrentExpertise);
+        Assert.Equal("[已隱去] 研究",(await store.FindByKeyAsync(current.RunKey))!.Snapshot.Cases[0].ApiInput.CurrentExpertise);
+        Assert.Throws<ArgumentException>(()=>ReviewRequestBuilder.Decision(read.Snapshot,read.Snapshot.Cases[0].CaseId));
+    }
 }

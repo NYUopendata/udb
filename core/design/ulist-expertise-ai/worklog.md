@@ -35,3 +35,5 @@
 - [W06f：AI備註Unicode容量回歸修正](worklogs/W06f.md)
 
 - [W07a：固定封包解析與AI備註75字純文字限制](worklogs/W07a.md)
+
+- [W07b：API白名單請求與協定相容驗證](worklogs/W07b.md)

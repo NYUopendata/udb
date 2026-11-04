@@ -10,6 +10,7 @@ public sealed class SqlReviewPreparationService(string connectionString) : IRevi
         string actor, CancellationToken cancellationToken = default)
     {
         ReviewPreparation.ValidateInputs(scope,settings,rules);
+        if(settings.ProtocolVersion!=2)throw new ArgumentException("ExpertiseReview.ProtocolUnsupported");
         SqlReviewRunStore.ValidateActor(actor);
         scope=scope with {BatchIds=scope.BatchIds.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray()};
         await using var c=new SqlConnection(connectionString);await c.OpenAsync(cancellationToken);
