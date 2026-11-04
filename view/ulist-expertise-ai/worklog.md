@@ -3,3 +3,5 @@
 每個邊界的提交可由 `git log -- core/design/ulist-expertise-ai/worklogs/` 追溯；完成條件仍以兩份設計／驗收文件為準。
 
 - [W01：基準凍結與執行授權](worklogs/W01.md)
+
+- [W02：凍結離線等價契約與Python獨立oracle](worklogs/W02.md)

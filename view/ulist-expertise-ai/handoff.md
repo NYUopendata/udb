@@ -5,7 +5,7 @@
 
 ## Current State
 
-W01完成；尚未實作AI產品，所有AC仍待驗收。下一個邊界為W02固定回應契約與fixtures，再W05 Domain規則。
+W01/W02完成，W05可開始有效RED與Domain實作；AC01尚未證明.NET等價。
 
 ## Next Recommended Actions
 
@@ -28,15 +28,15 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w01-baseline.json`
+- `core/design/ulist-expertise-ai/evidence/w02-oracle.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/migration-plan.md`
-- `core/design/ulist-expertise-ai/acceptance-spec.md`
+- `core/design/ulist-expertise-ai/contracts/offline-equivalence.md`
+- `src/ulist-cli/tests/ExpertiseReviewOracle/generate.py`
+- `src/ulist-cli/tests/ExpertiseReviewOracle/replay.json`
 
 ## Command Refs
 
-- `python3 -m unittest discover -s Scripts/ExpertiseCheck/expertise -p 'test_*.py' -v`
-- `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore`
-- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
+- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate.py --baseline /home/cys/core/projects/udb-spike-decision-api --output /tmp/ulist-ai-oracle-repeat.json`
+- `cmp src/ulist-cli/tests/ExpertiseReviewOracle/replay.json /tmp/ulist-ai-oracle-repeat.json`

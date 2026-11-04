@@ -8,7 +8,7 @@
 已授權依兩份文件實作並按邊界原子提交；尚未執行DDL、API、成果匯入或部署。以下為人工追蹤，不取代runtime狀態。
 
 - [x] W01 基準凍結（evidence/w01-baseline.json；40 Python／608 CLI一般測試通過）
-- [ ] W02 等價契約與fixtures
+- [x] W02 等價契約與fixtures（160個合成oracle案例；.NET等價驗收待W05/W07）
 - [ ] W03 三張AI表、選定欄位與ERD
 - [ ] W05 Domain與策略
 - [ ] W06 SQL儲存、恢復與執行器
