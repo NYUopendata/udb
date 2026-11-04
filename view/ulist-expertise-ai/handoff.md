@@ -5,12 +5,12 @@
 
 ## Current State
 
-W11f完成B04離線成果包接線：5組原Python journal/aggregate基準、27項新測試。1369一般測試通過，建置零警告錯誤。SQL最近W08c 254項/15 DDL，本輪未重跑。B04 SQL report/commit、CLI及整體遷移未完成。
+W11g完成B04唯讀SQL目標快照，保留全部QC候選及歷史案；24新SQL測試通過。實際重現並修正3項不分大小寫JOIN身分誤用；一般1369、SQL278及15 DDL通過，建置零警告錯誤，隔離容器已移除。完整report合併、commit與CLI及整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 接續B04 SQL目標載入與完整report，再接commit重入及CLI import-python。承接RUN須保存歷史來源及成本Incomplete，不補造ATTEMPT，不允許run補派HTTP；status/export須處理原生快照及缺備註設定，不能把零ATTEMPT當零費用。
+- 合併W11f證據、W11g SQL觀察及W11a連案，產完整B04 report。須先按所有observation判QC鍵歧義，不能丟棄Target為null的來源例外；再接commit重入及CLI，歷史RUN不得由run補派HTTP，成本Incomplete不能當零費用。
 - 完成網站E03/E05與E08、全量回放及Windows驗收，再依D18處理切換與退役；每明確邊界更新worklog/handoff並原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -41,6 +41,7 @@ W11f完成B04離線成果包接線：5組原Python journal/aggregate基準、27�
 - W11d離線重建舊版request，不重新送出；結果與raw response逐欄對照含model_result/usage。原Python未保留完整HTTP重試歷程，成本LegacyPython/Incomplete，不補造ATTEMPT。Verified僅表示證據一致。
 - W11e舊備註parser隔離於現行生成；1–200碼點及舊符號原樣核對，201依舊程式判錯但raw不裁切。備註須使用同CaseId與RunSignature的Verified分類，single/per-option簽章不同，K內嵌JSON保留Python整數/浮點格式。
 - W11f journal依實際行序最後有效紀錄覆蓋；略過無法解析行須留行號/hash，可解析卻無法歸案列例外。檔案限當案manifest，未執行備註可pending；Verified不等於Completed或已匯入。
+- W11g保留inactive/checked與全部同QC鍵候選；source JOIN歧義/缺失不是MissingQc。SQL collation可能不分大小寫，必須核原始教師/學校/period/ROW_MAP鍵。快照尚非完整report或可提交核准。
 
 ## Unresolved Blockers
 
@@ -52,19 +53,16 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w11f-python-evidence.json`
+- `core/design/ulist-expertise-ai/evidence/w11g-python-targets.json`
 
 ## File Refs
 
 - `core/design/ulist-expertise-ai/contracts/python-import.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonEvidenceReader.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonEvidenceReaderTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_journal.py`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/python-journal.json`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlLegacyPythonTargetQuery.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonTargetDatabaseTests.cs`
 
 ## Command Refs
 
-- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_journal.py --baseline /home/cys/core/projects/udb-spike-decision-api --fixtures src/ulist-cli/tests/ExpertiseReviewOracle --output /tmp/ulist-ai-w11f-journal-recheck.json`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w11g-sql.json --store-tests --case-tests`

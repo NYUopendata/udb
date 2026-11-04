@@ -1,0 +1,410 @@
+{
+  "boundary": "W11g",
+  "base_commit": "f849a691455597924fb34e93cda1098683e80eba",
+  "scope": "B04唯讀SQL目標來源、歷史案件與完整QC候選快照",
+  "red": {
+    "path": "/tmp/ulist-ai-w11g-red2-sql-tests/run-store.trx",
+    "sha256": "f8344b385bfd322b79ba8a0cf12e9cb3d267d6cd84c67bf9b321c9baf96bb510",
+    "counters": {
+      "total": "272",
+      "executed": "272",
+      "passed": "254",
+      "failed": "18",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.UnrequestedChangesDoNotAffectFingerprint",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"missing\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"duplicate-period\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"qc100 \")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.MissingMapRetainsUnknownProviderAndDoesNotFabricateBatch",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"QC100\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"source-row-conflict\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"x');DELETE dbo.QC_TEACHER_EXPERTISE;--\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"duplicate-map\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.BothSourcesAndHistoricalCasesRemainVisibleWithoutWrites",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-teacher\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"null-text\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.DuplicateQcKeyKeepsAllCandidatesRegardlessOfStatusOrIdentity",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-school\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-period\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"unknown-source\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"school-period\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"teacher-period\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "integration_gap": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11g-identity-red-sql-tests/run-store.trx",
+      "sha256": "695c3bd6f3661ca670890245b03fd4f3e03e89c447e323319a41d9927e60b2d4",
+      "counters": {
+        "total": "276",
+        "executed": "276",
+        "passed": "273",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"unknown-source\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-teacher\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"null-text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.DuplicateQcKeyKeepsAllCandidatesRegardlessOfStatusOrIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"duplicate-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-school\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"duplicate-map\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"x');DELETE dbo.QC_TEACHER_EXPERTISE;--\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"qc100 \")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"QC100\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.QueryDoesNotWriteHumanOrAiTables",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"period-key-case\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"school-key-case\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"school-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.UnrequestedChangesDoNotAffectFingerprint",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"teacher-key-case\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"teacher-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.MissingMapRetainsUnknownProviderAndDoesNotFabricateBatch",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"source-row-conflict\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.BothSourcesAndHistoricalCasesRemainVisibleWithoutWrites",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "observed": "不分大小寫JOIN將不同教師、學校、period鍵視為相同，三個反例失敗。",
+    "correction": "投影原始關聯鍵後逐字比較，包含ROW_MAP目標鍵與表名；不接受錯誤身分來源。"
+  },
+  "earlier_compile_failure": {
+    "path": "/tmp/ulist-ai-w11g-red-sql.log",
+    "sha256": "46cb5834562892bde4fae63173cf663686823986fa7080097c3bb2e4702caa6a",
+    "cause": "stub未使用connectionString造成CS9113；修正後重跑18項有效RED，編譯失敗不算語意RED。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11g-unit.trx",
+    "sha256": "f5376c0ccdb7ae40806f1b21585fbf7b76647f591027a18de7ce5a761474a159",
+    "counters": {
+      "total": "1369",
+      "executed": "1369",
+      "passed": "1369",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": []
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w11g-sql-tests/run-store.trx",
+    "sha256": "2dc7c5d2725b9c940effbb174109c1e20b4b011c525e87010aeec9a7a5e2ff20",
+    "counters": {
+      "total": "278",
+      "executed": "278",
+      "passed": "278",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"missing\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"x');DELETE dbo.QC_TEACHER_EXPERTISE;--\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.QueryDoesNotWriteHumanOrAiTables",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.DuplicateQcKeyKeepsAllCandidatesRegardlessOfStatusOrIdentity",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"duplicate-map\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"period-key-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"QC100\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"duplicate-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.UnrequestedChangesDoNotAffectFingerprint",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"null-text\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"teacher-key-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"unknown-source\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"source-row-conflict\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.RequestedKeysUseExactParameterizedComparison(key: \"qc100 \")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.MissingMapRetainsUnknownProviderAndDoesNotFabricateBatch",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"map-key-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"school-key-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"teacher-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"missing-teacher\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.CaseInsensitiveDatabaseJoinsCannotSupplyDifferentIdentity(variant: \"map-table-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.BothSourcesAndHistoricalCasesRemainVisibleWithoutWrites",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.InvalidOrAmbiguousSourceIsAnObservationNotAMissingQc(variant: \"school-period\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w11g-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11g-build.log",
+    "sha256": "f10ce83c8dea748e21b47ddadb12166b30f86f8b90448823b12b1c0f90e5eb09",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "52de21a68bd6729ebe05cd2b731a6481c26dd0287de479c29afab8299af64159",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlLegacyPythonTargetQuery.cs": "9e7027b88038f40e11e71c1b81a3fb3095a51663a8cb143b5eda68cd33e1558a",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonTargetDatabaseTests.cs": "e46fd9425fcbe95ac339f4f7a06c175c9c9868ee2198370b31811339d6d74cb9"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11g僅完成唯讀SQL目標快照；完整report合併、commit重入及CLI import-python尚未完成，不構成B04驗收。",
+    "正式manifest、Windows環境、費率來源、全量驗證、正式切換及Python退役仍待完成。"
+  ]
+}

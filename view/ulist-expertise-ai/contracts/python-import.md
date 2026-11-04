@@ -40,3 +40,7 @@ W11f 僅讀 manifest 宣告檔案，按原 hash 重新讀取並核對成果。�
 journal 依 Python splitlines 與實際行序處理，同 job 最後有效行覆蓋先前成果，不按 timestamp 排序。JSON 語法不完整的行保留行號及原行 SHA256；可解析但無法歸案的行不得略過。per-option 依分類順序彙整，未執行且未宣告證據的 job 保持 pending；single 保留原備註，不加代碼前綴。
 
 EvidenceReport 的 VerifiedCases 表示證據一致；CompletedCases 另要求分類及備註均為 ok。DecisionRecords／RemarkRecords 計算通過核對的個別紀錄，案件後續失敗時仍可保留已核對部分，不代表已匯入。VerifiedCases + Exceptions = Total。EvidenceHash 綁定逐檔報告指紋、備註設定、案例判定及略過行指紋；報告含內部原始快照，不得直接作 stdout 公開輸出。取消須拋出取消結果，不回傳部分核准；提交仍須重新驗證檔案及 QC。
+
+W11g SQL 目標查詢以參數化 QC 鍵集合開始，不套 ACTIVE／CHECK_STATUS、年度、教師或批次篩選；重複 QC 鍵的各 RPT_SEQ 均保留。可序列化交易內讀取正常／WRONG 原文、period、學校及既有 ROW_MAP；缺失或重複 JOIN 來源保留 QC 身分並列 TargetSourceIncomplete／TargetSourceAmbiguous，不當成 MissingQc。已知 QC 批次優先限制既有來源映射，不新增或回填歷史關聯；沒有映射時 Provider 保持未知。
+
+QC 請求鍵以 binary collation 及長度比對，JOIN 後另核原始教師／學校／period／ROW_MAP 鍵，避免資料庫不分大小寫誤用其他身分。每案 observation hash 保留全部候選觀察，snapshot hash 綁定請求鍵全集；來源歧義的內容變化也須失效。查詢只讀 QC／來源，零 HTTP、零人工或 AI 寫入。此快照供後續完整 report 使用，尚未整合 W11f 的證據、唯一連案、可提交數或 commit，不能獨立當承接核准。

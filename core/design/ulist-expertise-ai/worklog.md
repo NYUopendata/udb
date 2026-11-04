@@ -73,3 +73,5 @@
 - [W11e：Python舊備註與同案分類證據核對](worklogs/W11e.md)
 
 - [W11f：Python成果包與journal離線核對](worklogs/W11f.md)
+
+- [W11g：Python承接SQL目標快照與身分核對](worklogs/W11g.md)
