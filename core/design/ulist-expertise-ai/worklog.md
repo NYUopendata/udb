@@ -33,3 +33,5 @@
 - [W06e：COMMIT真實斷線與新連線對帳驗證](worklogs/W06e.md)
 
 - [W06f：AI備註Unicode容量回歸修正](worklogs/W06f.md)
+
+- [W07a：固定封包解析與AI備註75字純文字限制](worklogs/W07a.md)

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Globalization;
 
 namespace IPWeb.Ulist.Domain.ExpertiseReview;
 
@@ -17,8 +18,7 @@ public static class ExpertiseRemarkRules
     public static RemarkResult Validate(string code, string previous, string current, string note,
         bool supported, bool needsReview, IReadOnlyList<RemarkEvidence> evidence)
     {
-        if (IsBlank(note) || note.EnumerateRunes().Count() > 200)
-            throw new ArgumentException("Responses備註須為1至200字。");
+        ValidateGeneratedNote(note);
         foreach (var item in evidence)
         {
             var original = item.Field switch { "previous_expertise" => previous, "current_expertise" => current, _ => null };
@@ -67,6 +67,15 @@ public static class ExpertiseRemarkRules
         foreach (var value in new[] { teacherName, teacherSourceId, university })
             if (!string.IsNullOrEmpty(value)) result = result.Replace(value, "[已隱去]", StringComparison.Ordinal);
         return result;
+    }
+
+    public static void ValidateGeneratedNote(string note)
+    {
+        if (note is null || IsBlank(note) || note.EnumerateRunes().Count() > 75)
+            throw new ArgumentException("Responses備註須為1至75字。");
+        if (note.EnumerateRunes().Any(r => Rune.GetUnicodeCategory(r) is UnicodeCategory.OtherSymbol or UnicodeCategory.ModifierSymbol
+            || r.Value is 0x200d or 0x20e3 or 0xfe0f or 0x203c or 0x2049 or 0x2139 or 0x3030 or 0x303d))
+            throw new ArgumentException("Responses備註不得含表情符號。");
     }
 
     public static void ValidateManualCommentCapacity(string text, int utf16Capacity = 200)

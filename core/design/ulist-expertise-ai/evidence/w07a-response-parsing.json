@@ -1,0 +1,4657 @@
+{
+  "boundary": "W07a",
+  "base_commit": "4b974bb63a15597bf31fc8814eae028123ca9cc0",
+  "scope": "AC01固定封包解析、D05 AI備註75字純文字（使用者明示變更）",
+  "parser_red": {
+    "path": "/tmp/ulist-ai-w07a-red.trx",
+    "sha256": "2e2042e440f7907f5f7e0dd945744f1d0cc791147876440fb4584825393ba8bb",
+    "counters": {
+      "total": "111",
+      "executed": "111",
+      "passed": "0",
+      "failed": "111",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"boolean-probability\")",
+        "oracle_case": [
+          "choice",
+          "boolean-probability"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"0.5\")",
+        "oracle_case": [
+          "threshold",
+          "0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"True\")",
+        "oracle_case": [
+          "threshold",
+          "True"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"wrong-name\")",
+        "oracle_case": [
+          "choice",
+          "wrong-name"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"unknown\")",
+        "oracle_case": [
+          "choice",
+          "unknown"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"1.1\")",
+        "oracle_case": [
+          "threshold",
+          "1.1"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"ok\")",
+        "oracle_case": [
+          "choice",
+          "ok"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"201-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "201-codepoints"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"bad-sum\")",
+        "oracle_case": [
+          "choice",
+          "bad-sum"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"changed-quote\")",
+        "oracle_case": [
+          "remark",
+          "changed-quote"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"ok\")",
+        "oracle_case": [
+          "remark",
+          "ok"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"0.5001\")",
+        "oracle_case": [
+          "threshold",
+          "0.5001"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"wrong-field\")",
+        "oracle_case": [
+          "remark",
+          "wrong-field"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"1\")",
+        "oracle_case": [
+          "threshold",
+          "1"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"empty-note\")",
+        "oracle_case": [
+          "remark",
+          "empty-note"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"200-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "200-codepoints"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"refusal\")",
+        "oracle_case": [
+          "predicate",
+          "refusal"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"200-nonbmp\")",
+        "oracle_case": [
+          "remark",
+          "200-nonbmp"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"wrong-order\")",
+        "oracle_case": [
+          "predicate",
+          "wrong-order"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"refusal\")",
+        "oracle_case": [
+          "choice",
+          "refusal"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"boolean-probability\")",
+        "oracle_case": [
+          "predicate",
+          "boolean-probability"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"refusal\")",
+        "oracle_case": [
+          "remark",
+          "refusal"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"invalid-probability\")",
+        "oracle_case": [
+          "predicate",
+          "invalid-probability"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"missing-field\")",
+        "oracle_case": [
+          "remark",
+          "missing-field"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"missing-answer\")",
+        "oracle_case": [
+          "predicate",
+          "missing-answer"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"spliced-quote\")",
+        "oracle_case": [
+          "remark",
+          "spliced-quote"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.5"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"missing-current\")",
+        "oracle_case": [
+          "remark",
+          "missing-current"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.2"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"needs-review\")",
+        "oracle_case": [
+          "remark",
+          "needs-review"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.8"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"empty-quote\")",
+        "oracle_case": [
+          "remark",
+          "empty-quote"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"duplicate\")",
+        "oracle_case": [
+          "choice",
+          "duplicate"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.8"
+        ],
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "policy_red": {
+    "path": "/tmp/ulist-ai-w07a-policy-red.trx",
+    "sha256": "1b23787d555384cf2cdbc9144ee6fea75d4188a035ee85afbaf8b21a2384880b",
+    "counters": {
+      "total": "155",
+      "executed": "155",
+      "passed": "140",
+      "failed": "15",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"empty-quote\")",
+        "oracle_case": [
+          "remark",
+          "empty-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.JobsPreserveSelectedOptions(method: \"per-option\", status: \"ok\", codes: \"REVIEW,K\", count: 2)",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"項目1️⃣\")",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"201-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "201-codepoints"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"1.1\")",
+        "oracle_case": [
+          "threshold",
+          "1.1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"redact\", name: \"sensitive-markers\")",
+        "oracle_case": [
+          "redact",
+          "sensitive-markers"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"changed-quote\")",
+        "oracle_case": [
+          "remark",
+          "changed-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"unknown\")",
+        "oracle_case": [
+          "choice",
+          "unknown"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.JobsPreserveSelectedOptions(method: \"per-option\", status: \"ok\", codes: \"D,K\", count: 2)",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"wrong-order\")",
+        "oracle_case": [
+          "predicate",
+          "wrong-order"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"refusal\")",
+        "oracle_case": [
+          "remark",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"0.5\")",
+        "oracle_case": [
+          "threshold",
+          "0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"1\")",
+        "oracle_case": [
+          "threshold",
+          "1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"True\")",
+        "oracle_case": [
+          "threshold",
+          "True"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"duplicate\")",
+        "oracle_case": [
+          "choice",
+          "duplicate"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"empty-note\")",
+        "oracle_case": [
+          "remark",
+          "empty-note"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"threshold\", name: \"0.5001\")",
+        "oracle_case": [
+          "threshold",
+          "0.5001"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"bad-sum\")",
+        "oracle_case": [
+          "choice",
+          "bad-sum"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-error\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"invalid-probability\")",
+        "oracle_case": [
+          "predicate",
+          "invalid-probability"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"提醒‼\")",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"single\", status: \"ok\", codes: \"D,K\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"家庭\\ud83d\\udc68‍\\ud83d\\udc69‍\\ud83d\\udc67\")",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"boolean-probability\")",
+        "oracle_case": [
+          "choice",
+          "boolean-probability"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"spliced-quote\")",
+        "oracle_case": [
+          "remark",
+          "spliced-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"missing-field\")",
+        "oracle_case": [
+          "remark",
+          "missing-field"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"審查通過\\ud83d\\ude00\")",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"boolean-probability\")",
+        "oracle_case": [
+          "predicate",
+          "boolean-probability"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "error-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-error\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"per-option\", status: \"refusal\", codes: \"REVIEW\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkAcceptsText(note: \"研究領域明確，無須修正。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"200-nonbmp\")",
+        "oracle_case": [
+          "remark",
+          "200-nonbmp"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"wrong-field\")",
+        "oracle_case": [
+          "remark",
+          "wrong-field"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "error-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"needs-review\")",
+        "oracle_case": [
+          "remark",
+          "needs-review"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"200-nonbmp\")",
+        "oracle_case": [
+          "remark",
+          "200-nonbmp"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"empty-quote\")",
+        "oracle_case": [
+          "remark",
+          "empty-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-error\")",
+        "oracle_case": [
+          "aggregate",
+          "error-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"per-option\", status: \"ok\", codes: \"UNKNOWN\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"200-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "200-codepoints"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"ok\")",
+        "oracle_case": [
+          "remark",
+          "ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"missing-current\")",
+        "oracle_case": [
+          "remark",
+          "missing-current"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"needs-review\")",
+        "oracle_case": [
+          "remark",
+          "needs-review"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"missing-current\")",
+        "oracle_case": [
+          "remark",
+          "missing-current"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"spliced-quote\")",
+        "oracle_case": [
+          "remark",
+          "spliced-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"200-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "200-codepoints"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkLimitIsSeventyFiveCodePointsAndManualCapacityIsUnchanged",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"refusal\")",
+        "oracle_case": [
+          "choice",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"changed-quote\")",
+        "oracle_case": [
+          "remark",
+          "changed-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"內容❤️\")",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"wrong-field\")",
+        "oracle_case": [
+          "remark",
+          "wrong-field"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"per-option\", status: \"error\", codes: \"REVIEW,K\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"missing-answer\")",
+        "oracle_case": [
+          "predicate",
+          "missing-answer"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"wrong-name\")",
+        "oracle_case": [
+          "choice",
+          "wrong-name"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.8-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "error-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.JobsPreserveSelectedOptions(method: \"single\", status: \"ok\", codes: \"D\", count: 1)",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"empty-note\")",
+        "oracle_case": [
+          "remark",
+          "empty-note"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"remark\", name: \"201-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "201-codepoints"
+        ],
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"需確認✅\")",
+        "oracle_case": null,
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"refusal\")",
+        "oracle_case": [
+          "predicate",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-error\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkAcceptsText(note: \"含ASCII、數字123、標點（例：研究）；非BMP文字\\ud840\\udc00。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.2-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"ok\")",
+        "oracle_case": [
+          "remark",
+          "ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"choice\", name: \"ok\")",
+        "oracle_case": [
+          "choice",
+          "ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatch(group: \"predicate\", name: \"0.5-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w07a-final-unit.trx",
+    "sha256": "a7da08de7b6d8ddaa18cce68de63ae310b949770daddefac70162fdd63ff544c",
+    "counters": {
+      "total": "989",
+      "executed": "989",
+      "passed": "989",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"ok\")",
+        "oracle_case": [
+          "remark",
+          "ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"changed-quote\")",
+        "oracle_case": [
+          "remark",
+          "changed-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "error-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"ok-REVIEW-2\")",
+        "oracle_case": [
+          "merge",
+          "ok-REVIEW-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-11\")",
+        "oracle_case": [
+          "length",
+          "length-11"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"內容❤️\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"error-A-2\")",
+        "oracle_case": [
+          "merge",
+          "error-A-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"200-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "200-codepoints"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"threshold\", name: \"0.5\")",
+        "oracle_case": [
+          "threshold",
+          "0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-1\")",
+        "oracle_case": [
+          "length",
+          "length-1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"refusal-REVIEW-36\")",
+        "oracle_case": [
+          "merge",
+          "refusal-REVIEW-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"multiple\", error: \"Responses未回傳唯一備註。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.JobsPreserveSelectedOptions(method: \"single\", status: \"ok\", codes: \"D\", count: 1)",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"empty-note\")",
+        "oracle_case": [
+          "remark",
+          "empty-note"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkLimitIsSeventyFiveCodePointsAndManualCapacityIsUnchanged",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"refusal-A-2\")",
+        "oracle_case": [
+          "merge",
+          "refusal-A-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"missing-field\")",
+        "oracle_case": [
+          "remark",
+          "missing-field"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"threshold\", name: \"0.5001\")",
+        "oracle_case": [
+          "threshold",
+          "0.5001"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidChoiceDistributionOrConfidenceIsRejected(variant: \"confidence-null\", error: \"機率值格式不合法。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\", error: \"API回傳非JSON。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"error-D-2\")",
+        "oracle_case": [
+          "merge",
+          "error-D-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-error\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\\\"status\\\":\\\"completed\\\",\\\"output\\\":[]}\", error: \"Responses未回傳唯一備註。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"json\", error: \"Responses備註不是JSON。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"threshold\", name: \"1.1\")",
+        "oracle_case": [
+          "threshold",
+          "1.1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"家庭\\ud83d\\udc68‍\\ud83d\\udc69‍\\ud83d\\udc67\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"threshold\", name: \"0.5001\")",
+        "oracle_case": [
+          "threshold",
+          "0.5001"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-7\")",
+        "oracle_case": [
+          "length",
+          "length-7"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"refusal-REVIEW-2\")",
+        "oracle_case": [
+          "merge",
+          "refusal-REVIEW-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-3\")",
+        "oracle_case": [
+          "length",
+          "length-3"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"wrong-field\")",
+        "oracle_case": [
+          "remark",
+          "wrong-field"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"wrong-field\")",
+        "oracle_case": [
+          "remark",
+          "wrong-field"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\\\"status\\\":\\\"completed\\\",\\\"output\\\":[null]}\", error: \"Responses輸出格式錯誤。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-9\")",
+        "oracle_case": [
+          "length",
+          "length-9"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"needs-review\")",
+        "oracle_case": [
+          "remark",
+          "needs-review"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"threshold\", name: \"True\")",
+        "oracle_case": [
+          "threshold",
+          "True"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-4\")",
+        "oracle_case": [
+          "length",
+          "length-4"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"200-nonbmp\")",
+        "oracle_case": [
+          "remark",
+          "200-nonbmp"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"wrong-order\")",
+        "oracle_case": [
+          "predicate",
+          "wrong-order"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkAcceptsText(note: \"研究領域明確，無須修正。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.SeventyFiveTextCodePointsParseUnchangedAndNonMessageOutputIsIgnored",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"200-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "200-codepoints"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"invalid-probability\")",
+        "oracle_case": [
+          "predicate",
+          "invalid-probability"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"needs-review\")",
+        "oracle_case": [
+          "remark",
+          "needs-review"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"refusal-D-36\")",
+        "oracle_case": [
+          "merge",
+          "refusal-D-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-10\")",
+        "oracle_case": [
+          "length",
+          "length-10"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"boolean-probability\")",
+        "oracle_case": [
+          "predicate",
+          "boolean-probability"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"error-D-36\")",
+        "oracle_case": [
+          "merge",
+          "error-D-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"ok-REVIEW-36\")",
+        "oracle_case": [
+          "merge",
+          "ok-REVIEW-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.JobsPreserveSelectedOptions(method: \"per-option\", status: \"ok\", codes: \"D,K\", count: 2)",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "error-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"threshold\", name: \"1.1\")",
+        "oracle_case": [
+          "threshold",
+          "1.1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"refusal-D-2\")",
+        "oracle_case": [
+          "merge",
+          "refusal-D-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkAcceptsText(note: \"含ASCII、數字123、標點（例：研究）；非BMP文字\\ud840\\udc00。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"empty-quote\")",
+        "oracle_case": [
+          "remark",
+          "empty-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-12\")",
+        "oracle_case": [
+          "length",
+          "length-12"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.JobsPreserveSelectedOptions(method: \"per-option\", status: \"ok\", codes: \"REVIEW,K\", count: 2)",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"empty-note\")",
+        "oracle_case": [
+          "remark",
+          "empty-note"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"empty-quote\")",
+        "oracle_case": [
+          "remark",
+          "empty-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"提醒‼\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"missing-current\")",
+        "oracle_case": [
+          "remark",
+          "missing-current"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"single\", status: \"ok\", codes: \"D,K\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidDecisionEnvelopeCannotProduceClassification(method: \"predicate\", raw: \"null\", error: \"predicate答案數量、順序或識別不符。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidDecisionEnvelopeCannotProduceClassification(method: \"choice\", raw: \"[]\", error: \"API回傳必須為JSON物件。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-8\")",
+        "oracle_case": [
+          "length",
+          "length-8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"error-REVIEW-2\")",
+        "oracle_case": [
+          "merge",
+          "error-REVIEW-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidChoiceDistributionOrConfidenceIsRejected(variant: \"confidence-bool\", error: \"機率值格式不合法。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"項目1️⃣\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"missing-current\")",
+        "oracle_case": [
+          "remark",
+          "missing-current"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"multi\")",
+        "oracle_case": [
+          "merge",
+          "multi"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"需確認✅\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"extra\", error: \"Responses備註欄位不符。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"threshold\", name: \"1\")",
+        "oracle_case": [
+          "threshold",
+          "1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidUtf8IsRejectedWithoutReplacementOrRawError",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"ok-D-36\")",
+        "oracle_case": [
+          "merge",
+          "ok-D-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"per-option\", status: \"ok\", codes: \"UNKNOWN\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"201-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "201-codepoints"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"refusal\")",
+        "oracle_case": [
+          "choice",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"error-REVIEW-36\")",
+        "oracle_case": [
+          "merge",
+          "error-REVIEW-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"emoji\", error: \"Responses備註不得含表情符號。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"boolean-probability\")",
+        "oracle_case": [
+          "choice",
+          "boolean-probability"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"refusal\")",
+        "oracle_case": [
+          "predicate",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"spliced-quote\")",
+        "oracle_case": [
+          "remark",
+          "spliced-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "error-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"threshold\", name: \"1\")",
+        "oracle_case": [
+          "threshold",
+          "1"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"spliced-quote\")",
+        "oracle_case": [
+          "remark",
+          "spliced-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\\\"status\\\":\\\"completed\\\",\\\"output\\\":[{\\\"type\\\":\\\"\"···, error: \"Responses內容格式錯誤。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"ok-D-2\")",
+        "oracle_case": [
+          "merge",
+          "ok-D-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"length\", error: \"Responses備註須為1至75字。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"per-option\", status: \"error\", codes: \"REVIEW,K\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\\\"status\\\":\\\"completed\\\",\\\"output\\\":[{\\\"type\\\":\\\"\"···, error: \"Responses訊息未完成。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"unknown\")",
+        "oracle_case": [
+          "choice",
+          "unknown"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"duplicate\")",
+        "oracle_case": [
+          "choice",
+          "duplicate"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"bool\", error: \"Responses備註型別錯誤。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\\\"status\\\":\\\"completed\\\",\\\"output\\\":null}\", error: \"Responses輸出格式錯誤。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"changed-quote\")",
+        "oracle_case": [
+          "remark",
+          "changed-quote"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"ok\")",
+        "oracle_case": [
+          "choice",
+          "ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-2\")",
+        "oracle_case": [
+          "length",
+          "length-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"error-A-36\")",
+        "oracle_case": [
+          "merge",
+          "error-A-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-0\")",
+        "oracle_case": [
+          "length",
+          "length-0"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"redact\", name: \"sensitive-markers\")",
+        "oracle_case": [
+          "redact",
+          "sensitive-markers"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"200-nonbmp\")",
+        "oracle_case": [
+          "remark",
+          "200-nonbmp"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-refusal\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"201-codepoints\")",
+        "oracle_case": [
+          "remark",
+          "201-codepoints"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"null\", error: \"Responses未完成備註生成；請重試或人工確認。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"wrong-name\")",
+        "oracle_case": [
+          "choice",
+          "wrong-name"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.2-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"ok-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "ok-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"error-error\")",
+        "oracle_case": [
+          "aggregate",
+          "error-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"threshold\", name: \"0.5\")",
+        "oracle_case": [
+          "threshold",
+          "0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"remark\", name: \"refusal\")",
+        "oracle_case": [
+          "remark",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"refusal\")",
+        "oracle_case": [
+          "predicate",
+          "refusal"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.8-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.8-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"ok-A-2\")",
+        "oracle_case": [
+          "merge",
+          "ok-A-2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"refusal-A-36\")",
+        "oracle_case": [
+          "merge",
+          "refusal-A-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.2-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-5\")",
+        "oracle_case": [
+          "length",
+          "length-5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidGeneratedRemarkCannotBecomeSuccess(variant: \"evidence\", error: \"Responses引用格式錯誤。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"remark\", name: \"ok\")",
+        "oracle_case": [
+          "remark",
+          "ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidChoiceDistributionOrConfidenceIsRejected(variant: \"distribution-object\", error: \"API機率分布格式錯誤。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.8-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-error\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-error"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.8-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"missing-answer\")",
+        "oracle_case": [
+          "predicate",
+          "missing-answer"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.InvalidClassificationCannotProduceJobs(method: \"per-option\", status: \"refusal\", codes: \"REVIEW\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"merge\", name: \"ok-A-36\")",
+        "oracle_case": [
+          "merge",
+          "ok-A-36"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidDecisionEnvelopeCannotProduceClassification(method: \"choice\", raw: \"{\\\"answers\\\":[null]}\", error: \"API答案數量或案例識別不符。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidEnvelopeIsRejectedWithSafeMessage(raw: \"{\\\"status\\\":\\\"incomplete\\\"}\", error: \"Responses未完成備註生成；請重試或人工確認。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-ok\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-ok"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.5-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"choice\", name: \"bad-sum\")",
+        "oracle_case": [
+          "choice",
+          "bad-sum"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.2-0.5-0.2\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.2-0.5-0.2"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.2-0.5-0.5-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.5-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.5-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.2-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.2-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"refusal-pending\")",
+        "oracle_case": [
+          "aggregate",
+          "refusal-pending"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.5-0.8-0.5-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.5-0.8-0.5-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.2-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.2-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.5-0.8-0.5\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.5-0.8-0.5"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"length\", name: \"length-6\")",
+        "oracle_case": [
+          "length",
+          "length-6"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewRulesTests.FrozenPythonResultsArePreserved(group: \"predicate\", name: \"0.8-0.8-0.2-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.8-0.2-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.FrozenPythonWireResultsMatchExceptApprovedRemarkLimits(group: \"predicate\", name: \"0.8-0.2-0.8-0.8\")",
+        "oracle_case": [
+          "predicate",
+          "0.8-0.2-0.8-0.8"
+        ],
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.GeneratedRemarkRejectsEmoji(note: \"審查通過\\ud83d\\ude00\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseParserTests.InvalidDecisionEnvelopeCannotProduceClassification(method: \"choice\", raw: \"{\\\"answers\\\":[{\\\"name\\\":\\\"synthetic-001\\\",\\\"type\\\"\"···, error: \"預期choice答案。\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.SyntheticPythonRemarksRemainEquivalent(group: \"aggregate\", name: \"pending-error\")",
+        "oracle_case": [
+          "aggregate",
+          "pending-error"
+        ],
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w07a-sql-tests/run-store.trx",
+    "sha256": "e49ca7ed18b8ccfdbe90d2b8e10cda497ada68416da5d8c043eeef8ec542685a",
+    "counters": {
+      "total": "183",
+      "executed": "183",
+      "passed": "183",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"duplicate-source\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"nonbmp-capacity\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.AiRemarkPreservesSeventyFiveNonBmpTextCodePoints",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"version\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.StaleVersionCannotOverwriteAndFailedAttemptCannotProveSuccess",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.DecisionRecomputesLengthAndExactReplayKeepsVersionAndHumanTables",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"emoji\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"text\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"settings\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.ConcurrentDifferentSnapshotsWithSameVersionHaveOneWinner",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"input-k\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.ResponseHashAndStoredAttemptReferenceMustMatch",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.LostLeaseCannotProjectAndOtherRunCannotReadResult",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"old-200-text\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SuccessfulRemarksAggregateAndPreventOverwriteOrRemoval",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"local-check\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"wrong-result\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"capacity\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"76-text\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"rules\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"missing-source\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"quote\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"hash\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"supported\")",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SingleWithMultipleFinalCodesRequiresReviewWithoutRemarkJobs",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.FailedResultUpdateRollsBackAndNewOwnerReplaysSavedEvidence",
+        "oracle_case": null,
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.MultiOptionRemarksPreserveSuccessAndAggregateRefusal",
+        "oracle_case": null,
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w07a-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w07a-final-build.log",
+    "sha256": "e41f62f0ddaa54768597f2b41a5ea70074180fdb536bfa48728a6284a09732ab",
+    "result": "passed; zero warnings/errors"
+  },
+  "oracle": {
+    "path": "src/ulist-cli/tests/ExpertiseReviewOracle/replay.json",
+    "sha256": "98802091107b6a4518a45afa367b5a6625baa892b262513d0795f2ac4ea39243",
+    "regenerated_path": "/tmp/ulist-ai-w07a-oracle.json",
+    "regenerated_sha256": "98802091107b6a4518a45afa367b5a6625baa892b262513d0795f2ac4ea39243",
+    "covered": 160,
+    "unchanged_expectations": 156,
+    "approved_differences": [
+      {
+        "group": "remark",
+        "name": "200-codepoints",
+        "expected": "Responses備註須為1至75字。"
+      },
+      {
+        "group": "remark",
+        "name": "200-nonbmp",
+        "expected": "Responses備註須為1至75字。"
+      },
+      {
+        "group": "remark",
+        "name": "201-codepoints",
+        "expected": "Responses備註須為1至75字。"
+      },
+      {
+        "group": "remark",
+        "name": "empty-note",
+        "expected": "Responses備註須為1至75字。"
+      }
+    ]
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/response-parsing.md": "63920ffc34d10b3132ce6aec5ab6749d295b80c706e86da5ef1de901a77f4e86",
+    "core/design/ulist-expertise-ai/contracts/offline-equivalence.md": "652e419ddf2a7959042aa959ad97db7097295129c5299070e726b065deea23f8",
+    "core/design/ulist-expertise-ai/contracts/result-projection.md": "e2dff998d7dd5396de4bed2cba1f3218f4c3d1b49327e54998ab8de5872a8417",
+    "core/design/ulist-expertise-ai/migration-plan.md": "89c7fa51e418c1483ce8d61d96ff35cbd4a2fb35915fa8e2405d96617be915ac",
+    "core/design/ulist-expertise-ai/acceptance-spec.md": "02a6cf3118542d3397fa6cb662874e05b910f07ab1153dcd6a8c40ce8879bfd0",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewResponseParser.cs": "0a262845019d81fe326ebae05fbf5ac35c0cafdcb4d40a0ec3d7146a1cb7e8e3",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/Remarks.cs": "3b3be980d5d87a5f0023ef884b4e9977ad048f34491c1338879c7ef3c01bbab4",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewResponseParserTests.cs": "3bda521cbad66dc770f5c2592f6f93c3b11ef2cdc99c8ac3ca15e2421580228e",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseRemarkRulesTests.cs": "08beed660c2d6b81dc3dda8d747ff8bd72b98d2756267f269db01cd86bb6f916",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResultProjectionDatabaseTests.cs": "3928e6d842b19573d7ae4c6fef4e5c62c9f2bfa98ab9fd3c12e2ee3d1df72c1c"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "本次為固定封包解析及AI生成備註規則，尚未實作請求建構／HTTP adapters／usage與費用公式／執行器。",
+    "後續請求instructions及schema須要求75字且禁止表情符號；不得增加公開參數或開關。",
+    "B04舊成果與原始回應保留完整；承接路徑不得套用新生成規則而截斷歷史內容，仍待W11驗證。",
+    "Windows網站、B04正式manifest及正式切換／退役尚未完成。"
+  ]
+}

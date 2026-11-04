@@ -67,27 +67,23 @@ public sealed class ReviewResultProjectionDatabaseTests : IDisposable
         await Error("ResultSuccessfulJobImmutable",()=>f.Results.ProjectAsync(current.ResultId,complete with{Remarks=[new("D",remark with{Note="變更"})]},current.RowVersion));
         await Error("ResultJobMissing",()=>f.Results.ProjectAsync(current.ResultId,projection,current.RowVersion));
     }
-    [Theory]
-    [InlineData(200, 0)]
-    [InlineData(1, 199)]
-    public async Task AiRemarkPreservesTwoHundredCodePointsBeyondManualCapacity(int emojiCount, int chineseCount)
+    [Fact]
+    public async Task AiRemarkPreservesSeventyFiveNonBmpTextCodePoints()
     {
         var f=await Setup();await using var lease=f.Lease;var human=await HumanHash(f);
         var decision=await Finish(f,ReviewStage.Decision,"",ReviewAttemptStatus.Succeeded,f.Run.Results[0].RowVersion);
         var projection=new ReviewResultProjection(1,Model(),[],[decision]);
         var state=await f.Results.ProjectAsync(f.Run.Results[0].ResultId,projection,f.Run.Results[0].RowVersion);
         var source=await Finish(f,ReviewStage.Remarks,"D",ReviewAttemptStatus.Succeeded,state.RowVersion);
-        var note=string.Concat(Enumerable.Repeat("😀",emojiCount))+new string('文',chineseCount);
+        var note=string.Concat(Enumerable.Repeat("𠀀",75));
         var remark=ExpertiseRemarkRules.Validate("D"," 舊原文 ","短文",note,true,false,[new("current_expertise","短文")]);
-        Assert.Throws<ArgumentException>(()=>ExpertiseRemarkRules.ValidateManualCommentCapacity(note));
         projection=projection with{Remarks=[new("D",remark)],Sources=[decision,source]};
         state=await f.Results.ProjectAsync(state.ResultId,projection,state.RowVersion);
         var read=await f.Results.GetAsync(state.ResultId);
         Assert.Equal(note,Assert.Single(read!.Projection.Remarks).Result.Note);
         Assert.Equal(note,Assert.Single(read.RemarkAggregate!.Items).Result.Note);
         Assert.Equal("ok",read.RemarkAggregate.Status);Assert.False(read.NeedsReview);
-        var replay=await f.Results.ProjectAsync(state.ResultId,projection,new byte[8]);
-        Assert.Equal(state.RowVersion,replay.RowVersion);
+        Assert.Equal(state.RowVersion,(await f.Results.ProjectAsync(state.ResultId,projection,new byte[8])).RowVersion);
         Assert.Equal(human,await HumanHash(f));
     }
     [Fact]
@@ -171,6 +167,9 @@ public sealed class ReviewResultProjectionDatabaseTests : IDisposable
     [InlineData("quote")]
     [InlineData("capacity")]
     [InlineData("nonbmp-capacity")]
+    [InlineData("76-text")]
+    [InlineData("emoji")]
+    [InlineData("old-200-text")]
     [InlineData("supported")]
     public async Task InvalidRemarkCannotBecomeSuccessfulProjection(string variant)
     {
@@ -179,7 +178,7 @@ public sealed class ReviewResultProjectionDatabaseTests : IDisposable
         var p=new ReviewResultProjection(1,Model(),[],[decision]);var state=await f.Results.ProjectAsync(f.Run.Results[0].ResultId,p,f.Run.Results[0].RowVersion);
         var source=await Finish(f,ReviewStage.Remarks,"D",ReviewAttemptStatus.Succeeded,state.RowVersion);
         var remark=new RemarkResult("ok","有引用",true,false,[new("current_expertise","短文")]);
-        remark=variant switch{"quote"=>remark with{Evidence=[new("current_expertise","不存在")]},"capacity"=>remark with{Note=new string('文',201)},"nonbmp-capacity"=>remark with{Note=string.Concat(Enumerable.Repeat("😀",201))},_=>remark with{CategorySupported=false}};
+        remark=variant switch{"quote"=>remark with{Evidence=[new("current_expertise","不存在")]},"76-text"=>remark with{Note=new string('文',76)},"emoji"=>remark with{Note="需確認😀"},"old-200-text"=>remark with{Note=new string('文',200)},"capacity"=>remark with{Note=new string('文',201)},"nonbmp-capacity"=>remark with{Note=string.Concat(Enumerable.Repeat("😀",201))},_=>remark with{CategorySupported=false}};
         await Error("ResultProjectionInvalid",()=>f.Results.ProjectAsync(state.ResultId,p with{Remarks=[new("D",remark)],Sources=[decision,source]},state.RowVersion));
         Assert.Equal(state.RowVersion,(await f.Results.GetAsync(state.ResultId))!.RowVersion);
     }

@@ -23,6 +23,8 @@ public sealed class ExpertiseRemarkRulesTests
     {
         _ = name;
         var item = JsonNode.Parse(json)!; var input = item["input"]!; var expected = item["expected"]!;
+        if(group=="remark" && name is "200-codepoints" or "201-codepoints" or "200-nonbmp" or "empty-note")
+            expected=JsonNode.Parse("{\"error\":\"Responses備註須為1至75字。\"}")!;
         if (group == "redact")
         {
             var row = input["row"]!;
@@ -91,14 +93,31 @@ public sealed class ExpertiseRemarkRulesTests
         Assert.Throws<ArgumentException>(() => ExpertiseRemarkRules.Plan(method, "case-1", classification, new HashSet<string> { "A", "D", "K" }));
     }
 
+    [Theory]
+    [InlineData("研究領域明確，無須修正。")]
+    [InlineData("含ASCII、數字123、標點（例：研究）；非BMP文字𠀀。")]
+    public void GeneratedRemarkAcceptsText(string note)
+        =>ExpertiseRemarkRules.ValidateGeneratedNote(note);
+
+    [Theory]
+    [InlineData("審查通過😀")]
+    [InlineData("需確認✅")]
+    [InlineData("內容❤️")]
+    [InlineData("項目1️⃣")]
+    [InlineData("提醒‼")]
+    [InlineData("家庭👨‍👩‍👧")]
+    public void GeneratedRemarkRejectsEmoji(string note)
+        =>Assert.Equal("Responses備註不得含表情符號。",Assert.Throws<ArgumentException>(()=>ExpertiseRemarkRules.ValidateGeneratedNote(note)).Message);
+
     [Fact]
-    public void NonBmpNoteRetainedInAiButRejectedAtManualSqlBoundary()
+    public void GeneratedRemarkLimitIsSeventyFiveCodePointsAndManualCapacityIsUnchanged()
     {
-        var note = string.Concat(Enumerable.Repeat("😀", 200));
-        var result = ExpertiseRemarkRules.Validate("A", "", "研究", note, true, false, []);
-        Assert.Equal(note, result.Note);
-        Assert.Throws<ArgumentException>(() => ExpertiseRemarkRules.ValidateManualCommentCapacity(note));
-        ExpertiseRemarkRules.ValidateManualCommentCapacity(new string('字',200));
+        var note=string.Concat(Enumerable.Repeat("𠀀",75));
+        ExpertiseRemarkRules.ValidateGeneratedNote(note);
+        Assert.Equal("Responses備註須為1至75字。",Assert.Throws<ArgumentException>(()=>ExpertiseRemarkRules.ValidateGeneratedNote(note+"文")).Message);
+        ExpertiseRemarkRules.ValidateManualCommentCapacity(new string('文',200));
+        Assert.Throws<ArgumentException>(()=>ExpertiseRemarkRules.ValidateManualCommentCapacity(new string('文',201)));
+        Assert.Throws<ArgumentException>(()=>ExpertiseRemarkRules.ValidateManualCommentCapacity(string.Concat(Enumerable.Repeat("😀",200))));
     }
 
     private static RemarkEvidence[] ReadEvidence(JsonNode node) => node.AsArray().Select(x => new RemarkEvidence(

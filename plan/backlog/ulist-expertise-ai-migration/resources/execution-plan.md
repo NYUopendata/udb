@@ -10,9 +10,9 @@
 - [x] W01 基準凍結（evidence/w01-baseline.json；40 Python／608 CLI一般測試通過）
 - [x] W02 等價契約與fixtures（160個合成oracle案例；.NET等價驗收待W05/W07）
 - [ ] W03 三張AI表、選定欄位與ERD（W03a隔離SQL通過；網站相容待驗）
-- [ ] W05 Domain與策略（W05a/b完成146個oracle案例；封包解析與策略接線待驗）
-- [ ] W06 SQL儲存、恢復與執行器（W06a–f設定／原子prepare／協調鎖／收據／彙整及COMMIT故障驗證完成；181項SQL、846項一般測試通過；AI備註200碼點容量回歸已修正，封包重播與實際派工待接）
-- [ ] W07 API adapters與逐次費用
+- [ ] W05 Domain與策略（W05a/b與W07a覆蓋160個oracle案例，156等價、4個依新備註規則差異；策略接線待驗）
+- [ ] W06 SQL儲存、恢復與執行器（W06a–f設定／原子prepare／協調鎖／收據／彙整及COMMIT故障驗證完成；183項SQL、989項一般測試通過；AI備註依使用者改為75字且禁止表情符號，封包重播與實際派工待接）
+- [ ] W07 API adapters與逐次費用（W07a固定封包解析及75字純文字規則完成；HTTP、usage／費用及執行器待接）
 - [ ] W08 CLI與審查Excel
 - [ ] W09 新案關聯、E03來源契約及E05來源欄
 - [ ] W10 E08派工與完成數
