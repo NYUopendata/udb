@@ -5,12 +5,12 @@
 
 ## Current State
 
-W06j共用派工停止控制完成；fatal可停止其他worker新HTTP及重試等待，在飛行回應仍收尾。1143項一般、220項SQL、15項DDL通過；整體遷移未完成。
+W06k RUN協調及生命週期完成；分類後依凍結worker上限派備註，致命／取消等待在飛行者收尾，Completed由實際結果與筆數支持。1143項一般、234項SQL、15項DDL通過；整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 接RUN狀態與排程：為同RUN建立一個ReviewDispatchControl並傳給全部執行器，依凍結設定產生分類／備註job及ResponsesWorkers上限；停止後等待在飛行者收尾，保存RUN狀態與案例／job計數。接續CLI及跨程序中斷演練。
+- 驗新增RUN狀態COMMIT真實TCP故障與新owner恢復；接CLI五命令及跨程序中斷演練。不得將舊attempt／result COMMIT證據套用到新路徑。
 - 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -30,6 +30,7 @@ W06j共用派工停止控制完成；fatal可停止其他worker新HTTP及重試�
 - ReviewAttemptReconciler無transport；已登錄response只用原hash，未登錄才找固定路徑。新owner的Started缺證據轉Unknown，同owner Started拒絕對帳。保留第一錯誤及FinishedAt；來源／選項原順序不因重播改變。
 - ReviewJobRunner遵守凍結MaxAttempts及原RetryNotBefore；Unknown確認綁定精確attempt，不能沿用到下一次Unknown。已完成job零新增HTTP；StopDispatch須由RUN協調層消費。
 - ReviewDispatchControl停止與HTTP啟動互斥；停止不取消已啟動HTTP。Started後未送出時保存NotSent／DispatchStopped，不能當Unknown；共享控制在全部worker收尾後才釋放。
+- RUN為Prepared／Running／Completed／Partial／Failed／Cancelled；續跑保留首次STARTED_AT，Completed不重設時間與HTTP。分類先行；備註依ResponsesWorkers限制案例並行，同案選項依序。待證據job數不代表未知費用筆數。
 
 ## Unresolved Blockers
 
@@ -41,20 +42,20 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06j-dispatch-control.json`
+- `core/design/ulist-expertise-ai/evidence/w06k-run-coordination.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/dispatch-control.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewDispatchControl.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttemptExecution.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewJobRunner.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewResponseInspector.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewDispatchControlTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewJobRunnerDatabaseTests.cs`
+- `core/design/ulist-expertise-ai/contracts/run-coordination.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunExecution.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewRunRequests.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStateStore.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunLeaseProvider.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunCoordinatorDatabaseTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewHttpTransportLoopbackTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06j-sql.json --store-tests --case-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06k-final-sql.json --store-tests --case-tests`

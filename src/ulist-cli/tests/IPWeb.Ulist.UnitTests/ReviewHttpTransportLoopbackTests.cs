@@ -66,7 +66,7 @@ public sealed class ReviewHttpTransportLoopbackTests
             catch(OperationCanceledException) when(stop.IsCancellationRequested){}
             catch(IOException){}
         }
-        public ReviewHttpTransport Transport()
+        public ReviewHttpTransport Transport(TaskCompletionSource? awaitingRemainder=null)
         {
             var handler=ReviewHttpTransport.CreateHandler();handler.UseProxy=false;
             handler.ConnectCallback=async(context,ct)=>
@@ -78,13 +78,46 @@ public sealed class ReviewHttpTransportLoopbackTests
             };
             // This certificate override exists only in this synthetic loopback test.
             handler.SslOptions.RemoteCertificateValidationCallback=(_,_,_,_)=>true;
-            return new(handler,"synthetic-key");
+            return new(awaitingRemainder is null?handler:new ObserveBodyHandler(handler,awaitingRemainder),"synthetic-key");
         }
         public async ValueTask DisposeAsync()
         {
             await stop.CancelAsync();listener.Stop();if(accepting is not null)await accepting;
             await Task.WhenAll(clients);certificate.Dispose();stop.Dispose();
         }
+    }
+    // Observe the next read, after CopyToAsync has written the preceding bytes.
+    // Server-side Flush is not evidence that the client has consumed those bytes.
+    private sealed class ObserveBodyHandler(HttpMessageHandler inner,TaskCompletionSource awaitingRemainder) : DelegatingHandler(inner)
+    {
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)
+        {
+            var response=await base.SendAsync(request,ct);var original=response.Content;
+            response.Content=new StreamContent(new ObserveBodyStream(await original.ReadAsStreamAsync(ct),awaitingRemainder,original));
+            return response;
+        }
+    }
+    private sealed class ObserveBodyStream(Stream inner,TaskCompletionSource awaitingRemainder,HttpContent owner) : Stream
+    {
+        private bool received;
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer,CancellationToken ct=default)
+        {
+            if(received)awaitingRemainder.TrySetResult();
+            var n=await inner.ReadAsync(buffer,ct);received|=n>0;return n;
+        }
+        public override Task<int> ReadAsync(byte[] buffer,int offset,int count,CancellationToken ct)
+            =>ReadAsync(buffer.AsMemory(offset,count),ct).AsTask();
+        public override bool CanRead=>true;
+        public override bool CanSeek=>false;
+        public override bool CanWrite=>false;
+        public override long Length=>throw new NotSupportedException();
+        public override long Position {get=>throw new NotSupportedException();set=>throw new NotSupportedException();}
+        public override int Read(byte[] buffer,int offset,int count)=>throw new NotSupportedException();
+        public override void Flush()=>throw new NotSupportedException();
+        public override long Seek(long offset,SeekOrigin origin)=>throw new NotSupportedException();
+        public override void SetLength(long value)=>throw new NotSupportedException();
+        public override void Write(byte[] buffer,int offset,int count)=>throw new NotSupportedException();
+        protected override void Dispose(bool disposing){if(disposing)owner.Dispose();base.Dispose(disposing);}
     }
     [Theory]
     [InlineData(301)]
@@ -121,10 +154,11 @@ public sealed class ReviewHttpTransportLoopbackTests
     [InlineData(true)]
     public async Task BodyReadIsCoveredByTimeoutAndCancellationWithPartialBytesRetained(bool cancel)
     {
-        await using var server=new Server(mode:"stall");server.Start();using var transport=server.Transport();using var cts=new CancellationTokenSource();
+        var awaitingRemainder=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var server=new Server(mode:"stall");server.Start();using var transport=server.Transport(cancel?awaitingRemainder:null);using var cts=new CancellationTokenSource();
         var pending=transport.SendAsync(ReviewStage.Remarks,new byte[]{123,125},cancel?5:1,cts.Token);
         await server.PrefixSent.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        if(cancel){await Task.Delay(50);cts.Cancel();}
+        if(cancel){await awaitingRemainder.Task.WaitAsync(TimeSpan.FromSeconds(5));cts.Cancel();}
         var response=await pending.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.Single(server.Requests);Assert.Equal(ReviewHttpOutcome.Unknown,response.Metadata.Outcome);
         Assert.Equal(cancel?"Cancelled":"Timeout",response.Metadata.ErrorCode);Assert.Equal(200,response.Metadata.HttpStatus);

@@ -51,3 +51,5 @@
 - [W06i：單一job有限重試與未知確認](worklogs/W06i.md)
 
 - [W06j：共用派工停止與在飛行回應收尾](worklogs/W06j.md)
+
+- [W06k：RUN協調、狀態保存及受限派工](worklogs/W06k.md)
