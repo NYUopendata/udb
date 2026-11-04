@@ -67,3 +67,5 @@
 - [W11b：Python成果manifest與逐檔核對](worklogs/W11b.md)
 
 - [W11c：Python原生來源與執行簽章核對](worklogs/W11c.md)
+
+- [W11d：Python分類原始證據與結果核對](worklogs/W11d.md)

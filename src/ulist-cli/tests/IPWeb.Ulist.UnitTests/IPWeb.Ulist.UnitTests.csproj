@@ -10,6 +10,7 @@
     <Using Include="Xunit" />
     <None Include="../ExpertiseReviewOracle/context.json" Link="Fixtures/expertise-review-context.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../ExpertiseReviewOracle/replay.json" Link="Fixtures/expertise-review-oracle.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-decisions.json" Link="Fixtures/expertise-review-python-decisions.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../ExpertiseReviewOracle/python-source.json" Link="Fixtures/expertise-review-python-source.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../ExpertiseReviewOracle/report.json" Link="Fixtures/expertise-review-report.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/standard-package/**" CopyToOutputDirectory="PreserveNewest" />

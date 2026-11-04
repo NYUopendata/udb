@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；分類／備註成果解析、SQL report／commit 與 CLI 尚未接入，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result；備註成果解析、SQL report／commit 與 CLI 尚未接入，不構成 B04 驗收完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -26,3 +26,7 @@ W11b manifest（schemaVersion=1）固定 baselineCommit=`096546cfc6bd17f29f9f9f1
 W11c 重新以原檔 hash 讀取 prepared／run，只承接 production／openai 與凍結 choice／predicate v1。依 Python 原格式重算 source_hash（operation_id 及移除 case_id 的原始 rows）與 run.signature（prepared、mode、model、protocol_version=1、length_check_version=2；predicate 另含方法及 threshold）。模型、門檻或準則變動不得只更新檔案 hash 後混用舊簽章；mock／backtest 拒絕。
 
 prepared.pending_count、順序 case_id 與 manifest 案例全集須一致。準則、換行、NULL 及原文原樣保留；單案必要來源不完整列 SourceIncomplete，不猜補空字串或來源表。operation 未保存 target_table 時維持未知。此層尚未驗證分類／備註結果或 usage，不能代替 B04 成果驗收。Python JSON 的 Unicode 排序、不跳脫非 BMP、整數／浮點與負零格式，以凍結 Python 函式產出的獨立向量核對；不套用新 RUN 的 .NET 正規 JSON hash。
+
+W11d 分類核對先依原 prepared、方法／模型與舊遮蔽規則重建 request，再由原 response 重算分類與 K 合併，逐欄比對 Python result（含 model_result、code_sources、usage 及 response_id）。case／method／mode／executor 與時間欄格式須合法；額外欄位、重複 JSON 欄位或內容差異拒絕。舊版請求僅作離線核對，不以此重新發送；新 API 流程仍沿用新版遮蔽。
+
+Verified 只表示原始證據與 Python 成果一致；分類仍可能為 error／refusal，不能當作完成。解析失敗仍獨立保留原 response 的 usage，缺 usage 保持未知。舊程式未保留完整 HTTP 重試歷程，因此本層一律標 CostSource=LegacyPython、CostStatus=Incomplete，不建立 ATTEMPT，不推估缺失用量／費用。缺 response 為 MissingResponse；來源不完整、request 不符、result 不符及格式錯誤分別列例外。呼叫端必須提供 W11b 已核對且重新按原 hash 讀取的檔案；本層不取代檔案或 SQL 提交核對。
