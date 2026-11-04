@@ -55,3 +55,5 @@
 - [W06k：RUN協調、狀態保存及受限派工](worklogs/W06k.md)
 
 - [W06l：RUN狀態提交故障與新持有者恢復](worklogs/W06l.md)
+
+- [W08a：審查CLI準備、執行與狀態入口](worklogs/W08a.md)

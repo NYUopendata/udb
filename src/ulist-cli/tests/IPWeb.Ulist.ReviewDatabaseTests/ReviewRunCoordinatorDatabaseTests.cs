@@ -68,6 +68,9 @@ public sealed class ReviewRunCoordinatorDatabaseTests : IDisposable
         Assert.Equal(ReviewRunStatus.Completed,result.Status);Assert.Equal(2,result.Cases);Assert.Equal(2,result.CompletedCases);
         Assert.Equal(2,result.DecisionJobs);Assert.Equal(2,result.RemarkJobs);Assert.Equal(4,result.SuccessfulJobs);Assert.Equal(0,result.EvidenceRequiredJobs);
         Assert.Equal(workers,transport.PeakRemarks);Assert.Equal(4,transport.Calls);
+        var summary=await new SqlReviewRunSummary(f.Cs).ReadAsync(f.Run);
+        Assert.Equal("Completed",summary.Status);Assert.Equal(2,summary.CompletedCases);Assert.Equal(2,summary.RemarkJobs);
+        Assert.Equal(4,summary.SuccessfulJobs);Assert.Equal(4,summary.Attempts);Assert.Equal(4,summary.UnknownCostAttempts);Assert.Empty(summary.KnownCosts);
         var state=await new SqlReviewRunStateStore(lease).GetAsync();Assert.NotNull(state.StartedAt);Assert.NotNull(state.FinishedAt);
         Assert.Equal("Completed",(await new SqlReviewRunStore(f.Cs).FindByKeyAsync(f.Run.Snapshot.RunKey))!.Status);
         var replay=await coordinator.RunAsync(f.Run,"test");Assert.Equal(result,replay);Assert.Equal(4,transport.Calls);Assert.Equal(state,await new SqlReviewRunStateStore(lease).GetAsync());

@@ -5,12 +5,12 @@
 
 ## Current State
 
-W06l RUN狀態Begin／Finish六種真實TCP故障與新owner恢復通過；產品例外包裝mutation六案有效RED且產品已完整還原。1143項一般、240項SQL、15項DDL通過；整體遷移未完成。
+W08a prepare/run/status已接實際CLI與SQL；15項CLI一般測試及3項獨立程序SQL測試通過。總1158項一般、243項SQL、15項DDL通過。export/import-python及整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 接W08 CLI五命令與跨程序中斷演練：固定help／參數／stdout JSON／退出碼契約，依既有準備、RUN協調及儲存接線；不增加四個已排除的方法／模型參數。
+- 完成CLI非空假HTTP跨程序驗收及退出碼故障覆蓋；接review Excel/export並驗Python語意、防公式、既有人工欄與備份發布；後續B04 import-python不可用空入口代替。
 - 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -32,6 +32,7 @@ W06l RUN狀態Begin／Finish六種真實TCP故障與新owner恢復通過；產�
 - ReviewDispatchControl停止與HTTP啟動互斥；停止不取消已啟動HTTP。Started後未送出時保存NotSent／DispatchStopped，不能當Unknown；共享控制在全部worker收尾後才釋放。
 - RUN為Prepared／Running／Completed／Partial／Failed／Cancelled；續跑保留首次STARTED_AT，Completed不重設時間與HTTP。分類先行；備註依ResponsesWorkers限制案例並行，同案選項依序。待證據job數不代表未知費用筆數。
 - W06l Begin與Finish狀態COMMIT真實TCP三變體各通過；產品mutation已逐位元組還原。空集合恢復僅證生命週期，不代替非空job或跨程序CLI。
+- CLI入口為CliEntrypoint，既有CliHost與41項既有變更不改；prepare讀部署settings/rules，run只讀RUN快照。OPENAI_API_KEY不放命令列；無報價費用未知，status費用依幣別及未知筆數分列。
 
 ## Unresolved Blockers
 
@@ -43,16 +44,21 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06l-run-state-commit.json`
+- `core/design/ulist-expertise-ai/evidence/w08a-cli.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/commit-recovery.md`
-- `core/design/ulist-expertise-ai/contracts/run-coordination.md`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCommitRecoveryDatabaseTests.cs`
+- `core/design/ulist-expertise-ai/contracts/cli.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Cli/Program.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Cli/CliEntrypoint.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunSummary.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseReviewCommandTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliDatabaseTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunCoordinatorDatabaseTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
-- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06l-sql.json --store-tests --case-tests`
+- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w08a-final-sql.json --store-tests --case-tests`
