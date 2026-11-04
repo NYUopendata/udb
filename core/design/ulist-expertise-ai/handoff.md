@@ -5,12 +5,12 @@
 
 ## Current State
 
-W07b白名單請求完成，包含教師鍵遮蔽、K投影及75字純文字備註指令。既有protocolVersion遞增2，舊1快照可讀但不得派工。1018項一般、184項SQL、15項DDL通過；整體遷移未完成。
+W07c單次HTTP傳送及response收據可空http metadata完成；不自動重試／轉址，未知結果保留部分body。1051項一般、184項SQL、15項DDL通過；整體遷移未完成。
 
 ## Next Recommended Actions
 
-- W07c接HTTP adapters與收據：不自動重試／redirect，先保存原始回應及usage再解析；延遲、fatal停派工及未知確認由執行器協調。
-- 完成usage／費用公式及Retry-After／有限重試，接Start/Finish/IReviewResultStore；成功job零HTTP、取消失鎖、跨程序從收據恢復需實測。
+- W07d實作保存後的HTTP／usage判讀與費用公式；區分429速率與額度／認證fatal、Retry-After秒數／日期，未知usage費用維持NULL；費率由明示價格版本提供，不猜正式費率。
+- 接Start→單次HTTP→response收據落盤→判讀→Finish→RESULT；先保存body與http metadata再解析，校驗收據metadata與completion；成功job零HTTP、取消失鎖、有限重試及跨程序恢復需實測。
 - 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -18,6 +18,7 @@ W07b白名單請求完成，包含教師鍵遮蔽、K投影及75字純文字備�
 - 使用者明示AI審查備註最多75個Unicode碼點、純文字且禁止表情符號；無效須拒絕，不截斷或刪符號後當成功。人工200字／UTF-16容量規則維持。
 - replay.json與Python原基準未改；160案例中156保留原預期，4個備註案例為明示差異。B04舊成果及原始回應不得截斷。
 - 新prepare與API請求使用既有protocolVersion=2，區分75字指令及教師鍵遮蔽；版本1快照只保留原樣重建／讀回，不偷改RUN或重新派工。
+- ReviewHttpOutcome.Received僅表示完整HTTP回應；NotSent僅用於送出前已取消，開始Send後故障保守Unknown，不自動重試。response.Http可空以讀舊收據，metadata不得當模型成功證明。
 - 原產品COMMIT包裝已通過真實TCP驗證；四份mutation檔完全還原，不可把臨時一般例外版本提交。
 - 舊lease失效永久；提交不明先以新連線核對自然鍵，不盲目再發HTTP或新增attempt。
 - 這些測試用合成已解析projection與新lease；跨程序CLI/raw response重建仍須W07/W08驗收。
@@ -34,24 +35,21 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w07b-request-building.json`
+- `core/design/ulist-expertise-ai/evidence/w07c-http-transport.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/request-building.md`
-- `core/design/ulist-expertise-ai/contracts/preparation.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewRequestBuilder.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewPreparationService.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/Remarks.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewRequestBuilderTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunDatabaseTests.cs`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/generate_context.py`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/context.json`
+- `core/design/ulist-expertise-ai/contracts/http-transport.md`
+- `core/design/ulist-expertise-ai/contracts/attempt-ledger.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewTransport.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewHttpTransport.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewHttpTransportTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewHttpTransportLoopbackTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewArtifactStoreTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w07b-final-sql.json --store-tests --case-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w07c-sql.json --store-tests --case-tests`

@@ -6,7 +6,8 @@ public sealed record ReviewAttemptKey(ReviewJob Job, int Number);
 public sealed record ReviewArtifactRef(string Path, string Sha256);
 public sealed record ReviewRequestReceipt(int SchemaVersion, Guid RunId, Guid OwnerId, ReviewAttemptKey Attempt,
     string InputHash, string Actor, byte[] Body, string? UnknownRetryReason = null, bool AcknowledgePossibleDuplicateCost = false);
-public sealed record ReviewResponseReceipt(int SchemaVersion, Guid RunId, ReviewAttemptKey Attempt, string RequestHash, byte[] Body);
+public sealed record ReviewResponseReceipt(int SchemaVersion, Guid RunId, ReviewAttemptKey Attempt, string RequestHash, byte[] Body,
+    ReviewHttpMetadata? Http = null);
 
 public enum ReviewAttemptStartDisposition { Created, AlreadyRecorded, JobComplete }
 public sealed record StoredReviewAttemptStart(long AttemptId, ReviewAttemptKey Key, string Status,

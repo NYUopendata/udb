@@ -176,4 +176,17 @@ public sealed class ReviewArtifactStoreTests : IDisposable
         await Assert.ThrowsAsync<ArgumentException>(() => Store.ReadAsync(new("body", "bad")));
         await Assert.ThrowsAsync<FileNotFoundException>(() => Store.ReadAsync(new("body", new string('0', 64))));
     }
+    [Theory]
+    [InlineData(ReviewHttpOutcome.Received)]
+    [InlineData(ReviewHttpOutcome.Unknown)]
+    public async Task HttpMetadataAndPartialBodySurviveResponseReceipt(ReviewHttpOutcome outcome)
+    {
+        var metadata=new ReviewHttpMetadata(outcome,123,200,"request-test","60",outcome==ReviewHttpOutcome.Unknown?"TransportFailure":null);
+        var receipt=new ReviewResponseReceipt(1,Guid.NewGuid(),new(new(9,ReviewStage.Decision,""),1),new string('a',64),[123,34,0xff],metadata);
+        var reference=await Store.WriteJsonAsync("http-response",receipt);
+        var actual=await Store.ReadJsonAsync<ReviewResponseReceipt>(reference);
+        Assert.Equal(metadata,actual.Http);Assert.Equal(receipt.Body,actual.Body);
+        Assert.Equal(receipt.RequestHash,actual.RequestHash);
+        Assert.Equal(reference,await Store.WriteJsonAsync("http-response",actual));
+    }
 }

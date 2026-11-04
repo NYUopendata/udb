@@ -20,3 +20,5 @@ W06c2b：Started登錄沿用SQL lease原session，OwnerId每次取得均不同�
 W06c2c驗收契約：Finish只更新該attempt，不改RESULT/QCT/QC。Succeeded、RetryableFailure、FatalFailure、Refused、InvalidResponse須已保存且可驗的response收據；Unknown／ArtifactPending可在收據未能保存時登錄已知metadata。status之外各欄位非NULL證據只允許相同值或補缺，不以NULL擦除；終態只接受結果相同的重送。Unknown／ArtifactPending轉已知終態必須驗response，保留原錯誤原因與第一次結束時間。usage須為JSON object；已知成本須有非空usage object、三碼大寫幣別及價格版本，符合decimal(20,8)且不得四捨五入。成本計算公式與provider usage來源仍由W07驗收；此層不猜usage或費率。Get以原持鎖連線讀回完整attempt供對帳。
 
 恢復補充：任何歷次attempt已確認Succeeded，都阻擋同job新attempt；不得只看最新一次。已在飛行的其他attempt仍可保存各自回應與費用，不能刪除或抹掉。
+
+W07c：response收據可帶http metadata（Received／NotSent／Unknown、耗時、HTTP status、request ID、Retry-After、固定傳輸錯誤碼）；舊收據缺此欄仍可讀。body未完成時保存已收到的bytes，不補造完整JSON。此資料供後續執行器對帳，不等於ATTEMPT已完成或usage已解析。

@@ -1,0 +1,378 @@
+{
+  "boundary": "W07c",
+  "base_commit": "b22ea0dd33e34421a32e80d9d1937ba7c4dc20cc",
+  "scope": "D08/D09單次HTTP傳送與原始回應metadata，不含執行器",
+  "red": {
+    "path": "/tmp/ulist-ai-w07c-red.trx",
+    "sha256": "9593918f868823199f15d2e20887ab8f56147de6dd0bf3b71afb6ff4eae9ab8e",
+    "counters": {
+      "total": "16",
+      "executed": "16",
+      "passed": "0",
+      "failed": "16",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CancellationOrTimeoutAfterDispatchIsUnknownAndNeverRetried(callerCancel: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.PostsExactBodyToFixedEndpointWithPerRequestAuthentication(stage: Remarks, path: \"responses\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 400)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 503)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CancellationBeforeSendIsProvablyNotSent",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 401)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CancellationOrTimeoutAfterDispatchIsUnknownAndNeverRetried(callerCancel: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidTimeoutDoesNotDispatch(seconds: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 500)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 200)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.PostsExactBodyToFixedEndpointWithPerRequestAuthentication(stage: Decision, path: \"decisions\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidTimeoutDoesNotDispatch(seconds: 601)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.NetworkExceptionDoesNotEchoSecretsOrAssumeNoCharge",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.ProductionHandlerDisablesRedirectsAndCookiesWithoutWeakeningTls",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 429)",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "redirect_mutation_red": {
+    "path": "/tmp/ulist-ai-w07c-mutation.trx",
+    "sha256": "dbde39aa3c1dd6cd7e7eb64630557e3790d896ee809f1f4575f200031745227e",
+    "counters": {
+      "total": "5",
+      "executed": "5",
+      "passed": "0",
+      "failed": "5",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 302)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 303)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 308)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 307)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 301)",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "restoration": {
+    "before_sha256": "ee2d158f7ce06d6cb06bec95cc153897722d140b6d6596a08ca2364036b8c2f8",
+    "after_sha256": "ee2d158f7ce06d6cb06bec95cc153897722d140b6d6596a08ca2364036b8c2f8",
+    "test_exit_code": 1
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w07c-unit.trx",
+    "sha256": "eabecc5859f43f6918ea01ba57d07e74fbddbfc4fe4885a9641e3f5b1e3a5292",
+    "counters": {
+      "total": "1051",
+      "executed": "1051",
+      "passed": "1051",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CancellationBeforeSendIsProvablyNotSent",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CancellationOrTimeoutAfterDispatchIsUnknownAndNeverRetried(callerCancel: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.BodyReadIsCoveredByTimeoutAndCancellationWithPartialBytesRetained(cancel: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.HttpMetadataAndPartialBodySurviveResponseReceipt(outcome: Received)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidCredentialFailsWithoutEcho(key: \" synthetic-key\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 303)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsDisconnectLeavesUnknownWithoutResendingPost(mode: \"partial\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.NetworkExceptionDoesNotEchoSecretsOrAssumeNoCharge",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsDisconnectLeavesUnknownWithoutResendingPost(mode: \"drop\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 301)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 302)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidTimeoutDoesNotDispatch(seconds: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 308)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 500)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 401)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidTimeoutDoesNotDispatch(seconds: 601)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.PostsExactBodyToFixedEndpointWithPerRequestAuthentication(stage: Decision, path: \"decisions\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 429)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.BodyReadIsCoveredByTimeoutAndCancellationWithPartialBytesRetained(cancel: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.PostsExactBodyToFixedEndpointWithPerRequestAuthentication(stage: Remarks, path: \"responses\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidStageOrEmptyBodyCannotDispatch(invalidStage: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CancellationOrTimeoutAfterDispatchIsUnknownAndNeverRetried(callerCancel: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidCredentialFailsWithoutEcho(key: \"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportLoopbackTests.RealTlsRedirectNeverDispatchesSecondRequest(status: 307)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.CallerBufferMutationAfterDispatchDoesNotChangeSentBody",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.HttpMetadataAndPartialBodySurviveResponseReceipt(outcome: Unknown)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidCredentialFailsWithoutEcho(key: \"synthetic-key\\r\\nInjected:value\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.ProductionHandlerDisablesRedirectsAndCookiesWithoutWeakeningTls",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.InvalidStageOrEmptyBodyCannotDispatch(invalidStage: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewHttpTransportTests.AllHttpStatusesKeepRawBodyAndHeadersWithoutRetry(status: 503)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w07c-sql-tests/run-store.trx",
+    "sha256": "ea6a033358ccacf4a94b5befc5dda2fa28a7656cfaf18b74f367507431bd7817",
+    "counters": {
+      "total": "184",
+      "executed": "184",
+      "passed": "184",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": []
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w07c-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w07c-build.log",
+    "sha256": "f754c0195c00d6ad7f5b12c071e92d6194b58cceb1f6d9a32738534033965d70",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/http-transport.md": "ef4a1a7914c9df0e959c0cc15e338a387f527023b7b5fecad6f1cff05dc1b565",
+    "core/design/ulist-expertise-ai/contracts/attempt-ledger.md": "710f5946a04555d0eb117f31972b0282a22e9c06244a108a9c41f982a9eabbd4",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewTransport.cs": "6758cdeea8b6eea58ddd2ff8df4d375c4de5fa5852720f75d0703925ac72b8eb",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs": "119103553e932604c615abb0299673f828f734d4fe038e2a53e53e3942ee5a52",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewHttpTransport.cs": "ee2d158f7ce06d6cb06bec95cc153897722d140b6d6596a08ca2364036b8c2f8",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewHttpTransportTests.cs": "b9cddc9bf9c190393a08adfea0766674621390c92ec8a4536269452595deb738",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewHttpTransportLoopbackTests.cs": "9fdb635f1abe94d70b15739b05772bdea236e93eac7bbceb03d97c817654b82e",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewArtifactStoreTests.cs": "cabfff092e265ac1ae00ea6153f7c6c98eeb8eb9256822986aa1b8e6a0349c6f"
+  },
+  "official_references": [
+    "https://developers.openai.com/api/reference/overview",
+    "https://developers.openai.com/api/docs/guides/error-codes"
+  ],
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "此層沒有SQL／檔案操作；Started→HTTP→receipt→Finish、lease送出前檢查與跨程序恢復仍待整合。",
+    "Received代表HTTP body完整，非模型成功；usage／費用解析、Retry-After排程、fatal停派工與有限重試尚未實作。",
+    "正式factory維持TLS驗證；只有loopback測試覆寫憑證驗證，未以此宣稱正式網路／模型權限可用。",
+    "Windows網站、B04正式manifest、正式切換／退役仍未驗收；未呼叫付費API或推送。"
+  ]
+}
