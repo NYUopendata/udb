@@ -29,3 +29,5 @@
 - [W06c2c：attempt終態、逐次費用與收據對帳](worklogs/W06c2c.md)
 
 - [W06d：案件結果彙整、來源綁定與版本保護](worklogs/W06d.md)
+
+- [W06e：COMMIT真實斷線與新連線對帳驗證](worklogs/W06e.md)
