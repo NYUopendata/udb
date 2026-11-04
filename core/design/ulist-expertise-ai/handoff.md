@@ -5,12 +5,12 @@
 
 ## Current State
 
-W06g Application單次派工到結果彙整完成；同請求零新增HTTP、取消／失鎖後回應保存已驗。1136項一般、188項SQL、15項DDL通過；整體遷移未完成。
+W06h新owner的收據對帳與終態／彙整恢復完成；零HTTP、缺證據保持未知、重播版本不變。1139項一般、204項SQL、15項DDL通過；整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 先接新lease的收據恢復：依request artifact SHA256取得固定response路徑，核對收據再Finish／恢復RESULT；Started／Unknown／ArtifactPending及成功嘗試缺彙整均須零HTTP對帳。之後接RUN排程、Retry-After等待、有限重試、fatal停其他job與在飛行者收尾。
+- 接RUN排程與狀態：先按job對帳既有attempt，使用ReviewAttemptExecutor與Reconciler；有限重試遵守保存的Retry-After，Unknown須明示原因與重複費用確認，fatal停新job並讓在飛行者收尾。接續跨程序CLI中斷演練。
 - 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -27,6 +27,7 @@ W06g Application單次派工到結果彙整完成；同請求零新增HTTP、取
 - 判讀Status為null僅表示須繼續語意解析；未知費用保留NULL。已知費用合計須搭配未知筆數，不當成完整帳單。報價由request收據凍結，無報價不猜價格。
 - ReviewAttemptEvaluator消費儲存層讀回RUN／Started及已保存收據；以快照重建request bytes核對。備註state由IReviewResultStore讀回，Model保持未合併K原結果，RESULT層合併K。
 - ReviewAttemptExecutor只對Start.Created送HTTP；AlreadyRecorded／JobComplete不送出。response固定路徑為RUN_ID:N/request artifact SHA256/response.json。送出後證據保存不沿用已取消派工token，SQL仍必須通過lease檢查。
+- ReviewAttemptReconciler無transport；已登錄response只用原hash，未登錄才找固定路徑。新owner的Started缺證據轉Unknown，同owner Started拒絕對帳。保留第一錯誤及FinishedAt；來源／選項原順序不因重播改變。
 
 ## Unresolved Blockers
 
@@ -38,20 +39,20 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06g-attempt-execution.json`
+- `core/design/ulist-expertise-ai/evidence/w06h-attempt-recovery.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/attempt-execution.md`
+- `core/design/ulist-expertise-ai/contracts/attempt-recovery.md`
 - `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttemptExecution.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewAttemptEvaluator.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttemptRecovery.cs`
 - `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewArtifactStore.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewAttemptStore.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewArtifactStoreTests.cs`
 - `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewAttemptExecutorTests.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResultProjectionDatabaseTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewAttemptRecoveryDatabaseTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06g-sql.json --store-tests --case-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06h-verified-sql.json --store-tests --case-tests`

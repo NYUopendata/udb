@@ -2,6 +2,7 @@ namespace IPWeb.Ulist.Application.ExpertiseReview;
 
 public interface IReviewArtifactStore
 {
+    Task<ReviewArtifactRef?> FindAsync(string relativePath,CancellationToken ct=default);
     Task<ReviewArtifactRef> WriteJsonAsync<T>(string relativePath,T value,CancellationToken ct=default);
     Task<T> ReadJsonAsync<T>(ReviewArtifactRef reference,CancellationToken ct=default) where T:class;
 }
@@ -54,7 +55,7 @@ public sealed class ReviewAttemptExecutor(IReviewRunLease lease,IReviewArtifactS
         {
             // Finish evidence already received even if the caller cancels or the lease is lost.
             // The store still requires a live lease for every SQL mutation.
-            response=await artifacts.WriteJsonAsync($"{run.RunId:N}/{requestReference.Sha256}/response.json",receipt,CancellationToken.None);
+            response=await artifacts.WriteJsonAsync(ReviewAttemptEvidence.ResponsePath(run.RunId,requestReference),receipt,CancellationToken.None);
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException)
         {
@@ -65,17 +66,7 @@ public sealed class ReviewAttemptExecutor(IReviewRunLease lease,IReviewArtifactS
         }
         var evaluated=await evaluator.EvaluateAsync(run,start.Attempt,response,state,CancellationToken.None);
         await attempts.FinishAsync(request.Attempt,evaluated.Completion,CancellationToken.None);
-        if(evaluated.Model is not null||evaluated.Remark is not null)
-        {
-            var job=request.Attempt.Job;
-            var sources=state.Projection.Sources.Where(x=>x.Attempt.Job!=job)
-                .Append(new ReviewProjectionSource(request.Attempt,response)).ToArray();
-            var projection=evaluated.Model is not null
-                ?state.Projection with{Model=evaluated.Model,Sources=sources}
-                :state.Projection with{Remarks=state.Projection.Remarks.Where(x=>x.Code!=job.OptionCode)
-                    .Append(new(job.OptionCode,evaluated.Remark!)).ToArray(),Sources=sources};
-            state=await results.ProjectAsync(state.ResultId,projection,state.RowVersion,CancellationToken.None);
-        }
+        state=await ReviewAttemptEvidence.ProjectAsync(results,state,request.Attempt,evaluated,CancellationToken.None);
         return new(start.Disposition,evaluated,state);
     }
 }

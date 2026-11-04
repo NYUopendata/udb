@@ -24,6 +24,18 @@ public sealed class ReviewArtifactStore : IReviewArtifactStore
     }
     public Task<ReviewArtifactRef> WriteJsonAsync<T>(string relativePath,T value,CancellationToken ct=default)
         => WriteAsync(relativePath,Encoding.UTF8.GetBytes(ReviewPreparation.CanonicalJson(value)),ct);
+    public async Task<ReviewArtifactRef?> FindAsync(string relativePath,CancellationToken ct=default)
+    {
+        ct.ThrowIfCancellationRequested();
+        var path=Resolve(relativePath);
+        try
+        {
+            await using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,81920,FileOptions.Asynchronous);
+            return new(relativePath,Convert.ToHexStringLower(await SHA256.HashDataAsync(stream,ct)));
+        }
+        catch(FileNotFoundException){return null;}
+        catch(DirectoryNotFoundException){return null;}
+    }
     public async Task<ReviewArtifactRef> WriteAsync(string relativePath,ReadOnlyMemory<byte> bytes,CancellationToken ct=default)
     {
         ct.ThrowIfCancellationRequested();

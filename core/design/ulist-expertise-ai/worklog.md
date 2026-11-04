@@ -45,3 +45,5 @@
 - [W07e：保存收據到嘗試終態與結果彙整](worklogs/W07e.md)
 
 - [W06g：單次派工與中斷證據保存](worklogs/W06g.md)
+
+- [W06h：新持鎖者收據對帳與結果恢復](worklogs/W06h.md)

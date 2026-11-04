@@ -29,6 +29,7 @@ public sealed class ReviewAttemptExecutorTests
         public ValueTask DisposeAsync(){Lost.Dispose();return ValueTask.CompletedTask;}
         public Task<T> ReadJsonAsync<T>(ReviewArtifactRef reference,CancellationToken ct=default) where T:class
         {Calls.Add("read");ct.ThrowIfCancellationRequested();return Task.FromResult((Request as T)!);}
+        public Task<ReviewArtifactRef?> FindAsync(string relativePath,CancellationToken ct=default)=>throw new NotSupportedException();
         public Task<ReviewArtifactRef> WriteJsonAsync<T>(string path,T value,CancellationToken ct=default)
         {
             Calls.Add("write");Assert.False(ct.IsCancellationRequested);

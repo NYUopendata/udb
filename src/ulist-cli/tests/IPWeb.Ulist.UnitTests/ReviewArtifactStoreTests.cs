@@ -11,6 +11,29 @@ public sealed class ReviewArtifactStoreTests : IDisposable
     public ReviewArtifactStoreTests() => Directory.CreateDirectory(root);
     public void Dispose() => Directory.Delete(root, true);
     private ReviewArtifactStore Store => new(root);
+    [Fact]
+    public async Task DiscoveryReturnsObservedHashWithoutReplacingKnownEvidence()
+    {
+        var original=await Store.WriteAsync("run/response",new byte[]{1});
+        Assert.Equal(original,await Store.FindAsync(original.Path));
+        await File.WriteAllBytesAsync(Path.Combine(root,original.Path),[2]);
+        Assert.NotEqual(original,await Store.FindAsync(original.Path));
+        await Assert.ThrowsAsync<InvalidDataException>(()=>Store.ReadAsync(original));
+    }
+    [Fact]
+    public async Task DiscoveryReturnsNullOnlyForMissingFileOrDirectory()
+    {
+        Assert.Null(await Store.FindAsync("absent"));Assert.Null(await Store.FindAsync("absent/response"));
+        Directory.CreateDirectory(Path.Combine(root,"directory"));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(()=>Store.FindAsync("directory"));
+    }
+    [Fact]
+    public async Task DiscoveryHonorsCancellationAndPathBoundary()
+    {
+        await Assert.ThrowsAsync<ArgumentException>(()=>Store.FindAsync("../outside"));
+        using var ct=new CancellationTokenSource();ct.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>Store.FindAsync("absent",ct.Token));
+    }
 
     [Fact]
     public async Task RawInvalidJsonAndEncodingSurviveExactly()
