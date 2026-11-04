@@ -16,7 +16,7 @@
 - [ ] W08 CLI與審查Excel（W08a prepare/run/status、W08b review Excel/export已接；13組Python報表逐欄、非空pending匯出與覆寫備份已驗，W08c非空合成TLS中斷、續跑與退出碼已驗；import-python、正式API及全量驗收待完成）
 - [ ] W09 新案關聯、E03來源契約及E05來源欄
 - [ ] W10 E08派工與完成數
-- [ ] W11 B04既有Python成果承接（W11a連案31案例、W11b manifest逐檔hash27案例、W11c原生prepared/run簽章27案例、W11d分類成果38案例、W11e逐項備註40案例、W11f成果陣列/journal與逐案檔案27案例、W11g SQL目標快照24案例通過；完整report合併、commit與CLI尚未完成）
+- [ ] W11 B04既有Python成果承接（W11a連案31案例、W11b manifest逐檔hash27案例、W11c原生prepared/run簽章27案例、W11d分類成果38案例、W11e逐項備註40案例、W11f成果陣列/journal與逐案檔案27案例、W11g SQL目標快照24案例、W11h report合併14一般/12 SQL案例通過；commit與CLI尚未完成）
 - [ ] W12 選定範圍驗收與部署演練
 - [ ] W13 正式切換與成果承接收據
 - [ ] W14 E14 Python正式入口退役

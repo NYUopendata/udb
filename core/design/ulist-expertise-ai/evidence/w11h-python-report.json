@@ -1,0 +1,293 @@
+{
+  "boundary": "W11h",
+  "base_commit": "0c582a81b54df6cef786f12dd9feacd0b47ea117",
+  "scope": "B04原生成果包、SQL觀察與唯一連案合併為唯讀report",
+  "red": {
+    "path": "/tmp/ulist-ai-w11h-red.trx",
+    "sha256": "bf8bddb8de56a2458fe08911ca1bb4a7311c13308c212f3e702f5011d9955bd1",
+    "counters": {
+      "total": "14",
+      "executed": "14",
+      "passed": "0",
+      "failed": "14",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"IdentityMismatch\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EveryEvidenceSurfaceChangesReportHash(variant: \"candidate\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"MissingQc\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EvidenceFailureDoesNotHideDuplicateTarget",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"Stale\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EveryEvidenceSurfaceChangesReportHash(variant: \"artifact\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.SourceIncompleteStillReservesItsKnownQcKey",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.BrokenCandidateCannotDisappearBeforeAmbiguityCheck(error: \"TargetSourceIncomplete\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.ReadyReportConservesCountsAndDoesNotExposeOriginalText",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.PendingAndRefusedEvidenceAreNotCountedAsCompleted",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"UnverifiableSource\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EveryEvidenceSurfaceChangesReportHash(variant: \"source\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.GlobalEvidenceFailureDoesNotRequireDatabaseConnection",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.BrokenCandidateCannotDisappearBeforeAmbiguityCheck(error: \"TargetSourceAmbiguous\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11h-unit.trx",
+    "sha256": "015c6d04e41bfc339270b9ba0820ae8d8c168d6e31f045991ccf8685e3210d42",
+    "counters": {
+      "total": "1383",
+      "executed": "1383",
+      "passed": "1383",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EveryEvidenceSurfaceChangesReportHash(variant: \"source\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.GlobalEvidenceFailureDoesNotRequireDatabaseConnection",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EveryEvidenceSurfaceChangesReportHash(variant: \"candidate\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"UnverifiableSource\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"IdentityMismatch\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"MissingQc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EvidenceFailureDoesNotHideDuplicateTarget",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.BrokenCandidateCannotDisappearBeforeAmbiguityCheck(error: \"TargetSourceAmbiguous\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.ReadyReportConservesCountsAndDoesNotExposeOriginalText",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.BrokenCandidateCannotDisappearBeforeAmbiguityCheck(error: \"TargetSourceIncomplete\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.SourceIncompleteStillReservesItsKnownQcKey",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.EveryEvidenceSurfaceChangesReportHash(variant: \"artifact\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.PendingAndRefusedEvidenceAreNotCountedAsCompleted",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportReportTests.MappingStateAndEligibilityArePreserved(state: \"Stale\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w11h-sql-tests/run-store.trx",
+    "sha256": "8fb2ee79f385831067c0be50f31f54865e5de08431635e95540fad8e2fa4d0ca",
+    "counters": {
+      "total": "290",
+      "executed": "290",
+      "passed": "290",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.CurrentSourceChangeInvalidatesReportAndMarksHistory(variant: \"current\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.SqlExceptionsConserveManifestTotal(variant: \"identity\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.SqlExceptionsConserveManifestTotal(variant: \"missing\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.ArtifactMutationRemainsAnExplicitException(missing: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.ArtifactMutationRemainsAnExplicitException(missing: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.SqlExceptionsConserveManifestTotal(variant: \"source\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.CurrentSourceChangeInvalidatesReportAndMarksHistory(variant: \"previous\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.SqlExceptionsConserveManifestTotal(variant: \"broken-ambiguous\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.CurrentSourceChangeInvalidatesReportAndMarksHistory(variant: \"checked\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.CurrentSourceChangeInvalidatesReportAndMarksHistory(variant: \"active\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.SqlExceptionsConserveManifestTotal(variant: \"ambiguous\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonImportReportDatabaseTests.NativePackageThroughSqlProducesStablePrivateReport",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w11h-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11h-build.log",
+    "sha256": "8469d94a16fefd29c1dd8d46f5de752bc323e96e9f0cca486a041cb671952f32",
+    "result": "passed; zero warnings/errors"
+  },
+  "independent_sources": {
+    "description": "凍結Python原生prepared、run、request、response與result，經真實EvidenceReader與隔離SQL目標查詢；SQL植入確定性原文/狀態/歧義/缺失變體，逐案比對並驗hash變化。",
+    "fixtures": {
+      "python-source.json": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c",
+      "python-decisions.json": "c77c083e0bf5d8f0c727554ae9f7c271644fb61dfd7604ac0d2e9031ed77f660",
+      "python-remarks.json": "6429a0fa352817a0284d03426d8e41e27c13598acc2bc1547091a86ee1518d23"
+    }
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "2b993be3fe2447c36553cfa58bac96c90fa322717966f6ad27b409b13b5eed34",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonImportReport.cs": "caa1452525c41a1d7c20c9042ac58fdaa3a327da4f62b2edd984b4a03489d3aa",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonReportFixture.cs": "ce29447b5f8bb8bf1df01e023345883fd3d9876c6b3a78040e208d4669fc38f0",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonImportReportTests.cs": "664142c9f991caa675f2098d4d9aa7d495897819a7f678fff1321255b5adf32c",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonImportReportDatabaseTests.cs": "cec44c9bd483d3e6732c6a49e8e677d2ab89d7663c0a9cf0cdc73c71a8fc6b15",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/IPWeb.Ulist.ReviewDatabaseTests.csproj": "b1d456d7e5c8166b6d2710d885c7fce4c63314b4ca6f229a5cc245f4852e1563"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11h完成唯讀report合併；commit重入/中斷、歷史RUN相容及CLI import-python尚未完成，不構成B04完整驗收。",
+    "正式manifest、Windows環境、費率來源、全量驗證、正式切換及Python退役仍待完成。"
+  ]
+}

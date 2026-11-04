@@ -75,3 +75,5 @@
 - [W11f：Python成果包與journal離線核對](worklogs/W11f.md)
 
 - [W11g：Python承接SQL目標快照與身分核對](worklogs/W11g.md)
+
+- [W11h：Python成果與SQL唯一連案report合併](worklogs/W11h.md)

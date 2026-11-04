@@ -5,6 +5,10 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <Using Include="Xunit" />
+    <Compile Include="../IPWeb.Ulist.UnitTests/LegacyPythonReportFixture.cs" Link="Fixtures/LegacyPythonReportFixture.cs" />
+    <None Include="../ExpertiseReviewOracle/python-source.json" Link="Fixtures/expertise-review-python-source.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-decisions.json" Link="Fixtures/expertise-review-python-decisions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-remarks.json" Link="Fixtures/expertise-review-python-remarks.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；SQL report／commit 與 CLI 尚未完成，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；W11h 已合併唯讀 SQL report；commit 與 CLI 尚未完成，不構成 B04 驗收完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -44,3 +44,9 @@ EvidenceReport 的 VerifiedCases 表示證據一致；CompletedCases 另要求�
 W11g SQL 目標查詢以參數化 QC 鍵集合開始，不套 ACTIVE／CHECK_STATUS、年度、教師或批次篩選；重複 QC 鍵的各 RPT_SEQ 均保留。可序列化交易內讀取正常／WRONG 原文、period、學校及既有 ROW_MAP；缺失或重複 JOIN 來源保留 QC 身分並列 TargetSourceIncomplete／TargetSourceAmbiguous，不當成 MissingQc。已知 QC 批次優先限制既有來源映射，不新增或回填歷史關聯；沒有映射時 Provider 保持未知。
 
 QC 請求鍵以 binary collation 及長度比對，JOIN 後另核原始教師／學校／period／ROW_MAP 鍵，避免資料庫不分大小寫誤用其他身分。每案 observation hash 保留全部候選觀察，snapshot hash 綁定請求鍵全集；來源歧義的內容變化也須失效。查詢只讀 QC／來源，零 HTTP、零人工或 AI 寫入。此快照供後續完整 report 使用，尚未整合 W11f 的證據、唯一連案、可提交數或 commit，不能獨立當承接核准。
+
+W11h report 合併 manifest 原檔證據、W11g 全部 SQL observation 與唯一連案。每案分列 EvidenceStatus、MappingStatus、Eligible 與 Completed；只有證據 Verified 且連案 Ready／Stale 才為 Eligible。Stale 是可承接歷史子集，不作現行建議；Completed 另須分類／備註都為 ok，不把 pending、error 或 refusal 當完成。Eligible + Exceptions = Total；目前沒有成功寫入數。
+
+先核完整候選集合，再判來源及身分。來源不完整或證據失敗的案件，仍使用可辨識的原 qc_key 保留唯一候選 RPT_SEQ；多案指同一目標全部列 DuplicateTarget，不因一案缺原文或缺檔而放行另一案。沒有可辨識來源時可產全案例外，不為此要求資料庫連線。
+
+公開 report 只含 case_id、QC.RPT_SEQ、狀態、計數與 hash，不包含教師鍵、原文、備註或 request／response。MissingFiles／HashMismatchFiles 是檔案數；IncompleteCostCases 是 Eligible 中成本不完整案件數，不代表例外案件已知費用。保留 LegacyPython／Incomplete，不補造 attempt 或金額。ReportHash 綁定 manifest、成果證據、全部 SQL observation、來源連案與各案判定；未改判定但候選內容改變也須失效。commit 必須在寫入交易前重讀檔案，交易內重讀 SQL 後重建相同 report 核對，不把先前報告當鎖。
