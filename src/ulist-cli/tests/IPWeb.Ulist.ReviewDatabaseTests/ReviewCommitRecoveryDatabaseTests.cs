@@ -150,4 +150,56 @@ public sealed class ReviewCommitRecoveryDatabaseTests : IDisposable
         if(fault!=ReviewCommitFault.BeforeRequest)Assert.Equal(before.RowVersion,after.RowVersion);
         Assert.Equal(1,await AttemptCount(f));
     }
+    private sealed class NoHttp : IReviewTransport
+    {
+        public int Calls;
+        public Task<ReviewHttpExchange> SendAsync(ReviewStage stage,ReadOnlyMemory<byte> body,int timeoutSeconds,CancellationToken cancellationToken=default)
+        { Calls++;throw new InvalidOperationException("UnexpectedHttp"); }
+    }
+    [Theory]
+    [InlineData(false,ReviewCommitFault.BeforeRequest)]
+    [InlineData(false,ReviewCommitFault.AfterResponse)]
+    [InlineData(false,ReviewCommitFault.AfterResponseAndReconnectUnavailable)]
+    [InlineData(true,ReviewCommitFault.BeforeRequest)]
+    [InlineData(true,ReviewCommitFault.AfterResponse)]
+    [InlineData(true,ReviewCommitFault.AfterResponseAndReconnectUnavailable)]
+    public async Task RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(bool finish,ReviewCommitFault fault)
+    {
+        var cs=await ReviewRunDatabaseTests.ConnectionAsync();
+        var run=await new SqlReviewRunStore(cs).SaveAsync(ReviewRunDatabaseTests.Snapshot(0),"test");
+        ReviewRunState? original=null;
+        if(finish)
+        {
+            await using var setup=await new SqlReviewRunLeaseProvider(cs).AcquireAsync(run.RunId);
+            original=await new SqlReviewRunStateStore(setup).BeginAsync();
+        }
+        await using var proxy=await ReviewCommitFaultProxy.StartAsync(cs,fault);
+        await using var old=await new SqlReviewRunLeaseProvider(proxy.ConnectionString).AcquireAsync(run.RunId);
+        var store=new SqlReviewRunStateStore(old);
+        var error=await Assert.ThrowsAsync<ReviewRunStateCommitUnknownException>(()=>finish
+            ?store.FinishAsync(ReviewRunStatus.Completed):store.BeginAsync());
+        Assert.Equal(run.RunId,error.RunId);Assert.IsAssignableFrom<SqlException>(error.InnerException);
+        Assert.True(old.LostToken.IsCancellationRequested);await CheckProxy(proxy,fault);
+        await Assert.ThrowsAsync<ReviewRunLeaseLostException>(()=>store.GetAsync());
+        await using var next=await new SqlReviewRunLeaseProvider(cs).AcquireAsync(run.RunId);
+        var recovered=new SqlReviewRunStateStore(next);var observed=await recovered.GetAsync();
+        var committed=fault!=ReviewCommitFault.BeforeRequest;
+        Assert.Equal(finish?(committed?ReviewRunStatus.Completed:ReviewRunStatus.Running)
+            :(committed?ReviewRunStatus.Running:ReviewRunStatus.Prepared),observed.Status);
+        if(finish)Assert.Equal(original!.StartedAt,observed.StartedAt);
+        else Assert.Equal(committed,observed.StartedAt is not null);
+        Assert.Equal(finish&&committed,observed.FinishedAt is not null);
+        var http=new NoHttp();
+        var coordinator=new ReviewRunCoordinator(next,Artifacts,new SqlReviewAttemptStore(next,Artifacts),
+            new SqlReviewResultStore(next,Artifacts),new ReviewAttemptEvaluator(Artifacts),http,new ReviewRunRequests(),recovered);
+        Assert.Equal(ReviewRunStatus.Completed,(await coordinator.RunAsync(run,"test")).Status);
+        var after=await recovered.GetAsync();Assert.NotNull(after.StartedAt);Assert.NotNull(after.FinishedAt);
+        if(observed.StartedAt is not null)Assert.Equal(observed.StartedAt,after.StartedAt);
+        if(observed.Status==ReviewRunStatus.Completed)Assert.Equal(observed,after);
+        Assert.Equal(0,http.Calls);
+        Assert.Equal(ReviewRunStatus.Completed,(await coordinator.RunAsync(run,"test")).Status);
+        Assert.Equal(after,await recovered.GetAsync());Assert.Equal(0,http.Calls);
+        output.WriteLine("run-state-recovery:"+JsonSerializer.Serialize(new{finish,Fault=fault.ToString(),Observed=observed.Status.ToString(),Final=after.Status.ToString(),http.Calls}));
+    }
+
 }

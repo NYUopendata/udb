@@ -28,4 +28,4 @@
 
 RUN 狀態寫入使用協調鎖所在 SQL session 與短交易；HTTP 不持有該交易。生命週期以 Prepared、Running、Completed、Partial、Failed、Cancelled 表示，不能以程式正常返回代替完成證據。
 
-新增 RUN 狀態 COMMIT 路徑已包裝提交不明；真實 TCP 提交故障注入仍待後續驗證，既有 attempt／result COMMIT 測試不作此路徑證據。
+新增 RUN 狀態 COMMIT 路徑已包裝提交不明；W06l 以 Begin／Finish 各三種真實 TCP 故障驗證，見 [提交恢復契約](commit-recovery.md)。跨程序 CLI 恢復仍待驗收。

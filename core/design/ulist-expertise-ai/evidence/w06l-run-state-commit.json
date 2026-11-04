@@ -1,0 +1,205 @@
+{
+  "boundary": "W06l",
+  "base_commit": "4543020cfaf43013e7a2fada8a4e26aaf8af6660",
+  "scope": "RUN Begin/Finish真實COMMIT故障及新owner恢復",
+  "mutation_red": {
+    "path": "/tmp/ulist-ai-w06l-red-sql-tests/run-store.trx",
+    "sha256": "f37454c298f1cd4268598f1c7780b37b9cf2b481460e4a1ecd153bd5a907b267",
+    "counters": {
+      "total": "240",
+      "executed": "240",
+      "passed": "234",
+      "failed": "6",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: False, fault: BeforeRequest)",
+        "outcome": "Failed",
+        "evidence_lines": []
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: False, fault: AfterResponse)",
+        "outcome": "Failed",
+        "evidence_lines": []
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: False, fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Failed",
+        "evidence_lines": []
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: True, fault: AfterResponse)",
+        "outcome": "Failed",
+        "evidence_lines": []
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: True, fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Failed",
+        "evidence_lines": []
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: True, fault: BeforeRequest)",
+        "outcome": "Failed",
+        "evidence_lines": []
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w06l-sql-tests/run-store.trx",
+    "sha256": "ad63f2f34a4ce36cca6c548d9f764823645def606f9e8fff2aeaad678035db45",
+    "counters": {
+      "total": "240",
+      "executed": "240",
+      "passed": "240",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: True, fault: AfterResponse)",
+        "outcome": "Passed",
+        "evidence_lines": [
+          "commit-fault-evidence:{\"Fault\":\"AfterResponse\",\"FaultInjected\":true,\"CommitRequests\":1,\"CommitForwarded\":true,\"DroppedResponseBytes\":35,\"AcceptedConnections\":1}",
+          "run-state-recovery:{\"finish\":true,\"Fault\":\"AfterResponse\",\"Observed\":\"Completed\",\"Final\":\"Completed\",\"Calls\":0}"
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: False, fault: BeforeRequest)",
+        "outcome": "Passed",
+        "evidence_lines": [
+          "commit-fault-evidence:{\"Fault\":\"BeforeRequest\",\"FaultInjected\":true,\"CommitRequests\":1,\"CommitForwarded\":false,\"DroppedResponseBytes\":0,\"AcceptedConnections\":1}",
+          "run-state-recovery:{\"finish\":false,\"Fault\":\"BeforeRequest\",\"Observed\":\"Prepared\",\"Final\":\"Completed\",\"Calls\":0}"
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: True, fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Passed",
+        "evidence_lines": [
+          "commit-fault-evidence:{\"Fault\":\"AfterResponseAndReconnectUnavailable\",\"FaultInjected\":true,\"CommitRequests\":1,\"CommitForwarded\":true,\"DroppedResponseBytes\":35,\"AcceptedConnections\":1}",
+          "run-state-recovery:{\"finish\":true,\"Fault\":\"AfterResponseAndReconnectUnavailable\",\"Observed\":\"Completed\",\"Final\":\"Completed\",\"Calls\":0}"
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: True, fault: BeforeRequest)",
+        "outcome": "Passed",
+        "evidence_lines": [
+          "commit-fault-evidence:{\"Fault\":\"BeforeRequest\",\"FaultInjected\":true,\"CommitRequests\":1,\"CommitForwarded\":false,\"DroppedResponseBytes\":0,\"AcceptedConnections\":1}",
+          "run-state-recovery:{\"finish\":true,\"Fault\":\"BeforeRequest\",\"Observed\":\"Running\",\"Final\":\"Completed\",\"Calls\":0}"
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: False, fault: AfterResponse)",
+        "outcome": "Passed",
+        "evidence_lines": [
+          "commit-fault-evidence:{\"Fault\":\"AfterResponse\",\"FaultInjected\":true,\"CommitRequests\":1,\"CommitForwarded\":true,\"DroppedResponseBytes\":35,\"AcceptedConnections\":1}",
+          "run-state-recovery:{\"finish\":false,\"Fault\":\"AfterResponse\",\"Observed\":\"Running\",\"Final\":\"Completed\",\"Calls\":0}"
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCommitRecoveryDatabaseTests.RunStateCommitResolvesWithNewOwnerWithoutRepeatingCompletedRun(finish: False, fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Passed",
+        "evidence_lines": [
+          "commit-fault-evidence:{\"Fault\":\"AfterResponseAndReconnectUnavailable\",\"FaultInjected\":true,\"CommitRequests\":1,\"CommitForwarded\":true,\"DroppedResponseBytes\":35,\"AcceptedConnections\":1}",
+          "run-state-recovery:{\"finish\":false,\"Fault\":\"AfterResponseAndReconnectUnavailable\",\"Observed\":\"Running\",\"Final\":\"Completed\",\"Calls\":0}"
+        ]
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w06l-unit.trx",
+    "sha256": "660579d93f87e5971821dc46e3a915532176f3140b61ed8cb7310cfe9e6fd00f",
+    "counters": {
+      "total": "1143",
+      "executed": "1143",
+      "passed": "1143",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": []
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06l-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w06l-build.log",
+    "sha256": "f73ef5623104518e53e6073eec20add4b90dc30c0bcd537fcdb592a390da29ff",
+    "result": "passed; zero warnings/errors"
+  },
+  "mutation": {
+    "change": "專用ReviewRunStateCommitUnknownException暫改一般Exception",
+    "restored_product_path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStateStore.cs",
+    "restored_sha256": "06d79d40418dd51bb1c1c337cb5e2ea31700724bfe8b6cbcfc2f1368ae492218",
+    "byte_identical_to_base": true
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/commit-recovery.md": "871813e6179aaca51a2d73a53e3dde434753e3ce339a382f30f2d9b901668757",
+    "core/design/ulist-expertise-ai/contracts/run-coordination.md": "965e1291fccabf1cf4a260816d7e0f9a8a96a0573d3c82b79e069473b49f6ef8",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCommitRecoveryDatabaseTests.cs": "f86a07de8d6bd6338075b88eaa2ec5c347a299a9f2de51041a207dbc7dbd8cc9"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "本次以空集合RUN隔離生命週期COMMIT；非空成功job不重送見W06k，跨程序CLI及全量流程仍待驗收。",
+    "正式費率來源、五命令與Excel、Windows網站、B04正式manifest及切換退役尚未完成。"
+  ]
+}

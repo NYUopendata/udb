@@ -53,3 +53,5 @@
 - [W06j：共用派工停止與在飛行回應收尾](worklogs/W06j.md)
 
 - [W06k：RUN協調、狀態保存及受限派工](worklogs/W06k.md)
+
+- [W06l：RUN狀態提交故障與新持有者恢復](worklogs/W06l.md)
