@@ -29,7 +29,7 @@ public sealed class ReviewHttpTransport : IReviewTransport, IDisposable
     {
         if(!Enum.IsDefined(stage)||body.IsEmpty||timeoutSeconds is <1 or >600)throw new ArgumentException("ExpertiseReview.HttpRequestInvalid");
         var watch=Stopwatch.StartNew();
-        if(cancellationToken.IsCancellationRequested)return new([],new(ReviewHttpOutcome.NotSent,watch.ElapsedMilliseconds,ErrorCode:"CancelledBeforeSend"));
+        if(cancellationToken.IsCancellationRequested)return new([],new(ReviewHttpOutcome.NotSent,watch.ElapsedMilliseconds,ErrorCode:"CancelledBeforeSend",CompletedAt:DateTimeOffset.UtcNow));
         using var request=new HttpRequestMessage(HttpMethod.Post,"https://api.openai.com/v1/"+(stage==ReviewStage.Decision?"decisions":"responses"))
             {Content=new ByteArrayContent(body.ToArray()),Version=HttpVersion.Version11,VersionPolicy=HttpVersionPolicy.RequestVersionExact};
         request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",apiKey);
@@ -37,7 +37,7 @@ public sealed class ReviewHttpTransport : IReviewTransport, IDisposable
         request.Content.Headers.ContentType=new MediaTypeHeaderValue("application/json");
         using var budget=CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);budget.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
         using var bytes=new MemoryStream();int? status=null;string? requestId=null,retryAfter=null;
-        ReviewHttpExchange Result(ReviewHttpOutcome outcome,string? error=null)=>new(bytes.ToArray(),new(outcome,watch.ElapsedMilliseconds,status,requestId,retryAfter,error));
+        ReviewHttpExchange Result(ReviewHttpOutcome outcome,string? error=null)=>new(bytes.ToArray(),new(outcome,watch.ElapsedMilliseconds,status,requestId,retryAfter,error,DateTimeOffset.UtcNow));
         try
         {
             using var response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,budget.Token);

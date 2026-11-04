@@ -1,0 +1,497 @@
+{
+  "boundary": "W07d",
+  "base_commit": "bb2b5797184e7e799d0bff0bb331acf6ecc37cee",
+  "scope": "D08/D09/AC07回應判讀與逐次費用；非完整執行器",
+  "red": {
+    "path": "/tmp/ulist-ai-w07d-red.trx",
+    "sha256": "9df4d6f648edd82278cba82d792af8199688b07e0d9e11eac7b87f6ebc89b60e",
+    "counters": {
+      "total": "34",
+      "executed": "34",
+      "passed": "0",
+      "failed": "34",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"bad\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 503)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: \"0\", seconds: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: \"Tue, 03 Nov 2026 23:59:00 GMT\", seconds: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":{}}\", reason: \"UsageIncomplete\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnknownTransportDoesNotRetryEvenIfBodyLooksComplete",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 429)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.CostUsesDisjointInputCategoriesAndDoesNotDoubleCountReasoning",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"1.5\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"insufficient_quota\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 400)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"organization_spend_limit_exceeded\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"project_spend_limit_exceeded\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 422)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 504)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.AmbiguousOrTruncatedJsonCannotInventUsage",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{}\", reason: \"UsageMissing\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.ParseFailureDoesNotEraseValidUsageAndMissingPricesRemainUnknown",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"999999999999999999999999999999\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: null, seconds: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 401)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 404)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 301)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"credit_balance_exhausted\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 500)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 308)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"organization_usage_limit_exceeded\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":[]}\", reason: \"UsageInvalid\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 502)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: \"Wed, 04 Nov 2026 00:01:00 GMT\", seconds: 60)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":null}\", reason: \"UsageMissing\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":{\\\"input_tokens\\\":true}}\", reason: \"UsageInvalid\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"-1\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w07d-unit.trx",
+    "sha256": "7a3510d65879d7b6e60928d7787a27c43557e2fb90d532e804975d3e7eb7c572",
+    "counters": {
+      "total": "1106",
+      "executed": "1106",
+      "passed": "1106",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"negative\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 500)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 404)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"reasoning\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 422)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MismatchedOrInvalidPriceIsNotSilentlyApplied(variant: \"currency\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"999999999999999999999999999999\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"1.5\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 401)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.SqlCapacityIsCheckedExactlyWithoutRoundingOrDecimalUnderflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: \"0\", seconds: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 503)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: \"Tue, 03 Nov 2026 23:59:00 GMT\", seconds: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: null, seconds: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MismatchedOrInvalidPriceIsNotSilentlyApplied(variant: \"version\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnsupportedToolBillingRemainsUnknown",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{}\", reason: \"UsageMissing\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"project_spend_limit_exceeded\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"overflow\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 429)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"write-missing\", issue: \"UsageIncomplete\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.RetryAfterSupportsSecondsDateAndAbsentBackoff(header: \"Wed, 04 Nov 2026 00:01:00 GMT\", seconds: 60)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnknownTransportDoesNotRetryEvenIfBodyLooksComplete",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":{}}\", reason: \"UsageIncomplete\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MismatchedOrInvalidPriceIsNotSilentlyApplied(variant: \"stage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UsageSurvivesMalformedSemanticResponseAndDuplicateAnswerFields",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 502)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"insufficient_quota\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"cached-missing\", issue: \"UsageIncomplete\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"organization_spend_limit_exceeded\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":{\\\"input_tokens\\\":true}}\", reason: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MismatchedOrInvalidPriceIsNotSilentlyApplied(variant: \"rate\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 308)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"fraction\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.AmbiguousOrTruncatedJsonCannotInventUsage",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.TransientHttpWaitsFullRetryAfterAndStopsAtAttemptLimit(status: 504)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.CostUsesDisjointInputCategoriesAndDoesNotDoubleCountReasoning",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":[]}\", reason: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"bad\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingOrInvalidUsageIsNotZero(raw: \"{\\\"usage\\\":null}\", reason: \"UsageMissing\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.ExplicitZeroIsKnownButAbsentCountersAreNot",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 301)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.ParseFailureDoesNotEraseValidUsageAndMissingPricesRemainUnknown",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.FatalHttpStopsDispatchAndPreservesUsage(status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"organization_usage_limit_exceeded\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MismatchedOrInvalidPriceIsNotSilentlyApplied(variant: \"model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"write-sum\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"write-details-missing\", issue: \"UsageIncomplete\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.MissingTransportOrCompletionTimeCannotScheduleRetry",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.NotSentAndUnexpectedHttpAreNotAutomaticallyRetried",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"sum\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.UnusableRetryAfterNeverFallsBackToEarlierRetry(header: \"-1\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.Quota429IsFatalEvenWithRetryAfter(code: \"credit_balance_exhausted\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewResponseInspectorTests.InvalidTokenBreakdownKeepsEvidenceButCostUnknown(variant: \"total\", issue: \"UsageInvalid\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w07d-sql-tests/run-store.trx",
+    "sha256": "50289f842f94535e21e0e08a15781d85f089351356df1f7e406a957818298386",
+    "counters": {
+      "total": "185",
+      "executed": "185",
+      "passed": "185",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResponseCostDatabaseTests.SavedReceiptsKeepRetryAndInvalidAnswerCostsSeparateFromUnknownCost",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w07d-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w07d-build.log",
+    "sha256": "ac455e4a31f6b24280412b9be5ea24eb4da99da8066e26302cee13137919af12",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/response-assessment.md": "648ca8481de843dd137d6504617f25586a983b49d1d6ac00b5097431ac0a1e54",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs": "d1e71a80f860d7a16f82410fdbf4354f1ac6850fae7942670fb31e3884072ac2",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewTransport.cs": "cac8d79833f951e3afc4bdf25e850dcb9f3446e5450bd34c651763886668e5a7",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewResponseAssessment.cs": "e156643a34902724c08bb479a308a95e920030feed303ff6f9e7a2fa2af18bce",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/ReviewCostRules.cs": "e03d5340dd4e90c7f3abcd45e261b1d94388546f95c59721ae394e820c0277e0",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewHttpTransport.cs": "460b95fe2d58d83b71e65239612768d64db56982e63923133bf8b2b4323655e1",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewResponseInspector.cs": "72f84e7104ace0ac77fe8db42e1c2365cf5a26e726780a31079b2f25fe39265d",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewResponseInspectorTests.cs": "4c23d3130f29f6c49bf6d3c5e78fd3e311dc1679f1afd36b4e13efb1d8b2fb8b",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResponseCostDatabaseTests.cs": "89d56ce1b8aac942e789d589c6de356399d4d0678591a7a318f349d4d9c3b149"
+  },
+  "cost_case": {
+    "rates": "synthetic-v1, not production prices",
+    "attempts": 3,
+    "known_cost_sum": "0.0054",
+    "unknown_cost_count": 1,
+    "result_rowversions": "unchanged"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "實際Start→HTTP→保存→判讀→Finish→RESULT執行器、有限重試排程及fatal停派工仍待接線；本次為純判讀及收據到SQL的整合證據。",
+    "報價為呼叫端明示的有效費率快照，正式費率設定載入／適用條件解析尚未完成；測試費率為合成資料。",
+    "completion與HTTP／報價一致性驗證、CLI成本摘要、Windows網站、B04正式manifest、正式切換及退役仍未驗收。",
+    "未呼叫付費API、寫入正式DB或推送；41項既有修改保留，40項原始hash一致，首筆無hash不列已驗證。"
+  ]
+}

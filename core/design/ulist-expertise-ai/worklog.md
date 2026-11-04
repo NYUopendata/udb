@@ -39,3 +39,5 @@
 - [W07b：API白名單請求與協定相容驗證](worklogs/W07b.md)
 
 - [W07c：單次HTTP傳送與原始回應收據](worklogs/W07c.md)
+
+- [W07d：回應判讀與逐次費用](worklogs/W07d.md)
