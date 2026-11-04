@@ -1,6 +1,5 @@
 using System.Data;
 using System.Text;
-using System.Text.Json;
 using IPWeb.Ulist.Application.ExpertiseReview;
 using IPWeb.Ulist.Infrastructure.ExpertiseReview;
 using Microsoft.Data.SqlClient;
@@ -38,8 +37,9 @@ public sealed class ReviewResponseCostDatabaseTests
                 var savedRequest=await artifacts.ReadJsonAsync<ReviewRequestReceipt>(requestRef);
                 var savedResponse=await artifacts.ReadJsonAsync<ReviewResponseReceipt>(responseRef);
                 Assert.Equal(quote,savedRequest.Price);Assert.Equal(completed,savedResponse.Http!.CompletedAt);
-                var assessment=ReviewResponseInspector.Inspect(savedResponse,savedRequest.Price,"fixture-decision",3);
-                var status=assessment.Status;
+                var evaluated=await new ReviewAttemptEvaluator(artifacts).EvaluateAsync(run,started.Attempt!,responseRef);
+                var assessment=evaluated.Assessment;
+                var status=evaluated.Completion.Status;
                 if(i==0)
                 {
                     Assert.Equal(ReviewAttemptStatus.RetryableFailure,status);
@@ -47,14 +47,11 @@ public sealed class ReviewResponseCostDatabaseTests
                 }
                 else
                 {
-                    Assert.Null(status);
-                    using var parsedRequest=JsonDocument.Parse(savedRequest.Body);
-                    Assert.Throws<ReviewResponseFormatException>(()=>ReviewResponseParser.Choice(savedResponse.Body,parsedRequest.RootElement,new Dictionary<string,string>{{"A","無誤"}}));
-                    status=ReviewAttemptStatus.InvalidResponse;
+                    Assert.Equal(ReviewAttemptStatus.InvalidResponse,status);
+                    Assert.Equal("InvalidModelResponse",evaluated.Completion.ErrorCode);
                 }
                 Assert.Equal(i==2?(decimal?)null:.0027m,assessment.EstimatedCost);
-                var finished=await store.FinishAsync(key,new(status!.Value,http.ElapsedMs,http.HttpStatus,assessment.ErrorCode,http.ProviderRequestId,
-                    assessment.UsageJson,assessment.EstimatedCost,assessment.Currency,assessment.PriceVersion,responseRef));
+                var finished=await store.FinishAsync(key,evaluated.Completion);
                 Assert.Equal(finished,await store.GetAsync(key));
             }
             await using var c=new SqlConnection(cs);await c.OpenAsync();

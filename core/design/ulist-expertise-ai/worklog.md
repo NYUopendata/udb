@@ -41,3 +41,5 @@
 - [W07c：單次HTTP傳送與原始回應收據](worklogs/W07c.md)
 
 - [W07d：回應判讀與逐次費用](worklogs/W07d.md)
+
+- [W07e：保存收據到嘗試終態與結果彙整](worklogs/W07e.md)

@@ -33,6 +33,41 @@ public sealed class ReviewResultProjectionDatabaseTests : IDisposable
         await f.Attempts.FinishAsync(key,new(status,ResponseArtifact:response));return new(key,response);
     }
     private static Classification Model(string status="ok")=>new(status,["D"],new Dictionary<string,double>{{"D",0.9}},0.9,null,"分類說明");
+    [Fact]
+    public async Task SavedWireResponsesProduceDecisionAndRemarkProjectionWithoutHumanWrites()
+    {
+        var f=await Setup();await using var lease=f.Lease;var human=await HumanHash(f);
+        var item=f.Run.Snapshot.Cases[0];var id=f.Run.Results[0].ResultId;
+        async Task<(ReviewEvaluatedAttempt Evaluation,ReviewProjectionSource Source)> Evaluate(ReviewStage stage,string code,byte[] body,ReviewResultState? state=null)
+        {
+            var key=new ReviewAttemptKey(new(id,stage,code),1);
+            var payload=stage==ReviewStage.Decision?ReviewRequestBuilder.Decision(f.Run.Snapshot,item.CaseId)
+                :ReviewRequestBuilder.Remark(f.Run.Snapshot,item.CaseId,state!.Classification!,code);
+            var request=new ReviewRequestReceipt(1,f.Run.RunId,lease.OwnerId,key,item.InputHash,"test",payload);
+            var requestRef=await Artifacts.WriteJsonAsync(stage+"/request",request);
+            var started=await f.Attempts.StartAsync(requestRef,state?.RowVersion??f.Run.Results[0].RowVersion);
+            var responseRef=await Artifacts.WriteJsonAsync(stage+"/response",new ReviewResponseReceipt(1,f.Run.RunId,key,started.Attempt!.RequestHash,body,
+                new(ReviewHttpOutcome.Received,12,200,CompletedAt:DateTimeOffset.UtcNow)));
+            var evaluation=await new ReviewAttemptEvaluator(Artifacts).EvaluateAsync(f.Run,started.Attempt,responseRef,state);
+            Assert.Equal(ReviewAttemptStatus.Succeeded,evaluation.Completion.Status);
+            await f.Attempts.FinishAsync(key,evaluation.Completion);
+            return(evaluation,new(key,responseRef));
+        }
+        var decisionBody=JsonSerializer.SerializeToUtf8Bytes(new{answers=new[]{new{name=item.CaseId,type="choice",choice="D",confidence=.9,
+            probabilities=new[]{new{value="A",probability=.05},new{value="D",probability=.9},new{value="REVIEW",probability=.05}}}}});
+        var decision=await Evaluate(ReviewStage.Decision,"",decisionBody);
+        var projection=new ReviewResultProjection(1,decision.Evaluation.Model,[],[decision.Source]);
+        var current=await f.Results.ProjectAsync(id,projection,f.Run.Results[0].RowVersion);
+        var text=JsonSerializer.Serialize(new{remark="短文符合待修正條件",category_supported=true,needs_review=false,evidence=new[]{new{field="current_expertise",quote="短文"}}});
+        var remarkBody=JsonSerializer.SerializeToUtf8Bytes(new{status="completed",output=new[]{new{type="message",status="completed",content=new[]{new{type="output_text",text}}}}});
+        var remark=await Evaluate(ReviewStage.Remarks,"D",remarkBody,await f.Results.GetAsync(id));
+        projection=projection with{Remarks=[new("D",remark.Evaluation.Remark!)],Sources=[decision.Source,remark.Source]};
+        current=await f.Results.ProjectAsync(id,projection,current.RowVersion);
+        Assert.Equal("ok",current.RemarkAggregate!.Status);Assert.False(current.NeedsReview);
+        Assert.Equal("短文符合待修正條件",Assert.Single(current.RemarkAggregate.Items).Result.Note);
+        var replay=await f.Results.ProjectAsync(id,projection,current.RowVersion);Assert.Equal(current.RowVersion,replay.RowVersion);
+        Assert.Equal(human,await HumanHash(f));
+    }
     private static async Task Error(string code,Func<Task> action)
         =>Assert.Equal("ExpertiseReview."+code,(await Assert.ThrowsAsync<ReviewAttemptConflictException>(action)).Message);
     private static async Task<string> HumanHash(Fixture f)

@@ -5,12 +5,12 @@
 
 ## Current State
 
-W07d回應判讀及逐次費用公式完成，request報價與response完成時間可凍結在收據。1106項一般、185項SQL、15項DDL通過；整體遷移未完成。
+W07e保存收據的核對、HTTP／語意判讀與completion生成完成；隔離SQL驗證解析到彙整。1122項一般、186項SQL、15項DDL通過；整體遷移未完成。
 
 ## Next Recommended Actions
 
-- 固定正式有效費率的設定來源與適用條件契約；不硬編碼或猜定價格。將completion對應到保存的HTTP／usage／報價證據，避免傳入互相矛盾的費用或狀態。
-- 接Start→單次HTTP→response收據落盤→判讀→語意解析→Finish→RESULT；使用已保存CompletedAt排程Retry-After，成功job零HTTP、取消失鎖、有限重試與跨程序恢復需實測。
+- 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
+- Application執行器接Start→lease檢查→單次HTTP→response落盤→ReviewAttemptEvaluator→Finish→RESULT；不可自行重組矛盾的終態／費用。測成功job零HTTP、取消失鎖、有限重試、fatal停派工與跨程序恢復。
 - 接W08 CLI五命令與review Excel，然後依原計畫處理網站、B04及切換退役；每明確邊界持續worklog/handoff/原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -25,6 +25,7 @@ W07d回應判讀及逐次費用公式完成，request報價與response完成時�
 - 測試代理Encrypt=Optional僅限marker核對的loopback測試庫；正式加密及憑證設定不由測試決定。
 - 保留41項既有修改，不推送；B04不可用backtest替代正式manifest。
 - 判讀Status為null僅表示須繼續語意解析；未知費用保留NULL。已知費用合計須搭配未知筆數，不當成完整帳單。報價由request收據凍結，無報價不猜價格。
+- ReviewAttemptEvaluator消費儲存層讀回RUN／Started及已保存收據；以快照重建request bytes核對。備註state由IReviewResultStore讀回，Model保持未合併K原結果，RESULT層合併K。
 
 ## Unresolved Blockers
 
@@ -36,22 +37,19 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w07d-response-assessment.json`
+- `core/design/ulist-expertise-ai/evidence/w07e-attempt-evaluation.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/response-assessment.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewTransport.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewResponseAssessment.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/ReviewCostRules.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewHttpTransport.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewResponseInspector.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewResponseInspectorTests.cs`
+- `core/design/ulist-expertise-ai/contracts/attempt-evaluation.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewEvaluatedAttempt.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewAttemptEvaluator.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewAttemptEvaluatorTests.cs`
 - `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResponseCostDatabaseTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResultProjectionDatabaseTests.cs`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
-- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w07d-sql.json --store-tests --case-tests`
+- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w07e-sql.json --store-tests --case-tests`
