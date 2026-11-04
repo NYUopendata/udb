@@ -5,12 +5,12 @@
 
 ## Current State
 
-W01/W02完成，W05可開始有效RED與Domain實作；AC01尚未證明.NET等價。
+W01/W02完成；W05a字數／分類118案例通過，W05仍缺備註及策略；AC01仍部分。
 
 ## Next Recommended Actions
 
-- 依凍結Python製作合成資料與獨立固定回應oracle；先RED再移植字數、多選及predicate規則。
-- 固定SQL契約並以隔離容器驗證三表與選定nullable欄，不修改正式資料。
+- W05b實作備註引文驗證、逐選項工作與彙整，先以剩餘Python案例取得有效RED。
+- W03固定SQL契約並隔離驗證，再接W06/W07產品。
 
 ## Guardrails / Decisions to Preserve
 
@@ -28,15 +28,15 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w02-oracle.json`
+- `core/design/ulist-expertise-ai/evidence/w05a-rules.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/offline-equivalence.md`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/generate.py`
-- `src/ulist-cli/tests/ExpertiseReviewOracle/replay.json`
+- `src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/Classification.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseReviewRulesTests.cs`
 
 ## Command Refs
 
-- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate.py --baseline /home/cys/core/projects/udb-spike-decision-api --output /tmp/ulist-ai-oracle-repeat.json`
-- `cmp src/ulist-cli/tests/ExpertiseReviewOracle/replay.json /tmp/ulist-ai-oracle-repeat.json`
+- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-restore --filter FullyQualifiedName~ExpertiseReviewRulesTests`
+- `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore`
+- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`

@@ -5,3 +5,5 @@
 - [W01：基準凍結與執行授權](worklogs/W01.md)
 
 - [W02：凍結離線等價契約與Python獨立oracle](worklogs/W02.md)
+
+- [W05a：字數與分類規則有效RED至Python等價](worklogs/W05a.md)

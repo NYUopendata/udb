@@ -8,6 +8,7 @@
     <PackageReference Include="NSubstitute" Version="6.2.0" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <Using Include="Xunit" />
+    <None Include="../ExpertiseReviewOracle/replay.json" Link="Fixtures/expertise-review-oracle.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/standard-package/**" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/book-legacy-layout/**" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/**" Link="Fixtures/nonempty-fields-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
