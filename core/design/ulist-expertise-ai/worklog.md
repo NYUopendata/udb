@@ -21,3 +21,5 @@
 - [W06b3：prepare查詢與保存同交易](worklogs/W06b3.md)
 
 - [W06c1：單RUN執行協調與失鎖停止](worklogs/W06c1.md)
+
+- [W06c2a：attempt收據原子保存與hash驗證](worklogs/W06c2a.md)
