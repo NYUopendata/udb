@@ -27,3 +27,5 @@
 - [W06c2b：持鎖Started登錄與重試准入](worklogs/W06c2b.md)
 
 - [W06c2c：attempt終態、逐次費用與收據對帳](worklogs/W06c2c.md)
+
+- [W06d：案件結果彙整、來源綁定與版本保護](worklogs/W06d.md)

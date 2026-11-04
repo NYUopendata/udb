@@ -130,7 +130,7 @@ internal sealed class SqlReviewRunLease : IReviewRunLease
             EnsureEligible();
             return result;
         }
-        catch(ReviewAttemptCommitUnknownException)
+        catch(Exception ex) when(ex is ReviewAttemptCommitUnknownException or ReviewResultCommitUnknownException)
         {
             Stop(ReviewLeaseLossReason.ProbeFailed);
             if(entered)await connection.CloseAsync();else await CloseAsync();
