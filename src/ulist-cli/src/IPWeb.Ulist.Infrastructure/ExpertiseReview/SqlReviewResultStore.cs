@@ -1,4 +1,5 @@
 using System.Data;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.Ulist.Application.ExpertiseReview;
@@ -70,7 +71,8 @@ public sealed class SqlReviewResultStore : IReviewResultStore
                     || !double.IsFinite(r.ElapsedSeconds) || r.ElapsedSeconds<0)throw Error("ResultProjectionInvalid");
                 try
                 {
-                    ExpertiseRemarkRules.ValidateManualCommentCapacity(r.Note);
+                    // AI JSON retains Unicode code points; nvarchar(200) applies only to manual comments.
+                    if(r.Note.EnumerateRunes().Count()>200)throw Error("ResultProjectionInvalid");
                     if(r.Status=="ok")
                     {
                         if(r.CategorySupported is not bool supported)throw Error("ResultProjectionInvalid");

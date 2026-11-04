@@ -5,7 +5,7 @@
 
 ## Current State
 
-W06e SQL COMMIT不明結果驗證完成；178項SQL、15項DDL、846項一般測試通過。W06仍缺實際執行器，整體遷移未完成。
+W06f已修正AI備註誤用人工UTF-16容量限制；181項SQL、15項DDL、846項一般測試通過。W07封包解析尚未實作，整體遷移未完成。
 
 ## Next Recommended Actions
 
@@ -16,6 +16,7 @@ W06e SQL COMMIT不明結果驗證完成；178項SQL、15項DDL、846項一般測
 
 ## Guardrails / Decisions to Preserve
 
+- AI備註最多200個Unicode碼點，nvarchar(max) JSON完整保存；人工nvarchar(200)容量檢查不可套到AI projection。
 - 原產品COMMIT包裝已通過真實TCP驗證；四份mutation檔完全還原，不可把臨時一般例外版本提交。
 - 舊lease失效永久；提交不明先以新連線核對自然鍵，不盲目再發HTTP或新增attempt。
 - 這些測試用合成已解析projection與新lease；跨程序CLI/raw response重建仍須W07/W08驗收。
@@ -32,16 +33,16 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06e-commit-recovery.json`
+- `core/design/ulist-expertise-ai/evidence/w06f-ai-remark-capacity.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/commit-recovery.md`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCommitFaultProxy.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCommitRecoveryDatabaseTests.cs`
+- `core/design/ulist-expertise-ai/contracts/result-projection.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewResultStore.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResultProjectionDatabaseTests.cs`
 
 ## Command Refs
 
-- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06e-final.json --store-tests --case-tests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06f-final.json --store-tests --case-tests`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`

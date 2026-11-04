@@ -31,3 +31,5 @@
 - [W06d：案件結果彙整、來源綁定與版本保護](worklogs/W06d.md)
 
 - [W06e：COMMIT真實斷線與新連線對帳驗證](worklogs/W06e.md)
+
+- [W06f：AI備註Unicode容量回歸修正](worklogs/W06f.md)

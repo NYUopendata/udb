@@ -1,0 +1,292 @@
+{
+  "boundary": "W06f",
+  "base_commit": "908228883382c12625891afd0b3a8b7b931eea13",
+  "scope": "AC01/D05 AI備註200碼點與人工SQL容量邊界",
+  "red": {
+    "path": "/tmp/ulist-ai-w06f-red-tests/run-store.trx",
+    "sha256": "4063e176de33f03ae227255a26d70026528a9b5f7631094314cffd590a8e2a9a",
+    "counters": {
+      "total": "181",
+      "executed": "181",
+      "passed": "179",
+      "failed": "2",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "executionId": "87f33c2a-20a1-4900-9caf-406c2cb73c1a",
+        "testId": "d17d2b9a-8a19-3179-d45c-25bee4eea628",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"supported\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0463879",
+        "startTime": "2026-11-04T13:37:21.3126567+08:00",
+        "endTime": "2026-11-04T13:37:21.3592704+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "87f33c2a-20a1-4900-9caf-406c2cb73c1a"
+      },
+      {
+        "executionId": "fb1382e9-fa24-4072-89b9-dc5c9e19696b",
+        "testId": "58c73ee9-9165-3b80-05fc-a9f30269a6bc",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"capacity\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0535197",
+        "startTime": "2026-11-04T13:37:21.1961901+08:00",
+        "endTime": "2026-11-04T13:37:21.2495170+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "fb1382e9-fa24-4072-89b9-dc5c9e19696b"
+      },
+      {
+        "executionId": "5a45e696-0034-4ffd-b942-eff66b9ea2b7",
+        "testId": "107f0a30-c313-3bc5-18e9-9ee4c47a4959",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"nonbmp-capacity\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0556219",
+        "startTime": "2026-11-04T13:37:21.1398414+08:00",
+        "endTime": "2026-11-04T13:37:21.1957412+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "5a45e696-0034-4ffd-b942-eff66b9ea2b7"
+      },
+      {
+        "executionId": "6e0073c1-7441-4b99-9d98-d3c81be429aa",
+        "testId": "737a17e3-2a4b-f911-d706-acb43aa5bc56",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.AiRemarkPreservesTwoHundredCodePointsBeyondManualCapacity(emojiCount: 1, chineseCount: 199)",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0624863",
+        "startTime": "2026-11-04T13:37:21.5927732+08:00",
+        "endTime": "2026-11-04T13:37:21.6494890+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Failed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "6e0073c1-7441-4b99-9d98-d3c81be429aa"
+      },
+      {
+        "executionId": "4f3a4450-cb19-4c43-b059-b24398583027",
+        "testId": "299155b0-3bab-6cfe-678e-00799c1e4ef4",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"quote\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0627002",
+        "startTime": "2026-11-04T13:37:21.2496231+08:00",
+        "endTime": "2026-11-04T13:37:21.3125554+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "4f3a4450-cb19-4c43-b059-b24398583027"
+      },
+      {
+        "executionId": "ca45b847-f225-4448-88a7-4d93a83ed4ca",
+        "testId": "4fbe9cc2-e99f-e77f-b215-e7c2c3eb00d9",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.AiRemarkPreservesTwoHundredCodePointsBeyondManualCapacity(emojiCount: 200, chineseCount: 0)",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0787154",
+        "startTime": "2026-11-04T13:37:21.4987191+08:00",
+        "endTime": "2026-11-04T13:37:21.5870377+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Failed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "ca45b847-f225-4448-88a7-4d93a83ed4ca"
+      }
+    ]
+  },
+  "green": {
+    "path": "/tmp/ulist-ai-w06f-final-tests/run-store.trx",
+    "sha256": "cb11df4f315f1fff70479baffb0017f2b2285c7afdc5967a0f1050a9d678e216",
+    "counters": {
+      "total": "181",
+      "executed": "181",
+      "passed": "181",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "executionId": "c9594c73-d5dd-42da-90d2-5ba71f4af7d7",
+        "testId": "4fbe9cc2-e99f-e77f-b215-e7c2c3eb00d9",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.AiRemarkPreservesTwoHundredCodePointsBeyondManualCapacity(emojiCount: 200, chineseCount: 0)",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0736653",
+        "startTime": "2026-11-04T13:38:42.7899921+08:00",
+        "endTime": "2026-11-04T13:38:42.8639098+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "c9594c73-d5dd-42da-90d2-5ba71f4af7d7"
+      },
+      {
+        "executionId": "a338ee9c-d37b-4359-84da-8ec994444f69",
+        "testId": "737a17e3-2a4b-f911-d706-acb43aa5bc56",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.AiRemarkPreservesTwoHundredCodePointsBeyondManualCapacity(emojiCount: 1, chineseCount: 199)",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0621642",
+        "startTime": "2026-11-04T13:38:42.8639709+08:00",
+        "endTime": "2026-11-04T13:38:42.9264111+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "a338ee9c-d37b-4359-84da-8ec994444f69"
+      },
+      {
+        "executionId": "fbf15dc7-76eb-497f-bc2c-326576e94d36",
+        "testId": "d17d2b9a-8a19-3179-d45c-25bee4eea628",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"supported\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0389394",
+        "startTime": "2026-11-04T13:38:42.6321381+08:00",
+        "endTime": "2026-11-04T13:38:42.6713332+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "fbf15dc7-76eb-497f-bc2c-326576e94d36"
+      },
+      {
+        "executionId": "68ee4245-5db7-451e-9cc7-f93d55c11528",
+        "testId": "107f0a30-c313-3bc5-18e9-9ee4c47a4959",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"nonbmp-capacity\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0418576",
+        "startTime": "2026-11-04T13:38:42.5000354+08:00",
+        "endTime": "2026-11-04T13:38:42.5420901+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "68ee4245-5db7-451e-9cc7-f93d55c11528"
+      },
+      {
+        "executionId": "8041e898-744b-4b9b-8d14-1f52e402abe2",
+        "testId": "58c73ee9-9165-3b80-05fc-a9f30269a6bc",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"capacity\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0523466",
+        "startTime": "2026-11-04T13:38:42.5423470+08:00",
+        "endTime": "2026-11-04T13:38:42.5947029+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "8041e898-744b-4b9b-8d14-1f52e402abe2"
+      },
+      {
+        "executionId": "225d9215-d6ba-46f4-a87e-e07eb9ea6d93",
+        "testId": "299155b0-3bab-6cfe-678e-00799c1e4ef4",
+        "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"quote\")",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0371012",
+        "startTime": "2026-11-04T13:38:42.5947635+08:00",
+        "endTime": "2026-11-04T13:38:42.6320772+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "225d9215-d6ba-46f4-a87e-e07eb9ea6d93"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w06f-unit.trx",
+    "sha256": "a8058e6b37979c46228e9b1350f1f757aac77415257d0b41eda6e01757a38dd2",
+    "counters": {
+      "total": "846",
+      "executed": "846",
+      "passed": "846",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "executionId": "900d27e8-bc87-4ab0-9e58-e676b7bc7a10",
+        "testId": "5ce4839f-f666-2cb7-11b1-0d7a3716fc28",
+        "testName": "IPWeb.Ulist.UnitTests.ExpertiseRemarkRulesTests.NonBmpNoteRetainedInAiButRejectedAtManualSqlBoundary",
+        "computerName": "cys-dell",
+        "duration": "00:00:00.0027284",
+        "startTime": "2026-11-04T13:38:07.9597270+08:00",
+        "endTime": "2026-11-04T13:38:07.9629500+08:00",
+        "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+        "outcome": "Passed",
+        "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+        "relativeResultsDirectory": "900d27e8-bc87-4ab0-9e58-e676b7bc7a10"
+      }
+    ]
+  },
+  "sql": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06f-final-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w06f-build.log",
+    "sha256": "c8c6d23db311414909b3603960405f5b8c8df2902adb551a6506ff44cd3086ba",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/result-projection.md": "2fee4b5ee271bfcc2ce691f2e55c2817f1c1e0cabfaf5be8ddf8c0a5938ab63a",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewResultStore.cs": "2f38fa61ed9dc1395456f2a369f1b39c5f898a98a5ab572b662fecb6974627fa",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResultProjectionDatabaseTests.cs": "ea9e3f06066a50df28b80bfa5c5afe3682b699223efd689a835971bddac94224"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "合成已解析projection驗證SQL持久化、讀回及重播；尚未串接API解析或CLI。",
+    "人工容量驗證沿用Domain測試；網站人工寫入整合仍待後續驗收。"
+  ]
+}
