@@ -1,5 +1,5 @@
 """Verify the AI schema only in a new loopback SQL container; no production input accepted."""
-import argparse, hashlib, json, secrets, subprocess, tempfile, time
+import argparse, hashlib, json, os, secrets, subprocess, tempfile, time
 from pathlib import Path
 import pymssql
 
@@ -102,11 +102,11 @@ def check(c,ddl):
     checks.append('no_deferred_tables')
     return checks
 
-def run(output):
+def run(output, store_tests=False):
     if output.exists(): raise ValueError('OutputAlreadyExists')
     name='ulist-ai-schema-'+secrets.token_hex(4); password='UlistA9!'+secrets.token_hex(24)
     image=docker('image','inspect','mcr.microsoft.com/mssql/server:2022-latest','--format','{{.Id}}')
-    report={'boundary':'W03a','image':image,'status':'failed','checks':[],'ddl_sha256':hashlib.sha256(DDL.read_bytes()).hexdigest()}
+    report={'boundary':'W06b1' if store_tests else 'W03a','image':image,'status':'failed','checks':[],'ddl_sha256':hashlib.sha256(DDL.read_bytes()).hexdigest()}
     try:
         with tempfile.TemporaryDirectory(prefix='ulist-ai-schema-') as private:
             env=Path(private)/'container.env'; env.write_text('ACCEPT_EULA=Y\nMSSQL_SA_PASSWORD='+password+'\nMSSQL_PID=Developer\nMSSQL_MEMORY_LIMIT_MB=1536\n'); env.chmod(0o600)
@@ -136,6 +136,19 @@ def run(output):
                     execute(conn,'DROP VIEW dbo.QC_EXPERTISE_AI_RESULT')
                     report['checks'].append('conflicting_object_preserved')
                 report['checks']+=check(conn,ddl)
+                if store_tests:
+                    execute(conn,"EXEC sys.sp_addextendedproperty @name=N'UlistAcceptancePurpose', @value=N'ai-run-write'")
+                    connection_file=Path(private)/'connection.txt'
+                    connection_file.write_text(f'Server=127.0.0.1,{port};Database={DB};User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True;Pooling=False')
+                    connection_file.chmod(0o600)
+                    results=output.parent/(output.stem+'-tests')
+                    env=dict(os.environ,ULIST_AI_CONNECTION_FILE=str(connection_file))
+                    command=['dotnet','test',str(ROOT/'src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests'),'--no-restore',
+                        '--filter','FullyQualifiedName~ReviewRunDatabaseTests','--logger','trx;LogFileName=run-store.trx','--results-directory',str(results)]
+                    completed=subprocess.run(command,env=env,cwd=ROOT)
+                    report['store_test_exit_code']=completed.returncode
+                    report['store_test_results']=str(results/'run-store.trx')
+                    if completed.returncode: raise AssertionError('RunStoreTestsFailed')
                 report['status']='passed'
     except Exception as e:
         report['failure_type']=type(e).__name__
@@ -149,4 +162,4 @@ def run(output):
         print(json.dumps(report,ensure_ascii=False))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); run(parser.parse_args().output)
+    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); parser.add_argument('--store-tests',action='store_true'); args=parser.parse_args(); run(args.output,args.store_tests)

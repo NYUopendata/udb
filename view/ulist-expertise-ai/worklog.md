@@ -13,3 +13,5 @@
 - [W03a：三張AI表與nullable來源欄隔離驗收](worklogs/W03a.md)
 
 - [W06a：部署設定與不可變審查快照](worklogs/W06a.md)
+
+- [W06b1：RUN原子保存、重送及快照讀回](worklogs/W06b1.md)

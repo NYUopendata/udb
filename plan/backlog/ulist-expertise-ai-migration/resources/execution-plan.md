@@ -5,13 +5,13 @@
 閱讀投影：view/ulist-expertise-ai/migration-plan.md。
 
 已選定C01–C16、E03、E05、E08、E14、B04；其他全部暫緩。
-已授權依兩份文件實作並按邊界原子提交；尚未執行DDL、API、成果匯入或部署。以下為人工追蹤，不取代runtime狀態。
+已授權依兩份文件實作並按邊界原子提交；已執行隔離測試DDL；尚未執行正式DDL、真實API、成果匯入或部署。以下為人工追蹤，不取代runtime狀態。
 
 - [x] W01 基準凍結（evidence/w01-baseline.json；40 Python／608 CLI一般測試通過）
 - [x] W02 等價契約與fixtures（160個合成oracle案例；.NET等價驗收待W05/W07）
 - [ ] W03 三張AI表、選定欄位與ERD（W03a隔離SQL通過；網站相容待驗）
 - [ ] W05 Domain與策略（W05a/b完成146個oracle案例；封包解析與策略接線待驗）
-- [ ] W06 SQL儲存、恢復與執行器（W06a設定／快照41項測試通過；SQL與執行器待接）
+- [ ] W06 SQL儲存、恢復與執行器（W06a設定／快照41項、W06b1原子保存／讀回13項通過；案件查詢與執行器待接）
 - [ ] W07 API adapters與逐次費用
 - [ ] W08 CLI與審查Excel
 - [ ] W09 新案關聯、E03來源契約及E05來源欄

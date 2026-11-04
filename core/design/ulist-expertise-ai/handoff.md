@@ -5,13 +5,13 @@
 
 ## Current State
 
-W01/W02完成；W03a、W05a/b及W06a已完成獨立邊界。最新803一般測試通過。下一步W06b案件SQL查詢與RUN原子保存／恢復，再逐次執行器、API與CLI。
+W01/W02完成；W03a、W05a/b、W06a及W06b1完成獨立邊界。最新13項RUN資料庫測試、15項DDL檢查、803一般測試通過；W06整體仍未完成。
 
 ## Next Recommended Actions
 
-- W06b核對實際QC/ROW_MAP及批次provider來源，測正常/WRONG、period歧義、重複QC與缺批次拒絕。
-- SQL原子prepare保存設定／規則／原文快照；相同RUN_KEY重送恢復，驗DB提交結果不明與單RUN鎖。
-- W07仍需驗14個未覆蓋封包oracle與HTTP失敗；W09/W10網站相容仍需Windows驗證。
+- W06b2實作案件SQL查詢：核對QC/ROW_MAP、批次provider、正常/WRONG、period歧義、重複QC與缺批次拒絕；不猜來源。
+- 接prepare查詢與保存交易邊界，再做執行協調鎖、逐次嘗試／恢復；補COMMIT連線中斷真正fault injection。
+- W07仍需14個封包oracle與HTTP失敗契約；W09/W10網站相容仍需Windows驗證。
 
 ## Guardrails / Decisions to Preserve
 
@@ -29,17 +29,20 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06a-preparation.json`
+- `core/design/ulist-expertise-ai/evidence/w06b1-run-persistence.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/contracts/preparation.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewSettingsFile.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewPreparationTests.cs`
+- `core/design/ulist-expertise-ai/contracts/run-persistence.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunStore.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStore.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunDatabaseTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/IPWeb.Ulist.ReviewDatabaseTests.csproj`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/packages.lock.json`
+- `docker/ulist-import-mssql/test-expertise-review-schema.py`
 
 ## Command Refs
 
-- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-restore --filter FullyQualifiedName~ReviewPreparationTests`
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06b1-green3.json --store-tests`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
