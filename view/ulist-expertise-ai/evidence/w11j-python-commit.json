@@ -1,0 +1,428 @@
+{
+  "boundary": "W11j",
+  "base_commit": "ce2e8140ab271795b66b3b02f8eff0303af8a06d",
+  "scope": "B04原子提交、重送、缺檔追加修復及提交不明對帳",
+  "red": {
+    "path": "/tmp/ulist-ai-w11j-red-sql-tests/run-store.trx",
+    "sha256": "456e22f1f193a24ec47c885ac11ac503da59fd0a284ede55c2d85674f179f866",
+    "counters": {
+      "total": "311",
+      "executed": "311",
+      "passed": "301",
+      "failed": "10",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.CommitAndRepeatedSubmissionPreserveIdentityAndHumanData",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.NoEligibleCasesDoesNotCreateEmptyRun",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.CancellationBeforeCommitDoesNotWrite",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RestoringMissingEvidenceAppendsOnlyPreviouslyExcludedCase",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ExistingImportSurvivesLaterMissingEvidenceWithoutOverwrite",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RepairedCaseDoesNotRewriteAlreadyImportedHistoricalState",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"qc\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"artifact\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ConcurrentCommitsHaveOneRunAndOneInsertPerCase",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"requested-hash\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "intermediate_sql": {
+    "path": "/tmp/ulist-ai-w11j-green-sql-tests/run-store.trx",
+    "sha256": "2eabfb110ecf9ae3dfdf749919f941a436222f24b7ea4a8f880cfee160bf0b82",
+    "counters": {
+      "total": "318",
+      "executed": "318",
+      "passed": "317",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.NoEligibleCasesDoesNotCreateEmptyRun",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.InvalidActorCannotWrite(actor: \" actor\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ConcurrentCommitsHaveOneRunAndOneInsertPerCase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.InvalidActorCannotWrite(actor: \"actor-too-long\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ExistingImportSurvivesLaterMissingEvidenceWithoutOverwrite",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.CommitAndRepeatedSubmissionPreserveIdentityAndHumanData",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.InvalidActorCannotWrite(actor: \"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RealCommitDisconnectResolvesByManifestWithoutDuplicates(fault: AfterResponse)",
+        "outcome": "Passed",
+        "fault_evidence": [
+          {
+            "Fault": "AfterResponse",
+            "FaultInjected": true,
+            "CommitRequests": 1,
+            "CommitForwarded": true,
+            "DroppedResponseBytes": 35,
+            "AcceptedConnections": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"requested-hash\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RestoringMissingEvidenceAppendsOnlyPreviouslyExcludedCase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RealCommitDisconnectResolvesByManifestWithoutDuplicates(fault: BeforeRequest)",
+        "outcome": "Passed",
+        "fault_evidence": [
+          {
+            "Fault": "BeforeRequest",
+            "FaultInjected": true,
+            "CommitRequests": 1,
+            "CommitForwarded": false,
+            "DroppedResponseBytes": 0,
+            "AcceptedConnections": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ResultInsertFailureRollsBackTheWholeImport",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"qc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"artifact\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RepairedCaseDoesNotRewriteAlreadyImportedHistoricalState",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.CancellationBeforeCommitDoesNotWrite",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RealCommitDisconnectResolvesByManifestWithoutDuplicates(fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Passed",
+        "fault_evidence": [
+          {
+            "Fault": "AfterResponseAndReconnectUnavailable",
+            "FaultInjected": true,
+            "CommitRequests": 1,
+            "CommitForwarded": true,
+            "DroppedResponseBytes": 35,
+            "AcceptedConnections": 1
+          }
+        ]
+      }
+    ]
+  },
+  "test_harness_failures": [
+    {
+      "path": "/tmp/ulist-ai-w11j-sql.log",
+      "sha256": "09a147edb2562afa24f6485a104369c31586dc1021af35e848542369a6b3e723",
+      "cause": "新增測試Actions nullable警告CS8604；修正區域變數後編譯。"
+    },
+    {
+      "path": "/tmp/ulist-ai-w11j-green-sql.log",
+      "sha256": "6fe7e0e3eccb138a9cc4fd013810c40cee64a386de6990fa3f75d0225b8b65c3",
+      "cause": "故障trigger建立批次帶入未使用的@key參數而語法失敗；僅含@key的批次才加參數，最終新建/修復兩個回滾案例通過。"
+    }
+  ],
+  "unit": {
+    "path": "/tmp/ulist-ai-w11j-unit.trx",
+    "sha256": "f95d6f8475246b9c3564270cf97c2fe20ecb95113606c44bf04db86b8906ceea",
+    "counters": {
+      "total": "1407",
+      "executed": "1407",
+      "passed": "1407",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": []
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w11j-final-sql-tests/run-store.trx",
+    "sha256": "8efb18e7b8433c65db7dd790829b4c62bff2da4b4aeb566190ce7c45f266b998",
+    "counters": {
+      "total": "320",
+      "executed": "320",
+      "passed": "320",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.CommitAndRepeatedSubmissionPreserveIdentityAndHumanData",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ResultInsertFailureRollsBackTheWholeImport(repair: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ExistingImportSurvivesLaterMissingEvidenceWithoutOverwrite",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.CancellationBeforeCommitDoesNotWrite",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RealCommitDisconnectResolvesByManifestWithoutDuplicates(fault: AfterResponseAndReconnectUnavailable)",
+        "outcome": "Passed",
+        "fault_evidence": [
+          {
+            "Fault": "AfterResponseAndReconnectUnavailable",
+            "FaultInjected": true,
+            "CommitRequests": 1,
+            "CommitForwarded": true,
+            "DroppedResponseBytes": 35,
+            "AcceptedConnections": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"qc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RepairedCaseDoesNotRewriteAlreadyImportedHistoricalState",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"requested-hash\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.InvalidActorCannotWrite(actor: \"actor-too-long\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.InvalidActorCannotWrite(actor: \"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedCaseTargetCannotMoveAnAlreadyImportedResult",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ChangedReportRejectsBeforeAnyWrite(variant: \"artifact\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RestoringMissingEvidenceAppendsOnlyPreviouslyExcludedCase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ResultInsertFailureRollsBackTheWholeImport(repair: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.InvalidActorCannotWrite(actor: \" actor\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RealCommitDisconnectResolvesByManifestWithoutDuplicates(fault: AfterResponse)",
+        "outcome": "Passed",
+        "fault_evidence": [
+          {
+            "Fault": "AfterResponse",
+            "FaultInjected": true,
+            "CommitRequests": 1,
+            "CommitForwarded": true,
+            "DroppedResponseBytes": 35,
+            "AcceptedConnections": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.RealCommitDisconnectResolvesByManifestWithoutDuplicates(fault: BeforeRequest)",
+        "outcome": "Passed",
+        "fault_evidence": [
+          {
+            "Fault": "BeforeRequest",
+            "FaultInjected": true,
+            "CommitRequests": 1,
+            "CommitForwarded": false,
+            "DroppedResponseBytes": 0,
+            "AcceptedConnections": 1
+          }
+        ]
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.NoEligibleCasesDoesNotCreateEmptyRun",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonCommitDatabaseTests.ConcurrentCommitsHaveOneRunAndOneInsertPerCase",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w11j-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "commit_faults": [
+    {
+      "Fault": "AfterResponseAndReconnectUnavailable",
+      "FaultInjected": true,
+      "CommitRequests": 1,
+      "CommitForwarded": true,
+      "DroppedResponseBytes": 35,
+      "AcceptedConnections": 1
+    },
+    {
+      "Fault": "AfterResponse",
+      "FaultInjected": true,
+      "CommitRequests": 1,
+      "CommitForwarded": true,
+      "DroppedResponseBytes": 35,
+      "AcceptedConnections": 1
+    },
+    {
+      "Fault": "BeforeRequest",
+      "FaultInjected": true,
+      "CommitRequests": 1,
+      "CommitForwarded": false,
+      "DroppedResponseBytes": 0,
+      "AcceptedConnections": 1
+    }
+  ],
+  "build": {
+    "path": "/tmp/ulist-ai-w11j-build.log",
+    "sha256": "6f2736b68961e81536e42003536bd870acc141edb97ce9fe50a5164a41647320",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "9709c8bfc3c000730c82ecb8f97f83ff20a72bcbcbece5dffb4d926c1dfeb597",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonImportSnapshot.cs": "427b46776578e0d7ba1de135313906d08e1906eb2fb7e64f8208c751715a0240",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlLegacyPythonImportCommitter.cs": "10c3b23763589aa9f87a1a8cd2e4236a95d5a8994c9958715a25db235cc8512c",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonCommitDatabaseTests.cs": "b5fd9d0170a76c909320d124a8ff1910cc2aa18489011c1c3229944eec59519e"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11j完成產品提交/重送/追加缺檔修復及真實COMMIT斷線對帳；CLI import-python、歷史status/export及正式manifest仍待驗收。",
+    "Windows環境、費率來源、全量驗證、正式切換及Python退役仍待完成。"
+  ]
+}

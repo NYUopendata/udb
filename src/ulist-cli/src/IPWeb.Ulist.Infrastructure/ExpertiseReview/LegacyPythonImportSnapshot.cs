@@ -5,7 +5,9 @@ using IPWeb.Ulist.Application.ExpertiseReview;
 namespace IPWeb.Ulist.Infrastructure.ExpertiseReview;
 
 public sealed record LegacyPythonImportScope(int SchemaVersion,string Origin,string ManifestHash,LegacyPythonManifest Manifest,
-    JsonElement Prepared,JsonElement Run,IReadOnlyList<LegacyPythonImportReport> Reports);
+    JsonElement Prepared,JsonElement Run,IReadOnlyList<LegacyPythonImportReport> Reports,
+    [property: JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<LegacyPythonImportAction>? Actions=null);
+public sealed record LegacyPythonImportAction(string Actor,DateTimeOffset ImportedAt,string ReportHash,int Added,int Stored);
 public sealed record LegacyPythonImportSettings(int SchemaVersion,string Origin,ReviewDecisionSettings Decision,ReviewRemarkSettings? Remarks);
 public sealed record LegacyPythonImportLocal(int SchemaVersion,string Origin,string CaseId,LegacyPythonCase Source,
     LegacyPythonTarget TargetAtImport,bool Stale,string ReportHash);
@@ -89,14 +91,59 @@ public static class LegacyPythonImportSnapshots
                 if(mapped.Rows[0].Status.ToString()!=row.MappingStatus)throw Invalid();
                 sources.Add(local);models.Add(model);
             }
-            var latest=scope.Reports[^1];
-            if(snapshot.Status!=(latest.CompletedCases==latest.Total?"Completed":"Partial"))throw Invalid();
+            if(snapshot.Status!=Status(snapshot.Cases,ids.Count))throw Invalid();
+            if(scope.Actions is {Count:>0} actions)
+            {
+                for(var i=0;i<actions.Count;i++)
+                {
+                    var action=actions[i];SqlReviewRunStore.ValidateActor(action.Actor);
+                    if(action.ImportedAt.Offset!=TimeSpan.Zero||action.Added<=0||action.Stored<action.Added||action.Stored>ids.Count
+                        ||!scope.Reports.Any(r=>r.ReportHash==action.ReportHash)||i>0&&action.Stored!=actions[i-1].Stored+action.Added)throw Invalid();
+                }
+                if(actions[^1].Stored!=snapshot.Cases.Count)throw Invalid();
+            }
             if(settings.Decision.Method!=scope.Run.GetProperty("method").GetString()||settings.Decision.Model!=scope.Run.GetProperty("model").GetString())throw Invalid();
             return new(scope,settings,sources.AsReadOnly(),models.AsReadOnly());
         }
         catch(Exception ex) when(ex is ArgumentException or JsonException or InvalidOperationException or KeyNotFoundException or NullReferenceException)
         {throw Invalid();}
     }
+    public static LegacyPythonImportSnapshot Append(LegacyPythonImportSnapshot previous,LegacyPythonImportSnapshot candidate)
+    {
+        var before=Decode(previous);var incoming=Decode(candidate);
+        if(previous.RunKey!=candidate.RunKey||previous.RulesHash!=candidate.RulesHash||previous.RulesJson!=candidate.RulesJson
+            ||previous.SettingsJson!=candidate.SettingsJson||Canonical(before.Scope.Manifest)!=Canonical(incoming.Scope.Manifest)
+            ||LegacyPythonJson.Canonical(before.Scope.Prepared)!=LegacyPythonJson.Canonical(incoming.Scope.Prepared)
+            ||LegacyPythonJson.Canonical(before.Scope.Run)!=LegacyPythonJson.Canonical(incoming.Scope.Run))throw new InvalidDataException("ExpertiseReview.LegacyImportConflict");
+        var cases=previous.Cases.ToDictionary(c=>c.CaseId,StringComparer.Ordinal);
+        foreach(var item in candidate.Cases)
+        {
+            if(cases.TryGetValue(item.CaseId,out var saved))
+            {
+                if(saved.QcRptSeq!=item.QcRptSeq||saved.InputHash!=item.InputHash||saved.ModelJson!=item.ModelJson
+                    ||saved.PreviousText!=item.PreviousText||saved.CurrentText!=item.CurrentText)throw new InvalidDataException("ExpertiseReview.LegacyImportConflict");
+                continue;
+            }
+            if(cases.Values.Any(c=>c.QcRptSeq==item.QcRptSeq))throw new InvalidDataException("ExpertiseReview.LegacyImportConflict");
+            cases.Add(item.CaseId,item);
+        }
+        if(cases.Count==previous.Cases.Count)return previous;
+        var reports=before.Scope.Reports.Concat(incoming.Scope.Reports).DistinctBy(r=>r.ReportHash).ToArray();
+        var merged=previous with{ScopeJson=Canonical(before.Scope with{Reports=reports}),Cases=Array.AsReadOnly(cases.Values.OrderBy(c=>c.QcRptSeq).ToArray())};
+        // The new action is attached before persistence; validation of the previous action count resumes then.
+        merged=merged with{Status=Status(merged.Cases,before.Scope.Manifest.Cases.Count)};
+        return merged with{InputHash=Fingerprint(merged)};
+    }
+    public static LegacyPythonImportSnapshot RecordImport(LegacyPythonImportSnapshot snapshot,string actor,DateTimeOffset importedAt,string reportHash,int added)
+    {
+        SqlReviewRunStore.ValidateActor(actor);
+        var scope=Parse<LegacyPythonImportScope>(snapshot.ScopeJson);
+        var actions=(scope.Actions??[]).Append(new LegacyPythonImportAction(actor,importedAt,reportHash,added,snapshot.Cases.Count)).ToArray();
+        var result=snapshot with{ScopeJson=Canonical(scope with{Actions=actions})};
+        result=result with{InputHash=Fingerprint(result)};Decode(result);return result;
+    }
+    private static string Status(IReadOnlyList<LegacyPythonFrozenResult> cases,int total)
+        =>cases.Count==total&&cases.All(c=>c.DecisionStatus=="ok"&&c.RemarkStatus=="ok")?"Completed":"Partial";
     public static string RunKey(string manifestHash)
     {
         if(manifestHash.Length!=64||manifestHash.Any(c=>c is not (>= '0' and <= '9' or >= 'a' and <= 'f')))

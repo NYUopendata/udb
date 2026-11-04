@@ -79,3 +79,5 @@
 - [W11h：Python成果與SQL唯一連案report合併](worklogs/W11h.md)
 
 - [W11i：Python歷史快照讀回與禁止派工](worklogs/W11i.md)
+
+- [W11j：Python成果原子提交與修復對帳](worklogs/W11j.md)

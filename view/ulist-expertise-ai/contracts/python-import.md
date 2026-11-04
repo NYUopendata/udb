@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；W11h 已合併唯讀 SQL report；commit 與 CLI 尚未完成，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；W11d 已核分類 request／response／result，W11e 已核逐項備註；W11f 已接成果陣列／journal 與逐案檔案；W11h 已合併唯讀 SQL report；W11j 已完成產品提交／重入及缺檔修復；CLI 尚未完成，不構成 B04 驗收完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -56,3 +56,11 @@ W11i 承接快照使用 Origin=LegacyPython、schemaVersion=1，保存在既有 
 RESULT 的 LocalJson 分開保存舊來源與匯入時 TargetAtImport、Stale 及 report hash；ModelJson 保留驗證過的分類、逐項備註、原生結果、usage 與彙整。PREVIOUS_TEXT／CURRENT_TEXT 使用舊原文，不以現況覆蓋。Stale 強制 NEEDS_REVIEW；備註 76／200 字依歷史契約保留，費用 LegacyPython／Incomplete，不建立 ATTEMPT。只有 Eligible 寫入快照，例外保留於 report；零 Eligible 不產生空 RUN。快照讀回核對整份 hash、JSON 結構、原生身份、來源連案及所有投影欄位。
 
 一般 RUN 讀取與 lease 取得遇到 LegacyPython 均回 LegacyRunNotExecutable；已有 lease 的 origin 若改變即失去資格，不能繞過正常入口派工。專用歷史讀取器可讀回既有 SQL 欄位並核快照，一般 RUN 不誤認為歷史資料。本邊界的 SQL 快照由測試 fixture 寫入，尚未實作產品 commit、重送／修復／提交不明或 CLI status／export 的歷史分支，不構成 B04 提交完成。
+
+W11j commit 重新依 manifest hash 讀取證據；取得 manifest 對應 applock 與既有 AI 寫入鎖後，在 Serializable 交易內重讀 SQL、重建 report，必須符合使用者提交的 ReportHash。寫入前再核 manifest／逐檔報告指紋；任何差異停止，不使用外部傳入的快照直接寫入。RUN／RESULT 同交易，零 HTTP、零 ATTEMPT，不寫 QC／QCT／人工狀態。
+
+相同 manifest 使用同一 RunKey。首次只新增 Eligible 案件；重送相同案件保留 RESULT_ID、內容與 rowversion。缺檔恢復至原 hash 後可使用新 report 追加原先被排除案件；既有結果的原文、模型成果及匯入時目標不覆寫。已匯入案件改映射其他 QC、內容衝突或新案指向既有目標，回 LegacyImportConflict 並完整回滾。修復保留各次 report，Scope.Actions 紀錄實際新增的 actor、UTC 匯入時間、report hash、新增與累計筆數；無新增的重送不改快照。既有無 Actions 的快照保持可讀，不補造舊操作紀錄。
+
+提交收據 Imported 是此 manifest 累計已保存案件，Added 是本次新增；Imported + Exceptions = Total。既有成果不因後來缺檔而刪除，因此收據 Imported 可大於當次 report 的 Eligible，兩者不得混用。沒有 Eligible 且沒有既有成果時不建空 RUN。RUN 完成狀態由已保存案件全集及分類／備註狀態判定，不由最後一次 report 的當下缺檔數決定。
+
+COMMIT 送出前失敗須回滾；COMMIT 回應不明沿用 CommitOutcomeUnknown 與 RunKey，使用新連線查歷史讀取器對帳，再按 manifest 重送，不盲目增加成果。真實 TCP 故障測試涵蓋送出前中斷、已提交但回應遺失，以及回應遺失且原端點無法重連；新建及修復的 RESULT 插入失敗均驗證整筆交易回滾。CLI import-python、歷史 status／export 及正式 manifest 驗收仍待接續。
