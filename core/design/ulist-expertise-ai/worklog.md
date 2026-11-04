@@ -65,3 +65,5 @@
 - [W11a：Python成果唯一連案與report指紋](worklogs/W11a.md)
 
 - [W11b：Python成果manifest與逐檔核對](worklogs/W11b.md)
+
+- [W11c：Python原生來源與執行簽章核對](worklogs/W11c.md)

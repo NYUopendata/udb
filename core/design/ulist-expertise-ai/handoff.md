@@ -5,12 +5,12 @@
 
 ## Current State
 
-W11b完成B04 manifest結構、逐檔hash與受控路徑核對，缺檔／hash不符分為單案或共用影響；27新案例通過，1237一般測試、建置零警告錯誤。略過hash比對的負向控制有效。SQL最近W08c 254項／15 DDL，本輪未重跑。整體遷移未完成。
+W11c完成B04 prepared/run的Python正規JSON、來源hash、執行簽章與case全集核對；六組原生合成來源及四組Python canonical向量，27新測試通過。1264一般測試、建置零警告錯誤。多行context首輪失敗已修；略過簽章四變體負向控制有效。SQL最近W08c 254項／15 DDL，本輪未重跑。整體遷移未完成。
 
 ## Next Recommended Actions
 
 - 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 以凍結Python實際產出建立合成成果包，實作prepared/run/results及備註journal語意核對，再接W11 SQL report/commit與CLI。逐檔重讀原hash、核對case全集與原文／規則；零HTTP、舊備註不裁切、缺usage不補造attempt。
+- 接續W11分類／備註results與journal的原生語意、request/response和usage核對，再接SQL report/commit與CLI。LegacyPythonSourceReader已提供原始prepared/run、分類設定與有效連案資料；SourceIncomplete須保留為單案例外，不能丟失總數。逐檔重讀原hash、舊備註不裁切、缺usage不補造attempt。
 - 完成網站E03/E05與E08、全量回放及Windows驗收，再依D18處理切換與退役；每明確邊界更新worklog/handoff並原子提交。
 
 ## Guardrails / Decisions to Preserve
@@ -37,6 +37,7 @@ W11b完成B04 manifest結構、逐檔hash與受控路徑核對，缺檔／hash�
 - W08c僅新增測試；TLS代理僅本機且無上游，憑證信任限子程序環境。正式transport未改；所有輸出為審查記錄，禁止表情符號。
 - B04以原qc_key尋找整個候選集合，唯一才核身份；不以教師或原文縮小歧義。已知舊來源對現況NULL列UnverifiableSource，兩個case指同一QC全部列DuplicateTarget。Stale可歷史承接，禁止當現行建議。
 - W11b VerifiedCases僅指manifest所列檔案hash通過；不是模型成功或可提交數。共用檔失效影響全部，單案失效只影響該案；解析／commit仍須重讀原參照，不把報告當成檔案鎖。
+- W11c以Python原格式核source_hash與run.signature，不使用新RUN的.NET canonical hash。只承接production/openai、choice/predicate v1；多行context與原文不trim，缺原文留NULL並列SourceIncomplete。通過來源不等於分類／備註成果完成。
 
 ## Unresolved Blockers
 
@@ -48,16 +49,20 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w11b-python-package.json`
+- `core/design/ulist-expertise-ai/evidence/w11c-python-source.json`
 
 ## File Refs
 
 - `core/design/ulist-expertise-ai/contracts/python-import.md`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonPackageReader.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonPackageReaderTests.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonJson.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonSourceReader.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonSourceReaderTests.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj`
+- `src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_source.py`
+- `src/ulist-cli/tests/ExpertiseReviewOracle/python-source.json`
 
 ## Command Refs
 
+- `python3 src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_source.py --baseline /home/cys/core/projects/udb-spike-decision-api --output src/ulist-cli/tests/ExpertiseReviewOracle/python-source.json`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
-- `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --filter FullyQualifiedName~LegacyPythonPackageReaderTests`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`

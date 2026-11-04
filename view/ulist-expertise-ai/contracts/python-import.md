@@ -1,6 +1,6 @@
 # Python 成果承接契約（B04／W11）
 
-依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash；尚未接入成果語意解析、SQL report／commit 或 CLI，不構成 B04 驗收完成。
+依 D15、D19、AC13。W11a 固定連案與 report 指紋，W11b 核對 manifest 與逐檔 hash，W11c 核對原生 prepared／run 簽章；分類／備註成果解析、SQL report／commit 與 CLI 尚未接入，不構成 B04 驗收完成。
 
 凍結 Python `prepared.samples` 以 `qc_key` 識別案件，未保存 `QC.RPT_SEQ`。批次來源另有 `target_table`、`provider`、`batch_id`；operation 來源有 `current_period_key`、`source_row_id`。缺少欄位保持未知，不新增 ROW_MAP／OPERATION 或使用教師鍵推測 QC。
 
@@ -22,3 +22,7 @@ report 只列 case_id、QC.RPT_SEQ、狀態與 hash，不輸出教師鍵或原�
 W11b manifest（schemaVersion=1）固定 baselineCommit=`096546cfc6bd17f29f9f9f1825c03f3f88916daf`；prepared、run、decisions 為必要檔案參照，remarks、remarkJournal 可空。每個參照含 path／sha256，cases 每項含 caseId／artifacts。清單不可有重複 caseId、重複路徑、未知或重複 JSON 欄位。只接受受控目錄內相對路徑，禁止符號連結與越界，不自動搜尋未列檔案。
 
 逐檔串流核對為 Verified／Missing／HashMismatch／Unreadable；共用檔失效列全部案例例外，單案檔失效只影響該案。VerifiedCases 加 Exceptions 等於 manifest 案例數；此處僅指檔案核對，非模型成功或可提交數，尚須與 prepared.samples 總數及內容比對。核對前後重讀同一 manifest hash；ReportHash 綁定 manifest 及各檔預期／觀察 hash 和狀態。後續解析／commit 必須重新以原參照驗 hash，不把先前核對視為檔案鎖。原文、201 字舊備註及 journal 原位元組均保留；此層不推論 usage 或產生 attempt。
+
+W11c 重新以原檔 hash 讀取 prepared／run，只承接 production／openai 與凍結 choice／predicate v1。依 Python 原格式重算 source_hash（operation_id 及移除 case_id 的原始 rows）與 run.signature（prepared、mode、model、protocol_version=1、length_check_version=2；predicate 另含方法及 threshold）。模型、門檻或準則變動不得只更新檔案 hash 後混用舊簽章；mock／backtest 拒絕。
+
+prepared.pending_count、順序 case_id 與 manifest 案例全集須一致。準則、換行、NULL 及原文原樣保留；單案必要來源不完整列 SourceIncomplete，不猜補空字串或來源表。operation 未保存 target_table 時維持未知。此層尚未驗證分類／備註結果或 usage，不能代替 B04 成果驗收。Python JSON 的 Unicode 排序、不跳脫非 BMP、整數／浮點與負零格式，以凍結 Python 函式產出的獨立向量核對；不套用新 RUN 的 .NET 正規 JSON hash。
