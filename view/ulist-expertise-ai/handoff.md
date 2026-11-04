@@ -5,25 +5,25 @@
 
 ## Current State
 
-W06c2a檔案收據完成；W06仍缺SQL attempt、恢復與執行器。協調鎖75項SQL為上一邊界證據，本次846項一般測試通過。
+W06c2b Started與重試准入完成；105項SQL、15項DDL、846項一般測試通過。W06還缺Finish、彙整與完整恢復，W07/W08尚待串接。
 
 ## Next Recommended Actions
 
-- W06c2b將request收據語意驗證接入SQL attempt；lease加入OwnerId且沿同一session短交易寫入，鎖順序RUN→RESULT→ATTEMPT。
-- Started自然鍵重送只讀回，只有確定新建才能HTTP；成功job不重送，Unknown新attempt須原因與可能重複費用確認。
-- Finish先驗response收據、保存未知usage/cost為NULL；提交不明按自然鍵對帳，失鎖不另開連線補寫。
-- 完成SQL隔離RED與驗收後接W07假HTTP及W08 CLI；繼續逐邊界worklog/handoff/atomic commit。
+- 實作W06c2c Finish：先驗response收據與RUN/job/request hash，保存status、provider request ID、耗時、usage、成本／幣別／價格版本，未知保持NULL。
+- 終態重送冪等且成功不可覆寫；Unknown/ArtifactPending以可驗收據修復，已知欄位不接受矛盾值。
+- 延用原session短交易，注入COMMIT斷線測自然鍵對帳，不把提交不明當成可再次HTTP。
+- 接RESULT rowversion彙整，再完成W07固定封包/假HTTP/Retry-After與W08 CLI；每個邊界依舊記錄並提交。
 
 ## Guardrails / Decisions to Preserve
 
-- 保留既有41項修改，只stage本任務檔案。
-- 收據檔案層不代表AC07/AC15完整驗收；不得把Windows或正式部署列通過。
-- 原始回應不進Git，正式artifact存取與保存期限不得猜定。
-- 不以研究backtest取代B04正式manifest；不執行正式付費API。
+- 只Created可派工，送HTTP前仍須查核lease；AlreadyRecorded與JobComplete不允許新增呼叫。
+- 目前重試測試使用SQL注入前態，不可視為Finish或完整AC06/07/15通過。
+- 保留41個既有修改，只stage本案檔案；不推送。
+- B04不得使用backtest取代正式manifest，正式付費呼叫與部署須滿足D18。
 
 ## Unresolved Blockers
 
-- B04正式manifest、Windows網站環境與正式模型／批次／預算／artifact尚待確認；不阻擋離線實作。
+- B04正式成果來源、Windows網站驗收與正式作業設定尚待到位；離線工作可續作。
 
 ## Open Questions
 
@@ -31,16 +31,19 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w06c2a-artifacts.json`
+- `core/design/ulist-expertise-ai/evidence/w06c2b-attempt-start.json`
 
 ## File Refs
 
 - `core/design/ulist-expertise-ai/contracts/attempt-ledger.md`
 - `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs`
-- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewArtifactStore.cs`
-- `src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewArtifactStoreTests.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunLease.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunLeaseProvider.cs`
+- `src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewAttemptStore.cs`
+- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewAttemptStartDatabaseTests.cs`
 
 ## Command Refs
 
+- `python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w06c2b-verified.json --store-tests --case-tests`
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`

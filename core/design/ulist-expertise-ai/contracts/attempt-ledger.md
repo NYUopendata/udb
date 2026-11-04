@@ -13,4 +13,6 @@
 - Unknown／ArtifactPending可依可驗收據修復，已知欄位不得被矛盾值取代；相同終態重送冪等。attempt收據與結果彙整分離，後續彙整須以rowversion保護，不因重播而覆寫已成功結果。
 - 所有寫入在原持鎖連線上重新查核所有權，鎖順序RUN→RESULT→ATTEMPT；失鎖後不另開連線補寫。HTTP與檔案發布不放進SQL交易。Started/Unknown恢復、成功job續跑及結果彙整須再由實際執行器驗收。
 
-實作進度：W06c2a僅交付收據檔案保存與讀回；上述SQL狀態機、lease owner連接、派工及對帳仍待實作。部署須保證root及既有祖先目錄受控；此元件不修改既有ACL，也不保證對抗具目錄寫權者並行置換symlink。原子發布保證讀者不見半檔，不宣稱已完成斷電／磁碟滿／HTTP中斷驗收。
+W06c2a交付收據檔案保存與讀回；Started與lease owner接線進度見W06c2b。Finish、派工及完整對帳仍待實作。部署須保證root及既有祖先目錄受控；此元件不修改既有ACL，也不保證對抗具目錄寫權者並行置換symlink。原子發布保證讀者不見半檔，不宣稱已完成斷電／磁碟滿／HTTP中斷驗收。
+
+W06c2b：Started登錄沿用SQL lease原session，OwnerId每次取得均不同。已存在自然鍵只有request body hash與收據路徑／hash都相同才回AlreadyRecorded；只有Created可交給執行器派工，送出前仍須查核lease。新attempt須符合RESULT rowversion、RUN／原文hash與備註選項；已成功RESULT、逐選項備註或attempt回JobComplete。Unknown確認記於新收據；舊Started轉Unknown與新Started同交易。既存Started收據在交易外讀取，交易內重查前筆identity，並行改變拒絕。尚無Finish、計價、HTTP或Retry-After執行器，不以測試注入狀態代替終態保存驗收。

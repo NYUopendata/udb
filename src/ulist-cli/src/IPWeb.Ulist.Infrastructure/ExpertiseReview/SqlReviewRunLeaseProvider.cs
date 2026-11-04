@@ -73,6 +73,7 @@ internal sealed class SqlReviewRunLease : IReviewRunLease
     private int stoppedFlag;
     private int disposeStarted;
     public Guid RunId {get;}
+    public Guid OwnerId {get;}=Guid.NewGuid();
     public CancellationToken LostToken {get;}
     public ReviewLeaseLossReason LossReason=>(ReviewLeaseLossReason)Volatile.Read(ref stoppedFlag);
 
@@ -89,6 +90,14 @@ internal sealed class SqlReviewRunLease : IReviewRunLease
         try{stopped.Cancel();}catch(AggregateException){ /* Callbacks cannot restore ownership. */ }
     }
     public async Task CheckAsync(CancellationToken cancellationToken=default)
+        => _=await UseSessionAsync((_,_)=>Task.FromResult(true),cancellationToken);
+
+    internal void EnsureEligible()
+    {
+        if(Volatile.Read(ref stoppedFlag)!=0)throw new ReviewRunLeaseLostException(LossReason);
+        if(Expired())throw new ReviewRunLeaseLostException(ReviewLeaseLossReason.Expired);
+    }
+    internal async Task<T> UseSessionAsync<T>(Func<SqlConnection,CancellationToken,Task<T>> operation,CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if(Volatile.Read(ref stoppedFlag)!=0)throw new ReviewRunLeaseLostException(LossReason);
@@ -117,6 +126,15 @@ internal sealed class SqlReviewRunLease : IReviewRunLease
             if(Volatile.Read(ref stoppedFlag)!=0)throw new ReviewRunLeaseLostException(LossReason);
             if(Expired())throw new ReviewRunLeaseLostException(ReviewLeaseLossReason.Expired);
             Interlocked.Exchange(ref verifiedAt,clock.GetTimestamp());
+            var result=await operation(connection,timeout.Token);
+            EnsureEligible();
+            return result;
+        }
+        catch(ReviewAttemptCommitUnknownException)
+        {
+            Stop(ReviewLeaseLossReason.ProbeFailed);
+            if(entered)await connection.CloseAsync();else await CloseAsync();
+            throw;
         }
         catch(Exception ex) when(ex is SqlException or InvalidOperationException or OperationCanceledException or ReviewRunLeaseLostException)
         {

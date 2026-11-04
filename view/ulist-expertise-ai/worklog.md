@@ -23,3 +23,5 @@
 - [W06c1：單RUN執行協調與失鎖停止](worklogs/W06c1.md)
 
 - [W06c2a：attempt收據原子保存與hash驗證](worklogs/W06c2a.md)
+
+- [W06c2b：持鎖Started登錄與重試准入](worklogs/W06c2b.md)

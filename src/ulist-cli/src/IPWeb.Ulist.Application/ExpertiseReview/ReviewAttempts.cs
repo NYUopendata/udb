@@ -7,3 +7,15 @@ public sealed record ReviewArtifactRef(string Path, string Sha256);
 public sealed record ReviewRequestReceipt(int SchemaVersion, Guid RunId, Guid OwnerId, ReviewAttemptKey Attempt,
     string InputHash, string Actor, byte[] Body, string? UnknownRetryReason = null, bool AcknowledgePossibleDuplicateCost = false);
 public sealed record ReviewResponseReceipt(int SchemaVersion, Guid RunId, ReviewAttemptKey Attempt, string RequestHash, byte[] Body);
+
+public enum ReviewAttemptStartDisposition { Created, AlreadyRecorded, JobComplete }
+public sealed record StoredReviewAttemptStart(long AttemptId, ReviewAttemptKey Key, string Status,
+    string RequestHash, ReviewArtifactRef? RequestArtifact, DateTimeOffset StartedAt);
+public sealed record ReviewAttemptStart(ReviewAttemptStartDisposition Disposition, StoredReviewAttemptStart? Attempt);
+public sealed class ReviewAttemptConflictException(string code) : Exception("ExpertiseReview." + code);
+public sealed class ReviewAttemptCommitUnknownException(Guid runId, ReviewAttemptKey key, Exception inner)
+    : Exception("ExpertiseReview.AttemptCommitOutcomeUnknown", inner)
+{
+    public Guid RunId { get; } = runId;
+    public ReviewAttemptKey Key { get; } = key;
+}

@@ -1,0 +1,647 @@
+{
+  "boundary": "W06c2b",
+  "base_commit": "e56764aae70ce2cbd0430eaaf4c434b754a3a890",
+  "scope": "D07-D09與AC06/AC15之Started登錄、重送與重試准入子集合",
+  "runs": [
+    {
+      "phase": "red",
+      "path": "/tmp/ulist-ai-w06c2b-red-tests/run-store.trx",
+      "sha256": "31c134454698279d282631ea26a8c5a2b6948abcf25655e3b543b9a390f73dc7",
+      "counters": {
+        "total": "92",
+        "executed": "92",
+        "passed": "75",
+        "failed": "17",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "attempt_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"option\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0568937"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"input\", code: \"AttemptInputMismatch\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0356534"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Started\", error: \"AttemptInFlight\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0341247"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"FatalFailure\", error: \"AttemptTerminal\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0393739"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"InvalidResponse\", error: \"AttemptTerminal\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0421886"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"version\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0334764"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Refused\", error: \"AttemptTerminal\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0341393"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.DisposedOwnerCannotWriteAndNewOwnerCannotSilentlyRetryUnknown",
+          "outcome": "Failed",
+          "duration": "00:00:00.0359455"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"run\", code: \"AttemptRunMismatch\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0350392"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.StartedIsDurableAndConcurrentReplayAuthorizesOnlyOneDispatch",
+          "outcome": "Failed",
+          "duration": "00:00:00.0344124"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.ExistingNaturalKeyCannotChangeRequestAndIgnoresLaterResultVersion",
+          "outcome": "Failed",
+          "duration": "00:00:00.0331800"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"sequence\", code: \"AttemptSequenceInvalid\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0312964"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"ArtifactPending\", error: \"AttemptReconciliationRequired\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0401132"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"owner\", code: \"AttemptOwnerMismatch\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.4075733"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessfulResultReturnsCompleteWithoutNewAttempt",
+          "outcome": "Failed",
+          "duration": "00:00:00.0442411"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"rowversion\", code: \"ResultVersionConflict\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0334176"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RetryableFailureCreatesSeparateAttemptsUpToFrozenLimit",
+          "outcome": "Failed",
+          "duration": "00:00:00.0394529"
+        }
+      ]
+    },
+    {
+      "phase": "green",
+      "path": "/tmp/ulist-ai-w06c2b-green-tests/run-store.trx",
+      "sha256": "45d9139e7a98497303731b849a740e0466325ab3245543b94672aa05362e3f41",
+      "counters": {
+        "total": "92",
+        "executed": "92",
+        "passed": "92",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "attempt_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.StartedIsDurableAndConcurrentReplayAuthorizesOnlyOneDispatch",
+          "outcome": "Passed",
+          "duration": "00:00:00.0673559"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.ExistingNaturalKeyCannotChangeRequestAndIgnoresLaterResultVersion",
+          "outcome": "Passed",
+          "duration": "00:00:00.0623222"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"version\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0340810"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"InvalidResponse\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0616533"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"rowversion\", code: \"ResultVersionConflict\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0377442"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"ArtifactPending\", error: \"AttemptReconciliationRequired\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0628606"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"option\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0407523"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"FatalFailure\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0576686"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"sequence\", code: \"AttemptSequenceInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0301980"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Started\", error: \"AttemptInFlight\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0632511"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessfulResultReturnsCompleteWithoutNewAttempt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0491417"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"run\", code: \"AttemptRunMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0412371"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"input\", code: \"AttemptInputMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0409181"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RetryableFailureCreatesSeparateAttemptsUpToFrozenLimit",
+          "outcome": "Passed",
+          "duration": "00:00:00.0731946"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.DisposedOwnerCannotWriteAndNewOwnerCannotSilentlyRetryUnknown",
+          "outcome": "Passed",
+          "duration": "00:00:00.0740359"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"owner\", code: \"AttemptOwnerMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.4304724"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Refused\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0638373"
+        }
+      ]
+    },
+    {
+      "phase": "final",
+      "path": "/tmp/ulist-ai-w06c2b-final-tests/run-store.trx",
+      "sha256": "4890d54532c3d331e8c8e06b21516aa7b03b4ccb34207099812154bc19b4bfb0",
+      "counters": {
+        "total": "103",
+        "executed": "103",
+        "passed": "103",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "attempt_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RemarksRequireCompletedDecisionAndSelectedOption(decision: \"pending\", codes: \"[]\", allowed: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0549969"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RetryableFailureCreatesSeparateAttemptsUpToFrozenLimit",
+          "outcome": "Passed",
+          "duration": "00:00:00.0848151"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"ArtifactPending\", error: \"AttemptReconciliationRequired\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0695400"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.StartedIsDurableAndConcurrentReplayAuthorizesOnlyOneDispatch",
+          "outcome": "Passed",
+          "duration": "00:00:00.0631123"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.UnknownRequiresBothReasonAndDuplicateCostAcknowledgement(reason: \"已確認\", acknowledged: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0541635"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"run\", code: \"AttemptRunMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0303381"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Started\", error: \"AttemptInFlight\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0520255"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"rowversion\", code: \"ResultVersionConflict\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0342659"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.UnknownRequiresBothReasonAndDuplicateCostAcknowledgement(reason: \" \", acknowledged: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0517601"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.UnknownRequiresBothReasonAndDuplicateCostAcknowledgement(reason: null, acknowledged: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0575230"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"InvalidResponse\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0513484"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessInAttemptStopsRepeatBeforeResultAggregation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0649190"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RemarksRequireCompletedDecisionAndSelectedOption(decision: \"ok\", codes: \"[\\\"K\\\"]\", allowed: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0479864"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RemarksRequireCompletedDecisionAndSelectedOption(decision: \"ok\", codes: \"[\\\"A\\\"]\", allowed: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0655786"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.KilledOwnerCannotOpenAnotherConnectionToWrite",
+          "outcome": "Passed",
+          "duration": "00:00:00.0489985"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InsertFailureRollsBackUnknownTransitionAndInvalidatesOwner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0889004"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"version\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0294054"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"option\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0312872"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessfulResultReturnsCompleteWithoutNewAttempt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0426148"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.DisposedOwnerCannotWriteAndNewOwnerCannotSilentlyRetryUnknown",
+          "outcome": "Passed",
+          "duration": "00:00:00.0631512"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.TamperedRequestNeverCreatesStarted",
+          "outcome": "Passed",
+          "duration": "00:00:00.0361387"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"FatalFailure\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0418729"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"input\", code: \"AttemptInputMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0391897"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Refused\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0527750"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"owner\", code: \"AttemptOwnerMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0791536"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessfulOptionReceiptSkipsEvenIfWholeCaseHasOtherPendingRemarks",
+          "outcome": "Passed",
+          "duration": "00:00:00.0633885"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.ExistingNaturalKeyCannotChangeRequestAndIgnoresLaterResultVersion",
+          "outcome": "Passed",
+          "duration": "00:00:00.0526443"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"sequence\", code: \"AttemptSequenceInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0348244"
+        }
+      ]
+    },
+    {
+      "phase": "verified",
+      "path": "/tmp/ulist-ai-w06c2b-verified-tests/run-store.trx",
+      "sha256": "ff8738b7dee5a913b42ca6e584eb9ed9c576b0f082196b6c5239df6e4322261a",
+      "counters": {
+        "total": "105",
+        "executed": "105",
+        "passed": "105",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "attempt_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Refused\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0455507"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.UnknownRequiresBothReasonAndDuplicateCostAcknowledgement(reason: \" \", acknowledged: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0596660"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"ArtifactPending\", error: \"AttemptReconciliationRequired\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0484146"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessInAttemptStopsRepeatBeforeResultAggregation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0631519"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"run\", code: \"AttemptRunMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0323226"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessfulOptionReceiptSkipsEvenIfWholeCaseHasOtherPendingRemarks",
+          "outcome": "Passed",
+          "duration": "00:00:00.0689086"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SingleMethodRejectsMultipleSelectedCodesBeforeAttempt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0672087"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"rowversion\", code: \"ResultVersionConflict\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0445403"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"InvalidResponse\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0593946"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"option\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0373602"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"sequence\", code: \"AttemptSequenceInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0401513"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.DisposedOwnerCannotWriteAndNewOwnerCannotSilentlyRetryUnknown",
+          "outcome": "Passed",
+          "duration": "00:00:00.1071748"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.TamperedRequestNeverCreatesStarted",
+          "outcome": "Passed",
+          "duration": "00:00:00.0439427"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.UnknownRequiresBothReasonAndDuplicateCostAcknowledgement(reason: \"已確認\", acknowledged: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0533834"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.UnknownRequiresBothReasonAndDuplicateCostAcknowledgement(reason: null, acknowledged: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0486855"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RemarksRequireCompletedDecisionAndSelectedOption(decision: \"ok\", codes: \"[\\\"A\\\"]\", allowed: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0691959"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.ExistingNaturalKeyCannotChangeRequestAndIgnoresLaterResultVersion",
+          "outcome": "Passed",
+          "duration": "00:00:00.0649812"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RetryableFailureCreatesSeparateAttemptsUpToFrozenLimit",
+          "outcome": "Passed",
+          "duration": "00:00:00.0785710"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InsertFailureRollsBackUnknownTransitionAndInvalidatesOwner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0915897"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"input\", code: \"AttemptInputMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0488378"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.StartedIsDurableAndConcurrentReplayAuthorizesOnlyOneDispatch",
+          "outcome": "Passed",
+          "duration": "00:00:00.0779653"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RemarksRequireCompletedDecisionAndSelectedOption(decision: \"pending\", codes: \"[]\", allowed: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0505242"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.CaseFromOtherRunCannotBeUsedDespiteMatchingInputHash",
+          "outcome": "Passed",
+          "duration": "00:00:00.0619885"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.KilledOwnerCannotOpenAnotherConnectionToWrite",
+          "outcome": "Passed",
+          "duration": "00:00:00.0400024"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.SuccessfulResultReturnsCompleteWithoutNewAttempt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0616524"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"owner\", code: \"AttemptOwnerMismatch\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.1138441"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"FatalFailure\", error: \"AttemptTerminal\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0435759"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.InvalidStartDoesNotWriteOrLoseHealthyLease(variant: \"version\", code: \"AttemptReceiptInvalid\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0383052"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.RemarksRequireCompletedDecisionAndSelectedOption(decision: \"ok\", codes: \"[\\\"K\\\"]\", allowed: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0552314"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAttemptStartDatabaseTests.NonRetryableJobsCannotCreateAnotherAttempt(status: \"Started\", error: \"AttemptInFlight\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0504751"
+        }
+      ]
+    }
+  ],
+  "sql": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06c2b-verified-tests/run-store.trx",
+    "container_removed": true
+  },
+  "unit_regression": {
+    "phase": "unit",
+    "path": "/tmp/ulist-ai-w06c2b-unit.trx",
+    "sha256": "0071434bd621622ec293970105dc9ebb6dc9733fdfb2500c8ec0cd213c03cc9c",
+    "counters": {
+      "total": "846",
+      "executed": "846",
+      "passed": "846",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "attempt_cases": []
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w06c2b-build.log",
+    "sha256": "966eaeada5f2ed25cfb39ab68e2f802c94b11801e41712d461ba496760ba2461",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/attempt-ledger.md": "b036dc6e040ae94752953d128951d5a0f3c5e38a6b76ab10ebde3dc29f73ddd2",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs": "ce80a5d1b0bf40ebd3c2842d128510a9c4735ebf4ce56457b3e1bbb180886c81",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunLease.cs": "a2cef1a1d24524c45ddd58076dd9429d87b7a978b561577cd3b510efb0183b50",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunLeaseProvider.cs": "60a78ede2cba5eacc383600255b260b3441f143a04035b72e7a87412f55c84bb",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewAttemptStore.cs": "4c463868b09e91cdf45b2ce1d5a591e9b6314d9c57c5128155d38fbfdd489319",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewAttemptStartDatabaseTests.cs": "b6879a8d3f56924d8fe5fb71ee066464c289f4c4b01ad8afc15e699438d8fd30"
+  },
+  "iterations": [
+    "17項新測試在可編譯stub上RED；75既有SQL測試仍通過。",
+    "同session交易與Started狀態准入實作後92項SQL通過。",
+    "擴充至103項；發布前改INSERT使用OUTPUT INTO以容許測試trigger執行，再加single多分類與跨RUN拒絕，最終105項通過。"
+  ],
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "僅Started登錄與重試准入；尚無Finish、usage計價、RESULT彙整與真正HTTP執行器。成功job以JobComplete/AlreadyRecorded表達，實際零HTTP與Retry-After待W07。",
+    "測試以隔離SQL注入Succeeded/RetryableFailure/Unknown等既有狀態測准入；不代表終態保存或完整恢復驗收。",
+    "INSERT錯誤交易回滾與KILL失鎖已驗；COMMIT期間實際斷線及不明結果跨程序對帳尚待注入驗證。",
+    "Windows網站、正式B04 manifest與模型／批次／預算／artifact設定及部署退役仍待完成。"
+  ]
+}

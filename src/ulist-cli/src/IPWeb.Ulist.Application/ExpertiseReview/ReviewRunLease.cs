@@ -7,6 +7,7 @@ public interface IReviewRunLeaseProvider
 public interface IReviewRunLease : IAsyncDisposable
 {
     Guid RunId { get; }
+    Guid OwnerId { get; }
     CancellationToken LostToken { get; }
     ReviewLeaseLossReason LossReason { get; }
     Task CheckAsync(CancellationToken cancellationToken = default);
