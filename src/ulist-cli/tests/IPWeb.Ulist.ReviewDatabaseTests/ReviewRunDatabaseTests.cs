@@ -22,7 +22,7 @@ public sealed class ReviewRunDatabaseTests
         if ((string?)await q.ExecuteScalarAsync() != "ai-run-write") throw new InvalidOperationException("IsolatedAiContainerRequired");
         return value.ConnectionString;
     }
-    private static PreparedReview Snapshot(int count = 2, string? context = null, string model = "fixture-decision")
+    internal static PreparedReview Snapshot(int count = 2, string? context = null, string model = "fixture-decision")
     {
         var rows = Enumerable.Range(1,count).Select(i => new ReviewCase(i,"batch-1",i==1?"HEDB":"TVEDB",
             i==1?"SYS_B_TEACHER":"SYS_B_TEACHER_WRONG",115,"first","p115","u1","same-teacher",
