@@ -87,3 +87,5 @@
 - [W12a：全量CLI回放與輸出守恆](worklogs/W12a.md)
 
 - [S01：CLI交付範圍與網站驗收延後](worklogs/S01.md)
+
+- [S02：限縮為CLI執行並延後報價費用收據](worklogs/S02.md)
