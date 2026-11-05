@@ -5,12 +5,12 @@
 
 ## Current State
 
-S02依使用者指示僅確保CLI可執行作業；撤回W07f未提交報價測試。W12a的37/16720案CLI全流程證據保留。
+W12b補齊精簡CLI作業說明；四個實際help、build及1421一般測試通過。W12a原始全量證據已重新核對有效；無新增產品功能。
 
 ## Next Recommended Actions
 
-- 僅處理直接妨礙CLI讀案、執行、保存、查詢、續跑及匯出的缺陷；沒有具體缺陷不新增功能。
-- 核價、費用核對、例外確認與交接交由人工業務流程；不恢復報價、費用、收據或額外演練工作。
+- 依S02最新範圍逐項對照兩份文件與現行測試證據，完成交付盤點；只修直接阻礙CLI作業的具體缺陷。
+- 報價、費用、收據、網站及額外演練維持延後，人工業務可處理的事項不新增自動化。
 
 ## Guardrails / Decisions to Preserve
 
@@ -29,13 +29,12 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/s02-execution-only.json`
+- `core/design/ulist-expertise-ai/evidence/w12b-operations.json`
 
 ## File Refs
 
+- `core/design/ulist-expertise-ai/operations.md`
 - `core/design/ulist-expertise-ai/migration-plan.md`
-- `core/design/ulist-expertise-ai/acceptance-spec.md`
-- `plan/backlog/ulist-expertise-ai-migration/resources/execution-plan.md`
 
 ## Command Refs
 

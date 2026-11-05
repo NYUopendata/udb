@@ -1,6 +1,6 @@
 # 學術專長 AI 遷移：設計與執行約束
 
-[驗收規格](acceptance-spec.md) · [現況調查](integration-analysis.md)
+[驗收規格](acceptance-spec.md) · [作業說明](operations.md) · [現況調查](integration-analysis.md)
 
 日期：2026-11-05。狀態：執行中。使用者已授權按兩份文件完成，並在每個明確邊界盤點、更新worklog／handoff及原子提交；不推送。各工作包實際進度見 [handoff](handoff.md)，未驗收項不視為完成。
 權威來源為 `core/design/ulist-expertise-ai/` 這兩份文件；`view/ulist-expertise-ai/` 為相同內容投影。計畫登錄於 `plan/backlog/ulist-expertise-ai-migration`。
