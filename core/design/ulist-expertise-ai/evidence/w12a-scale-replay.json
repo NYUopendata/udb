@@ -1,0 +1,539 @@
+{
+  "boundary": "W12a",
+  "base_commit": "7eb5980d28c398c9977c6dc89d8dd28a40a9776a",
+  "scope": "AC14實際CLI全量回放：37與16720案，正常/WRONG來源、多選、續跑及Excel逐列驗證",
+  "unit": {
+    "path": "/tmp/ulist-ai-w12a-unit.trx",
+    "sha256": "ce2ff8a5475abc7a89a6c26de2cb9971b3adc2de5d94e6f6fda4a5e69e4dec78",
+    "counters": {
+      "total": "1421",
+      "executed": "1421",
+      "passed": "1421",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": []
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w12a-sql-tests/run-store.trx",
+    "sha256": "83ccc1b382052bb8890210303fb1d8d0849b53e7cad131abc1bc2d4421fb0b46",
+    "counters": {
+      "total": "329",
+      "executed": "329",
+      "passed": "329",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewScaleDatabaseTests.FullCliReplayConservesCasesJobsAttemptsAndWorkbook(count: 37)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewScaleDatabaseTests.FullCliReplayConservesCasesJobsAttemptsAndWorkbook(count: 16720)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "small_preliminary": {
+    "path": "/tmp/ulist-ai-w12a-small-sql-tests/run-store.trx",
+    "sha256": "6dbfe9693af2dab619bf28141fc74c3bc8632fecfa643469aa3bba616d1c095a",
+    "counters": {
+      "total": "1",
+      "executed": "1",
+      "passed": "1",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewScaleDatabaseTests.FullCliReplayConservesCasesJobsAttemptsAndWorkbook(count: 37)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w12a-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "measurements": [
+    {
+      "Count": 37,
+      "Stage": "prepare",
+      "Running": false,
+      "Seconds": 0.5002411,
+      "ExitCode": 0,
+      "Http": 0,
+      "PeakWorkingSetBytes": 77647872
+    },
+    {
+      "Count": 37,
+      "Stage": "run",
+      "Running": false,
+      "Seconds": 2.2509073,
+      "ExitCode": 0,
+      "Http": 92,
+      "PeakWorkingSetBytes": 112562176
+    },
+    {
+      "Count": 37,
+      "Stage": "status",
+      "Running": false,
+      "Seconds": 0.5013865,
+      "ExitCode": 0,
+      "Http": 92,
+      "PeakWorkingSetBytes": 75509760
+    },
+    {
+      "Count": 37,
+      "Stage": "run",
+      "Running": false,
+      "Seconds": 0.7516157,
+      "ExitCode": 0,
+      "Http": 92,
+      "PeakWorkingSetBytes": 92028928
+    },
+    {
+      "Count": 37,
+      "Stage": "export",
+      "Running": false,
+      "Seconds": 0.7512229,
+      "ExitCode": 0,
+      "Http": 92,
+      "PeakWorkingSetBytes": 96976896
+    },
+    {
+      "Count": 37,
+      "Stage": "negative-control",
+      "MissingWorkbookRowDetected": true
+    },
+    {
+      "Count": 37,
+      "Stage": "verified",
+      "Cases": 37,
+      "MultiOptionCases": 18,
+      "Jobs": 92,
+      "Http": 92,
+      "WorkbookSha256": "c579b202f727703258cd8e38a66223d954fdcb3cc8d73b2ce7a3324289121c7d",
+      "Seconds": 5.3991747
+    },
+    {
+      "Count": 16720,
+      "Stage": "prepare",
+      "Running": false,
+      "Seconds": 7.013454,
+      "ExitCode": 0,
+      "Http": 0,
+      "PeakWorkingSetBytes": 894550016
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 30.0445684,
+      "Http": 1238,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 60.0958982,
+      "Http": 2867,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 90.1381481,
+      "Http": 4441,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 120.1828026,
+      "Http": 6120,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 150.2262125,
+      "Http": 7756,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 180.268882,
+      "Http": 9425,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 210.3103892,
+      "Http": 11025,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 240.3486029,
+      "Http": 12695,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 270.3898874,
+      "Http": 14370,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 300.4322953,
+      "Http": 16038,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 330.4893548,
+      "Http": 17726,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 360.547004,
+      "Http": 18726,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 390.599333,
+      "Http": 19767,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 420.6538758,
+      "Http": 20400,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 450.7148492,
+      "Http": 21135,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 480.7693948,
+      "Http": 21866,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 510.832047,
+      "Http": 22487,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 540.8899941,
+      "Http": 22951,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 570.9488953,
+      "Http": 23687,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 601.0177914,
+      "Http": 24369,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 631.0801662,
+      "Http": 24896,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 661.1329487,
+      "Http": 26755,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 691.1856321,
+      "Http": 29197,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 721.2329592,
+      "Http": 31052,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 751.2843433,
+      "Http": 33313,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 781.3373906,
+      "Http": 35021,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 811.5527152,
+      "Http": 36458,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 841.6143292,
+      "Http": 38520,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 871.6371539,
+      "Http": 39651,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 901.7891378,
+      "Http": 41034,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 931.8468351,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 961.8948914,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": false,
+      "Seconds": 971.91245,
+      "ExitCode": 0,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 451604480
+    },
+    {
+      "Count": 16720,
+      "Stage": "status",
+      "Running": false,
+      "Seconds": 4.0093318,
+      "ExitCode": 0,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 438267904
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 30.0515174,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 434831360
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": true,
+      "Seconds": 60.107374,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 434851840
+    },
+    {
+      "Count": 16720,
+      "Stage": "run",
+      "Running": false,
+      "Seconds": 68.1195814,
+      "ExitCode": 0,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 434860032
+    },
+    {
+      "Count": 16720,
+      "Stage": "export",
+      "Running": false,
+      "Seconds": 7.0125906,
+      "ExitCode": 0,
+      "Http": 41800,
+      "PeakWorkingSetBytes": 570986496
+    },
+    {
+      "Count": 16720,
+      "Stage": "verified",
+      "Cases": 16720,
+      "MultiOptionCases": 8360,
+      "Jobs": 41800,
+      "Http": 41800,
+      "WorkbookSha256": "4660375c7f0f1b2d28a15d365d0486e24e617fad6b382e44832cb5e096606c90",
+      "Seconds": 1061.2972861
+    }
+  ],
+  "negative_control": "37案輸出副本移除末列，原驗證器必須拋斷言失敗；原報表保留。",
+  "coverage": [
+    "prepare指定範圍與expected-count，凍結原文及設定；改部署設定後run沿用快照。",
+    "每案分類D；偶數案36個中文字另合併K，K不進Decision選項；逐選項備註引用原文。",
+    "Cases/CompletedCases/DecisionJobs、RemarkJobs/SuccessfulJobs/Attempts、HTTP及Excel筆數守恆；未知費用不補零。",
+    "完成後再run與export零新增HTTP；報表SHA符合收據，逐案ID/原文、多選D+K、標黃、人工作業空欄及四工作表一致；公式原文仍為InlineString。",
+    "QC仍ACTIVE=Y/CHECK_STATUS=N，該批無人工QCT；測試僅操作新建隔離容器，結束移除。"
+  ],
+  "build": {
+    "path": "/tmp/ulist-ai-w12a-build-final.log",
+    "sha256": "bb6287e38ebaca8bace9e454b6d1133ace7eb868d830b5a00990f4fc31ca028b",
+    "result": "passed; zero warnings/errors"
+  },
+  "initial_harness_failure": {
+    "path": "/tmp/ulist-ai-w12a-build.log",
+    "sha256": "eeced2df932f78cb529a4648363117172ff0751b238fee885b6c09ad08c6cc9f",
+    "cause": "Workbook可空屬性缺少nullability斷言，CS8602；修正後編譯及實際回放通過。"
+  },
+  "commands": [
+    "dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal",
+    "dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build",
+    "ULIST_SCALE_PROGRESS_FILE=/tmp/ulist-ai-w12a-progress.jsonl python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w12a-sql.json --store-tests --case-tests"
+  ],
+  "source_files": {
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewScaleDatabaseTests.cs": "352f90838020dfdfe8de6bf6257395842c705f98e37801115e7b23d56c8883f0"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "measurement_limits": "PeakWorkingSetBytes為250ms取樣觀察最大值，不宣稱作業系統精確峰值；無OOM由完整程序成功及逐列驗證支持。未設定效能提升門檻。",
+  "limitations": [
+    "AC14為Linux、隔離SQL及無上游合成TLS的37/16720案全流程證據；不代表正式供應商、正式資料或Windows驗收。",
+    "費率來源、網站E03/E05與E08、Windows驗收、正式B04 manifest、切換及Python退役仍待完成。"
+  ]
+}
