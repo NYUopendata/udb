@@ -5,12 +5,12 @@
 
 ## Current State
 
-W12b補齊精簡CLI作業說明；四個實際help、build及1421一般測試通過。W12a原始全量證據已重新核對有效；無新增產品功能。
+W12c完成最新範圍的CLI交付盤點與根help修正；建置、1421一般測試與8組help通過，既有329 SQL及15 DDL證據有效。交付範圍詳delivery-audit.md，正式作業與延後項未標完成。
 
 ## Next Recommended Actions
 
-- 依S02最新範圍逐項對照兩份文件與現行測試證據，完成交付盤點；只修直接阻礙CLI作業的具體缺陷。
-- 報價、費用、收據、網站及額外演練維持延後，人工業務可處理的事項不新增自動化。
+- 本輪CLI執行範圍已完成；依operations.md提供實際設定與業務範圍後使用。
+- 只有使用者另次要求才啟動正式部署、正式批次、網站或延後功能；不要恢復報價、費用、收據及額外演練。
 
 ## Guardrails / Decisions to Preserve
 
@@ -29,12 +29,15 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w12b-operations.json`
+- `core/design/ulist-expertise-ai/evidence/w12c-delivery-audit.json`
 
 ## File Refs
 
-- `core/design/ulist-expertise-ai/operations.md`
+- `core/design/ulist-expertise-ai/delivery-audit.md`
 - `core/design/ulist-expertise-ai/migration-plan.md`
+- `core/design/ulist-expertise-ai/acceptance-spec.md`
+- `src/ulist-cli/src/IPWeb.Ulist.Cli/CliEntrypoint.cs`
+- `plan/backlog/ulist-expertise-ai-migration/resources/execution-plan.md`
 
 ## Command Refs
 

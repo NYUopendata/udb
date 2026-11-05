@@ -91,3 +91,5 @@
 - [S02：限縮為CLI執行並延後報價費用收據](worklogs/S02.md)
 
 - [W12b：CLI精簡作業說明與全流程證據核對](worklogs/W12b.md)
+
+- [W12c：CLI交付盤點與根命令說明修正](worklogs/W12c.md)
