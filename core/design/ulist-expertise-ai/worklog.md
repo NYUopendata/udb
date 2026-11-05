@@ -85,3 +85,5 @@
 - [W11k：CLI承接與歷史查詢匯出](worklogs/W11k.md)
 
 - [W12a：全量CLI回放與輸出守恆](worklogs/W12a.md)
+
+- [S01：CLI交付範圍與網站驗收延後](worklogs/S01.md)

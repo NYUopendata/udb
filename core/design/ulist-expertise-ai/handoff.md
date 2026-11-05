@@ -5,13 +5,13 @@
 
 ## Current State
 
-W12a完成AC14的37/16720案實際CLI全流程，含D+K多選、續跑零HTTP與Excel逐列驗證及缺列負向控制。一般1421、SQL329及15 DDL通過，隔離容器已移除。整體遷移仍未完成。
+S01依使用者指示改為CLI交付範圍，網站整合與Windows驗收延後，不作CLI前置。W12a已驗37/16720案全流程；一般1421、SQL329及15 DDL既有證據保留。本輪文件更新後build及1421一般測試通過。CLI尚待費率接線、部署/恢復演練與適用AC逐項盤點。
 
 ## Next Recommended Actions
 
-- 固定有效費率的設定來源與適用條件契約；無正式報價仍保留未知費用，不猜價格。
-- 完成網站E03/E05新案及人工來源關聯：先核QcTExpertiseErrorController的教師鍵連案、QCT/QC ViewModel與EF/LOG映射；不得混接同教師多案，保留歷史NULL讀取與人工多選。Windows build/test仍需適用環境證據。
-- 接續E08同範圍派工/完成數與其他AC缺口；正式manifest到位後受控承接，依D18做部署/回滾與切換退役。每邊界更新worklog/handoff並原子提交。
+- 完成CLI有效費率設定接線：已有費用公式，但ExpertiseReviewCommand尚未把報價傳給coordinator；不猜正式價格，未知維持NULL，不新增四個方法/模型開關。
+- 盤點CLI適用AC與作業文件、部署/恢復演練及剩餘故障變體；以命令、輸出及實際產物證明完成，不以測試總數代替。
+- W09/W10與Windows網站驗收延後，不修改網站或EF/LOG專案；正式B04資料承接、切換及Python退役須另有資源與實際收據，不列CLI就緒前置也不誤標完成。
 
 ## Guardrails / Decisions to Preserve
 
@@ -47,10 +47,11 @@ W12a完成AC14的37/16720案實際CLI全流程，含D+K多選、續跑零HTTP與
 - W11j只有新增Eligible案件會寫入；相同manifest重送不變更既有RESULT/rowversion。追加修復保留舊快照與report，Actions記實際新增；Imported為累計，Added為本次。COMMIT不明用RunKey新連線對帳，禁止盲目新增；QC目標變更回LegacyImportConflict。
 - W11k歷史status/export使用保存的原生快照，原檔可離線；Attempts及EstimatedCost未知為null，備註設定缺失不猜job數。歷史run拒絕且零HTTP，匯入時Stale不代表現況；舊備註原樣保留。
 - W12a只新增驗收測試，無產品參數或效能最佳化；37案92個job，16720案41800個job。程序記憶體為取樣觀察值；測試TLS沒有上游，不能作正式API或Windows驗收。
+- 2026-11-05使用者改以CLI完成作業為本輪交付目標；網站整合/Windows驗收延後。既有資料完整性與人工資料不變約束保留，不撤銷已驗SQL或偽稱網站通過。
 
 ## Unresolved Blockers
 
-- Windows網站環境、正式B04 manifest及正式模型／批次／預算／artifact設定尚待到位；離線工作可續作。
+_(none)_
 
 ## Open Questions
 
@@ -58,14 +59,15 @@ _(none)_
 
 ## Evidence Refs
 
-- `core/design/ulist-expertise-ai/evidence/w12a-scale-replay.json`
+- `core/design/ulist-expertise-ai/evidence/s01-cli-scope.json`
 
 ## File Refs
 
-- `src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewScaleDatabaseTests.cs`
+- `core/design/ulist-expertise-ai/migration-plan.md`
+- `core/design/ulist-expertise-ai/acceptance-spec.md`
+- `plan/backlog/ulist-expertise-ai-migration/resources/execution-plan.md`
 
 ## Command Refs
 
 - `dotnet build src/ulist-cli/IPWeb.Ulist.slnx --no-restore -v minimal`
 - `dotnet test src/ulist-cli/tests/IPWeb.Ulist.UnitTests --no-build`
-- `ULIST_SCALE_PROGRESS_FILE=/tmp/ulist-ai-w12a-progress.jsonl python3 docker/ulist-import-mssql/test-expertise-review-schema.py --output /tmp/ulist-ai-w12a-sql.json --store-tests --case-tests`
