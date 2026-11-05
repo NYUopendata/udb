@@ -119,15 +119,23 @@ namespace IP_Web.Service.ReportVerification
             List<QaOpenDataStatFormAuditViewModel> Result = ReadData().Where(x => x.USER_KEY.Equals(UserKey)).ToList();
             foreach (var item in Result)
             {
-                item.ReportContact = reportContact.Where(x => x.REPORT_DISPLAY_KEY.Equals(item.FORM_KEY)).ToList();
-                item.AuditResult = auditResult.Where(x => x.QA_OPENDATA_STAT_KEY.Equals(item.QA_OPENDATA_STAT_KEY) && x.TRX_USER_KEY.Equals(UserKey)).Select(x => new AuditResult
-                {
-                    UniversityId= item.UNIVERSITY_ID,
-                    UniversityName= universityMtl.Where(university=> university.STAT_UNIVERSITY_ID== item.UNIVERSITY_ID).FirstOrDefault().UNIVERSITY_CHT_NAME,
-                    QaOpenDataStatReportKey = x.QA_OPENDATA_STAT_KEY,
-                    ErrorId = x.ERROR_ID,
-                    Comment = x.COMMENT
-                }).ToList();
+                var matchedUniversity = universityMtl.FirstOrDefault(university => university.STAT_UNIVERSITY_ID == item.UNIVERSITY_ID);
+
+                item.ReportContact = reportContact
+                    .Where(x => string.Equals(x.REPORT_DISPLAY_KEY, item.FORM_KEY, StringComparison.Ordinal))
+                    .ToList();
+
+                item.AuditResult = auditResult
+                    .Where(x => string.Equals(x.QA_OPENDATA_STAT_KEY, item.QA_OPENDATA_STAT_KEY, StringComparison.Ordinal)
+                             && string.Equals(x.TRX_USER_KEY, UserKey, StringComparison.Ordinal))
+                    .Select(x => new AuditResult
+                    {
+                        UniversityId = item.UNIVERSITY_ID,
+                        UniversityName = matchedUniversity?.UNIVERSITY_CHT_NAME ?? string.Empty,
+                        QaOpenDataStatReportKey = x.QA_OPENDATA_STAT_KEY,
+                        ErrorId = x.ERROR_ID,
+                        Comment = x.COMMENT
+                    }).ToList();
             }
             return Result;
         }
