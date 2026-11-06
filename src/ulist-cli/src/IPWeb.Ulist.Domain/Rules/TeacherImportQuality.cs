@@ -17,9 +17,10 @@ public static class TeacherImportQuality
             "Department" => ("SYS_B_DEP_TEA", "D", "學系主管", "學系聘教師"),
             _ => throw new ArgumentException("UnknownTeacherPath", nameof(input))
         };
-        void Add(string kind, string message, string check) => issues.Add(new(table, prefix + (input.Role == "Manager" ? "_MANAGER" : "_TEACHER"), kind, message, check));
+        var isManager = input.Role is "Manager" or "President" or "V_President";
+        void Add(string kind, string message, string check) => issues.Add(new(table, prefix + (isManager ? "_MANAGER" : "_TEACHER"), kind, message, check));
         var badName = !PersonName.Parse(input.Name).IsValid;
-        if (input.Role == "Manager")
+        if (isManager)
         {
             if (input.Phone?.IsValidContactNumber != true) Add("ERROR_PHONE", managerLabel + "電話格式", "manager-phone");
             if (input.Fax?.IsValidContactNumber != true) Add("ERROR_FAX", managerLabel + "傳真格式", "manager-fax");
@@ -30,8 +31,8 @@ public static class TeacherImportQuality
                 if (input.Path == "College") Add("ERROR_STRING", managerLabel + "姓名亂碼", "manager-name-repeated");
             }
         }
-        // Original College Teacher branch is nested inside Manager and never runs.
-        if (input.Role == "Teacher" && input.Path != "College")
+        // All teacher paths participate, including the previously unreachable legacy College branch.
+        if (input.Role == "Teacher")
         {
             if (badName) Add("ERROR_STRING", teacherLabel + "姓名亂碼", "teacher-name");
             var expertise = ExpertiseText.Parse(input.Expertise ?? "");

@@ -9,6 +9,8 @@ W12c完成最新範圍的CLI交付盤點與根help修正；建置、1421一般�
 
 ## Next Recommended Actions
 
+- 已記錄[ULIST-QUALITY-01：姓名與專長品質問題漏記](../../external/issues/ulist-name-expertise-quality-coverage-issue.md)。2026-11-06已修正校長／副校長與院聘教師正常候選的品質問題累加；狀態partially_implemented。剩代理人姓名、WRONG／拒絕來源涵蓋及資料庫／Excel端到端驗收。最新1441個單元測試案例通過，Release建置零警告錯誤；未部署、未回補既有批次，不影響本批人工已全數複審的結論。
+
 - 本輪CLI執行範圍已完成；依operations.md提供實際設定與業務範圍後使用。
 - 只有使用者另次要求才啟動正式部署、正式批次、網站或延後功能；不要恢復報價、費用、收據及額外演練。
 

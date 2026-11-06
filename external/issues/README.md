@@ -13,6 +13,7 @@
 | Issue | 事項 | 狀態 |
 |---|---|---|
 | [ULIST-REPORT-01](ulist-error-report-command-inventory-issue.md) | 獨立行政檢核Excel命令；命令與合成容器驗收完成，待完整來源／歷史報表驗收 | implemented_pending_full_replay |
+| [ULIST-QUALITY-01](ulist-name-expertise-quality-coverage-issue.md) | 校長／副校長、院聘教師正常候選已修正；待補代理人姓名、WRONG路徑與端到端驗收 | partially_implemented |
 
 ## 一覽表CLI暫時擱置事項
 

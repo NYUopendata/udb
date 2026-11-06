@@ -59,10 +59,12 @@ public sealed class LegacyQualityTests
         Assert.True(comparison.IndependentTeacherDuplicates>0);
         Assert.Equal(1,comparison.ApprovedDifferences["ApprovedSixDigitPostalCode"]);
         Assert.Equal(4,comparison.ApprovedDifferences["Approved35ChineseEquivalent"]);
+        Assert.Equal(2,comparison.ApprovedDifferences["ApprovedCollegeTeacherQuality"]);
         Assert.Equal(status=="Y" ? 6 : 0,comparison.ExpectedIssues.Count(i=>i.Kind=="ERROR_DEP_DET"));
         Assert.Equal(missingDepartment,comparison.ExpectedIssues.Count(i=>i.Kind=="ERROR_DEP_M"));
         Assert.Equal(missingCollege,comparison.ExpectedIssues.Count(i=>i.Kind=="ERROR_COL_M"));
-        Assert.Equal(presidents ? 0 : 2,comparison.ExpectedIssues.Count(i=>i.Message=="學院主管姓名亂碼"));
+        Assert.Equal(2,comparison.ExpectedIssues.Count(i=>i.Message=="學院主管姓名亂碼"));
+        if(presidents) Assert.Equal(7,comparison.ApprovedDifferences["ApprovedPresidentQuality"]);
         Assert.Single(comparison.ExpectedIssues,i=>i.Message=="無校本部");
         Assert.Equal(1,comparison.ApprovedDifferences["ApprovedMainCampusRequired"]);
     }

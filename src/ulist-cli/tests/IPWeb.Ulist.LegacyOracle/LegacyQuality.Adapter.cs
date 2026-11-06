@@ -173,10 +173,44 @@ namespace IPWeb.Ulist.LegacyOracle
                         differences["ApprovedSixDigitPostalCode"]=differences.GetValueOrDefault("ApprovedSixDigitPostalCode")+1;
                     }
                 }
+                // Approved correction: inspect the original contact/name objects for
+                // presidents, without changing the generated legacy loop or calling product rules.
+                if(item.Entity is Teacher president && president.Type is "President" or "V_President")
+                {
+                    var path=item.Source.Sheet switch
+                    {
+                        "行政主管" => ("SYS_B_UNI_TEA", "U_MANAGER", "行政主管"),
+                        "學院主管" => ("SYS_B_COL_TEA", "C_MANAGER", "學院主管"),
+                        _ => ("SYS_B_DEP_TEA", "D_MANAGER", "學系主管")
+                    };
+                    void AddPresident(string kind, string suffix)
+                    {
+                        expected.Add(Issue(path.Item1,path.Item2,kind,path.Item3+suffix));
+                        differences["ApprovedPresidentQuality"]=differences.GetValueOrDefault("ApprovedPresidentQuality")+1;
+                    }
+                    if(!president.Contact.CheckPhone()) AddPresident("ERROR_PHONE","電話格式");
+                    if(!president.Contact.CheckFax()) AddPresident("ERROR_FAX","傳真格式");
+                    if(!IsValid(president.Contact.Email)) AddPresident("ERROR_MAIL","電子郵件格式");
+                    if(president.Information.ErrorName())
+                    {
+                        AddPresident("ERROR_STRING","姓名亂碼");
+                        if(item.Source.Sheet=="學院主管") AddPresident("ERROR_STRING","姓名亂碼");
+                    }
+                }
                 if(item.Entity is Teacher teacher && teacher.Type=="Teacher")
                 {
                     // Independent codepoint scan of source text, before old SQL-literal escaping.
                     var expertise=item.Source.Standard["學術專長"].Trim();int halfUnits=0;
+                    if(item.Source.Sheet=="院聘教師")
+                    {
+                        void AddCollegeTeacher(string message)
+                        {
+                            expected.Add(Issue("SYS_B_COL_TEA","C_TEACHER","ERROR_STRING",message));
+                            differences["ApprovedCollegeTeacherQuality"]=differences.GetValueOrDefault("ApprovedCollegeTeacherQuality")+1;
+                        }
+                        if(teacher.Information.ErrorName()) AddCollegeTeacher("學院聘教師姓名亂碼");
+                        if(expertise.Length==0 || expertise.Contains('?')) AddCollegeTeacher("學院聘教師學術專長亂碼");
+                    }
                     for(int i=0;i<expertise.Length;i++)
                     {
                         var c=expertise[i];halfUnits+=(c>='A'&&c<='Z')||(c>='a'&&c<='z') ? 1 : 2;

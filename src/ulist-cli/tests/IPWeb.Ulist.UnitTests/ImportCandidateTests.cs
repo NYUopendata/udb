@@ -63,7 +63,7 @@ public sealed class ImportCandidateTests
         var manager = p.Tables.Single(t => t.Schema.Name == "行政主管").Rows.Single();
         var row = Assert.Single(result.Candidates, c => c.SourceRowId == manager.SourceRowId && c.Table == "SYS_B_TEACHER");
         Assert.Equal("V_President", row.Values["TEACHER_TYPE"]);
-        Assert.DoesNotContain(result.Issues, i => i.SourceRowId == manager.SourceRowId && i.LegacyForm == "U_MANAGER");
+        Assert.Contains(result.Issues, i => i.SourceRowId == manager.SourceRowId && i.LegacyForm == "U_MANAGER");
         Assert.Equal("Y", row.Values["IS_AGENT"]);
         Assert.Equal(row.Values["TEACHER_NAME"], row.Values["AGENT_NAME"]);
     }

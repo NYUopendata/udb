@@ -181,10 +181,9 @@ public sealed class ImportProjectionTests
     public void ApostropheStaysDataAndIsNotSqlEscaped() => Assert.Equal("O'Neil", LegacyImportText.Cell("O'Neil"));
     [Theory]
     [InlineData("University", "Teacher", 3)]
-    [InlineData("College", "Teacher", 0)]
+    [InlineData("College", "Teacher", 2)]
     [InlineData("Department", "Teacher", 2)]
     [InlineData("College", "Manager", 2)]
-    [InlineData("University", "V_President", 0)]
     public void QualityDispatchPreservesLegacyBranchAndDuplicateIssues(string path, string role, int expected)
     {
         var phone = TelecomNumber.Parse("02", "12345678", "").Value!;
