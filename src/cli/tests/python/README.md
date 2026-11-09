@@ -8,7 +8,7 @@ src/cli/.local/python-tests-venv/bin/python -m pip install -r src/cli/tests/pyth
 src/cli/.local/python-tests-venv/bin/python -m pytest src/cli/tests/python
 ```
 
-`requirements-dev.txt` 涵蓋測試與被測工具的直接第三方依賴：pytest、openpyxl、PyYAML，以及 JSON Schema 2020-12 驗證所需 jsonschema。其餘標準函式庫或 repository 模組不另外安裝。這不是新 CLI 的執行期依賴清單。
+`requirements-dev.txt` 涵蓋測試與被測工具的直接第三方依賴：pytest、openpyxl、PyYAML，JSON Schema 2020-12 驗證所需 jsonschema，以及驗收工具（`tools/acceptance`、institutional-evaluation 腳本）匯入時所需 pymssql；測試本身不連資料庫。其餘標準函式庫或 repository 模組不另外安裝。這不是新 CLI 的執行期依賴清單。
 
 治理執行採 `test` skill 時，請用上述虛擬環境的 Python 作測試 runner；需同時確認實際 test process exit 與逐項結果，不能把技能事件發布 exit 當測試通過。
 
