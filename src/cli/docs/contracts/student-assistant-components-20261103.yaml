@@ -1,0 +1,36 @@
+version: 2
+updated: 2026-11-04
+scope: 學17同一標準長格式；高教及技專來源格式差異只存在Python JSON mapping
+supersedes: 2026-11-03雙profile原件佈局入口
+canonical:
+  profile: components-long-v1
+  headers: [學年度, 學校代碼, 學校名稱, 助理類型, 人數, 來源列號, 來源欄號]
+  assistant_types: [AWARD, LABOR]
+  accepted_input: 第一列固定標頭的標準xlsx及通用正規化manifest；CLI不解析原始Excel佈局
+  legacy_totals: 只保留第一列標準總數表頭；移除搜尋標頭、標題block及unknown fallback
+  retired_profiles: [hedb-components-v1, tvedb-components-v1]
+python:
+  generic_mode: declared-columns-v1
+  ownership: 依JSON宣告識別欄、數值欄及固定類型標籤展為長格式；不得加總、數值轉換或補零
+  blanks: 選取欄即使沒有實體儲存格或值為空字串亦必須輸出標準列
+  merged: 只允許表頭合併，不允許資料區合併
+  formulas: 資料區公式拒絕，不默用快取
+  trace: 完整原列及所有實體儲存格、逐輸出原列原欄、原表頭、原件與產物hash
+  mappings:
+    TVEDB: 獎助2欄標AWARD、勞僱6欄標LABOR，每原列展8標準列；保費不列為人數但完整留證
+    HEDB: 獎助1欄標AWARD、勞僱2欄標LABOR，每原列展3標準列；分類與保費留證
+cli:
+  provenance: 核對標準7欄、hash、通用ledger覆蓋與動態座標之原件原值；不得持有14或20原件欄位、原表頭列數、固定來源索引或來源格式判別
+  count_policy:
+    HEDB: 按既有授權TryParse失敗0並留警告
+    TVEDB: 無效人數拒絕
+    negative: 成功解析負值拒絕，不得補0或正負抵消
+  aggregation: 依年度與校碼分群、依AWARD或LABOR以checked Int32合計，ShapeTarget產兩類
+  group_trace: 每群保留完整去重原列號，不因一原列多標準列重複列號
+  identifiers: 正年度、既有校碼解析與查詢，包括英數校碼；不補0
+  diagnostics: 原件原列原欄與完整原值；同列多錯及警告保留；Commit或參照失敗仍匯出；零診斷無空白檔
+  failure: 可定位欄錯整批拒絕；來源證明未完成不冒充可信原列，批次錯誤另記
+  source_counts: SourceRowCount為標準列數，OriginalSourceRowCount為原件列數
+  persistence: 原新增交易不變；本任務正式庫只唯讀，兩來源已匯入不得重寫
+provenance_mapping: manifest動態宣告identity座標與分類labels；CLI核對宣告完整性、逐原列原欄與標準值，不內建來源版型
+trust_boundary: 共用mapping負責原表頭語意驗證；manifest與ledger非簽章；CLI不重做來源轉換

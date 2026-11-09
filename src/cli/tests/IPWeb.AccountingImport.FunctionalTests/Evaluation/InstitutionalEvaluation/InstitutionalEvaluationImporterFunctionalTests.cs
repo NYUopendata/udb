@@ -1,5 +1,5 @@
-using IPWeb.AccountingImport.Cli.Evaluation;
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.Evaluation;
+using IPWeb.ReportImport.Cli.CommandLine;
 using IPWeb.AccountingImport.Contracts.Evaluation;
 
 namespace IPWeb.AccountingImport.FunctionalTests;

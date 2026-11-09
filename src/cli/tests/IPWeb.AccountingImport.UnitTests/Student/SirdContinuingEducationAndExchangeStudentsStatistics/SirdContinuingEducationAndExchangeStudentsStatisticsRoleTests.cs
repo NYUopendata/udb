@@ -3,10 +3,10 @@ using System.Reflection;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 namespace IPWeb.AccountingImport.UnitTests;
 public sealed class SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests {

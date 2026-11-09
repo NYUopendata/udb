@@ -1,0 +1,56 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-part-time-hourly-fare-current",
+      "sheetName": "教7(上)",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "授課時間",
+          "鐘點費支給基準是否相同",
+          "是否與公立大專校院一致",
+          "現行支給數額規定\n開始適用之日期",
+          "教授",
+          "副教授",
+          "助理教授",
+          "講師"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "授課時間",
+        "是否與公立大專校院一致",
+        "現行支給數額規定開始適用之日期",
+        "教授",
+        "副教授",
+        "助理教授",
+        "講師"
+      ],
+      "stopBefore": [],
+      "fileNamePattern": "^115【校庫】教職類\\.xls$",
+      "target": {
+        "dataSource": "HEDB"
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ]
+}

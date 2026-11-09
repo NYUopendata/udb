@@ -1,5 +1,5 @@
 using System.Reflection;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Governance;
 
 namespace IPWeb.AccountingImport.ArchitectureTests;

@@ -1,5 +1,5 @@
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.FunctionalTests;
@@ -46,7 +46,7 @@ public sealed class MoePartTimeStudentAssistantImporterFunctionalTests
     }
 
     [Fact]
-    public void Import_raw_title_header_block_reads_legacy_shape_and_infers_tvedb_from_full_path()
+    public void Import_raw_title_header_block_requires_normalization()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
             "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
@@ -65,15 +65,9 @@ public sealed class MoePartTimeStudentAssistantImporterFunctionalTests
                 new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["0022"] = "UNI-0022" }))
             .Import(new MoePartTimeStudentAssistantImportRequest(path, "學17", true, "json", MoePartTimeStudentAssistantPersistenceTarget.Json));
 
-        Assert.True(outcome.Success);
-        Assert.Equal(1, outcome.SourceRowCount);
-        Assert.Equal(2, outcome.PreparedRowCount);
-        Assert.Equal(
-            [
-                ("AWARD", 9, "TVEDB", "UNI-0022"),
-                ("LABOR", 12, "TVEDB", "UNI-0022"),
-            ],
-            persistence.LastWritePlan!.Rows.Select(static row => (row.AssistantType, row.Count, row.DataSource, row.UniversityKey)).ToArray());
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, issue => issue.Code == "StandardHeaderRequired");
+        Assert.Null(persistence.LastWritePlan);
     }
 
     [Fact]
@@ -93,8 +87,8 @@ public sealed class MoePartTimeStudentAssistantImporterFunctionalTests
             .Import(new MoePartTimeStudentAssistantImportRequest(path, "工作表1", true, "json", MoePartTimeStudentAssistantPersistenceTarget.Json));
 
         Assert.False(outcome.Success);
-        Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == MoePartTimeStudentAssistantField.LaborCount.ToString());
-        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.Contains(outcome.Issues, issue => issue.Code == "StandardHeaderRequired");
+        Assert.Empty(outcome.StageTraces);
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 

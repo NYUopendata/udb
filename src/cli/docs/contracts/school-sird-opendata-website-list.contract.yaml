@@ -1,7 +1,7 @@
 schema: ipweb.contract.v1
 id: school.sird_opendata_website_list.import
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   status: shared_normalization_approved_for_red
   date: 2026-10-06
 source:
@@ -52,7 +52,8 @@ behavior:
     report_output: explicit_report_output_or_normalized_stem_dot_url_report_dot_xlsx
     skip_url_checks: explicit_offline_NotEvaluated_per_URL_never_claim_accessibility
     checker: injected_ISirdOpenDataWebsiteListUrlChecker_in_ApplyBusinessRules
-    http: GET_response_headers_only_follow_redirects_max10_hops_3second_whole_request_timeout_max10_concurrent
+    http: GET_response_headers_only_follow_redirects_max10_hops_15second_whole_request_timeout_max10_concurrent_honest_User_Agent_IPWeb-ReportImport-UrlChecker
+    retry: Timeout_and_ConnectionError_retried_RetryCount_default1_max3_DNS_TLS_HTTP_responses_never_retried_reason_records_attempt_count
     order: preserve_source_row_and_physical_URL_column_order_after_parallel_checks
     request_url: Trim_raw_cell_without_repair_only_absolute_HTTP_HTTPS
     results: [Success, HttpError, Timeout, DnsError, TlsError, ConnectionError, InvalidUrl, Blank, OptionalBlank, NotEvaluated]
@@ -136,3 +137,12 @@ shared_normalization_amendment:
   business: original_basename_only_classification_reference_before_year_URL_expansion_HTTP_and_report_failure_semantics_unchanged
   acceptance: original_147_school_URLs_skip_NotEvaluated_no_external_probe_controlled_localhost_HTTP_and_full_report_readback
   oracle: independent_original_Excel_not_normalized_or_mapping_execution
+
+http_reliability_amendment:
+  version: 0.3.1
+  date: 2026-11-09
+  authority: user_approved_2026_11_09_after_1151103_TVEDB_HEDB_URL_false_positives
+  evidence: 1151103_URL_check_124_failures_retest_with_redirects_longer_timeout_retry_only_8_confirmed_unreachable
+  causes: [missing_User_Agent_rejected_by_sites_HTTP_302_403_500, 3second_timeout_too_short_for_school_sites, single_attempt_transient_failures]
+  changes: [honest_User_Agent_header, default_timeout_15000ms, retry_transient_failures_once]
+  unchanged: [result_codes, classification_of_definitive_errors, report_workbook_shape, SQL_semantics]

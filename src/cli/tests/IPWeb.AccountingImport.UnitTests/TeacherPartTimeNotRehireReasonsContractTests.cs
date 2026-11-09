@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;
 

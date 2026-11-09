@@ -9,7 +9,10 @@ public sealed record MoePartTimeStudentAssistantImportRequest(
     bool DryRun,
     string OutputFormat,
     MoePartTimeStudentAssistantPersistenceTarget Target = MoePartTimeStudentAssistantPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceProfile = null,
+    string? DataSource = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.moe_part_time_student_assistant.persistence_target")]
 public enum MoePartTimeStudentAssistantPersistenceTarget
@@ -24,12 +27,25 @@ public sealed record MoePartTimeStudentAssistantSourceWorkbook(
     string SheetName,
     IReadOnlyList<string> Headers,
     IReadOnlyList<MoePartTimeStudentAssistantWorksheetRow> Rows,
-    string SourceShape);
+    string SourceShape)
+{
+    public string? SourceProfile { get; init; }
+    public string? DataSource { get; init; }
+    public string? OriginalPath { get; init; }
+    public string? OriginalSheet { get; init; }
+    public IReadOnlyList<IReadOnlyList<string>> OriginalHeaderRows { get; init; } = [];
+    public IReadOnlyList<MoePartTimeStudentAssistantSourceRowEvidence> OriginalRows { get; init; } = [];
+}
 
 [DataContract("student.moe_part_time_student_assistant.worksheet_row")]
 public sealed record MoePartTimeStudentAssistantWorksheetRow(
     int RowNumber,
-    IReadOnlyList<string> Cells);
+    IReadOnlyList<string> Cells)
+{
+    public int? SourceColumnNumber { get; init; }
+    public int? NormalizedRowNumber { get; init; }
+    public IReadOnlyList<string> OriginalValues { get; init; } = [];
+}
 
 [DataContract("student.moe_part_time_student_assistant.validated_source")]
 public sealed record MoePartTimeStudentAssistantValidatedSourceWorkbook(
@@ -74,7 +90,11 @@ public sealed record MoePartTimeStudentAssistantWritePlan(
     string TableName,
     bool DryRun,
     string UniversityResolutionMode,
-    IReadOnlyList<MoePartTimeStudentAssistantWritePlanRow> Rows);
+    IReadOnlyList<MoePartTimeStudentAssistantWritePlanRow> Rows)
+{
+    public IReadOnlyList<NumericZeroWarning> Warnings { get; init; } = [];
+    public IReadOnlyList<MoePartTimeStudentAssistantGroupSource> GroupSources { get; init; } = [];
+}
 
 [DataContract("student.moe_part_time_student_assistant.write_plan_row")]
 public sealed record MoePartTimeStudentAssistantWritePlanRow(
@@ -124,7 +144,13 @@ public sealed record MoePartTimeStudentAssistantImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<MoePartTimeStudentAssistantStageTrace> StageTraces,
     IReadOnlyList<MoePartTimeStudentAssistantValidationIssue> Issues,
-    MoePartTimeStudentAssistantPersistenceResult? Persistence);
+    MoePartTimeStudentAssistantPersistenceResult? Persistence)
+{
+    public IReadOnlyList<NumericZeroWarning> Warnings { get; init; } = [];
+    public string? ErrorRowsPath { get; init; }
+    public int ErrorRowCount { get; init; }
+    public int OriginalSourceRowCount { get; init; }
+}
 
 public interface IMoePartTimeStudentAssistantPersistence
 {
@@ -154,3 +180,7 @@ public enum MoePartTimeStudentAssistantField
     AwardCount,
     LaborCount,
 }
+
+public sealed record MoePartTimeStudentAssistantGroupSource(int Year, string UniversityId, IReadOnlyList<int> SourceRows);
+
+public sealed record MoePartTimeStudentAssistantSourceRowEvidence(int SourceRowNumber, IReadOnlyList<string> OriginalValues);

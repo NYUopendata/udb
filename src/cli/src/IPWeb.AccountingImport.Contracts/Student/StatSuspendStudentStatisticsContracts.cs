@@ -9,7 +9,8 @@ public sealed record StatSuspendStudentStatisticsImportRequest(
     bool DryRun,
     string OutputFormat,
     StatSuspendStudentStatisticsPersistenceTarget Target = StatSuspendStudentStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string DataSource = "STAT");
 
 [DataContract("student.stat_suspend_student_statistics.persistence_target")]
 public enum StatSuspendStudentStatisticsPersistenceTarget
@@ -44,8 +45,8 @@ public sealed record StatSuspendStudentStatisticsRawRow(
     string UniversityId,
     string DepartmentId,
     string DepartmentName,
-    string Dns,
-    string Level,
+    string? Dns,
+    string? Level,
     string Gender,
     string StudentTotal,
     string SuspendTotal,
@@ -64,7 +65,8 @@ public sealed record StatSuspendStudentStatisticsRawRow(
     string SelfExam,
     string SelfOther,
     string OrderedViolate,
-    string OrderedOther);
+    string OrderedOther,
+    string? EducationSystemName = null);
 
 [DataContract("student.stat_suspend_student_statistics.ruled_row")]
 public sealed record StatSuspendStudentStatisticsRuledRow(
@@ -262,4 +264,5 @@ public enum StatSuspendStudentStatisticsField
     SelfOther,
     OrderedViolate,
     OrderedOther,
+    EducationSystemName,
 }

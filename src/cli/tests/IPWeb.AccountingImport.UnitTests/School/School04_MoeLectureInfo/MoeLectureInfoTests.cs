@@ -3,11 +3,11 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;
@@ -268,7 +268,7 @@ public sealed class MoeLectureInfoTests : IDisposable
     }
 
     [Fact]
-    public void Command_unknown_rejects() => Assert.Equal(64, IPWeb.AccountingImport.Cli.CommandLine.MoeLectureInfoCommand.Run(["moe-lecture-info", "import", "--bad"], new StringWriter(), new StringWriter()));
+    public void Command_unknown_rejects() => Assert.Equal(64, IPWeb.ReportImport.Cli.CommandLine.MoeLectureInfoCommand.Run(["moe-lecture-info", "import", "--bad"], new StringWriter(), new StringWriter()));
     [Theory]
     [InlineData("1", 1, true)]
     [InlineData("0001", 0, false)]

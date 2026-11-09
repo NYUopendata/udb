@@ -1,6 +1,6 @@
 using System.Data.Common;
 using System.Text.Json;
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.CommandLine;
 
 namespace IPWeb.AccountingImport.UnitTests;
 

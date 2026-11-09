@@ -1,0 +1,38 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.AccountingImport.Contracts.Accounting;
+
+namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+
+public sealed class JsonFinancialSituationPersistence : IFinancialSituationPersistence
+{
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        WriteIndented = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    };
+
+    public FinancialSituationPersistenceResult Commit(FinancialSituationWritePlan writePlan, ImportRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.OutputPath))
+        {
+            throw new AccountingImportException(
+            [
+                new("MissingOutputPath", "--output is required when --target json is used.", null, null),
+            ]);
+        }
+
+        var outputPath = Path.GetFullPath(request.OutputPath);
+        var directory = Path.GetDirectoryName(outputPath);
+        if (!string.IsNullOrWhiteSpace(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        var result = new FinancialSituationPersistenceResult("json", writePlan.TableName, writePlan.Rows.Count, writePlan.Rows.Count, outputPath, false);
+        var artifact = new FinancialSituationJsonArtifact("ipweb.accounting.financial-situation.persistence-artifact.v1", result, writePlan);
+        File.WriteAllText(outputPath, JsonSerializer.Serialize(artifact, JsonOptions));
+        return result;
+    }
+}

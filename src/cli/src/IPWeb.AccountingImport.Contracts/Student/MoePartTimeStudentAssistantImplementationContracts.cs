@@ -9,7 +9,10 @@ public sealed record MoePartTimeStudentAssistantImplementationImportRequest(
     bool DryRun,
     string OutputFormat,
     MoePartTimeStudentAssistantImplementationPersistenceTarget Target = MoePartTimeStudentAssistantImplementationPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceProfile = null,
+    string? DataSource = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.moe_part_time_student_assistant_implementation.persistence_target")]
 public enum MoePartTimeStudentAssistantImplementationPersistenceTarget
@@ -24,7 +27,9 @@ public sealed record MoePartTimeStudentAssistantImplementationSourceWorkbook(
     string SheetName,
     IReadOnlyList<string> Headers,
     IReadOnlyList<MoePartTimeStudentAssistantImplementationWorksheetRow> Rows,
-    string SourceShape);
+    string SourceShape,
+    string? SourceProfile = null,
+    string? DataSource = null);
 
 [DataContract("student.moe_part_time_student_assistant_implementation.worksheet_row")]
 public sealed record MoePartTimeStudentAssistantImplementationWorksheetRow(
@@ -57,6 +62,17 @@ public sealed record MoePartTimeStudentAssistantImplementationRawRow(
     string LivingServiceObligationAmount,
     string LivingServiceObligationHour);
 
+[DataContract("student.moe_part_time_student_assistant_implementation.long_raw_row")]
+public sealed record MoePartTimeStudentAssistantImplementationLongRawRow(
+    int SourceRowNumber,
+    string Year,
+    string UniversityId,
+    string Category,
+    string Type,
+    string Count,
+    string Amount,
+    string Hour);
+
 [DataContract("student.moe_part_time_student_assistant_implementation.ruled_row")]
 public sealed record MoePartTimeStudentAssistantImplementationRuledRow(
     int SourceRowNumber,
@@ -64,11 +80,13 @@ public sealed record MoePartTimeStudentAssistantImplementationRuledRow(
     string DataSource,
     string UniversityId,
     string UniversityKey,
-    MoePartTimeStudentAssistantImplementationMetrics WorkStudyPureAssistance,
-    MoePartTimeStudentAssistantImplementationMetrics WorkStudyLaborEmployment,
-    MoePartTimeStudentAssistantImplementationMetrics WorkStudyServiceObligation,
-    MoePartTimeStudentAssistantImplementationMetrics LivingPureAssistance,
-    MoePartTimeStudentAssistantImplementationMetrics LivingServiceObligation);
+    IReadOnlyList<MoePartTimeStudentAssistantImplementationDetail> Details);
+
+[DataContract("student.moe_part_time_student_assistant_implementation.detail")]
+public sealed record MoePartTimeStudentAssistantImplementationDetail(
+    string Category,
+    string Type,
+    MoePartTimeStudentAssistantImplementationMetrics Metrics);
 
 [DataContract("student.moe_part_time_student_assistant_implementation.metrics")]
 public sealed record MoePartTimeStudentAssistantImplementationMetrics(int Count, decimal NT, decimal Hour);
@@ -176,6 +194,11 @@ public enum MoePartTimeStudentAssistantImplementationField
 {
     Year,
     UniversityId,
+    Category,
+    Type,
+    Count,
+    Amount,
+    Hour,
     WorkStudyPureAssistanceCount,
     WorkStudyPureAssistanceAmount,
     WorkStudyPureAssistanceHour,

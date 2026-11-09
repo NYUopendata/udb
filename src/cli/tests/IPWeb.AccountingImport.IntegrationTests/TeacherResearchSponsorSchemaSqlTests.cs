@@ -1,7 +1,7 @@
 using Dapper;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 using Microsoft.Data.SqlClient;
@@ -90,7 +90,7 @@ public sealed class TeacherResearchSponsorSchemaSqlTests
     }
 
     private static TeacherResearchSponsorPersistenceResult Import(LocalSqlDatabase db,params int[] amounts)
-        =>new SqlTeacherResearchSponsorPersistence(new SqlAccountingDbContextFactory(db.ConnectionString),new DapperSysSequenceService())
+        =>new SqlTeacherResearchSponsorPersistence(new SqlAccountingDbContextFactory(db.ConnectionString),new DapperSysSequenceService(database: null))
             .Commit(new(false,[..amounts.Select(amount=>new TeacherResearchSponsorDataModel(0,"000000000000",1,113,"HEDB","UNI",
                 "001","001","學系","A","-","-","研究😀","G1",amount,"Y","N","2026/10/21 00:00:00","Robot",1))],[]),
                 new("source.xlsx",null,false,"json",null,ReportPersistenceTarget.Mssql));

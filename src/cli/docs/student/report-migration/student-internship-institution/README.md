@@ -1,5 +1,7 @@
 # StudentInternshipInstitution Migration Slice
 
+2026-11-04當期高教學10-2修正：見[current-details-20261104.md](current-details-20261104.md)。以下2026-05紀錄對應舊版聚合來源。
+
 Document metadata:
 - Version: 0.1.0
 - Status: acceptance-complete

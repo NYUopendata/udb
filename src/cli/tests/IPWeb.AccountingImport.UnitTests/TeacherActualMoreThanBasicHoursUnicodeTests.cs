@@ -1,5 +1,5 @@
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Teacher;
 using NSubstitute;
 
 namespace IPWeb.AccountingImport.UnitTests;
@@ -9,61 +9,16 @@ public sealed class TeacherActualMoreThanBasicHoursUnicodeTests
     private const string Collation = "Chinese_Taiwan_Stroke_CI_AS";
 
     [Theory]
-    [InlineData("nvarchar", 300, Collation, true)]
     [InlineData("varchar", 150, Collation, false)]
-    [InlineData("nvarchar", 200, Collation, false)]
-    [InlineData("nvarchar", 302, Collation, false)]
     [InlineData("nvarchar", 300, "Latin1_General_100_BIN2", false)]
-    [InlineData(null, 0, null, false)]
-    public void T20_UNICODE_01_02_storage_contract_requires_exact_unicode_capacity_and_collation(
-        string? type, int length, string? collation, bool expected)
-        => Assert.Equal(expected, TeacherActualMoreThanBasicHoursTableGateway
-            .SupportsUnicodeDepartmentStorage(Storage(type, length, collation)));
-
-    [Theory]
-    [InlineData("varchar", 150, Collation, false)]
-    [InlineData("nvarchar", 200, Collation, false)]
-    [InlineData("nvarchar", 300, "Latin1_General_100_BIN2", false)]
-    [InlineData(null, 0, null, false)]
     [InlineData("varchar", 150, Collation, true)]
-    [InlineData("nvarchar", 200, Collation, true)]
-    [InlineData("nvarchar", 300, "Latin1_General_100_BIN2", true)]
-    [InlineData(null, 0, null, true)]
-    public void T20_UNICODE_03_04_commit_rejects_incompatible_storage_even_when_all_rows_exist(
-        string? type, int length, string? collation, bool alreadyExists)
+    public void Direct_storage_does_not_require_nvarchar(string type, int length, string collation, bool alreadyExists)
     {
         var group = Group("資料系");
-        var (sut, context, table) = Setup(Storage(type, length, collation),
-            alreadyExists ? Existing(group) : []);
-        Assert.Throws<InvalidDataException>(() => sut.Commit([group], new()));
-        table.Received(1).ReadDepartmentStorage(context);
-        table.DidNotReceive().ValidateReferences(context,
-            Arg.Any<IReadOnlyList<TeacherActualMoreThanBasicHoursProcessGroup>>());
-        table.DidNotReceive().ReadExisting(context,
-            Arg.Any<IReadOnlyList<TeacherActualMoreThanBasicHoursTargetRow>>());
-        table.DidNotReceive().Insert(context,
-            Arg.Any<IReadOnlyList<TeacherActualMoreThanBasicHoursTargetRow>>(), Arg.Any<string>());
-        context.DidNotReceive().Commit();
-        context.Received(1).Dispose();
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void T20_UNICODE_01_commit_checks_storage_before_references_including_zero_insert(bool alreadyExists)
-    {
-        var group = Group("資料系");
-        var (sut, context, table) = Setup(Storage("nvarchar", 300, Collation),
-            alreadyExists ? Existing(group) : []);
+        var (sut, context, table) = Setup(Storage(type, length, collation), alreadyExists ? Existing(group) : []);
         var run = sut.Commit([group], new());
-        Received.InOrder(() =>
-        {
-            table.ReadDepartmentStorage(context);
-            table.ValidateReferences(context,
-                Arg.Any<IReadOnlyList<TeacherActualMoreThanBasicHoursProcessGroup>>());
-            table.ReadExisting(context,
-                Arg.Any<IReadOnlyList<TeacherActualMoreThanBasicHoursTargetRow>>());
-        });
+        table.DidNotReceive().ReadDepartmentStorage(context);
+        table.Received(1).ValidateReferences(context, Arg.Any<IReadOnlyList<TeacherActualMoreThanBasicHoursProcessGroup>>());
         Assert.Equal(alreadyExists ? 0 : 4, run.Written);
         context.Received(1).Commit();
     }

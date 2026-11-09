@@ -87,7 +87,10 @@ public sealed record MoePartTimeStudentAssistantAvgSalaryWritePlan(
     string TableName,
     bool DryRun,
     string UniversityResolutionMode,
-    IReadOnlyList<MoePartTimeStudentAssistantAvgSalaryWritePlanRow> Rows);
+    IReadOnlyList<MoePartTimeStudentAssistantAvgSalaryWritePlanRow> Rows)
+{
+    public IReadOnlyList<NumericZeroWarning> Warnings { get; init; } = [];
+}
 
 [DataContract("student.moe_part_time_student_assistant_avg_salary.write_plan_row")]
 public sealed record MoePartTimeStudentAssistantAvgSalaryWritePlanRow(
@@ -139,7 +142,10 @@ public sealed record MoePartTimeStudentAssistantAvgSalaryImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<MoePartTimeStudentAssistantAvgSalaryStageTrace> StageTraces,
     IReadOnlyList<MoePartTimeStudentAssistantAvgSalaryValidationIssue> Issues,
-    MoePartTimeStudentAssistantAvgSalaryPersistenceResult? Persistence);
+    MoePartTimeStudentAssistantAvgSalaryPersistenceResult? Persistence)
+{
+    public IReadOnlyList<NumericZeroWarning> Warnings { get; init; } = [];
+}
 
 public interface IMoePartTimeStudentAssistantAvgSalaryPersistence
 {

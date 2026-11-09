@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.research.normalization-batch-result.schema.json",
+  "title": "research_normalization_batch_result",
+  "x-documentation": {
+    "version": "1.0.0",
+    "status": "implemented",
+    "lastUpdated": "2026-05-26",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-05-26",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
+  "type": "object",
+  "required": [
+    "schema",
+    "success",
+    "sourcePath",
+    "sourceSha256",
+    "succeeded",
+    "failed"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ipweb.research.normalization-batch-result.v1"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "sourcePath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "succeeded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sheetName",
+          "outputPath",
+          "manifestPath",
+          "validationReportPath",
+          "dataRowCount",
+          "dataChecksum"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sheetName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manifestPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validationReportPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataRowCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dataChecksum": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "normalizationSuccess": {
+            "type": "boolean"
+          },
+          "inputContractStatus": {
+            "enum": [
+              "passed",
+              "blocked",
+              "unchecked"
+            ]
+          },
+          "importReadiness": {
+            "enum": [
+              "blocked",
+              "requires_cli_validation"
+            ]
+          },
+          "outputSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "manifestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "validationReportSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "failed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sheetName",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sheetName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

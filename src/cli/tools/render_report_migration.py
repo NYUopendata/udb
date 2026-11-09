@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 import yaml
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, PatternFill
 
 
@@ -25,6 +25,71 @@ ACCOUNTING = "src/cli/docs/shared-workbook-normalization/migration-checklist.yam
 
 def load_json(name):
     return json.loads((EVIDENCE / name).read_text(encoding="utf-8"))
+
+
+def parse_contracts(contracts):
+    """Refresh syntax evidence only; retain all reviewed technical mappings."""
+    errors, hashes = [], {}
+    for contract in contracts:
+        path = contract["file"]
+        error = ""
+        try:
+            content = (ROOT / path).read_bytes()
+            hashes[path] = hashlib.sha256(content).hexdigest()
+            yaml.safe_load(content.decode("utf-8-sig"))
+        except yaml.YAMLError as exc:
+            mark = getattr(exc, "problem_mark", None)
+            location = f"line {mark.line + 1}: " if mark is not None else ""
+            error = f"{type(exc).__name__}: {location}{getattr(exc, 'problem', None) or str(exc)}"
+        except (OSError, UnicodeError) as exc:
+            error = f"{type(exc).__name__}: {exc}"
+        contract["yaml_parse_error"] = error
+        if error:
+            errors.append(dict(file=path, error=error))
+    return errors, hashes
+
+
+def parsing_limit(errors):
+    return (f"契約語法讀取失敗 {len(errors)} 份；語法讀取成功不代表技術索引已更新，"
+            "技術索引仍須通過原擷取指紋檢查。")
+
+
+def refresh_contract_parsing(output_dir=None):
+    """Update parsing projections without authorizing a new technical snapshot."""
+    output = Path(output_dir) if output_dir is not None else DOCS / "output"
+    contracts = load_json("cli-contract-map.json")
+    errors, hashes = parse_contracts(contracts)
+    updates = {EVIDENCE / "cli-contract-map.json": contracts,
+               EVIDENCE / "contract-parse-sha256.json": hashes}
+    for path, field, value in (
+        (EVIDENCE / "analysis-facts.json", "yaml_errors", errors),
+        (output / "render-facts.json", "contract_parse_issues", [e["file"] for e in errors]),
+    ):
+        if path.exists():
+            facts = json.loads(path.read_text(encoding="utf-8"))
+            facts[field] = value
+            updates[path] = facts
+
+    workbook_path = output / "report-migration-matrix.xlsx"
+    workbook = load_workbook(workbook_path) if workbook_path.exists() else None
+    if workbook is not None:
+        by_id = {c["id"]: c["yaml_parse_error"] for c in contracts}
+        if "CLI反查業務" in workbook:
+            for row in workbook["CLI反查業務"].iter_rows(min_row=2):
+                if row[0].value in by_id:
+                    row[10].value = by_id[row[0].value] or None
+                    row[10].data_type = "s"
+        if "限制" in workbook:
+            for row in workbook["限制"].iter_rows(min_row=2):
+                if row[0].value == "契約讀取":
+                    row[1].value = parsing_limit(errors)
+
+    for path, value in updates.items():
+        path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if workbook is not None:
+        workbook.save(workbook_path)
+        workbook.close()
+    return dict(contract_count=len(contracts), contract_parse_issues=errors)
 
 
 def ref_key(ref):
@@ -111,7 +176,14 @@ def main():
     parser.add_argument("--command", help="CLI command名稱或完整command的片段")
     parser.add_argument("--output-dir", type=Path, help="指定輸出目錄；篩選查詢必須指定")
     parser.add_argument("--check", action="store_true", help="只檢查參照、漂移及結構，不寫入")
+    parser.add_argument("--refresh-contract-parsing", action="store_true",
+                        help="只更新契約語法讀取狀態，不更新技術擷取指紋")
     args = parser.parse_args()
+    if args.refresh_contract_parsing:
+        if any((args.check, args.unit, args.year, args.command)):
+            parser.error("語法狀態更新不能與 --check 或篩選查詢合併")
+        print(json.dumps(refresh_contract_parsing(args.output_dir), ensure_ascii=False, indent=2))
+        return
     if any((args.unit, args.year, args.command)) and not args.output_dir and not args.check:
         parser.error("篩選查詢須指定 --output-dir，避免覆蓋完整交付看板")
     registry = yaml.safe_load((DOCS / "report-registry.yaml").read_text(encoding="utf-8"))
@@ -119,6 +191,7 @@ def main():
     contracts = load_json("cli-contract-map.json")
     board_rows = boards()
     check(registry, profiles, contracts, board_rows)
+    parse_errors, _ = parse_contracts(contracts)
     board_index = {ref_key(r["ref"]): r for r in board_rows}
     reports = {r["id"]: r for r in registry["reports"]}
     profile_index = {p["id"]: p for p in profiles["profiles"]}
@@ -197,7 +270,7 @@ def main():
         ["業務關係", "261組盤點對照為candidate，126個名稱身分為provisional，尚未逐筆審定"],
         ["Migration狀態", "從原看板即時讀取，適用於原slice；不代表此單位與年度來源完成"],
         ["來源版本", "112至114未補算所有檔案SHA256，未重跑匯入與驗收；data_period保留未知"],
-        ["契約讀取", "SIRD修讀情形contract仍有YAML語法問題；技術索引是有指紋保護的先前擷取快照"],
+        ["契約讀取", parsing_limit(parse_errors)],
         ["115及衍生表", "完整原工作項目另表保留，含沒有112至114來源的derived、support及DOMAIN_DECISION"],
         ["資料用途", "交付區只包含工作表與來源中繼資料，不包含Excel資料列內容"]])
     workbook.save(output / "report-migration-matrix.xlsx")

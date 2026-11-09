@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;

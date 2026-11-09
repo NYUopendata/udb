@@ -1,0 +1,14 @@
+version: 1
+scope: cooperative-current HEDB / HE-R06 / 原研23 / 業務研7
+authorization: 使用者指示處理研7，承接本批缺值補零方案
+numeric_conversion:
+  failed_money_parse: 回饋金額TryParse失敗補0並產生InvalidMoneyZeroed警告
+  count: 延用既有TryParse失敗0及InvalidCountZeroed警告
+  valid_negative: 原值保留並負值警告
+  precision: 仍須精確符合decimal(15,2)，不截斷、不捨入
+  identifiers: 年度及學校識別不放寬
+reference: current HEDB使用ACTIVE參照快照中唯一非舊制key；無候選或多key拒絕
+unchanged: 歷史profile、技專、研6、SQL交易與schema不變
+warnings: 來源列、欄位、原值及補0原因傳至JSON與outcome；後續失敗保留，兩次匯入互不污染
+source_provenance: CLI列號為normalized位置；最初原件完整列由批次工具回查並輸出
+architecture: 維持既有七階段，僅規則階段修改金額解析與參照候選選取

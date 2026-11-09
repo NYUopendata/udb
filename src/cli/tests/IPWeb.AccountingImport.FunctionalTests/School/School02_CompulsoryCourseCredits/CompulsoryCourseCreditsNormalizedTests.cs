@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;

@@ -1,7 +1,7 @@
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;
 

@@ -1,0 +1,38 @@
+using Dapper;
+
+namespace IPWeb.ReportImport.Cli.Queries;
+
+public sealed class DapperUniversityQueryService(IDbConnectionFactory connectionFactory) : IUniversityQueryService
+{
+    public const string SourceUniversityKeySql = """
+        SELECT DISTINCT u.UNIVERSITY_KEY,u.UNIVERSITY_NAME
+        FROM SYS_B_UNIVERSITY u
+        WHERE RIGHT('00'+CAST(u.UNIVERSITY_ID AS VARCHAR),4)=@UniversityId
+          AND u.ACTIVE='Y'
+          AND (u.IS_OLD IS NULL OR u.IS_OLD <> 'Y')
+        """;
+
+    public const string GetUniversityKeyByNormalizedIdSql = """
+        SELECT UNIVERSITY_KEY,UNIVERSITY_NAME
+        FROM SYS_B_UNIVERSITY
+        WHERE UNIVERSITY_ID = @UniversityId
+          AND ACTIVE = 'Y'
+          AND ISNULL(IS_OLD, 'N') <> 'Y'
+        """;
+
+    public UniversityKeyDto? GetUniversityKey(string universityId)
+    {
+        using var connection = connectionFactory.CreateConnection();
+        return connection.QuerySingleOrDefault<UniversityKeyDto>(
+            SourceUniversityKeySql,
+            new { UniversityId = universityId });
+    }
+
+    public UniversityKeyDto? GetUniversityKeyByNormalizedId(string universityId)
+    {
+        using var connection = connectionFactory.CreateConnection();
+        return connection.QuerySingleOrDefault<UniversityKeyDto>(
+            GetUniversityKeyByNormalizedIdSql,
+            new { UniversityId = universityId });
+    }
+}

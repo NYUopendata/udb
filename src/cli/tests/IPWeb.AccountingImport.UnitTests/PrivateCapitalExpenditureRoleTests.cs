@@ -1,5 +1,5 @@
 using System.Globalization;
-using IPWeb.AccountingImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.UnitTests;

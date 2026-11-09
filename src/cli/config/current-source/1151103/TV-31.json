@@ -1,0 +1,64 @@
+{
+  "schema": "ipweb.research.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "research-authorization-current",
+      "fileNamePattern": "^研究類\\.xlsx$",
+      "sheetName": "研3",
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "中華民國-專利公告數",
+          "中華民國-新品種數",
+          "美國專利公告數合計",
+          "其他國家-專利公告數",
+          "其他國家-新品種數",
+          "已授權-專利數",
+          "已授權-新品種數"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "中華民國有實體審查專利公告數",
+        "中華民國有實體審查新品種數",
+        "美國專利公告數",
+        "其他國家有實體審查專利公告數",
+        "其他國家有實體審查新品種數",
+        "已授權專利公告數",
+        "已授權新品種數"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "TV-31",
+        "reportName": "研3"
+      },
+      "target": {
+        "dataSource": "TVEDB"
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        null,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "missingColumns": [
+        {
+          "outputColumn": 4,
+          "reason": "來源未提供此欄；保留空白交由CLI依既有契約處理"
+        }
+      ]
+    }
+  ]
+}

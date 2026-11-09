@@ -1,0 +1,47 @@
+schema: ipweb.report-contract.v1
+report: 教8-1 專業輔導人員數
+command: teacher-professional-counselor import
+status: implemented
+definition:
+  first_public_year: 115
+  reference_date: 當學年度10月15日
+  history: 114學年度學特司提供資料可儲存，但不列入115起公開View
+  qualification: 全部為具臨床心理師、諮商心理師或社會工作師證書的專業輔導人員
+  full_time: 實際任職於輔導諮商等專責單位之專任人數
+  part_time: 以當學年度預估服務時數計算的整數折抵人數；來源已折抵，不再除以576
+  unavailable_checks: 來源未提供服務時數與應置人數，不驗證換算過程或三分之一上限
+source_boundary:
+  normalization: 沿用共用Python及config；選欄、順序、多列表頭及文字NULL轉空均由設定負責
+  cli: 僅接收五欄標準格式與原件追溯manifest
+  headers: [學年度, 學校代碼, 學校名稱, 專任人數, 兼任折抵人數]
+  sources: [HEDB, TVEDB]
+storage:
+  database: HEIP_114_PRODUCTION
+  table: SIRD_PROFESSIONAL_COUNSELOR
+  sequence: IP_114_PRODUCTION.dbo.SYS_SEQ / SEQ_RPT
+  grain: 每來源、每學年度、每校一筆
+  period: SYS_RPT_MST有效年度主檔，SEMESTER為0
+  natural_key: [DATA_SOURCE, RPT_MST_KEY, UNIVERSITY_KEY]
+  counters: [FULL_TIME_COUNT, PART_TIME_EQUIVALENT_COUNT]
+  references: 主檔主鍵含版本序號，沿用既有查詢解析邏輯並要求唯一；不對單獨KEY建立不合法的外鍵
+  flags: {HAVE_DATA: Y, ACTIVE: N}
+  legacy: 舊教8停止收集；保留SIRD_EMPLOYMENT_COUNSELOR歷史資料與舊匯入重跑入口
+validation:
+  missing_numeric: TryParse失敗依核定政策補0並保留原值及來源位置
+  invalid_numeric: 負數、小數、超出整數範圍略過整列，不截斷、不進位
+  missing_school: 略過整列並輸出錯誤資料
+  missing_period: 缺少唯一全年主檔則整批停止提交
+  duplicate_source_key: 略過整組重複資料並輸出錯誤列
+  existing_identical: 忽略，配號不增加
+  existing_different: 略過衝突列並輸出錯誤，保留既有資料
+  transaction: 有效列在單一交易內寫入，SQL失敗連同共享配號回滾
+outputs:
+  result: 逐列狀態、來源追溯、寫入/忽略/拒絕/未提交筆數
+  diagnostics: 預設收集並輸出JSON資料列；無診斷時不產生空檔；診斷亦保留於stdout
+  exit_codes: {success: 0, partial_rejection: 1, blocked_or_rollback: 2, usage: 64}
+acceptance:
+  - 共用Python雙來源映射及NULL清理，原列可追溯
+  - 負數略過而其他有效列提交
+  - 相同資料重跑不新增、不配號，異值衝突不覆寫
+  - SQL約束及跨資料庫配號回滾
+  - 獨立直接讀原始XLS/XLSX，比對逐校資料表與公開View，不只比總數

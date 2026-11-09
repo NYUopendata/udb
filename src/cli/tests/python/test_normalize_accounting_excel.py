@@ -480,10 +480,12 @@ class NormalizeAccountingExcelTests(unittest.TestCase):
         required = {
             "schema",
             "configId",
+            "configSha256",
             "generatedUtc",
             "sourcePath",
             "sourceSha256",
             "sourceSheet",
+            "outputSheet",
             "sourceHeaderRows",
             "sourceDataStartRow",
             "sourceDataEndRow",
@@ -498,17 +500,27 @@ class NormalizeAccountingExcelTests(unittest.TestCase):
             "expectedDataChecksum",
             "allowedDataRowTransforms",
             "appliedDataRowTransforms",
+            "sourceRowMapping",
+            "normalizationSuccess",
+            "inputContractStatus",
+            "inputContract",
+            "importReadiness",
         }
         self.assertEqual(required, set(manifest))
         self.assertEqual("ipweb.accounting.normalized-sheet.v2", manifest["schema"])
         self.assertRegex(manifest["sourceSha256"], r"^[a-f0-9]{64}$")
+        self.assertRegex(manifest["configSha256"], r"^[a-f0-9]{64}$")
         self.assertRegex(manifest["outputSha256"], r"^[a-f0-9]{64}$")
         self.assertRegex(manifest["dataChecksum"], r"^[a-f0-9]{64}$")
 
     def assert_report_contract(self, report):
-        self.assertEqual({"schema", "success", "checks", "manifestPath"}, set(report))
+        self.assertEqual({"schema", "success", "checks", "manifestPath", "normalizationSuccess",
+                          "inputContractStatus", "inputContract", "importReadiness"}, set(report))
         self.assertEqual("ipweb.accounting.normalization-validation.v1", report["schema"])
         self.assertIs(report["success"], True)
+        self.assertIs(report["normalizationSuccess"], True)
+        self.assertEqual("unchecked", report["inputContractStatus"])
+        self.assertEqual("requires_cli_validation", report["importReadiness"])
         for check in report["checks"]:
             self.assertEqual({"name", "passed", "expected", "actual"}, set(check))
 

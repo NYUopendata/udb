@@ -1,0 +1,67 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-professional-counselor-hedb",
+      "sheetName": "職3-1",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "專業輔導人員(具證照)數",
+          "專業輔導人員(具證照)數"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "專任",
+          "兼任服務時數(576小時)可折抵人數"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "專任人數",
+        "兼任折抵人數"
+      ],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fileNamePattern": "^115【校庫】教職類\\.xls$",
+      "stopBefore": [],
+      "target": {
+        "dataSource": "HEDB"
+      },
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼"
+        ]
+      },
+      "valueTransforms": [
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "文字NULL轉空；數值缺值補0由CLI處理，兼任欄已為576小時折抵人數"
+        }
+      ]
+    }
+  ]
+}

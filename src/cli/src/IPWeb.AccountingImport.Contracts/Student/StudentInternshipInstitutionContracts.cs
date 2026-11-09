@@ -9,7 +9,11 @@ public sealed record StudentInternshipInstitutionImportRequest(
     bool DryRun,
     string OutputFormat,
     StudentInternshipInstitutionPersistenceTarget Target = StudentInternshipInstitutionPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceProfile = null,
+    string? DataSource = null,
+    string? SourceManifestPath = null,
+    string? ConfigPath = null);
 
 [DataContract("student.student_internship_institution.persistence_target")]
 public enum StudentInternshipInstitutionPersistenceTarget
@@ -24,7 +28,14 @@ public sealed record StudentInternshipInstitutionSourceWorkbook(
     string SheetName,
     IReadOnlyList<string> Headers,
     IReadOnlyList<StudentInternshipInstitutionWorksheetRow> Rows,
-    string SourceShape);
+    string SourceShape,
+    string? SourceProfile = null,
+    string? DataSource = null)
+{
+    public IReadOnlyDictionary<int, StudentInternshipInstitutionOriginalRow> OriginalRows { get; init; } = new Dictionary<int, StudentInternshipInstitutionOriginalRow>();
+}
+
+public sealed record StudentInternshipInstitutionOriginalRow(string Path, string Sheet, int RowNumber, IReadOnlyList<string> Cells);
 
 [DataContract("student.student_internship_institution.worksheet_row")]
 public sealed record StudentInternshipInstitutionWorksheetRow(
@@ -176,7 +187,23 @@ public sealed record StudentInternshipInstitutionImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StudentInternshipInstitutionStageTrace> StageTraces,
     IReadOnlyList<StudentInternshipInstitutionValidationIssue> Issues,
-    StudentInternshipInstitutionPersistenceResult? Persistence);
+    StudentInternshipInstitutionPersistenceResult? Persistence)
+{
+    public int DiagnosticCount { get; init; }
+    public string? DiagnosticArtifactPath { get; init; }
+    public IReadOnlyList<StudentInternshipInstitutionSourceGroup> SourceGroups { get; init; } = [];
+}
+
+public sealed record StudentInternshipInstitutionSourceGroup(string ParentId, IReadOnlyList<int> SourceRows);
+public sealed record StudentInternshipInstitutionDiagnostic(
+    int SourceRowNumber, string? Field, string OriginalValue, int? ImportedValue,
+    string Reason, string Severity, IReadOnlyList<string> OriginalCells)
+{
+    public string? OriginalSourcePath { get; init; }
+    public string? OriginalSourceSheet { get; init; }
+    public int? OriginalSourceRowNumber { get; init; }
+    public IReadOnlyList<string>? OriginalSourceCells { get; init; }
+}
 
 public interface IStudentInternshipInstitutionPersistence
 {

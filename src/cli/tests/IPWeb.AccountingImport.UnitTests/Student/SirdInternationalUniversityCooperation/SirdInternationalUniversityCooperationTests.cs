@@ -1,7 +1,7 @@
 using System.Data;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.UnitTests;

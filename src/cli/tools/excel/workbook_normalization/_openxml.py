@@ -40,7 +40,7 @@ def read_workbook(path: Path) -> dict[str, SheetInfo]:
         return sheets
 
 
-def read_sheet_matrix(path: Path, sheet: SheetInfo) -> list[list[str]]:
+def read_sheet_matrix(path: Path, sheet: SheetInfo, *, materialize_merged: bool = True) -> list[list[str]]:
     with zipfile.ZipFile(path) as archive:
         shared_strings = read_shared_strings(archive)
         root = ET.fromstring(archive.read(sheet.path))
@@ -62,7 +62,8 @@ def read_sheet_matrix(path: Path, sheet: SheetInfo) -> list[list[str]]:
             cells = rows.get(row_number, {})
             matrix.append([cells.get(col, "") for col in range(max_col + 1)])
 
-        fill_merged_cells(root, matrix)
+        if materialize_merged:
+            fill_merged_cells(root, matrix)
         return trim_empty_tail_rows([trim_empty_tail(row) for row in matrix])
 
 

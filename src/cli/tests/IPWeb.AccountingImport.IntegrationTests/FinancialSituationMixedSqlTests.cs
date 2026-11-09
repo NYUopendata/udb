@@ -2,9 +2,9 @@ using System.Data;
 using System.Text.Json.Nodes;
 using Dapper;
 using Microsoft.Data.SqlClient;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.IntegrationTests;
@@ -85,7 +85,7 @@ public sealed class FinancialSituationMixedSqlTests
     {
         FinancialSituationWritePlanRow Row(string school,string result) => new(7,"temp",1,114,"ACCOUNTING",school,"113","NONE",null,3,result,"comment","Y","N","Robot",1);
         var plan=new FinancialSituationWritePlan(Main,false,"Legacy",[Row("NEW","insert"),Row("OLD","first"),Row("OLD","ignored")]);
-        return new SqlFinancialSituationPersistence(factory,new DapperSysSequenceService(),new SqlFinancialSituationQueryService(),()=>new DateTime(2026,1,2,12,34,56))
+        return new SqlFinancialSituationPersistence(factory,new DapperSysSequenceService(database: null),new SqlFinancialSituationQueryService(),()=>new DateTime(2026,1,2,12,34,56))
             .Commit(plan,new("input.xlsx","sheet",false,"json",null,ReportPersistenceTarget.Mssql));
     }
     private sealed class Factory(string cs,bool fail,bool logIdentity,int mainFirst=107,int logFirst=1001) : IAccountingDbContextFactory

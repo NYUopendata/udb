@@ -120,3 +120,11 @@ Rules 一筆 accepted source 對應一筆 typed ruled 資料，保留校碼／sc
 MSSQL 仍使用原同 transaction 的 SEQ_RPT 與 MAX RPT_SEQ offset；offset 加法 checked Int32，晚列超界必須在任何 Bulk 前失敗且 SEQ 回滾。JSON local indexes 與完整 write plan 值不變。Trace Rules output 與 Shape input 改為 accepted source 數，Shape output 是 expanded target 數。驗收含兩個當前 raw 來源逐欄／完整 ordered plan 前後、兩輪同 DB 全欄／keys／SEQ／實際 Bulk rollback，以及 canonical DDL／model／DataTable／actual schema。正式 reference NOT_RUN；既有驗收與歷史 source SHA 保留。
 
 明示 correctness change：既有 rounding 後金額必須不超9999999999，時數不超99999999.99；分別在Rules以AmountOutOfRange／HourOutOfRange標示原source row／field，禁止 JSON接受而SQL於Bulk才溢位。既有blank／NULL零值、非負政策及合法數值rounding保留。
+
+## Version 1.2.0：canonical long-format source profile
+
+學18另可接受明確選取的 canonical 長格式來源。原始表格為年度、學校代碼／名稱、助學金類別、助學方式、參與人數及每位學生月平均領取金額／服務時數；共用 normalization config 以明確 `mapping-id` 將八個來源欄投影到固定七欄，學校名稱保留在原件與 manifest 的來源追溯中。此 mapping 不依年份、來源檔名或 hash 指定部門；兩種 sheet 名均有獨立 mapping，來源格式不符時停止。
+
+CLI 必須明確提供 `--source-profile moe-long-v1`、`--data-source HEDB|TVEDB` 及 normalizer manifest。CLI 核對 manifest 的 target table、來源與輸出工作表、source/output path 與雜湊、canonical headers、輸入欄位完整性、資料列數及原始列號區間，再讀取 canonical workbook；即使 normalizer 已通過，CLI 仍會逐列查核學校代碼。不得從原始檔名或路徑推定來源單位，也不得直接讀取八欄原始格式。既有寬格式 flat/header-block 輸入保留原入口。
+
+每筆長格式來源列只產生一筆 detail row；助學金類別與助學方式原值對應 `CATEGORY` / `TYPE`，參與人數對應 `COUNT`，月平均領取金額與服務時數原值分別進入 `NT` / `HOUR`，沿用既有非負數值解析及 target 精度處理，不乘參與人數、不加總或重算平均。僅接受契約列出的五種類別／方式組合；來源沒有的類別不補零列。`DataSource` 由明示參數取得，原始來源列號沿 pipeline 保留至 target row provenance。

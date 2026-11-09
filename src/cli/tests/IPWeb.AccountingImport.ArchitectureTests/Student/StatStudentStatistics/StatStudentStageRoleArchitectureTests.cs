@@ -1,6 +1,6 @@
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.ArchitectureTests;
@@ -12,7 +12,7 @@ public sealed class StatStudentStageRoleArchitectureTests
     [Fact]
     public void Report_only_value_parser_has_no_public_entry()
         => Assert.Null(typeof(StatStudentStatisticsImporter).Assembly.GetType(
-            "IPWeb.AccountingImport.Cli.Student.StatStudentStatisticsValueParser"));
+            "IPWeb.ReportImport.Cli.Student.StatStudentStatisticsValueParser"));
 
     /// <summary>技術 guard：resolver只接收已materialize DTO的查詢介面。</summary>
     [Fact]

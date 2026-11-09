@@ -3,8 +3,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.CommandLine;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.FunctionalTests;

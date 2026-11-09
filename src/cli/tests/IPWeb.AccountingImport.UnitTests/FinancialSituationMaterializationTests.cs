@@ -1,8 +1,8 @@
 using System.Data;
 using System.Reflection;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.UnitTests;

@@ -1,0 +1,56 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-fees-charges-standards-tvedb",
+      "fileNamePattern": "^校務類\\(剔30\\+\\)\\.xlsx$",
+      "sheetName": "校1-1",
+      "target": {
+        "titleZh": "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計",
+        "legacyForm": "FrmSirdSchoolFeesChargesStandards.cs",
+        "table": "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校1-1-學雜費收費基準-TVEDB"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "單位代碼(統計處)",
+          "單位名稱",
+          "學制班別",
+          "學費收費基準",
+          "雜費收費基準",
+          "備註"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "學費收費基準",
+        "雜費收費基準",
+        "備註"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

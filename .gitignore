@@ -281,10 +281,10 @@ venv/
 *.lscache
 .claude/settings.local.json
 .claude/commands/
-src/cli/src/IPWeb.AccountingImport.Cli/appsettings.local.json
-src/cli/src/IPWeb.AccountingImport.Cli/appsettings.debug.local.json
-src/cli/src/IPWeb.AccountingImport.Cli/appsettings.test.local.json
-src/cli/src/IPWeb.AccountingImport.Cli/appsettings.production.local.json
+src/cli/src/IPWeb.ReportImport.Cli/appsettings.local.json
+src/cli/src/IPWeb.ReportImport.Cli/appsettings.debug.local.json
+src/cli/src/IPWeb.ReportImport.Cli/appsettings.test.local.json
+src/cli/src/IPWeb.ReportImport.Cli/appsettings.production.local.json
 src/cli/.local/
 /.local/research-1-acceptance/
 

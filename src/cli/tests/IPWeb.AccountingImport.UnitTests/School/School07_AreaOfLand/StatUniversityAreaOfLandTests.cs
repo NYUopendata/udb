@@ -3,11 +3,11 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;
@@ -340,7 +340,7 @@ public sealed class StatUniversityAreaOfLandTests : IDisposable
     }
 
     [Fact]
-    public void Command_unknown_rejects() => Assert.Equal(64, IPWeb.AccountingImport.Cli.CommandLine.StatUniversityAreaOfLandCommand.Run(["stat-university-area-of-land", "import", "--bad"], new StringWriter(), new StringWriter()));
+    public void Command_unknown_rejects() => Assert.Equal(64, IPWeb.ReportImport.Cli.CommandLine.StatUniversityAreaOfLandCommand.Run(["stat-university-area-of-land", "import", "--bad"], new StringWriter(), new StringWriter()));
     private static (IAccountingDbContextFactory Factory, IAccountingDbContext Context, ISysSequenceService Sequence) SqlFixture(string mismatch = "")
     {
         var metadata = new DataTable();

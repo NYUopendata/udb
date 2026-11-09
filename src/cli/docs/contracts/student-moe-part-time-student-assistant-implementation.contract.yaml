@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_moe_part_time_student_assistant_implementation_import
 metadata:
   created_date: "2026-05-27"
-  version: "1.1.0"
+  version: "1.2.0"
   status: implemented
   reviewers:
     - rubber-duck/student18-duck
@@ -15,6 +15,11 @@ metadata:
       category: initial
       change_set: initial_student_moe_part_time_student_assistant_implementation_import_contract
       binding_ref: narratives/student-moe-part-time-student-assistant-implementation.md#version-100
+    - version: "1.2.0"
+      date: "2026-11-03"
+      category: approved_source_shape_extension
+      change_set: add_explicit_long_format_assistant_source_profile
+      binding_ref: narratives/student-moe-part-time-student-assistant-implementation.md#version-120
 bindings:
   narrative_ref: narratives/student-moe-part-time-student-assistant-implementation.md
   sections:
@@ -118,6 +123,40 @@ source:
       title_row: 1
       grouped_header_rows: [2, 3, 4]
       data_start_row: 5
+    - shape: assistant_implementation_long_v1
+      workflow_role: explicit_normalized_profile_input
+      selection:
+        cli_source_profile: moe-long-v1
+        cli_data_source: required_explicit_HEDB_or_TVEDB
+        normalization_config: src/cli/config/moe-part-time-student-assistant-implementation-long.headers.json
+        mapping_id_required: true
+        manifest_required: true
+      canonical_headers:
+        - 學年度
+        - 學校代碼
+        - 助學金類別
+        - 助學方式
+        - 參與人數
+        - 領取金額
+        - 服務(工作)時數
+      source_rows_to_target_rows: one_to_one
+      category_type_values:
+        - [工讀助學金, 純助學型]
+        - [工讀助學金, 勞僱型]
+        - [工讀助學金, 附服務負擔型]
+        - [生活助學金, 純助學型]
+        - [生活助學金, 附服務負擔型]
+      value_mapping:
+        學年度: YEAR
+        學校代碼: university_key_lookup_input
+        助學金類別: CATEGORY_direct
+        助學方式: TYPE_direct
+        參與人數: COUNT
+        領取金額: NT_direct_then_existing_precision_policy
+        服務(工作)時數: HOUR_direct_then_existing_precision_policy
+      aggregation: none
+      absent_category_rows: no_synthetic_target_rows
+      monthly_values: preserve_source_values_without_multiplying_by_count
 normalization:
   policy: python_preprocessor_grouped_header_flattening_then_cli_row_guarding
   preprocessor:
@@ -196,9 +235,17 @@ rules:
     production_database: HEIP_114_PRODUCTION
     not_found: validation_failure
   data_source:
-    resolver: full_file_path_text_or_normalized_artifact_prefix
+    resolver: explicit_cli_data_source_for_long_profile_or_full_file_path_for_existing_profiles
     allowed_values: [HEDB, TVEDB]
     fallback: validation_failure
+  long_profile:
+    id: moe-long-v1
+    manifest: required_integrity_and_source_row_provenance
+    source_selection: explicit_profile_and_normalizer_mapping_id
+    category_and_type: exact_values_from_five_declared_pairs
+    value_behavior: preserve_source_measure_without_average_recalculation_or_count_multiplication
+    details_per_source_row: one
+    missing_source_category: do_not_materialize_as_zero_row
   row_expansion:
     rows_per_source_row: 5
     order:

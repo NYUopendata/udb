@@ -4,9 +4,9 @@ using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;

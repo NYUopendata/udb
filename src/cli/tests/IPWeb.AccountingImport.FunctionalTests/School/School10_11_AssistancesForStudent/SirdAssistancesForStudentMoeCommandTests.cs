@@ -1,5 +1,5 @@
 using System.Text.Json;
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.CommandLine;
 namespace IPWeb.AccountingImport.FunctionalTests;
 
 public sealed class SirdAssistancesForStudentMoeCommandTests

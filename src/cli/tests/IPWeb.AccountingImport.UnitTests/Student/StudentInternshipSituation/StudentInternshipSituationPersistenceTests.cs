@@ -3,9 +3,9 @@ using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.UnitTests;
@@ -553,6 +553,6 @@ public sealed class StudentInternshipSituationPersistenceTests
         var source=new StudentInternshipSituationValidatedSourceWorkbook(new(path,"sheet",fields.Select(f=>f.ToString()).ToArray(),[new(4,cells)],"flat"),fields.Select((f,i)=>(f,i)).ToDictionary(x=>x.f,x=>x.i));
         return new StudentInternshipSituationShapeTargetStage().Execute(new StudentInternshipSituationApplyBusinessRulesStage(new IdentitySchools(),new IdentitySystems()).Execute(source)).Rows[0];
     }
-    private sealed class IdentitySchools:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver {public string Mode=>"Dapper";public string Resolve(string id,int row)=>"UNI-"+id;}
+    private sealed class IdentitySchools:IPWeb.ReportImport.Cli.Accounting.IUniversityKeyResolver {public string Mode=>"Dapper";public string Resolve(string id,int row)=>"UNI-"+id;}
     private sealed class IdentitySystems:IEduSystemResolver {public ResolvedEduSystem Resolve(string name,int row)=>new("KEY","ID",name);}
 }

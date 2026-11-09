@@ -1,11 +1,124 @@
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
+using System.Security.Cryptography;
+using System.Text.Json;
 
 namespace IPWeb.AccountingImport.FunctionalTests;
 
 public sealed class MoePartTimeStudentAssistantImplementationImporterFunctionalTests
 {
+    [Fact]
+    public void Import_manifest_backed_long_profile_keeps_one_detail_per_source_row_and_requires_lookup()
+    {
+        var sheet = "Arbitrary normalized sheet";
+        var sourcePath = TestWorkbookFactory.CreateWorkbook("source.xlsx", sheet, [["source"]]);
+        var outputPath = TestWorkbookFactory.CreateWorkbook(
+            "canonical.xlsx",
+            sheet,
+            [
+                LongHeaders,
+                ["114", "0001", "工讀助學金", "勞僱型", "4", "5000", "8.50"],
+                ["114", "0002", "生活助學金", "純助學型", "2", "0", "0"],
+            ]);
+        var manifestPath = WriteLongManifest(sourcePath, outputPath, sheet, 2);
+        var persistence = new RecordingMoePartTimeStudentAssistantImplementationPersistence();
+        var resolver = new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+        {
+            ["0001"] = "UNI-0001",
+            ["0002"] = "UNI-0002",
+        });
+
+        var outcome = MoePartTimeStudentAssistantImplementationImporter.CreateDefault(persistence, resolver)
+            .Import(new MoePartTimeStudentAssistantImplementationImportRequest(
+                outputPath, sheet, true, "json", SourceProfile: "moe-long-v1", DataSource: "TVEDB", SourceManifestPath: manifestPath));
+
+        Assert.True(outcome.Success);
+        Assert.Equal(2, outcome.SourceRowCount);
+        Assert.Equal(2, outcome.PreparedRowCount);
+        Assert.Equal(
+            [("工讀助學金", "勞僱型", 4, 5000m, 8.5m, "TVEDB", "UNI-0001"),
+             ("生活助學金", "純助學型", 2, 0m, 0m, "TVEDB", "UNI-0002")],
+            persistence.LastWritePlan!.Rows.Select(static row => (row.Category, row.Type, row.Count, row.NT, row.Hour, row.DataSource, row.UniversityKey)).ToArray());
+
+        var unresolved = MoePartTimeStudentAssistantImplementationImporter.CreateDefault(
+                new RecordingMoePartTimeStudentAssistantImplementationPersistence(),
+                new ResolvedUniversityKeyResolver(new Dictionary<string, string>()))
+            .Import(new MoePartTimeStudentAssistantImplementationImportRequest(
+                outputPath, sheet, true, "json", SourceProfile: "moe-long-v1", DataSource: "TVEDB", SourceManifestPath: manifestPath));
+        Assert.False(unresolved.Success);
+        Assert.Contains(unresolved.Issues, issue => issue.Code == "UniversityLookupNotFound");
+
+        var missingSource = MoePartTimeStudentAssistantImplementationImporter.CreateDefault(
+                new RecordingMoePartTimeStudentAssistantImplementationPersistence(),
+                resolver)
+            .Import(new MoePartTimeStudentAssistantImplementationImportRequest(
+                outputPath, sheet, true, "json", SourceProfile: "moe-long-v1", SourceManifestPath: manifestPath));
+        Assert.False(missingSource.Success);
+        Assert.Contains(missingSource.Issues, issue => issue.Code == "DataSourceRequired");
+    }
+
+    [Fact]
+    public void Import_manifest_backed_long_profile_rejects_blank_measure_even_if_manifest_claims_passed()
+    {
+        var sheet = "Another arbitrary sheet";
+        var sourcePath = TestWorkbookFactory.CreateWorkbook("source.xlsx", sheet, [["source"]]);
+        var outputPath = TestWorkbookFactory.CreateWorkbook(
+            "canonical.xlsx",
+            sheet,
+            [
+                LongHeaders,
+                ["114", "0001", "工讀助學金", "勞僱型", "4", "", "8.50"],
+            ]);
+        var manifestPath = WriteLongManifest(sourcePath, outputPath, sheet, 1);
+        var persistence = new RecordingMoePartTimeStudentAssistantImplementationPersistence();
+
+        var outcome = MoePartTimeStudentAssistantImplementationImporter.CreateDefault(
+                persistence,
+                new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["0001"] = "UNI-0001" }))
+            .Import(new MoePartTimeStudentAssistantImplementationImportRequest(
+                outputPath, sheet, true, "json", SourceProfile: "moe-long-v1", DataSource: "HEDB", SourceManifestPath: manifestPath));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, issue => issue.Field == "Amount" && issue.Code is ("MissingCellValue" or "InvalidAmount"));
+        Assert.Null(persistence.LastWritePlan);
+    }
+
+    private static string WriteLongManifest(string sourcePath, string outputPath, string sheet, int rowCount)
+    {
+        var headers = LongHeaders;
+        var sourceRowStart = 2;
+        var payload = new
+        {
+            schema = "ipweb.student.normalized-sheet.v1",
+            configId = "an-explicit-normalizer-mapping",
+            sourcePath,
+            sourceSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(sourcePath))).ToLowerInvariant(),
+            sourceSheet = sheet,
+            outputSheet = sheet,
+            sourceDataStartRow = sourceRowStart,
+            sourceDataEndRow = sourceRowStart + rowCount - 1,
+            dataRowCount = rowCount,
+            outputPath,
+            outputSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(outputPath))).ToLowerInvariant(),
+            headers,
+            targetTable = "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION",
+            normalizationSuccess = true,
+            inputContractStatus = "passed",
+            inputContract = new { requiredNonEmptyFields = headers },
+            sourceRowMapping = new { kind = "contiguous", outputStartRow = 2, sourceStartRow = sourceRowStart, count = rowCount },
+            appliedDataRowTransforms = Array.Empty<string>(),
+        };
+        var path = Path.Combine(Path.GetDirectoryName(outputPath)!, "manifest.json");
+        File.WriteAllText(path, JsonSerializer.Serialize(payload));
+        return path;
+    }
+
+    private static string[] LongHeaders =>
+    [
+        "學年度", "學校代碼", "助學金類別", "助學方式", "參與人數", "領取金額", "服務(工作)時數",
+    ];
+
     [Fact]
     public void Import_flat_headers_fills_forward_year_and_skips_total_row()
     {

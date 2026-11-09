@@ -9,7 +9,8 @@ public sealed record StatDropOutStudentStatisticsImportRequest(
     bool DryRun,
     string OutputFormat,
     StatDropOutStudentStatisticsPersistenceTarget Target = StatDropOutStudentStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string DataSource = "STAT");
 
 [DataContract("student.stat_drop_out_student_statistics.persistence_target")]
 public enum StatDropOutStudentStatisticsPersistenceTarget
@@ -44,8 +45,8 @@ public sealed record StatDropOutStudentStatisticsRawRow(
     string UniversityId,
     string DepartmentId,
     string DepartmentName,
-    string Dns,
-    string Level,
+    string? Dns,
+    string? Level,
     string? Class,
     string Gender,
     string StudentTotal,
@@ -63,7 +64,8 @@ public sealed record StatDropOutStudentStatisticsRawRow(
     string OrderedConduct,
     string OrderedOverdue,
     string OrderedResumed,
-    string OrderedOther);
+    string OrderedOther,
+    string? EducationSystemName = null);
 
 [DataContract("student.stat_drop_out_student_statistics.ruled_row")]
 public sealed record StatDropOutStudentStatisticsRuledRow(
@@ -256,4 +258,5 @@ public enum StatDropOutStudentStatisticsField
     OrderedOverdue,
     OrderedResumed,
     OrderedOther,
+    EducationSystemName,
 }

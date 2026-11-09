@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Diagnostics;
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.CommandLine;
 
 namespace IPWeb.AccountingImport.FunctionalTests;
 

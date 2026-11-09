@@ -1,8 +1,8 @@
 using System.Data;
 using System.Text.Json;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;
@@ -83,15 +83,22 @@ public sealed class SirdDirectorAndSupervisorListPersistenceTests
     [Fact] public void Persisted_RPT_SEQ_must_match_decoded_key_minus_one() { var f = new Fixture(rpt: 999); var ex = Assert.Throws<AccountingImportException>(() => f.Commit()); Assert.Contains(ex.Issues, i => i.Code == "ExistingReportSequenceMismatch"); Assert.Empty(f.Sequence.ReceivedCalls()); Assert.Empty(f.Tables); }
     [Fact] public void Empty_plan_allocates_zero_and_never_creates_fake_row() { var f = new Fixture(); var result = f.Commit(0); Assert.Equal("mssql", result.Provider); Assert.Equal(0, result.PreparedRowCount); Assert.Equal(0, result.CommittedRowCount); f.Sequence.Received(1).GetsysKey(f.Context, "SEQ_RPT", 0); Assert.Empty(Assert.Single(f.Tables).Rows); f.Context.Received(1).Commit(); }
     [Fact] public void Unicode_name_and_corporate_and_nullable_Name_survive_DataTable() { var f = new Fixture(); var plan = Plan(2); plan = plan with { Rows = [plan.Rows[0] with { Name = "𠀀董事", CorporateName = "學校法人" }, plan.Rows[1] with { Name = null }] }; new SqlSirdDirectorAndSupervisorListPersistence(f.Factory, f.Sequence).Commit(plan, Request()); var t = Assert.Single(f.Tables); Assert.Equal("𠀀董事", t.Rows[0]["NAME"]); Assert.Equal("學校法人", t.Rows[0]["CORPORATE_NAME"]); Assert.Equal(DBNull.Value, t.Rows[1]["NAME"]); }
+    [Fact]
+    public void Production_identity_is_not_written_or_compared_to_business_sequence()
+    { var f = new Fixture(productionIdentity: true, rpt: 999); f.Commit(); Assert.False(Assert.Single(f.Tables).Columns.Contains("RPT_SEQ")); f.Context.Received(1).Commit(); }
+    [Fact]
+    public void Production_identity_still_rejects_sequence_behind_existing_business_key()
+    { var f = new Fixture(productionIdentity: true, now: 4, keys: ["000000000005"], rpt: 999); var ex = Assert.Throws<AccountingImportException>(() => f.Commit()); Assert.Contains(ex.Issues, i => i.Code == "SequenceNotReady"); Assert.Empty(f.Sequence.ReceivedCalls()); }
     internal sealed class Fixture
     {
         public IAccountingDbContextFactory Factory { get; } = Substitute.For<IAccountingDbContextFactory>(); public IAccountingDbContext Context { get; } = Substitute.For<IAccountingDbContext>(); public ISysSequenceService Sequence { get; } = Substitute.For<ISysSequenceService>(); public List<string> Commands { get; } = []; public List<DataTable> Tables { get; } = [];
-        public Fixture(string mismatch = "", long? now = 1, string[]? keys = null, int rpt = 0)
+        public Fixture(string mismatch = "", long? now = 1, string[]? keys = null, int rpt = 0, bool productionIdentity = false)
         {
             var metadata = new DataTable(); foreach (var p in new[] { ("Name", typeof(string)), ("Type", typeof(string)), ("Length", typeof(short)), ("Precision", typeof(byte)), ("Scale", typeof(byte)), ("Nullable", typeof(bool)), ("Identity", typeof(bool)), ("PrimaryKeyOrdinal", typeof(int)) }) metadata.Columns.Add(p.Item1, p.Item2);
             string[] names = ["RPT_SEQ", "DIRECTOR_AND_SUPERVISOR_KEY", "DIRECTOR_AND_SUPERVISOR_SERIAL_KEY", "YEAR", "DATA_SOURCE", "UNIVERSITY_KEY", "CORPORATE_NAME", "STATUS", "GENDER", "NAME", "PERIOD", "BEGIN_DATE", "END_DATE", "HAVE_DATA", "ACTIVE", "TRX_DATE", "TRX_USER_KEY", "TRX_USER_SERIAL_KEY"]; int[] lengths = [4, 24, 4, 24, 24, 24, 200, 60, 24, 200, 6, 200, 200, 2, 2, 38, 24, 4];
             for (var i = 0; i < names.Length; i++) { var integer = i is 0 or 2 or 17; metadata.Rows.Add(names[i], integer ? "int" : "nvarchar", (short)lengths[i], (byte)(integer ? 10 : 0), (byte)0, i == 9, false, i == 0 ? 1 : 0); }
-            if (mismatch == "columns") metadata.Rows.RemoveAt(17); if (mismatch == "name") metadata.Rows[7]["Name"] = "WRONG"; if (mismatch == "type") metadata.Rows[7]["Type"] = "varchar"; if (mismatch == "length") metadata.Rows[7]["Length"] = (short)30; if (mismatch == "nullable") metadata.Rows[9]["Nullable"] = false; if (mismatch == "precision") metadata.Rows[0]["Precision"] = (byte)18; if (mismatch == "scale") metadata.Rows[0]["Scale"] = (byte)2; if (mismatch == "identity") metadata.Rows[0]["Identity"] = true; if (mismatch == "pk2") metadata.Rows[1]["PrimaryKeyOrdinal"] = 2; if (mismatch == "pkfirst") metadata.Rows[0]["PrimaryKeyOrdinal"] = 0;
+            if (mismatch == "columns") metadata.Rows.RemoveAt(17); if (mismatch == "name") metadata.Rows[7]["Name"] = "WRONG"; if (mismatch == "type") metadata.Rows[7]["Type"] = "varchar"; if (mismatch == "length") metadata.Rows[7]["Length"] = (short)30; if (mismatch == "nullable") metadata.Rows[9]["Nullable"] = false; if (mismatch == "precision") metadata.Rows[0]["Precision"] = (byte)18; if (mismatch == "scale") metadata.Rows[0]["Scale"] = (byte)2; if (mismatch == "identity") metadata.Rows[2]["Identity"] = true; if (mismatch == "pk2") metadata.Rows[1]["PrimaryKeyOrdinal"] = 2; if (mismatch == "pkfirst") metadata.Rows[0]["PrimaryKeyOrdinal"] = 0;
+            if (productionIdentity) metadata.Rows[0]["Identity"] = true;
             var persisted = new DataTable(); persisted.Columns.Add("RPT_SEQ", typeof(int)); persisted.Columns.Add("DIRECTOR_AND_SUPERVISOR_KEY", typeof(string)); foreach (var key in keys ?? ["000000000001"]) persisted.Rows.Add(rpt, key);
             var connection = Substitute.For<IDbConnection>(); connection.State.Returns(ConnectionState.Open); Context.Connection.Returns(connection); Factory.Create().Returns(Context);
             connection.CreateCommand().Returns(_ => { var cmd = Substitute.For<IDbCommand>(); cmd.CreateParameter().Returns(_ => new Microsoft.Data.SqlClient.SqlParameter()); cmd.Parameters.Returns(Substitute.For<IDataParameterCollection>()); cmd.ExecuteReader(Arg.Any<CommandBehavior>()).Returns(_ => { Commands.Add(cmd.CommandText); return (cmd.CommandText.Contains("sys.columns") ? metadata : persisted).CreateDataReader(); }); cmd.ExecuteScalar().Returns(_ => { Commands.Add(cmd.CommandText); return now is null ? null : now.Value; }); return cmd; });

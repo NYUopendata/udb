@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 namespace IPWeb.AccountingImport.IntegrationTests;
 public sealed class StatAccommodationStatusImporterTests

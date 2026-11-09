@@ -1,6 +1,8 @@
 # 研1 各類計畫經費匯入
 
-版本1.3.0；研1已完成最新來源正式快照隔離驗收，本次 review 修正通過測試，文件修訂待 PR 審核。完整設計與QA：[review packet](../../research/report-migration/research-1-design-review.md)。機器定義：[contract](../research-industry-cooperative-research-project.contract.yaml)。[本次查證與驗證紀錄](../../research/report-migration/formal-replay/2026-10-06-industry-review-fixes.md)。
+版本1.4.0；研1已完成最新來源正式快照隔離驗收，本次 review 修正通過測試，文件修訂待 PR 審核。完整設計與QA：[review packet](../../research/report-migration/research-1-design-review.md)。機器定義：[contract](../research-industry-cooperative-research-project.contract.yaml)。[本次查證與驗證紀錄](../../research/report-migration/formal-replay/2026-10-06-industry-review-fixes.md)。
+
+1.4修訂（2026-11-03）：補齊 Legacy 負值診斷等價性。依既有四捨五入後金額判斷，每個負值桶各輸出一筆 `NegativeAmount`，保留原值並繼續匯入；負值不是拒收條件。診斷包含manifest綁定來源路徑、宣告的工作表／來源列、實際normalized路徑／工作表／列號、校碼校名、年度、欄位、解析前值、四捨五入後金額、fund/project，以及完整normalized標頭與資料列。來源列映射僅標為manifest-declared，不冒充已獨立比對原始儲存格；若來源先經格式轉接，此處指轉接檔，不能冒稱最初原件；沒有映射時明示unavailable，不推造原始列號。診斷同時保留於CLI outcome與JSON write plan，供錯誤資料列匯出；後續Shape／Prepare／Commit失敗仍應輸出已檢出的負值紀錄，各次匯入狀態互相隔離。此修復不變更12桶值、SQL schema、配號、交易或負值入庫政策。測試與限制見 [負值診斷修正驗收](../../research/report-migration/2026-11-03-industry-negative-diagnostics.md)。
 
 1.3修訂（2026-10-06）：正式環境唯讀確認15欄、RPT_SEQ IDENTITY(1,1)、NT decimal(12,0)與varchar CP950；查證不執行匯入或配號。SQL adapter 必須在 SEQ_RPT 配號前驗證15欄順序、名稱、型別、長度、precision／scale、nullable、identity、computed及文字codepage，不符以TargetSchemaMismatch拒絕，配號與bulk皆不可發生。PrepareWrite所有列的RPT_SEQ固定0，真實identity只由DB產生。JSON結果的PreparedRowCount保留列數、CommittedRowCount固定0、HasDatabaseSideEffects=false。舊版離線假設與歷史驗收紀錄不回寫。
 

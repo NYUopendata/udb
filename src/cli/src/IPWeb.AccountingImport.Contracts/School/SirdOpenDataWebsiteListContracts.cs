@@ -18,7 +18,7 @@ public sealed record SirdOpenDataWebsiteListCommitResult(SirdOpenDataWebsiteList
 public sealed record SirdOpenDataWebsiteListOutcome(bool Success, int SourceRowCount, int PreparedRowCount, IReadOnlyList<ValidationIssue> Issues, IReadOnlyList<StageTrace> StageTraces, SirdOpenDataWebsiteListPersistenceResult? Persistence, IReadOnlyList<SirdOpenDataWebsiteListDiagnostic> Diagnostics, SirdOpenDataWebsiteListReportResult? Report = null);
 public interface ISirdOpenDataWebsiteListPersistence { SirdOpenDataWebsiteListPersistenceResult Commit(SirdOpenDataWebsiteListWritePlan plan, ImportRequest request); }
 
-public sealed record SirdOpenDataWebsiteListReportOptions(string? ReportOutput = null, bool SkipUrlChecks = false, int TimeoutMilliseconds = 3000, int MaxConcurrency = 10);
+public sealed record SirdOpenDataWebsiteListReportOptions(string? ReportOutput = null, bool SkipUrlChecks = false, int TimeoutMilliseconds = 15000, int MaxConcurrency = 10, int RetryCount = 1);
 public sealed record SirdOpenDataWebsiteListUrlRequest(int SourceRowNumber, string Year, string SchoolId, string SchoolName, string Field, string Category, string RawUrl);
 public sealed record SirdOpenDataWebsiteListUrlCheck(SirdOpenDataWebsiteListUrlRequest Request, string RequestUrl, string Result, int? HttpStatus, string Reason, string? FinalUrl, DateTimeOffset CheckedAtUtc, long DurationMilliseconds, bool IsProblem);
 public sealed record SirdOpenDataWebsiteListReportContext(SirdOpenDataWebsiteListSource Source, IReadOnlyList<SirdOpenDataWebsiteListUrlCheck> Checks);

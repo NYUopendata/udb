@@ -30,7 +30,20 @@ public sealed record SourceWorkbook(
 [DataContract("accounting.cash_flows.worksheet_row")]
 public sealed record WorksheetRow(
     int RowNumber,
-    IReadOnlyList<string> Cells);
+    IReadOnlyList<string> Cells)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalSourcePath { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalSourceSheet { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalSourceSha256 { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? OriginalSourceRowNumber { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<string>? OriginalSourceCells { get; init; }
+}
+
 
 [DataContract("accounting.cash_flows.validated_source")]
 public sealed record ValidatedSourceWorkbook(

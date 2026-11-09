@@ -2,10 +2,10 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;
@@ -332,7 +332,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     [Fact]
     public void Sql_preview_rejected_before_context()
     {
-        var factory = Substitute.For<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>();
+        var factory = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>();
         var seq = Substitute.For<ISysSequenceService>();
         Assert.Throws<AccountingImportException>(() => new SqlMoeTuitionFeeStandardPersistence(factory, seq).Commit(new(true, "source", []), Context().Request));
         factory.DidNotReceive().Create();
@@ -341,7 +341,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     [Fact]
     public void Command_unknown_option_is_error()
     {
-        Assert.Equal(64, IPWeb.AccountingImport.Cli.CommandLine.MoeTuitionFeeStandardCommand.Run(["moe-tuition-fee-standard", "import", "--bogus"], new StringWriter(), new StringWriter()));
+        Assert.Equal(64, IPWeb.ReportImport.Cli.CommandLine.MoeTuitionFeeStandardCommand.Run(["moe-tuition-fee-standard", "import", "--bogus"], new StringWriter(), new StringWriter()));
     }
 
     [Theory]
@@ -403,14 +403,14 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
         command.CreateParameter().Returns(_ => new Microsoft.Data.SqlClient.SqlParameter());
         command.Parameters.Returns(Substitute.For<System.Data.IDataParameterCollection>());
         command.ExecuteReader(Arg.Any<System.Data.CommandBehavior>()).Returns(_ => actual.CreateDataReader());
-        var context = Substitute.For<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContext>();
+        var context = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContext>();
         context.Connection.Returns(connection);
-        var factory = Substitute.For<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>();
+        var factory = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>();
         factory.Create().Returns(context);
         var sequence = Substitute.For<ISysSequenceService>();
         var error = Assert.Throws<AccountingImportException>(() => new SqlMoeTuitionFeeStandardPersistence(factory, sequence).Commit(new(false, "source", []), Context().Request with { Target = ReportPersistenceTarget.Mssql, DryRun = false }));
         Assert.Contains(error.Issues, i => i.Code == "TargetSchemaMismatch");
-        sequence.DidNotReceive().GetsysKey(Arg.Any<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContext>(), Arg.Any<string>(), Arg.Any<int>());
+        sequence.DidNotReceive().GetsysKey(Arg.Any<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContext>(), Arg.Any<string>(), Arg.Any<int>());
         context.DidNotReceive().BulkInsert(Arg.Any<System.Data.DataTable>());
     }
 

@@ -2,8 +2,8 @@ using System.Data;
 using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.Data.SqlClient;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 namespace IPWeb.AccountingImport.UnitTests;
 public sealed class StatUniversityRegistrationRateStatisticsPeriodQueryTests

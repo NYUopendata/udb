@@ -9,7 +9,11 @@ public sealed record StudentInternshipSituationImportRequest(
     bool DryRun,
     string OutputFormat,
     StudentInternshipSituationPersistenceTarget Target = StudentInternshipSituationPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceProfile = null,
+    string? SourceManifestPath = null,
+    string? ConfigPath = null,
+    string? DataSource = null);
 
 [DataContract("student.student_internship_situation.persistence_target")]
 public enum StudentInternshipSituationPersistenceTarget
@@ -24,7 +28,16 @@ public sealed record StudentInternshipSituationSourceWorkbook(
     string SheetName,
     IReadOnlyList<string> Headers,
     IReadOnlyList<StudentInternshipSituationWorksheetRow> Rows,
-    string SourceShape);
+    string SourceShape)
+{
+    public IReadOnlyDictionary<int, StudentInternshipSituationOriginalRow> OriginalRows { get; init; } = new Dictionary<int, StudentInternshipSituationOriginalRow>();
+}
+
+public sealed record StudentInternshipSituationOriginalRow(string Path, string Sheet, int RowNumber, IReadOnlyList<string> Cells);
+public sealed record StudentInternshipSituationSourceGroup(string Id, IReadOnlyList<int> SourceRows);
+public sealed record StudentInternshipSituationDiagnostic(int SourceRowNumber, string? Field, string Reason,
+    IReadOnlyList<string> OriginalCells, string? OriginalSourcePath, string? OriginalSourceSheet,
+    int? OriginalSourceRowNumber, IReadOnlyList<string>? OriginalSourceCells);
 
 [DataContract("student.student_internship_situation.worksheet_row")]
 public sealed record StudentInternshipSituationWorksheetRow(
@@ -203,7 +216,12 @@ public sealed record StudentInternshipSituationImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StudentInternshipSituationStageTrace> StageTraces,
     IReadOnlyList<StudentInternshipSituationValidationIssue> Issues,
-    StudentInternshipSituationPersistenceResult? Persistence);
+    StudentInternshipSituationPersistenceResult? Persistence)
+{
+    public int DiagnosticCount { get; init; }
+    public string? DiagnosticArtifactPath { get; init; }
+    public IReadOnlyList<StudentInternshipSituationSourceGroup> SourceGroups { get; init; } = [];
+}
 
 public interface IStudentInternshipSituationPersistence
 {

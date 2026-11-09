@@ -1,5 +1,5 @@
 using System.Data;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Queries;
 using NSubstitute;
 namespace IPWeb.AccountingImport.UnitTests;
 

@@ -1,5 +1,8 @@
 # Student Migration Checklist
 
+2026-11-04補充：當期HE-S22高教學10-2標準明細已修正並正式補匯，見[驗收與交接](student-internship-institution/current-details-20261104.md)。原CLI_DONE不代表所有新來源格式均已驗證。
+
+
 Document metadata:
 - Version: 1.41.0
 - Status: active

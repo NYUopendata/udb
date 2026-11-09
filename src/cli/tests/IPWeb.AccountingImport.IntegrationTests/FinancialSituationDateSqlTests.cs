@@ -1,6 +1,6 @@
 using Dapper;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Queries;
 
 namespace IPWeb.AccountingImport.IntegrationTests;
 

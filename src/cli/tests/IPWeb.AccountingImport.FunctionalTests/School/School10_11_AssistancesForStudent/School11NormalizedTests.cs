@@ -3,9 +3,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Student;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 using NSubstitute;
 namespace IPWeb.AccountingImport.FunctionalTests;
@@ -32,7 +32,7 @@ public sealed class School11NormalizedTests
     [Fact]
     public void Command_requires_profile_before_resolver_creation()
     {
-        using var output=new StringWriter();using var error=new StringWriter();var code=IPWeb.AccountingImport.Cli.CommandLine.SirdAssistancesForStudentCommand.Run(["student-sird-assistances-for-student","import","--file","missing.xlsx","--data-source","HEDB","--target","json","--output","out.json","--university-lookup","invalid"],output,error);
+        using var output=new StringWriter();using var error=new StringWriter();var code=IPWeb.ReportImport.Cli.CommandLine.SirdAssistancesForStudentCommand.Run(["student-sird-assistances-for-student","import","--file","missing.xlsx","--data-source","HEDB","--target","json","--output","out.json","--university-lookup","invalid"],output,error);
         Assert.Equal(2,code);Assert.Contains("SourceProfileRequired",output.ToString());
     }
     [Theory]

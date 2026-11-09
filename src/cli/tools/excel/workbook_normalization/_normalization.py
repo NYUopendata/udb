@@ -93,9 +93,9 @@ def normalize_with_rule(
     headers = list(rule.headers)
     source_rows = [list(row) for row in data_rows]
     column_mapping = rule.column_mapping or list(range(1, len(headers) + 1))
-    if max(column_mapping) > len(source_rows[0]):
+    if max((column for column in column_mapping if column is not None), default=0) > len(source_rows[0]):
         raise NormalizationError("ColumnMappingOutOfRange", f"Sheet '{rule.sheet_name}' columnMapping exceeds source width.")
-    rows = [[row[index - 1] for index in column_mapping] for row in source_rows]
+    rows = [[row[index - 1] if index is not None else "" for index in column_mapping] for row in source_rows]
     expected_rows = [list(row) for row in rows]
     value_transformations: list[dict] = []
     value_conversion_issues: list[dict] = []
@@ -104,7 +104,12 @@ def normalize_with_rule(
             source_column = column_mapping[output_column - 1]
             for index, row in enumerate(rows):
                 source_value = row[output_column - 1]
-                converted, reason = scale_decimal(source_value, transform)
+                if transform["operation"] == "mapText":
+                    if source_value not in transform["mapping"]:
+                        continue
+                    converted, reason = transform["mapping"][source_value], ""
+                else:
+                    converted, reason = scale_decimal(source_value, transform)
                 item = {"sourceRowNumber": source_row_numbers[index][0],
                         "sourceColumn": source_column, "outputColumn": output_column,
                         "sourceValue": source_value}
@@ -113,7 +118,7 @@ def normalize_with_rule(
                     continue
                 row[output_column - 1] = converted
                 expected_rows[index][output_column - 1] = converted
-                value_transformations.append({**item, "outputValue": converted})
+                value_transformations.append({**item, "outputValue": converted, **({"operation": "mapText", "reason": transform["reason"]} if transform["operation"] == "mapText" else {})})
     if DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS in allowed_transforms:
         rows = merge_paired_result_explanation_rows(rows, len(headers), rule.sheet_name)
         expected_rows = rows

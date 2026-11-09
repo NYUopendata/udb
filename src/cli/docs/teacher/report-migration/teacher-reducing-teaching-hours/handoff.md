@@ -1,5 +1,7 @@
 # 教21-1 raw 遷移交接
 
+2026-11-04 最新裁定：使用者要求系名直接寫入，撤銷必須使用 nvarchar 的限制；文字 NULL 轉空。當期高教個人列由 Python 投影標準15欄、CLI 彙總八原因，依[直接寫入契約](../teacher-direct-storage-20261104.md)執行；驗收與補匯見[當期紀錄](../teacher-direct-storage-acceptance-20261104.md)。以下保留 11410 舊批次歷史，不能作為當期 schema 阻擋依據；舊48筆修復及衍生 view 未因此執行。
+
 ## 範圍與狀態
 
 工作目錄 `/home/cys/core/projects/udb-teacher21`，分支 `migration/teacher21`。公開 CLI `teacher-reducing-teaching-hours import` 以兩份核定的 11410 原件，經 JSON mapping 與共用 Python 平面化後寫入 `dbo.sird_regular_teacher_reducing_teaching_hours`。技職 4,208 列與高教第二次 7,404 列各展開八原因，合計 92,896 raw 列。時數以 DECIMAL(10,2) 及來源浮點殘差容差處理；系名只去頭尾空白並保留來源 Unicode 碼點。

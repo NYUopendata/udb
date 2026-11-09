@@ -1,12 +1,12 @@
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using System.Security.Cryptography;
 using System.Text.Json;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;
@@ -140,9 +140,9 @@ public sealed class CompulsoryCourseCreditsTests : IDisposable
     { Directory.CreateDirectory(dir); var req = Context().Request with { OutputPath = Path.Combine(dir, "new.json") }; var result = new JsonCompulsoryCourseCreditsPersistence().Commit(new(true, "source", [new(0, "", 1, "M", "HEDB", "K", "院", "I", null, "系", "S", 1.25m, 2, "Y", "N", "2026/10/05 12:00:00", "Robot", 1)]), req); Assert.True(File.Exists(req.OutputPath)); Assert.False(result.HasDatabaseSideEffects); Assert.Equal(1, result.PreparedRowCount); }
     [Fact]
     public void Sql_preview_rejected_before_connection()
-    { var f = Substitute.For<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>(); Assert.Throws<AccountingImportException>(() => new SqlCompulsoryCourseCreditsPersistence(f, Substitute.For<ISysSequenceService>()).Commit(new(true, "source", []), Context().Request)); f.DidNotReceive().Create(); }
+    { var f = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>(); Assert.Throws<AccountingImportException>(() => new SqlCompulsoryCourseCreditsPersistence(f, Substitute.For<ISysSequenceService>()).Commit(new(true, "source", []), Context().Request)); f.DidNotReceive().Create(); }
     [Fact]
-    public void Command_rejects_unknown_option() => Assert.Equal(64, IPWeb.AccountingImport.Cli.CommandLine.CompulsoryCourseCreditsCommand.Run(["compulsory-course-credits", "import", "--bad"], new StringWriter(), new StringWriter()));
+    public void Command_rejects_unknown_option() => Assert.Equal(64, IPWeb.ReportImport.Cli.CommandLine.CompulsoryCourseCreditsCommand.Run(["compulsory-course-credits", "import", "--bad"], new StringWriter(), new StringWriter()));
     [Theory]
     [InlineData("identity")]
     [InlineData("length")]
@@ -203,14 +203,14 @@ public sealed class CompulsoryCourseCreditsTests : IDisposable
         command.CreateParameter().Returns(_ => new Microsoft.Data.SqlClient.SqlParameter());
         command.Parameters.Returns(Substitute.For<System.Data.IDataParameterCollection>());
         command.ExecuteReader(Arg.Any<System.Data.CommandBehavior>()).Returns(_ => actual.CreateDataReader());
-        var context = Substitute.For<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContext>();
+        var context = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContext>();
         context.Connection.Returns(connection);
-        var factory = Substitute.For<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>();
+        var factory = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContextFactory>();
         factory.Create().Returns(context);
         var sequence = Substitute.For<ISysSequenceService>();
         var error = Assert.Throws<AccountingImportException>(() => new SqlCompulsoryCourseCreditsPersistence(factory, sequence).Commit(new(false, "source", []), Context().Request with { Target = ReportPersistenceTarget.Mssql, DryRun = false }));
         Assert.Contains(error.Issues, i => i.Code == "TargetSchemaMismatch");
-        sequence.DidNotReceive().GetsysKey(Arg.Any<IPWeb.AccountingImport.Cli.Infrastructure.Database.IAccountingDbContext>(), Arg.Any<string>(), Arg.Any<int>());
+        sequence.DidNotReceive().GetsysKey(Arg.Any<IPWeb.ReportImport.Cli.Infrastructure.Database.IAccountingDbContext>(), Arg.Any<string>(), Arg.Any<int>());
         context.DidNotReceive().BulkInsert(Arg.Any<System.Data.DataTable>());
     }
 

@@ -1,13 +1,16 @@
 using System.Collections.Immutable;
 using Infrastructure.Seed.Errors.ServiceErrors;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Research;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Research;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 namespace IPWeb.ResearchImport.SpinOut.Tests;
 public sealed class SpinOutBehaviorTests
 {
+ [Fact]
+ public void Current_source_does_not_invent_missing_school_or_legacy_year()
+ {var s=Source() with {SupplementMissingUniversities=false,Universities=[School(),School("0002",key:"U0002")]};var company=Assert.Single(Rules(s).Companies);Assert.Equal(111,company.Year);Assert.False(company.IsZeroFill);}
  internal static readonly string[] Headers=["年度","學校代碼","學校名稱","衍生企業數","衍生企業資本額組成之學校資源投入總金額","衍生企業回饋學校之總金額","專任教師兼職","專任教師借調","在學學生","畢業學生"];
  internal static AccountingSeedPipelineContext Context()=>new(new ImportRequest("fixture.xlsx",null,true,"json",null));
  internal static SpinOutUniversity School(string id="0001",string? system="一般大學",bool old=false,string? state="CURRENT",string key="U0001")=>new(id,key,"測試大學",system,"公立",old,state);

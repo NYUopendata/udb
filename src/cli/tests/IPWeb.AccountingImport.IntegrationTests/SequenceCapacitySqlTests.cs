@@ -1,6 +1,6 @@
 using Dapper;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using NSubstitute;
 
 namespace IPWeb.AccountingImport.IntegrationTests;
@@ -11,7 +11,7 @@ public sealed class SequenceCapacitySqlTests
     public void Negative_count_is_rejected_before_accessing_connection()
     {
         var context = Substitute.For<IAccountingDbContext>();
-        Assert.Throws<ArgumentOutOfRangeException>(() => new DapperSysSequenceService().GetsysKey(context,"SEQ_RPT",-1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new DapperSysSequenceService(database: null).GetsysKey(context,"SEQ_RPT",-1));
         _ = context.DidNotReceive().Connection;
     }
 
@@ -22,7 +22,7 @@ public sealed class SequenceCapacitySqlTests
         db.CreateSequence(int.MaxValue - 1);
         using (var context = new SqlAccountingDbContext(db.ConnectionString))
         {
-            Assert.Equal(["00007FFFFFFF"],new DapperSysSequenceService().GetsysKey(context,"SEQ_RPT",1));
+            Assert.Equal(["00007FFFFFFF"],new DapperSysSequenceService(database: null).GetsysKey(context,"SEQ_RPT",1));
             context.Commit();
         }
         Assert.Equal(int.MaxValue,db.Scalar<long>("SELECT NOW_VALUE FROM dbo.SYS_SEQ"));
@@ -39,7 +39,7 @@ public sealed class SequenceCapacitySqlTests
             db.Execute("CREATE TRIGGER dbo.RejectSequenceUpdate ON dbo.SYS_SEQ AFTER UPDATE AS THROW 51000, 'Unexpected sequence update', 1;");
             using (var context = new SqlAccountingDbContext(db.ConnectionString))
             {
-                Assert.Throws<OverflowException>(() => new DapperSysSequenceService().GetsysKey(context,"SEQ_RPT",count));
+                Assert.Throws<OverflowException>(() => new DapperSysSequenceService(database: null).GetsysKey(context,"SEQ_RPT",count));
                 Assert.Equal(start,context.Connection.ExecuteScalar<long>("SELECT NOW_VALUE FROM dbo.SYS_SEQ",transaction:context.Transaction));
                 context.Commit();
             }
@@ -56,8 +56,8 @@ public sealed class SequenceCapacitySqlTests
         db.Execute("CREATE TRIGGER dbo.RejectSequenceUpdate ON dbo.SYS_SEQ AFTER UPDATE AS THROW 51000, 'Unexpected sequence update', 1;");
         using (var context = new SqlAccountingDbContext(db.ConnectionString))
         {
-            Assert.Empty(new DapperSysSequenceService().GetsysKey(context,"SEQ_RPT",0));
-            Assert.Throws<InvalidOperationException>(() => new DapperSysSequenceService().GetsysKey(context,"MISSING",0));
+            Assert.Empty(new DapperSysSequenceService(database: null).GetsysKey(context,"SEQ_RPT",0));
+            Assert.Throws<InvalidOperationException>(() => new DapperSysSequenceService(database: null).GetsysKey(context,"MISSING",0));
             context.Commit();
         }
         Assert.Equal(int.MaxValue,db.Scalar<long>("SELECT NOW_VALUE FROM dbo.SYS_SEQ"));
@@ -71,7 +71,7 @@ public sealed class SequenceCapacitySqlTests
         using (var context = new SqlAccountingDbContext(db.ConnectionString))
         {
             foreach(var count in new[] {0,1})
-                Assert.Throws<InvalidOperationException>(() => new DapperSysSequenceService().GetsysKey(context,"SEQ_RPT",count));
+                Assert.Throws<InvalidOperationException>(() => new DapperSysSequenceService(database: null).GetsysKey(context,"SEQ_RPT",count));
             context.Commit();
         }
         Assert.Equal(-1,db.Scalar<long>("SELECT NOW_VALUE FROM dbo.SYS_SEQ"));

@@ -1,11 +1,11 @@
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.CommandLine;
 using System.Reflection;
 
 namespace IPWeb.AccountingImport.ArchitectureTests;
 
 public sealed class AccountingSeedSupportBoundaryTests
 {
-    private const string AccountingNamespace = "IPWeb.AccountingImport.Cli.Accounting";
+    private const string AccountingNamespace = "IPWeb.ReportImport.Cli.Accounting";
     private const BindingFlags MemberScope =
         BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
 

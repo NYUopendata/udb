@@ -1,6 +1,6 @@
-using IPWeb.AccountingImport.Cli.CommandLine;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Teacher;
 using NSubstitute;
 
 namespace IPWeb.AccountingImport.UnitTests;

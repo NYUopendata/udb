@@ -1,7 +1,7 @@
-using IPWeb.AccountingImport.Cli.CommandLine;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.School;
+using IPWeb.ReportImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using System.Security.Cryptography;

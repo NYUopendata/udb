@@ -1,8 +1,8 @@
 using System.Reflection;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.ArchitectureTests;
@@ -16,7 +16,7 @@ public sealed class StatSuspendStudentStatisticsRoleArchitectureTests
 
     [Fact]
     public void Report_only_parser_has_no_extra_public_entry()
-        => Assert.Null(typeof(StatSuspendStudentStatisticsImporter).Assembly.GetType("IPWeb.AccountingImport.Cli.Student.StatSuspendStudentStatisticsValueParser"));
+        => Assert.Null(typeof(StatSuspendStudentStatisticsImporter).Assembly.GetType("IPWeb.ReportImport.Cli.Student.StatSuspendStudentStatisticsValueParser"));
 
     [Fact]
     public void Period_resolver_depends_only_on_query_service()

@@ -14,6 +14,7 @@ from ._artifacts import create_batch_result, failure_item, write_normalized_arti
 from ._config import find_matching_rules, load_config
 from ._models import NormalizationError, NormalizationProfile
 from ._normalization import normalize_with_rule
+from ._readiness import evaluate_input_contract
 from ._openxml import read_cell_facts, read_merged_cell_ranges, read_sheet_matrix, read_workbook
 from ._text import safe_name, sha256_file
 
@@ -79,6 +80,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
     parser.add_argument("--mapping-id", help="Optional exact mapping ID; required only when matching mappings are ambiguous.")
+    parser.add_argument("--require-input-contract", action="store_true",
+                        help="Exit non-zero unless every normalized mapping declares and passes targetRequirements.")
     args = parser.parse_args(argv)
 
     source = Path(args.source).expanduser().resolve()
@@ -147,14 +150,16 @@ def main(argv: list[str]) -> int:
                     from ._openxml import read_physical_row_numbers
                     row_numbers = read_physical_row_numbers(read_source, sheets[rule.sheet_name]) if (rule.physical_projection is not None and rule.physical_projection.get("rowInventoryPolicy") == "physical-rows") or (rule.projection is not None and rule.projection.get("ledgerPolicy") == "all-physical-cells-v1") else None
                     normalized = normalize_with_rule(matrix, rule, merged_ranges, read_cell_facts(read_source, sheets[rule.sheet_name]) if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None else None, row_numbers)
+                    input_contract = evaluate_input_contract(normalized, rule)
                     if rule.projection is not None and rule.projection.get("ledgerPolicy") == "all-physical-cells-v1":
                         normalized.projection_metadata['scopeExcluded'] = [dict(sheetName=name, sourceSha256=source_hash_before, reason='not-selected-worksheet') for name in sheets if name != rule.sheet_name]
                     provenance = None
-                    if rule.projection is not None or rule.unpivot is not None or rule.physical_projection is not None or profile == SCHOOL_PROFILE:
+                    if profile != ACCOUNTING_PROFILE or normalized.projection_metadata is not None:
                         payload = json.loads(config_path.read_text(encoding="utf-8"))
                         provenance = dict(configPath=str(config_path), configSha256=sha256_file(config_path), configMapping=next(m for m in payload["mappings"] if m["id"] == rule.id))
                     succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized, source_hash_before, provenance=provenance,
-                                                               config_sha256=config_hash, source_conversion=source_conversion))
+                                                               config_sha256=config_hash, source_conversion=source_conversion,
+                                                               input_contract=input_contract))
                 except NormalizationError as exc:
                     failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
                 except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
@@ -167,6 +172,8 @@ def main(argv: list[str]) -> int:
     print(json.dumps(batch, ensure_ascii=False))
     if failed:
         return 3
+    if args.require_input_contract and any(item.get("inputContractStatus") != "passed" for item in succeeded):
+        return 4
     return 0
 
 

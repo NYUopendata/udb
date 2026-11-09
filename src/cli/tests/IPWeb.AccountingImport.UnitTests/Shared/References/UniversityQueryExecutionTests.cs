@@ -1,7 +1,7 @@
 using System.Data;
 using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Queries;
 using Microsoft.Data.SqlClient;
 
 namespace IPWeb.AccountingImport.UnitTests;

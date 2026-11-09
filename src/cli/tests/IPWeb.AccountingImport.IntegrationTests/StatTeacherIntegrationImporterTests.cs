@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Encodings.Web;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Teacher;
 
@@ -39,8 +39,19 @@ public sealed class StatTeacherIntegrationImporterTests
             var checksum = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
                 new[] { first, second }, new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping })));
             // Keep the fixture provenance valid so late-row cases reach the original pipeline checks.
+            // ReadSource also requires a passing normalization validation report bound by hash to the manifest.
+            var report = Path.Combine(dir, "validation-report.json");
+            File.WriteAllText(report, JsonSerializer.Serialize(new
+            {
+                schema = "ipweb.teacher.normalization-validation.v1", success = true,
+                manifestPath = manifest, sourcePath = source, sourceSheet = "data", configSha256 = Hash(config),
+                checks = new[] { "source_file_unchanged", "data_row_count_preserved", "data_cell_checksum_preserved",
+                    "source_data_rows_match_allowed_transforms", "source_data_checksum_recorded", "single_header_row",
+                    "definition_sections_removed" }.Select(name => new { name, passed = true }).ToArray()
+            }));
             File.WriteAllText(manifest, JsonSerializer.Serialize(new
             {
+                validationReportSha256 = Hash(report),
                 schema = "ipweb.teacher.normalized-sheet.v1", configId = "stat-teacher-integration-114",
                 sourcePath = source, sourceSha256 = Hash(source), sourceSheet = "data",
                 sourceHeaderRows = new[] { 1 }, sourceDataStartRow = 2, sourceDataEndRow = 3,

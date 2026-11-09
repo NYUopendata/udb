@@ -1,8 +1,8 @@
 using System.Data;
 using Dapper;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.IntegrationTests;
@@ -91,7 +91,7 @@ public sealed class FinancialSituationCapacitySqlTests
     {
         FinancialSituationWritePlanRow Row(string school) => new(7,"temp",1,114,"ACCOUNTING",school,"113","NONE",null,3,"replacement","comment","Y","N","Robot",1);
         var plan = new FinancialSituationWritePlan("ACCOUNTING_FINANCIAL_SITUATION",false,"Legacy",[Row("NEW"),Row("OLD")]);
-        return new SqlFinancialSituationPersistence(factory,new DapperSysSequenceService(),new SqlFinancialSituationQueryService(),()=>new DateTime(2026,1,2,3,4,5))
+        return new SqlFinancialSituationPersistence(factory,new DapperSysSequenceService(database: null),new SqlFinancialSituationQueryService(),()=>new DateTime(2026,1,2,3,4,5))
             .Commit(plan,new("input.xlsx","sheet",false,"json",null,ReportPersistenceTarget.Mssql));
     }
 

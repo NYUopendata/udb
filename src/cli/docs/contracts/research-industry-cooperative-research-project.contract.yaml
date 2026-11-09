@@ -1,7 +1,7 @@
 schema: ipweb.contract.v1
 id: research.industry_cooperative_research_project
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   status: formal_schema_readonly_verified_review_fix_tested_pending_pr_review
   narrative: narratives/research-industry-cooperative-research-project.md
   runtime_implementation_authorized: true
@@ -56,6 +56,17 @@ rules:
   metric_parse: decimal_with_parentheses_thousands_decimal_point_and_leading_sign
   rounding: zero_decimal_places_midpoint_away_from_zero
   signed_amounts: preserve_legacy_acceptance
+  negative_amount_diagnostics:
+    trigger: rounded_metric_strictly_below_zero_after_legacy_rounding
+    disposition: warning_only_preserve_amount_continue_import
+    cardinality: one_warning_per_negative_metric_in_source_and_metric_order
+    identity: NegativeAmount
+    required_context: [source_path, source_sheet_when_declared, normalized_path, normalized_sheet, normalized_row, declared_source_rows, mapping_evidence, year, university_code, university_name, field, raw_value, rounded_amount, fund_category, project_category, complete_normalized_headers, complete_normalized_cells]
+    provenance: manifest_row_mapping_is_declared_not_independent_raw_cell_verification_unknown_mapping_remains_unclaimed
+    output: structured_outcome_warnings_and_json_artifact_write_plan_warnings
+    failure_retention: already_detected_warnings_survive_later_shape_prepare_and_commit_failure
+    state_lifetime: isolated_per_import_call
+    missing_diagnostic: migration_parity_failure_even_when_negative_amount_is_preserved
   money_capacity: decimal_12_0
   university:
     authority: User approved unified UniversityQueryService; shared-university-lookup.contract.yaml v3.0.

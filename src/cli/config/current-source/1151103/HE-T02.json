@@ -1,0 +1,49 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-promotion-current",
+      "sheetName": "教3",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "是否為教育部全部授權自審學校",
+          "專任教師升等方式",
+          "專任教師申請升等之人數",
+          "升等教授人數",
+          "升等副教授人數",
+          "升等助理教授人數"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "是否為教育部全部授權自審學校",
+        "升等方式",
+        "申請升等人數",
+        "升等教授人數",
+        "升等副教授人數",
+        "升等助理教授人數"
+      ],
+      "stopBefore": [],
+      "fileNamePattern": "^115【校庫】教職類\\.xls$",
+      "target": {
+        "dataSource": "HEDB"
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

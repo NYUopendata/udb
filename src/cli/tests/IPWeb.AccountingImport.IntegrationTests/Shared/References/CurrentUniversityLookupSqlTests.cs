@@ -1,8 +1,8 @@
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using Dapper;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using Microsoft.Data.SqlClient;
 

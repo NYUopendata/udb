@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\IPWeb.AccountingImport.Contracts\IPWeb.AccountingImport.Contracts.csproj" />
-    <ProjectReference Include="..\..\src\IPWeb.AccountingImport.Cli\IPWeb.AccountingImport.Cli.csproj" />
+    <ProjectReference Include="..\..\src\IPWeb.ReportImport.Cli\IPWeb.ReportImport.Cli.csproj" />
   </ItemGroup>
 
 </Project>

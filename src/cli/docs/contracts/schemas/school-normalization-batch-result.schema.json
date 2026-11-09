@@ -16,25 +16,99 @@
     ]
   },
   "type": "object",
-  "required": ["schema", "success", "sourcePath", "sourceSha256", "succeeded", "failed"],
+  "required": [
+    "schema",
+    "success",
+    "sourcePath",
+    "sourceSha256",
+    "succeeded",
+    "failed"
+  ],
   "properties": {
-    "schema": { "const": "ipweb.school.normalization-batch-result.v1" },
-    "success": { "type": "boolean" },
-    "sourcePath": { "type": "string", "minLength": 1 },
-    "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "schema": {
+      "const": "ipweb.school.normalization-batch-result.v1"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "sourcePath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
     "succeeded": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "sheetName", "outputPath", "manifestPath", "validationReportPath", "dataRowCount", "dataChecksum"],
+        "required": [
+          "id",
+          "sheetName",
+          "outputPath",
+          "manifestPath",
+          "validationReportPath",
+          "dataRowCount",
+          "dataChecksum"
+        ],
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "sheetName": { "type": "string", "minLength": 1 },
-          "outputPath": { "type": "string", "minLength": 1 },
-          "manifestPath": { "type": "string", "minLength": 1 },
-          "validationReportPath": { "type": "string", "minLength": 1 },
-          "dataRowCount": { "type": "integer", "minimum": 1 },
-          "dataChecksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sheetName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manifestPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validationReportPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataRowCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dataChecksum": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "normalizationSuccess": {
+            "type": "boolean"
+          },
+          "inputContractStatus": {
+            "enum": [
+              "passed",
+              "blocked",
+              "unchecked"
+            ]
+          },
+          "importReadiness": {
+            "enum": [
+              "blocked",
+              "requires_cli_validation"
+            ]
+          },
+          "outputSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "manifestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "validationReportSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
         },
         "additionalProperties": false
       }
@@ -43,12 +117,33 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "sheetName", "code", "message"],
+        "required": [
+          "id",
+          "sheetName",
+          "code",
+          "message"
+        ],
         "properties": {
-          "id": { "type": ["string", "null"] },
-          "sheetName": { "type": ["string", "null"] },
-          "code": { "type": "string", "minLength": 1 },
-          "message": { "type": "string", "minLength": 1 }
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sheetName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "additionalProperties": false
       }

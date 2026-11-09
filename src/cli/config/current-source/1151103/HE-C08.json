@@ -1,0 +1,99 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-sird-opendata-website-list-hedb-114",
+      "fileNamePattern": "^115【校庫】校務類\\(已剔30\\+\\)\\.xls$",
+      "sheetName": "校26",
+      "sourceHeaders": [
+        [
+          "校14.學校課程、採購及校務資訊公開網址(每年10月)",
+          "校14.學校課程、採購及校務資訊公開網址(每年10月)",
+          "校14.學校課程、採購及校務資訊公開網址(每年10月)",
+          "校14.學校課程、採購及校務資訊公開網址(每年10月)",
+          "校14.學校課程、採購及校務資訊公開網址(每年10月)",
+          "校14.學校課程、採購及校務資訊公開網址(每年10月)"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "課程資訊公開網址",
+          "採購案件公告網址",
+          "學校資訊公開網址"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "課程資訊公開網址",
+        "採購案件公告網址",
+        "學校資訊公開網址",
+        "採購案件公告網址2",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校14-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "課程資訊公開網址"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "採購案件公告網址"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學校資訊公開網址"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {},
+        "headerRows": [
+          1,
+          2
+        ],
+        "headerMergedRanges": [
+          "A1:F1"
+        ],
+        "constantColumns": [],
+        "absentColumns": [
+          "採購案件公告網址2"
+        ]
+      },
+      "target": {
+        "titleZh": "校14資訊公開網址-hedb",
+        "legacyForm": "FrmSirdOpenDataWebSiteList.cs",
+        "table": "SIRD_OPENDATA_WEBSITE_LIST",
+        "dataSource": "HEDB"
+      }
+    }
+  ]
+}

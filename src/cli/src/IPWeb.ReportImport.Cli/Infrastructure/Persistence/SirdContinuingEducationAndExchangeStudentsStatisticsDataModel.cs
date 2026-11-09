@@ -1,0 +1,27 @@
+namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+
+public sealed record SirdContinuingEducationAndExchangeStudentsStatisticsDataModel(
+    int RPT_SEQ,
+    string EXCHANGE_STUDENTS_KEY,
+    int EXCHANGE_STUDENTS_SERIAL_KEY,
+    string RPT_MST_KEY,
+    string DATA_SOURCE,
+    string UNIVERSITY_KEY,
+    string COLLEGE_NAME,
+    string ISCED_ID,
+    string EXTERNAL_DEPARTMENT_ID,
+    string DEPARTMENT_ID,
+    string DEPARTMENT_NAME,
+    string SYSTEM_ID,
+    string NATION,
+    string? COOPERATION_NAME,
+    string? COOPERATION_E_NAME,
+    string DATE_TYPE,
+    string LEARN_CHINESE,
+    string GENDER,
+    int COUNT,
+    string HAVE_DATA,
+    string ACTIVE,
+    string TRX_DATE,
+    string TRX_USER_KEY,
+    int TRX_USER_SERIAL_KEY);

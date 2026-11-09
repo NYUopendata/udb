@@ -1,4 +1,4 @@
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;

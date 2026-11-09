@@ -1,0 +1,16 @@
+version: 1
+scope: [HEDB-current-spin-out, HEDB-student-assistant, HEDB-student-assistant-salary, HEDB-current-employment-counselor]
+authorization: 使用者2026-11-03指示全部用零並以TryParse修正匯入
+numeric_conversion:
+  failed_parse: 補零並輸出警告及來源定位
+  includes: [空白, NULL文字, 非數字文字, 整數溢位]
+  valid_negative: 保留原表負值規則；不得視為解析失敗
+  excluded: [年度, 學期, 學校代碼, 工作月數, 分類代碼]
+warning: 保留原始值、欄位、來源列與補值；後續失敗亦保留
+aggregation: 學17本批由Python依授權補值並聚合；完整原件異動紀錄另附
+architecture: 維持既有七階段與SQL交易；診斷每次匯入隔離
+reference_correction:
+  scope: 研6current HEDB
+  reason: 本次delta校碼0007有old/new同名鍵，原FirstOrDefault可能寫入舊校鍵
+  selection: 依校碼選擇唯一非舊制有效key；無候選或多候選拒絕，不猜測
+  unchanged: 其他來源與歷史profile維持原選擇方式

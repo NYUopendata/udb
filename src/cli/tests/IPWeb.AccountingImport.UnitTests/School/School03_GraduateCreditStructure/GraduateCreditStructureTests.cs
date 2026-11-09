@@ -2,11 +2,11 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.School;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;
@@ -200,7 +200,7 @@ public sealed class GraduateCreditStructureTests : IDisposable
     public void Sql_preview_refuses_before_context()
     { var f = Substitute.For<IAccountingDbContextFactory>(); Assert.Throws<AccountingImportException>(() => new SqlGraduateCreditStructurePersistence(f, Substitute.For<ISysSequenceService>()).Commit(new(true, "source", 7, []), Context().Request)); f.DidNotReceive().Create(); }
     [Fact]
-    public void Command_unknown_option_refused() => Assert.Equal(64, IPWeb.AccountingImport.Cli.CommandLine.GraduateCreditStructureCommand.Run(["graduate-credit-structure", "import", "--bad"], new StringWriter(), new StringWriter()));
+    public void Command_unknown_option_refused() => Assert.Equal(64, IPWeb.ReportImport.Cli.CommandLine.GraduateCreditStructureCommand.Run(["graduate-credit-structure", "import", "--bad"], new StringWriter(), new StringWriter()));
     private static (IAccountingDbContextFactory Factory, IAccountingDbContext Context, ISysSequenceService Sequence) SqlFixture(string mismatch = "")
     {
         var metadata = new System.Data.DataTable();

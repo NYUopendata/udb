@@ -1,6 +1,6 @@
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Evaluation;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Evaluation;
+using IPWeb.ReportImport.Cli.Queries;
 
 namespace IPWeb.AccountingImport.UnitTests;
 

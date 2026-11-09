@@ -30,6 +30,8 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
         source_headers = mapping.get("sourceHeaders")
         headers = mapping.get("headers")
         column_mapping = mapping.get("columnMapping")
+        target_requirements = mapping.get("targetRequirements")
+        required_non_empty_fields = None
         stop_before = mapping.get("stopBefore", ["統計說明", "備註", "資料來源"])
 
         if not config_id:
@@ -46,17 +48,42 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
             raise ValueError(f"mapping[{index}] requires sheetName")
         if not isinstance(source_headers, list) or not source_headers:
             raise ValueError(f"mapping[{index}] requires non-empty sourceHeaders")
-        if not all(is_valid_header_row(row) for row in source_headers):
+        if not all(is_valid_header_row(row) for row in source_headers) or not any(header.strip() for row in source_headers for header in row):
             raise ValueError(f"mapping[{index}] sourceHeaders must be non-empty string arrays")
         if not isinstance(headers, list) or not headers or not all(isinstance(header, str) and header.strip() for header in headers):
             raise ValueError(f"mapping[{index}] requires non-empty string headers")
+        if "targetRequirements" in mapping:
+            if not isinstance(target_requirements, dict) or set(target_requirements) != {"requiredNonEmptyFields"}:
+                raise ValueError(f"mapping[{index}] targetRequirements must declare requiredNonEmptyFields")
+            declared_fields = target_requirements.get("requiredNonEmptyFields")
+            if (not isinstance(declared_fields, list) or not declared_fields
+                    or not all(isinstance(field, str) and field.strip() for field in declared_fields)):
+                raise ValueError(f"mapping[{index}] targetRequirements.requiredNonEmptyFields must be a non-empty string array")
+            required_non_empty_fields = [normalize_header(field) for field in declared_fields]
+            if len(set(required_non_empty_fields)) != len(required_non_empty_fields):
+                raise ValueError(f"mapping[{index}] targetRequirements.requiredNonEmptyFields must be unique")
+        missing_columns = mapping.get("missingColumns", [])
         if column_mapping is not None and (
-            not isinstance(column_mapping, list)
-            or len(column_mapping) != len(headers)
-            or any(type(value) is not int or value < 1 for value in column_mapping)
-            or len(set(column_mapping)) != len(column_mapping)
+            not isinstance(column_mapping, list) or len(column_mapping) != len(headers)
+            or any(value is not None and (type(value) is not int or value < 1) for value in column_mapping)
+            or len(set(value for value in column_mapping if value is not None)) != sum(value is not None for value in column_mapping)
         ):
-            raise ValueError(f"mapping[{index}] columnMapping must contain one distinct 1-based source column per output header")
+            raise ValueError(f"mapping[{index}] columnMapping requires distinct positive source columns or declared nulls")
+        if not isinstance(missing_columns, list) or any(
+            not isinstance(item, dict) or set(item) != {"outputColumn", "reason"}
+            or type(item["outputColumn"]) is not int or not 1 <= item["outputColumn"] <= len(headers)
+            or not isinstance(item["reason"], str) or not item["reason"].strip() for item in missing_columns
+        ):
+            raise ValueError(f"mapping[{index}] missingColumns requires outputColumn and reason only")
+        missing_numbers = [item["outputColumn"] for item in missing_columns]
+        if len(set(missing_numbers)) != len(missing_numbers) or set(missing_numbers) != {
+            position for position, value in enumerate(column_mapping or [], 1) if value is None
+        }:
+            raise ValueError(f"mapping[{index}] missingColumns must exactly declare every null mapping")
+        if (column_mapping is not None or missing_columns or mapping.get("valueTransforms")) and any(
+            mapping.get(key) is not None for key in ("projection", "unpivot", "physicalProjection")
+        ):
+            raise ValueError("Plain column/value mapping cannot be combined with another projection mode")
         if not isinstance(stop_before, list) or not all(isinstance(value, str) and value.strip() for value in stop_before):
             raise ValueError(f"mapping[{index}] stopBefore must be string array")
 
@@ -76,7 +103,7 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
             raise ValueError(f"mapping[{index}] valueTransforms must be array")
         assigned_columns: set[int] = set()
         for transform in value_transforms:
-            if not isinstance(transform, dict) or transform.get("operation") != "scaleDecimal":
+            if not isinstance(transform, dict) or transform.get("operation") not in {"scaleDecimal", "mapText"}:
                 raise ValueError(f"mapping[{index}] unsupported value transform")
             columns = transform.get("outputColumns")
             if not isinstance(columns, list) or not columns or any(
@@ -84,6 +111,18 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
             ) or len(set(columns)) != len(columns) or assigned_columns.intersection(columns):
                 raise ValueError(f"mapping[{index}] value transform columns must be distinct valid output columns")
             assigned_columns.update(columns)
+            if transform["operation"] == "mapText":
+                aliases = transform.get("mapping")
+                if set(transform) != {"operation", "outputColumns", "mapping", "unmapped", "reason"} \
+                        or not isinstance(aliases, dict) or not aliases \
+                        or any(not isinstance(key, str) or not key or not isinstance(value, str)
+                               or re.fullmatch(r"[+-]?[0-9]+(?:[.,][0-9]+)?", value) for key, value in aliases.items()) \
+                        or transform.get("unmapped") != "preserve" \
+                        or not isinstance(transform.get("reason"), str) or not transform["reason"].strip():
+                    raise ValueError(f"mapping[{index}] mapText requires explicit textual aliases, preserve and reason; numeric defaults are forbidden")
+                if any((column_mapping or list(range(1, len(headers) + 1)))[column - 1] is None for column in columns):
+                    raise ValueError("Missing source columns cannot have value transforms")
+                continue
             if not isinstance(transform.get("sourceScale"), str) or not transform["sourceScale"].strip() \
                     or not isinstance(transform.get("targetScale"), str) or not transform["targetScale"].strip():
                 raise ValueError(f"mapping[{index}] value transform requires explicit source and target scales")
@@ -141,6 +180,9 @@ def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
                 column_mapping=column_mapping,
                 value_transforms=value_transforms,
                 skip_leading_source_rows=skip_leading_source_rows,
+                required_non_empty_fields=required_non_empty_fields,
+                target_table=str(target.get("table") or "").strip() or None,
+                missing_columns=missing_columns,
             )
         )
 
@@ -175,7 +217,6 @@ def is_valid_header_row(row: object) -> bool:
         isinstance(row, list)
         and bool(row)
         and all(isinstance(header, str) for header in row)
-        and any(header.strip() for header in row)
     )
 
 

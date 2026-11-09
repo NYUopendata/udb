@@ -6,7 +6,7 @@
 - `acceptance/`：`verify_*_mssql_acceptance.py`、`bootstrap_acceptance_db.py`、`snapshot_student_references.py` 與 `acceptance_db/`。負責獨立比對、驗收資料庫 SQL 建置及正式對照資料的唯讀快照；不依賴正規化實作。
 - `render_report_migration.py`：表冊遷移進度投影，不屬於 Excel 前處理或驗收。
 
-驗收工具可以獨立讀取原始 Excel 作為比對依據；目錄分離不代表禁止驗收讀取 Excel。正式匯入仍由 `src/cli/src/IPWeb.AccountingImport.Cli/` 執行。
+驗收工具可以獨立讀取原始 Excel 作為比對依據；目錄分離不代表禁止驗收讀取 Excel。正式匯入仍由 `src/cli/src/IPWeb.ReportImport.Cli/` 執行。
 
 ## Excel 共用引擎
 

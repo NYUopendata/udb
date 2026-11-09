@@ -293,3 +293,11 @@ architecture_conformance:
 infra_schema_alignment:
   COUNT: nullable_Int32_as_canonical_DDL_and_existing_DataTable
   business_count_policy: required_nonnegative_Int32_unchanged
+
+current_components_extension:
+  contract_ref: student-assistant-components-20261103.yaml
+  profiles: [components-long-v1]
+  precedence: 標準長格式、來源識別、聚合、trace_counts與診斷由extension定義；原總數僅保留第一列標準平面表頭，歷史標題block與unknown fallback明確移除
+  normalization_config: ../../config/student-assistant-components.headers.json
+  options: [--source-profile, --data-source, --manifest]
+  repeated_production_run: 仍為新增契約；不得將高教已入庫批次再次提交，操作預檢須擋既存scope

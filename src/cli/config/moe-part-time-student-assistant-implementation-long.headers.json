@@ -1,0 +1,103 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-moe-part-time-student-assistant-implementation-long-v1-parenthesized-sheet",
+      "fileNamePattern": ".*\\.xlsx$",
+      "sheetName": "(X)學18",
+      "exclusiveGroup": "student-moe-part-time-student-assistant-implementation-long-v1",
+      "target": {
+        "titleZh": "學18學校執行工讀及生活助學金情形-長格式",
+        "legacyForm": "FrmMoePartTimeStudentAssistantImplementation.cs",
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION"
+      },
+      "output": {
+        "fileNamePrefix": "學18-長格式",
+        "reportName": "學18助學執行情形-長格式"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "助學金類別",
+          "助學方式",
+          "參與人數",
+          "每位學生月平均-領取金額",
+          "每位學生月平均-服務(工作)時數"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "助學金類別",
+        "助學方式",
+        "參與人數",
+        "領取金額",
+        "服務(工作)時數"
+      ],
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼",
+          "助學金類別",
+          "助學方式",
+          "參與人數",
+          "領取金額",
+          "服務(工作)時數"
+        ]
+      },
+      "columnMapping": [1, 2, 4, 5, 6, 7, 8],
+      "stopBefore": ["統計說明", "註", "備註", "資料來源"]
+    },
+    {
+      "id": "student-moe-part-time-student-assistant-implementation-long-v1-standard-sheet",
+      "fileNamePattern": ".*\\.xlsx$",
+      "sheetName": "學18",
+      "exclusiveGroup": "student-moe-part-time-student-assistant-implementation-long-v1",
+      "target": {
+        "titleZh": "學18學校執行工讀及生活助學金情形-長格式",
+        "legacyForm": "FrmMoePartTimeStudentAssistantImplementation.cs",
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION"
+      },
+      "output": {
+        "fileNamePrefix": "學18-長格式",
+        "reportName": "學18助學執行情形-長格式"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "助學金類別",
+          "助學方式",
+          "參與人數",
+          "每位學生月平均-領取金額",
+          "每位學生月平均-服務(工作)時數"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "助學金類別",
+        "助學方式",
+        "參與人數",
+        "領取金額",
+        "服務(工作)時數"
+      ],
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼",
+          "助學金類別",
+          "助學方式",
+          "參與人數",
+          "領取金額",
+          "服務(工作)時數"
+        ]
+      },
+      "columnMapping": [1, 2, 4, 5, 6, 7, 8],
+      "stopBefore": ["統計說明", "註", "備註", "資料來源"]
+    }
+  ]
+}

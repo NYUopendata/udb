@@ -56,6 +56,14 @@ python3 src/cli/tools/render_report_migration.py --command student-stat-student-
 
 技術對照是本次分析的擷取快照，以 [SHA256 清單](evidence/technical-input-sha256.json) 保護 218 個技術輸入。Contract、路由、handler、Importer、組件或 normalization 檔案變更時，工具會停止，需重新分析並審閱技術擷取；不可只更新 hash 來略過差異。此工具負責產生檢視，不是完整的 Excel 重掃或技術重新擷取工具。
 
+若只需重新確認契約 YAML 能否解析，可執行：
+
+```sh
+python3 src/cli/tools/render_report_migration.py --refresh-contract-parsing
+```
+
+此操作更新契約索引中的解析錯誤、analysis/render facts 及既有 Excel 的解析狀態欄，並將本次語法檢查雜湊另存為 `evidence/contract-parse-sha256.json`。它保留 command、欄位對應等技術擷取內容，且不改 `technical-input-sha256.json`。因此解析成功後，技術內容有變更時 `--check` 仍會拒絕過期索引。此操作不可與 `--check` 或篩選參數合併；可用 `--output-dir` 指定要更新的既有輸出檢視。
+
 ## 後續工作
 
 - 補主線校務評鑑及會計工作分支的技術對照，重新判定跨分支業務缺口；保留各版本的驗收範圍。

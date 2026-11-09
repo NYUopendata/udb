@@ -119,7 +119,7 @@ public sealed class StageAnalyzerTests
                 }
             }
 
-            namespace IPWeb.AccountingImport.Cli.Accounting
+            namespace IPWeb.ReportImport.Cli.Accounting
             {
                 [Stage("ProjectResult")]
                 public sealed class ProjectResultBehaviorStage
@@ -155,7 +155,7 @@ public sealed class StageAnalyzerTests
                 }
             }
 
-            namespace IPWeb.AccountingImport.Cli.Accounting
+            namespace IPWeb.ReportImport.Cli.Accounting
             {
                 [Stage("ProjectResult")]
                 public sealed class ProjectResultStage

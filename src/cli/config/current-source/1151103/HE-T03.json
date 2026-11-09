@@ -1,0 +1,70 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-employment-counselor-current",
+      "sheetName": "(X)職3(上)",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "專兼任",
+          "是否具有專業證照",
+          "輔導人員數",
+          "就業輔導人員數"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "專兼任",
+        "是否具有專業證照",
+        "輔導人員數",
+        "就業輔導人員數"
+      ],
+      "stopBefore": [],
+      "fileNamePattern": "^115【校庫】教職類\\.xls$",
+      "target": {
+        "dataSource": "HEDB"
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "valueTransforms": [
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            7
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            8
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 using System.Data;
 using System.Reflection;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.School;
 using IPWeb.AccountingImport.Contracts.Governance;
 using IPWeb.AccountingImport.Contracts.School;
 using NSubstitute;

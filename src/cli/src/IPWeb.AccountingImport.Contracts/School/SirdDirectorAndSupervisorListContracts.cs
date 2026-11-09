@@ -3,7 +3,10 @@ namespace IPWeb.AccountingImport.Contracts.School;
 
 public sealed record SirdDirectorAndSupervisorListCell(int Column, string Value, bool IsBlank = false);
 public sealed record SirdDirectorAndSupervisorListSourceRow(int RowNumber, IReadOnlyList<SirdDirectorAndSupervisorListCell> Cells);
-public sealed record SirdDirectorAndSupervisorListSource(string OriginalPath, string DataSource, IReadOnlyDictionary<int, string> Headers, IReadOnlyList<SirdDirectorAndSupervisorListSourceRow> Rows);
+public sealed record SirdDirectorAndSupervisorListSource(string OriginalPath, string DataSource, IReadOnlyDictionary<int, string> Headers, IReadOnlyList<SirdDirectorAndSupervisorListSourceRow> Rows)
+{
+    public bool HasVerifiedStandardProvenance { get; init; }
+}
 public sealed record SirdDirectorAndSupervisorListValidated(SirdDirectorAndSupervisorListSource Source);
 public sealed record SirdDirectorAndSupervisorListDiagnostic(string Code, int SourceRowNumber, string Field);
 public sealed record SirdDirectorAndSupervisorListBusinessRow(string Year, string DataSource, string UniversityKey, string CorporateName, string Status, string Gender, string? Name, string Period, string BeginDate, string EndDate);

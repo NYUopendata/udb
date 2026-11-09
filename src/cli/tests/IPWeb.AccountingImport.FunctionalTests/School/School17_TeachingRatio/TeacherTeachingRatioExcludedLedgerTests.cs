@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Text.Json.Nodes;
-using IPWeb.AccountingImport.Cli.School;
+using IPWeb.ReportImport.Cli.School;
 namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class TeacherTeachingRatioExcludedLedgerTests
 {

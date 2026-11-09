@@ -1,4 +1,4 @@
-using IPWeb.AccountingImport.Cli.School;
+using IPWeb.ReportImport.Cli.School;
 using IPWeb.AccountingImport.Contracts.School;
 
 namespace IPWeb.AccountingImport.UnitTests;
@@ -60,7 +60,7 @@ public sealed class SchoolFeesChargesStandardsTests
     {
         var rules = new SchoolFeesApplyBusinessRulesStage().Execute(new("高教.xlsx", [Row() with { DepartmentName = new string('學', characterCount) }]));
         if (accepted) Assert.Single(new SchoolFeesShapeTargetStage().Execute(rules).Rows);
-        else Assert.Throws<IPWeb.AccountingImport.Cli.Accounting.AccountingImportException>(() => new SchoolFeesShapeTargetStage().Execute(rules));
+        else Assert.Throws<IPWeb.ReportImport.Cli.Accounting.AccountingImportException>(() => new SchoolFeesShapeTargetStage().Execute(rules));
     }
 
     [Fact]
@@ -117,7 +117,7 @@ public sealed class SchoolFeesChargesStandardsTests
         Assert.Null(Record.Exception(() => new SchoolFeesShapeTargetStage().Execute(rules)));
         Assert.Equal(new string('學', 49) + " A", Assert.Single(new SchoolFeesShapeTargetStage().Execute(rules).Rows).DepartmentName);
         var tooLong = new SchoolFeesApplyBusinessRulesStage().Execute(new("高教.xlsx", [input with { DepartmentName = input.DepartmentName + "B" }]));
-        Assert.Throws<IPWeb.AccountingImport.Cli.Accounting.AccountingImportException>(() => new SchoolFeesShapeTargetStage().Execute(tooLong));
+        Assert.Throws<IPWeb.ReportImport.Cli.Accounting.AccountingImportException>(() => new SchoolFeesShapeTargetStage().Execute(tooLong));
     }
 
     [Theory]
@@ -130,6 +130,6 @@ public sealed class SchoolFeesChargesStandardsTests
         Assert.Null(Record.Exception(() => new SchoolFeesShapeTargetStage().Execute(rules)));
         Assert.Equal(input.DepartmentName, Assert.Single(new SchoolFeesShapeTargetStage().Execute(rules).Rows).DepartmentName);
         var tooLong = new SchoolFeesApplyBusinessRulesStage().Execute(new("高教.xlsx", [input with { DepartmentName = new string(character, 51) }]));
-        Assert.Throws<IPWeb.AccountingImport.Cli.Accounting.AccountingImportException>(() => new SchoolFeesShapeTargetStage().Execute(tooLong));
+        Assert.Throws<IPWeb.ReportImport.Cli.Accounting.AccountingImportException>(() => new SchoolFeesShapeTargetStage().Execute(tooLong));
     }
 }

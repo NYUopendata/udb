@@ -3,7 +3,7 @@ using ArchUnitNET.Fluent;
 using ArchUnitNET.Loader;
 using ArchUnitNET.xUnit;
 using IP.Report.Domain.Shared;
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.CommandLine;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
 
@@ -13,7 +13,7 @@ public sealed class DependencyDirectionTests
 {
     private const string DomainAssemblyName = "IP.Report.Domain";
     private const string ContractsAssemblyName = "IPWeb.AccountingImport.Contracts";
-    private const string CliAssemblyName = "IPWeb.AccountingImport.Cli";
+    private const string CliAssemblyName = "IPWeb.ReportImport.Cli";
 
     private static readonly Architecture Architecture = new ArchLoader()
         .LoadAssemblies(
@@ -68,9 +68,9 @@ public sealed class DependencyDirectionTests
     public void Accounting_pipeline_does_not_depend_on_infrastructure_adapters()
     {
         var dependencies = typeof(CashFlowsCommand).Assembly.GetTypes()
-            .Where(static type => type.Namespace?.StartsWith("IPWeb.AccountingImport.Cli.Accounting", StringComparison.Ordinal) == true)
+            .Where(static type => type.Namespace?.StartsWith("IPWeb.ReportImport.Cli.Accounting", StringComparison.Ordinal) == true)
             .SelectMany(static type => ReferencedTypes(type).Select(referenced => (Source: type, Referenced: referenced)))
-            .Where(static dependency => dependency.Referenced.Namespace?.StartsWith("IPWeb.AccountingImport.Cli.Infrastructure", StringComparison.Ordinal) == true)
+            .Where(static dependency => dependency.Referenced.Namespace?.StartsWith("IPWeb.ReportImport.Cli.Infrastructure", StringComparison.Ordinal) == true)
             .Select(static dependency => $"{dependency.Source.FullName} -> {dependency.Referenced.FullName}")
             .ToArray();
 

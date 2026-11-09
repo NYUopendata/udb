@@ -1,4 +1,4 @@
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using System.Security.Cryptography;
 using System.Text;

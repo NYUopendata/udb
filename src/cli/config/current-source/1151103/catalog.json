@@ -1,0 +1,728 @@
+{
+  "schema": "ipweb.current-source-normalization-catalog.v1",
+  "batch": "1151103",
+  "description": "原48張共用轉置設定加教8-1高教及技專2張，共50張；原acceptance為48張歷史驗收，本次教8-1正式新增140筆另列。",
+  "tables": [
+    {
+      "id": "TV-17",
+      "config": "TV-17.json",
+      "mappingId": "school-fees-charges-standards-tvedb",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "校1-1",
+      "mode": "plain",
+      "command": "school-fees-charges-standards",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-18",
+      "config": "TV-18.json",
+      "mappingId": "school-compulsory-course-credits-tvedb",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "校2",
+      "mode": "physicalProjection",
+      "command": "compulsory-course-credits",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-19",
+      "config": "TV-19.json",
+      "mappingId": "school-graduate-credit-structure-tvedb",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "校3(剔30+)",
+      "mode": "physicalProjection",
+      "command": "graduate-credit-structure",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-21",
+      "config": "TV-21.json",
+      "mappingId": "school-sird-assistances-technical-non-a-113-1",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "(X)校10_表7-5",
+      "mode": "physicalProjection",
+      "command": "student-sird-assistances-for-student",
+      "businessOptions": [
+        "--source-profile",
+        "technical-non-a",
+        "--data-source",
+        "TVEDB",
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-23",
+      "config": "TV-23.json",
+      "mappingId": "school-sird-director-and-supervisor-list-tvedb-114",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "校13",
+      "mode": "physicalProjection",
+      "command": "sird-director-and-supervisor-list",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-24",
+      "config": "TV-24.json",
+      "mappingId": "school-sird-opendata-website-list-tvedb-114",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "校14",
+      "mode": "physicalProjection",
+      "command": "sird-opendata-website-list",
+      "businessOptions": [
+        "--skip-url-checks"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-25",
+      "config": "TV-25.json",
+      "mappingId": "school-foreign-language-teacher-and-student-tvedb-113",
+      "sourceFileName": "校務類(剔30+).xlsx",
+      "sourceSheet": "校15",
+      "mode": "physicalProjection",
+      "command": "foreign-language-teacher-and-student",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-27",
+      "config": "TV-27.json",
+      "mappingId": "teacher-promotion-current",
+      "sourceFileName": "教職類.xlsx",
+      "sourceSheet": "教7",
+      "mode": "plain",
+      "command": "teacher-promotion",
+      "businessOptions": [
+        "--source",
+        "tvedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-29",
+      "config": "TV-29.json",
+      "mappingId": "teacher-part-time-hourly-fare-current",
+      "sourceFileName": "教職類.xlsx",
+      "sourceSheet": "教13",
+      "mode": "plain",
+      "command": "teacher-part-time-hourly-fare",
+      "businessOptions": [
+        "--source",
+        "tvedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-30",
+      "config": "TV-30.json",
+      "mappingId": "research-1-tvedb",
+      "sourceFileName": "研究類.xlsx",
+      "sourceSheet": "研1",
+      "mode": "plain",
+      "command": "research-industry-cooperative-research-project",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-31",
+      "config": "TV-31.json",
+      "mappingId": "research-authorization-current",
+      "sourceFileName": "研究類.xlsx",
+      "sourceSheet": "研3",
+      "mode": "plain",
+      "command": "research-authorization",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-32",
+      "config": "TV-32.json",
+      "mappingId": "research-4-tvedb",
+      "sourceFileName": "研究類.xlsx",
+      "sourceSheet": "研4",
+      "mode": "plain",
+      "command": "research-intellectual-property",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-33",
+      "config": "TV-33.json",
+      "mappingId": "research-5-tvedb",
+      "sourceFileName": "研究類.xlsx",
+      "sourceSheet": "研5",
+      "mode": "plain",
+      "command": "research-teacher-research-sponsor",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-34",
+      "config": "TV-34.json",
+      "mappingId": "spin-out-current",
+      "sourceFileName": "研究類.xlsx",
+      "sourceSheet": "研6",
+      "mode": "plain",
+      "command": "spin-out",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-35",
+      "config": "TV-35.json",
+      "mappingId": "cooperative-current",
+      "sourceFileName": "研究類.xlsx",
+      "sourceSheet": "研7",
+      "mode": "plain",
+      "command": "cooperative",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-R01",
+      "config": "HE-R01.json",
+      "mappingId": "research-1-hedb",
+      "sourceFileName": "115【校庫】11503期_研究類.xlsx",
+      "sourceSheet": "11503_研9",
+      "mode": "plain",
+      "command": "research-industry-cooperative-research-project",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-R02",
+      "config": "HE-R02.json",
+      "mappingId": "research-authorization-current",
+      "sourceFileName": "115【校庫】11503期_研究類.xlsx",
+      "sourceSheet": "11503_研12",
+      "mode": "plain",
+      "command": "research-authorization",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-R03",
+      "config": "HE-R03.json",
+      "mappingId": "research-4-hedb",
+      "sourceFileName": "115【校庫】11503期_研究類.xlsx",
+      "sourceSheet": "11503_研13",
+      "mode": "plain",
+      "command": "research-intellectual-property",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-R04",
+      "config": "HE-R04.json",
+      "mappingId": "research-5-hedb",
+      "sourceFileName": "115【校庫】11503期_研究類.xlsx",
+      "sourceSheet": "11503_研4",
+      "mode": "plain",
+      "command": "research-teacher-research-sponsor",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-R05",
+      "config": "HE-R05.json",
+      "mappingId": "spin-out-current",
+      "sourceFileName": "115【校庫】11503期_研究類.xlsx",
+      "sourceSheet": "11503_研22",
+      "mode": "plain",
+      "command": "spin-out",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-R06",
+      "config": "HE-R06.json",
+      "mappingId": "cooperative-current",
+      "sourceFileName": "115【校庫】11503期_研究類.xlsx",
+      "sourceSheet": "11503_研23",
+      "mode": "plain",
+      "command": "cooperative",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S01",
+      "config": "HE-S01.json",
+      "mappingId": "student-graduate-flat-program-name-v1",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "(X)學20-1(含停辦)",
+      "mode": "plain",
+      "command": "student-stat-student-statistics",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper",
+        "--data-source",
+        "HEDB"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S02",
+      "config": "HE-S02.json",
+      "mappingId": "student-sird-college-grand-people-statistics-and-degree-info-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學20-2(含停辦)",
+      "mode": "plain",
+      "command": "student-sird-college-grand-people-statistics-and-degree-info",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S03",
+      "config": "HE-S03.json",
+      "mappingId": "student-sird-graudated-master-and-doctorate-thesis-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學20-3",
+      "mode": "plain",
+      "command": "student-sird-graudated-master-and-doctorate-thesis",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S10",
+      "config": "HE-S10.json",
+      "mappingId": "student-sird-delay-graduation-statistics-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學26",
+      "mode": "plain",
+      "command": "student-sird-delay-graduation-statistics",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S11",
+      "config": "HE-S11.json",
+      "mappingId": "student-sird-continuing-education-and-exchange-students-statistics-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學8(上下)",
+      "mode": "plain",
+      "command": "student-sird-continuing-education-and-exchange-students-statistics",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S12",
+      "config": "HE-S12.json",
+      "mappingId": "student-sird-study-situation-statistics-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學9(上下)",
+      "mode": "plain",
+      "command": "student-sird-study-situation-statistics",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S13",
+      "config": "HE-S13.json",
+      "mappingId": "student-sird-joint-dual-degree-students-statistics-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學6(上下)",
+      "mode": "plain",
+      "command": "student-sird-joint-dual-degree-students-statistics",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S14",
+      "config": "HE-S14.json",
+      "mappingId": "student-sird-international-university-cooperation-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "研8",
+      "mode": "plain",
+      "command": "student-sird-international-university-cooperation",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S17",
+      "config": "HE-S17.json",
+      "mappingId": "student-sird-participation-statistics-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "學19",
+      "mode": "plain",
+      "command": "student-sird-participation-statistics",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S19",
+      "config": "HE-S19.json",
+      "mappingId": "student-moe-part-time-student-assistant-implementation-long-v1-parenthesized-sheet",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "(X)校21",
+      "mode": "plain",
+      "command": "student-moe-part-time-student-assistant-implementation",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper",
+        "--source-profile",
+        "moe-long-v1",
+        "--data-source",
+        "HEDB"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S20",
+      "config": "HE-S20.json",
+      "mappingId": "student-moe-part-time-student-assistant-avg-salary-hedb",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "(X)校22",
+      "mode": "plain",
+      "command": "student-moe-part-time-student-assistant-avg-salary",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S21",
+      "config": "HE-S21.json",
+      "mappingId": "student-internship-situation-current-details",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "(X)學10",
+      "mode": "plain",
+      "command": "student-internship-situation",
+      "businessOptions": [
+        "--source-profile",
+        "period-details-v1",
+        "--data-source",
+        "HEDB",
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-S22",
+      "config": "HE-S22.json",
+      "mappingId": "student-internship-institution-current-details",
+      "sourceFileName": "115【校庫】學生類.xlsx",
+      "sourceSheet": "(X)學10-2",
+      "mode": "plain",
+      "command": "student-internship-institution",
+      "businessOptions": [
+        "--university-lookup",
+        "dapper",
+        "--source-profile",
+        "institution-details-v1",
+        "--data-source",
+        "HEDB"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T01",
+      "config": "HE-T01.json",
+      "mappingId": "teacher-class-hour-hedb-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "教1",
+      "mode": "plain",
+      "command": "teacher-class-hour",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T02",
+      "config": "HE-T02.json",
+      "mappingId": "teacher-promotion-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "教3",
+      "mode": "plain",
+      "command": "teacher-promotion",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T03",
+      "config": "HE-T03.json",
+      "mappingId": "teacher-employment-counselor-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "(X)職3(上)",
+      "mode": "plain",
+      "command": "teacher-employment-counselor",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T05",
+      "config": "HE-T05.json",
+      "mappingId": "teacher-part-time-hourly-fare-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "教7(上)",
+      "mode": "plain",
+      "command": "teacher-part-time-hourly-fare",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T06",
+      "config": "HE-T06.json",
+      "mappingId": "teacher-basic-teach-hours-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "教10(下上)",
+      "mode": "plain",
+      "command": "teacher-basic-teach-hours",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T07",
+      "config": "HE-T07.json",
+      "mappingId": "teacher-actual-more-than-basic-hours-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "教11(下上)",
+      "mode": "plain",
+      "command": "teacher-actual-more-than-basic-hours",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T08",
+      "config": "HE-T08.json",
+      "mappingId": "teacher-reducing-teaching-hours-current",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "教12(下上)",
+      "mode": "plain",
+      "command": "teacher-reducing-teaching-hours",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C01",
+      "config": "HE-C01.json",
+      "mappingId": "school-fees-charges-standards-hedb",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校24",
+      "mode": "plain",
+      "command": "school-fees-charges-standards",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C02",
+      "config": "HE-C02.json",
+      "mappingId": "school-compulsory-course-credits-hedb",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校14(上下)",
+      "mode": "physicalProjection",
+      "command": "compulsory-course-credits",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C03",
+      "config": "HE-C03.json",
+      "mappingId": "school-graduate-credit-structure-hedb",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校15",
+      "mode": "physicalProjection",
+      "command": "graduate-credit-structure",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C05",
+      "config": "HE-C05.json",
+      "mappingId": "school-sird-assistances-higher-non-a-113-1",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校10-2",
+      "mode": "physicalProjection",
+      "command": "student-sird-assistances-for-student",
+      "businessOptions": [
+        "--source-profile",
+        "higher-non-a",
+        "--data-source",
+        "HEDB",
+        "--university-lookup",
+        "dapper"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C07",
+      "config": "HE-C07.json",
+      "mappingId": "school-sird-director-and-supervisor-list-hedb-114",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校25",
+      "mode": "physicalProjection",
+      "command": "sird-director-and-supervisor-list",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C08",
+      "config": "HE-C08.json",
+      "mappingId": "school-sird-opendata-website-list-hedb-114",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校26",
+      "mode": "physicalProjection",
+      "command": "sird-opendata-website-list",
+      "businessOptions": [
+        "--skip-url-checks"
+      ],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-C09",
+      "config": "HE-C09.json",
+      "mappingId": "school-foreign-language-teacher-and-student-hedb-113",
+      "sourceFileName": "115【校庫】校務類(已剔30+).xls",
+      "sourceSheet": "校11",
+      "mode": "physicalProjection",
+      "command": "foreign-language-teacher-and-student",
+      "businessOptions": [],
+      "validationStatus": "readonly_business_plan_matched",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "HE-T04",
+      "config": "HE-T04.json",
+      "mappingId": "teacher-professional-counselor-hedb",
+      "sourceFileName": "115【校庫】教職類.xls",
+      "sourceSheet": "職3-1",
+      "mode": "plain",
+      "command": "teacher-professional-counselor",
+      "businessOptions": [
+        "--source",
+        "hedb"
+      ],
+      "validationStatus": "imported_and_independently_verified",
+      "normalizationAndSchemaPassed": true
+    },
+    {
+      "id": "TV-28",
+      "config": "TV-28.json",
+      "mappingId": "teacher-professional-counselor-tvedb",
+      "sourceFileName": "教職類.xlsx",
+      "sourceSheet": "教8-1",
+      "mode": "plain",
+      "command": "teacher-professional-counselor",
+      "businessOptions": [
+        "--source",
+        "tvedb"
+      ],
+      "validationStatus": "imported_and_independently_verified",
+      "normalizationAndSchemaPassed": true
+    }
+  ],
+  "acceptance": {
+    "originalRowsCompared": 219096,
+    "originalCellsCompared": 3933901,
+    "businessRowsCompared": 736043,
+    "existingDirectRegressionPassed": 14,
+    "productionWrites": 0,
+    "commit": null
+  },
+  "professionalCounselorAcceptance": {
+    "sourceRows": 140,
+    "insertedRows": 140,
+    "databaseRowsMatched": 140,
+    "viewRowsMatched": 140,
+    "repeatInsertedRows": 0,
+    "zeroDefaultCells": 3,
+    "year": 115
+  }
+}

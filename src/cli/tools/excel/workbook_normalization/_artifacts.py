@@ -25,7 +25,9 @@ def write_normalized_artifacts(
     *,
     config_sha256: str,
     source_conversion: dict | None = None,
+    input_contract: dict | None = None,
 ) -> dict:
+    shared_provenance = profile.config_schema != "ipweb.accounting.normalization-config.v1"
     data_checksum = checksum_rows(normalized.data_rows)
     source_data_checksum = checksum_rows(normalized.source_data_rows)
     expected_data_checksum = checksum_rows(normalized.expected_data_rows)
@@ -67,21 +69,50 @@ def write_normalized_artifacts(
             output_data_checksum=output_data_checksum,
         )
         success = all(check["passed"] for check in checks)
+        input_contract = input_contract or {
+            "status": "unchecked",
+            "declared": False,
+            "requiredNonEmptyFields": [],
+            "reason": "Mapping does not declare targetRequirements.",
+            "fieldChecks": [],
+            "issues": [],
+        }
+        input_contract_status = input_contract["status"]
+        import_readiness = "blocked" if input_contract_status == "blocked" else "requires_cli_validation"
 
         source_row_mapping = row_mapping(normalized)
         column_mapping = [
             {"outputColumn": output_index + len(normalized.headers) - len(rule.headers), "outputHeader": header,
              "sourceColumn": source_index,
              "sourceHeader": rule.source_headers[-1][source_index - 1]
-                 if source_index <= len(rule.source_headers[-1]) else ""}
+                 if source_index is not None and source_index <= len(rule.source_headers[-1]) else ""}
             for output_index, (header, source_index) in enumerate(
                 zip(normalized.headers[-len(rule.headers):], normalized.column_mapping or []), start=1)
         ]
-        teacher_profile = profile.config_schema == "ipweb.teacher.normalization-config.v1"
+        for item in column_mapping:
+            if item["sourceColumn"] is None:
+                item["reason"] = next(entry["reason"] for entry in rule.missing_columns or [] if entry["outputColumn"] == item["outputColumn"])
+        # Existing projection ledgers remain authoritative for their specialized output columns.
+        if rule.physical_projection is not None:
+            column_mapping = [{"outputColumn": normalized.headers.index(item["targetHeader"]) + 1,
+                               "outputHeader": item["targetHeader"], "sourceColumn": item["sourceColumn"],
+                               "sourceHeader": rule.source_headers[-1][item["sourceColumn"] - 1]}
+                              for item in rule.physical_projection["columns"]]
+        raw_source = Path(source_conversion["convertedPath"]) if source_conversion else source
+        raw_matrix = read_sheet_matrix(raw_source, read_workbook(raw_source)[rule.sheet_name], materialize_merged=False)
+        source_numbers = normalized.source_row_numbers or [[number] for number in (normalized.projection_metadata or {}).get("sourceRowNumbers", [])]
+        width = max(len(row) for row in rule.source_headers)
+        retained_numbers = sorted({number for numbers in source_numbers for number in numbers})
+        original_rows = [{"sourceRowNumber": number, "sourceValues": pad_row(list(raw_matrix[number - 1]), max(width, len(raw_matrix[number - 1])))}
+                         for number in retained_numbers]
+        output_ledger = [{"outputRowNumber": index + 2, "sourceRows": numbers, "outputValues": values}
+                         for index, (numbers, values) in enumerate(zip(source_numbers, normalized.data_rows))]
+
 
         manifest = {
             "schema": profile.manifest_schema,
             "configId": normalized.config_id,
+            "configSha256": config_sha256,
             "generatedUtc": dt.datetime.now(dt.UTC).isoformat(),
             "sourcePath": str(source),
             "sourceSha256": source_hash_after,
@@ -92,6 +123,7 @@ def write_normalized_artifacts(
             "sourceDataChecksum": source_data_checksum,
             "outputPath": str(output_xlsx),
             "outputSha256": output_hash,
+            "outputSheet": rule.sheet_name,
             "outputFileNamePrefix": rule.file_name_prefix,
             "outputReportName": rule.report_name,
             "headers": normalized.headers,
@@ -100,38 +132,42 @@ def write_normalized_artifacts(
             "expectedDataChecksum": expected_data_checksum,
             "allowedDataRowTransforms": rule.allowed_data_row_transforms or [],
             "appliedDataRowTransforms": normalized.applied_data_row_transforms,
+            "sourceRowMapping": source_row_mapping,
+            "normalizationSuccess": success,
+            "inputContractStatus": input_contract_status,
+            "inputContract": input_contract,
+            "importReadiness": import_readiness,
         }
+        if rule.target_table is not None:
+            manifest["targetTable"] = rule.target_table
 
         if normalized.projection_metadata is not None:
             manifest.update(normalized.projection_metadata)
         if provenance is not None:
             manifest.update(provenance)
-            manifest["outputSheet"] = rule.sheet_name
 
         report = {
             "schema": profile.validation_schema,
             "success": success,
+            "normalizationSuccess": success,
+            "inputContractStatus": input_contract_status,
+            "inputContract": input_contract,
+            "importReadiness": import_readiness,
             "checks": checks,
             "manifestPath": str(manifest_path),
         }
 
-        if teacher_profile:
-            report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
-                          configSha256=config_sha256, sourceRowMapping=source_row_mapping,
-                          columnMappings=column_mapping, isolatedRows=[])
-            if (len(normalized.source_data_rows) == len(normalized.source_row_numbers or [])
-                    and all(len(rows) == 1 for rows in normalized.source_row_numbers or [])):
-                report["sourceDataRows"] = [
-                    {"sourceRowNumber": rows[0], "sourceValues": values}
-                    for rows, values in zip(normalized.source_row_numbers, normalized.source_data_rows)
-                ]
-            if rule.skip_leading_source_rows:
-                report["skippedRows"] = normalized.skipped_source_rows or []
-            if source_conversion is not None:
-                report["sourceConversion"] = source_conversion
-            if rule.value_transforms:
-                report["valueTransformations"] = normalized.value_transformations or []
-                report["valueConversionIssues"] = normalized.value_conversion_issues or []
+        if shared_provenance:
+            report.update(sourcePath=str(source), sourceSha256=source_hash_after, sourceSheet=rule.sheet_name,
+                      outputPath=str(output_xlsx), outputSha256=output_hash,
+                      configSha256=config_sha256, sourceRowMapping=source_row_mapping,
+                      columnMappings=column_mapping, isolatedRows=[], sourceDataRows=original_rows,
+                      normalizedDataRows=output_ledger, valueTransformations=normalized.value_transformations or [],
+                      valueConversionIssues=normalized.value_conversion_issues or [])
+        if rule.skip_leading_source_rows:
+            report["skippedRows"] = normalized.skipped_source_rows or []
+        if source_conversion is not None:
+            report["sourceConversion"] = source_conversion
 
         if normalized.projection_metadata is not None:
             report.update(sourcePath=str(source), sourceSheet=rule.sheet_name,
@@ -144,21 +180,19 @@ def write_normalized_artifacts(
                 if key in normalized.projection_metadata: report[key] = normalized.projection_metadata[key]
 
         for artifact, payload in [(report_path, report), (manifest_path, manifest)]:
-            if artifact == manifest_path:
-                if teacher_profile:
-                    manifest.update(configSha256=config_sha256,
-                                    validationReportSha256=sha256_file(report_path),
-                                    columnMapping=normalized.column_mapping,
-                                    sourceRowMapping=source_row_mapping)
-                    if rule.skip_leading_source_rows:
-                        manifest["declaredLeadingSourceRowsToSkip"] = rule.skip_leading_source_rows
-                        manifest["skippedSourceRowCount"] = len(normalized.skipped_source_rows or [])
-                    if source_conversion is not None:
-                        manifest["sourceConversion"] = source_conversion
-                    if rule.value_transforms:
-                        manifest["declaredValueTransforms"] = rule.value_transforms
-                        manifest["valueTransformationCount"] = len(normalized.value_transformations or [])
-                        manifest["valueConversionIssueCount"] = len(normalized.value_conversion_issues or [])
+            if artifact == manifest_path and shared_provenance:
+                manifest.update(validationReportPath=str(report_path), validationReportSha256=sha256_file(report_path))
+                if normalized.column_mapping is not None:
+                    manifest["columnMapping"] = normalized.column_mapping
+                if rule.skip_leading_source_rows:
+                    manifest["declaredLeadingSourceRowsToSkip"] = rule.skip_leading_source_rows
+                    manifest["skippedSourceRowCount"] = len(normalized.skipped_source_rows or [])
+                if source_conversion is not None:
+                    manifest["sourceConversion"] = source_conversion
+                if rule.value_transforms:
+                    manifest["declaredValueTransforms"] = rule.value_transforms
+                    manifest["valueTransformationCount"] = len(normalized.value_transformations or [])
+                    manifest["valueConversionIssueCount"] = len(normalized.value_conversion_issues or [])
             text = json.dumps(payload, ensure_ascii=False, indent=2)
             if artifact in handles:
                 handles[artifact].write(text.encode("utf-8"))
@@ -177,10 +211,13 @@ def write_normalized_artifacts(
             "validationReportPath": str(report_path),
             "dataRowCount": len(normalized.data_rows),
             "dataChecksum": data_checksum,
+            "normalizationSuccess": success,
+            "inputContractStatus": input_contract_status,
+            "importReadiness": import_readiness,
         }
-        if teacher_profile:
+        if shared_provenance:
             item.update(outputSha256=output_hash, manifestSha256=sha256_file(manifest_path),
-                        validationReportSha256=sha256_file(report_path))
+                    validationReportSha256=sha256_file(report_path))
         return item
 
     except FileExistsError as exc:
@@ -191,11 +228,15 @@ def write_normalized_artifacts(
 
 
 def row_mapping(normalized: NormalizedSheet) -> dict:
-    source_rows = normalized.source_row_numbers or []
-    if all(rows == [normalized.source_data_start_row + index]
+    source_rows = normalized.source_row_numbers or [[number] for number in (normalized.projection_metadata or {}).get("sourceRowNumbers", [])]
+    if len(source_rows) != len(normalized.data_rows) or not source_rows or any(
+            not rows or any(not isinstance(row, int) or row < 1 for row in rows)
+            for rows in source_rows):
+        return {"kind": "unknown"}
+    if all(rows == [source_rows[0][0] + index]
            for index, rows in enumerate(source_rows)):
         return {"kind": "contiguous", "outputStartRow": 2,
-                "sourceStartRow": normalized.source_data_start_row, "count": len(source_rows)}
+                "sourceStartRow": source_rows[0][0], "count": len(source_rows)}
     return {"kind": "explicit", "rows": [
         {"outputRow": index + 2, "sourceRows": rows}
         for index, rows in enumerate(source_rows)]}

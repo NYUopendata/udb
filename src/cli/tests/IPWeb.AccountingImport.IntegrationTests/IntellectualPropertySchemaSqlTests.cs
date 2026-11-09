@@ -1,7 +1,7 @@
 using Dapper;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 using Microsoft.Data.SqlClient;
@@ -73,7 +73,7 @@ public sealed class IntellectualPropertySchemaSqlTests
     {
         var row = new IntellectualPropertyDataModel(0,"000000000000",1,"HEDB",113,"UNI","A",1.25m,
             "Y","N","2026/10/21 00:00:00","Robot",1,"Cash","-","學校");
-        return new SqlIntellectualPropertyPersistence(new SqlAccountingDbContextFactory(db.ConnectionString),new DapperSysSequenceService())
+        return new SqlIntellectualPropertyPersistence(new SqlAccountingDbContextFactory(db.ConnectionString),new DapperSysSequenceService(database: null))
             .Commit(new(false,[row],[]),new("source.xlsx",null,false,"json",null,ReportPersistenceTarget.Mssql));
     }
 }

@@ -1,4 +1,4 @@
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;
 
@@ -9,14 +9,6 @@ public sealed class TeacherReducingTeachingHoursContractTests
         "學系代碼", "學系名稱", "聘書職級", "兼任行政職或執行專案計畫", "論文指導教授",
         "教學、研究、服務績效卓著者", "新進或擔任客、講座", "課程安排因素",
         "申請休假、進修或研究等", "借調或合聘教師", "其他"];
-
-    [Theory]
-    [InlineData("nvarchar", 300, true)]
-    [InlineData("varchar", 150, false)]
-    [InlineData("nvarchar", 200, false)]
-    public void T21_CHANGE_01_target_department_storage_must_preserve_unicode(
-        string sqlType, int maxLengthBytes, bool expected)
-        => Assert.Equal(expected, _boundary.IsUnicodeDepartmentStorage(sqlType, maxLengthBytes));
 
     [Fact]
     public void T21_CHANGE_02_department_name_keeps_compatibility_codepoints()

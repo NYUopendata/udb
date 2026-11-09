@@ -1,4 +1,4 @@
-using IPWeb.AccountingImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.CommandLine;
 
 namespace IPWeb.ResearchImport.IntellectualProperty.Tests;
 

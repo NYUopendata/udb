@@ -1,6 +1,6 @@
 using Dapper;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using Microsoft.Data.SqlClient;
 
@@ -16,7 +16,7 @@ public sealed class PrivateCurrentExpenditureRollbackSqlTests
         AccountingRollbackSchema.Create(database, "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE");
         var connectionString = database.ConnectionString;
         var before = Snapshot(connectionString);
-        var adapter = new SqlPrivateCurrentExpenditurePersistence(new SqlAccountingDbContextFactory(connectionString), new DapperSysSequenceService());
+        var adapter = new SqlPrivateCurrentExpenditurePersistence(new SqlAccountingDbContextFactory(connectionString), new DapperSysSequenceService(database: null));
         Assert.Throws<ArgumentException>(() => adapter.Commit(Plan("KEY", new string('X', 13)), Request));
         Assert.Equal(before, Snapshot(connectionString));
     }
@@ -46,7 +46,7 @@ public sealed class PrivateCurrentExpenditureRollbackSqlTests
         AccountingRollbackSchema.Create(database, "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE");
         using var connection = new SqlConnection(database.ConnectionString);
         var original = connection.ExecuteScalar<string>("SELECT * FROM dbo.ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE WHERE CURRENT_EXPENDITURE_KEY='000000000001' FOR JSON PATH, INCLUDE_NULL_VALUES");
-        var adapter = new SqlPrivateCurrentExpenditurePersistence(new SqlAccountingDbContextFactory(database.ConnectionString), new DapperSysSequenceService());
+        var adapter = new SqlPrivateCurrentExpenditurePersistence(new SqlAccountingDbContextFactory(database.ConnectionString), new DapperSysSequenceService(database: null));
         adapter.Commit(Plan("KEY", "KEY"), Request);
         var firstRound = string.Concat(connection.Query<string>("SELECT * FROM dbo.ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE ORDER BY RPT_SEQ FOR JSON PATH, INCLUDE_NULL_VALUES"));
         adapter.Commit(Plan("KEY", "KEY"), Request);
@@ -73,7 +73,7 @@ public sealed class PrivateCurrentExpenditureRollbackSqlTests
     {
         public string[] GetsysKey(IAccountingDbContext context, string id, int count)
         {
-            var keys = new DapperSysSequenceService().GetsysKey(context, id, count);
+            var keys = new DapperSysSequenceService(database: null).GetsysKey(context, id, count);
             keys[^1] = occupiedKey;
             return keys;
         }

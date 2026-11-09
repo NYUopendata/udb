@@ -1,5 +1,5 @@
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.School;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.School;
 using IPWeb.AccountingImport.Contracts.School;
 
 namespace IPWeb.AccountingImport.FunctionalTests;

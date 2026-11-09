@@ -3,15 +3,26 @@ using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 namespace IPWeb.AccountingImport.Contracts.Research;
 [DataContract("research.spin_out.sourcerow")]
-public sealed record SpinOutSourceRow(int RowNumber, ImmutableArray<string> Cells);
+public sealed record SpinOutSourceRow(int RowNumber, ImmutableArray<string> Cells)
+{
+    public string? OriginalSourceSheet { get; init; }
+    public ImmutableArray<string> OriginalSourceCells { get; init; } = [];
+}
 [DataContract("research.spin_out.university")]
 public sealed record SpinOutUniversity(string UniversityId, string UniversityKey, string UniversityName, string? EducationSystem, string? BuildType, bool IsOld, string? State);
 [DataContract("research.spin_out.source")]
-public sealed record SpinOutSource(string OriginalPath, ImmutableArray<string> Headers, ImmutableArray<SpinOutSourceRow> Rows, ImmutableArray<SpinOutUniversity> Universities);
+public sealed record SpinOutSource(string OriginalPath, ImmutableArray<string> Headers, ImmutableArray<SpinOutSourceRow> Rows, ImmutableArray<SpinOutUniversity> Universities, bool SupplementMissingUniversities = true);
 [DataContract("research.spin_out.validated")]
 public sealed record SpinOutValidated(SpinOutSource Source);
 [DataContract("research.spin_out.warning")]
-public sealed record SpinOutWarning(string Code, string Message, int SourceRow, int Year, string UniversityCode, string Field, string RawValue);
+public sealed record SpinOutWarning(string Code, string Message, int SourceRow, int Year, string UniversityCode, string Field, string RawValue)
+{
+    public ImmutableArray<string> OriginalCells { get; init; } = [];
+    public string? OriginalSourcePath { get; init; }
+    public string? OriginalSourceSheet { get; init; }
+    public int? OriginalSourceRowNumber { get; init; }
+    public ImmutableArray<string> OriginalSourceCells { get; init; } = [];
+}
 [DataContract("research.spin_out.company")]
 public sealed record SpinOutCompany(int SourceRow, int Year, string UniversityId, string UniversityKey, int Count, decimal Investment, decimal FeedbackFund, ImmutableArray<int> EmployeeCounts, bool IsZeroFill);
 [DataContract("research.spin_out.ruled")]

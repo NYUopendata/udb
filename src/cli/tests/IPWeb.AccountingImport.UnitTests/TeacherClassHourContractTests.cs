@@ -1,10 +1,22 @@
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.UnitTests;
 
 public sealed class TeacherClassHourContractTests
 {
+    [Theory]
+    [InlineData("114")]
+    [InlineData("115")]
+    [InlineData("116")]
+    public void Source_year_is_preserved_for_each_import_period(string year)
+    {
+        var row = new TeacherClassHourRow(2, year, "上", "0001", "某師", "男", "TW", "編制內", "專任", "011", "某系", null, null, "一般教師", "", "教授", "0", "在職", "T-1", null, null);
+        var target = Assert.Single(new TeacherClassHourApplyBusinessRulesStage().Execute([row], TeacherClassHourSourceKind.Tvedb));
+        Assert.Equal(year, target.Year);
+        Assert.Equal("N", target.Active);
+    }
+
     [Fact]
     public void Tvedb_normalized_rows_retain_zero_hours_and_original_row_number()
     {

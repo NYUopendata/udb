@@ -1,4 +1,4 @@
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.UnitTests;
@@ -10,8 +10,8 @@ public sealed class StatTeacherIntegrationArchitectureTests
     {
         var importer = typeof(StatTeacherIntegrationImporter);
         Assert.Equal(typeof(ImportRequest), Assert.Single(importer.GetMethod("Import")!.GetParameters()).ParameterType);
-        Assert.Null(importer.Assembly.GetType("IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedPipelineContext"));
-        Assert.Null(importer.Assembly.GetType("IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedStageExecution"));
-        Assert.Null(importer.Assembly.GetType("IPWeb.AccountingImport.Cli.Teacher.StatTeacherIntegrationSeedErrorMapper"));
+        Assert.Null(importer.Assembly.GetType("IPWeb.ReportImport.Cli.Teacher.StatTeacherIntegrationSeedPipelineContext"));
+        Assert.Null(importer.Assembly.GetType("IPWeb.ReportImport.Cli.Teacher.StatTeacherIntegrationSeedStageExecution"));
+        Assert.Null(importer.Assembly.GetType("IPWeb.ReportImport.Cli.Teacher.StatTeacherIntegrationSeedErrorMapper"));
     }
 }

@@ -1,0 +1,226 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-foreign-language-teacher-and-student-hedb-113",
+      "fileNamePattern": "^115【校庫】校務類\\(已剔30\\+\\)\\.xls$",
+      "sheetName": "校11",
+      "sourceHeaders": [
+        [
+          "本表含研究學院相關資料，已增加單位類別欄位提供區分，若單位類別無研究學院，表示該表無填報研究學院相關資料",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          "校15.開設全外語授課之院、系所、學位學程統計表(10月)",
+          ""
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "統計處單位代碼",
+          "全外語授課之單位名稱\n(中文名稱)",
+          "學制代碼",
+          "學制班別",
+          "授課語言",
+          "修習全英(外)語院、系所、學位學程之學生男、女人數",
+          "修習全英(外)語院、系所、學位學程之學生男、女人數",
+          "修習全英(外)語院、系所、學位學程之學生男、女人數",
+          "修習全英(外)語院、系所、學位學程之學生男、女人數",
+          "全外語授課之院、系所、學位學程教師人數",
+          "全外語授課之院、系所、學位學程教師人數",
+          "單位類別"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "統計處單位代碼",
+          "全外語授課之單位名稱\n(中文名稱)",
+          "學制代碼",
+          "學制班別",
+          "授課語言",
+          "本國學生數",
+          "本國學生數",
+          "境外學生數",
+          "境外學生數",
+          "專任",
+          "兼任",
+          "單位類別"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "統計處單位代碼",
+          "全外語授課之單位名稱\n(中文名稱)",
+          "學制代碼",
+          "學制班別",
+          "授課語言",
+          "男",
+          "女",
+          "男",
+          "女",
+          "專任",
+          "兼任",
+          "單位類別"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "新制學系代碼",
+        "學系名稱",
+        "學制代碼",
+        "學制名稱",
+        "授課語言",
+        "本國學生男",
+        "本國學生女",
+        "境外學生男",
+        "境外學生女",
+        "專任師資",
+        "兼任師資",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校15-hedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "新制學系代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學制代碼"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "授課語言"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "本國學生男"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "本國學生女"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "境外學生男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "境外學生女"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "專任師資"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "兼任師資"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "164": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          }
+        },
+        "headerRows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "headerMergedRanges": [
+          "A2:N2",
+          "A3:A5",
+          "B3:B5",
+          "C3:C5",
+          "D3:D5",
+          "E3:E5",
+          "F3:F5",
+          "G3:G5",
+          "H3:H5",
+          "I3:L3",
+          "M3:N3",
+          "O3:O5",
+          "I4:J4",
+          "K4:L4",
+          "M4:M5",
+          "N4:N5"
+        ],
+        "constantColumns": [],
+        "absentColumns": [
+          "學制名稱"
+        ]
+      },
+      "target": {
+        "titleZh": "校15開設全外語授課統計-hedb",
+        "legacyForm": "FrmForeignLanguageTeacherAndStudent.cs",
+        "table": "SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_ONLY_PROGRAM_TEACHING_STASTIC",
+        "dataSource": "HEDB"
+      }
+    }
+  ]
+}

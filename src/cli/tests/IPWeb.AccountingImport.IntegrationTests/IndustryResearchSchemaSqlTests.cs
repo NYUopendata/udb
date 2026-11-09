@@ -1,7 +1,7 @@
 using Dapper;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Infrastructure.Database;
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 using Microsoft.Data.SqlClient;
@@ -101,7 +101,7 @@ public sealed class IndustryResearchSchemaSqlTests
         {
             var row=new IndustryResearchDataModel(0,"000000000000",1,"HEDB",113,"UNI","T","N",1,"Y","N","2026/10/06 00:00:00","Robot",1,"學校");
             var plan=new IndustryResearchWritePlan(false,row.TRX_DATE,[row,row with{NT=2,PROJECT_CATEGORY="A"}]);
-            return new SqlIndustryResearchPersistence(new SqlAccountingDbContextFactory(ConnectionString),new DapperSysSequenceService())
+            return new SqlIndustryResearchPersistence(new SqlAccountingDbContextFactory(ConnectionString),new DapperSysSequenceService(database: null))
                 .Commit(plan,new("source.xlsx",null,false,"json",null,ReportPersistenceTarget.Mssql));
         }
         public void Execute(string sql) { using var connection=new SqlConnection(ConnectionString);connection.Execute(sql); }

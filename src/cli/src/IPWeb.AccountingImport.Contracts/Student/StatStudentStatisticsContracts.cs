@@ -9,7 +9,8 @@ public sealed record StatStudentStatisticsImportRequest(
     bool DryRun,
     string OutputFormat,
     StatStudentStatisticsPersistenceTarget Target = StatStudentStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string DataSource = "STAT");
 
 [DataContract("student.stat_student_statistics.persistence_target")]
 public enum StatStudentStatisticsPersistenceTarget
@@ -45,13 +46,14 @@ public sealed record StatStudentStatisticsRawRow(
     string UniversityId,
     string DepartmentId,
     string DepartmentName,
-    string Dns,
-    string Level,
+    string? Dns,
+    string? Level,
     string? Class,
     string? CountyName,
     string? Total,
     string Male,
-    string Female);
+    string Female,
+    string? EducationSystemName = null);
 
 [DataContract("student.stat_student_statistics.graduate_raw_row")]
 public sealed record StatStudentStatisticsGraduateRawRow(
@@ -61,8 +63,8 @@ public sealed record StatStudentStatisticsGraduateRawRow(
     string UniversityId,
     string DepartmentId,
     string DepartmentName,
-    string Dns,
-    string Level,
+    string? Dns,
+    string? Level,
     string? Class,
     string? CountyName,
     string? GraduateTotal,
@@ -73,7 +75,8 @@ public sealed record StatStudentStatisticsGraduateRawRow(
     string MinorGraduateFemale,
     string? DoubleMajorGraduateTotal,
     string DoubleMajorGraduateMale,
-    string DoubleMajorGraduateFemale);
+    string DoubleMajorGraduateFemale,
+    string? EducationSystemName = null);
 
 [DataContract("student.stat_student_statistics.count_kind")]
 public enum StatStudentStatisticsCountKind { Normal, Graduate, Minor, DoubleMajor }
@@ -221,6 +224,7 @@ public enum StatStudentStatisticsField
     DoubleMajorGraduateTotal,
     DoubleMajorGraduateMale,
     DoubleMajorGraduateFemale,
+    EducationSystemName,
 }
 
 [DataContract("student.stat_student_statistics.slice_mode")]

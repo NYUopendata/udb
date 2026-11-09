@@ -23,7 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\IP.Report.Domain\IP.Report.Domain.csproj" />
     <ProjectReference Include="..\..\src\IPWeb.AccountingImport.Contracts\IPWeb.AccountingImport.Contracts.csproj" />
-    <ProjectReference Include="..\..\src\IPWeb.AccountingImport.Cli\IPWeb.AccountingImport.Cli.csproj" />
+    <ProjectReference Include="..\..\src\IPWeb.ReportImport.Cli\IPWeb.ReportImport.Cli.csproj" />
   </ItemGroup>
 
   <ItemGroup>

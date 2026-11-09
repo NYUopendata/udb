@@ -3,9 +3,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using IPWeb.AccountingImport.Cli.Student;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Student;
 using NSubstitute;
@@ -30,7 +30,7 @@ public sealed class School9NormalizedTests
     {
         using var output=new StringWriter();using var error=new StringWriter();
         string[] args=combined?["student-stat-accommodation-status","import","--freshman-file","fresh.xlsx","--target","json","--output","out.json"]:["student-stat-accommodation-status","import","--file","absent.xlsx","--grade","1","--target","json","--output","out.json"];
-        var exit=IPWeb.AccountingImport.Cli.CommandLine.StatAccommodationStatusCommand.Run(args,output,error);
+        var exit=IPWeb.ReportImport.Cli.CommandLine.StatAccommodationStatusCommand.Run(args,output,error);
         Assert.Equal(2,exit);Assert.Contains("InvalidNormalizedInput",output.ToString());
     }
     [Fact]

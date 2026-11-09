@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.Teacher;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.UnitTests;
@@ -63,6 +63,58 @@ public sealed class TeacherClassHourProvenanceTests
         using var fixture = new ManifestFixture("teacher-class-hour-114-hedb");
         var workbook = fixture.Workbook with { Rows = [new WorksheetRow(2, new string[21]), new WorksheetRow(4, new string[21])] };
         Assert.Throws<InvalidDataException>(() => new TeacherClassHourReadSourceStage(fixture.Policy).Execute(workbook, fixture.ManifestPath));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Current_hedb_validates_actual_source_cells_even_when_file_hashes_match(bool tamper)
+    {
+        using var fixture = new ManifestFixture("teacher-class-hour-hedb-current");
+        using (var doc = DocumentFormat.OpenXml.Packaging.SpreadsheetDocument.Create(fixture.OriginalPath, DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook))
+        {
+            var book = doc.AddWorkbookPart();
+            book.Workbook = new DocumentFormat.OpenXml.Spreadsheet.Workbook();
+            var part = book.AddNewPart<DocumentFormat.OpenXml.Packaging.WorksheetPart>();
+            var data = new DocumentFormat.OpenXml.Spreadsheet.SheetData();
+            part.Worksheet = new DocumentFormat.OpenXml.Spreadsheet.Worksheet(data);
+            book.Workbook.Append(new DocumentFormat.OpenXml.Spreadsheet.Sheets(new DocumentFormat.OpenXml.Spreadsheet.Sheet { Id = book.GetIdOfPart(part), SheetId = 1, Name = "教1" }));
+            for (uint n = 1; n <= 3; n++)
+            {
+                var row = new DocumentFormat.OpenXml.Spreadsheet.Row { RowIndex = n };
+                for (var i = 0; i < HedbHeaders.Length; i++)
+                    row.Append(new DocumentFormat.OpenXml.Spreadsheet.Cell
+                    {
+                        CellReference = ((char)('A' + i)).ToString() + n,
+                        DataType = DocumentFormat.OpenXml.Spreadsheet.CellValues.InlineString,
+                        InlineString = new DocumentFormat.OpenXml.Spreadsheet.InlineString(new DocumentFormat.OpenXml.Spreadsheet.Text(n == 1 ? HedbHeaders[i] : "115"))
+                    });
+                data.Append(row);
+            }
+        }
+        var configPath = fixture.OutputPath + ".config.json";
+        var mapping = new { id = "teacher-class-hour-hedb-current" };
+        File.WriteAllText(configPath, JsonSerializer.Serialize(new { schema = "ipweb.teacher.normalization-config.v1", mappings = new[] { mapping } }));
+        string HashFile(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
+        fixture.Mutate(root =>
+        {
+            root["sourceSha256"] = HashFile(fixture.OriginalPath);
+            root["configPath"] = configPath;
+            root["configSha256"] = HashFile(configPath);
+            root["configMapping"] = JsonSerializer.SerializeToNode(mapping);
+            root["sourceDataStartRow"] = 2;
+            root["sourceDataEndRow"] = 3;
+            root["sourceHeaderRows"] = new JsonArray(1);
+            root["sourceRowMapping"]!["sourceStartRow"] = 2;
+            root.Remove("sourceConversion");
+        });
+        var values = Enumerable.Repeat("115", 21).ToArray();
+        if (tamper) values[17] = "999";
+        var workbook = fixture.Workbook with { Rows = [new WorksheetRow(2, values), new WorksheetRow(3, Enumerable.Repeat("115", 21).ToArray())] };
+        if (tamper)
+            Assert.Throws<InvalidDataException>(() => new TeacherClassHourReadSourceStage().Execute(workbook, fixture.ManifestPath));
+        else
+            Assert.Equal(new[] { 2, 3 }, new TeacherClassHourReadSourceStage().Execute(workbook, fixture.ManifestPath).OriginalRowNumbers);
     }
 
     private sealed class ManifestFixture : IDisposable

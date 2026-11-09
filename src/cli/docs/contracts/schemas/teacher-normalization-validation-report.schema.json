@@ -59,15 +59,464 @@
       }
     },
     "sourcePath": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "sourceSheet": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "configSha256": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"
     },
+    "sourceRowMapping": {
+      "$ref": "#/$defs/sourceRowMapping"
+    },
+    "sourceDataRows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceRowNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "sourceRowNumber",
+          "sourceValues"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "columnMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "outputColumn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputHeader": {
+            "type": "string"
+          },
+          "sourceColumn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "sourceHeader": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "outputColumn",
+          "outputHeader",
+          "sourceColumn",
+          "sourceHeader"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "isolatedRows": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sourceConversion": {
+      "type": "object",
+      "required": [
+        "kind",
+        "toolVersion",
+        "convertedPath",
+        "convertedSha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "libreoffice_xls_to_xlsx"
+        },
+        "toolVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "convertedPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "convertedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "normalizationSuccess": {
+      "type": "boolean"
+    },
+    "inputContractStatus": {
+      "enum": [
+        "passed",
+        "blocked",
+        "unchecked"
+      ]
+    },
+    "inputContract": {
+      "type": "object",
+      "required": [
+        "status",
+        "declared",
+        "requiredNonEmptyFields",
+        "reason",
+        "fieldChecks",
+        "issues"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "blocked",
+            "unchecked"
+          ]
+        },
+        "declared": {
+          "type": "boolean"
+        },
+        "requiredNonEmptyFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fieldChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "status",
+              "checkedOutputRowCount",
+              "nonEmptyOutputRowCount",
+              "blankOutputRows",
+              "blankSourceRowNumbers",
+              "literalZeroOutputRows",
+              "literalZeroSourceRowNumbers",
+              "sourceRowTrace"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "present",
+                  "blank",
+                  "absent"
+                ]
+              },
+              "checkedOutputRowCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "nonEmptyOutputRowCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blankOutputRows": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              },
+              "blankSourceRowNumbers": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "literalZeroOutputRows": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              },
+              "literalZeroSourceRowNumbers": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "absentOutputRows": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              },
+              "absentSourceRowNumbers": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "sourceRowTrace": {
+                "enum": [
+                  "complete",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "field",
+              "reason",
+              "outputRows",
+              "sourceRowNumbers",
+              "sourceRowTrace"
+            ],
+            "properties": {
+              "code": {
+                "enum": [
+                  "RequiredFieldAbsent",
+                  "RequiredValueBlank"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputRows": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              },
+              "sourceRowNumbers": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "sourceRowTrace": {
+                "enum": [
+                  "complete",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "importReadiness": {
+      "enum": [
+        "blocked",
+        "requires_cli_validation"
+      ]
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "outputPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "outputSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "normalizedDataRows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "outputRowNumber": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "sourceRows": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "outputValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "outputRowNumber",
+          "sourceRows",
+          "outputValues"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "valueTransformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceRowNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceColumn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "outputColumn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceValue": {
+            "type": "string"
+          },
+          "outputValue": {
+            "type": "string"
+          },
+          "operation": {
+            "const": "mapText"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "sourceRowNumber",
+          "sourceColumn",
+          "outputColumn",
+          "sourceValue",
+          "outputValue"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "valueConversionIssues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceRowNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceColumn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "outputColumn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceValue": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "sourceRowNumber",
+          "sourceColumn",
+          "outputColumn",
+          "sourceValue",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "skippedRows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceRowNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "sourceRowNumber",
+          "sourceValues",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
     "sourceRowMapping": {
       "type": "object",
       "required": [
@@ -77,7 +526,8 @@
         "kind": {
           "enum": [
             "contiguous",
-            "explicit"
+            "explicit",
+            "unknown"
           ]
         },
         "outputStartRow": {
@@ -103,14 +553,15 @@
             "properties": {
               "outputRow": {
                 "type": "integer",
-                "minimum": 1
+                "minimum": 2
               },
               "sourceRows": {
                 "type": "array",
                 "items": {
                   "type": "integer",
                   "minimum": 1
-                }
+                },
+                "minItems": 1
               }
             },
             "additionalProperties": false
@@ -118,62 +569,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "sourceDataRows": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["sourceRowNumber", "sourceValues"],
-        "properties": {
-          "sourceRowNumber": {"type": "integer", "minimum": 1},
-          "sourceValues": {"type": "array", "items": {"type": "string"}}
-        },
-        "additionalProperties": false
-      }
-    },
-    "columnMappings": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "outputColumn",
-          "outputHeader",
-          "sourceColumn",
-          "sourceHeader"
-        ],
-        "properties": {
-          "outputColumn": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "outputHeader": {
-            "type": "string"
-          },
-          "sourceColumn": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "sourceHeader": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      }
-    },
-    "isolatedRows": {
-      "type": "array"
-    },
-    "sourceConversion": {
-      "type": "object",
-      "required": ["kind", "toolVersion", "convertedPath", "convertedSha256"],
-      "properties": {
-        "kind": {"const": "libreoffice_xls_to_xlsx"},
-        "toolVersion": {"type": "string", "minLength": 1},
-        "convertedPath": {"type": "string", "minLength": 1},
-        "convertedSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
-      },
-      "additionalProperties": false
     }
-  },
-  "additionalProperties": false
+  }
 }

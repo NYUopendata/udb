@@ -2,8 +2,8 @@ using System.Reflection;
 using ArchUnitNET.Domain;
 using ArchUnitNET.Loader;
 using ArchUnitNET.xUnit;
-using IPWeb.AccountingImport.Cli.Student;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
 
@@ -24,7 +24,7 @@ public sealed class StudentSeedBoundaryTests
     {
         var assembly = typeof(StatForeignStudentStatisticsImporter).Assembly;
         var importers = assembly.GetTypes()
-            .Where(static type => type.IsPublic && type.Namespace == "IPWeb.AccountingImport.Cli.Student"
+            .Where(static type => type.IsPublic && type.Namespace == "IPWeb.ReportImport.Cli.Student"
                 && type.Name.EndsWith("Importer", StringComparison.Ordinal))
             .ToArray();
 
@@ -46,7 +46,7 @@ public sealed class StudentSeedBoundaryTests
     public void Foreign_student_importer_does_not_call_stage_implementations_or_commit_port()
     {
         Assert.Null(typeof(StatForeignStudentStatisticsImporter).Assembly.GetType(
-            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsPipelineStages"));
+            "IPWeb.ReportImport.Cli.Student.StatForeignStudentStatisticsPipelineStages"));
         Classes().That().Are(typeof(StatForeignStudentStatisticsImporter)).Should().NotCallAny(
             MethodMembers().That().AreDeclaredIn(typeof(StatForeignStudentStatisticsWorksheetReader))
                 .And().HaveNameContaining("Read"))

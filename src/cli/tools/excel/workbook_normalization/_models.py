@@ -23,7 +23,7 @@ class NormalizedSheet:
     applied_data_row_transforms: list[str]
     projection_metadata: dict | None = None
     source_row_numbers: list[list[int]] | None = None
-    column_mapping: list[int] | None = None
+    column_mapping: list[int | None] | None = None
     value_transformations: list[dict] | None = None
     value_conversion_issues: list[dict] | None = None
     skipped_source_rows: list[dict] | None = None
@@ -55,9 +55,12 @@ class NormalizationRule:
     unpivot: dict | None = None
     physical_projection: dict | None = None
     exclusive_group: str | None = None
-    column_mapping: list[int] | None = None
+    column_mapping: list[int | None] | None = None
     value_transforms: list[dict] | None = None
     skip_leading_source_rows: int = 0
+    required_non_empty_fields: list[str] | None = None
+    target_table: str | None = None
+    missing_columns: list[dict] | None = None
 
 
 @dataclass(frozen=True)

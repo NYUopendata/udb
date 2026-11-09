@@ -1,6 +1,6 @@
 using System.Globalization;
 using Dapper;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Teacher;
 using Microsoft.Data.SqlClient;
 

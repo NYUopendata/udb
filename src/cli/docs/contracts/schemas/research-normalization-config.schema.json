@@ -1,0 +1,822 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.research.normalization-config.schema.json",
+  "title": "research_normalization_config",
+  "x-documentation": {
+    "version": "1.0.0",
+    "status": "implemented",
+    "lastUpdated": "2026-11-04",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-05-26",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
+  "type": "object",
+  "required": [
+    "schema",
+    "mappings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ipweb.research.normalization-config.v1"
+    },
+    "mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fileNamePattern",
+          "sheetName",
+          "sourceHeaders",
+          "headers"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fileNamePattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sheetName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "titleZh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "legacyForm": {
+                "type": "string",
+                "minLength": 1
+              },
+              "table": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dataSource": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "yearType": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "fileNamePrefix": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reportName": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "sourceHeaders": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "contains": {
+              "type": "array",
+              "contains": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "headers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "stopBefore": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exclusiveGroup": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Mappings in the same group are mutually exclusive source variants; multiple filename matches require --mapping-id."
+          },
+          "targetRequirements": {
+            "type": "object",
+            "required": [
+              "requiredNonEmptyFields"
+            ],
+            "properties": {
+              "requiredNonEmptyFields": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "description": "Normalized output headers that must have a non-empty value on every retained output row."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional target input contract. requiredNonEmptyFields names normalized output headers; it does not establish CLI or database import readiness."
+          },
+          "unpivot": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "const": "declared-columns-v1"
+              },
+              "canonicalSchema": {
+                "type": "string",
+                "minLength": 1
+              },
+              "idColumns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sourceColumn": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "outputHeader": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "sourceColumn",
+                    "outputHeader"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "valueColumns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sourceColumn": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "labels": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "sourceColumn",
+                    "labels"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "valueHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceRowHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceColumnHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blankValuePolicy": {
+                "const": "preserve"
+              },
+              "formulaPolicy": {
+                "const": "reject"
+              },
+              "mergedPolicy": {
+                "const": "headers-only"
+              },
+              "ledgerPolicy": {
+                "const": "all-source-cells-v1"
+              }
+            },
+            "required": [
+              "mode",
+              "canonicalSchema",
+              "idColumns",
+              "valueColumns",
+              "valueHeader",
+              "sourceRowHeader",
+              "sourceColumnHeader",
+              "blankValuePolicy",
+              "formulaPolicy",
+              "mergedPolicy",
+              "ledgerPolicy"
+            ],
+            "additionalProperties": false
+          },
+          "columnMapping": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          },
+          "missingColumns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "outputColumn": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "outputColumn",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "valueTransforms": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "scaleDecimal"
+                    },
+                    "outputColumns": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "sourceScale": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "targetScale": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "factor": {
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "decimalPlaces": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 8
+                    },
+                    "rounding": {
+                      "const": "halfAwayFromZero"
+                    },
+                    "integerInputFormat": {
+                      "const": "integer"
+                    },
+                    "fractionalInputFormat": {
+                      "const": "fixedScale"
+                    },
+                    "invalid": {
+                      "const": "preserveAndReport"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "outputColumns",
+                    "sourceScale",
+                    "targetScale",
+                    "factor",
+                    "decimalPlaces",
+                    "rounding",
+                    "integerInputFormat",
+                    "fractionalInputFormat",
+                    "invalid"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "mapText"
+                    },
+                    "outputColumns": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "mapping": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "propertyNames": {
+                        "minLength": 1
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "not": {
+                          "pattern": "^[+-]?[0-9]+(?:[.,][0-9]+)?$"
+                        }
+                      }
+                    },
+                    "unmapped": {
+                      "const": "preserve"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "outputColumns",
+                    "mapping",
+                    "unmapped",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "dataRowPolicy": {
+            "type": "object",
+            "properties": {
+              "allowedTransforms": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "materializeMergedCells",
+                    "mergePairedResultExplanationRows",
+                    "prependTargetYear",
+                    "skipBlankSpacerRows",
+                    "skipLeadingSourceRows"
+                  ]
+                }
+              },
+              "skipLeadingRows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "range": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "projection": {
+            "type": "object",
+            "required": [
+              "sourceColumns",
+              "outputColumns",
+              "requiredNumericColumns",
+              "formulaPolicy",
+              "expectedPeriods",
+              "ratioChecks",
+              "rowExclusions"
+            ],
+            "properties": {
+              "sourceColumns": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "outputColumns": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "requiredNumericColumns": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "formulaPolicy": {
+                "const": "cached-value-required"
+              },
+              "expectedPeriods": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "rowSelection": {
+                "type": "object",
+                "required": [
+                  "column",
+                  "values"
+                ],
+                "properties": {
+                  "column": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ratioChecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "column",
+                    "numeratorColumns",
+                    "denominatorColumns",
+                    "percentageDecimalPlaces"
+                  ],
+                  "properties": {
+                    "column": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "numeratorColumns": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "denominatorColumns": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "percentageDecimalPlaces": {
+                      "const": 2
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "rowExclusions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "key",
+                    "expectedValues",
+                    "reason"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "propertyNames": {
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "expectedValues": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "propertyNames": {
+                        "pattern": "^[1-9][0-9]*$"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "ledgerPolicy": {
+                "const": "all-physical-cells-v1"
+              }
+            },
+            "additionalProperties": false
+          },
+          "physicalProjection": {
+            "type": "object",
+            "required": [
+              "columns",
+              "sourceRowHeader",
+              "presenceHeader",
+              "formulaPolicy",
+              "mergedPolicy",
+              "blankRowPolicy",
+              "blankTailPolicy",
+              "numericFormats"
+            ],
+            "properties": {
+              "columns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "sourceColumn",
+                    "targetHeader"
+                  ],
+                  "properties": {
+                    "sourceColumn": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "targetHeader": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "sourceRowHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "presenceHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "formulaPolicy": {
+                "const": "reject"
+              },
+              "mergedPolicy": {
+                "enum": [
+                  "reject",
+                  "declared-header-only"
+                ]
+              },
+              "blankRowPolicy": {
+                "const": "stop-and-report-remainder"
+              },
+              "blankTailPolicy": {
+                "const": "stop-when-blank-column-index-exceeds-physical-cell-count"
+              },
+              "numericFormats": {
+                "oneOf": [
+                  {
+                    "const": {
+                      "0": "invariant-general",
+                      "49": "text"
+                    }
+                  },
+                  {
+                    "const": {
+                      "0": "binary64-g15-finite-abs-lt-1e8-scale-lte-2",
+                      "49": "binary64-g15-finite-abs-lt-1e8-scale-lte-2"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "0"
+                    ],
+                    "properties": {
+                      "0": {
+                        "const": "finite-int32-integer"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "pattern": "^[0-9]+$"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "required": [
+                        "policy",
+                        "formatCode"
+                      ],
+                      "properties": {
+                        "policy": {
+                          "const": "finite-raw-lexeme"
+                        },
+                        "formatCode": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "const": {}
+                  },
+                  {
+                    "const": {
+                      "0": "finite-int32-integer",
+                      "3": "integer-grouped"
+                    }
+                  }
+                ]
+              },
+              "sourceRowOrdinalHeader": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rowInventoryPolicy": {
+                "const": "physical-rows"
+              },
+              "headerRows": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "headerMergedRanges": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$"
+                }
+              },
+              "constantColumns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "targetHeader",
+                    "value",
+                    "reason"
+                  ],
+                  "properties": {
+                    "targetHeader": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reason": {
+                      "const": "profile-metadata"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "absentColumns": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false,
+            "dependentRequired": {
+              "sourceRowOrdinalHeader": [
+                "rowInventoryPolicy"
+              ],
+              "rowInventoryPolicy": [
+                "sourceRowOrdinalHeader"
+              ]
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "mergedPolicy": {
+                      "const": "declared-header-only"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "headerRows",
+                    "headerMergedRanges"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "rowInventoryPolicy"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "sourceRowOrdinalHeader"
+                      ]
+                    }
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "rowInventoryPolicy",
+                    "sourceRowOrdinalHeader"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

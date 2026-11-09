@@ -1,0 +1,131 @@
+{
+  "schema": "ipweb.research.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "spin-out-current",
+      "sheetName": "11503_研22",
+      "sourceHeaders": [
+        [
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。",
+          "全部學校均需呈現。"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "衍生企業數",
+        "衍生企業資本額組成之學校資源投入總金額",
+        "衍生企業回饋學校之總金額",
+        "專任教師兼職",
+        "專任教師借調",
+        "在學學生",
+        "畢業學生"
+      ],
+      "stopBefore": [],
+      "fileNamePattern": "^115【校庫】11503期_研究類\\.xlsx$",
+      "target": {
+        "dataSource": "HEDB"
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "valueTransforms": [
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            4
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            5
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            6
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            7
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            8
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            9
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        },
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            10
+          ],
+          "mapping": {
+            "NULL": ""
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        }
+      ]
+    }
+  ]
+}

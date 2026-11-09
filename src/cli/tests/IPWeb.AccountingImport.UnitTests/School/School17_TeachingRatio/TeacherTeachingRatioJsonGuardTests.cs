@@ -1,5 +1,5 @@
-using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
-using IPWeb.AccountingImport.Cli.School;
+using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
+using IPWeb.ReportImport.Cli.School;
 using IPWeb.AccountingImport.Contracts.School;
 namespace IPWeb.AccountingImport.UnitTests;
 

@@ -1,5 +1,5 @@
-using IPWeb.AccountingImport.Cli.CommandLine;
-using IPWeb.AccountingImport.Cli.Teacher;
+using IPWeb.ReportImport.Cli.CommandLine;
+using IPWeb.ReportImport.Cli.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;
 

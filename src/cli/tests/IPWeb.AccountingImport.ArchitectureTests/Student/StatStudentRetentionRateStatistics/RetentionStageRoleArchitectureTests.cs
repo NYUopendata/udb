@@ -1,6 +1,6 @@
-using IPWeb.AccountingImport.Cli.Queries;
-using IPWeb.AccountingImport.Cli.Accounting;
-using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.ReportImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.ArchitectureTests;
@@ -11,7 +11,7 @@ public sealed class RetentionStageRoleArchitectureTests
     [Fact]
     public void Report_only_parser_has_no_public_entry()
         => Assert.Null(typeof(StatStudentRetentionRateStatisticsImporter).Assembly.GetType(
-            "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsValueParser"));
+            "IPWeb.ReportImport.Cli.Student.StatStudentRetentionRateStatisticsValueParser"));
 
     /// <summary>技術guard：resolver只依materialized DTO QueryService。</summary>
     [Fact]

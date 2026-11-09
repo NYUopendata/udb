@@ -1,6 +1,6 @@
 using System.Data;
 using Dapper;
-using IPWeb.AccountingImport.Cli.Queries;
+using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Teacher;
 
 namespace IPWeb.AccountingImport.UnitTests;

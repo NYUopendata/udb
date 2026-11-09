@@ -13,6 +13,9 @@ def fail(code, message):
 def normalize_unpivot(matrix, rule, facts, merged):
     from ._normalization import find_header_block
     policy = rule.unpivot
+    if isinstance(policy, dict) and policy.get("mode") == "declared-columns-v1":
+        from ._declared_unpivot import normalize_declared_columns
+        return normalize_declared_columns(matrix, rule, facts, merged)
     expected_formats = {"0": "invariant-general", "3": "integer-grouped", "49": "text"}
     if not isinstance(policy, dict) or policy.get('formulaPolicy') != 'reject' or policy.get('mergedPolicy') != 'reject' or policy.get('numericFormats') != expected_formats or policy.get('blankTailPolicy') != 'stop-when-blank-column-index-exceeds-physical-cell-count':
         fail('InvalidUnpivotConfig', 'Explicit physical-cell and display policies are required.')

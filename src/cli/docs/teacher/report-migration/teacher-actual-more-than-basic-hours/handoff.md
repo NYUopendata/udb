@@ -1,5 +1,7 @@
 # 教20-1 目前狀態與交接
 
+2026-11-04 最新裁定：使用者要求系名直接寫入，撤銷必須使用 nvarchar 的限制；文字 NULL 轉空。當期高教來源改依[直接寫入契約](../teacher-direct-storage-20261104.md)處理，驗收與補匯見[當期紀錄](../teacher-direct-storage-acceptance-20261104.md)。以下保留 11410 舊批次歷史，不能再把 Unicode schema 遷移當作當期匯入前提；舊批次及衍生 view 未因此重跑。
+
 2026-11-02：**114_UNICODE_ISOLATED_RAW_PASS_FORMAL_SCHEMA_PENDING**。本文件為依共用 migration SOP 收尾後的目前入口；10月13日 blocked 文件保留歷史，不代表目前仍等待字形裁定。本批實作與證據一併提交，提交識別見本文件的 git log 與最終回報。
 
 使用者已裁定「保持原字」：系名只 trim 頭尾，Unicode碼點不變。CLI 在持久化交易最前面檢查目標必須為 `nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS`；不相容時整批拒絕，不自行改 schema 或修既存資料。公開 JSON／mssql 成功報告的 `excludedRows` 保存四個助教原列與原因，MOE為空陣列。
