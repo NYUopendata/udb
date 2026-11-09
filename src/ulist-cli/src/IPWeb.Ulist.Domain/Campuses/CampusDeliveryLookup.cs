@@ -3,8 +3,15 @@ namespace IPWeb.Ulist.Domain.Campuses;
 public sealed record CampusInput(string SourceRowId, string Provider, string SchoolId,
     string? Name, string? Address, string? DeliveryFlag);
 
+/// <param name="Category">Baseline campus category id (SYS_B_UNIVERSITY_AREA.UNIVERSITY_TYPE, 0=校本部); read-only
+/// context for the pre-import compensation step, not used by the delivery lookup.</param>
+/// <param name="Detail">Other baseline campus fields, used only by the pre-import compensation step.</param>
 public sealed record CampusBaselineRow(string Provider, string SchoolId, string? Name,
-    string? Address, string? DeliveryFlag, string UniversityKey, string CampusKey);
+    string? Address, string? DeliveryFlag, string UniversityKey, string CampusKey, string? Category = null,
+    CampusBaselineDetail? Detail = null);
+
+public sealed record CampusBaselineDetail(string? PostalCode, string? CountyId, string? CountyName, string? ThirdDistrict,
+    string? PhoneArea, string? Phone, string? Extension, string? FaxArea, string? Fax);
 
 public sealed record CampusDeliveryResult(CampusInput Input, string Status, string? DeliveryFlag,
     string? IssueCode, string? BaselineUniversityKey = null, string? BaselineCampusKey = null,

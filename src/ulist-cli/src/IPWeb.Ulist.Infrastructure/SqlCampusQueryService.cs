@@ -39,11 +39,13 @@ public sealed class SqlCampusQueryService(string connectionString) : ICampusQuer
                 throw new InvalidOperationException("AmbiguousLatestCampusPeriod");
             if (!reader.IsDBNull(9))
                 rows.Add(new(reader.GetString(3), reader.GetString(4), ReadNullable(reader, 5),
-                    ReadNullable(reader, 6), ReadNullable(reader, 7), reader.GetString(8), reader.GetString(9)));
+                    ReadNullable(reader, 6), ReadNullable(reader, 7), reader.GetString(8), reader.GetString(9), ReadNullable(reader, 10),
+                    new(ReadNullable(reader, 11), ReadNullable(reader, 12), ReadNullable(reader, 13), ReadNullable(reader, 14),
+                        ReadNullable(reader, 15), ReadNullable(reader, 16), ReadNullable(reader, 17), ReadNullable(reader, 18), ReadNullable(reader, 19))));
         }
         return snapshot ?? throw new InvalidOperationException("CampusBaselineNotFound");
     }
 
     private static string? ReadNullable(SqlDataReader reader, int ordinal) =>
-        reader.IsDBNull(ordinal) ? null : reader.GetString(ordinal);
+        reader.IsDBNull(ordinal) ? null : Convert.ToString(reader.GetValue(ordinal), System.Globalization.CultureInfo.InvariantCulture);
 }

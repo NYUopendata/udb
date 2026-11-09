@@ -1,6 +1,6 @@
 # 一覽表來源清洗與標準化
 
-將高教與技專的 XLS／XLSX 來源整合為12張單列表頭的標準Excel，支援單一多工作表檔案及多份單工作表檔案。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；獨立CLI已實作匯入、錯誤Excel、教師差異與教師資料產製，整體驗收進度見[規劃導覽](../../core/design/ulist-cli-migration/index.md)。公函發送地由CLI的QueryService載入清單後比對，Python不連線查詢或補值。
+將高教與技專的 XLS／XLSX 來源整合為12張單列表頭的標準Excel，支援單一多工作表檔案及多份單工作表檔案。以明示profile識別來源，不猜測欄名、不去重、不改寫原檔。這是Python前處理；獨立CLI已實作匯入、錯誤Excel、教師差異與教師資料產製，整體驗收進度見[規劃導覽](../../core/design/ulist-cli-migration/index.md)。往年匯入前的人工調整由本目錄的`compensate_ulist.py`（額外補償）處理；Python不連線資料庫，上一期資料只來自CLI的唯讀校區比對報告。
 
 ## 操作
 
@@ -15,6 +15,25 @@ python3 tools/ulist-normalize/tests/verify_source_replay.py --manifest /private/
 來源manifest含schema_version=`ulist.source-manifest.v1`、year、semester=1或2、section=`first`／`second`／`third`、batch_id及sources陣列。每個source明示id、provider（HEDB／TVEDB）、profile、path及sha256；單工作表檔案以table指定標準工作表名稱，省略table則讀取profile宣告的全部工作表，與XLS／XLSX格式無關。實際工作表集合須完整吻合宣告，不能多出或缺少工作表。相對路徑以manifest所在目錄解析。來源可只含一個單位，但該單位12張表都須提供，空表也須保留標題。不同來源版本須核對表頭及年度metadata，再建立相符profile。
 
 輸出目錄不可已存在。結構不符不發布標準檔，暫存目錄只供診斷。exit 0表示轉換完成，2表示存在無法表示的資料列，3表示結構／來源錯誤，4表示技術失敗；exit 0不代表資料可成功入庫。
+
+## 額外補償（compensate_ulist.py）
+
+依2026-11-09使用者決定（decisions.md U19），把匯入前的人工調整移到標準化之後、CLI匯入之前；CLI不取代值，仍照原規則檢查。
+
+```sh
+ulist import --compare-campuses-only --input <標準化輸出>/standard.xlsx --config <Web.config> --report /private/campus.json --baseline-year <上一學年> --baseline-semester 1
+python3 tools/ulist-normalize/compensate_ulist.py --package <標準化輸出> --campus-report /private/campus.json --output /private/new-compensated
+```
+
+資料庫已有本學年資料時，比對須明示`--baseline-year`，否則CLI找本學年SECOND而失敗。補償只接受同一份standard.xlsx產生的報告（SourceSha256核對），已補償的套件不能再補償。
+
+- BlankContactToNone：學校、校區、學系、行政單位及三種主管表的電話區碼、電話號碼、傳真區碼、傳真號碼、電子郵件、網址為空白、`-`或NULL時填「無」；教師表不處理。
+- DeliveryFromPreviousPeriod：公函發送地空白時，填入CLI依上一期公開資料推得的Y／N。
+- DeliveryFromPreviousPeriodByAddress：CLI無法確認的學校，逐列以學校＋校區名稱＋地址比對上一期，名稱對不上時改以學校＋地址唯一比對；補完後該校恰好一筆Y才填入，否則記DeliveryUnresolved並保留空白，匯入時CLI照常檢查。
+- MainCampusFromPreviousPeriod：學校有校區列但沒有校本部時，以學校、校區名稱、地址（名稱對不上時僅用地址）比對上一期的校本部（CLI比對報告的Baseline含校區分類），唯一命中的那一列改為「校本部」；否則記MainCampusUnresolved。
+- MainCampusAddedFromPreviousPeriod：來源完全沒有校區列的學校，以上一期唯一的校本部新增一列（名稱、地址、郵遞區號、縣市、第三級行政區、電話、傳真取自CLI報告的Baseline.Detail；校庫校區唯一識別碼為`-`；該校唯一校區即公函發送地Y）。新增列的provenance為source_sheet=`額外補償`、disposition=emitted，附compensation_origin；normalization-result的scanned／emitted同步加計。上一期沒有唯一校本部時記MainCampusRowsMissing，不補。行政可依學校官網核對新增列。
+
+輸出是新的完整套件：重算semantic hash、provenance、content fingerprint與artifacts，可直接交給CLI。每筆補值寫入provenance的`compensations`，另有`compensation-log.json`／`.xlsx`供行政核對；manifest的`compensation`記錄補償前fingerprint與紀錄hash。
 
 ## 前後空白及NULL清洗規則
 
