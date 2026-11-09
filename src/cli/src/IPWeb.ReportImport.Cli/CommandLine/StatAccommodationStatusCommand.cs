@@ -23,7 +23,7 @@ public static class StatAccommodationStatusCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-stat-accommodation-status import [--all-file <校8.normalized.xlsx> --all-manifest <manifest.json>] [--freshman-file <校9.normalized.xlsx> --freshman-manifest <manifest.json>] [--file <xlsx> --grade N|1 --sheet <name> --manifest <manifest.json>] [--semester 1|2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-stat-accommodation-status import [--all-file <校8.normalized.xlsx> --all-manifest <manifest.json>] [--freshman-file <校9.normalized.xlsx> --freshman-manifest <manifest.json>] [--file <xlsx> --grade N|1 --sheet <name> --manifest <manifest.json>] --semester 1|2 [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -35,7 +35,13 @@ public static class StatAccommodationStatusCommand
 
         var values = ParseOptions(args.Skip(2).ToArray());
         var sources = new List<StatAccommodationStatusSourceFile>();
-        var semester = values.GetValueOrDefault("--semester", "1") ?? "1";
+        // The report period must be explicit: silently defaulting to semester 1 could file second-semester data under the wrong period.
+        var semester = values.GetValueOrDefault("--semester");
+        if (semester is not ("1" or "2"))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new("SemesterRequired", "--semester 1|2 is required; the report semester is never defaulted.", null, "Semester")), JsonOptions));
+            return 2;
+        }
         if (values.TryGetValue("--all-file", out var all) && !string.IsNullOrWhiteSpace(all))
             sources.Add(new(all, "校8 ", "N", semester, values.GetValueOrDefault("--all-manifest")));
         if (values.TryGetValue("--freshman-file", out var freshmen) && !string.IsNullOrWhiteSpace(freshmen))

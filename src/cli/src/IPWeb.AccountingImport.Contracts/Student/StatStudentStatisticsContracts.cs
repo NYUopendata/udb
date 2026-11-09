@@ -110,17 +110,23 @@ public sealed record StatStudentStatisticsRow(
     int Count,
     string? Class);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("student.stat_student_statistics.diagnostic")]
+public sealed record StatStudentStatisticsDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.stat_student_statistics.batch")]
 public sealed record StatStudentStatisticsBatch(
     IReadOnlyList<StatStudentStatisticsRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatStudentStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_student_statistics.write_plan")]
 public sealed record StatStudentStatisticsWritePlan(
     string TableName,
     bool DryRun,
     string UniversityResolutionMode,
-    IReadOnlyList<StatStudentStatisticsWritePlanRow> Rows);
+    IReadOnlyList<StatStudentStatisticsWritePlanRow> Rows,
+    IReadOnlyList<StatStudentStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_student_statistics.write_plan_row")]
 public sealed record StatStudentStatisticsWritePlanRow(
@@ -178,7 +184,8 @@ public sealed record StatStudentStatisticsImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StatStudentStatisticsStageTrace> StageTraces,
     IReadOnlyList<StatStudentStatisticsValidationIssue> Issues,
-    StatStudentStatisticsPersistenceResult? Persistence);
+    StatStudentStatisticsPersistenceResult? Persistence,
+    IReadOnlyList<StatStudentStatisticsDiagnostic>? Diagnostics = null);
 
 public interface IStatStudentStatisticsPersistence
 {

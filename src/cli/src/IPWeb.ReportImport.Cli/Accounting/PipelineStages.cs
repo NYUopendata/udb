@@ -93,7 +93,7 @@ public sealed class ApplyBusinessRulesStage(
                     yearType,
                     dataSource,
                     universityId,
-                    universityKeyResolver.Resolve(universityId, raw.SourceRowNumber),
+                    universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber),
                     raw.UniversityName,
                     CashFlowsValueParser.ParseAmount(raw.AvailableFunds, raw.SourceRowNumber, CashFlowsField.AvailableFunds),
                     CashFlowsValueParser.ParseAmount(raw.Business, raw.SourceRowNumber, CashFlowsField.Business),

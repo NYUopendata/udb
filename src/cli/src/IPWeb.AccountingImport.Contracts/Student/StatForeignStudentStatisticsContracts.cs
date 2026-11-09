@@ -75,7 +75,8 @@ public sealed record StatForeignStudentStatisticsRawRow(
     string? HkFemale,
     string? China,
     string? ChinaMale,
-    string? ChinaFemale);
+    string? ChinaFemale,
+    string? Semester = null);
 
 [DataContract("student.stat_foreign_student_statistics.normalized_row")]
 public sealed record StatForeignStudentStatisticsRow(
@@ -226,4 +227,5 @@ public enum StatForeignStudentStatisticsField
     China,
     ChinaMale,
     ChinaFemale,
+    Semester,
 }

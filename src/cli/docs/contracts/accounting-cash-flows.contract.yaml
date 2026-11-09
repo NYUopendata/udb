@@ -270,7 +270,7 @@ rules:
     compatibility_trace_mode: Legacy
     connection_string_key: Opendata
     unavailable_failure: UniversityLookupUnavailable
-    not_found_value: ""
+    not_found_value: reject_batch_UniversityLookupNotFound_all_rows_listed_no_empty_key_persisted_legacy_wrote_empty_changed_2026_11_09_user_approved
     query_contract:
       authority: shared-university-lookup.contract.yaml
       source: SYS_B_UNIVERSITY

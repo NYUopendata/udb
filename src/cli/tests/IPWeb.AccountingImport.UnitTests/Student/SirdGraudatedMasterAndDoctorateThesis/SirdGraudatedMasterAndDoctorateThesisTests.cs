@@ -334,6 +334,21 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisTests
             DetailRows: detailRows);
     }
 
+    [Theory]
+    [InlineData("10", "4", "3", "3", "5", "5", "0", new string[0])]
+    [InlineData("10", "4", "3", "2", "5", "5", "0", new[] { "ASeriesSumMismatch" })]
+    [InlineData("10", "4", "3", "3", "5", "4", "0", new[] { "CSeriesSumMismatch" })]
+    [InlineData("10", "1", "0", "0", "1", "0", "0", new[] { "ASeriesSumMismatch", "CSeriesSumMismatch" })]
+    public void Legacy_series_sum_mismatch_is_nonblocking_warning(string a, string a1, string a2, string a3, string c1, string c2, string c3, string[] expected)
+    {
+        var raw = BasicRaw() with { GraudatedCount = a, AcademicResearchEthicsEducationA1 = a1, AcademicResearchEthicsEducationA2 = a2, AcademicResearchEthicsEducationA3 = a3, ThesisC1 = c1, ThesisC2 = c2, ThesisC3 = c3 };
+        var result = RunRules(raw, "/tmp/高教/input.xlsx");
+        Assert.Single(result.Rows);
+        Assert.Equal(expected, (result.Diagnostics ?? []).Select(d => d.Code).ToArray());
+        var batch = new SirdGraudatedMasterAndDoctorateThesisShapeTargetStage().Execute(result);
+        Assert.Equal(result.Diagnostics, batch.Diagnostics);
+    }
+
     private static SirdGraudatedMasterAndDoctorateThesisRawRow BasicRaw(string percentage = "0")
         => new(1,"113","0001","院","D1","系","RD1","博士班","","0","0","0","0","0","0","0","0",percentage,"0","0","0","0");
     private static decimal ParsePercentageThroughRules(string raw)

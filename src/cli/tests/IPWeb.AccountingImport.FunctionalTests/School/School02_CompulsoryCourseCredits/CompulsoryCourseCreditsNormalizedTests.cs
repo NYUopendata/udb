@@ -19,13 +19,21 @@ public sealed class CompulsoryCourseCreditsNormalizedTests
     public void Fixed_projection_preserves_presence_order_and_reference_business(string mode, bool reverse, bool missingUniversity)
     {
         var request = Fixture(mode, reverse); var sink = new Sink();
-        var u = Substitute.For<IUniversityQueryService>();
+        var u = KnownUniversities.Create();
         u.GetUniversityKey("0001").Returns(missingUniversity ? null : new UniversityKeyDto("UNI-0001", "fixture"));
         var systems = Substitute.For<ISchoolFeesSystemQueryService>();
         systems.ByName("日間學士").Returns(new SchoolFeesSystemDto("NAME"));
         systems.ByCode("B").Returns(new SchoolFeesSystemDto("CODE"));
         var masters = Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();
         var outcome = new CompulsoryCourseCreditsImporter(u, systems, masters, sink).Import(request);
+        if (missingUniversity)
+        {
+            // Unresolved schools are rejected instead of persisting an empty UNIVERSITY_KEY.
+            Assert.False(outcome.Success);
+            Assert.Contains(outcome.Issues, x => x.Code == "UniversityLookupNotFound" && x.SourceRowNumber is not null);
+            Assert.Null(sink.Plan);
+            return;
+        }
         Assert.True(outcome.Success, JsonSerializer.Serialize(outcome.Issues));
         var row = Assert.Single(sink.Plan!.Rows);
         Assert.Equal(mode == "missing" ? 0m : 1.25m, row.CompulsoryCredits);
@@ -37,7 +45,7 @@ public sealed class CompulsoryCourseCreditsNormalizedTests
     [Fact]
     public void Explicit_empty_credit_reaches_business_error()
     {
-        var result = new CompulsoryCourseCreditsImporter(Substitute.For<IUniversityQueryService>(), Substitute.For<ISchoolFeesSystemQueryService>(), Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(), new Sink()).Import(Fixture("blank"));
+        var result = new CompulsoryCourseCreditsImporter(KnownUniversities.Create(), Substitute.For<ISchoolFeesSystemQueryService>(), Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(), new Sink()).Import(Fixture("blank"));
         Assert.False(result.Success); Assert.Contains(result.Issues, x => x.Code == "InvalidCredit");
     }
     [Theory]
@@ -80,7 +88,7 @@ public sealed class CompulsoryCourseCreditsNormalizedTests
         File.WriteAllText(req.SourceManifestPath!, root.ToJsonString());
         if (mutation == "missing-manifest") req = req with { SourceManifestPath = null };
         if (mutation == "sheet-override") req = req with { SheetName = "other" };
-        var u = Substitute.For<IUniversityQueryService>(); var systems = Substitute.For<ISchoolFeesSystemQueryService>(); var masters = Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(); var sink = new Sink();
+        var u = KnownUniversities.Create(); var systems = Substitute.For<ISchoolFeesSystemQueryService>(); var masters = Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(); var sink = new Sink();
         var result = new CompulsoryCourseCreditsImporter(u, systems, masters, sink).Import(req);
         Assert.False(result.Success); Assert.Contains(result.Issues, x => x.Code == "InvalidNormalizedInput"); Assert.Null(sink.Plan);
         Assert.Empty(u.ReceivedCalls()); Assert.Empty(systems.ReceivedCalls()); Assert.Empty(masters.ReceivedCalls());
@@ -112,7 +120,7 @@ public sealed class CompulsoryCourseCreditsNormalizedTests
         root["excludedRows"] = new JsonArray(new JsonObject { ["sourceRow"] = 2, ["sourceValues"] = row["sourceValues"]!.DeepClone(), ["sourceCells"] = row["sourceCells"]!.DeepClone(), ["reason"] = "after-first-physical-blank-row" });
         root["dataRowCount"] = 0; root["outputSha256"] = Hash(req.FilePath);
         File.WriteAllText(req.SourceManifestPath!, root.ToJsonString());
-        var u=Substitute.For<IUniversityQueryService>();var systems=Substitute.For<ISchoolFeesSystemQueryService>();var masters=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();var sink=new Sink();
+        var u=KnownUniversities.Create();var systems=Substitute.For<ISchoolFeesSystemQueryService>();var masters=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();var sink=new Sink();
         var result=new CompulsoryCourseCreditsImporter(u,systems,masters,sink).Import(req);
         Assert.True(result.Success,JsonSerializer.Serialize(result.Issues));
         Assert.Equal(1,result.SourceRowCount); Assert.Empty(sink.Plan!.Rows);
@@ -134,7 +142,7 @@ public sealed class CompulsoryCourseCreditsNormalizedTests
             cell.InlineString=new DocumentFormat.OpenXml.Spreadsheet.InlineString(new DocumentFormat.OpenXml.Spreadsheet.Text(presence));sheet.Save();
         }
         root["outputSha256"]=Hash(req.FilePath);File.WriteAllText(req.SourceManifestPath!,root.ToJsonString());
-        var u=Substitute.For<IUniversityQueryService>();var systems=Substitute.For<ISchoolFeesSystemQueryService>();var masters=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();var sink=new Sink();
+        var u=KnownUniversities.Create();var systems=Substitute.For<ISchoolFeesSystemQueryService>();var masters=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();var sink=new Sink();
         var result=new CompulsoryCourseCreditsImporter(u,systems,masters,sink).Import(req);
         Assert.False(result.Success);Assert.Contains(result.Issues,x=>x.Code=="InvalidNormalizedInput");
         Assert.Empty(u.ReceivedCalls());Assert.Empty(systems.ReceivedCalls());Assert.Empty(masters.ReceivedCalls());

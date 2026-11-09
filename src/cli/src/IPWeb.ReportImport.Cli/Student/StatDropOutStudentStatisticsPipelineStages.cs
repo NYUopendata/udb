@@ -106,6 +106,7 @@ public sealed class StatDropOutStudentStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<StatDropOutStudentStatisticsRuledRow>();
         var issues = new List<StatDropOutStudentStatisticsValidationIssue>();
+        var diagnostics = new List<StatDropOutStudentStatisticsDiagnostic>();
 
         foreach (var row in input.Source.Rows)
         {
@@ -118,6 +119,8 @@ public sealed class StatDropOutStudentStatisticsApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -177,7 +180,8 @@ public sealed class StatDropOutStudentStatisticsApplyBusinessRulesStage(
         return new StatDropOutStudentStatisticsBusinessRulesResult(
             rows,
             universityKeyResolver.Mode,
-            context?.Request.DataSource ?? "STAT");
+            context?.Request.DataSource ?? "STAT",
+            Diagnostics: diagnostics);
     }
 
     private static Dictionary<StatDropOutStudentStatisticsField, int> ParseMeasures(StatDropOutStudentStatisticsRawRow raw)
@@ -553,7 +557,7 @@ public sealed class StatDropOutStudentStatisticsShapeTargetStage(
                 DropoutStatus: group.Key.DropoutStatus,
                 Count: CheckedSummaryCount(group.Sum(static row => (long)row.Count), group.First().SourceRowNumber)))
             .ToArray();
-        return new(rows, universityRows, input.UniversityResolutionMode);
+        return new(rows, universityRows, input.UniversityResolutionMode, input.Diagnostics);
     }
 
     private static int CheckedSummaryCount(long count, int sourceRowNumber)
@@ -642,7 +646,8 @@ public sealed class StatDropOutStudentStatisticsPrepareWriteStage(
             input.DryRun,
             input.Batch.UniversityResolutionMode,
             detailRows,
-            universityRows);
+            universityRows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<StatDropOutStudentStatisticsWritePlan> IStage<StatDropOutStudentStatisticsBatch, ErrorCollection<StatDropOutStudentStatisticsWritePlan>>.Execute(StatDropOutStudentStatisticsBatch input)
@@ -705,7 +710,8 @@ public sealed class StatDropOutStudentStatisticsProjectResultStage(
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     StatDropOutStudentStatisticsImportOutcome IStage<StatDropOutStudentStatisticsCommitResult, StatDropOutStudentStatisticsImportOutcome>.Execute(StatDropOutStudentStatisticsCommitResult input)
     {
@@ -728,7 +734,8 @@ public sealed class StatDropOutStudentStatisticsProjectResultStage(
 public sealed record StatDropOutStudentStatisticsBusinessRulesResult(
     IReadOnlyList<StatDropOutStudentStatisticsRuledRow> Rows,
     string UniversityResolutionMode,
-    string DataSource = "STAT");
+    string DataSource = "STAT",
+    IReadOnlyList<StatDropOutStudentStatisticsDiagnostic>? Diagnostics = null);
 
 public sealed record StatDropOutStudentStatisticsPrepareWriteInput(
     StatDropOutStudentStatisticsBatch Batch,

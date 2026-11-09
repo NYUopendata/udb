@@ -85,6 +85,7 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<StatStudentStatisticsRuledRow>();
         var issues = new List<StatStudentStatisticsValidationIssue>();
+        var diagnostics = new List<StatStudentStatisticsDiagnostic>();
 
         foreach (var row in input.Source.Rows)
         {
@@ -103,6 +104,8 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -151,7 +154,8 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
         return new StatStudentStatisticsBusinessRulesResult(
             rows,
             universityKeyResolver.Mode,
-            context?.Request.DataSource ?? "STAT");
+            context?.Request.DataSource ?? "STAT",
+            Diagnostics: diagnostics);
 
         void ApplyGraduateRules(
             StatStudentStatisticsWorksheetRow row,
@@ -165,6 +169,8 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
             var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
             if (string.IsNullOrWhiteSpace(universityKey))
             {
+                diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                    $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                 return;
             }
 
@@ -413,7 +419,7 @@ public sealed class StatStudentStatisticsShapeTargetStage(StatStudentStatisticsS
                 rows.Add(Target(source, status, "Female", pair.Female, input.DataSource));
             }
         }
-        return new(rows, input.UniversityResolutionMode);
+        return new(rows, input.UniversityResolutionMode, input.Diagnostics);
     }
 
     private static StatStudentStatisticsRow Target(StatStudentStatisticsRuledRow source, string status, string gender, int count, string dataSource)
@@ -468,7 +474,8 @@ public sealed class StatStudentStatisticsPrepareWriteStage(StatStudentStatistics
             TableName,
             input.DryRun,
             input.Batch.UniversityResolutionMode,
-            rows);
+            rows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<StatStudentStatisticsWritePlan> IStage<StatStudentStatisticsBatch, ErrorCollection<StatStudentStatisticsWritePlan>>.Execute(StatStudentStatisticsBatch input)
@@ -527,7 +534,8 @@ public sealed class StatStudentStatisticsProjectResultStage(StatStudentStatistic
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     StatStudentStatisticsImportOutcome IStage<StatStudentStatisticsCommitResult, StatStudentStatisticsImportOutcome>.Execute(StatStudentStatisticsCommitResult input)
     {
@@ -547,7 +555,8 @@ public sealed class StatStudentStatisticsProjectResultStage(StatStudentStatistic
 public sealed record StatStudentStatisticsBusinessRulesResult(
     IReadOnlyList<StatStudentStatisticsRuledRow> Rows,
     string UniversityResolutionMode,
-    string DataSource = "STAT");
+    string DataSource = "STAT",
+    IReadOnlyList<StatStudentStatisticsDiagnostic>? Diagnostics = null);
 
 public sealed record StatStudentStatisticsPrepareWriteInput(
     StatStudentStatisticsBatch Batch,

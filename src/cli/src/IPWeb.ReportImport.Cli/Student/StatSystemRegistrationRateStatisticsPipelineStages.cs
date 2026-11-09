@@ -87,6 +87,7 @@ public sealed class StatSystemRegistrationRateStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<StatSystemRegistrationRateStatisticsRow>();
         var issues = new List<StatSystemRegistrationRateStatisticsValidationIssue>();
+        var diagnostics = new List<StatSystemRegistrationRateStatisticsDiagnostic>();
 
         foreach (var row in input.Source.Rows)
         {
@@ -99,6 +100,8 @@ public sealed class StatSystemRegistrationRateStatisticsApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -172,7 +175,8 @@ public sealed class StatSystemRegistrationRateStatisticsApplyBusinessRulesStage(
             throw new StatSystemRegistrationRateStatisticsImportException(issues);
         }
 
-        return new StatSystemRegistrationRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode);
+        return new StatSystemRegistrationRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode,
+            Diagnostics: diagnostics);
     }
 
     private static StatSystemRegistrationRateStatisticsRawRow ReadRawRow(
@@ -419,7 +423,7 @@ public sealed class StatSystemRegistrationRateStatisticsShapeTargetStage(
     : IShapeTargetStage<StatSystemRegistrationRateStatisticsBusinessRulesResult, StatSystemRegistrationRateStatisticsBatch>
 {
     public StatSystemRegistrationRateStatisticsBatch Execute(StatSystemRegistrationRateStatisticsBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+        => new(input.Rows, input.UniversityResolutionMode, input.Diagnostics);
 
     ErrorCollection<StatSystemRegistrationRateStatisticsBatch> IStage<StatSystemRegistrationRateStatisticsBusinessRulesResult, ErrorCollection<StatSystemRegistrationRateStatisticsBatch>>.Execute(StatSystemRegistrationRateStatisticsBusinessRulesResult input)
         => StatSystemRegistrationRateStatisticsSeedStageExecution.Execute(
@@ -468,7 +472,8 @@ public sealed class StatSystemRegistrationRateStatisticsPrepareWriteStage(
             TableName,
             input.DryRun,
             input.Batch.UniversityResolutionMode,
-            rows);
+            rows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<StatSystemRegistrationRateStatisticsWritePlan> IStage<StatSystemRegistrationRateStatisticsBatch, ErrorCollection<StatSystemRegistrationRateStatisticsWritePlan>>.Execute(StatSystemRegistrationRateStatisticsBatch input)
@@ -531,7 +536,8 @@ public sealed class StatSystemRegistrationRateStatisticsProjectResultStage(
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     StatSystemRegistrationRateStatisticsImportOutcome IStage<StatSystemRegistrationRateStatisticsCommitResult, StatSystemRegistrationRateStatisticsImportOutcome>.Execute(StatSystemRegistrationRateStatisticsCommitResult input)
     {
@@ -550,7 +556,8 @@ public sealed class StatSystemRegistrationRateStatisticsProjectResultStage(
 
 public sealed record StatSystemRegistrationRateStatisticsBusinessRulesResult(
     IReadOnlyList<StatSystemRegistrationRateStatisticsRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatSystemRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 public sealed record StatSystemRegistrationRateStatisticsPrepareWriteInput(
     StatSystemRegistrationRateStatisticsBatch Batch,

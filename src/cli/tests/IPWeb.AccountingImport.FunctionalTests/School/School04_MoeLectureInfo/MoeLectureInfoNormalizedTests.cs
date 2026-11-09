@@ -22,9 +22,11 @@ public sealed class MoeLectureInfoNormalizedTests
     [InlineData("passthrough",2)]
     public void Fixed_projection_preserves_business_counts_current_dedup_period_and_literal(string mode,int count)
     {
-        var sink=new Sink();var u=Substitute.For<IUniversityQueryService>();
+        var sink=new Sink();var u=KnownUniversities.Create();
         var schools=Substitute.For<IMoeLectureInfoCurrentSchoolQueryService>();schools.IsCurrent(Arg.Any<string>()).Returns(true);
         if(mode=="filtered")schools.IsCurrent("0001").Returns(false);
+        // Duplicate means same school + same course; it previously passed only because both schools resolved to an empty key.
+        if(mode=="duplicate")u.GetUniversityKey("0002").Returns(new UniversityKeyDto("UNI-0001","fixture"));
         var periods=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();
         periods.GetKey("114","1").Returns(new SirdAssistancesForStudentReportMasterKeyDto("P1141"));
         periods.GetKey("113","2").Returns(new SirdAssistancesForStudentReportMasterKeyDto("P1132"));
@@ -40,7 +42,7 @@ public sealed class MoeLectureInfoNormalizedTests
     public void Explicit_blank_count_stays_business_error()
     {
         var schools=Substitute.For<IMoeLectureInfoCurrentSchoolQueryService>();schools.IsCurrent(Arg.Any<string>()).Returns(true);
-        var r=new MoeLectureInfoImporter(Substitute.For<IUniversityQueryService>(),schools,Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(),new Sink()).Import(Fixture("blank"));
+        var r=new MoeLectureInfoImporter(KnownUniversities.Create(),schools,Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>(),new Sink()).Import(Fixture("blank"));
         Assert.False(r.Success);Assert.Contains(r.Issues,x=>x.Code=="InvalidCount");
     }
     [Theory]
@@ -90,7 +92,7 @@ public sealed class MoeLectureInfoNormalizedTests
         File.WriteAllText(req.SourceManifestPath!,root.ToJsonString());
         if(mutation=="missing-manifest")req=req with{SourceManifestPath=null};
         if(mutation=="sheet-override")req=req with{SheetName="wrong"};
-        var u=Substitute.For<IUniversityQueryService>();var schools=Substitute.For<IMoeLectureInfoCurrentSchoolQueryService>();var periods=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();var sink=new Sink();
+        var u=KnownUniversities.Create();var schools=Substitute.For<IMoeLectureInfoCurrentSchoolQueryService>();var periods=Substitute.For<ISirdAssistancesForStudentReportMasterQueryService>();var sink=new Sink();
         var result=new MoeLectureInfoImporter(u,schools,periods,sink).Import(req);
         Assert.False(result.Success);Assert.Contains(result.Issues,x=>x.Code=="InvalidNormalizedInput");Assert.Null(sink.Plan);Assert.Empty(u.ReceivedCalls());Assert.Empty(schools.ReceivedCalls());Assert.Empty(periods.ReceivedCalls());
     }

@@ -119,11 +119,16 @@ public sealed record StatSuspendStudentStatisticsUniversityRow(
     string SuspendStatus,
     int Count);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("student.stat_suspend_student_statistics.diagnostic")]
+public sealed record StatSuspendStudentStatisticsDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.stat_suspend_student_statistics.batch")]
 public sealed record StatSuspendStudentStatisticsBatch(
     IReadOnlyList<StatSuspendStudentStatisticsRow> Rows,
     IReadOnlyList<StatSuspendStudentStatisticsUniversityRow> UniversityRows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatSuspendStudentStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_suspend_student_statistics.write_plan")]
 public sealed record StatSuspendStudentStatisticsWritePlan(
@@ -132,7 +137,8 @@ public sealed record StatSuspendStudentStatisticsWritePlan(
     bool DryRun,
     string UniversityResolutionMode,
     IReadOnlyList<StatSuspendStudentStatisticsWritePlanDetailRow> DetailRows,
-    IReadOnlyList<StatSuspendStudentStatisticsWritePlanUniversityRow> UniversityRows);
+    IReadOnlyList<StatSuspendStudentStatisticsWritePlanUniversityRow> UniversityRows,
+    IReadOnlyList<StatSuspendStudentStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_suspend_student_statistics.write_plan_detail_row")]
 public sealed record StatSuspendStudentStatisticsWritePlanDetailRow(
@@ -213,7 +219,8 @@ public sealed record StatSuspendStudentStatisticsImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StatSuspendStudentStatisticsStageTrace> StageTraces,
     IReadOnlyList<StatSuspendStudentStatisticsValidationIssue> Issues,
-    StatSuspendStudentStatisticsPersistenceResult? Persistence);
+    StatSuspendStudentStatisticsPersistenceResult? Persistence,
+    IReadOnlyList<StatSuspendStudentStatisticsDiagnostic>? Diagnostics = null);
 
 public interface IStatSuspendStudentStatisticsPersistence
 {

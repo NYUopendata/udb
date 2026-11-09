@@ -46,7 +46,10 @@ public sealed class StatDropOutStudentStatisticsRoleTests
         cells[map[StatDropOutStudentStatisticsField.StudentTotal]] = "invalid";
         source = source with { Rows = [new(6, cells)] };
         var stage = new StatDropOutStudentStatisticsApplyBusinessRulesStage(new University(false), new Period());
-        Assert.Empty(stage.Execute(new StatDropOutStudentStatisticsValidateStage().Execute(source)).Rows);
+        var skipped = stage.Execute(new StatDropOutStudentStatisticsValidateStage().Execute(source));
+        Assert.Empty(skipped.Rows);
+        var notFound = Assert.Single(skipped.Diagnostics ?? []);
+        Assert.Equal(("UniversityNotFoundSkipped", 6), (notFound.Code, notFound.SourceRowNumber));
         cells[map[StatDropOutStudentStatisticsField.DepartmentId]] = "";
         source = source with { Rows = [new(6, cells)] };
         Assert.Equal("MissingCellValue", Assert.Single(Assert.Throws<StatDropOutStudentStatisticsImportException>(() => stage.Execute(

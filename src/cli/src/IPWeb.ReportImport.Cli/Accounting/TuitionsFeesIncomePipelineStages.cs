@@ -97,7 +97,7 @@ public sealed class TuitionsFeesIncomeApplyBusinessRulesStage(
                     yearType,
                     dataSource,
                     universityId,
-                    universityKeyResolver.Resolve(universityId, raw.SourceRowNumber),
+                    universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber),
                     raw.UniversityName,
                     TuitionsFeesIncomeValueParser.ParseAmount(raw.TuitionIncome, raw.SourceRowNumber, TuitionsFeesIncomeField.TuitionIncome),
                     TuitionsFeesIncomeValueParser.ParseAmount(raw.TotalIncome, raw.SourceRowNumber, TuitionsFeesIncomeField.TotalIncome),

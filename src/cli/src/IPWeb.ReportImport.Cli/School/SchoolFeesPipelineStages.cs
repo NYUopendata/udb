@@ -22,6 +22,7 @@ public sealed class SchoolFeesReadSourceStage(SchoolFeesWorksheetReader reader, 
         var codeCache = new Dictionary<string, string>(StringComparer.Ordinal);
         var nameCache = new Dictionary<string, string>(StringComparer.Ordinal);
         var rows = new List<SchoolFeesResolvedRow>();
+        var missingUniversity = new List<ValidationIssue>();
         foreach (var row in workbook.Rows)
         {
             string Get(string name) => workbook.Headers.Select((h, i) => (h, i))
@@ -44,9 +45,12 @@ public sealed class SchoolFeesReadSourceStage(SchoolFeesWorksheetReader reader, 
                         nameCache[value] = systemKey = systems.ByName(value)?.SYSTEM_DET_KEY?.Trim() ?? "";
                 }
             }
+            if (string.IsNullOrWhiteSpace(universityKey))
+                missingUniversity.Add(new("UniversityLookupNotFound", "學校代碼查無有效學校（ACTIVE 且非舊校），不可寫入空的學校 key。", row.RowNumber, "學校代碼"));
             rows.Add(new(row.RowNumber, Get("學年度"), id, universityKey, Get("學系代碼"),
                 Get("學系名稱"), systemKey, Get("學費收費基準"), Get("雜費收費基準"), Get("備註")));
         }
+        if (missingUniversity.Count > 0) throw new AccountingImportException(missingUniversity);
         return new(workbook, rows);
     }
 
@@ -89,14 +93,38 @@ public sealed class SchoolFeesApplyBusinessRulesStage(AccountingSeedPipelineCont
         if (input.FilePath.Contains("統計處", StringComparison.Ordinal)) source = "STAT";
         var seen = new HashSet<(string, string, string, string, string)>();
         var rows = new List<SchoolFeesBusinessRow>();
+        var diagnostics = new List<SchoolFeesDiagnostic>();
         foreach (var row in input.Rows)
         {
-            if (!seen.Add((row.RawYear, row.UniversityKey, row.IscedId, row.DepartmentName, row.SystemKey))) continue;
+            // Legacy parity (FrmSirdSchoolFeesChargesStandards): literal NULL fee warning, then duplicate rows are skipped with a message.
+            if (row.SchoolFees.Trim() == "NULL" || row.MiscellaneousFees.Trim() == "NULL")
+                diagnostics.Add(new("FeeIsNullLiteral", row.RowNumber, "收費基準", "收費基準不可為 NULL（原值照樣匯入）；請確認。"));
+            if (!seen.Add((row.RawYear, row.UniversityKey, row.IscedId, row.DepartmentName, row.SystemKey)))
+            {
+                diagnostics.Add(new("DuplicateRowSkipped", row.RowNumber, "Row", "學年度、學校、學系代碼、學系名稱、學制與前面的列相同，本列未匯入（保留第一列）。"));
+                continue;
+            }
+            if (ZeroFeeWithoutReason(row.SchoolFees, row.MiscellaneousFees, row.Remark) is { } zeroFields)
+                diagnostics.Add(new("ZeroFeeWithoutRemarkReason", row.RowNumber, "備註",
+                    $"{zeroFields}收費基準為 0，備註{(string.IsNullOrWhiteSpace(row.Remark) ? "空白" : "只填網址")}；請於備註填寫收費為 0 的原因。"));
             var year = int.Parse(row.RawYear, NumberStyles.Integer, CultureInfo.InvariantCulture);
             rows.Add(new(year, row.UniversityKey, row.IscedId, row.DepartmentName, row.SystemKey,
                 row.SchoolFees, row.MiscellaneousFees, row.Remark, source));
         }
-        return new(rows, input.AuditDate);
+        return new(rows, input.AuditDate, diagnostics);
+    }
+
+    /// <summary>
+    /// Returns the zero-valued fee names when a zero fee lacks an explanatory remark (blank or a bare URL), otherwise null.
+    /// </summary>
+    public static string? ZeroFeeWithoutReason(string schoolFees, string miscellaneousFees, string remark)
+    {
+        static bool IsZero(string value) => decimal.TryParse(value.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture, out var d) && d == 0;
+        var zero = new[] { ("學費", schoolFees), ("雜費", miscellaneousFees) }.Where(x => IsZero(x.Item2)).Select(x => x.Item1).ToArray();
+        if (zero.Length == 0) return null;
+        var text = remark.Trim();
+        if (text.Length != 0 && !System.Text.RegularExpressions.Regex.IsMatch(text, @"^https?://\S+$")) return null;
+        return string.Join("、", zero);
     }
 
     ErrorCollection<SchoolFeesRuledBatch> IStage<SchoolFeesValidatedSource, ErrorCollection<SchoolFeesRuledBatch>>.Execute(SchoolFeesValidatedSource input)
@@ -139,7 +167,7 @@ public sealed class SchoolFeesShapeTargetStage(AccountingSeedPipelineContext? co
             rows.Add(new(year, row.UniversityKey, row.IscedId, row.DepartmentName, row.SystemKey,
                 row.SchoolFees, row.MiscellaneousFees, row.Remark, row.DataSource));
         }
-        return new(rows, input.AuditDate);
+        return new(rows, input.AuditDate, input.Diagnostics);
     }
 
     ErrorCollection<SchoolFeesBatch> IStage<SchoolFeesRuledBatch, ErrorCollection<SchoolFeesBatch>>.Execute(SchoolFeesRuledBatch input)
@@ -159,7 +187,7 @@ public sealed class SchoolFeesPrepareWriteStage(AccountingSeedPipelineContext? c
             Required().Request.Target == ReportPersistenceTarget.Json,
             input.Rows.Select((r, i) => new SchoolFeesPlanRow(i, "", 1, r.Year, r.DataSource, r.UniversityKey,
                 r.IscedId, r.DepartmentName, r.SystemKey, r.SchoolFees, r.MiscellaneousFees, r.Remark,
-                "Y", "N", input.AuditDate, "Robot", 1)).ToArray());
+                "Y", "N", input.AuditDate, "Robot", 1)).ToArray(), input.Diagnostics);
     }
 
     ErrorCollection<SchoolFeesWritePlan> IStage<SchoolFeesBatch, ErrorCollection<SchoolFeesWritePlan>>.Execute(SchoolFeesBatch input)
@@ -193,6 +221,6 @@ public sealed class SchoolFeesProjectResultStage(AccountingSeedPipelineContext c
     {
         context.RecordSuccess("ProjectResult", input.Plan.Rows.Count, input.Persistence.PreparedRowCount);
         return new(true, input.Plan.TableName, context.SourceRowCount, input.Persistence.PreparedRowCount,
-            context.SnapshotStageTraces(), [], input.Persistence);
+            context.SnapshotStageTraces(), [], input.Persistence, input.Plan.Diagnostics ?? []);
     }
 }

@@ -26,6 +26,61 @@ public sealed class GraduateCreditStructureTests : IDisposable
     }
     private static GraduateCreditStructureRuled Rules(GraduateCreditStructureSource s) => new GraduateCreditStructureApplyBusinessRulesStage(Context()).Execute(new(s));
     [Theory]
+    [InlineData("系", "38", true)]
+    [InlineData("系", "127.5", true)]
+    [InlineData("系", "128", false)]
+    [InlineData("美容系_美容技優領航專班", "90", true)]
+    [InlineData("學士後護理系", "90", false)]
+    [InlineData("輪機工程系_多元培力專班", "63", false)]
+    [InlineData("護理學系二年制", "72", false)]
+    [InlineData("土木工程與環境資源管理系_土木營造施工實務專班", "72", false)]
+    [InlineData("電機工程學系114春季班半導體專班", "72", false)]
+    public void Bachelor_total_below_128_is_nonblocking_diagnostic(string department, string total, bool expected)
+    {
+        var ruled = Rules(Source(value: total, department: department));
+        Assert.Single(ruled.Rows);
+        var diagnostics = ruled.Diagnostics ?? [];
+        Assert.Equal(expected, diagnostics.Any(d => d.Code == "BachelorTotalCreditsBelowMinimum" && d.SourceRowNumber == 2 && d.Field == "畢業總學分數"));
+        if (expected) Assert.Contains(total.TrimEnd('0').TrimEnd('.'), diagnostics.Single().Message);
+    }
+    [Fact]
+    public void Legacy_zero_total_warning_is_nonblocking()
+    {
+        var kept = Rules(Source(value: "0", department: "系"));
+        Assert.Single(kept.Rows);
+        Assert.Contains(kept.Diagnostics ?? [], d => d.Code == "TotalCreditsZero" && d.SourceRowNumber == 2);
+    }
+    [Fact]
+    public void Legacy_duplicate_row_warning_keeps_both_rows()
+    {
+        var s = Source();
+        var twice = s with { Rows = [s.Rows[0], s.Rows[0] with { RowNumber = 3 }] };
+        var ruled = Rules(twice);
+        Assert.Equal(2, ruled.Rows.Count);
+        var d = Assert.Single(ruled.Diagnostics ?? [], x => x.Code == "DuplicateSourceRow");
+        Assert.Equal(3, d.SourceRowNumber);
+        Assert.Contains("第2列", d.Message);
+    }
+    [Theory]
+    [InlineData("四技(日)", "", true)]
+    [InlineData("", "RB1", true)]
+    [InlineData("學士班", "", true)]
+    [InlineData("四技進修部", "", false)]
+    [InlineData("碩士班", "", false)]
+    [InlineData("", "RM1", false)]
+    [InlineData("", "RNB2", false)]
+    public void Four_year_day_bachelor_is_identified_by_system_name_or_code(string name, string code, bool expected)
+        => Assert.Equal(expected, GraduateCreditStructureApplyBusinessRulesStage.IsFourYearDayBachelor(name, code, "系"));
+    [Fact]
+    public void Credit_diagnostics_flow_through_shape_and_plan()
+    {
+        var ruled = Rules(Source(value: "38"));
+        var shaped = new GraduateCreditStructureShapeTargetStage(Context()).Execute(ruled);
+        var plan = new GraduateCreditStructurePrepareWriteStage(Context()).Execute(shaped);
+        Assert.Equal(ruled.Diagnostics, shaped.Diagnostics);
+        Assert.Equal(ruled.Diagnostics, plan.Diagnostics);
+    }
+    [Theory]
     [InlineData("畢業專業學分數必修", "Profession", "Compulsory")]
     [InlineData("畢業專業學分數選修", "Profession", "Elective")]
     [InlineData("畢業通識/共同學分數必修", "Common", "Compulsory")]
@@ -154,8 +209,17 @@ public sealed class GraduateCreditStructureTests : IDisposable
         return new(copy, null, true, "json", manifest, ReportPersistenceTarget.Json, Path.Combine(dir, "out.json"));
     }
     [Fact]
+    public void Read_rejects_unresolved_school_instead_of_writing_empty_key()
+    {
+        var q = Workbook(); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns((UniversityKeyDto?)null);
+        var error = Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(u, Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q));
+        var issue = Assert.Single(error.Issues);
+        Assert.Equal("UniversityLookupNotFound", issue.Code);
+        Assert.NotNull(issue.SourceRowNumber);
+    }
+    [Fact]
     public void Read_preserves_LastRowNum_budget_and_reference_values()
-    { var q = Workbook(); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns(new UniversityKeyDto("K", "N")); var s = Substitute.For<ISchoolFeesSystemQueryService>(); s.ByCode("RB1").Returns(new SchoolFeesSystemDto(" CODE ")); var r = new GraduateCreditStructureReadSourceStage(u, s, () => new(2026, 10, 5, 12, 0, 0), new(q)).Execute(q); var row = Assert.Single(r.Rows); Assert.Equal(6, r.AreaAllocationCount); Assert.Equal("K", row.UniversityKey); Assert.Equal("CODE", row.SystemKeys[7]); Assert.Equal(Audit, row.AuditDates[17]); Assert.Equal(0, row.AreaOrdinal); }
+    { var q = Workbook(); var u = KnownUniversities.Create(); u.GetUniversityKey("0001").Returns(new UniversityKeyDto("K", "N")); var s = Substitute.For<ISchoolFeesSystemQueryService>(); s.ByCode("RB1").Returns(new SchoolFeesSystemDto(" CODE ")); var r = new GraduateCreditStructureReadSourceStage(u, s, () => new(2026, 10, 5, 12, 0, 0), new(q)).Execute(q); var row = Assert.Single(r.Rows); Assert.Equal(6, r.AreaAllocationCount); Assert.Equal("K", row.UniversityKey); Assert.Equal("CODE", row.SystemKeys[7]); Assert.Equal(Audit, row.AuditDates[17]); Assert.Equal(0, row.AreaOrdinal); }
     [Theory]
     [InlineData("hash")]
     [InlineData("formula")]
@@ -164,7 +228,7 @@ public sealed class GraduateCreditStructureTests : IDisposable
     [InlineData("path")]
     [InlineData("symlink")]
     public void Invalid_source_fails_closed(string mode)
-    { var q = Workbook(mode); Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(Substitute.For<IUniversityQueryService>(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q)); }
+    { var q = Workbook(mode); Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(KnownUniversities.Create(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q)); }
     [Theory]
     [InlineData("154.19999999999999", "154.2")]
     [InlineData("-154.19999999999999", "-154.2")]
@@ -172,7 +236,7 @@ public sealed class GraduateCreditStructureTests : IDisposable
     public void Read_preserves_Python_materialized_display_text(string raw, string expected)
     {
         var q = Workbook(numeric: raw, display: expected);
-        var source = new GraduateCreditStructureReadSourceStage(Substitute.For<IUniversityQueryService>(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q);
+        var source = new GraduateCreditStructureReadSourceStage(KnownUniversities.Create(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q);
         Assert.Equal(expected, Assert.Single(source.Rows).Cells.Single(c => c.Column == 17).Value);
     }
     [Theory]
@@ -184,12 +248,12 @@ public sealed class GraduateCreditStructureTests : IDisposable
     public void Read_rejects_numeric_cells_in_fixed_text_format(string raw)
     {
         var q = Workbook(mode: "numeric-output", numeric: raw);
-        var exception = Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(Substitute.For<IUniversityQueryService>(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q));
+        var exception = Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(KnownUniversities.Create(), Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q));
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidNormalizedInput");
     }
     [Fact]
     public void Lookup_failure_is_structured()
-    { var q = Workbook(); var u = Substitute.For<IUniversityQueryService>(); u.GetUniversityKey("0001").Returns(_ => throw new InvalidOperationException("unavailable")); Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(u, Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q)); }
+    { var q = Workbook(); var u = KnownUniversities.Create(); u.GetUniversityKey("0001").Returns(_ => throw new InvalidOperationException("unavailable")); Assert.Throws<AccountingImportException>(() => new GraduateCreditStructureReadSourceStage(u, Substitute.For<ISchoolFeesSystemQueryService>(), () => DateTime.Now, new(q)).Execute(q)); }
     [Fact]
     public void Json_emits_area_plan_without_DB_effect()
     { Directory.CreateDirectory(dir); var q = Context().Request with { OutputPath = Path.Combine(dir, "out.json") }; var r = new JsonGraduateCreditStructurePersistence().Commit(new(true, "source", 7, [PlanRow(3)]), q); Assert.True(File.Exists(q.OutputPath)); Assert.Equal(1, r.PreparedRowCount); Assert.False(r.HasDatabaseSideEffects); }

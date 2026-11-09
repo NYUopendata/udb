@@ -35,6 +35,7 @@ internal static class StatForeignStudentStatisticsHeaderMapBuilder
             [StatForeignStudentStatisticsField.HkFemale] = ["港澳生女", "港澳生-女", "畢業港澳生女"],
             [StatForeignStudentStatisticsField.China] = ["陸生", "陸生-計", "大陸地區來臺學位生", "畢業大陸地區來臺學位生"],
             [StatForeignStudentStatisticsField.ChinaMale] = ["陸生男", "陸生-男", "大陸地區來臺學位生男", "畢業大陸地區來臺學位生男"],
+            [StatForeignStudentStatisticsField.Semester] = ["學期"],
             [StatForeignStudentStatisticsField.ChinaFemale] = ["陸生女", "陸生-女", "大陸地區來臺學位生女", "畢業大陸地區來臺學位生女"],
         };
 

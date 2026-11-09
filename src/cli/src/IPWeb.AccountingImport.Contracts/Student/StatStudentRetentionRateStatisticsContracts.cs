@@ -100,17 +100,23 @@ public sealed record StatStudentRetentionRateStatisticsRow(
     int CurrentSophomore,
     decimal ExRetentionRate);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("student.stat_student_retention_rate_statistics.diagnostic")]
+public sealed record StatStudentRetentionRateStatisticsDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.stat_student_retention_rate_statistics.batch")]
 public sealed record StatStudentRetentionRateStatisticsBatch(
     IReadOnlyList<StatStudentRetentionRateStatisticsRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatStudentRetentionRateStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_student_retention_rate_statistics.write_plan")]
 public sealed record StatStudentRetentionRateStatisticsWritePlan(
     string TableName,
     bool DryRun,
     string UniversityResolutionMode,
-    IReadOnlyList<StatStudentRetentionRateStatisticsWritePlanRow> Rows);
+    IReadOnlyList<StatStudentRetentionRateStatisticsWritePlanRow> Rows,
+    IReadOnlyList<StatStudentRetentionRateStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_student_retention_rate_statistics.write_plan_row")]
 public sealed record StatStudentRetentionRateStatisticsWritePlanRow(
@@ -164,7 +170,8 @@ public sealed record StatStudentRetentionRateStatisticsImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StatStudentRetentionRateStatisticsStageTrace> StageTraces,
     IReadOnlyList<StatStudentRetentionRateStatisticsValidationIssue> Issues,
-    StatStudentRetentionRateStatisticsPersistenceResult? Persistence);
+    StatStudentRetentionRateStatisticsPersistenceResult? Persistence,
+    IReadOnlyList<StatStudentRetentionRateStatisticsDiagnostic>? Diagnostics = null);
 
 public interface IStatStudentRetentionRateStatisticsPersistence
 {

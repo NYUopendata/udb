@@ -472,3 +472,10 @@ architecture_conformance:
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
   value_policy: valid_values_query_predicates_row_order_and_original_transaction_strategy_preserved_except_explicit_capacity_failure_corrections
   current_source_pins: ../student/report-migration/stage-role-audit-2026-10-01/thesis/source-manifests.json
+
+legacy_parity_amendment_2026_11_09:
+  authority: user_approved_2026_11_09_legacy_vs_CLI_validation_parity_audit
+  series_sum_warnings:
+    legacy_ref: FrmSirdGraudatedMasterAndDoctorateThesis_A_and_C_series_Console_warnings
+    rule: A1_plus_A2_plus_A3_not_equal_A_emits_ASeriesSumMismatch_C1_plus_C2_plus_C3_not_equal_A_emits_CSeriesSumMismatch
+    effect: nonblocking_rows_still_imported

@@ -183,3 +183,7 @@ write_plan:
     active: "N"
     trx_user_key: Robot
     trx_user_serial_key: 1
+
+legacy_parity_amendment_2026_11_09:
+  authority: user_approved_2026_11_09_legacy_vs_CLI_validation_parity_audit
+  university_not_found: reject_batch_UniversityLookupNotFound_all_rows_listed_no_empty_key_persisted_legacy_wrote_empty_changed_2026_11_09_user_approved

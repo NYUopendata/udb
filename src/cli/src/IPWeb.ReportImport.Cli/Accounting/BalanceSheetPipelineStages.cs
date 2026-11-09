@@ -94,7 +94,7 @@ public sealed class BalanceSheetApplyBusinessRulesStage(
                     yearType,
                     dataSource,
                     universityId,
-                    universityKeyResolver.Resolve(universityId, raw.SourceRowNumber),
+                    universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber),
                     raw.UniversityName,
                     BalanceSheetValueParser.ParseAmount(raw.Liabilities, raw.SourceRowNumber, BalanceSheetField.Liabilities),
                     BalanceSheetValueParser.ParseAmount(raw.Assets, raw.SourceRowNumber, BalanceSheetField.Assets),

@@ -34,3 +34,20 @@ public sealed class LegacyUniversityKeyResolver(
         return university?.UNIVERSITY_KEY?.Trim() ?? string.Empty;
     }
 }
+
+public static class UniversityKeyResolverExtensions
+{
+    /// <summary>
+    /// Resolves a university key and rejects the row when no ACTIVE, non-old school matches. Used where an empty
+    /// key would otherwise be persisted; callers collect the per-row issue so the whole batch fails with row numbers.
+    /// </summary>
+    public static string ResolveRequired(this IUniversityKeyResolver resolver, string universityId, int sourceRowNumber)
+    {
+        var key = resolver.Resolve(universityId, sourceRowNumber);
+        if (!string.IsNullOrWhiteSpace(key)) return key;
+        throw new AccountingImportException(
+        [
+            new("UniversityLookupNotFound", $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），不可寫入空的學校 key。", sourceRowNumber, "UniversityId"),
+        ]);
+    }
+}

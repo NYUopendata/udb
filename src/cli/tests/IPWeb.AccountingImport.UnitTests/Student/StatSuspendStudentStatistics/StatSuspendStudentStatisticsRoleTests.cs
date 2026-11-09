@@ -46,7 +46,10 @@ public sealed class StatSuspendStudentStatisticsRoleTests
         cells[map[StatSuspendStudentStatisticsField.StudentTotal]] = "invalid";
         source = source with { Rows = [new(6, cells)] };
         var stage = new StatSuspendStudentStatisticsApplyBusinessRulesStage(new University(false), new Period());
-        Assert.Empty(stage.Execute(new StatSuspendStudentStatisticsValidateStage().Execute(source)).Rows);
+        var skipped = stage.Execute(new StatSuspendStudentStatisticsValidateStage().Execute(source));
+        Assert.Empty(skipped.Rows);
+        var notFound = Assert.Single(skipped.Diagnostics ?? []);
+        Assert.Equal(("UniversityNotFoundSkipped", 6), (notFound.Code, notFound.SourceRowNumber));
         cells[map[StatSuspendStudentStatisticsField.DepartmentId]] = "";
         source = source with { Rows = [new(6, cells)] };
         Assert.Equal("MissingCellValue", Assert.Single(Assert.Throws<StatSuspendStudentStatisticsImportException>(() => stage.Execute(

@@ -27,6 +27,7 @@ public sealed class MoeTuitionFeeStandardReadSourceStage(IUniversityQueryService
         // Every format/provenance/ledger check completes before any reference query.
         var cache = new Dictionary<string, string>(StringComparer.Ordinal);
         var rows = new List<MoeTuitionFeeStandardSourceRow>();
+        var missingUniversity = new List<ValidationIssue>();
         foreach (var row in normalized.Rows)
         {
             var code = row.Cells.Single(c => c.Column == 1).Value.Trim().Replace('\u00a0', ' ');
@@ -36,8 +37,11 @@ public sealed class MoeTuitionFeeStandardReadSourceStage(IUniversityQueryService
                 catch (Exception ex) when (ex is not OutOfMemoryException)
                 { throw Fail("UniversityLookupUnavailable", "學校參照不可用或有歧義。"); }
             }
+            if (string.IsNullOrWhiteSpace(key))
+                missingUniversity.Add(new("UniversityLookupNotFound", "學校代碼查無有效學校（ACTIVE 且非舊校），不可寫入空的學校 key。", row.RowNumber, "學校代碼"));
             rows.Add(row with { UniversityKey = key });
         }
+        if (missingUniversity.Count > 0) throw new AccountingImportException(missingUniversity);
         return new(normalized.Original, normalized.Headers, rows, clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture));
     }
 

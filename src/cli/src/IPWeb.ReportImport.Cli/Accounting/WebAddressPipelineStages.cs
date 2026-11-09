@@ -91,7 +91,7 @@ public sealed class WebAddressApplyBusinessRulesStage(
                     WebAddressValueParser.ParseYear(raw.Year, raw.SourceRowNumber),
                     dataSource,
                     universityId,
-                    universityKeyResolver.Resolve(universityId, raw.SourceRowNumber),
+                    universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber),
                     raw.UniversityName,
                     WebAddressValueParser.NormalizeWebAddress(raw.WebAddress, raw.SourceRowNumber)));
             }

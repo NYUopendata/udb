@@ -1,6 +1,6 @@
 schema: ipweb.contract.v1
 id: school.graduate_credit_structure.import
-metadata: {version: 0.4.0, status: approved_offline_acceptance_formal_import_retained}
+metadata: {version: 0.5.0, status: approved_offline_acceptance_formal_import_retained}
 source:
   facts_ref: ../school/report-migration/graduate-credit-structure/source-facts.json
   profiles: [114_HEDB_flat_11410_third, 114_TVEDB_flat_11410_third]
@@ -26,7 +26,7 @@ behavior:
   row_end: Python_first_physical_all_blank_row_stops_output_report_stop_and_remaining_physical_rows
   cell_end: Python_declared_blank_tail_policy_reports_all_omitted_cells
   year: trimmed_string_not_integer_no_semester_mapping_no_report_master_lookup
-  school: trim_PadLeft_4_zero_shared_university_v3_missing_empty
+  school: trim_PadLeft_4_zero_shared_university_v3_missing_reject_batch_UniversityLookupNotFound_all_rows_listed_no_empty_key_persisted_legacy_wrote_empty_changed_2026_11_09_user_approved
   system: semantic_presence_order_name_code_last_wins_SYS_SYSTEM_DET_first_match_no_active_filter_missing_empty
   fields:
     學院名稱: COLLAGE_NAME
@@ -42,7 +42,15 @@ behavior:
   missing_total_or_department_name: structured_failure_before_commit
   filter: exclude_name_contains_中心_OR_name_contains_不分_AND_Total_equals_zero
   ordinary_total_zero: retain
-  duplicates: diagnostics_in_legacy_only_retain_all
+  bachelor_minimum_credits:
+    added: 2026-11-09_user_approved_after_1151103_manual_review_not_in_legacy
+    scope: four_year_day_bachelor_system_name_四技(日)_or_學士班_or_system_code_RB1_after_filter
+    excluded_short_programmes_by_department_name_contains: [學士後, 多元, 二年制, 實務, 季班, 製造專班, 工程專班]
+    still_checked: 領航專班_four_year_day_class
+    rule: Total_less_than_128_emits_nonblocking_diagnostic_BachelorTotalCreditsBelowMinimum_field_畢業總學分數
+    effect: row_still_imported_diagnostics_carried_Ruled_Shaped_WritePlan_CommitResult_Outcome
+  duplicates: retain_all_nonblocking_diagnostic_DuplicateSourceRow_key_university_college_isced_department_name_system_against_rows_accepted_by_filter_legacy_parity_2026_11_09
+  total_zero_warning: nonblocking_diagnostic_TotalCreditsZero_before_filter_legacy_parity_2026_11_09
   unicode: legacy_Trim_only_preserve_internal_NBSP_and_compatibility_characters
   data_source: original_path_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_no_MOE
   repeat: append_no_update_no_dedup

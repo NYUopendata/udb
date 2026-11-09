@@ -88,7 +88,11 @@ public sealed class StatSystemRegistrationRateStatisticsRoleTests
 
     [Fact]
     public void School_skip_precedes_bad_numeric_value()
-        => Assert.Empty(new StatSystemRegistrationRateStatisticsApplyBusinessRulesStage(new University(false), new Period()).Execute(Source(StatSystemRegistrationRateStatisticsField.RegisterPercent, "bad")).Rows);
+    {
+        var skipped = new StatSystemRegistrationRateStatisticsApplyBusinessRulesStage(new University(false), new Period()).Execute(Source(StatSystemRegistrationRateStatisticsField.RegisterPercent, "bad"));
+        Assert.Empty(skipped.Rows);
+        Assert.Equal("UniversityNotFoundSkipped", Assert.Single(skipped.Diagnostics ?? []).Code);
+    }
 
     [Fact]
     public void Prepare_keeps_already_typed_percent_and_local_sequence()

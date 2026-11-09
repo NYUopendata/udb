@@ -85,7 +85,7 @@ public sealed class BalanceOfPaymentsApplyBusinessRulesStage(
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
                 var universityId = BalanceOfPaymentsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
-                var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
+                var universityKey = universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber);
                 var year = BalanceOfPaymentsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
                 rows.Add(new BalanceOfPaymentsRow(

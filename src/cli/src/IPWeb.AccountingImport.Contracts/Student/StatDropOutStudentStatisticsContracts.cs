@@ -116,11 +116,16 @@ public sealed record StatDropOutStudentStatisticsUniversityRow(
     string DropoutStatus,
     int Count);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("student.stat_drop_out_student_statistics.diagnostic")]
+public sealed record StatDropOutStudentStatisticsDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.stat_drop_out_student_statistics.batch")]
 public sealed record StatDropOutStudentStatisticsBatch(
     IReadOnlyList<StatDropOutStudentStatisticsRow> Rows,
     IReadOnlyList<StatDropOutStudentStatisticsUniversityRow> UniversityRows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatDropOutStudentStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_drop_out_student_statistics.write_plan")]
 public sealed record StatDropOutStudentStatisticsWritePlan(
@@ -129,7 +134,8 @@ public sealed record StatDropOutStudentStatisticsWritePlan(
     bool DryRun,
     string UniversityResolutionMode,
     IReadOnlyList<StatDropOutStudentStatisticsWritePlanDetailRow> DetailRows,
-    IReadOnlyList<StatDropOutStudentStatisticsWritePlanUniversityRow> UniversityRows);
+    IReadOnlyList<StatDropOutStudentStatisticsWritePlanUniversityRow> UniversityRows,
+    IReadOnlyList<StatDropOutStudentStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_drop_out_student_statistics.write_plan_detail_row")]
 public sealed record StatDropOutStudentStatisticsWritePlanDetailRow(
@@ -208,7 +214,8 @@ public sealed record StatDropOutStudentStatisticsImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StatDropOutStudentStatisticsStageTrace> StageTraces,
     IReadOnlyList<StatDropOutStudentStatisticsValidationIssue> Issues,
-    StatDropOutStudentStatisticsPersistenceResult? Persistence);
+    StatDropOutStudentStatisticsPersistenceResult? Persistence,
+    IReadOnlyList<StatDropOutStudentStatisticsDiagnostic>? Diagnostics = null);
 
 public interface IStatDropOutStudentStatisticsPersistence
 {

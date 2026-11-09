@@ -70,17 +70,23 @@ public sealed record StatSystemRegistrationRateStatisticsRow(
     decimal RegisterPercent,
     int ForeignRegisterCount);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("student.stat_system_registration_rate_statistics.diagnostic")]
+public sealed record StatSystemRegistrationRateStatisticsDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.stat_system_registration_rate_statistics.batch")]
 public sealed record StatSystemRegistrationRateStatisticsBatch(
     IReadOnlyList<StatSystemRegistrationRateStatisticsRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatSystemRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_system_registration_rate_statistics.write_plan")]
 public sealed record StatSystemRegistrationRateStatisticsWritePlan(
     string TableName,
     bool DryRun,
     string UniversityResolutionMode,
-    IReadOnlyList<StatSystemRegistrationRateStatisticsWritePlanRow> Rows);
+    IReadOnlyList<StatSystemRegistrationRateStatisticsWritePlanRow> Rows,
+    IReadOnlyList<StatSystemRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_system_registration_rate_statistics.write_plan_row")]
 public sealed record StatSystemRegistrationRateStatisticsWritePlanRow(
@@ -137,7 +143,8 @@ public sealed record StatSystemRegistrationRateStatisticsImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StatSystemRegistrationRateStatisticsStageTrace> StageTraces,
     IReadOnlyList<StatSystemRegistrationRateStatisticsValidationIssue> Issues,
-    StatSystemRegistrationRateStatisticsPersistenceResult? Persistence);
+    StatSystemRegistrationRateStatisticsPersistenceResult? Persistence,
+    IReadOnlyList<StatSystemRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 public interface IStatSystemRegistrationRateStatisticsPersistence
 {

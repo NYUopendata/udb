@@ -85,6 +85,7 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<StatStudentRetentionRateStatisticsRuledRow>();
         var issues = new List<StatStudentRetentionRateStatisticsValidationIssue>();
+        var diagnostics = new List<StatStudentRetentionRateStatisticsDiagnostic>();
 
         foreach (var row in input.Source.Rows)
         {
@@ -97,6 +98,8 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -151,7 +154,8 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
             throw new StatStudentRetentionRateStatisticsImportException(issues);
         }
 
-        return new StatStudentRetentionRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode);
+        return new StatStudentRetentionRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode,
+            Diagnostics: diagnostics);
     }
 
     private const string DefaultSemester = "1";
@@ -365,7 +369,7 @@ public sealed class StatStudentRetentionRateStatisticsShapeTargetStage(
                     dns, level, systemId, metrics.ExFreshman, metrics.CurrentSophomore, metrics.RetentionPercent));
             }
         }
-        return new(rows, input.UniversityResolutionMode);
+        return new(rows, input.UniversityResolutionMode, input.Diagnostics);
     }
 
     ErrorCollection<StatStudentRetentionRateStatisticsBatch> IStage<StatStudentRetentionRateStatisticsBusinessRulesResult, ErrorCollection<StatStudentRetentionRateStatisticsBatch>>.Execute(StatStudentRetentionRateStatisticsBusinessRulesResult input)
@@ -412,7 +416,8 @@ public sealed class StatStudentRetentionRateStatisticsPrepareWriteStage(
             TableName,
             input.DryRun,
             input.Batch.UniversityResolutionMode,
-            rows);
+            rows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<StatStudentRetentionRateStatisticsWritePlan> IStage<StatStudentRetentionRateStatisticsBatch, ErrorCollection<StatStudentRetentionRateStatisticsWritePlan>>.Execute(StatStudentRetentionRateStatisticsBatch input)
@@ -475,7 +480,8 @@ public sealed class StatStudentRetentionRateStatisticsProjectResultStage(
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     StatStudentRetentionRateStatisticsImportOutcome IStage<StatStudentRetentionRateStatisticsCommitResult, StatStudentRetentionRateStatisticsImportOutcome>.Execute(StatStudentRetentionRateStatisticsCommitResult input)
     {
@@ -494,7 +500,8 @@ public sealed class StatStudentRetentionRateStatisticsProjectResultStage(
 
 public sealed record StatStudentRetentionRateStatisticsBusinessRulesResult(
     IReadOnlyList<StatStudentRetentionRateStatisticsRuledRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatStudentRetentionRateStatisticsDiagnostic>? Diagnostics = null);
 
 public sealed record StatStudentRetentionRateStatisticsPrepareWriteInput(
     StatStudentRetentionRateStatisticsBatch Batch,

@@ -103,7 +103,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
                 var universityId = FinancialSituationValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
-                var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
+                var universityKey = universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber);
                 var year = FinancialSituationValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
                 // "本部持續追蹤改善結果說明" IS the RESULT (school-level); "結果" column takes priority if present
                 var traceResult = FinancialSituationValueParser.NormalizeOptionalText(raw.TraceFactor);
@@ -148,7 +148,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(
                 var universityId = FinancialSituationValueParser.NormalizeUniversityId(
                     GetRequired(row, input.HeaderMap, FinancialSituationField.UniversityId),
                     sourceRowNumber);
-                var universityKey = universityKeyResolver.Resolve(universityId, sourceRowNumber);
+                var universityKey = universityKeyResolver.ResolveRequired(universityId, sourceRowNumber);
                 var year = FinancialSituationValueParser.ParseYear(
                     GetRequired(row, input.HeaderMap, FinancialSituationField.Year),
                     sourceRowNumber);

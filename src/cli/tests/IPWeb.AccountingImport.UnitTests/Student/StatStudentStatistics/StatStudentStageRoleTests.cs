@@ -31,11 +31,26 @@ public sealed class StatStudentStageRoleTests
     }
 
     [Fact]
+    public void Unknown_school_in_graduate_slice_is_reported_and_flows_to_write_plan()
+    {
+        var rules = new StatStudentStatisticsApplyBusinessRulesStage(new University(found: false), new Period())
+            .Execute(new StatStudentStatisticsValidateStage().Execute(Source(true, "B", "2", "3")));
+        Assert.Empty(rules.Rows);
+        var notFound = Assert.Single(rules.Diagnostics ?? []);
+        Assert.Equal("UniversityNotFoundSkipped", notFound.Code);
+        var batch = new StatStudentStatisticsShapeTargetStage().Execute(rules);
+        var plan = new StatStudentStatisticsPrepareWriteStage().Execute(new(batch, true));
+        Assert.Equal(rules.Diagnostics, plan.Diagnostics);
+    }
+
+    [Fact]
     public void Unknown_school_skips_nonblank_invalid_counts_after_reading_required_cells()
     {
         var rules = new StatStudentStatisticsApplyBusinessRulesStage(new University(found: false), new Period());
         var badNumeric = new StatStudentStatisticsValidateStage().Execute(Source(false, "B", "invalid", "invalid"));
-        Assert.Empty(rules.Execute(badNumeric).Rows);
+        var skipped = rules.Execute(badNumeric);
+        Assert.Empty(skipped.Rows);
+        Assert.Equal("UniversityNotFoundSkipped", Assert.Single(skipped.Diagnostics ?? []).Code);
         var missingRequired = new StatStudentStatisticsValidateStage().Execute(Source(false, "B", "", "invalid"));
         Assert.Equal("MissingCellValue", Assert.Single(Assert.Throws<StatStudentStatisticsImportException>(
             () => rules.Execute(missingRequired)).Issues).Code);

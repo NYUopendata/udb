@@ -117,6 +117,32 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoTests
     /// 測試目標：data source inference 依完整路徑辨識高教/技專來源，並拒絕模糊檔名。
     /// </summary>
     [Fact]
+    public void Duplicate_eight_part_key_keeps_first_row_and_reports_excluded_row()
+    {
+        // Legacy IsExist parity: same school/college/ISCED/name/system/group/Chinese+English degree; counts and short name may differ.
+        var first = new[] { "114", "1286", "護理學院", "09131003", "護理科", "博士班", "護理學副學士", "Associate of Nursing", "(A.N.)", "22", "163", "" };
+        var second = (string[])first.Clone(); second[8] = "A.N."; second[9] = "34"; second[10] = "330";
+        var other = (string[])first.Clone(); other[7] = "Associate of Science";
+        var source = ParsingSource("/mnt/技專/學生類.xlsx") with { Rows = [new(3331, first), new(3332, second), new(3333, other)] };
+        var result = ParsingRules(source);
+        Assert.Equal(new[] { 3331, 3333 }, result.Rows.Select(r => r.SourceRowNumber));
+        var d = Assert.Single(result.Diagnostics ?? []);
+        Assert.Equal(("DuplicateRowExcluded", 3332), (d.Code, d.SourceRowNumber));
+        Assert.Contains("保留第3331列", d.Message);
+    }
+
+    [Fact]
+    public void Duplicate_diagnostics_flow_to_batch_and_write_plan()
+    {
+        var row = new[] { "114", "0001", "學院", "ISCED", "系所", "博士班", "學位", "degree", "D", "1", "2", "" };
+        var result = ParsingRules(ParsingSource("/mnt/技專/學生類.xlsx") with { Rows = [new(2, row), new(3, row)] });
+        var batch = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoShapeTargetStage().Execute(result);
+        var plan = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoPrepareWriteStage().Execute(new(batch, true));
+        Assert.Single(plan.Rows);
+        Assert.Equal(result.Diagnostics, plan.Diagnostics);
+    }
+
+    [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
         Assert.Equal("HEDB", ParsingRules(ParsingSource("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx")).Rows[0].DataSource);

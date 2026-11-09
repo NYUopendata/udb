@@ -78,7 +78,7 @@ def replay(a):
  save(a.output/'appsettings.local.json',dict(EnvironmentName='Test',Persistence=dict(AllowedTargets=['json','mssql'])))
  (a.output/'appsettings.local.json').chmod(0o600)
  def invoke(indices,label,provider='mssql',success=True):
-  artifact=a.output/(label+'.artifact.json');cmd=['dotnet',str(a.cli.resolve()),'student-stat-accommodation-status','import']
+  artifact=a.output/(label+'.artifact.json');cmd=['dotnet',str(a.cli.resolve()),'student-stat-accommodation-status','import','--semester','1']  # replayed reference data is semester 1; the CLI no longer defaults it
   for i in indices:cmd+=['--all-file' if i==0 else '--freshman-file',ms[i]['outputPath']]
   cmd+=['--target',provider,'--format','json']
   if provider=='json':cmd+=['--output',str(artifact.resolve())]

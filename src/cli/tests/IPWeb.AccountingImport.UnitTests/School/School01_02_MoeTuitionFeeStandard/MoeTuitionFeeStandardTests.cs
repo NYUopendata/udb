@@ -266,7 +266,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     public void Read_materializes_reference_and_clock_from_verified_inventory()
     {
         var req = Workbook();
-        var q = Substitute.For<IUniversityQueryService>();
+        var q = KnownUniversities.Create();
         q.GetUniversityKey("0001").Returns(new UniversityKeyDto("ORIGINAL", "Name"));
         var calls = 0;
         var actual = new MoeTuitionFeeStandardReadSourceStage(q, () =>
@@ -294,14 +294,14 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     public void Invalid_source_fails_closed(string mode)
     {
         var req = Workbook(mode);
-        Assert.Throws<AccountingImportException>(() => new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req));
+        Assert.Throws<AccountingImportException>(() => new MoeTuitionFeeStandardReadSourceStage(KnownUniversities.Create(), () => DateTime.Now, new(req)).Execute(req));
     }
 
     [Fact]
     public void Lookup_failure_rejected()
     {
         var req = Workbook();
-        var q = Substitute.For<IUniversityQueryService>();
+        var q = KnownUniversities.Create();
         q.GetUniversityKey("0001").Returns(_ => throw new InvalidOperationException("ambiguous"));
         Assert.Throws<AccountingImportException>(() => new MoeTuitionFeeStandardReadSourceStage(q, () => DateTime.Now, new(req)).Execute(req));
     }
@@ -418,7 +418,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     public void Normalized_explicit_blank_fee_preserves_empty_text()
     {
         var req = Workbook("blank-format");
-        var actual = new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req);
+        var actual = new MoeTuitionFeeStandardReadSourceStage(KnownUniversities.Create(), () => DateTime.Now, new(req)).Execute(req);
         Assert.Equal("", Assert.Single(actual.Rows).Cells.Single(c => c.Column == 2).Value);
     }
 
@@ -428,7 +428,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     public void Python_materialized_integer_display_is_not_reinterpreted(string mode, string expected)
     {
         var req = Workbook(mode);
-        var source = new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req);
+        var source = new MoeTuitionFeeStandardReadSourceStage(KnownUniversities.Create(), () => DateTime.Now, new(req)).Execute(req);
         Assert.Equal(expected, Assert.Single(source.Rows).Cells.Single(c => c.Column == 2).Value);
     }
 
@@ -436,7 +436,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     public void Raw_numeric_cells_are_rejected_by_normalized_entry()
     {
         var req = Workbook("format3-fraction");
-        Assert.Throws<AccountingImportException>(() => new MoeTuitionFeeStandardReadSourceStage(Substitute.For<IUniversityQueryService>(), () => DateTime.Now, new(req)).Execute(req));
+        Assert.Throws<AccountingImportException>(() => new MoeTuitionFeeStandardReadSourceStage(KnownUniversities.Create(), () => DateTime.Now, new(req)).Execute(req));
     }
 
     public void Dispose()

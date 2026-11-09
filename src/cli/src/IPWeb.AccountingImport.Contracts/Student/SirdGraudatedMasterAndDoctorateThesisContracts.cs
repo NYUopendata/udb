@@ -107,12 +107,17 @@ public sealed record SirdGraudatedMasterAndDoctorateThesisRow(
     string EducationSystemId,
     string Grouping);
 
+/// <summary>Non-blocking reminder about a source row; the row is still imported.</summary>
+[DataContract("student.sird_graudated_master_and_doctorate_thesis.diagnostic")]
+public sealed record SirdGraudatedMasterAndDoctorateThesisDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.sird_graudated_master_and_doctorate_thesis.batch")]
 public sealed record SirdGraudatedMasterAndDoctorateThesisBatch(
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisRow> Rows,
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDetailValue> DetailRows,
     string UniversityResolutionMode,
-    string EducationSystemResolutionMode);
+    string EducationSystemResolutionMode,
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDiagnostic>? Diagnostics = null);
 
 [DataContract("student.sird_graudated_master_and_doctorate_thesis.write_plan")]
 public sealed record SirdGraudatedMasterAndDoctorateThesisWritePlan(
@@ -122,7 +127,8 @@ public sealed record SirdGraudatedMasterAndDoctorateThesisWritePlan(
     string UniversityResolutionMode,
     string EducationSystemResolutionMode,
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisWritePlanMasterRow> MasterRows,
-    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisWritePlanDetailRow> DetailRows);
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisWritePlanDetailRow> DetailRows,
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDiagnostic>? Diagnostics = null);
 
 [DataContract("student.sird_graudated_master_and_doctorate_thesis.write_plan_master_row")]
 public sealed record SirdGraudatedMasterAndDoctorateThesisWritePlanMasterRow(
@@ -186,7 +192,8 @@ public sealed record SirdGraudatedMasterAndDoctorateThesisImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisStageTrace> StageTraces,
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisValidationIssue> Issues,
-    SirdGraudatedMasterAndDoctorateThesisPersistenceResult? Persistence);
+    SirdGraudatedMasterAndDoctorateThesisPersistenceResult? Persistence,
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDiagnostic>? Diagnostics = null);
 
 public interface ISirdGraudatedMasterAndDoctorateThesisPersistence
 {

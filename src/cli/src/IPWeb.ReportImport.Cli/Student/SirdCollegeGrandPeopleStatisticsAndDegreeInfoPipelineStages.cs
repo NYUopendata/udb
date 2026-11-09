@@ -91,6 +91,8 @@ public sealed partial class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBu
     {
         var rows = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow>();
         var issues = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoValidationIssue>();
+        var diagnostics = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoDiagnostic>();
+        var firstRowByKey = new Dictionary<(string, string, string, string, string, string, string, string), int>();
         var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
@@ -110,7 +112,7 @@ public sealed partial class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBu
                 }
 
                 var resolvedSystem = eduSystemResolver.Resolve(raw.EducationSystemCode, raw.EducationSystemName, raw.SourceRowNumber);
-                rows.Add(new SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow(
+                var candidate = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow(
                     raw.SourceRowNumber,
                     year,
                     dataSource,
@@ -125,7 +127,18 @@ public sealed partial class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBu
                     NormalizeTextOrDash(raw.DegreeEnglishName).Normalize(NormalizationForm.FormKC),
                     NormalizeDegreeShortNameOrDash(raw.DegreeEnglishShortName),
                     ParseCount(raw.MaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.MaleCount),
-                    ParseCount(raw.FemaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.FemaleCount)));
+                    ParseCount(raw.FemaleCount, raw.SourceRowNumber, SirdCollegeGrandPeopleStatisticsAndDegreeInfoField.FemaleCount));
+                // Legacy IsExist parity: the first row wins; later rows with the same eight-part key are excluded.
+                var key = (candidate.UniversityKey, candidate.CollegeName, candidate.DepartmentId, candidate.DepartmentName,
+                    candidate.EducationSystemId, candidate.DepartmentGroup, candidate.DegreeChineseName, candidate.DegreeEnglishName);
+                if (firstRowByKey.TryGetValue(key, out var keptRow))
+                {
+                    diagnostics.Add(new("DuplicateRowExcluded", candidate.SourceRowNumber, "Row",
+                        $"與第{keptRow}列重複（學校、學院、學系代碼、學系名稱、學制、分組、學位中英文名稱相同），本列不匯入，保留第{keptRow}列。"));
+                    continue;
+                }
+                firstRowByKey.Add(key, candidate.SourceRowNumber);
+                rows.Add(candidate);
             }
             catch (SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportException ex)
             {
@@ -149,7 +162,8 @@ public sealed partial class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBu
         return new SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult(
             rows,
             universityKeyResolver.Mode,
-            eduSystemResolver.Mode);
+            eduSystemResolver.Mode,
+            diagnostics);
     }
 
 
@@ -318,7 +332,7 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoShapeTargetStag
     : IShapeTargetStage<SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult, SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch>
 {
     public SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch Execute(SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode, input.EducationSystemResolutionMode);
+        => new(input.Rows, input.UniversityResolutionMode, input.EducationSystemResolutionMode, input.Diagnostics);
 
     ErrorCollection<SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch> IStage<SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult, ErrorCollection<SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch>>.Execute(
         SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult input)
@@ -368,7 +382,8 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoPrepareWriteSta
             input.DryRun,
             input.Batch.UniversityResolutionMode,
             input.Batch.EducationSystemResolutionMode,
-            rows);
+            rows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlan> IStage<SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch, ErrorCollection<SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlan>>.Execute(
@@ -432,7 +447,8 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoProjectResultSt
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportOutcome IStage<SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommitResult, SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportOutcome>.Execute(
         SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommitResult input)
@@ -453,7 +469,8 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoProjectResultSt
 public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoBusinessRulesResult(
     IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow> Rows,
     string UniversityResolutionMode,
-    string EducationSystemResolutionMode);
+    string EducationSystemResolutionMode,
+    IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoDiagnostic>? Diagnostics = null);
 
 public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoPrepareWriteInput(
     SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch Batch,

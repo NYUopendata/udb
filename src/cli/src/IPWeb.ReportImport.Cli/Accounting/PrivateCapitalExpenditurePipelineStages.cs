@@ -86,7 +86,7 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
                 var universityId = PrivateCapitalExpenditureValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
-                var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
+                var universityKey = universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber);
                 var year = PrivateCapitalExpenditureValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
                 rows.Add(new PrivateCapitalExpenditureBusinessRow(

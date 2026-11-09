@@ -29,7 +29,7 @@ public sealed class School8NormalizedTests
     public void Command_requires_gradeN_manifest_before_creating_resolvers(bool combined)
     {
         using var output=new StringWriter();using var error=new StringWriter();
-        string[] args=combined?["student-stat-accommodation-status","import","--all-file","absent.xlsx","--freshman-file","fresh.xlsx","--target","json","--output","out.json"]:["student-stat-accommodation-status","import","--file","absent.xlsx","--grade","N","--target","json","--output","out.json"];
+        string[] args=combined?["student-stat-accommodation-status","import","--semester","1","--all-file","absent.xlsx","--freshman-file","fresh.xlsx","--target","json","--output","out.json"]:["student-stat-accommodation-status","import","--semester","1","--file","absent.xlsx","--grade","N","--target","json","--output","out.json"];
         var exit=IPWeb.ReportImport.Cli.CommandLine.StatAccommodationStatusCommand.Run(args,output,error);
         Assert.Equal(2,exit);Assert.Contains("InvalidNormalizedInput",output.ToString());
     }

@@ -1,5 +1,5 @@
 contract_id: school.fees_charges_standards.import
-version: 0.7.0
+version: 0.8.0
 status: approved_for_implementation
 updated: 2026-10-06
 bindings:
@@ -30,7 +30,7 @@ pipeline:
 lookup:
   university: shared_IUniversityQueryService_GetUniversityKey
   normalized_id: trimmed_text_padleft4_preserve_alphanumeric
-  missing_university: empty_string
+  missing_university: reject_batch_UniversityLookupNotFound_all_rows_listed_no_empty_key_persisted_legacy_wrote_empty_changed_2026_11_09_user_approved
   shared_predicate_delta: CURRENT_active_nonold_and_duplicate_ambiguity_failure_inherited_not_legacy_equivalence
   school_system: readonly_Dapper_SYS_SYSTEM_DET
   school_system_code_predicate: SCHOOL_SYSTEM_equals_parameter
@@ -39,9 +39,15 @@ lookup:
   error_precedence_delta: normalized_input_contract_before_lookup_then_ReadSource_snapshots_before_Rules_so_lookup_failure_can_precede_invalid_year
 business:
   distinct_grain: [raw_year, university_key, isced_id, department_name, system_key]
-  duplicate_policy: first_wins
+  duplicate_policy: first_wins_later_rows_emit_nonblocking_DuplicateRowSkipped_legacy_parity_2026_11_09
+  literal_null_fee_warning: nonblocking_diagnostic_FeeIsNullLiteral_value_still_imported_legacy_parity_2026_11_09
   fee_values: trimmed_text_preserve_ranges_and_literal_NULL
   empty_remark: empty_string
+  zero_fee_remark:
+    added: 2026-11-09_user_approved_after_1151103_manual_review_not_in_legacy
+    rule: 學費_or_雜費_parses_as_decimal_zero_AND_remark_blank_or_bare_http_URL_emits_nonblocking_diagnostic_ZeroFeeWithoutRemarkReason_field_備註
+    not_flagged: ranges_literal_NULL_nonzero_or_remark_with_explanatory_text
+    effect: row_still_imported_diagnostics_carried_RuledBatch_Batch_WritePlan_Outcome
   data_source: original_full_sourcePath_ordered_contains_高教_HEDB_技專_TVEDB_統計處_STAT_last_match_wins
   unknown_data_source: empty_string
   invalid_year: fail_not_skip

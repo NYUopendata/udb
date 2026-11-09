@@ -8,6 +8,52 @@ public sealed class SchoolFeesChargesStandardsTests
     private static SchoolFeesResolvedRow Row(string year = "114", string fee = "20075~26340", string key = "UNI-1R03")
         => new(2, year, "1R03", key, "0211", "設計系", "RB1", fee, "NULL", "");
 
+    [Theory]
+    [InlineData("0", "0", "", "學費、雜費", "空白")]
+    [InlineData("0", "0", "https://www.iba.stu.edu.tw/", "學費、雜費", "只填網址")]
+    [InlineData("0", "5000", "  ", "學費", "空白")]
+    [InlineData("40000", "0.00", "", "雜費", "空白")]
+    public void Zero_fee_without_reason_is_nonblocking_diagnostic(string fee, string misc, string remark, string fields, string why)
+    {
+        var result = new SchoolFeesApplyBusinessRulesStage().Execute(new("技專.xlsx", [Row(fee: fee) with { MiscellaneousFees = misc, Remark = remark }]));
+        Assert.Single(result.Rows);
+        var d = Assert.Single(result.Diagnostics ?? []);
+        Assert.Equal(("ZeroFeeWithoutRemarkReason", 2, "備註"), (d.Code, d.SourceRowNumber, d.Field));
+        Assert.StartsWith(fields + "收費基準為 0", d.Message);
+        Assert.Contains(why, d.Message);
+    }
+
+    [Theory]
+    [InlineData("0", "0", "二技(日)學制皆為陸生及港澳生，非本國籍學生，故無填報。")]
+    [InlineData("0", "0", "依實際修習時數收費 https://example.edu.tw/fee")]
+    [InlineData("20075~26340", "NULL", "")]
+    [InlineData("36000", "8000", "")]
+    public void Zero_fee_with_reason_or_nonzero_fee_has_no_diagnostic(string fee, string misc, string remark)
+        => Assert.DoesNotContain(new SchoolFeesApplyBusinessRulesStage().Execute(new("技專.xlsx", [Row(fee: fee) with { MiscellaneousFees = misc, Remark = remark }])).Diagnostics ?? [],
+            d => d.Code == "ZeroFeeWithoutRemarkReason");
+
+    [Fact]
+    public void Literal_null_fee_warns_and_duplicate_row_is_skipped_with_diagnostic()
+    {
+        var result = new SchoolFeesApplyBusinessRulesStage().Execute(new("高教.xlsx", [Row(), Row(fee: "second") with { RowNumber = 3 }]));
+        Assert.Single(result.Rows);
+        Assert.Equal("NULL", result.Rows[0].MiscellaneousFees);
+        var codes = (result.Diagnostics ?? []).Select(d => (d.Code, d.SourceRowNumber)).ToArray();
+        Assert.Contains(("FeeIsNullLiteral", 2), codes);
+        Assert.Contains(("DuplicateRowSkipped", 3), codes);
+    }
+
+    [Fact]
+    public void Zero_fee_diagnostics_flow_through_shape_and_plan()
+    {
+        var context = new IPWeb.ReportImport.Cli.Accounting.AccountingSeedPipelineContext(new("stub", null, true, "json", null, IPWeb.AccountingImport.Contracts.Accounting.ReportPersistenceTarget.Json, "new.json"));
+        var ruled = new SchoolFeesApplyBusinessRulesStage(context).Execute(new("技專.xlsx", [Row(fee: "0") with { MiscellaneousFees = "0" }]));
+        var batch = new SchoolFeesShapeTargetStage(context).Execute(ruled);
+        var plan = new SchoolFeesPrepareWriteStage(context).Execute(batch);
+        Assert.Equal(ruled.Diagnostics, batch.Diagnostics);
+        Assert.Equal(ruled.Diagnostics, plan.Diagnostics);
+    }
+
     [Fact]
     public void Rules_preserve_fee_range_and_null_literal()
     {

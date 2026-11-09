@@ -325,6 +325,8 @@ public sealed class MoeLectureInfoApplyBusinessRulesStage(AccountingSeedPipeline
             var key = (row.UniversityKey, system, subject, course);
             if (accepted.Contains(key) || !row.IsCurrent)
                 continue;
+            if (string.IsNullOrWhiteSpace(row.UniversityKey))
+                throw MoeLectureInfoReadSourceStage.Fail("UniversityLookupNotFound", "學校代碼查無有效學校（ACTIVE 且非舊校），不可寫入空的學校 key。", row.RowNumber, "學校統計處代碼");
             accepted.Add(key);
             rows.Add(new(year, semester, row.PeriodKey, origin, row.UniversityKey, system, subject, course, each, between, over, row.AuditDate));
         }

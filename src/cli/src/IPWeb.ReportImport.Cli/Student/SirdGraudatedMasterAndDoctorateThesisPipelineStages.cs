@@ -151,10 +151,21 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisApplyBusinessRulesStage
             throw new SirdGraudatedMasterAndDoctorateThesisImportException(issues);
         }
 
+        // Legacy parity (FrmSirdGraudatedMasterAndDoctorateThesis): A1+A2+A3 and C1+C2+C3 must equal A; warn only.
+        var diagnostics = new List<SirdGraudatedMasterAndDoctorateThesisDiagnostic>();
+        foreach (var r in rows)
+        {
+            if (r.AcademicResearchEthicsEducationA1 + r.AcademicResearchEthicsEducationA2 + r.AcademicResearchEthicsEducationA3 != r.GraudatedCount)
+                diagnostics.Add(new("ASeriesSumMismatch", r.SourceRowNumber, "A1+A2+A3", "A 系列（A1+A2+A3）加總與畢業總人數（A）不符；請確認。"));
+            if (r.ThesisC1 + r.ThesisC2 + r.ThesisC3 != r.GraudatedCount)
+                diagnostics.Add(new("CSeriesSumMismatch", r.SourceRowNumber, "C1+C2+C3", "C 系列（C1+C2+C3）加總與畢業總人數（A）不符；請確認。"));
+        }
+
         return new SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult(
             rows,
             universityKeyResolver.Mode,
-            eduSystemResolver.Mode);
+            eduSystemResolver.Mode,
+            diagnostics);
     }
 
     private static SirdGraudatedMasterAndDoctorateThesisRawRow ReadRawRow(
@@ -369,7 +380,7 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisShapeTargetStage(
             details.Add(new(parentIndex, "ExaminationCommittee", "G", row.ExaminationCommitteeG));
             details.Add(new(parentIndex, "ExaminationCommittee", "H", row.ExaminationCommitteeH));
         }
-        return new(masters, details, input.UniversityResolutionMode, input.EducationSystemResolutionMode);
+        return new(masters, details, input.UniversityResolutionMode, input.EducationSystemResolutionMode, input.Diagnostics);
     }
 
     ErrorCollection<SirdGraudatedMasterAndDoctorateThesisBatch> IStage<SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult, ErrorCollection<SirdGraudatedMasterAndDoctorateThesisBatch>>.Execute(
@@ -431,7 +442,8 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisPrepareWriteStage(
             input.Batch.UniversityResolutionMode,
             input.Batch.EducationSystemResolutionMode,
             masterRows,
-            detailRows);
+            detailRows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<SirdGraudatedMasterAndDoctorateThesisWritePlan> IStage<SirdGraudatedMasterAndDoctorateThesisBatch, ErrorCollection<SirdGraudatedMasterAndDoctorateThesisWritePlan>>.Execute(
@@ -495,7 +507,8 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisProjectResultStage(
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     SirdGraudatedMasterAndDoctorateThesisImportOutcome IStage<SirdGraudatedMasterAndDoctorateThesisCommitResult, SirdGraudatedMasterAndDoctorateThesisImportOutcome>.Execute(
         SirdGraudatedMasterAndDoctorateThesisCommitResult input)
@@ -516,7 +529,8 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisProjectResultStage(
 public sealed record SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult(
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisRuledRow> Rows,
     string UniversityResolutionMode,
-    string EducationSystemResolutionMode);
+    string EducationSystemResolutionMode,
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDiagnostic>? Diagnostics = null);
 
 public sealed record SirdGraudatedMasterAndDoctorateThesisPrepareWriteInput(
     SirdGraudatedMasterAndDoctorateThesisBatch Batch,

@@ -87,6 +87,7 @@ public sealed class StatUniversityRegistrationRateStatisticsApplyBusinessRulesSt
     {
         var rows = new List<StatUniversityRegistrationRateStatisticsRow>();
         var issues = new List<StatUniversityRegistrationRateStatisticsValidationIssue>();
+        var diagnostics = new List<StatUniversityRegistrationRateStatisticsDiagnostic>();
 
         foreach (var row in input.Source.Rows)
         {
@@ -99,6 +100,8 @@ public sealed class StatUniversityRegistrationRateStatisticsApplyBusinessRulesSt
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -158,7 +161,8 @@ public sealed class StatUniversityRegistrationRateStatisticsApplyBusinessRulesSt
             throw new StatUniversityRegistrationRateStatisticsImportException(issues);
         }
 
-        return new StatUniversityRegistrationRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode);
+        return new StatUniversityRegistrationRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode,
+            Diagnostics: diagnostics);
     }
 
     private static StatUniversityRegistrationRateStatisticsRawRow ReadRawRow(
@@ -412,7 +416,7 @@ public sealed class StatUniversityRegistrationRateStatisticsShapeTargetStage(
     : IShapeTargetStage<StatUniversityRegistrationRateStatisticsBusinessRulesResult, StatUniversityRegistrationRateStatisticsBatch>
 {
     public StatUniversityRegistrationRateStatisticsBatch Execute(StatUniversityRegistrationRateStatisticsBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+        => new(input.Rows, input.UniversityResolutionMode, input.Diagnostics);
 
     ErrorCollection<StatUniversityRegistrationRateStatisticsBatch> IStage<StatUniversityRegistrationRateStatisticsBusinessRulesResult, ErrorCollection<StatUniversityRegistrationRateStatisticsBatch>>.Execute(StatUniversityRegistrationRateStatisticsBusinessRulesResult input)
         => StatUniversityRegistrationRateStatisticsSeedStageExecution.Execute(
@@ -458,7 +462,8 @@ public sealed class StatUniversityRegistrationRateStatisticsPrepareWriteStage(
             TableName,
             input.DryRun,
             input.Batch.UniversityResolutionMode,
-            rows);
+            rows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<StatUniversityRegistrationRateStatisticsWritePlan> IStage<StatUniversityRegistrationRateStatisticsBatch, ErrorCollection<StatUniversityRegistrationRateStatisticsWritePlan>>.Execute(StatUniversityRegistrationRateStatisticsBatch input)
@@ -521,7 +526,8 @@ public sealed class StatUniversityRegistrationRateStatisticsProjectResultStage(
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     StatUniversityRegistrationRateStatisticsImportOutcome IStage<StatUniversityRegistrationRateStatisticsCommitResult, StatUniversityRegistrationRateStatisticsImportOutcome>.Execute(StatUniversityRegistrationRateStatisticsCommitResult input)
     {
@@ -540,7 +546,8 @@ public sealed class StatUniversityRegistrationRateStatisticsProjectResultStage(
 
 public sealed record StatUniversityRegistrationRateStatisticsBusinessRulesResult(
     IReadOnlyList<StatUniversityRegistrationRateStatisticsRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatUniversityRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 public sealed record StatUniversityRegistrationRateStatisticsPrepareWriteInput(
     StatUniversityRegistrationRateStatisticsBatch Batch,

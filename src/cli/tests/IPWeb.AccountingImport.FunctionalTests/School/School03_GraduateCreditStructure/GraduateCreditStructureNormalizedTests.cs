@@ -21,7 +21,7 @@ public sealed class GraduateCreditStructureNormalizedTests
     [InlineData("center",false,10)]
     public void Fixed_projection_preserves_AREA_budget_ordinals_filter_and_credit_rows(string mode,bool reverse,int count)
     {
-        var req=Fixture(mode,reverse);var sink=new Sink();var u=Substitute.For<IUniversityQueryService>();
+        var req=Fixture(mode,reverse);var sink=new Sink();var u=KnownUniversities.Create();
         var systems=Substitute.For<ISchoolFeesSystemQueryService>();systems.ByCode("B").Returns(new SchoolFeesSystemDto("CODE"));systems.ByName("學士").Returns(new SchoolFeesSystemDto("NAME"));
         var result=new GraduateCreditStructureImporter(u,systems,sink).Import(req);
         Assert.True(result.Success,JsonSerializer.Serialize(result.Issues));Assert.Equal(3,result.SourceRowCount);
@@ -34,7 +34,7 @@ public sealed class GraduateCreditStructureNormalizedTests
     [Fact]
     public void Explicit_blank_credit_stays_business_error()
     {
-        var r=new GraduateCreditStructureImporter(Substitute.For<IUniversityQueryService>(),Substitute.For<ISchoolFeesSystemQueryService>(),new Sink()).Import(Fixture("blank"));
+        var r=new GraduateCreditStructureImporter(KnownUniversities.Create(),Substitute.For<ISchoolFeesSystemQueryService>(),new Sink()).Import(Fixture("blank"));
         Assert.False(r.Success);Assert.Contains(r.Issues,x=>x.Code=="InvalidCredit");
     }
     [Theory]
@@ -84,7 +84,7 @@ public sealed class GraduateCreditStructureNormalizedTests
         File.WriteAllText(req.SourceManifestPath!,root.ToJsonString());
         if(mutation=="missing-manifest")req=req with{SourceManifestPath=null};
         if(mutation=="sheet-override")req=req with{SheetName="wrong"};
-        var u=Substitute.For<IUniversityQueryService>();var systems=Substitute.For<ISchoolFeesSystemQueryService>();var sink=new Sink();
+        var u=KnownUniversities.Create();var systems=Substitute.For<ISchoolFeesSystemQueryService>();var sink=new Sink();
         var result=new GraduateCreditStructureImporter(u,systems,sink).Import(req);
         Assert.False(result.Success);Assert.Contains(result.Issues,x=>x.Code=="InvalidNormalizedInput");Assert.Null(sink.Plan);Assert.Empty(u.ReceivedCalls());Assert.Empty(systems.ReceivedCalls());
     }

@@ -234,7 +234,8 @@ public sealed class StatForeignStudentStatisticsApplyBusinessRulesStage(
             GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.HkFemale),
             GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.China),
             GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaMale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaFemale));
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaFemale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Semester));
 
     private static ForeignStudentCommonValues ResolveCommonValues(
         StatForeignStudentStatisticsRawRow rawRow,
@@ -242,7 +243,7 @@ public sealed class StatForeignStudentStatisticsApplyBusinessRulesStage(
         Func<string, string, int, string> reportMasterKeyResolver)
     {
         var year = ParseYear(rawRow.Year, rawRow.SourceRowNumber);
-        var semester = DefaultSemester;
+        var semester = ParseSemester(rawRow.Semester, rawRow.SourceRowNumber);
         var universityId = NormalizeUniversityId(rawRow.UniversityId, rawRow.SourceRowNumber);
         var departmentId = NormalizeRequiredText(
             rawRow.DepartmentId,
@@ -335,6 +336,25 @@ public sealed class StatForeignStudentStatisticsApplyBusinessRulesStage(
     private const string DefaultNation = "-";
     private const string DefaultAdmission = "-";
     private const string DefaultGrade = "-";
+
+    /// <summary>
+    /// Legacy parity: the source 學期 column wins when present (1/2 or 上/下). Current STAT sources have no
+    /// 學期 column, in which case the historical default semester 1 is kept.
+    /// </summary>
+    internal static string ParseSemester(string? rawValue, int rowNumber)
+    {
+        var normalized = rawValue?.Trim() ?? "";
+        return normalized switch
+        {
+            "" => DefaultSemester,
+            "1" or "上" => "1",
+            "2" or "下" => "2",
+            _ => throw new StatForeignStudentStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'; expected 1, 2, 上 or 下.", rowNumber, StatForeignStudentStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
 
     private static string ParseYear(string rawValue, int rowNumber)
     {

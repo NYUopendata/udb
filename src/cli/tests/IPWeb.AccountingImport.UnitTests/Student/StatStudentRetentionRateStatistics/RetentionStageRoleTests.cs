@@ -71,7 +71,10 @@ public sealed class RetentionStageRoleTests
     public void Unknown_school_skips_bad_numeric_after_required_cell_read()
     {
         var stage = new StatStudentRetentionRateStatisticsApplyBusinessRulesStage(new University(false), new Period());
-        Assert.Empty(stage.Execute(new StatStudentRetentionRateStatisticsValidateStage().Execute(Source("bad", "bad", "bad"))).Rows);
+        var skipped = stage.Execute(new StatStudentRetentionRateStatisticsValidateStage().Execute(Source("bad", "bad", "bad")));
+        Assert.Empty(skipped.Rows);
+        var notFound = Assert.Single(skipped.Diagnostics ?? []);
+        Assert.Equal(("UniversityNotFoundSkipped", 2), (notFound.Code, notFound.SourceRowNumber));
         var missing = Source("bad", "bad", "bad");
         missing = missing with { Rows = [new(2, missing.Rows[0].Cells.Select((c,i) => i == 0 ? "" : c).ToArray())] };
         var error = Assert.Throws<StatStudentRetentionRateStatisticsImportException>(() => stage.Execute(

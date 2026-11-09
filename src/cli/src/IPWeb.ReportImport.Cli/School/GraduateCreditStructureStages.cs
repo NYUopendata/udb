@@ -27,6 +27,7 @@ public sealed class GraduateCreditStructureReadSourceStage(IUniversityQueryServi
         var rows = new List<GraduateCreditStructureSourceRow>();
         var universityCache = new Dictionary<string, string>(StringComparer.Ordinal);
         var systemCache = new Dictionary<(string, string), string>();
+        var missingUniversity = new List<ValidationIssue>();
         foreach (var row in normalized.Rows)
         {
             var cells = row.Cells;
@@ -55,12 +56,15 @@ public sealed class GraduateCreditStructureReadSourceStage(IUniversityQueryServi
                         systemKeys[cell.Column] = key;
                     }
                 }
+                if (string.IsNullOrWhiteSpace(universityKey))
+                    missingUniversity.Add(new("UniversityLookupNotFound", "學校代碼查無有效學校（ACTIVE 且非舊校），不可寫入空的學校 key。", row.RowNumber, "學校代碼"));
                 rows.Add(new(row.RowNumber, row.AreaOrdinal, cells, universityKey, systemKeys, auditDates));
             }
             catch (AccountingImportException) { throw; }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             { throw Fail("ReferenceLookupUnavailable", "校務參照不可用。", row.RowNumber); }
         }
+        if (missingUniversity.Count > 0) throw new AccountingImportException(missingUniversity);
         return new(normalized.OriginalPath, headers, rows, normalized.AreaAllocationCount);
     }
 
@@ -269,9 +273,11 @@ public sealed class GraduateCreditStructureApplyBusinessRulesStage(AccountingSee
         foreach (var (token, value) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT") })
             if (source.OriginalPath.Contains(token, StringComparison.Ordinal)) origin = value;
         var rows = new List<GraduateCreditStructureBusinessRow>();
+        var diagnostics = new List<GraduateCreditStructureDiagnostic>();
+        var firstRowByKey = new Dictionary<(string, string?, string?, string, string?), int>();
         foreach (var row in source.Rows)
         {
-            string? year = null, college = null, isced = null, department = null, name = null, system = null;
+            string? year = null, college = null, isced = null, department = null, name = null, system = null, systemName = null, systemCode = null;
             var subjects = new List<GraduateCreditStructureSubject>();
             foreach (var cell in row.Cells)
             {
@@ -285,7 +291,8 @@ public sealed class GraduateCreditStructureApplyBusinessRulesStage(AccountingSee
                     case "學系代碼(舊制統計處)": department = value; break;
                     case "學系代碼(新制統計處代碼)": isced = value; break;
                     case "學系名稱": name = value; break;
-                    case "學制名稱": case "學制代碼": system = row.SystemKeys.GetValueOrDefault(cell.Column, ""); break;
+                    case "學制名稱": systemName = value; system = row.SystemKeys.GetValueOrDefault(cell.Column, ""); break;
+                    case "學制代碼": systemCode = value; system = row.SystemKeys.GetValueOrDefault(cell.Column, ""); break;
                 }
                 if (CreditMapping.TryGetValue(header, out var kind))
                     subjects.Add(new(kind.Class, kind.SubjectType, Credit(value, row.RowNumber, header), row.AuditDates[cell.Column]));
@@ -294,12 +301,31 @@ public sealed class GraduateCreditStructureApplyBusinessRulesStage(AccountingSee
             var total = subjects.FirstOrDefault(s => s.Class == "Total");
             if (name is null || total is null)
                 throw GraduateCreditStructureReadSourceStage.Fail("MissingRequiredCell", "學系名稱與總學分實體儲存格必須存在。", row.RowNumber);
+            // Legacy parity (FrmSirdGraduateCreditStructure): both warnings are emitted before the exclusion filter and never block the row.
+            if (total.Credits == 0)
+                diagnostics.Add(new("TotalCreditsZero", row.RowNumber, "畢業總學分數", "畢業總學分等於 0；請確認。"));
+            var duplicateKey = (row.UniversityKey, college, isced, name, system);
+            // Legacy compares against rows already accepted by the filter.
+            if (firstRowByKey.TryGetValue(duplicateKey, out var firstRow))
+                diagnostics.Add(new("DuplicateSourceRow", row.RowNumber, "Row", $"與第{firstRow}列的學校、學院、學系代碼、學系名稱、學制相同（資料列重覆）；兩列皆匯入，請確認。"));
             if (name.Contains("中心", StringComparison.Ordinal) || (name.Contains("不分", StringComparison.Ordinal) && total.Credits == 0)) continue;
+            firstRowByKey.TryAdd(duplicateKey, row.RowNumber);
+            if (IsFourYearDayBachelor(systemName, systemCode, name) && total.Credits < MinimumBachelorTotalCredits)
+                diagnostics.Add(new("BachelorTotalCreditsBelowMinimum", row.RowNumber, "畢業總學分數",
+                    $"日間四年制學士班畢業總學分 {total.Credits:0.##} 低於 {MinimumBachelorTotalCredits}；請確認。"));
             rows.Add(new(year, origin, row.UniversityKey, college, isced, department, name, system, row.AreaOrdinal, subjects));
         }
         if (rows.Count == 0) throw GraduateCreditStructureReadSourceStage.Fail("EmptyEligibleBatch", "沒有可匯入的學分資料。");
-        return new(source.OriginalPath, source.AreaAllocationCount, rows);
+        return new(source.OriginalPath, source.AreaAllocationCount, rows, diagnostics);
     }
+    public const int MinimumBachelorTotalCredits = 128;
+    // Short-duration programmes (post-baccalaureate, multi-skill, two-year, industry practice / seasonal
+    // cohorts) legitimately graduate with fewer credits and are not held to the four-year minimum.
+    // 領航專班 are four-year day classes and remain subject to the rule.
+    private static readonly string[] ShortProgrammeMarkers = ["學士後", "多元", "二年制", "實務", "季班", "製造專班", "工程專班"];
+    public static bool IsFourYearDayBachelor(string? systemName, string? systemCode, string departmentName)
+        => (systemName is "四技(日)" or "學士班" || systemCode is "RB1")
+           && !ShortProgrammeMarkers.Any(m => departmentName.Contains(m, StringComparison.Ordinal));
     private static decimal Credit(string value, int row, string field)
     {
         if (!decimal.TryParse(value, NumberStyles.Number, CultureInfo.GetCultureInfo("zh-TW"), out var result))
@@ -312,21 +338,21 @@ public sealed class GraduateCreditStructureApplyBusinessRulesStage(AccountingSee
 [Stage("ShapeTarget")]
 public sealed class GraduateCreditStructureShapeTargetStage(AccountingSeedPipelineContext context) : IShapeTargetStage<GraduateCreditStructureRuled, GraduateCreditStructureShaped>
 {
-    public GraduateCreditStructureShaped Execute(GraduateCreditStructureRuled input) => new(input.OriginalPath, input.AreaAllocationCount, input.Rows.SelectMany(r => r.Subjects.Select(c => new GraduateCreditStructureTargetRow(r.Year, r.DataSource, r.UniversityKey, r.CollageName, r.IscedId, r.DepartmentId, r.DepartmentName, r.SystemId, c.Class, c.SubjectType, c.Credits, c.AuditDate, r.AreaOrdinal))).ToArray());
+    public GraduateCreditStructureShaped Execute(GraduateCreditStructureRuled input) => new(input.OriginalPath, input.AreaAllocationCount, input.Rows.SelectMany(r => r.Subjects.Select(c => new GraduateCreditStructureTargetRow(r.Year, r.DataSource, r.UniversityKey, r.CollageName, r.IscedId, r.DepartmentId, r.DepartmentName, r.SystemId, c.Class, c.SubjectType, c.Credits, c.AuditDate, r.AreaOrdinal))).ToArray(), input.Diagnostics);
     ErrorCollection<GraduateCreditStructureShaped> IStage<GraduateCreditStructureRuled, ErrorCollection<GraduateCreditStructureShaped>>.Execute(GraduateCreditStructureRuled input) => AccountingSeedStageExecution.Execute("ShapeTarget", Execute, input, context, x => x.Rows.Count, x => x.Rows.Count);
 }
 
 [Stage("PrepareWrite")]
 public sealed class GraduateCreditStructurePrepareWriteStage(AccountingSeedPipelineContext context) : IPrepareWriteStage<GraduateCreditStructureShaped, GraduateCreditStructureWritePlan>
 {
-    public GraduateCreditStructureWritePlan Execute(GraduateCreditStructureShaped input) => new(context.Request.Target == ReportPersistenceTarget.Json, input.OriginalPath, input.AreaAllocationCount, input.Rows.Select((r, i) => new GraduateCreditStructurePlanRow(i, "", 1, r.Year, r.DataSource, r.UniversityKey, r.CollageName, r.IscedId, r.DepartmentId, r.DepartmentName, r.SystemId, r.Class, r.SubjectType, r.Credits, "Y", "N", r.AuditDate, "Robot", 1, "", r.AreaOrdinal)).ToArray());
+    public GraduateCreditStructureWritePlan Execute(GraduateCreditStructureShaped input) => new(context.Request.Target == ReportPersistenceTarget.Json, input.OriginalPath, input.AreaAllocationCount, input.Rows.Select((r, i) => new GraduateCreditStructurePlanRow(i, "", 1, r.Year, r.DataSource, r.UniversityKey, r.CollageName, r.IscedId, r.DepartmentId, r.DepartmentName, r.SystemId, r.Class, r.SubjectType, r.Credits, "Y", "N", r.AuditDate, "Robot", 1, "", r.AreaOrdinal)).ToArray(), input.Diagnostics);
     ErrorCollection<GraduateCreditStructureWritePlan> IStage<GraduateCreditStructureShaped, ErrorCollection<GraduateCreditStructureWritePlan>>.Execute(GraduateCreditStructureShaped input) => AccountingSeedStageExecution.Execute("PrepareWrite", Execute, input, context, x => x.Rows.Count, x => x.Rows.Count);
 }
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class GraduateCreditStructureCommitStage(IGraduateCreditStructurePersistence persistence, AccountingSeedPipelineContext context) : ICommitStage<GraduateCreditStructureWritePlan, GraduateCreditStructureCommitResult>
 {
-    public GraduateCreditStructureCommitResult Execute(GraduateCreditStructureWritePlan input) => new(persistence.Commit(input, context.Request));
+    public GraduateCreditStructureCommitResult Execute(GraduateCreditStructureWritePlan input) => new(persistence.Commit(input, context.Request), input.Diagnostics);
     ErrorCollection<GraduateCreditStructureCommitResult> IStage<GraduateCreditStructureWritePlan, ErrorCollection<GraduateCreditStructureCommitResult>>.Execute(GraduateCreditStructureWritePlan input) => AccountingSeedStageExecution.Execute("Commit", Execute, input, context, x => x.Rows.Count, x => x.Persistence.PreparedRowCount);
 }
 
@@ -336,6 +362,6 @@ public sealed class GraduateCreditStructureProjectResultStage(AccountingSeedPipe
     public GraduateCreditStructureOutcome Execute(GraduateCreditStructureCommitResult input)
     {
         context.RecordSuccess("ProjectResult", input.Persistence.PreparedRowCount, input.Persistence.PreparedRowCount);
-        return new(true, context.SourceRowCount, input.Persistence.PreparedRowCount, [], context.SnapshotStageTraces(), input.Persistence);
+        return new(true, context.SourceRowCount, input.Persistence.PreparedRowCount, [], context.SnapshotStageTraces(), input.Persistence, input.Diagnostics ?? []);
     }
 }

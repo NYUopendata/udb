@@ -85,7 +85,7 @@ public sealed class RelatedRatioApplyBusinessRulesStage(
             {
                 var raw = ReadRawRow(row, input.Source.Headers, input.HeaderMap);
                 var universityId = RelatedRatioValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
-                var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
+                var universityKey = universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber);
                 var year = RelatedRatioValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
                 rows.Add(new RelatedRatioBusinessRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey,

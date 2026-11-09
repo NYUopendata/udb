@@ -28,6 +28,7 @@ public sealed class CompulsoryCourseCreditsReadSourceStage(IUniversityQueryServi
         var universityCache = new Dictionary<string, string>(StringComparer.Ordinal);
         var systemCache = new Dictionary<(string, string), string>();
         var masterCache = new Dictionary<(string, string), string>();
+        var missingUniversity = new List<ValidationIssue>();
         foreach (var row in normalized.Rows)
         {
             var cells = row.Cells;
@@ -58,12 +59,15 @@ public sealed class CompulsoryCourseCreditsReadSourceStage(IUniversityQueryServi
                 }
                 if (!masterCache.TryGetValue((year, semester), out var master))
                     masterCache[(year, semester)] = master = masters.GetKey(year, semester)?.Key ?? "";
+                if (string.IsNullOrWhiteSpace(universityKey))
+                    missingUniversity.Add(new("UniversityLookupNotFound", "學校代碼查無有效學校（ACTIVE 且非舊校），不可寫入空的學校 key。", row.RowNumber, "學校代碼"));
                 rows.Add(new(row.RowNumber, cells, universityKey, systemKeys, master, clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture)));
             }
             catch (AccountingImportException) { throw; }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             { throw Fail("ReferenceLookupUnavailable", "校務參照不可用。", row.RowNumber); }
         }
+        if (missingUniversity.Count > 0) throw new AccountingImportException(missingUniversity);
         return new(normalized.OriginalPath, headers, rows);
     }
 

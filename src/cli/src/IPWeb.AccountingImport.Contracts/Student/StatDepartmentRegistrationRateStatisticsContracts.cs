@@ -76,17 +76,23 @@ public sealed record StatDepartmentRegistrationRateStatisticsRow(
     decimal RegisterPercent,
     int ForeignRegisterCount);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("student.stat_department_registration_rate_statistics.diagnostic")]
+public sealed record StatDepartmentRegistrationRateStatisticsDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("student.stat_department_registration_rate_statistics.batch")]
 public sealed record StatDepartmentRegistrationRateStatisticsBatch(
     IReadOnlyList<StatDepartmentRegistrationRateStatisticsRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<StatDepartmentRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_department_registration_rate_statistics.write_plan")]
 public sealed record StatDepartmentRegistrationRateStatisticsWritePlan(
     string TableName,
     bool DryRun,
     string UniversityResolutionMode,
-    IReadOnlyList<StatDepartmentRegistrationRateStatisticsWritePlanRow> Rows);
+    IReadOnlyList<StatDepartmentRegistrationRateStatisticsWritePlanRow> Rows,
+    IReadOnlyList<StatDepartmentRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 [DataContract("student.stat_department_registration_rate_statistics.write_plan_row")]
 public sealed record StatDepartmentRegistrationRateStatisticsWritePlanRow(
@@ -145,7 +151,8 @@ public sealed record StatDepartmentRegistrationRateStatisticsImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StatDepartmentRegistrationRateStatisticsStageTrace> StageTraces,
     IReadOnlyList<StatDepartmentRegistrationRateStatisticsValidationIssue> Issues,
-    StatDepartmentRegistrationRateStatisticsPersistenceResult? Persistence);
+    StatDepartmentRegistrationRateStatisticsPersistenceResult? Persistence,
+    IReadOnlyList<StatDepartmentRegistrationRateStatisticsDiagnostic>? Diagnostics = null);
 
 public interface IStatDepartmentRegistrationRateStatisticsPersistence
 {

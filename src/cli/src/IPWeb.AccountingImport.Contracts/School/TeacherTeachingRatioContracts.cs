@@ -68,10 +68,15 @@ public sealed record TeacherTeachingRatioRow(
     int PartTimeTeacherRequiredCourses,
     int PartTimeTeacherElectiveCourses);
 
+/// <summary>Non-blocking reminder about a source row handled without failing the batch.</summary>
+[DataContract("school.teacher_teaching_ratio.diagnostic")]
+public sealed record TeacherTeachingRatioDiagnostic(string Code, int SourceRowNumber, string Field, string Message);
+
 [DataContract("school.teacher_teaching_ratio.batch")]
 public sealed record TeacherTeachingRatioBatch(
     IReadOnlyList<TeacherTeachingRatioRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<TeacherTeachingRatioDiagnostic>? Diagnostics = null);
 
 [DataContract("school.teacher_teaching_ratio.write_plan")]
 public sealed record TeacherTeachingRatioWritePlan(
@@ -80,7 +85,8 @@ public sealed record TeacherTeachingRatioWritePlan(
     bool DryRun,
     string UniversityResolutionMode,
     IReadOnlyList<TeacherTeachingRatioWritePlanRatioRow> RatioRows,
-    IReadOnlyList<TeacherTeachingRatioWritePlanAllocationRow> AllocationRows);
+    IReadOnlyList<TeacherTeachingRatioWritePlanAllocationRow> AllocationRows,
+    IReadOnlyList<TeacherTeachingRatioDiagnostic>? Diagnostics = null);
 
 [DataContract("school.teacher_teaching_ratio.write_plan_ratio_row")]
 public sealed record TeacherTeachingRatioWritePlanRatioRow(
@@ -142,7 +148,8 @@ public sealed record TeacherTeachingRatioImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<TeacherTeachingRatioStageTrace> StageTraces,
     IReadOnlyList<TeacherTeachingRatioValidationIssue> Issues,
-    TeacherTeachingRatioPersistenceResult? Persistence);
+    TeacherTeachingRatioPersistenceResult? Persistence,
+    IReadOnlyList<TeacherTeachingRatioDiagnostic>? Diagnostics = null);
 
 public interface ITeacherTeachingRatioPersistence
 {

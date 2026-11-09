@@ -289,3 +289,10 @@ role_amendment:
     bundle: documented_acceptance_fixture_packaging_three_existing_normalized_sheets_exact_lexical_cells_existing_multi_sheet_reader_no_runtime_extension
     production_single_profile: existing_separate_normalized_invocations_remain_independent_requests_not_atomic_whole_family_claim
     references: formal_NOT_RUN
+
+legacy_parity_amendment_2026_11_09:
+  authority: user_approved_2026_11_09_legacy_vs_CLI_validation_parity_audit
+  semester:
+    legacy_ref: FrmStatForeignStudentStatistics_StatImportFormatby107_reads_學期_column
+    rule: optional_source_學期_header_wins_accepts_1_2_上_下_other_values_InvalidSemester
+    absent_column: default_semester_1_kept_current_STAT_sources_have_no_學期_column

@@ -86,7 +86,7 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
                 var universityId = PrivateAllIncomesValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
-                var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
+                var universityKey = universityKeyResolver.ResolveRequired(universityId, raw.SourceRowNumber);
                 var year = PrivateAllIncomesValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
 
                 rows.Add(new PrivateAllIncomesBusinessRow(raw.SourceRowNumber, year, yearType, dataSource, universityId, universityKey,

@@ -390,3 +390,10 @@ schema_alignment_20261001:
   rule_and_target_count_policy: strict_required_nonnegative_int_unchanged
   database_schema_and_bulk_column_order: unchanged
   gate: reflection_model_vs_DataTable_vs_SQL_type_length_nullability_and_order
+
+legacy_parity_amendment_2026_11_09:
+  authority: user_approved_2026_11_09_legacy_vs_CLI_validation_parity_audit
+  university_not_found:
+    behavior_unchanged: row_still_skipped_when_university_key_unresolved_ACTIVE_Y_not_IS_OLD
+    added: nonblocking_diagnostic_UniversityNotFoundSkipped_per_skipped_row_with_school_code
+    flow: BusinessRulesResult_Batch_WritePlan_ImportOutcome_Diagnostics

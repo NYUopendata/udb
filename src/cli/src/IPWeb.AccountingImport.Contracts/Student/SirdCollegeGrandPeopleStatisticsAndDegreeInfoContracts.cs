@@ -75,7 +75,16 @@ public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow(
 public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoBatch(
     IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoRow> Rows,
     string UniversityResolutionMode,
-    string EducationSystemResolutionMode);
+    string EducationSystemResolutionMode,
+    IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoDiagnostic>? Diagnostics = null);
+
+/// <summary>Non-blocking reminder about a row that was handled (e.g. excluded duplicate) without failing the batch.</summary>
+[DataContract("student.sird_college_grand_people_statistics_and_degree_info.diagnostic")]
+public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoDiagnostic(
+    string Code,
+    int SourceRowNumber,
+    string Field,
+    string Message);
 
 [DataContract("student.sird_college_grand_people_statistics_and_degree_info.write_plan")]
 public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlan(
@@ -83,7 +92,8 @@ public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlan(
     bool DryRun,
     string UniversityResolutionMode,
     string EducationSystemResolutionMode,
-    IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlanRow> Rows);
+    IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlanRow> Rows,
+    IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoDiagnostic>? Diagnostics = null);
 
 [DataContract("student.sird_college_grand_people_statistics_and_degree_info.write_plan_row")]
 public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoWritePlanRow(
@@ -139,7 +149,8 @@ public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoStageTrace> StageTraces,
     IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoValidationIssue> Issues,
-    SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceResult? Persistence);
+    SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceResult? Persistence,
+    IReadOnlyList<SirdCollegeGrandPeopleStatisticsAndDegreeInfoDiagnostic>? Diagnostics = null);
 
 public interface ISirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence
 {

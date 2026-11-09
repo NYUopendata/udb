@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_sird_college_grand_people_statistics_and_degree_info_import
 metadata:
   created_date: "2026-05-27"
-  version: "1.1.0"
+  version: "1.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_college_grand_people_statistics_and_degree_infoimport
@@ -247,10 +247,17 @@ rules:
     - DEGREE_ENGLISH_SHORT_NAME
   degree_english_short_name:
     normalization: remove_all_spaces_then_dash_fallback
+  duplicate_rows:
+    added: 2026-11-09_legacy_parity_audit_IsExist_excludes_duplicates_previous_rationale_was_incorrect
+    legacy_ref: ImportExcel/OpenDataInputModel/Student/SirdCollegeGrandPeopleStatisticsAndDegreeInfo/SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs IsExist and AddRow
+    key: [university_key, college_name, department_id, department_name, education_system_id, department_group, degree_chinese_name, degree_english_name]
+    comparison: ordinal_after_CLI_text_normalization
+    policy: first_source_row_wins_later_rows_excluded_not_written
+    diagnostic: DuplicateRowExcluded_nonblocking_names_excluded_row_and_kept_row
   intentional_non_preserved_legacy_behaviors:
     - behavior: education_degree_list validation only appends `_errors` and does not block persistence
       cli_decision: not_preserved
-      rationale: real-source profiling showed no duplicate or degree-list-dependent blocking cases, so CLI keeps only behaviors that affect imported rows.
+      rationale: real-source profiling showed no degree-list-dependent blocking cases. (Duplicate exclusion DOES affect imported rows and is preserved; see duplicate_rows.)
     - behavior: CreateExcelFile error workbook side-channel
       cli_decision: not_preserved
       rationale: CLI surfaces structured validation issues instead of producing a secondary debug workbook artifact.

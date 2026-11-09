@@ -106,6 +106,7 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<StatSuspendStudentStatisticsRuledRow>();
         var issues = new List<StatSuspendStudentStatisticsValidationIssue>();
+        var diagnostics = new List<StatSuspendStudentStatisticsDiagnostic>();
 
         foreach (var row in input.Source.Rows)
         {
@@ -118,6 +119,8 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -167,7 +170,8 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
         return new StatSuspendStudentStatisticsBusinessRulesResult(
             rows,
             universityKeyResolver.Mode,
-            context?.Request.DataSource ?? "STAT");
+            context?.Request.DataSource ?? "STAT",
+            Diagnostics: diagnostics);
     }
 
     private static Dictionary<StatSuspendStudentStatisticsField, int> ParseMeasures(StatSuspendStudentStatisticsRawRow raw)
@@ -505,7 +509,7 @@ public sealed class StatSuspendStudentStatisticsShapeTargetStage(
                 SuspendStatus: group.Key.SuspendStatus,
                 Count: CheckedSummaryCount(group.Sum(static row => (long)row.Count), group.First().SourceRowNumber)))
             .ToArray();
-        return new(rows, universityRows, input.UniversityResolutionMode);
+        return new(rows, universityRows, input.UniversityResolutionMode, input.Diagnostics);
     }
 
     private static int CheckedSummaryCount(long count, int sourceRowNumber)
@@ -597,7 +601,8 @@ public sealed class StatSuspendStudentStatisticsPrepareWriteStage(
             input.DryRun,
             input.Batch.UniversityResolutionMode,
             detailRows,
-            universityRows);
+            universityRows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<StatSuspendStudentStatisticsWritePlan> IStage<StatSuspendStudentStatisticsBatch, ErrorCollection<StatSuspendStudentStatisticsWritePlan>>.Execute(StatSuspendStudentStatisticsBatch input)
@@ -660,7 +665,8 @@ public sealed class StatSuspendStudentStatisticsProjectResultStage(
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     StatSuspendStudentStatisticsImportOutcome IStage<StatSuspendStudentStatisticsCommitResult, StatSuspendStudentStatisticsImportOutcome>.Execute(StatSuspendStudentStatisticsCommitResult input)
     {
@@ -683,7 +689,8 @@ public sealed class StatSuspendStudentStatisticsProjectResultStage(
 public sealed record StatSuspendStudentStatisticsBusinessRulesResult(
     IReadOnlyList<StatSuspendStudentStatisticsRuledRow> Rows,
     string UniversityResolutionMode,
-    string DataSource = "STAT");
+    string DataSource = "STAT",
+    IReadOnlyList<StatSuspendStudentStatisticsDiagnostic>? Diagnostics = null);
 
 public sealed record StatSuspendStudentStatisticsPrepareWriteInput(
     StatSuspendStudentStatisticsBatch Batch,

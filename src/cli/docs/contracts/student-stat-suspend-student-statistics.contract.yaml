@@ -380,3 +380,10 @@ current_role_reaudit_source:
 current_acceptance_inventory:
   source_school_pool: source_derived_150_union_including_1195
   source_periods: [113/2]
+
+legacy_parity_amendment_2026_11_09:
+  authority: user_approved_2026_11_09_legacy_vs_CLI_validation_parity_audit
+  university_not_found:
+    behavior_unchanged: row_still_skipped_when_university_key_unresolved_ACTIVE_Y_not_IS_OLD
+    added: nonblocking_diagnostic_UniversityNotFoundSkipped_per_skipped_row_with_school_code
+    flow: BusinessRulesResult_Batch_WritePlan_ImportOutcome_Diagnostics

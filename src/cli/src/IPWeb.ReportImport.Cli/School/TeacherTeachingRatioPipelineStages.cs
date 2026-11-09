@@ -79,6 +79,7 @@ public sealed class TeacherTeachingRatioApplyBusinessRulesStage(
     {
         var rows = new List<TeacherTeachingRatioRow>();
         var issues = new List<TeacherTeachingRatioValidationIssue>();
+        var diagnostics = new List<TeacherTeachingRatioDiagnostic>();
         var dataSource = TeacherTeachingRatioValueParser.InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
@@ -92,6 +93,8 @@ public sealed class TeacherTeachingRatioApplyBusinessRulesStage(
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
+                    diagnostics.Add(new("UniversityNotFoundSkipped", raw.SourceRowNumber, "UniversityId",
+                        $"學校代碼 {universityId} 查無有效學校（ACTIVE 且非舊校），本列未匯入。"));
                     continue;
                 }
 
@@ -132,7 +135,7 @@ public sealed class TeacherTeachingRatioApplyBusinessRulesStage(
             throw new SchoolImportException(issues);
         }
 
-        return new TeacherTeachingRatioBusinessRulesResult(rows, universityKeyResolver.Mode);
+        return new TeacherTeachingRatioBusinessRulesResult(rows, universityKeyResolver.Mode, diagnostics);
     }
 
     private static TeacherTeachingRatioRawRow ReadRawRow(
@@ -191,7 +194,7 @@ public sealed class TeacherTeachingRatioShapeTargetStage(TeacherTeachingRatioSee
     : IShapeTargetStage<TeacherTeachingRatioBusinessRulesResult, TeacherTeachingRatioBatch>
 {
     public TeacherTeachingRatioBatch Execute(TeacherTeachingRatioBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+        => new(input.Rows, input.UniversityResolutionMode, input.Diagnostics);
 
     ErrorCollection<TeacherTeachingRatioBatch> IStage<TeacherTeachingRatioBusinessRulesResult, ErrorCollection<TeacherTeachingRatioBatch>>.Execute(TeacherTeachingRatioBusinessRulesResult input)
         => TeacherTeachingRatioSeedStageExecution.Execute(
@@ -254,7 +257,8 @@ public sealed class TeacherTeachingRatioPrepareWriteStage(TeacherTeachingRatioSe
             input.DryRun,
             input.Batch.UniversityResolutionMode,
             ratioRows,
-            allocationRows);
+            allocationRows,
+            input.Batch.Diagnostics);
     }
 
     ErrorCollection<TeacherTeachingRatioWritePlan> IStage<TeacherTeachingRatioBatch, ErrorCollection<TeacherTeachingRatioWritePlan>>.Execute(TeacherTeachingRatioBatch input)
@@ -313,7 +317,8 @@ public sealed class TeacherTeachingRatioProjectResultStage(TeacherTeachingRatioS
             PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            Persistence: input.CommitResult.Persistence);
+            Persistence: input.CommitResult.Persistence,
+            Diagnostics: input.CommitResult.WritePlan.Diagnostics ?? []);
 
     TeacherTeachingRatioImportOutcome IStage<TeacherTeachingRatioCommitResult, TeacherTeachingRatioImportOutcome>.Execute(TeacherTeachingRatioCommitResult input)
     {
@@ -332,7 +337,8 @@ public sealed class TeacherTeachingRatioProjectResultStage(TeacherTeachingRatioS
 
 public sealed record TeacherTeachingRatioBusinessRulesResult(
     IReadOnlyList<TeacherTeachingRatioRow> Rows,
-    string UniversityResolutionMode);
+    string UniversityResolutionMode,
+    IReadOnlyList<TeacherTeachingRatioDiagnostic>? Diagnostics = null);
 
 public sealed record TeacherTeachingRatioPrepareWriteInput(
     TeacherTeachingRatioBatch Batch,
