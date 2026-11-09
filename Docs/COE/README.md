@@ -13,4 +13,6 @@ This folder contains COE records, models, and reusable process guidance.
 
 - [2026-10-02-financial-situation-existing-log-date-overflow.md](2026-10-02-financial-situation-existing-log-date-overflow.md) - FinancialSituation既有LOG日期投影長度錯誤，角色重構與完整驗收界線。
 
+- [2026-11-09-ulist-115-first-import.md](2026-11-09-ulist-115-first-import.md) - 115學年第1次一覽表匯入與錯誤回報：版本未凍結、前置條件、錯誤帳本重複、覆核對象錯置、誤報與人工調整未程式化。
+
 - [2026-10-02-accounting-append-rpt-seq-collision.md](2026-10-02-accounting-append-rpt-seq-collision.md) - 已撤回遺漏 identity 測試庫造成的五個寫入器缺陷歸因；會計驗收工具與測試修正已離線完成，正式 schema metadata 尚待核實。

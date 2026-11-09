@@ -93,3 +93,15 @@
 - [W12b：CLI精簡作業說明與全流程證據核對](worklogs/W12b.md)
 
 - [W12c：CLI交付盤點與根命令說明修正](worklogs/W12c.md)
+
+- [W12d：本機CLI更新與安裝驗證](worklogs/W12d.md)
+
+- [W12e：正式資料庫AI審查結構安裝](worklogs/W12e.md)
+
+- [W12f：行政1104 AI成果與人工審查分開匯入](worklogs/W12f.md)
+
+- [W12g：結構化AI成果、243案人工優先及錯誤報表輸出](worklogs/W12g.md)
+
+- [W12h：更正整批已完成人工複審與零待辦](worklogs/W12h.md)
+
+- [W12i：一覽表覆核回饋、錯誤表補齊、誤報排除與匯入前補償](worklogs/W12i.md)
