@@ -66,3 +66,5 @@ W11j commit 重新依 manifest hash 讀取證據；取得 manifest 對應 apploc
 COMMIT 送出前失敗須回滾；COMMIT 回應不明沿用 CommitOutcomeUnknown 與 RunKey，使用新連線查歷史讀取器對帳，再按 manifest 重送，不盲目增加成果。真實 TCP 故障測試涵蓋送出前中斷、已提交但回應遺失，以及回應遺失且原端點無法重連；新建及修復的 RESULT 插入失敗均驗證整筆交易回滾。CLI import-python 與歷史 status／export 由 W11k 接入；正式 manifest 驗收仍待接續。
 
 W11k CLI 參數、stdout 與退出碼見 [CLI契約](cli.md)。歷史摘要分開案例與 job；原始嘗試次數未知，不用零 ATTEMPT 代替。報表共用既有四工作表、純文字儲存及原子發布，使用原生快照，不轉造 PreparedReview、不查現況補姓名。保留超過新規則75字的既有備註；過期僅標示匯入時判定，所有歷史成果均不代表現行建議。status／export 不需要原始檔案或部署模型設定，run 拒絕歷史 RUN。
+
+W12f正式成果相容：批次清單與逐案batch/provider/target_table完整、operation_id為NULL且原始source_hash與run.signature均通過時，接受歷史prepared將source誤標為ULIST_EXPERTISE_ROW_MAP/QC_TEACHER_EXPERTISE的批次成果。仍按批次模式驗證來源與SQL對應，保留原標籤與原始位元組，不重簽或修改來源；未知標籤及簽章不符仍拒絕。

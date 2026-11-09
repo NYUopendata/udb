@@ -39,7 +39,7 @@ public static class CliHost
             }
             if (args[0] == "expertise-diff")
             {
-                output.WriteLine("ulist expertise-diff --mode <report|commit> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --baseline-year <year> --baseline-semester <1|2> --baseline-section <first|second|third> --connection-env <name> --result-dir <directory> [--baseline-snapshot <sha256>] [--operation <committed-id>]");
+                output.WriteLine("ulist expertise-diff --mode <report|commit> --year <year> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --baseline-year <year> --baseline-section <first|second|third> --connection-env <name> --result-dir <directory> [--baseline-snapshot <sha256>] [--operation <committed-id>]");
                 output.WriteLine("三路及WRONG獨立比較；不需Teacher Query。--operation恢復已提交報告，不重查基準或重寫QC。");
                 return 0;
             }

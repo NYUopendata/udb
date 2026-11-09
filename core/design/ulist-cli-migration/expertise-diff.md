@@ -1,21 +1,21 @@
 # 教師專長差異命令
 
-本命令對照[FrmRptUlistTeacherExpertiseDifferent](../../../ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs)的ProcessSummary及SqlExecute，獨立比較正常教師三路及WRONG。不需要先建Teacher Query。邏輯以程式碼為主，以下已確認例外不冒稱原碼完全相同。
+本命令對照[FrmRptUlistTeacherExpertiseDifferent](../../../ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs)的ProcessSummary及SqlExecute，獨立比較正常教師三路及WRONG。不需要先建Teacher Query。舊程式依年度及IMPORT_TYPE(section)篩選，沒有依學期篩選；CLI沿用此年度作業範圍。邏輯以程式碼為主，以下已確認例外不冒稱原碼完全相同。
 
 ## 執行與資料範圍
 
 ```sh
 ulist expertise-diff --mode report \
-  --year 114 --semester 1 --section first --source all --batch <import-batch> \
-  --baseline-year 113 --baseline-semester 1 --baseline-section second \
+  --year 114 --section first --source all --batch <import-batch> \
+  --baseline-year 113 --baseline-section second \
   --connection-env ULIST_TEST_CONNECTION --result-dir /private/new-comparison
 ```
 
-`--mode commit`寫QC。`--baseline-snapshot <sha256>`可指定前次report回傳的BaselineHash，固定本次預期基準；不是檔案名稱或任意標籤。省略時仍須明示基準年度／學期／section，結果會保存實際基準內容及hash。不從檔名或今年減一猜期間。
+`--mode commit`寫QC。`--baseline-snapshot <sha256>`可指定前次report回傳的BaselineHash，固定本次預期基準；不是檔案名稱或任意標籤。省略時仍須明示基準年度／section，結果會保存實際基準內容及hash。不從檔名或今年減一猜期間。
 
-本期由ULIST_IMPORT_SELECTION及ROW_MAP選取指定批次；不混用舊修訂。三個section各自可選，不要求本期ACTIVE=N或先取得公開資格。來源由批次的HEDB／TVEDB隔離，同時保留舊學校類型條件：高教Reg／Rel／Air，技專Tech。非Teacher角色及無法掛接所選學校的記錄保留排除原因。
+本期以年度、section及批次識別，透過ULIST_IMPORT_SELECTION及ROW_MAP選取指定批次；批次的內部semester欄位不作比對條件，也不混用舊修訂。三個section各自可選，不要求本期ACTIVE=N或先取得公開資格。來源由批次的HEDB／TVEDB隔離，同時保留舊學校類型條件：高教Reg／Rel／Air，技專Tech。非Teacher角色及無法掛接所選學校的記錄保留排除原因。
 
-公開基準依指定期間、學校ACTIVE=Y、教師IMPORT_TYPE及Teacher角色讀取；基準教師本身不新增ACTIVE=Y限制。缺少公開期間、期間模糊或指定section沒有公開教師時明確拒絕，不能當「所有人都是新教師」。
+公開基準依指定年度、學校ACTIVE=Y、教師IMPORT_TYPE(section)及Teacher角色讀取；透過SYS_B_UNIVERSITY.RPT_MST_KEY關聯SYS_B_PERIOD.PERIOD_KEY。基準教師本身不新增ACTIVE=Y限制；同年度若有多個有效period key則拒絕，不猜選其一。缺少公開期間、期間模糊或指定section沒有公開教師時明確拒絕，不能當「所有人都是新教師」。
 
 ## 比較規則及來源身份
 

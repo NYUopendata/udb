@@ -1,0 +1,17 @@
+{
+  "items": 16721,
+  "cases": 16720,
+  "pending_review": 0,
+  "completed_items": 16721,
+  "run_id": "b52218d4-9a4f-4ed5-af74-3404791e0c37",
+  "confirmation": {
+    "HUMAN_REVIEW_COMPLETED": true,
+    "HUMAN_REVIEW_CONFIRMED_AT": "2026-11-05 21:04:22.250769+08:00"
+  },
+  "manual_corrections": 243,
+  "accepted_ai_cases": 16477,
+  "ai_recommendations_preserved": true,
+  "business_results_unchanged": true,
+  "reason": "使用者確認整批已完成人工複審，未填人工欄位表示接受AI結果。",
+  "supersedes_pending_review": 555
+}

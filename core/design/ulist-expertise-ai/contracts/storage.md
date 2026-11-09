@@ -1,5 +1,7 @@
 # AI 審查儲存契約 v1（W03）
 
+> 2026-11-05：行政1104已依[本批資料修正](administrative1104-data-repair.md)轉為結構化成果與schema version 2。以下保留為舊v1執行器契約，不適用於已修正資料庫；通用執行器升級暫停。
+
 依主文D07–D12、D18–D19及AC09／AC12／AC15。安裝腳本位於 `docker/ulist-import-mssql/06-expertise-review.sql`；由明確選定資料庫的部署步驟執行，CLI run不建表。
 
 ## 結構

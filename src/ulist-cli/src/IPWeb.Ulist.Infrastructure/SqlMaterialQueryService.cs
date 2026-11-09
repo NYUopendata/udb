@@ -16,7 +16,7 @@ public sealed class SqlMaterialQueryService(string connectionString) : IMaterial
         Domain=Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(typeof(TeacherMaterialEligibility).Assembly.Location))),
         Application=Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(typeof(TeacherMaterialPlanner).Assembly.Location))) });
     internal static void Validate(MaterialRequest request)
-        =>SqlExpertiseQueryService.Validate(new(request.Scope,request.Source,request.Scope.Year,request.Scope.Semester,request.Scope.Section));
+        =>SqlExpertiseQueryService.ValidateCurrentScope(new(request.Scope.Year,request.Scope.Section,request.Scope.BatchId),request.Source);
     public async Task<MaterialSnapshot> ReadAsync(MaterialRequest request,CancellationToken cancellationToken=default)
     {
         Validate(request);await using var c=new SqlConnection(connectionString);await c.OpenAsync(cancellationToken);

@@ -10,7 +10,7 @@ public sealed class ExpertiseDatabaseTests : IAsyncLifetime
 {
     private readonly ImportCommitDatabaseTests database=new();
     private string connection="";
-    private static ExpertiseRequest Request=>new(new(114,1,"third","batch-a"),"TVEDB",113,1,"second");
+    private static ExpertiseRequest Request=>new(new(114,"third","batch-a"),"TVEDB",113,"second");
     public async Task InitializeAsync()
     {
         await database.InitializeAsync();connection=await File.ReadAllTextAsync(Environment.GetEnvironmentVariable("ULIST_CONTAINER_CONNECTION_FILE")!);

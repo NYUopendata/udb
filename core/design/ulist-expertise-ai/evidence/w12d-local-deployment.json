@@ -1,0 +1,166 @@
+{
+  "application": "ulist",
+  "installed_at_utc": "2026-11-05T01:49:05.737777+00:00",
+  "source_commit": "e9d85a2dc4c951860bb8e064484ab7b7c4c02573",
+  "source_worktree": "/home/cys/core/projects/udb-docs-ulist-cli-migration-plan",
+  "source_has_existing_changes": true,
+  "source_fingerprint": "04bdec0be8bf751df27fd6028a2b63ed20d9fd27efbba97555b3d1ef2344678e",
+  "release_path": "/home/cys/.local/share/udb/ulist/releases/expertise-ai-e9d85a2dc-04bdec0be8bf",
+  "previous_release": "/home/cys/.local/share/udb/ulist/releases/annual-expertise-043f711d9fbc7df4",
+  "unit_tests": {
+    "passed": 1421,
+    "failed": 0,
+    "skipped": 0,
+    "trx_sha256": "35b7e530c68877e46073dc32cc764b0e9fd0b12c944d9f8ed1f6d18e8bd91c53"
+  },
+  "database_accessed": false,
+  "schema_applied": false,
+  "paid_api_called": false,
+  "settings_installed": false,
+  "status": "local_installation_verified",
+  "help_checks": [
+    {
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist <import|expertise-diff|create-material-view|creat-book|export-errors|remove|approve|period> [options]\n一覽表獨立CLI。書冊產出DOCX，保留版型指定字型；資料庫驗收限隔離容器。\nulist expertise-review <prepare|run|status|export|import-python> --help\n"
+    },
+    {
+      "args": [
+        "import",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist import --mode <validate|commit> --input <standard.xlsx> --manifest <manifest.json> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --connection-env <name> --result-dir <directory> [--skip-campus-schools TVEDB:5009]\ncommit首次需新結果目錄；同批次重送恢復原報告。取代選定批次須明示--replace-batch <batch-id>，舊資料保留且不自動公開。\ncommit可加--reuse-url-results <validate結果目錄>重用同輸入及規則的網址結果；--url-results-max-age-minutes <1..1440>預設60。失效時重新檢查，資料庫基準仍重查。\nulist import --compare-campuses-only --input <standard.xlsx> --config <Web.config> --report <new.json> [--baseline-year <year>] [--baseline-semester <1|2>] [--skip-campus-schools TVEDB:5009]\n唯讀比對公函發送地；取最新年度的SECOND，缺少時不退回舊年度，沒有資料庫寫入。\n"
+    },
+    {
+      "args": [
+        "expertise-diff",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-diff --mode <report|commit> --year <year> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --baseline-year <year> --baseline-section <first|second|third> --connection-env <name> --result-dir <directory> [--baseline-snapshot <sha256>] [--operation <committed-id>]\n三路及WRONG獨立比較；不需Teacher Query。--operation恢復已提交報告，不重查基準或重寫QC。\n"
+    },
+    {
+      "args": [
+        "create-material-view",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist create-material-view --mode <preview|commit> --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --result-dir <directory> [--snapshot <sha256>] [--replace-operation <old-id>] [--operation <committed-id>]\n三路教師資料產製；保留未投影原因與歷史列。--replace-operation明示替換選定投影；--operation只恢復原報告。\n"
+    },
+    {
+      "args": [
+        "creat-book",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist creat-book --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --connection-env <name> --output-dir <new-directory> [--layout <json>] [--universities-per-file <10>] [--snapshot <sha256>]\n只讀一覽表基礎資料，10校一檔；任一檔失敗時不發布半套書冊；產檔不代表已完成字型與逐頁渲染驗收。\n"
+    },
+    {
+      "args": [
+        "export-errors",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist export-errors --year <year> --semester <1|2> --section <first|second|third> --source <HEDB|TVEDB|all> --batch <import-batch> --input <standard.xlsx> --manifest <manifest.json> --connection-env <name> --output-dir <new-directory> [--snapshot <sha256>]\n唯讀批次查詢；兩來源各產生分校、彙總、內部及補充報表。網址沿用匯入快照，不寄信、不寫QC；成功匯出回exit 0。\n"
+    },
+    {
+      "args": [
+        "remove",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist remove --batch <import-batch> --mode <preview|commit> --connection-env <name> [--operation <guid>]\n整批操作，年度及section由批次取得。preview唯讀；commit保存操作收據，可用同一--operation重試。\n移除批次及衍生資料；保留歷史收據／對照，批次外引用會拒絕刪除，已移除批次不得重新使用。\n"
+    },
+    {
+      "args": [
+        "approve",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist approve --batch <import-batch> --mode <preview|commit> --connection-env <name> [--operation <guid>]\n整批操作，年度及section由批次取得。preview唯讀；commit保存操作收據，可用同一--operation重試。\n正常資料及目前選定教師整理資料ACTIVE N→Y；不變更WRONG、錯誤、QC及CHECK_STATUS。\n"
+    },
+    {
+      "args": [
+        "period",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist period create --year <year> --connection-env <name> [--semester <0|1|2|all>] [--mode <preview|commit>] [--operator <id>]\n預設preview、semester=all（0、1、2）、operator=Robot；commit僅補缺少期間，已存在則沿用，重跑不重複配號。\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review <prepare|run|status|export|import-python> --help\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "prepare",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review prepare --year <value> --section <value> --source <value> --batch <value> --expected-count <value> --actor <value> --connection-env <value>\n分類與備註設定由部署檔載入；批次以逗號分隔，筆數必須精確符合。\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "run",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review run --run-key <value> --actor <value> --artifact-dir <value> --connection-env <value> [--retry-unknown <confirmation.json>]\n沿用RUN快照；原始收據寫入明示目錄，未知呼叫須以確認檔指定attempt及原因。\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "status",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review status --run-key <value> --connection-env <value>\n唯讀狀態；案例、job與逐次費用分列，未知費用不當成零。\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "export",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review export --run-key <value> --connection-env <value> [--output <review.xlsx>] [--overwrite]\n唯讀產生內部review Excel；預設自動化學術專長審查結果.xlsx，明示覆寫才備份後替換，零HTTP。\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "import-python",
+        "report",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review import-python report --artifact-dir <value> --manifest <value> --connection-env <value>\nmanifest為artifact-dir內相對路徑；只承接既有成果，零HTTP。commit須使用report回傳的兩個hash。\n"
+    },
+    {
+      "args": [
+        "expertise-review",
+        "import-python",
+        "commit",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "ulist expertise-review import-python commit --artifact-dir <value> --manifest <value> --manifest-hash <value> --report-hash <value> --actor <value> --connection-env <value>\nmanifest為artifact-dir內相對路徑；只承接既有成果，零HTTP。commit須使用report回傳的兩個hash。\n"
+    }
+  ],
+  "installed_file_hashes_verified": 62,
+  "manifest_path": "/home/cys/.local/share/udb/ulist/releases/expertise-ai-e9d85a2dc-04bdec0be8bf/deployment.json",
+  "full_sql_suite_rerun": false,
+  "notes": [
+    "部署包含既有worktree修正，來源逐檔hash保存在本機manifest。",
+    "測試建置曾因同時publish產生檔案複製重試警告；測試通過後以no-build重新publish並核對DLL一致。",
+    "正式設定、準則、SQL結構仍按operations.md準備。"
+  ]
+}

@@ -94,8 +94,9 @@ def sequence(args):
         connection=['--connection-env','ULIST_COMMIT_CONNECTION']
         imported=[cli,'import','--mode','commit','--input',str(args.package/'standard.xlsx'),'--manifest',str(args.package/'manifest.json'),*scope,*connection,'--result-dir',str(results)]
         if args.skip_campus_schools:imported+=['--skip-campus-schools',args.skip_campus_schools]
-        compared_command=[cli,'expertise-diff','--mode','commit',*scope,'--batch',manifest['batch_id'],*connection,
-            '--baseline-year',str(baseline['year']),'--baseline-semester',str(baseline['semester']),'--baseline-section',baseline['section'],'--result-dir',str(expertise_folder)]
+        expertise_scope=['--year',str(manifest['year']),'--section',manifest['section'],'--source','all']
+        compared_command=[cli,'expertise-diff','--mode','commit',*expertise_scope,'--batch',manifest['batch_id'],*connection,
+            '--baseline-year',str(baseline['year']),'--baseline-section',baseline['section'],'--result-dir',str(expertise_folder)]
         material_command=[cli,'create-material-view','--mode','commit',*scope,'--batch',manifest['batch_id'],*connection,'--result-dir',str(material_folder)]
         def end_state():
             with pymssql.connect('127.0.0.1','import_reader',reader_password,database='UlistImportCommit',port=port,encryption='require') as c:

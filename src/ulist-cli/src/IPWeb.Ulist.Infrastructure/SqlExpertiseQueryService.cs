@@ -23,9 +23,14 @@ public sealed class SqlExpertiseQueryService(string connectionString) : IExperti
     }
     internal static void Validate(ExpertiseRequest r)
     {
-        if(r.Current.Year<0 || r.BaselineYear<0 || r.Current.Semester is not (1 or 2) || r.BaselineSemester is not (1 or 2) ||
-            r.Current.Section is not ("first" or "second" or "third") || r.BaselineSection is not ("first" or "second" or "third") ||
-            r.Source is not ("all" or "HEDB" or "TVEDB") || r.Current.BatchId.Length is <1 or >128 || r.Current.BatchId!=r.Current.BatchId.Trim() || r.Current.BatchId.Any(char.IsControl))
+        ValidateCurrentScope(r.Current,r.Source);
+        if(r.BaselineYear<0 || r.BaselineSection is not ("first" or "second" or "third"))
+            throw new ArgumentException("InvalidExpertiseScope");
+    }
+    internal static void ValidateCurrentScope(ExpertiseCurrentScope current,string source)
+    {
+        if(current.Year<0 || current.Section is not ("first" or "second" or "third") ||
+            source is not ("all" or "HEDB" or "TVEDB") || current.BatchId.Length is <1 or >128 || current.BatchId!=current.BatchId.Trim() || current.BatchId.Any(char.IsControl))
             throw new ArgumentException("InvalidExpertiseScope");
     }
     internal static async Task<ExpertiseSnapshot> ReadAsync(SqlConnection c,SqlTransaction t,ExpertiseRequest request,CancellationToken ct)
@@ -34,11 +39,9 @@ public sealed class SqlExpertiseQueryService(string connectionString) : IExperti
         await using var query=new SqlCommand(Sql,c,t){CommandTimeout=120};
         query.Parameters.Add("@batch",SqlDbType.NVarChar,128).Value=request.Current.BatchId;
         query.Parameters.Add("@year",SqlDbType.Int).Value=request.Current.Year;
-        query.Parameters.Add("@semester",SqlDbType.Int).Value=request.Current.Semester;
         query.Parameters.Add("@section",SqlDbType.VarChar,6).Value=request.Current.Section;
         query.Parameters.Add("@source",SqlDbType.VarChar,8).Value=request.Source;
         query.Parameters.Add("@baselineYear",SqlDbType.Int).Value=request.BaselineYear;
-        query.Parameters.Add("@baselineSemester",SqlDbType.Int).Value=request.BaselineSemester;
         query.Parameters.Add("@baselineSection",SqlDbType.VarChar,6).Value=request.BaselineSection;
         await using var reader=await query.ExecuteReaderAsync(ct);
         if(!await reader.ReadAsync(ct)) throw new ArgumentException("ImportBatchNotFoundForScope");
@@ -70,7 +73,7 @@ public sealed class SqlExpertiseQueryService(string connectionString) : IExperti
         if(baselineRows.Length==0)throw new ArgumentException("PublishedTeacherBaselineMissing");
         var orderedPairs=pairs.OrderBy(p=>p.CurrentId,StringComparer.Ordinal).ThenBy(p=>p.BaselineId,StringComparer.Ordinal).ToArray();
         var currentHash=ExpertisePlanner.Hash(new {request.Current,request.Source,ImportFingerprint=importHash,Rows=currentRows});
-        var baselineHash=ExpertisePlanner.Hash(new {request.BaselineYear,request.BaselineSemester,request.BaselineSection,request.Source,Collation=collation,PublishedSchools=schools,Rows=baselineRows});
+        var baselineHash=ExpertisePlanner.Hash(new {request.BaselineYear,request.BaselineSection,request.Source,Collation=collation,PublishedSchools=schools,Rows=baselineRows});
         return new(request,importHash,collation,schools,currentRows,baselineRows,orderedPairs,currentHash,baselineHash);
     }
 }

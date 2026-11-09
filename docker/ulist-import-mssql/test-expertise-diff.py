@@ -61,15 +61,15 @@ def derived_acceptance(baseline_path,output):
                   FROM dbo.ULIST_IMPORT_ROW_MAP WHERE TARGET_TABLE='SYS_B_TEACHER'""")
                 cursor.execute("SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT'");before_sequence=cursor.fetchone()[0]
                 print(json.dumps(dict(stage='BaselineFieldsVerified')),flush=True)
-                cursor.execute((HERE/'expected/expertise-diff.sql').read_text(),tuple([manifest['batch_id']]*3+[baseline['year'],baseline['semester'],baseline['section']]))
+                cursor.execute((HERE/'expected/expertise-diff.sql').read_text(),tuple([manifest['batch_id']]*3+[baseline['year'],baseline['section']]))
                 all_expected=cursor.fetchall()
                 def fits(row):return len(row[2].encode('utf-16-le'))<=200 and len(row[3].encode('utf-16-le'))<=500
                 expected=Counter(row for row in all_expected if fits(row))
                 expected_rejected=sum(not fits(row) for row in all_expected)
         print(json.dumps(dict(stage='IndependentOracleReady',selected=sum(expected.values()),rejected=expected_rejected)),flush=True)
-        base=[str(ROOT/'src/ulist-cli/artifacts/publish/ulist'),'expertise-diff','--year',str(manifest['year']),'--semester',str(manifest['semester']),
+        base=[str(ROOT/'src/ulist-cli/artifacts/publish/ulist'),'expertise-diff','--year',str(manifest['year']),
               '--section',manifest['section'],'--source','all','--batch',manifest['batch_id'],'--baseline-year',str(baseline['year']),
-              '--baseline-semester',str(baseline['semester']),'--baseline-section',baseline['section'],'--connection-env','ULIST_EXPERTISE_CONNECTION']
+              '--baseline-section',baseline['section'],'--connection-env','ULIST_EXPERTISE_CONNECTION']
         readonly=dict(child_env,ULIST_EXPERTISE_CONNECTION=f'Server=127.0.0.1,{port};Database=UlistImportCommit;User ID=import_reader;Password={reader_password};Encrypt=True;TrustServerCertificate=True')
         writer=dict(child_env,ULIST_EXPERTISE_CONNECTION=child_env['ULIST_COMMIT_CONNECTION'])
         started=time.monotonic()

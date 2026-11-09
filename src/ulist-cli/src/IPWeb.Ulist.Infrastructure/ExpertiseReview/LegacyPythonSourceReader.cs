@@ -51,7 +51,7 @@ public sealed class LegacyPythonSourceReader(string root)
                 batchIds=batches.EnumerateArray().Select(x=>x.GetString()!).ToArray();
                 if(operation.ValueKind!=JsonValueKind.Null||batchIds.Length==0||batchIds.Any(x=>!Token(x))
                     ||batchIds.Distinct(StringComparer.Ordinal).Count()!=batchIds.Length
-                    ||Text(p,"source")!="ULIST_IMPORT_ROW_MAP/QC_TEACHER_EXPERTISE")throw Invalid();
+                    ||Text(p,"source") is not ("ULIST_IMPORT_ROW_MAP/QC_TEACHER_EXPERTISE" or "ULIST_EXPERTISE_ROW_MAP/QC_TEACHER_EXPERTISE"))throw Invalid();
             }
             else if(batches.ValueKind!=JsonValueKind.Null||!Token(operation.GetString())
                 ||Text(p,"source")!="ULIST_EXPERTISE_ROW_MAP/QC_TEACHER_EXPERTISE")throw Invalid();

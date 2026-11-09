@@ -12,15 +12,15 @@ public static class ExpertiseCommand
         var committed=false;
         try
         {
-            var allowed=new[]{"--year","--semester","--section","--source","--batch","--baseline-year","--baseline-semester","--baseline-section","--baseline-snapshot","--mode","--connection-env","--result-dir","--operation"};
+            var allowed=new[]{"--year","--section","--source","--batch","--baseline-year","--baseline-section","--baseline-snapshot","--mode","--connection-env","--result-dir","--operation"};
             var options=new Dictionary<string,string>(StringComparer.Ordinal);
             for(var i=0;i<args.Length;i+=2)if(i+1>=args.Length || !allowed.Contains(args[i]) || !options.TryAdd(args[i],args[i+1]))throw new ArgumentException("InvalidArguments");
             foreach(var key in new[]{"--year","--section","--source","--batch","--baseline-year","--baseline-section","--mode","--connection-env","--result-dir"})
                 if(!options.ContainsKey(key))throw new ArgumentException("MissingExpertiseArgument");
             var mode=options["--mode"];if(mode is not ("report" or "commit") || (mode=="report" && options.ContainsKey("--operation")))throw new ArgumentException("InvalidExpertiseMode");
             int Number(string key,string fallback)=>int.Parse(options.GetValueOrDefault(key,fallback),CultureInfo.InvariantCulture);
-            var request=new ExpertiseRequest(new(Number("--year",""),Number("--semester","1"),options["--section"],options["--batch"]),options["--source"],
-                Number("--baseline-year",""),Number("--baseline-semester","1"),options["--baseline-section"]);
+            var request=new ExpertiseRequest(new(Number("--year",""),options["--section"],options["--batch"]),options["--source"],
+                Number("--baseline-year",""),options["--baseline-section"]);
             var expected=options.GetValueOrDefault("--baseline-snapshot");
             if(expected is not null && (expected.Length!=64 || expected.Any(c=>c is not (>= '0' and <= '9') and not (>= 'a' and <= 'f'))))throw new ArgumentException("ExpectedBaselineSha256");
             var destination=Path.GetFullPath(options["--result-dir"]);

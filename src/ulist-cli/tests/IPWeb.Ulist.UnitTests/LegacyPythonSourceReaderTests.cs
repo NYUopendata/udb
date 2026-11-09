@@ -43,6 +43,29 @@ public sealed class LegacyPythonSourceReaderTests : IDisposable
         Assert.Equal(manifest.Prepared.Sha256,(await new ReviewArtifactStore(root).FindAsync(manifest.Prepared.Path))!.Sha256);
         Assert.Equal(f["prepared"]!.ToJsonString(),JsonNode.Parse(snapshot.Prepared.GetRawText())!.ToJsonString());
     }
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SignedBatchWithHistoricalSourceLabelPreservesEvidenceAndRejectsTampering(bool tamper)
+    {
+        var fixture=Fixture(0);
+        fixture["prepared"]!["source"]="ULIST_EXPERTISE_ROW_MAP/QC_TEACHER_EXPERTISE";
+        // Independently calculated by Python json.dumps(sort_keys=True, ensure_ascii=False).
+        fixture["run"]!["signature"]="9f98e36819845cb0c82b61bdf23caf9dcd94bf008ddfad8739e53c32ea4b41a7";
+        if(tamper)fixture["prepared"]!["samples"]![0]!["batch_id"]="different-batch";
+        var manifest=await Package(fixture);
+        if(tamper)
+        {
+            await Assert.ThrowsAsync<InvalidDataException>(()=>new LegacyPythonSourceReader(root).ReadAsync(manifest));
+            return;
+        }
+        var snapshot=await new LegacyPythonSourceReader(root).ReadAsync(manifest);
+        Assert.All(snapshot.Cases,c=>Assert.Null(c.Error));
+        Assert.Equal("ULIST_EXPERTISE_ROW_MAP/QC_TEACHER_EXPERTISE",snapshot.Prepared.GetProperty("source").GetString());
+        Assert.Equal(fixture["prepared"]!["samples"]![0]!["batch_id"]!.GetValue<string>(),snapshot.Cases[0].Mapping!.BatchId);
+        Assert.Equal(manifest.Prepared.Sha256,(await new ReviewArtifactStore(root).FindAsync(manifest.Prepared.Path))!.Sha256);
+    }
+
     [Fact]
     public async Task MissingSourceTextIsAPerCaseExceptionAndOriginalNullSurvives()
     {

@@ -4,7 +4,8 @@ using System.Text.Json;
 using IPWeb.Ulist.Domain.Rules;
 namespace IPWeb.Ulist.Application;
 
-public sealed record ExpertiseRequest(ImportScope Current, string Source, int BaselineYear, int BaselineSemester, string BaselineSection);
+public sealed record ExpertiseCurrentScope(int Year, string Section, string BatchId);
+public sealed record ExpertiseRequest(ExpertiseCurrentScope Current, string Source, int BaselineYear, string BaselineSection);
 public sealed record ExpertiseTeacher(string Id, string? SourceRowId, string Provider, string Path, string PeriodKey,
     string? UniversityKey, string? UniversityCode, string? UniversityName, string? Unit,
     string TeacherKey, string? Name, string? Expertise, string Role);

@@ -4,7 +4,7 @@ using Xunit;
 namespace IPWeb.Ulist.UnitTests;
 public sealed class ExpertisePlannerTests
 {
-    internal static ExpertiseRequest Request => new(new(114,1,"third","batch"),"TVEDB",113,1,"second");
+    internal static ExpertiseRequest Request => new(new(114,"third","batch"),"TVEDB",113,"second");
     internal static ExpertiseTeacher Teacher(string id,string? source,string expertise,string path="Department") => new(id,source,"TVEDB",path,"period","school","0001","測試校","測試系",id,"測試人員",expertise,"Teacher");
     internal static ExpertiseSnapshot Snapshot(ExpertiseTeacher[] current,ExpertiseTeacher[] baseline,ExpertisePair[] pairs)
         =>new(Request,"import-hash","Chinese_Taiwan_Stroke_CI_AS",1,current,baseline,pairs,"current-hash","baseline-hash");

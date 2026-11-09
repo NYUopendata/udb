@@ -20,7 +20,7 @@ public sealed class MaterialDatabaseTests : IAsyncLifetime
             INSERT dbo.SYS_B_PERIOD(PERIOD_KEY,PERIOD_SERIAL_KEY,YEAR,SEMESTER,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
             VALUES('000000000001',1,114,1,'Y','2026/11/03 00:00:00','test',1);
             UPDATE dbo.SYS_B_UNIVERSITY SET UNIVERSITY_TYPE='Tech',UNIVERSITY_KIND='Public',WEB_ADDRESS='https://school.test';
-            UPDATE dbo.SYS_B_TEACHER SET RANK=N'教授',TRANSFER=N'否',ORGAN=N'行政單位';
+            UPDATE dbo.SYS_B_TEACHER SET TRANSFER=N'否',ORGAN=N'行政單位';
             UPDATE dbo.SYS_B_COLLEGE SET COLLEGE_NAME=N'學院甲';
             UPDATE dbo.SYS_B_DEP_TEA SET REGULAR='Full'; UPDATE dbo.SYS_B_COL_TEA SET REGULAR='Part'; UPDATE dbo.SYS_B_UNI_TEA SET REGULAR='Full';
             UPDATE dbo.SYS_B_DEPARTMENT SET DEPARTMENT_NAME=N'學系甲',ISCED_ID='011301',WEB_ADDRESS='https://department.test';
@@ -230,7 +230,7 @@ public sealed class MaterialDatabaseTests : IAsyncLifetime
         var p=await Plan();var store=new SqlMaterialStore(connection);await store.CommitAsync(p,null,Report(p));
         var first=ImportCommitDatabaseTests.Prepared("batch-first","first");
         await new SqlImportBatchStore(connection).CommitAsync(first,ImportCommitIdentity.Create(first.Package,new(),[],null),(r,m,ct)=>new CommittedImportReport().BuildAsync(first,r,m,ct));
-        await ExecuteAsync("UPDATE dbo.SYS_B_UNIVERSITY SET UNIVERSITY_TYPE='Tech',UNIVERSITY_KIND='Public' WHERE IMPORT_TYPE='FIRST'; UPDATE dbo.SYS_B_TEACHER SET RANK=N'教授',TRANSFER=N'否' WHERE IMPORT_TYPE='FIRST'");
+        await ExecuteAsync("UPDATE dbo.SYS_B_UNIVERSITY SET UNIVERSITY_TYPE='Tech',UNIVERSITY_KIND='Public' WHERE IMPORT_TYPE='FIRST'; UPDATE dbo.SYS_B_TEACHER SET TRANSFER=N'否' WHERE IMPORT_TYPE='FIRST'");
         var request=Request with {Scope=new(114,1,"first","batch-first")};
         var firstPlan=new TeacherMaterialPlanner(new ImportStorageContract()).Build(await new SqlMaterialQueryService(connection).ReadAsync(request),SqlMaterialQueryService.RulesHash,DateTimeOffset.UnixEpoch);
         Assert.Equal(4,firstPlan.Candidates.Count);await store.CommitAsync(firstPlan,null,Report(firstPlan));
