@@ -50,7 +50,7 @@ public sealed class CollegeManagerQualityTests
     public void MissingOrRejectedProgramDoesNotEstablishRecruitingDepartment(bool rejected)
     {
         var p = Package(false, true, "Y", "一般系所", "工程學院");
-        p = rejected ? ImportCandidateTests.Change(p, "學制", new() { ["最高修業年限"] = "-" }) : Without(p, "學制");
+        p = rejected ? ImportCandidateTests.Change(p, "學制", new() { ["最高修業年限"] = "invalid-number" }) : Without(p, "學制");
         var plan = Build(p);
         Assert.DoesNotContain(plan.Candidates, c => c.Table == "SYS_B_DEP_DET");
         Assert.DoesNotContain(plan.Issues, i => i.Code == "UL-R06");
@@ -61,7 +61,7 @@ public sealed class CollegeManagerQualityTests
     public void OneRecruitingProgramIsEnoughAndDoesNotLeakToAnotherCollege()
     {
         var p = Package(false, true, "N", "一般系所", "工程學院");
-        p = Append(p, "學制", new() { ["學制狀態"] = "Y" }, "recruiting-program");
+        p = Append(p, "學制", new() { ["學制狀態"] = "Y", ["班別名稱"] = "另一班別" }, "recruiting-program");
         p = Append(p, "學系", new() { ["校庫學院唯一識別碼"] = "C2", ["學院名稱"] = "另一學院",
             ["校庫學系唯一識別碼"] = "D2" }, "other-college-department");
         var plan = Build(p);

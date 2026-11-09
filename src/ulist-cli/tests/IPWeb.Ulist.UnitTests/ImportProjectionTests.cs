@@ -14,7 +14,7 @@ public sealed class ImportProjectionTests
         var p = ImportCandidateTests.Fixture();
         p = ImportCandidateTests.Change(p, "校區", new() { ["校區分類"] = "校本部", ["郵遞區號"] = "001234" });
         p = ImportCandidateTests.Change(p, "行政單位", new() { ["是否獨立聘任教師"] = "是", ["是否有獨立研究成效者"] = "否", ["單位類型"] = "一級行政單位" });
-        p = ImportCandidateTests.Change(p, "學制", new() { ["畢業學分"] = "1.5", ["一般修業年限"] = "1.25", ["最高修業年限"] = "4", ["學制代碼"] = "B" });
+        p = ImportCandidateTests.Change(p, "學制", new() { ["畢業學分"] = "128", ["一般修業年限"] = "4", ["最高修業年限"] = "4", ["學制代碼"] = "B" });
         foreach (var sheet in new[] { "行政主管", "學院主管", "系所主管" })
             p = ImportCandidateTests.Change(p, sheet, new() { ["是否代理"] = "否" });
         return p;
@@ -29,9 +29,9 @@ public sealed class ImportProjectionTests
         var keys = plan.Candidates.Select(c => c.Key).ToHashSet();
         Assert.Equal(plan.Candidates.Count, keys.Count);
         Assert.All(plan.Candidates.SelectMany(c => c.Values.Values.OfType<CandidateKey>()), k => Assert.Contains(k, keys));
-        Assert.Contains(plan.Issues, i => i.Code == "Storage.DecimalRounding" && i.Column == "REQUIRED_CREDIT" && i.Message.Contains("1.5將"));
+        Assert.DoesNotContain(plan.Issues, i => i.Code == "Storage.DecimalRounding");
         var program = Assert.Single(plan.Candidates, c => c.Table == "SYS_B_DEP_DET");
-        Assert.Equal(1.5m, program.Values["REQUIRED_CREDIT"]);
+        Assert.Equal(128m, program.Values["REQUIRED_CREDIT"]);
         Assert.Equal("000000000002", program.Values["DEP_DET_ID"]);
     }
     [Fact]

@@ -1,0 +1,31 @@
+{
+  "scope": "rank SQL NULL and president role verification; API nullable DTO",
+  "production_modified": false,
+  "deployed": false,
+  "unit_passed": 608,
+  "integration_passed": 143,
+  "rank_null_red_failed": 6,
+  "rank_missing_markers": [
+    "empty",
+    "NULL case insensitive",
+    "-"
+  ],
+  "explicit_label_無_preserved": true,
+  "115_President": 76,
+  "115_V_President": 170,
+  "role_mismatches": 0,
+  "API_null_regression_passed": true,
+  "API_full_suite_passed": 10,
+  "API_full_suite_failed": 1,
+  "API_baseline_passed": 9,
+  "API_baseline_failed": 1,
+  "API_existing_failure": "AbstractQueryBuilderTests.test_complex_query whitespace at position 323",
+  "API_output_missing": "empty string; existing string contract",
+  "artifact_sha256": {
+    "IPWeb.Ulist.Documents.dll": "32daec87fab0e931ac34a67e91b14f215105da0a691f688d4449c1af27cf9e52",
+    "IPWeb.Ulist.Infrastructure.dll": "d98933bce44bbf6a041429047fd446462724c881a57781f23739d04d7a0bc5d9",
+    "IPWeb.Ulist.Contracts.dll": "9eb260fae8e4f247936eac5eb2845a88f97b17b544f3d915a479f4edb19d87e1",
+    "IPWeb.Ulist.Application.dll": "a3f1dea4edd7572fd6aee27be9ef245449f3fa724a0ade8f9125648c466e5e82",
+    "IPWeb.Ulist.Domain.dll": "cad664ab64214b627b537cb5c8a60ddd84888a0155eeec8ab46d6910e05bf042"
+  }
+}

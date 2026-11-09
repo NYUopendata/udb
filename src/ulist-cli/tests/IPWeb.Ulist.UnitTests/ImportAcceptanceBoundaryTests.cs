@@ -75,20 +75,20 @@ public sealed class ImportAcceptanceBoundaryTests
     [InlineData("Y", "不分系", 2, "ExcludedUndeclaredDepartment")]
     [InlineData("N", "", 0, "Included")]
     [InlineData("?", "", 0, "Included")]
-    public void FractionalDurationAndUnknownRecruitmentKeepOriginalIssuesAndEligibility(string status, string additional, int count, string eligibility)
+    public void IntegralDurationAndUnknownRecruitmentKeepOriginalIssuesAndEligibility(string status, string additional, int count, string eligibility)
     {
         var package = ImportCandidateTests.Change(ImportProjectionTests.ValidFixture(), "學制", new()
         {
-            ["一般修業年限"] = "3.5", ["最高修業年限"] = "4", ["畢業學分"] = "0",
+            ["一般修業年限"] = "3", ["最高修業年限"] = "4", ["畢業學分"] = "0",
             ["學制狀態"] = status, ["備註"] = "", ["系統補充"] = additional
         });
         var plan = ImportProjectionTests.Plan(package);
         var program = Assert.Single(plan.Candidates, c => c.Table == "SYS_B_DEP_DET");
-        Assert.Equal(3.5m, program.Values["REQUIRED_YEAR"]);
+        Assert.Equal(3m, program.Values["REQUIRED_YEAR"]);
         Assert.Equal(status, program.Values["STATUS"]);
         Assert.Equal(count, plan.Issues.Count(i => i.Code == "UL-R11"));
         Assert.All(plan.Issues.Where(i => i.Code == "UL-R11"), i => Assert.Equal(eligibility, i.ReportEligibility));
-        Assert.Contains(plan.Issues, i => i.Code == "Storage.DecimalRounding" && i.Column == "REQUIRED_YEAR");
+        Assert.DoesNotContain(plan.Issues, i => i.Code == "Storage.DecimalRounding");
         var comparison = QualityComparison.Compare(package, plan, ImportCandidateTests.References(), ImportCandidateTests.Campuses(package));
         Assert.Empty(comparison.Mismatches);
     }

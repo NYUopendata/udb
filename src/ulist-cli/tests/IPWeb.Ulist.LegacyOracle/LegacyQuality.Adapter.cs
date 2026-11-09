@@ -150,7 +150,15 @@ namespace IPWeb.Ulist.LegacyOracle
                 }
                 // Approved college rule: derive eligibility from the original object graph,
                 // independently of the product rule and the old missing-department-manager flag.
-                if(item.Entity is College college && !college.Employees.Any(t=>t.Type=="Manager")
+                var airSchool=InsertUniversityDataTable.Rows.Cast<DataRow>().Any(r=>
+                    ReferenceEquals(schoolKeys[(string)r["UNIVERSITY_KEY"]].School,item.School) && (string)r["UNIVERSITY_TYPE"]=="Air");
+                if(item.Entity is College airCollege && airSchool)
+                {
+                    // User rule 2026-11-09: air universities have no college manager; not an error.
+                    var removed=expected.RemoveAll(i=>i.DataKeyToken==item.Source.SourceRowId+":"+item.Kind&&i.Kind=="ERROR_COL_M");
+                    if(removed>0)differences["ApprovedAirUniversityNoCollegeManager"]=differences.GetValueOrDefault("ApprovedAirUniversityNoCollegeManager")+removed;
+                }
+                if(item.Entity is College college && !airSchool && !college.Employees.Any(t=>t.Type=="Manager")
                     && !college.Name.Contains("不分院")
                     && college.Departments.Any(d=>d.SystemList.Any(s=>s.Stop=="Y")))
                 {

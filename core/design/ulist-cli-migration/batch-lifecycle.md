@@ -69,3 +69,9 @@ remove實際刪除ROW_MAP所屬17張匯入目標表資料（包含WRONG及SBR）
 ## Iteration Policy、Blocked Stop Condition
 
 失敗保留容器測試log／TRX，區分實作錯誤與資料衝突，修正後建立新容器重驗。無法確認容器身分、必要schema／所有權缺漏或存在未核定批次外引用時，停止相依寫入並回報原因，不改動正式庫或自行擴大範圍。完成邊界更新worklog、handoff、進度及atomic commit。
+
+## 2026-11-03 僅安裝匯入模組的批次移除
+
+正式高教批次remove preview回SQL 208，未提交變更。根因為未安裝教師整理及專長比較ledger，但生命週期命令無條件引用兩模組的表。修正為完整模組全數缺席時不讀取其不存在的ledger；部分表缺席則以IncompleteOptionalBatchLedger拒絕，不視為未啟用。已存在的正常、WRONG、QC、教師整理與人工QCT業務表之外部引用檢查仍保留，不因缺少ledger擴大刪除範圍。
+
+新增隔離資料庫測試覆蓋兩模組全缺席的remove/approve、缺少模組仍阻止人工QCT引用、部分安裝拒絕；全模組存在時原有刪除與衍生資料測試繼續適用。正式刪除依使用者明示要求，高教及技專目前115/1/FIRST各自預覽及提交，歷史收據與來源檔案保留。實際結果以plan-work批次移除紀錄為準。

@@ -81,6 +81,17 @@ public sealed class SqlBatchLifecycleStore(string connectionString, Func<string,
                 await t.RollbackAsync(cancellationToken);
                 return new(request.OperationId,request.BatchId,request.Action,year,semester,section,false,false,"AlreadyRemoved",[]);
             }
+            async Task<bool> ModuleInstalled(params string[] tables)
+            {
+                // Names are fixed by this class. Missing whole optional modules have no owned derivatives.
+                await using var q=Query("SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') AND name IN ("+
+                    string.Join(",",tables.Select(name=>"'"+name+"'"))+")");
+                var count=Convert.ToInt32(await q.ExecuteScalarAsync(cancellationToken),System.Globalization.CultureInfo.InvariantCulture);
+                if(count!=0 && count!=tables.Length)throw new ImportConflictException("IncompleteOptionalBatchLedger");
+                return count!=0;
+            }
+            var materialInstalled=await ModuleInstalled("ULIST_MATERIAL_OPERATION","ULIST_MATERIAL_ROW_MAP","ULIST_MATERIAL_SELECTION");
+            var expertiseInstalled=await ModuleInstalled("ULIST_EXPERTISE_OPERATION","ULIST_EXPERTISE_ROW_MAP");
             // No parameters here: sp_executesql would scope the temporary table to that invocation.
             await using(var create=new SqlCommand("""
                 CREATE TABLE #Owned (TargetTable varchar(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
@@ -88,13 +99,14 @@ public sealed class SqlBatchLifecycleStore(string connectionString, Func<string,
                   TargetKey nvarchar(12) COLLATE DATABASE_DEFAULT NOT NULL,
                   PRIMARY KEY(TargetTable,TargetKey));
                 """,c,t))await create.ExecuteNonQueryAsync(cancellationToken);
-            await Execute("""
-                INSERT #Owned SELECT TARGET_TABLE,KEY_COLUMN,TARGET_KEY FROM dbo.ULIST_IMPORT_ROW_MAP WHERE BATCH_ID=@batch;
+            await Execute("INSERT #Owned SELECT TARGET_TABLE,KEY_COLUMN,TARGET_KEY FROM dbo.ULIST_IMPORT_ROW_MAP WHERE BATCH_ID=@batch;");
+            if(materialInstalled)await Execute("""
                 INSERT #Owned SELECT DISTINCT 'SYS_RPT_TEACHER_QUERY','TEACHER_QUERY_KEY',M.TEACHER_QUERY_KEY
                 FROM dbo.ULIST_MATERIAL_ROW_MAP M JOIN dbo.ULIST_MATERIAL_OPERATION O ON O.OPERATION_ID=M.OPERATION_ID
                 WHERE JSON_VALUE(O.REQUEST_JSON,'$.Scope.BatchId') COLLATE Latin1_General_100_BIN2=@batch
                   AND (@approve=0 OR EXISTS (SELECT 1 FROM dbo.ULIST_MATERIAL_SELECTION S WHERE S.OPERATION_ID=M.OPERATION_ID AND S.PROVIDER=M.PROVIDER));
-                IF @approve=0
+                """);
+            if(expertiseInstalled && request.Action=="remove")await Execute("""
                   INSERT #Owned SELECT DISTINCT 'QC_TEACHER_EXPERTISE','QC_TEACHER_KEY',M.QC_TEACHER_KEY
                   FROM dbo.ULIST_EXPERTISE_ROW_MAP M JOIN dbo.ULIST_EXPERTISE_OPERATION O ON O.OPERATION_ID=M.OPERATION_ID
                   WHERE JSON_VALUE(O.REQUEST_JSON,'$.Current.BatchId') COLLATE Latin1_General_100_BIN2=@batch;
@@ -107,9 +119,13 @@ public sealed class SqlBatchLifecycleStore(string connectionString, Func<string,
             await Execute("""
                 IF EXISTS (SELECT 1 FROM #Owned D JOIN dbo.ULIST_IMPORT_ROW_MAP M ON M.TARGET_TABLE COLLATE Latin1_General_100_BIN2=D.TargetTable AND M.TARGET_KEY=D.TargetKey WHERE M.BATCH_ID<>@batch)
                   THROW 51050,'SharedBatchOwnership',1;
+                """);
+            if(materialInstalled)await Execute("""
                 IF EXISTS (SELECT 1 FROM #Owned D JOIN dbo.ULIST_MATERIAL_ROW_MAP M ON D.TargetTable='SYS_RPT_TEACHER_QUERY' AND D.TargetKey=M.TEACHER_QUERY_KEY
                   JOIN dbo.ULIST_MATERIAL_OPERATION O ON O.OPERATION_ID=M.OPERATION_ID WHERE JSON_VALUE(O.REQUEST_JSON,'$.Scope.BatchId') COLLATE Latin1_General_100_BIN2<>@batch)
                   THROW 51050,'SharedBatchOwnership',1;
+                """);
+            if(expertiseInstalled)await Execute("""
                 IF EXISTS (SELECT 1 FROM #Owned D JOIN dbo.ULIST_EXPERTISE_ROW_MAP M ON D.TargetTable='QC_TEACHER_EXPERTISE' AND D.TargetKey=M.QC_TEACHER_KEY
                   JOIN dbo.ULIST_EXPERTISE_OPERATION O ON O.OPERATION_ID=M.OPERATION_ID WHERE JSON_VALUE(O.REQUEST_JSON,'$.Current.BatchId') COLLATE Latin1_General_100_BIN2<>@batch)
                   THROW 51050,'SharedBatchOwnership',1;
@@ -141,11 +157,14 @@ public sealed class SqlBatchLifecycleStore(string connectionString, Func<string,
             var result=new BatchLifecycleResult(request.OperationId,request.BatchId,request.Action,year,semester,section,request.Commit,false,
                 request.Commit?(request.Action=="remove"?"Removed":"Approved"):"Previewed",changes);
             if(!request.Commit){await t.RollbackAsync(cancellationToken);return result;}
-            if(request.Action=="remove")await Execute("""
+            if(request.Action=="remove")
+            {
+                if(materialInstalled)await Execute("""
                 DELETE S FROM dbo.ULIST_MATERIAL_SELECTION S JOIN dbo.ULIST_MATERIAL_OPERATION O ON O.OPERATION_ID=S.OPERATION_ID
                  WHERE JSON_VALUE(O.REQUEST_JSON,'$.Scope.BatchId') COLLATE Latin1_General_100_BIN2=@batch;
-                DELETE dbo.ULIST_IMPORT_SELECTION WHERE BATCH_ID=@batch;
                 """);
+                await Execute("DELETE dbo.ULIST_IMPORT_SELECTION WHERE BATCH_ID=@batch;");
+            }
             await using(var q=Query("""
                 INSERT dbo.ULIST_BATCH_OPERATION(OPERATION_ID,BATCH_ID,ACTION,RECEIPT_JSON,COMMITTED_AT_UTC,DATABASE_LOGIN)
                 VALUES(@id,@batch,@action,@receipt,SYSUTCDATETIME(),ORIGINAL_LOGIN());

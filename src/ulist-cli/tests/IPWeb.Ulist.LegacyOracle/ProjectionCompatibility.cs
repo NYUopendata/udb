@@ -36,6 +36,19 @@ namespace IPWeb.Ulist.LegacyOracle
                 values["CUSTOMIEZ_TEACHER_ID"] = "";
                 differences.Add("ExternalIdNotInvented:CUSTOMIEZ_TEACHER_ID");
             }
+            if (table is "SYS_B_TEACHER" or "SYS_B_TEACHER_WRONG")
+            {
+                // conversion-write-integrity.md: Ulist reads Chinese labels through DATA_NAME.
+                var rank = source.TryGetValue("聘書職級", out var rawRank) ? rawRank.Trim() : "";
+                values["RANK"] = rank.Length == 0 || rank == "-" || rank.Equals("NULL", StringComparison.OrdinalIgnoreCase) ? null : rank;
+                differences.Add("UlistRankUsesSourceLabel:RANK");
+                if (Equals(values.GetValueOrDefault("TEACHER_TYPE"), "Teacher"))
+                {
+                    // User-confirmed constant for teacher source sheets.
+                    values["JOB_TITLE"] = "教師";
+                    differences.Add("TeacherSourceHasTeacherTitle:JOB_TITLE");
+                }
+            }
             return new(values,differences);
         }
         public static bool IsBusinessColumn(string key) => key != "RPT_SEQ" &&

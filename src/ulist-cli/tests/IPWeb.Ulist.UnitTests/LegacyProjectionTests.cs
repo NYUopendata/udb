@@ -24,7 +24,7 @@ public sealed class LegacyProjectionTests
         p = p with { Tables=p.Tables.Select(t=>t==history ? new StandardSourceTable(history.Schema,[historyRow]) : t).ToArray(),Origins=origins };
         p = ImportCandidateTests.Change(p,"校區",new() { ["校區分類"]="校本部",["郵遞區號"]="001234" });
         p = ImportCandidateTests.Change(p,"行政單位",new() { ["是否獨立聘任教師"]="是",["是否有獨立研究成效者"]="否",["單位類型"]="一級行政單位" });
-        p = ImportCandidateTests.Change(p,"學制",new() { ["畢業學分"]="1.5",["一般修業年限"]="1.25",["最高修業年限"]="4",["學制代碼"]="B" });
+        p = ImportCandidateTests.Change(p,"學制",new() { ["畢業學分"]="128",["一般修業年限"]="4",["最高修業年限"]="4",["學制代碼"]="B" });
         foreach (var sheet in new[] { "行政主管","學院主管","系所主管" })
             p = ImportCandidateTests.Change(p,sheet,new() { ["是否代理"]="是",["教師姓名"]="測試代理",["職稱"]="副校長",["電話區碼"]="(02)",["傳真區碼"]="(03)",["電話號碼"]="12345678轉9",["傳真號碼"]="1234567",["電子郵件"]="o'reilly@example.test" });
         if (rejectSchool) p = ImportCandidateTests.Change(p,"學校",new() { ["學校中文名稱"]=new string('文',81) });

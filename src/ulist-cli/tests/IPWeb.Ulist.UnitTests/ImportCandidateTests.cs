@@ -43,17 +43,19 @@ public sealed class ImportCandidateTests
         Assert.NotEqual(teachers[0].Key, teachers[1].Key);
         Assert.Equal(teachers[0].Values["CUSTOMIEZ_TEACHER_ID"], teachers[1].Values["CUSTOMIEZ_TEACHER_ID"]);
         Assert.Single(result.Dispositions, d => d.Status == "RejectedNormalization");
-        Assert.All(result.Candidates, c => Assert.Equal("N", c.Values["ACTIVE"]));
+        Assert.Contains(result.Candidates, c => c.Table == "SBR_IMPORT_ERROR");
+        Assert.All(result.Candidates.Where(c => c.Table == "SBR_IMPORT_ERROR"), c => Assert.Equal("Y", c.Values["ACTIVE"]));
+        Assert.All(result.Candidates.Where(c => c.Table != "SBR_IMPORT_ERROR"), c => Assert.Equal("N", c.Values["ACTIVE"]));
     }
     [Fact]
-    public void InvalidDurationDoesNotBecomeZeroOrGenerateNormalProgram()
+    public void MissingDurationRemainsNullInsteadOfBecomingZero()
     {
         var p = Fixture();
         var source = p.Tables.Single(t => t.Schema.Name == "學制").Rows.Single();
         Assert.Equal("-", source.Text("最高修業年限"));
         var result = new ImportCandidatePlanner(new AcceptStorage()).Build(p, References(), Campuses(p), DateTimeOffset.UnixEpoch);
-        Assert.DoesNotContain(result.Candidates, c => c.SourceRowId == source.SourceRowId);
-        Assert.Contains(result.Issues, i => i.SourceRowId == source.SourceRowId && i.Code == "StudyDuration.Format");
+        Assert.Null(Assert.Single(result.Candidates, c => c.SourceRowId == source.SourceRowId && c.Table == "SYS_B_DEP_DET").Values["MAX_REQUIRED_YEAR"]);
+        Assert.DoesNotContain(result.Issues, i => i.SourceRowId == source.SourceRowId && i.Code == "StudyDuration.Format");
     }
     [Fact]
     public void ActingManagerOwnNameIsUsed_WhileSchoolPresidentRoleIsClassifiedBeforeValidation()

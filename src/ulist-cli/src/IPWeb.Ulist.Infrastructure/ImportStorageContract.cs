@@ -71,6 +71,7 @@ public sealed class ImportStorageContract : IImportStorageContract
                 var limit = 1m;
                 for (var i = 0; i < c.Precision - c.Scale; i++) limit *= 10m;
                 var stored = decimal.Round(number, c.Scale, MidpointRounding.AwayFromZero);
+                if (stored != number) issues.Add(new(c.Name, "Storage.DecimalScale", $"來源數值{number.ToString(CultureInfo.InvariantCulture)}無法以{c.Type}({c.Precision},{c.Scale})無損儲存；拒絕寫入，保留原文，不截斷或捨入"));
                 if (stored <= -limit || stored >= limit) issues.Add(new(c.Name, "Storage.DecimalOverflow", $"數值超過{c.Type}({c.Precision},{c.Scale})範圍"));
             }
             else throw new InvalidOperationException("UnsupportedImportColumnType");

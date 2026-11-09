@@ -54,6 +54,22 @@ public sealed class ImportCandidatePlanner(IImportStorageContract storage)
             if (matches.Count > 1) issues.Add(new(row.SourceRowId, "Reference.MultipleFirstMatch", "學制代碼",
                 $"學制碼命中{matches.Count}筆；依舊查詢首筆選用{matches[0]}，候選鍵為{string.Join(',', matches)}", "ReferenceDiagnostic"));
         }
+        // Compare the complete projected field set before choosing any row. A missing
+        // numeric value is not an instruction to merge with a second source record.
+        var programGroups = rows.Where(r => r.Schema.Name == "學制" && fields.ContainsKey(r.SourceRowId))
+            .GroupBy(r => (r.Provider, School: r.Text("校庫學校唯一識別碼"), College: r.Text("校庫學院唯一識別碼"),
+                Department: r.Text("校庫學系唯一識別碼"), System: fields[r.SourceRowId]["DEP_DET_ID"], Class: r.Text("班別名稱")));
+        foreach (var group in programGroups)
+        {
+            var first = fields[group.First().SourceRowId];
+            if (!group.Skip(1).Any(row => fields[row.SourceRowId].Any(pair => !Equals(first.GetValueOrDefault(pair.Key), pair.Value)))) continue;
+            foreach (var row in group)
+            {
+                rejected.Add(row.SourceRowId);
+                issues.Add(new(row.SourceRowId, "Program.ConflictingValues", "學制代碼、班別名稱",
+                    "同一學校、學院、學系、學制、班別有不同欄位值；整組待確認，不自行挑值、合併或覆寫", "Rejected"));
+            }
+        }
         var relations = new ImportSourceRelationService().Build(package.Tables, rejected);
         var relationById = relations.Rows.ToDictionary(r => r.Source.SourceRowId, StringComparer.Ordinal);
         var candidates = new List<DatabaseCandidate>();

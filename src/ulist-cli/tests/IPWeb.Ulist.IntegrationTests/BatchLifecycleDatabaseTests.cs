@@ -40,6 +40,48 @@ public sealed class BatchLifecycleDatabaseTests : IAsyncLifetime
             INSERT dbo.ULIST_EXPERTISE_ROW_MAP VALUES(REPLICATE('e',64),REPLICATE('f',64),'source','current',NULL,'qc-owned');
             """);
     }
+    [Theory]
+    [InlineData("remove")]
+    [InlineData("approve")]
+    public async Task WholeOptionalModulesMayBeAbsentWithoutSkippingOwnershipChecks(string action)
+    {
+        var names=new[]{"ULIST_MATERIAL_SELECTION","ULIST_MATERIAL_ROW_MAP","ULIST_MATERIAL_OPERATION",
+            "ULIST_EXPERTISE_ROW_MAP","ULIST_EXPERTISE_OPERATION"};
+        var renamed=new List<string>();
+        try
+        {
+            foreach(var name in names){await Execute($"EXEC sp_rename 'dbo.{name}', 'Hidden_{name}'");renamed.Add(name);}
+            var store=new SqlBatchLifecycleStore(connection);
+            var preview=await store.ExecuteAsync(Request(action,false));Assert.False(preview.Committed);
+            Assert.Contains(preview.Tables,x=>x.Table=="SYS_B_TEACHER");
+            if(action=="remove")
+            {
+                await Execute("""
+                    INSERT dbo.QCT_EXPERTISE_ERROR(EXPERTISE_ERROR_KEY,EXPERTISE_ERROR_SERIAL_KEY,TEACHER_KEY,ERROR_ID,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+                    SELECT TOP(1) 'manual',1,TEACHER_KEY,'error','Y','2026/11/03 00:00:00','human',1 FROM dbo.SYS_B_TEACHER;
+                    """);
+                Assert.Equal(51052,(await Assert.ThrowsAsync<SqlException>(()=>store.ExecuteAsync(Request(action)))).Number);
+                Assert.True(await Number("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER")>0);
+                await Execute("DELETE dbo.QCT_EXPERTISE_ERROR WHERE EXPERTISE_ERROR_KEY='manual'");
+            }
+            Assert.True((await store.ExecuteAsync(Request(action))).Committed);
+            if(action=="remove")Assert.Equal(0,await Number("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER"));
+        }
+        finally{foreach(var name in renamed.AsEnumerable().Reverse())await Execute($"EXEC sp_rename 'dbo.Hidden_{name}', '{name}'");}
+    }
+    [Fact]
+    public async Task PartialOptionalModuleBlocksRemoval()
+    {
+        await Execute("EXEC sp_rename 'dbo.ULIST_MATERIAL_ROW_MAP', 'Hidden_ULIST_MATERIAL_ROW_MAP'");
+        try
+        {
+            var before=await ImportCliProcessDatabaseTests.Snapshot();
+            Assert.Equal("IncompleteOptionalBatchLedger",(await Assert.ThrowsAsync<ImportConflictException>(()=>
+                new SqlBatchLifecycleStore(connection).ExecuteAsync(Request("remove")))).Message);
+            await Unchanged(before);
+        }
+        finally{await Execute("EXEC sp_rename 'dbo.Hidden_ULIST_MATERIAL_ROW_MAP', 'ULIST_MATERIAL_ROW_MAP'");}
+    }
     [Fact]
     public async Task ApproveOnlyNormalAndSelectedMaterial_NeverChangesErrorsQcChecksOldMaterialOrOtherBatch()
     {
@@ -55,7 +97,7 @@ public sealed class BatchLifecycleDatabaseTests : IAsyncLifetime
         var request=Request("approve");var result=await store.ExecuteAsync(request);Assert.True(result.Committed);
         Assert.Equal(latest.Candidates.Count,await Number("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY WHERE ACTIVE='Y' AND CHECK_STATUS='N'"));
         Assert.Equal(old.Candidates.Count,await Number("SELECT COUNT(*) FROM dbo.SYS_RPT_TEACHER_QUERY WHERE ACTIVE='N'"));
-        Assert.Equal(0,await Number("SELECT COUNT(*) FROM dbo.SBR_IMPORT_ERROR WHERE ACTIVE<>'N'"));
+        Assert.Equal(before["SBR_IMPORT_ERROR"], (await ImportCliProcessDatabaseTests.Snapshot())["SBR_IMPORT_ERROR"]);
         Assert.Equal(1,await Number("SELECT COUNT(*) FROM dbo.QC_TEACHER_EXPERTISE WHERE ACTIVE='N' AND CHECK_STATUS='Y' AND TRX_USER_KEY='human'"));
         Assert.Equal(0,await Number("SELECT COUNT(*) FROM dbo.SYS_B_TEACHER T JOIN dbo.ULIST_IMPORT_ROW_MAP M ON M.TARGET_TABLE='SYS_B_TEACHER' AND M.TARGET_KEY=T.TEACHER_KEY WHERE M.BATCH_ID='batch-b' AND T.ACTIVE<>'N'"));
         before=await ImportCliProcessDatabaseTests.Snapshot();Assert.True((await store.ExecuteAsync(request)).Replayed);await Unchanged(before);
@@ -84,7 +126,7 @@ public sealed class BatchLifecycleDatabaseTests : IAsyncLifetime
         var original=ImportCommitDatabaseTests.Prepared();
         await Assert.ThrowsAsync<ImportConflictException>(()=>new SqlImportBatchStore(connection).CommitAsync(original,ImportCommitIdentity.Create(original.Package,new(),[],null),(_,_,_)=>throw new Exception("DoNotRebuild")));
         await Assert.ThrowsAsync<ImportConflictException>(()=>new SqlMaterialStore(connection).FindAsync(material.OperationId,MaterialRequest));
-        await Assert.ThrowsAsync<ImportConflictException>(()=>new SqlExpertiseStore(connection).FindAsync(new string('e',64),new(MaterialRequest.Scope,"TVEDB",113,1,"second")));
+        await Assert.ThrowsAsync<ImportConflictException>(()=>new SqlExpertiseStore(connection).FindAsync(new string('e',64),new(new(MaterialRequest.Scope.Year,MaterialRequest.Scope.Section,MaterialRequest.Scope.BatchId),"TVEDB",113,"second")));
         await Unchanged(before);
     }
     [Theory]

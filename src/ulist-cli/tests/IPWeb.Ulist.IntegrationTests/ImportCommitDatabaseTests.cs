@@ -49,8 +49,9 @@ public sealed class ImportCommitDatabaseTests : IAsyncLifetime
             t.Rows.Select(r => new StandardSourceRow(r.Schema,r.RowNumber,r.Schema.Headers.Select((h,i) => changes.GetValueOrDefault(h,r.Values[i])))).ToArray())).ToArray() };
         Change("校區", new() { ["校區分類"]=campusCategory,["郵遞區號"]="001234" });
         Change("行政單位", new() { ["是否獨立聘任教師"]="是",["是否有獨立研究成效者"]="否",["單位類型"]="一級行政單位" });
-        Change("學制", new() { ["畢業學分"]="1.5",["一般修業年限"]="1.25",["最高修業年限"]="4",["學制代碼"]="B" });
+        Change("學制", new() { ["畢業學分"]="128",["一般修業年限"]="4",["最高修業年限"]="4",["學制代碼"]="B" });
         foreach(var sheet in new[]{"行政主管","學院主管","系所主管"}) Change(sheet, new(){["是否代理"]="否"});
+        foreach(var sheet in new[]{"行政主管","學院主管","系所主管","行政教師","院聘教師","系聘教師"}) Change(sheet, new(){["聘書職級"]="教授"});
         if (rejectSchool) Change("學校",new() { ["學校中文名稱"]=new string('文',81) });
         var references = new ImportReferenceSnapshot("000000000001",[new("000000000002","B","B")],[new("01","臺北市")]);
         var campuses = new CampusComparison(new(114,1,"second","000000000001",[]),p.Tables.Single(t=>t.Schema.Name=="校區").Rows.Select(r=>

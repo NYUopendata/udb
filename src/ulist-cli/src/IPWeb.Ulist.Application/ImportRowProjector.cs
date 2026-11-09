@@ -28,6 +28,12 @@ internal sealed class ImportRowProjector(ImportScope scope, ImportReferenceSnaps
     {
         string T(string h) => Text(row, h);
         string O(string h) => Optional(row, h);
+        decimal? Number<TValue>(string header, Func<string?, FieldResult<TValue>> parse, Func<TValue, decimal> value) where TValue : class
+        {
+            var raw = T(header);
+            return raw.Length == 0 || raw == "-" || raw.Equals("NULL", StringComparison.OrdinalIgnoreCase)
+                ? null : value(Parsed(parse(raw), header));
+        }
         var values = new Dictionary<string, object?>();
         void Map(params (string Column, string Header)[] pairs)
         { foreach (var (column, header) in pairs) values[column] = T(header); }
@@ -79,9 +85,9 @@ internal sealed class ImportRowProjector(ImportScope scope, ImportReferenceSnaps
                     ("COMMENT", "備註"), ("Additional", "系統補充"), ("SchoolSystemType", "單位類別"));
                 values["CUSTOMIEZ_SYSTEM_ID"] = "-"; // Original command never sets this field.
                 values["DEP_DET_ID"] = references.SchoolSystem(row.Provider, T("學制代碼"));
-                values["REQUIRED_CREDIT"] = Parsed(CreditValue.Parse(T("畢業學分")), "畢業學分").Value;
-                values["REQUIRED_YEAR"] = Parsed(StudyDuration.Parse(T("一般修業年限")), "一般修業年限").Value;
-                values["MAX_REQUIRED_YEAR"] = Parsed(StudyDuration.Parse(T("最高修業年限")), "最高修業年限").Value;
+                values["REQUIRED_CREDIT"] = Number("畢業學分", CreditValue.Parse, v => v.Value);
+                values["REQUIRED_YEAR"] = Number("一般修業年限", StudyDuration.Parse, v => v.Value);
+                values["MAX_REQUIRED_YEAR"] = Number("最高修業年限", StudyDuration.Parse, v => v.Value);
                 break;
             default:
                 var manager = row.Schema.Name.EndsWith("主管", StringComparison.Ordinal);
@@ -89,8 +95,14 @@ internal sealed class ImportRowProjector(ImportScope scope, ImportReferenceSnaps
                 values["TEACHER_NAME"] = name.Value;
                 values["CUSTOMIEZ_TEACHER_ID"] = T("校庫人員唯一識別碼");
                 values["TEACHER_TYPE"] = manager ? "Manager" : "Teacher";
-                values["JOB_TITLE"] = manager ? T("職稱") : "";
-                values["RANK"] = Parsed(ContractRank.Parse(T("聘書職級")), "聘書職級").Id;
+                var title = manager ? T("職稱") : "教師";
+                if (manager && (title.Length == 0 || title == "-" || title.Equals("NULL", StringComparison.OrdinalIgnoreCase)))
+                    throw new ImportFieldException("JobTitle.Required", "職稱", "主管職稱必填；保留原文，不補成教師或其他職稱");
+                values["JOB_TITLE"] = title;
+                // Ulist consumers join RANK to the Chinese DATA_NAME, not the legacy internal English Id.
+                var rank = T("聘書職級");
+                values["RANK"] = rank.Length == 0 || rank == "-" || rank.Equals("NULL", StringComparison.OrdinalIgnoreCase)
+                    ? null : Parsed(ContractRank.Parse(rank), "聘書職級").Value;
                 values["GENDER"] = Parsed(Gender.Parse(T("性別")), "性別").Id;
                 values["ORGAN"] = TeacherPath(row) == "University" ? T("單位名稱") : null;
                 values["OFFICE"] = "-";
@@ -125,7 +137,7 @@ internal sealed class ImportRowProjector(ImportScope scope, ImportReferenceSnaps
         var result = new Dictionary<string, object?>(values)
         {
             [keyColumn] = key, [keyColumn.Replace("_KEY", "_SERIAL_KEY", StringComparison.Ordinal)] = 1,
-            ["ACTIVE"] = "N", ["TRX_DATE"] = now.ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture),
+            ["ACTIVE"] = table == "SBR_IMPORT_ERROR" ? "Y" : "N", ["TRX_DATE"] = now.ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture),
             ["TRX_USER_KEY"] = "Robot", ["TRX_USER_SERIAL_KEY"] = 1
         };
         return new(row.SourceRowId, table, keyColumn, key, new ReadOnlyDictionary<string, object?>(result));

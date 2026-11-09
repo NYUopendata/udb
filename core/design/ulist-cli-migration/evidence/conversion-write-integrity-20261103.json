@@ -1,0 +1,29 @@
+{
+  "scope": "114 SECOND / 115 FIRST conversion audit and local ulist API source cross-check",
+  "production_modified": false,
+  "deployed": false,
+  "api_code_modified": false,
+  "unit_passed": 600,
+  "integration_passed": 141,
+  "container_removed_verified": true,
+  "source_head": "b63273b452a9a59e1d9080456c9c764125d34339",
+  "uncommitted_source_changes": true,
+  "artifact_sha256": {
+    "IPWeb.Ulist.Documents.dll": "32daec87fab0e931ac34a67e91b14f215105da0a691f688d4449c1af27cf9e52",
+    "IPWeb.Ulist.Infrastructure.dll": "d98933bce44bbf6a041429047fd446462724c881a57781f23739d04d7a0bc5d9",
+    "IPWeb.Ulist.Contracts.dll": "9eb260fae8e4f247936eac5eb2845a88f97b17b544f3d915a479f4edb19d87e1",
+    "ulist.dll": "501a3999cfc6e7ebfb7d229c0860f1b64bf429b3dc9e53e4ed2417aca235d946",
+    "IPWeb.Ulist.Application.dll": "59c3a29683b1e516b0db6ed3c5b563e9e4bd670e6582187a77d09e755be679e4",
+    "IPWeb.Ulist.Domain.dll": "cad664ab64214b627b537cb5c8a60ddd84888a0155eeec8ab46d6910e05bf042"
+  },
+  "115_rank_english_ids": 55796,
+  "115_rank_military_lost": 192,
+  "115_rank_missing_source": 264,
+  "115_teacher_title_empty": 51499,
+  "114_degree_missing_despite_source": 51015,
+  "api_null_mapping_reproduced": "DBNull becomes decimal 0 with original EducationSystemDto and Dapper 2.0.123",
+  "api_null_fix_pending": true,
+  "offline_teacher_candidates": 56252,
+  "offline_wrong_teacher_candidates": 217,
+  "formal_data_is_not_truth": true
+}

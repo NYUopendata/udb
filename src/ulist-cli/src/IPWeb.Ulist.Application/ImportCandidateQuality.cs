@@ -78,13 +78,14 @@ internal static class ImportCandidateQuality
                 if (programs.Length == 0) Add(department, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制", "program-empty");
                 foreach (var program in programs)
                 {
-                    var duration = ImportDurationValidation.Apply(S(program, "STATUS"), (decimal)program.Values["REQUIRED_YEAR"]!,
-                        (decimal)program.Values["MAX_REQUIRED_YEAR"]!, (decimal)program.Values["REQUIRED_CREDIT"]!, S(program, "COMMENT"));
+                    var duration = ImportDurationValidation.Apply(S(program, "STATUS"), (decimal?)program.Values["REQUIRED_YEAR"]!,
+                        (decimal?)program.Values["MAX_REQUIRED_YEAR"]!, (decimal?)program.Values["REQUIRED_CREDIT"]!, S(program, "COMMENT"));
                     var eligibility = DurationErrorReportEligibility.Apply(S(program, "Additional"), S(department, "DEPARTMENT_NAME"), S(program, "COMMENT")).ToString();
                     foreach (var issue in duration.Issues) Add(program, "SYS_B_DEP_DET", "U_DEP_DET", issue.ErrorKind, issue.Message, issue.CheckId, rule: issue.RuleId, eligibility: eligibility);
                 }
             }
-            var collegeRule = CollegeManagerCanNotBeEmpty.Apply(HasManager(college.Key, "SYS_B_COL_TEA"), hasRecruitingDepartment, S(college, "COLLEGE_NAME"));
+            var collegeRule = CollegeManagerCanNotBeEmpty.Apply(HasManager(college.Key, "SYS_B_COL_TEA"), hasRecruitingDepartment, S(college, "COLLEGE_NAME"),
+                S(school, "UNIVERSITY_TYPE") == "Air");
             foreach (var issue in collegeRule.Issues) Add(college, "SYS_B_COL_TEA", "C_MANAGER", issue.ErrorKind, issue.Message, issue.CheckId, rule: issue.RuleId);
         }
         return result.AsReadOnly();
