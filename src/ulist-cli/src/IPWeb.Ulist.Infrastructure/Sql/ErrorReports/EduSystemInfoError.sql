@@ -16,7 +16,9 @@ u.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼
 ,MAX_REQUIRED_YEAR AS 最高修業年限
 ,sd.STATUS as 學制狀態
 ,sd.COMMENT as 補充說明
-,'畢業學分或修業年限為0,且無補充說明' as 錯誤原因
+,CASE WHEN sd.REQUIRED_CREDIT IS NULL OR sd.REQUIRED_YEAR IS NULL OR sd.MAX_REQUIRED_YEAR IS NULL
+ THEN N'畢業學分或修業年限未提供，保留NULL，需確認是否適用'
+ ELSE N'畢業學分或修業年限為0,且無補充說明' END as 錯誤原因
 
 ,IE.TRX_DATE
 FROM SBR_IMPORT_ERROR IE

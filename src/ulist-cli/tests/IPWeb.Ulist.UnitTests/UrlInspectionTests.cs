@@ -110,4 +110,17 @@ public sealed class UrlInspectionTests
         Assert.Equal(RuleOutcome.NotApplicable, UrlMustBeReachable.Apply(UrlCheckStatus.NotProvided).Outcome);
         Assert.Equal(RuleOutcome.Violated, UrlMustBeReachable.Apply(UrlCheckStatus.Timeout).Outcome);
     }
+
+    [Fact]
+    public void UrlCheckMessagesCoverEveryViolatedStatusAndAdministrativeConfirmationButNotFormatErrors()
+    {
+        var violated = Enum.GetValues<UrlCheckStatus>().SelectMany(s => UrlMustBeReachable.Apply(s).Issues).Select(i => i.Message).ToArray();
+        Assert.Equal(7, violated.Length);
+        Assert.All(violated, m => Assert.Contains(m, UrlMustBeReachable.CheckMessages));
+        Assert.Contains(UrlMustBeReachable.AdministrativeConfirmedMessage, UrlMustBeReachable.CheckMessages);
+        Assert.Equal(8, UrlMustBeReachable.CheckMessages.Count);
+        // Field-level website problems stay on the field-format sheets.
+        Assert.DoesNotContain("網址格式錯誤", UrlMustBeReachable.CheckMessages);
+        Assert.DoesNotContain("網址錯誤", UrlMustBeReachable.CheckMessages);
+    }
 }

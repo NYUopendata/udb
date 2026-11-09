@@ -85,11 +85,15 @@ src/ulist-cli/artifacts/publish/ulist import --mode validate \
 
 輸出目錄包含`import-result.xlsx`（Summary／Accepted／Excluded／Rejected／Issues）、JSON摘要、學制／縣市參照及校區比較快照與hash。來源每筆含座標、處置及代表父列；原值與清洗前完整文字由輸入provenance.jsonl追溯。報告採文字儲存格、不截字，私人暫存完成後原子發布新目錄；既有目錄不覆蓋。exit0表示無issue，exit2表示已產結果且有issue，Committed固定false。這不是寫入成功receipt。
 
-候選投影涵蓋17張匯入表；另2張目標表屬後續差異及教師查詢命令。正常教師450字與WRONG教師100字容量分開，decimal非法標記不變0、溢位拒絕、numeric(18,0)精度變化另列結果。品質規則由具名Domain物件執行，保留角色分類先後、重複錯誤及未執行的學院教師分支；六碼郵遞區號、35中文字當量與代理姓名保留已指定例外。SQL escape不加入資料值，單引號依N09保留原貌。
+候選投影涵蓋17張匯入表；另2張目標表屬後續差異及教師查詢命令。正常教師450字與WRONG教師100字容量分開，缺值保留SQL NULL、非法數值不變0、溢位及無法無損儲存的小數拒絕。品質規則由具名Domain物件執行，保留角色分類先後、重複錯誤及未執行的學院教師分支；六碼郵遞區號、35中文字當量與代理姓名保留已指定例外。SQL escape不加入資料值，單引號依N09保留原貌。
 
-學分與修業年限若無法以decimal精確表示，會列`CreditValue.Precision`／`StudyDuration.Precision`並拒絕該列，保留原文；不接受解析器默默捨入或下溢成0。可精確表示的2.5等數值仍依現有numeric(18,0)契約寫入，並保留`Storage.DecimalRounding`提醒，兩者是不同階段的問題。
+學分與修業年限若無法以decimal精確表示，會列`CreditValue.Precision`／`StudyDuration.Precision`並拒絕該列，保留原文；不接受解析器默默捨入或下溢成0。即使可由decimal精確表示，2.5等值也無法以目前numeric(18,0)無損儲存，會列`Storage.DecimalScale`並拒絕寫入，不再只提醒後繼續捨入；資料庫精度遷移需另行處理。
+
+學分與兩項年限中的空白、`NULL`與標準缺值標記`-`投影為SQL NULL；其他非法文字仍拒絕，0維持0。招生中學制的缺值另列品質待確認，不能據此認定來源填錯。同來源單位、學校、學院、學系、學制與班別若有不同欄位值，整組列`Program.ConflictingValues`待確認；不自行補值、合併、挑第一筆或沿用去年資料。
 
 校區外部ID重複依舊模型保留首筆，其他來源列記AcceptedExistingParent；空ID則依Location.Create的獨立身份行為保留每筆。候選建立後再次檢查每校一Y，防止唯一Y因父參照重用或欄位拒絕而消失。實際技專5065兩筆ID同為0，投影後會丟Y，已將兩筆列待修正；沒有擴大元培核定跳過範圍。元培四筆仍各有跳過原因。
+
+一覽表聘書職級RANK儲存來源中文標籤，供API直接輸出及中文職級字典查詢，不寫入ContractRank.Id英文內部碼。Teacher的JOB_TITLE固定為「教師」；主管保留來源職稱，缺值以`JobTitle.Required`拒絕。詳細交叉查證見`core/design/ulist-cli-migration/conversion-write-integrity.md`。
 
 ## 完整匯入提交及恢復
 
@@ -105,12 +109,12 @@ I7實際全量容器提交200,963筆業務／關聯／錯誤記錄，107,074來�
 
 ```sh
 src/ulist-cli/artifacts/publish/ulist expertise-diff --mode report \
-  --year 114 --semester 1 --section first --source all --batch <import-batch-id> \
-  --baseline-year 113 --baseline-semester 1 --baseline-section second \
+  --year 114 --section first --source all --batch <import-batch-id> \
+  --baseline-year 113 --baseline-section second \
   --connection-env ULIST_TEST_CONNECTION --result-dir /private/new-expertise-report
 ```
 
-本期使用選定的匯入批次；公開歷史以明示年度／學期／section讀取。QueryService一次批次SQL完成正常三路及WRONG配對，純規則保留SQL NULL語意，沒有教師去重、不需先執行create-material-view。report不配號不寫QC，輸出Selected／Excluded／Rejected及Issues Excel、比較快照與hash。
+一覽表每年匯入一次，以section區分版本；差異命令不接受學期參數。本期使用年度、section及選定匯入批次；公開歷史依年度及section讀取，period透過SYS_B_UNIVERSITY.RPT_MST_KEY關聯SYS_B_PERIOD.PERIOD_KEY。QueryService一次批次SQL完成正常三路及WRONG配對，純規則保留SQL NULL語意，沒有教師去重、不需先執行create-material-view。report不配號不寫QC，輸出Selected／Excluded／Rejected及Issues Excel、比較快照與hash。
 
 改為`--mode commit`將差異寫QC，配號、操作收據、pair row map及報告archive同交易。可加`--baseline-snapshot <report輸出的BaselineHash>`鎖定已檢閱基準。提交後發布失敗回exit5／Committed=true，以同scope加`--operation <OperationId>`恢復原報告；一般重送辨識相同快照不新增QC。既有人工QC保持原狀，不處理審核／發布生命週期。
 
@@ -168,7 +172,7 @@ src/ulist-cli/artifacts/publish/ulist export-errors \
   --connection-env ULIST_TEST_CONNECTION --output-dir /private/new-error-reports
 ```
 
-獨立唯讀命令，一次批次查詢指定且仍被選定的匯入批次。HEDB、TVEDB各產生分校、彙總與內部報表，沿用舊16種／214欄格式；無資料的表與檔案省略。另有`supplemental/{source}.xlsx`提供來源問題、拒絕列標準原值及全部封存網址結果。人工專長錯誤讀取既有檢核結果，不寫QC、不寄信。
+獨立唯讀命令，一次批次查詢指定且仍被選定的匯入批次。HEDB、TVEDB各產生分校、彙總與內部報表，沿用舊16種／214欄格式，其後另加學校、校區、學院、學院主管、院聘教師5張新表；無資料的表與檔案省略。另有`supplemental/{source}.xlsx`提供來源問題、拒絕列標準原值及全部封存網址結果。人工專長錯誤讀取既有檢核結果，不寫QC、不寄信。
 
 必須提供同批標準套件，以便輸出未進業務表的拒絕原值；來源未產出標準列時明示Unavailable及原檔座標。網址使用匯入收據封存結果，沒有重測；舊批次缺少UrlInspection時回ImportUrlInspectionMissing，不假裝沒有網址錯誤。
 
@@ -186,3 +190,5 @@ src/ulist-cli/artifacts/publish/ulist remove --batch batch-id --mode preview --c
 改為`--mode commit`執行；年度、學期及section由批次取得。可指定`--operation <GUID>`保存重試身分，輸出JSON列出每張表的所屬／影響列數。approve只將正常業務與目前選定教師整理資料的ACTIVE由N改Y，WRONG、錯誤、QC與CHECK_STATUS不變。remove刪除該批及衍生列，保留歷史收據／對照；批次外引用會整筆拒絕，已移除BatchId不可重新使用。
 
 升級前需安裝[操作紀錄表DDL](../../core/operations/database/ulist/002-create-batch-operation.sql)，CLI不自動建表。所有功能驗收僅使用容器；完整交易、重試、退出碼及限制見[批次命令設計](../../core/design/ulist-cli-migration/batch-lifecycle.md)。
+
+聘書職級缺值（空白、NULL、-）在正常及 WRONG 表均存 SQL NULL；「無」等明確來源文字保持原文。校長職稱包含判斷保留既有優先序：副校長 → V_President，其餘校長 → President，其他維持原始角色。

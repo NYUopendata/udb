@@ -10,6 +10,8 @@ public sealed record ErrorReportPlan(ErrorReportRequest Request, string Snapshot
 public sealed class ErrorReportPlanner
 {
     private static readonly HashSet<string> Internal = ["CanNotImportManager", "CanNotImportEduSystem", "CanNotImportTeacher", "DepartmentNotHaveManager", "CollegeNotHaveManager"];
+    // Rows that could not be imported are kept only in the internal workbook; they are not sent to schools or put in totals.
+    private static readonly HashSet<string> InternalOnly = ["CanNotImportManager", "CanNotImportEduSystem", "CanNotImportTeacher"];
     public ErrorReportPlan Build(ErrorReportSnapshot snapshot, VerifiedImportPackage package)
     {
         if (package.Scope != snapshot.Request.Scope || package.ContentFingerprint != snapshot.InputFingerprint)
@@ -35,11 +37,26 @@ public sealed class ErrorReportPlanner
         var reportRows = snapshot.Rows.ToList();
         if (snapshot.UrlInspection is null) throw new ArgumentException("ImportUrlInspectionMissing");
         var urls = snapshot.UrlInspection.Rows.Where(u => sources.ContainsKey(u.SourceRowId)).ToArray();
+        var urlReviews = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var review in snapshot.UrlReviews)
+        {
+            if (!sources.TryGetValue(review.SourceRowId, out var source) || source.Provider != review.Provider
+                || review.Active is not ("Y" or "N") || !urlReviews.TryAdd(review.SourceRowId, review.Active))
+                throw new ArgumentException("ErrorReportUrlReviewConflict");
+        }
         var expectedUrls = package.Tables.SelectMany(t => t.Rows).Where(r => selectedProviders.Contains(r.Provider))
             .SelectMany(r => InspectImportUrls.Fields.Where(f => f.Sheet == r.Schema.Name).Select(f => (r.SourceRowId, f.Column))).ToHashSet();
         if (urls.Length != expectedUrls.Count || !expectedUrls.SetEquals(urls.Select(u => (u.SourceRowId, u.Column))))
             throw new ArgumentException("ImportUrlInspectionIncomplete");
-        foreach (var url in urls.Where(u => IsFailed(u.Result.Status)))
+        // URL-check errors are stored in SBR_IMPORT_ERROR (UrlReviews, one per source row). Once a provider has
+        // such records for this batch, they are authoritative: export exactly the ACTIVE='Y' rows, regardless of
+        // the archived reachability result, because reachability varies with network conditions. A provider
+        // without records falls back to the archived failures.
+        var reviewedProviders = snapshot.UrlReviews.Select(r => r.Provider).ToHashSet(StringComparer.Ordinal);
+        bool Exported(ImportUrlCheck u) => reviewedProviders.Contains(sources[u.SourceRowId].Provider)
+            ? urlReviews.GetValueOrDefault(u.SourceRowId) == "Y"
+            : IsFailed(u.Result.Status);
+        foreach (var url in urls.Where(Exported))
         {
             var row = rows[url.SourceRowId]; var school = School(row);
             if (school is null) continue; // Source is still retained in the supplemental workbook.
@@ -75,14 +92,15 @@ public sealed class ErrorReportPlanner
             var label = provider.ToLowerInvariant();
             var scoped = reportRows.Where(r => r.Provider == provider).ToArray();
             File("internal/" + label + ".xlsx", Sheets(scoped.Where(r => Internal.Contains(r.ReportId))));
-            File(label + "_total.xlsx", Sheets(scoped.Where(r => !Internal.Contains(r.ReportId))));
+            var exported = scoped.Where(r => !InternalOnly.Contains(r.ReportId)).ToArray();
+            File(label + "_total.xlsx", Sheets(exported));
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var school in snapshot.Schools.Where(s => s.Provider == provider))
             {
                 var name = Safe(school.Code) + "-" + Safe(school.Name);
                 var relative = label + "/" + Safe(school.Type) + "/" + name + ".xlsx";
                 if (!names.Add(relative)) relative = label + "/" + Safe(school.Type) + "/" + name + "-" + Safe(school.Key) + ".xlsx";
-                File(relative, Sheets(scoped.Where(r => r.SchoolKey == school.Key && !Internal.Contains(r.ReportId))));
+                File(relative, Sheets(exported.Where(r => r.SchoolKey == school.Key)));
             }
             var issueRows = snapshot.Issues.Where(i => sources[i.SourceRowId].Provider == provider).Select(i =>
             {

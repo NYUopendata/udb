@@ -37,7 +37,8 @@ public sealed class ErrorReportPlannerTests
             Assert.All(supplement.Sheets.SelectMany(s => s.Rows), r => Assert.Equal(provider.ToUpperInvariant(), r[1]));
             Assert.Equal(5, supplement.Sheets.Single(s => s.Definition.Id == "RejectedValues").Rows.Count);
             var external = Assert.Single(plan.Files, f => f.RelativePath.StartsWith(provider + "/", StringComparison.Ordinal));
-            Assert.Equal("UniversityWebAddressError", Assert.Single(external.Sheets).Definition.Id);
+            Assert.Contains(external.Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+            Assert.Contains(external.Sheets, s => s.Definition.Id == "CollegeNotHaveManager");
         }
     }
 
@@ -78,9 +79,87 @@ public sealed class ErrorReportPlannerTests
             new ErrorReportArtifactWriter().Write(plan, destination);
             Assert.Equal(8, Directory.GetFiles(destination, "*.xlsx", SearchOption.AllDirectories).Length);
             using var doc = SpreadsheetDocument.Open(Path.Combine(destination, "tvedb_total.xlsx"), false);
-            Assert.Contains(doc.WorkbookPart!.WorksheetParts.Single().Worksheet!.Descendants<Cell>(), c => c.InnerText == "同名學校");
+            Assert.Contains(doc.WorkbookPart!.WorksheetParts.SelectMany(p => p.Worksheet!.Descendants<Cell>()), c => c.InnerText == "同名學校");
             Assert.Throws<ArgumentException>(() => new ErrorReportArtifactWriter().Write(plan, destination));
         }
         finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
+    public void CanNotImportReportsStayInternalWhileMissingManagerReportsReachSchoolAndTotal()
+    {
+        var (package, snapshot) = Fixture();
+        string[] internalOnly = ["CanNotImportManager", "CanNotImportEduSystem", "CanNotImportTeacher"];
+        string[] exported = ["DepartmentNotHaveManager", "CollegeNotHaveManager"];
+        snapshot = snapshot with { Rows = snapshot.Schools.SelectMany(s => internalOnly.Concat(exported).Select(id =>
+            new ErrorReportDataRow(s.Provider, s.Key, id, Enumerable.Repeat<string?>(s.Provider, ErrorReportCatalog.Get(id).Headers.Count).ToArray()))).ToArray() };
+        var plan = new ErrorReportPlanner().Build(snapshot, package);
+        foreach (var provider in new[] { "hedb", "tvedb" })
+        {
+            var school = Assert.Single(plan.Files, f => f.RelativePath.StartsWith(provider + "/", StringComparison.Ordinal));
+            var total = Assert.Single(plan.Files, f => f.RelativePath == provider + "_total.xlsx");
+            var internalFile = Assert.Single(plan.Files, f => f.RelativePath == "internal/" + provider + ".xlsx");
+            foreach (var id in exported)
+            {
+                var row = Assert.Single(Assert.Single(school.Sheets, s => s.Definition.Id == id).Rows);
+                Assert.All(row, v => Assert.Equal(provider.ToUpperInvariant(), v));
+                Assert.Equal(row, Assert.Single(Assert.Single(total.Sheets, s => s.Definition.Id == id).Rows));
+            }
+            foreach (var id in internalOnly)
+            {
+                Assert.DoesNotContain(school.Sheets, s => s.Definition.Id == id);
+                Assert.DoesNotContain(total.Sheets, s => s.Definition.Id == id);
+                Assert.All(Assert.Single(Assert.Single(internalFile.Sheets, s => s.Definition.Id == id).Rows), v => Assert.Equal(provider.ToUpperInvariant(), v));
+            }
+        }
+    }
+
+    [Fact]
+    public void ExcludedUrlDisappearsFromSchoolAndTotalButArchivedEvidenceRemains()
+    {
+        var (package, snapshot) = Fixture();
+        snapshot = snapshot with { UrlReviews = [new("HEDB-row", "HEDB", "N")] };
+        var plan = new ErrorReportPlanner().Build(snapshot, package);
+        Assert.DoesNotContain(plan.Files.Single(f => f.RelativePath == "hedb_total.xlsx").Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+        Assert.DoesNotContain(plan.Files.Single(f => f.RelativePath.StartsWith("hedb/", StringComparison.Ordinal)).Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+        Assert.Contains(plan.Files.Single(f => f.RelativePath == "tvedb_total.xlsx").Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+        Assert.Single(plan.Files.Single(f => f.RelativePath == "supplemental/hedb.xlsx").Sheets.Single(s => s.Definition.Id == "ArchivedUrlChecks").Rows);
+        Assert.Equal(2, plan.FailedUrls); // Historical checks remain unchanged.
+    }
+
+    [Fact]
+    public void ReviewedProviderExportsExactlyItsYUrlsRegardlessOfArchivedReachability()
+    {
+        var (package, snapshot) = Fixture();
+        // Archived check says the HEDB URL was reachable, but the review confirmed it as an error.
+        var checks = snapshot.UrlInspection!.Rows.Select(u => u.SourceRowId == "HEDB-row"
+            ? u with { Result = u.Result with { Status = UrlCheckStatus.Accessible, HttpStatus = 200 } } : u).ToArray();
+        var reviewed = new ErrorReportPlanner().Build(snapshot with
+        {
+            UrlInspection = snapshot.UrlInspection with { Rows = checks },
+            UrlReviews = [new("HEDB-row", "HEDB", "Y")],
+        }, package);
+        var hedb = Assert.Single(reviewed.Files.Single(f => f.RelativePath == "hedb_total.xlsx").Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+        Assert.Equal("https://failed.test", Assert.Single(hedb.Rows)[3]);
+        Assert.Contains(reviewed.Files.Single(f => f.RelativePath == "tvedb_total.xlsx").Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+
+        // Reachable and unreviewed in a reviewed provider: not exported.
+        var silent = new ErrorReportPlanner().Build(snapshot with
+        {
+            UrlInspection = snapshot.UrlInspection with { Rows = checks },
+            UrlReviews = [new("HEDB-row", "HEDB", "N")],
+        }, package);
+        Assert.DoesNotContain(silent.Files.Single(f => f.RelativePath == "hedb_total.xlsx").Sheets, s => s.Definition.Id == "UniversityWebAddressError");
+    }
+
+    [Theory]
+    [InlineData("HEDB-row", "TVEDB", "N")]
+    [InlineData("missing", "HEDB", "N")]
+    [InlineData("HEDB-row", "HEDB", "?")]
+    public void InvalidOrCrossProviderUrlReviewIsRejected(string row, string provider, string active)
+    {
+        var (package, snapshot) = Fixture();
+        Assert.Throws<ArgumentException>(() => new ErrorReportPlanner().Build(snapshot with { UrlReviews = [new(row, provider, active)] }, package));
+        Assert.Throws<ArgumentException>(() => new ErrorReportPlanner().Build(snapshot with { UrlReviews = [new("HEDB-row", "HEDB", "Y"), new("HEDB-row", "HEDB", "N")] }, package));
     }
 }

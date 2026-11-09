@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.Ulist.Application;
+using IPWeb.Ulist.Domain.Rules;
 using Microsoft.Data.SqlClient;
 
 namespace IPWeb.Ulist.Infrastructure;
@@ -16,9 +17,12 @@ public sealed class SqlErrorReportQueryService(string connectionString) : IError
     {
         using var stream = typeof(SqlErrorReportQueryService).Assembly.GetManifestResourceStream("ErrorReportSql." + name + ".sql")!;
         using var reader = new StreamReader(stream);
-        return reader.ReadToEnd();
+        return reader.ReadToEnd().Replace("/*URL_CHECK_MESSAGES*/", UrlCheckMessageList, StringComparison.Ordinal);
     }
-    private static string Sql => """
+    // Compile-time rule constants, not user input; quotes are still escaped.
+    internal static readonly string UrlCheckMessageList = string.Join(",",
+        UrlMustBeReachable.CheckMessages.Select(m => "N'" + m.Replace("'", "''", StringComparison.Ordinal) + "'"));
+    private static string Sql(bool effectiveExpertise) => """
         SELECT INPUT_FINGERPRINT,REPORT_ARCHIVE,ARCHIVE_SHA256 FROM dbo.ULIST_IMPORT_BATCH
         WHERE BATCH_ID=@batch AND [YEAR]=@year AND SEMESTER=@semester AND SECTION=@section;
         SELECT DISTINCT R.PROVIDER,CASE WHEN S.BATCH_ID=@batch THEN 1 ELSE 0 END AS IsSelected
@@ -33,7 +37,10 @@ public sealed class SqlErrorReportQueryService(string connectionString) : IError
         SELECT I.SOURCE_ROW_ID,CODE,COLUMN_NAME,MESSAGE,I.DISPOSITION,LEGACY_TABLE,LEGACY_FORM,LEGACY_KIND,CHECK_ID,REPORT_ELIGIBILITY
         FROM dbo.ULIST_IMPORT_ISSUE I JOIN dbo.ULIST_IMPORT_SOURCE_RESULT S ON S.BATCH_ID=I.BATCH_ID AND S.SOURCE_ROW_ID=I.SOURCE_ROW_ID
         WHERE I.BATCH_ID=@batch AND (@source='all' OR S.PROVIDER=@source) ORDER BY I.ISSUE_NUMBER;
-        """ + string.Join('\n', ErrorReportSqlProjections.All.Select(p => Resource("Scope") + Resource(p.Id)));
+        """ + string.Join('\n', ErrorReportSqlProjections.All.Select(p =>
+            effectiveExpertise && p.Id == "ExpertiseErrorList"
+                ? Resource("ExpertiseEffectiveErrorList") : Resource("Scope") + Resource(p.Id)))
+        + Resource("UrlReview");
 
     public async Task<ErrorReportSnapshot> ReadAsync(ErrorReportRequest request, CancellationToken cancellationToken = default)
     {
@@ -41,7 +48,14 @@ public sealed class SqlErrorReportQueryService(string connectionString) : IError
         await using var connection = new SqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
-        var sql = Sql;
+        await using var capability = new SqlCommand("SELECT CASE WHEN OBJECT_ID(N'dbo.QC_EXPERTISE_EFFECTIVE_RESULT',N'V') IS NULL THEN 0 ELSE 1 END", connection, transaction);
+        var effectiveExpertise = (int)(await capability.ExecuteScalarAsync(cancellationToken))! == 1;
+        // Materialize once: joining the ranked view into all batch-scope CTEs can
+        // otherwise cause SQL Server to repeatedly expand the same case set.
+        var sql = (effectiveExpertise ? """
+            SELECT * INTO #ExpertiseEffectiveResult FROM dbo.QC_EXPERTISE_EFFECTIVE_RESULT;
+            CREATE INDEX IX_ExpertiseEffectiveCase ON #ExpertiseEffectiveResult(QC_RPT_SEQ);
+            """ : "") + Sql(effectiveExpertise);
         await using var command = new SqlCommand(sql, connection, transaction) { CommandTimeout = 180 };
         command.Parameters.Add("@batch", SqlDbType.NVarChar, 128).Value = request.Scope.BatchId;
         command.Parameters.Add("@year", SqlDbType.Int).Value = request.Scope.Year;
@@ -85,10 +99,16 @@ public sealed class SqlErrorReportQueryService(string connectionString) : IError
                         : Text(reader.GetOrdinal(c.Column)) + c.Suffix).ToArray()));
                 }
             }
+            await Next();
+            var urlReviews = new List<ErrorReportUrlReview>();
+            while (await reader.ReadAsync(cancellationToken)) urlReviews.Add(new(Text(0), Text(1), Text(2)));
+            if (urlReviews.Any(r => r.Active is not ("Y" or "N"))
+                || urlReviews.Select(r => r.SourceRowId).Distinct(StringComparer.Ordinal).Count() != urlReviews.Count)
+                throw new InvalidDataException("ErrorReportUrlReviewConflict");
             var urls = ReadArchivedUrls(archive, archiveHash, request.Scope, fingerprint);
             var hash = ExpertisePlanner.Hash(new { request, fingerprint, archiveHash, providers, schools, sources, issues, rows,
-                Rules = new { Sql = sql, Projections = ErrorReportSqlProjections.All } });
-            snapshot = new(request, fingerprint, archiveHash, providers, schools, sources, issues, rows, urls, hash);
+                urlReviews, Rules = new { Sql = sql, Projections = ErrorReportSqlProjections.All } });
+            snapshot = new(request, fingerprint, archiveHash, providers, schools, sources, issues, rows, urls, hash) { UrlReviews = urlReviews };
         }
         await transaction.CommitAsync(cancellationToken);
         return snapshot;

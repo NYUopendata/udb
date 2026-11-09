@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-06",
+  "database": "IP_114_PRODUCTION",
+  "rule": "original minus administrative = N; all other selected-batch errors = Y",
+  "receipt": {
+    "committed": true,
+    "sources": [
+      {
+        "provider": "HEDB",
+        "batch": "hedb-115-1-first-v2-20261103-2020",
+        "errors": {
+          "N": 116,
+          "Y": 271
+        },
+        "urls": {
+          "N": 108,
+          "Y": 189
+        },
+        "excluded_excel": 347
+      },
+      {
+        "provider": "TVEDB",
+        "batch": "tvedb-115-1-first-v2-20261103-2020",
+        "errors": {
+          "Y": 395,
+          "N": 12
+        },
+        "urls": {
+          "N": 117,
+          "Y": 165
+        },
+        "excluded_excel": 217
+      }
+    ]
+  },
+  "exports": [
+    {
+      "provider": "HEDB",
+      "files": 72,
+      "schools": 69,
+      "sheets": {
+        "學術專長錯誤": 588,
+        "學術主管無法匯入": 64,
+        "學制無法匯入": 71,
+        "教師無法匯入": 153,
+        "學校網址連結無效": 15,
+        "學系資料欄位格式錯誤": 44,
+        "學系網址連結無效": 88,
+        "學院無任何學院主管": 3,
+        "行政單位及各類中心基本資料表欄位格式錯誤": 140,
+        "行政單位及各類中心網址連結無效": 86
+      },
+      "all_hashes_verified": true,
+      "school_total_equal": true,
+      "internal_included": true,
+      "exclusions_absent": true,
+      "expertise_unchanged": true,
+      "supplemental_unchanged": true
+    },
+    {
+      "provider": "TVEDB",
+      "files": 75,
+      "schools": 72,
+      "sheets": {
+        "學術專長錯誤": 388,
+        "學術主管無法匯入": 11,
+        "教師無法匯入": 23,
+        "學校網址連結無效": 3,
+        "學系資料欄位格式錯誤": 130,
+        "學系網址連結無效": 93,
+        "行政主管資料欄位格式錯誤": 1,
+        "學系主管資料欄位格式錯誤": 1,
+        "一級行政單位教師資料欄位格式錯誤": 5,
+        "學系教師資料欄位格式錯誤": 77,
+        "行政單位及各類中心基本資料表欄位格式錯誤": 98,
+        "行政單位及各類中心網址連結無效": 69
+      },
+      "all_hashes_verified": true,
+      "school_total_equal": true,
+      "internal_included": true,
+      "exclusions_absent": true,
+      "expertise_unchanged": true,
+      "supplemental_unchanged": true
+    }
+  ],
+  "tests": {
+    "python": 3,
+    "unit": 1428,
+    "isolated_database": 148,
+    "release_build": "Passed"
+  },
+  "url_review_columns": [
+    {
+      "table_name": "DepartmentWebAddressError",
+      "name": "ACTIVE",
+      "max_length": 1,
+      "is_nullable": false
+    },
+    {
+      "table_name": "DepartmentWebAddressError",
+      "name": "BATCH_ID",
+      "max_length": 256,
+      "is_nullable": true
+    },
+    {
+      "table_name": "DepartmentWebAddressError",
+      "name": "SOURCE_ROW_ID",
+      "max_length": 256,
+      "is_nullable": true
+    },
+    {
+      "table_name": "UnitWebAddressError",
+      "name": "ACTIVE",
+      "max_length": 1,
+      "is_nullable": false
+    },
+    {
+      "table_name": "UnitWebAddressError",
+      "name": "BATCH_ID",
+      "max_length": 256,
+      "is_nullable": true
+    },
+    {
+      "table_name": "UnitWebAddressError",
+      "name": "SOURCE_ROW_ID",
+      "max_length": 256,
+      "is_nullable": true
+    },
+    {
+      "table_name": "UniversityWebAddressError",
+      "name": "ACTIVE",
+      "max_length": 1,
+      "is_nullable": false
+    },
+    {
+      "table_name": "UniversityWebAddressError",
+      "name": "BATCH_ID",
+      "max_length": 256,
+      "is_nullable": true
+    },
+    {
+      "table_name": "UniversityWebAddressError",
+      "name": "SOURCE_ROW_ID",
+      "max_length": 256,
+      "is_nullable": true
+    }
+  ],
+  "post_export_active_and_archive_verified": true,
+  "installed_release": "/home/cys/.local/share/udb/ulist/releases/administrative-review-20261106",
+  "private_evidence": "/home/cys/.local/share/udb/ulist/administrative-review",
+  "limitations": [
+    "Supplemental retains historical issues and URL checks, including administratively excluded errors.",
+    "No source commit or push was requested or performed."
+  ]
+}

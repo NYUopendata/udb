@@ -14,7 +14,7 @@ public sealed class ErrorReportDefinition
     }
 }
 
-/// <summary>依FrmUlistErrorExport實際報表順序；未接線的CanNotImportDepartment不納入。</summary>
+/// <summary>前16表依FrmUlistErrorExport實際報表順序，其後為新版補齊的5表；未接線的CanNotImportDepartment不納入。</summary>
 public static class ErrorReportCatalog
 {
     public static IReadOnlyList<ErrorReportDefinition> All { get; } = Array.AsReadOnly(new ErrorReportDefinition[]
@@ -51,6 +51,17 @@ public static class ErrorReportCatalog
             "校庫學校唯一識別碼", "學校代碼", "學校名稱", "校庫單位唯一識別碼", "單位名稱", "單位類型", "電話區碼", "電話號碼", "分機號碼", "傳真區碼", "傳真號碼", "電子郵件", "單位網址", "是否獨立聘任教師", "是否有獨立研究成效者", "錯誤原因", "來源資料表"),
         new("UnitWebAddressError", "行政單位及各類中心網址連結無效",
             "校庫學校唯一識別碼", "學校代碼", "學校名稱", "校庫單位唯一識別碼", "單位名稱", "單位網址", "可存取", "錯誤原因", "來源資料表"),
+        // New sheets (not in FrmUlistErrorExport): every SBR error kind the CLI writes now lands on exactly one sheet.
+        new("UniversityInfoError", "學校資料錯誤",
+            "校庫學校唯一識別碼", "學校代碼", "學校名稱", "學校網址", "備註", "錯誤原因", "來源資料表"),
+        new("CampusInfoError", "校區資料錯誤",
+            "校庫學校唯一識別碼", "學校代碼", "學校名稱", "校區名稱", "郵遞區號", "地址", "電話區碼", "電話號碼", "分機號碼", "傳真區碼", "傳真號碼", "錯誤原因", "來源資料表"),
+        new("CollegeInfoError", "學院資料錯誤",
+            "校庫學校唯一識別碼", "學校代碼", "學校名稱", "校庫學院唯一識別碼", "學院名稱", "錯誤原因", "來源資料表"),
+        new("CollegeManagerInfoError", "學院主管資料欄位格式錯誤",
+            "校庫學校唯一識別碼", "學校統計處代碼", "學校名稱", "校庫學院唯一識別碼", "學院名稱", "校庫學術主管唯一識別碼", "教師姓名", "電話區碼", "電話號碼", "分機號碼", "傳真區碼", "傳真號碼", "公務電子郵件信箱", "錯誤原因", "來源資料表"),
+        new("CollegeTeacherInfoError", "院聘教師資料欄位格式錯誤",
+            "校庫學校唯一識別碼", "學校統計處代碼", "學校名稱", "校庫學院唯一識別碼", "學院名稱", "校庫教師唯一識別碼", "教師姓名", "聘書職級", "學術專長", "最高畢業學歷學位", "錯誤原因", "來源資料表"),
     });
 
     public static IReadOnlyList<ErrorReportDefinition> Supplemental { get; } = Array.AsReadOnly(new ErrorReportDefinition[]
