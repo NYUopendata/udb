@@ -63,9 +63,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public override bool IsDetialEditForm => false;
 
-        private List<SYS_B_USER> UserList = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).AsNoTracking().ToList();
-        private List<SBRD_UNIVERSITY_MTL> UniversityList = ContextManager.GetObjectSet(new SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).AsNoTracking().ToList();
-
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
