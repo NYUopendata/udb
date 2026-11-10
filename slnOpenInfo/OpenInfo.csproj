@@ -778,7 +778,6 @@
     <Content Include="Static\udata\css\bootstrap-theme.min.css" />
     <Content Include="Static\udata\css\bootstrap.css" />
     <Content Include="Static\udata\css\bootstrap.min.css" />
-    <Content Include="Static\udata\css\CustomizeBootstrap.css" />
     <Content Include="Static\udata\css\bootstrap-multiselect.css" />
     <Content Include="Static\udata\css\BootstrapCrad.css" />
     <Content Include="Static\udata\css\demo.css" />
