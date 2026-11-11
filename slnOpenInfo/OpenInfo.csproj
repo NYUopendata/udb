@@ -537,6 +537,7 @@
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdEmplotmentCounselorController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdProfessionalCounselorController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityAdjunctTeacherAppointedReasonsController.cs" />
@@ -674,6 +675,7 @@
     <Content Include="Static\udata\json\114\教職類\MoeUniversityOutsideRegularTeacherPayAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\SirdActualTeachingMoreThanBasicTeachHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdEmplotmentCounselor.json" />
+    <Content Include="Static\udata\json\114\教職類\SirdProfessionalCounselor.json" />
     <Content Include="Static\udata\json\114\教職類\SirdPrivateUniversityBackPay.json" />
     <Content Include="Static\udata\json\114\教職類\SirdReduceTeachingHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdRegularTeacherClassHour.json" />
@@ -778,7 +780,6 @@
     <Content Include="Static\udata\css\bootstrap-theme.min.css" />
     <Content Include="Static\udata\css\bootstrap.css" />
     <Content Include="Static\udata\css\bootstrap.min.css" />
-    <Content Include="Static\udata\css\CustomizeBootstrap.css" />
     <Content Include="Static\udata\css\bootstrap-multiselect.css" />
     <Content Include="Static\udata\css\BootstrapCrad.css" />
     <Content Include="Static\udata\css\demo.css" />
@@ -1489,6 +1490,8 @@
     <Content Include="Views\Report\School\_PartialSirdAssistancesForStudentResourceFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdEmplotmentCounselorList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdEmplotmentCounselorFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdProfessionalCounselorList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdProfessionalCounselorFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatGraduateStudentList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatGraduateStudentFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdStudySituationMinorList.cshtml" />
