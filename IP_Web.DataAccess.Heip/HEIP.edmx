@@ -891,13 +891,13 @@
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="CYCLE_START" />
             <PropertyRef Name="CYCLE_END" />
             <PropertyRef Name="CYCLE_SEQ" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -905,7 +905,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="CYCLE_START" Type="int" Nullable="false" />
           <Property Name="CYCLE_END" Type="int" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="int" Nullable="false" />
@@ -928,13 +928,13 @@
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="CYCLE_START" />
             <PropertyRef Name="CYCLE_END" />
             <PropertyRef Name="CYCLE_SEQ" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -942,7 +942,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="CYCLE_START" Type="int" Nullable="false" />
           <Property Name="CYCLE_END" Type="int" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="int" Nullable="false" />
@@ -962,13 +962,13 @@
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="CYCLE_START" />
             <PropertyRef Name="CYCLE_END" />
             <PropertyRef Name="CYCLE_SEQ" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -976,7 +976,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="CYCLE_START" Type="int" Nullable="false" />
           <Property Name="CYCLE_END" Type="int" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="int" Nullable="false" />
@@ -999,13 +999,13 @@
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="CYCLE_START" />
             <PropertyRef Name="CYCLE_END" />
             <PropertyRef Name="CYCLE_SEQ" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -1013,7 +1013,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="CYCLE_START" Type="int" Nullable="false" />
           <Property Name="CYCLE_END" Type="int" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="int" Nullable="false" />
@@ -2229,7 +2229,7 @@
           <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="varchar" MaxLength="120" Nullable="false" />
           <Property Name="ISCED_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
           <Property Name="D_5_COUNT" Type="int" />
@@ -2459,7 +2459,7 @@
           <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="varchar" MaxLength="120" Nullable="false" />
           <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
           <Property Name="D_5_COUNT" Type="int" />
           <Property Name="D_6_COUNT" Type="int" />
@@ -2744,6 +2744,38 @@
           <Property Name="D_10_COUNT" Type="decimal" Precision="20" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="FULL_TIME_COUNT" />
+            <PropertyRef Name="PART_TIME_EQUIVALENT_COUNT" />
+            <PropertyRef Name="DATA_SOURCE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="HAVE_DATA" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="RPT_MST_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" />
+          <Property Name="FULL_TIME_COUNT" Type="int" Nullable="false" />
+          <Property Name="PART_TIME_EQUIVALENT_COUNT" Type="int" Nullable="false" />
+          <Property Name="DATA_SOURCE" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="RPT_MST_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -5303,7 +5335,7 @@
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="adjustment" Type="varchar" MaxLength="2" Nullable="false" />
           <Property Name="payment" Type="varchar" MaxLength="4" Nullable="false" />
-          <Property Name="agreement" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="agreement" Type="varchar" MaxLength="25" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="seq" Type="int" Nullable="false" />
@@ -7755,6 +7787,24 @@
     [OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW] AS [OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[FULL_TIME_COUNT] AS [FULL_TIME_COUNT], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[PART_TIME_EQUIVALENT_COUNT] AS [PART_TIME_EQUIVALENT_COUNT], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[DATA_SOURCE] AS [DATA_SOURCE], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[HAVE_DATA] AS [HAVE_DATA], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW].[RPT_MST_KEY] AS [RPT_MST_KEY]
+    FROM [dbo].[OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW] AS [OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -10066,6 +10116,7 @@
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW" />
 				</EntityContainer>
 				<EntityType Name="OPENDATA_B_AREA_AND_NATION">
 					<Key>
@@ -11872,7 +11923,7 @@
 					<Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
 					<Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
 					<Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
 					<Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
 					<Property Name="D_5_COUNT" Type="Int32" />
@@ -12043,7 +12094,7 @@
 					<Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
 					<Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
 					<Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
 					<Property Name="D_5_COUNT" Type="Int32" />
 					<Property Name="D_6_COUNT" Type="Int32" />
@@ -14470,7 +14521,7 @@
 					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
 					<Property Name="adjustment" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
 					<Property Name="payment" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
-					<Property Name="agreement" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+					<Property Name="agreement" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
 					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
 					<Property Name="seq" Type="Int32" Nullable="false" />
@@ -15706,7 +15757,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CYCLE_START" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_END" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="Int32" Nullable="false" />
@@ -15741,7 +15792,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CYCLE_START" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_END" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="Int32" Nullable="false" />
@@ -15773,7 +15824,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CYCLE_START" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_END" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="Int32" Nullable="false" />
@@ -15808,7 +15859,7 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CYCLE_START" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_END" Type="Int32" Nullable="false" />
           <Property Name="CYCLE_SEQ" Type="Int32" Nullable="false" />
@@ -15820,6 +15871,36 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="FULL_TIME_COUNT" />
+            <PropertyRef Name="PART_TIME_EQUIVALENT_COUNT" />
+            <PropertyRef Name="DATA_SOURCE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="HAVE_DATA" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="RPT_MST_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="FULL_TIME_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="PART_TIME_EQUIVALENT_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="HAVE_DATA" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="RPT_MST_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
 			</Schema>
 		</edmx:ConceptualModels>
@@ -20076,6 +20157,26 @@
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW">
+                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="HAVE_DATA" ColumnName="HAVE_DATA" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="DATA_SOURCE" ColumnName="DATA_SOURCE" />
+                <ScalarProperty Name="PART_TIME_EQUIVALENT_COUNT" ColumnName="PART_TIME_EQUIVALENT_COUNT" />
+                <ScalarProperty Name="FULL_TIME_COUNT" ColumnName="FULL_TIME_COUNT" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>

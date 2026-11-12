@@ -11,8 +11,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ToruCard
     {
         public SirdProfessionalCounselorCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {
-            Definition = @"輔導人員數：係指學校聘任「具專業證照」之【專任；兼任】輔導人員(以「員額」統計)，其工作內容主要以輔助、引導、扶助、幫助學生為主。
-就業輔導人員數：係指學校聘任「具專業證照」擔任就業輔導室(組)或生涯發展室(組)…等單位之就業輔導人員(以「員額」統計)。";
+            Definition = @"專業輔導人員數：依學年度統計專任專業輔導人員及兼任服務時數可折抵人數。
+兼任專業輔導人員累計服務時數每達576小時，得折抵1名專任專業輔導人員；未滿576小時者不予列計，折抵人數採整數計算，不足1人者不得進位。";
         }
     }
 }

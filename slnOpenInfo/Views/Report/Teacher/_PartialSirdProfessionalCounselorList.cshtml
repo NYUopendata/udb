@@ -1,4 +1,4 @@
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
@@ -22,16 +22,13 @@
 @{
     //以符合無障礙sWCAG 使用 id &headers
     string sWCAG_Year = "year";
-    string sWCAG_Semester = "semester";
     string sWCAG_BuildType = "buildType";
     string sWCAG_UniversityType = "universityType";
     string sWCAG_UniversityName = "universityName";
+
     string sWCAG_Coaching = "coaching";
     string sWCAG_CoachingFull = sWCAG_Coaching + "Full";
     string sWCAG_CoachingPart = sWCAG_Coaching + "Part";
-    string sWCAG_Employment = "employment";
-    string sWCAG_EmploymentFull = sWCAG_Employment + "Full";
-    string sWCAG_EmploymentPart = sWCAG_Employment + "Part";
 }
 
 @section ResultBodyContent
@@ -43,9 +40,6 @@
                     <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_Semester" class="text-center" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.SEMESTER)
-                    </th>
                     <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
@@ -56,24 +50,16 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th id="@sWCAG_Coaching" class="text-center" colspan="2" style="vertical-align:middle">
-                        輔導人員數
+                        專業輔導人員(具證照)數
                     </th>
-                    <th id="@sWCAG_Employment" class="text-center" colspan="2" style="vertical-align:middle">
-                        就業輔導人員數
-                    </th>
+
                 </tr>
                 <tr>
                     <th id="@sWCAG_CoachingFull" headers="@sWCAG_Coaching" class="text-center" style="vertical-align:middle">
                         專任
                     </th>
                     <th id="@sWCAG_CoachingPart" headers="@sWCAG_Coaching" class="text-center" style="vertical-align:middle">
-                        兼任
-                    </th>
-                    <th id="@sWCAG_EmploymentFull" headers="@sWCAG_Employment" class="text-center" style="vertical-align:middle">
-                        專任
-                    </th>
-                    <th id="@sWCAG_EmploymentPart" headers="@sWCAG_Employment" class="text-center" style="vertical-align:middle">
-                        兼任
+                        兼任服務時數(576小時)可折抵人數
                     </th>
                 </tr>
             </thead>
@@ -83,7 +69,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td headers="@sWCAG_Year" colspan="9">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" colspan="6">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -94,9 +80,6 @@
                                 <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td headers="@sWCAG_Semester" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.SEMESTER)
-                                </td>
                                 <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
@@ -106,17 +89,12 @@
                                 <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
+
                                 <td headers="@sWCAG_Coaching @sWCAG_CoachingFull" class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.FULL_TIME_COUNT)
                                 </td>
                                 <td headers="@sWCAG_Coaching @sWCAG_CoachingPart" class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
-                                </td>
-                                <td headers="@sWCAG_Employment @sWCAG_EmploymentFull" class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
-                                </td>
-                                <td headers="@sWCAG_Employment @sWCAG_EmploymentPart" class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.PART_TIME_EQUIVALENT_COUNT)
                                 </td>
                             </tr>
                         }

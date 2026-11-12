@@ -18,7 +18,7 @@ using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
-    public class SirdProfessionalCounselorService : ReadOnlyReportService<SirdProfessionalCounselorViewModel, OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW>, ISirdProfessionalCounselorService
+    public class SirdProfessionalCounselorService : ReadOnlyReportService<SirdProfessionalCounselorViewModel, OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW>, ISirdProfessionalCounselorService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
@@ -72,8 +72,6 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 SirdProfessionalCounselorParameterRequest parameters = ParameterTranslate.Deserialize<SirdProfessionalCounselorParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.Semester != null && parameters.Semester.Length > 0)
-                    AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
@@ -83,27 +81,29 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
-            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID);
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
         }
 
+        /// <summary>
+        /// 依學年度與學校彙總專任及兼任服務時數折抵人數。
+        /// </summary>
         public StatCardModel BuildSampleData(IEnumerable<SirdProfessionalCounselorViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(_currentStateSpecification.IsSatisfiedBy)
-                .GroupBy(x => new { x.YEAR,x.SEMESTER, x.UNIVERSITY_KEY })
-                .SelectMany(m => new List<OpenDataSampleData>()
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, Semester=m.Key.SEMESTER.ToString(), ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester=m.Key.SEMESTER.ToString(), ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "JobTotal",Total=m.Sum(x => x.D_7_COUNT+x.D_8_COUNT) },
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    ItemType = "Total",
+                    Total = m.Sum(x => x.FULL_TIME_COUNT + x.PART_TIME_EQUIVALENT_COUNT)
                 }).ToList();
             SirdProfessionalCounselorCardModel card = new SirdProfessionalCounselorCardModel(sumList, objectId);
-            card.ReportName = "輔導人員數";
+            card.ReportName = "專業輔導人員數";
             card.UnitOfMeasurement = "人";
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total") && x.Semester.Equals("1")), objectId, "上學期輔導人員", "人");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total") && x.Semester.Equals("2")), objectId, "下學期輔導人員", "人");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal") && x.Semester.Equals("1")), objectId, "上學期就業輔導人員", "人");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal") && x.Semester.Equals("2")), objectId, "下學期就業輔導人員", "人");
+            card.AddSampleData(sumList, objectId, "專業輔導人員（含兼任折抵人數）", "人");
             return card;
         }
     }
