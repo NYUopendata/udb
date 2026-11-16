@@ -214,11 +214,8 @@ public static class StatAccommodationStatusCommand
         }
 
         var universityConnectionFactory = new SqlConnectionFactory(opendataConnectionString);
-        var reportMasterConnectionString = settings.GetConnectionString("Ulist");
-        if (string.IsNullOrWhiteSpace(reportMasterConnectionString))
-        {
-            reportMasterConnectionString = opendataConnectionString;
-        }
+        // Legacy parity (ImportExcel Public.GetRptMstKey on HEIP_Conn): report periods come from the target (Opendata/HEIP) SYS_RPT_MST.
+        var reportMasterConnectionString = opendataConnectionString;
 
         var reportMasterConnectionFactory = new SqlConnectionFactory(reportMasterConnectionString);
         universityResolver = new LegacyUniversityKeyResolver(

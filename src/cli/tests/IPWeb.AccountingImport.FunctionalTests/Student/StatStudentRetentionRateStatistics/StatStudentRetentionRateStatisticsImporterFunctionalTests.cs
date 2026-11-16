@@ -10,7 +10,7 @@ public sealed class StatStudentRetentionRateStatisticsImporterFunctionalTests
     /// 測試目標：學16 normalized workbook 應只展開有 retention rate 的 system rows，且 DATA_SOURCE 固定為 `STUDB`。
     /// </summary>
     [Fact]
-    public void Import_normalized_headers_expands_only_present_systems_and_defaults_studb_datasource()
+    public void Import_normalized_headers_expands_all_five_systems_and_defaults_studb_datasource()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
             "學基庫學生類學16.normalized.xlsx",
@@ -39,7 +39,7 @@ public sealed class StatStudentRetentionRateStatisticsImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(1, outcome.SourceRowCount);
-        Assert.Equal(2, outcome.PreparedRowCount);
+        Assert.Equal(5, outcome.PreparedRowCount);
         Assert.Equal(
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
@@ -48,9 +48,9 @@ public sealed class StatStudentRetentionRateStatisticsImporterFunctionalTests
         var shape = Assert.Single(outcome.StageTraces, trace => trace.Stage == "ShapeTarget");
         Assert.Equal(1, apply.OutputCount);
         Assert.Equal(1, shape.InputCount);
-        Assert.Equal(2, shape.OutputCount);
+        Assert.Equal(5, shape.OutputCount);
         Assert.NotNull(persistence.LastWritePlan);
-        Assert.Equal(2, persistence.LastWritePlan.Rows.Count);
+        Assert.Equal(new[] { "4R", "4T", "2R", "2T", "5" }, persistence.LastWritePlan.Rows.Select(r => r.SystemId));
 
         var first = persistence.LastWritePlan.Rows[0];
         Assert.Equal("STUDB", first.DataSource);
@@ -58,7 +58,7 @@ public sealed class StatStudentRetentionRateStatisticsImporterFunctionalTests
         Assert.Equal("4R", first.SystemId);
         Assert.Equal(87.56m, first.ExRetentionRate);
 
-        var second = persistence.LastWritePlan.Rows[1];
+        var second = persistence.LastWritePlan.Rows[2];
         Assert.Equal("2R", second.SystemId);
         Assert.Equal("2", second.Level);
         Assert.Equal(63.45m, second.ExRetentionRate);

@@ -212,7 +212,7 @@ public static class StatStudentStatisticsCommand
         universityResolver = new LegacyUniversityKeyResolver(
             new DapperUniversityQueryService(new SqlConnectionFactory(referenceConfiguration.OpendataConnectionString)),
             string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
-        periodResolver = new DapperStatStudentStatisticsPeriodKeyResolver(new DapperStatStudentStatisticsPeriodQueryService(new SqlConnectionFactory(referenceConfiguration.UlistConnectionString)));
+        periodResolver = new DapperStatStudentStatisticsPeriodKeyResolver(new DapperStatStudentStatisticsPeriodQueryService(new SqlConnectionFactory(referenceConfiguration.OpendataConnectionString)));
         educationSystemResolver = new DapperStatStudentEducationSystemResolver(new SqlConnectionFactory(referenceConfiguration.OpendataConnectionString));
         issue = default!;
         return true;

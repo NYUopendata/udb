@@ -32,17 +32,21 @@ public sealed class RetentionStageRoleTests
     {
         var target = new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(
             Rules(Source("1", "2147483647.0", "2147483647.0")));
-        var row = Assert.Single(target.Rows);
+        Assert.Equal(5, target.Rows.Count);
+        var row = target.Rows.Single(r => r.SystemId == "4R");
         Assert.Equal(int.MaxValue, row.ExFreshman);
         Assert.Equal(int.MaxValue, row.CurrentSophomore);
     }
 
     [Fact]
-    public void All_absent_rates_preserve_accepted_school_with_no_target_rows()
+    public void All_absent_rates_still_project_all_five_systems_as_zero_like_legacy()
     {
         var rules = Rules(Source("", "invalid", "invalid"));
         Assert.Single(rules.Rows);
-        Assert.Empty(new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(rules).Rows);
+        var rows = new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(rules).Rows;
+        Assert.Equal(new[] { "4R", "4T", "2R", "2T", "5" }, rows.Select(r => r.SystemId));
+        Assert.All(rows, r => Assert.Equal((0, 0, 0m), (r.ExFreshman, r.CurrentSophomore, r.ExRetentionRate)));
+        Assert.Empty(rules.Diagnostics ?? []);
     }
 
     [Fact]
@@ -61,10 +65,28 @@ public sealed class RetentionStageRoleTests
     }
 
     [Fact]
-    public void Missing_rate_skips_non_numeric_paired_counts()
+    public void Missing_rate_treats_non_numeric_paired_counts_as_zero_like_legacy()
     {
         var result = Rules(Source("", "invalid", "invalid", "0.5", "8", "4"));
-        Assert.Single(new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(result).Rows);
+        var rows = new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(result).Rows;
+        Assert.Equal(5, rows.Count);
+        Assert.Equal((0, 0, 0m), (rows[0].ExFreshman, rows[0].CurrentSophomore, rows[0].ExRetentionRate));
+        Assert.Equal((8, 4, 50m), (rows[1].ExFreshman, rows[1].CurrentSophomore, rows[1].ExRetentionRate));
+    }
+
+    [Fact]
+    public void Blank_rate_means_zero_and_is_only_flagged_when_sophomores_contradict_it()
+    {
+        // Blank means 0: freshmen with no retained sophomores is a genuine 0% rate, not an error.
+        var zero = Rules(Source("", "1161", "0"));
+        var rows = new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(zero).Rows;
+        Assert.Equal((1161, 0, 0m), (rows[0].ExFreshman, rows[0].CurrentSophomore, rows[0].ExRetentionRate));
+        Assert.Empty(zero.Diagnostics ?? []);
+
+        var contradiction = Rules(Source("", "10", "8"));
+        var d = Assert.Single(contradiction.Diagnostics ?? []);
+        Assert.Equal(("RetentionRateBlankWithSophomores", 2), (d.Code, d.SourceRowNumber));
+        Assert.Equal(0m, new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(contradiction).Rows[0].ExRetentionRate);
     }
 
     [Fact]
@@ -90,7 +112,7 @@ public sealed class RetentionStageRoleTests
     [InlineData("8.7555E-1", "87.56")]
     public void Retention_percent_keeps_fraction_percent_and_rounding_policy(string raw, string expected)
         => Assert.Equal(decimal.Parse(expected, System.Globalization.CultureInfo.InvariantCulture),
-            Assert.Single(Assert.Single(Rules(Source(raw, "10", "5")).Rows).Systems).RetentionPercent);
+            Assert.Single(Rules(Source(raw, "10", "5")).Rows).Systems.Single(s => s.Kind == StatStudentRetentionSystemKind.BachelorDay).RetentionPercent);
 
     [Fact]
     public void Shape_projects_all_five_systems_with_source_order_and_zero_metrics()

@@ -5,13 +5,13 @@ namespace IPWeb.AccountingImport.UnitTests;
 public sealed class StatStudentReferenceConfigurationTests
 {
     [Fact]
-    public void Requires_both_explicit_reference_connections()
+    public void Ulist_is_optional_because_periods_come_from_opendata_SYS_RPT_MST()
     {
-        Assert.False(StatStudentReferenceConfigurationFactory.TryCreate(
-            "opendata", null, out _, out var issue));
+        Assert.True(StatStudentReferenceConfigurationFactory.TryCreate(
+            " opendata ", null, out var configuration, out _));
 
-        Assert.Equal(("ReferenceConnectionMissing", "Ulist"), (issue.Code, issue.Field));
-        Assert.Contains("SYS_B_PERIOD", issue.Message);
+        Assert.Equal("opendata", configuration.OpendataConnectionString);
+        Assert.Equal(string.Empty, configuration.UlistConnectionString);
     }
 
     [Fact]

@@ -27,19 +27,10 @@ public static class StatStudentReferenceConfigurationFactory
             return false;
         }
 
-        if (string.IsNullOrWhiteSpace(ulistConnectionString))
-        {
-            configuration = default!;
-            issue = new(
-                "ReferenceConnectionMissing",
-                "ConnectionStrings:Ulist is required for report-period (SYS_B_PERIOD) lookup.",
-                "Ulist");
-            return false;
-        }
-
+        // Report periods are resolved from Opendata (HEIP) SYS_RPT_MST like the legacy importer; Ulist is no longer required.
         configuration = new(
             opendataConnectionString.Trim(),
-            ulistConnectionString.Trim());
+            ulistConnectionString?.Trim() ?? string.Empty);
         issue = default!;
         return true;
     }

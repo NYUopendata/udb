@@ -17,7 +17,8 @@ public sealed class StatDepartmentRegistrationRateStatisticsPeriodQueryTests
         Assert.Single(factory.Connections);
         Assert.Equal("114", command.Parameters["Year"]);
         Assert.Equal("1", command.Parameters["Semester"]);
-        const string originalSql = "SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR = @Year AND SEMESTER = @Semester";
+        // Legacy parity: ImportExcel Public.GetRptMstKey reads the HEIP (Opendata) SYS_RPT_MST, active rows only.
+        const string originalSql = "SELECT RPT_MST_KEY FROM SYS_RPT_MST WHERE ACTIVE = 'Y' AND YEAR = @Year AND SEMESTER = @Semester";
         Assert.Equal(originalSql, System.Text.RegularExpressions.Regex.Replace(command.Sql, @"\s+", " ").Trim());
     }
 

@@ -222,7 +222,7 @@ public static class StatDropOutStudentStatisticsCommand
             new DapperUniversityQueryService(new SqlConnectionFactory(referenceConfiguration.OpendataConnectionString)),
             string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
         periodResolver = new DapperStatDropOutStudentStatisticsPeriodKeyResolver(
-            new DapperStatDropOutStudentStatisticsPeriodQueryService(new SqlConnectionFactory(referenceConfiguration.UlistConnectionString)));
+            new DapperStatDropOutStudentStatisticsPeriodQueryService(new SqlConnectionFactory(referenceConfiguration.OpendataConnectionString)));
         educationSystemResolver = new DapperStatStudentEducationSystemResolver(new SqlConnectionFactory(referenceConfiguration.OpendataConnectionString));
         issue = default!;
         return true;

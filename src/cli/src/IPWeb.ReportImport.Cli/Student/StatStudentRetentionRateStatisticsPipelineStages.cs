@@ -125,6 +125,17 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
                 {
                     if (!HasMetric(rawRetentionRate))
                     {
+                        // Legacy parity (FrmStatStudentRetentionRateStatistics): every school always gets all five systems;
+                        // a blank rate/count means 0. Only a blank rate with retained sophomores (B > 0) contradicts C = B/A.
+                        var blankRateFreshman = ParseCountOrZero(rawExFreshman, raw.SourceRowNumber, exFreshmanField);
+                        var blankRateSophomore = ParseCountOrZero(rawCurrentSophomore, raw.SourceRowNumber, currentSophomoreField);
+                        if (blankRateSophomore > 0)
+                        {
+                            diagnostics.Add(new("RetentionRateBlankWithSophomores", raw.SourceRowNumber, retentionField.ToString(),
+                                $"學校代碼 {universityId} 穩定率空白（存 0），但當學年2年級人數為 {blankRateSophomore}（前一學年1年級 {blankRateFreshman}），與 C=B/A 不符；請確認來源。"));
+                        }
+
+                        systems.Add(new StatStudentRetentionSystemMetrics(kind, blankRateFreshman, blankRateSophomore, 0m));
                         return;
                     }
 
@@ -212,6 +223,14 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
 
     private static bool HasMetric(string? rawValue)
         => !string.IsNullOrWhiteSpace(NormalizeNumericText(rawValue));
+
+    /// <summary>Blank-rate systems only: legacy TryParse semantics, so blank or non-numeric counts become 0.</summary>
+    private static int ParseCountOrZero(string? rawValue, int rowNumber, StatStudentRetentionRateStatisticsField field)
+    {
+        if (string.IsNullOrWhiteSpace(NormalizeNumericText(rawValue))) return 0;
+        try { return ParseRequiredCount(rawValue, rowNumber, field); }
+        catch (StatStudentRetentionRateStatisticsImportException) { return 0; }
+    }
 
     private static int ParseRequiredCount(string? rawValue, int rowNumber, StatStudentRetentionRateStatisticsField field)
     {

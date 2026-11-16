@@ -17,9 +17,9 @@ public sealed class DapperStatDropOutStudentStatisticsPeriodQueryService(IDbConn
         using var connection = connectionFactory.CreateConnection();
         var key = connection.QuerySingleOrDefault<string>(
             """
-            SELECT PERIOD_KEY
-            FROM SYS_B_PERIOD
-            WHERE YEAR = @Year AND SEMESTER = @Semester
+            SELECT RPT_MST_KEY
+            FROM SYS_RPT_MST
+            WHERE ACTIVE = 'Y' AND YEAR = @Year AND SEMESTER = @Semester
             """,
             new { Year = year, Semester = semester });
         return key is null ? null : new(key);

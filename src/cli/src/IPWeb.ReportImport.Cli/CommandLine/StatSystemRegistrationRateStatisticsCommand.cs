@@ -203,11 +203,8 @@ public static class StatSystemRegistrationRateStatisticsCommand
             return false;
         }
 
-        var periodConnectionString = settings.GetConnectionString("Ulist");
-        if (string.IsNullOrWhiteSpace(periodConnectionString))
-        {
-            periodConnectionString = opendataConnectionString;
-        }
+        // Legacy parity (ImportExcel Public.GetRptMstKey on HEIP_Conn): report periods come from the target (Opendata/HEIP) SYS_RPT_MST.
+        var periodConnectionString = opendataConnectionString;
 
         universityResolver = new LegacyUniversityKeyResolver(
             new DapperUniversityQueryService(new SqlConnectionFactory(opendataConnectionString)),

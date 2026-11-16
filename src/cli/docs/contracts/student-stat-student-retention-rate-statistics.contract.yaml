@@ -209,7 +209,7 @@ pipeline:
     - ProjectResult
   rules:
     period_key:
-      source: SYS_B_PERIOD lookup by year and semester
+      source: HEIP (Opendata) SYS_RPT_MST ACTIVE=Y lookup by year and semester (superseded SYS_B_PERIOD 2026-11-16; see report_period_source_2026_11_16)
       default_semester: "1"
       connection_role: ulist
       production_database: IP_114_PRODUCTION
@@ -359,3 +359,13 @@ legacy_parity_amendment_2026_11_09:
     behavior_unchanged: row_still_skipped_when_university_key_unresolved_ACTIVE_Y_not_IS_OLD
     added: nonblocking_diagnostic_UniversityNotFoundSkipped_per_skipped_row_with_school_code
     flow: BusinessRulesResult_Batch_WritePlan_ImportOutcome_Diagnostics
+  report_period_source_2026_11_16:
+    legacy_ref: ImportExcel_Public_GetRptMstKey_on_HEIP_Conn
+    rule: report_period_key_from_Opendata_HEIP_SYS_RPT_MST_ACTIVE_Y_exact_YEAR_SEMESTER_ambiguous_rejected
+    replaces: IP_Ulist_SYS_B_PERIOD_lookup_and_Ulist_SYS_RPT_MST_lookup
+    evidence: production_readonly_115_semester1_HEIP_000013365FA4_vs_IP_0000221BCEF0_existing_115_1_data_uses_HEIP_key_IP_SYS_RPT_MST_has_no_115_rows
+  all_five_systems_2026_11_16:
+    legacy_ref: FrmStatStudentRetentionRateStatistics_TryParse_zero_every_system
+    rule: every_school_projects_4R_4T_2R_2T_5_blank_rate_or_count_stored_0_non_numeric_count_in_blank_rate_system_0
+    blank_means_zero: user_confirmed_2026_11_16
+    diagnostic: RetentionRateBlankWithSophomores_only_when_rate_blank_and_current_sophomore_gt_0_values_still_stored

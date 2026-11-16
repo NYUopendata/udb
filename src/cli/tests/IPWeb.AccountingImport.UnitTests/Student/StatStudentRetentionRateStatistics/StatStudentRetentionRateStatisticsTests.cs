@@ -58,7 +58,7 @@ public sealed class StatStudentRetentionRateStatisticsTests
             "importexcel_flat_headers");
         var rules = new StatStudentRetentionRateStatisticsApplyBusinessRulesStage(new StubUniversityResolver(), new StubPeriodResolver())
             .Execute(new StatStudentRetentionRateStatisticsValidateStage().Execute(source));
-        var value = Assert.Single(rules.Rows).Systems.Single().RetentionPercent;
+        var value = Assert.Single(rules.Rows).Systems.Single(s => s.Kind == StatStudentRetentionSystemKind.BachelorDay).RetentionPercent;
 
         Assert.Equal(87.56m, value);
     }
@@ -67,7 +67,7 @@ public sealed class StatStudentRetentionRateStatisticsTests
     /// 測試目標：ShapeTarget 僅展開有 retention rate 的系統列，並保留英數學校代碼。
     /// </summary>
     [Fact]
-    public void Shape_expands_only_non_blank_retention_systems_and_preserves_alphanumeric_university_id()
+    public void Shape_expands_all_five_systems_with_blank_as_zero_and_preserves_alphanumeric_university_id()
     {
         var source = new StatStudentRetentionRateStatisticsSourceWorkbook(
             "統計處學生類學16.normalized.xlsx",
@@ -105,7 +105,9 @@ public sealed class StatStudentRetentionRateStatisticsTests
 
         Assert.Single(business.Rows);
         var target = new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(business);
-        Assert.Equal(2, target.Rows.Count);
+        // Legacy parity: all five systems per school; blank systems are stored as zero rows.
+        Assert.Equal(new[] { "4R", "4T", "2R", "2T", "5" }, target.Rows.Select(r => r.SystemId));
+        Assert.All(new[] { target.Rows[1], target.Rows[3], target.Rows[4] }, r => Assert.Equal((0, 0, 0m), (r.ExFreshman, r.CurrentSophomore, r.ExRetentionRate)));
 
         var first = target.Rows[0];
         Assert.Equal("STUDB", first.DataSource);
@@ -119,7 +121,7 @@ public sealed class StatStudentRetentionRateStatisticsTests
         Assert.Equal(14, first.CurrentSophomore);
         Assert.Equal(87.56m, first.ExRetentionRate);
 
-        var second = target.Rows[1];
+        var second = target.Rows[2];
         Assert.Equal("D", second.Dns);
         Assert.Equal("2", second.Level);
         Assert.Equal("2R", second.SystemId);

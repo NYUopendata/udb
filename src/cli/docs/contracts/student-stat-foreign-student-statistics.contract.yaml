@@ -296,3 +296,8 @@ legacy_parity_amendment_2026_11_09:
     legacy_ref: FrmStatForeignStudentStatistics_StatImportFormatby107_reads_學期_column
     rule: optional_source_學期_header_wins_accepts_1_2_上_下_other_values_InvalidSemester
     absent_column: default_semester_1_kept_current_STAT_sources_have_no_學期_column
+  report_period_source_2026_11_16:
+    legacy_ref: ImportExcel_Public_GetRptMstKey_on_HEIP_Conn
+    rule: report_period_key_from_Opendata_HEIP_SYS_RPT_MST_ACTIVE_Y_exact_YEAR_SEMESTER_ambiguous_rejected
+    replaces: IP_Ulist_SYS_B_PERIOD_lookup_and_Ulist_SYS_RPT_MST_lookup
+    evidence: production_readonly_115_semester1_HEIP_000013365FA4_vs_IP_0000221BCEF0_existing_115_1_data_uses_HEIP_key_IP_SYS_RPT_MST_has_no_115_rows
