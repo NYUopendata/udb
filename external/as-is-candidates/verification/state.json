@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 30,
+  "state_revision": 31,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:56:07.369184+00:00",
+  "updated_at": "2026-11-17T23:01:45.826421+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -279,14 +279,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-03-0001",
-    "active_work_item_id": "WI-03",
+    "active_round_id": "WI-04-0001",
+    "active_work_item_id": "WI-04",
     "next_work_item_id": "WI-04",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "BUILD_EXECUTABLE_API_BASELINE",
+      "kind": "DEFINE_FIRST_API_OPERATION_CONTRACTS",
       "target": "WI-04",
-      "description": "WI-04建立獨立可建置的Verification API與測試環境，先核對repo慣例及Google API契約；保留未核定操作政策，不把空殼或合成測試當驗收。"
+      "description": "接續WI-04首批資源操作L4/L5與OpenAPI、獨立測試案例及設定契約；再由WI-05完成IdentityServer與資源授權，不能以目前liveness代替功能。"
     }
   },
   "authorization": {
@@ -740,7 +740,7 @@
     },
     {
       "id": "WI-03",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "BLOCKED",
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
@@ -777,24 +777,38 @@
         "WI-03-0001"
       ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "REVIEW_AND_CUTOVER_INPUT_PENDING",
+        "message": "切片及隔離模型可用；正式切換決策及獨立複核尚缺，不阻擋WI-04主機準備。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-04",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-04-0001.json",
+          "src/verification/README.md"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
+          "WI-03",
           "X07"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/migration/slices.md",
+          "external/as-is-candidates/verification/review/03-api-contract.md"
+        ],
+        "scope": "建立已授權隔離主機及錯誤子契約；業務操作升格與驗收尚未完成。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-04-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -3898,7 +3912,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-03",
       "started_at": "2026-11-17T22:56:07.369184+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T23:01:45.826421+00:00",
       "start_head": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
       "work_outcome": "COMPLETED",
       "summary": "交付O/D等價與已確認變更對照、十項切換／回退模型、依賴切片及ADR；保留未知業務及正式環境門檻，接續可執行API環境。",
@@ -3990,8 +4004,8 @@
           "external/as-is-candidates/verification/migration/slices.md",
           "external/as-is-candidates/verification/migration/checks.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "b8cb0f421205ecf35d36ea67a0794922a0b2384f",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -4023,12 +4037,207 @@
           "sha256": "d2ee0d4a84f8481cf8df143a672c022145f1a655ef0331261ef13340a06e7765"
         }
       ]
+    },
+    {
+      "round_id": "WI-04-0001",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-04",
+      "started_at": "2026-11-17T23:01:45.826421+00:00",
+      "finished_at": null,
+      "start_head": "b8cb0f421205ecf35d36ea67a0794922a0b2384f",
+      "work_outcome": "COMPLETED",
+      "summary": "建立獨立.NET10 Verification API與xUnit整合測試；先RED後GREEN驗證主機、404／400／500錯誤封裝及敏感內容不回傳，補loopback Kestrel實測。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-04-0001.json",
+        "src/verification/README.md",
+        "src/verification/Verification.slnx",
+        "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+        "src/verification/src/IP.Verification.Api/Program.cs",
+        "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+        "src/verification/src/IP.Verification.Api/Transport/ApiExceptionMiddleware.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-03"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/migration/slices.md",
+          "external/as-is-candidates/verification/migration/adr-001-slices-and-coexistence.md",
+          "external/as-is-candidates/verification/review/03-api-contract.md"
+        ],
+        "allowed_actions": [
+          "建立本地API主機及既有錯誤契約子集",
+          "隔離HTTP測試與不含真實依賴的本地Kestrel探測"
+        ],
+        "blocked_actions": [
+          "正式DB或身份接合假驗收",
+          "以匿名業務入口或空清單假裝完成表冊功能",
+          "正式部署或push"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "b8cb0f421205ecf35d36ea67a0794922a0b2384f"
+        },
+        {
+          "id": "initial-analyzer-failure",
+          "status": "FAILED_THEN_FIXED",
+          "scope": "非有效RED；不關閉analyzer，修正Assert.Single用法。"
+        },
+        {
+          "id": "valid-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 6,
+            "executed": 6,
+            "passed": 1,
+            "failed": 5,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          },
+          "scope": "功能缺少錯誤封裝；可編譯可執行。"
+        },
+        {
+          "id": "api-host-build",
+          "status": "PASS",
+          "exit_code": 0,
+          "command": "dotnet build src/verification/Verification.slnx --no-restore --nologo"
+        },
+        {
+          "id": "api-host-tests",
+          "status": "PASS",
+          "exit_code": 0,
+          "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+          "details": {
+            "total": 6,
+            "executed": 6,
+            "passed": 6,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "kestrel-loopback-smoke",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "status": "PASS",
+            "transport": "loopback Kestrel HTTP",
+            "cases": 2,
+            "liveness": {
+              "status": "alive"
+            },
+            "unimplemented_route_http": 404,
+            "business_acceptance": "NOT_RUN",
+            "database_connections": 0
+          }
+        },
+        {
+          "id": "business-acceptance",
+          "status": "NOT_RUN",
+          "scope": "沒有表冊業務、真實IdentityServer、SQL或外部供應者驗收。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "No report business endpoint, database, IdentityServer integration, SMTP or file storage implemented.",
+        "HTTP pipeline tests and loopback smoke are not business acceptance.",
+        "Field-level business validation, full HTTP error mappings and final ErrorInfo domain review remain in later slices.",
+        "OpenAPI business operations, L4/L5 promotion and independent review not completed."
+      ],
+      "next_action": "接續WI-04首批資源操作L4/L5與OpenAPI、獨立測試案例及設定契約；再由WI-05完成IdentityServer與資源授權，不能以目前liveness代替功能。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-04-0001",
+        "expected_parent": "b8cb0f421205ecf35d36ea67a0794922a0b2384f",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-04-0001.json",
+          "src/verification/README.md",
+          "src/verification/Verification.slnx",
+          "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+          "src/verification/src/IP.Verification.Api/Program.cs",
+          "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "src/verification/src/IP.Verification.Api/Transport/ApiExceptionMiddleware.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "work_finished_at": "2026-11-17T23:01:45.826421+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-04-0001.json",
+          "sha256": "f874a82adc43a3da601c97c9e0adccdf332e37e85077f819002551596f60d2ee"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "be62733fb07eef2eab4cddccd3eab2352d0b28265a1e71ab1c12478d549965c9"
+        },
+        {
+          "path": "src/verification/Verification.slnx",
+          "sha256": "4b2792ba38cf13cc1f2a17b62c399c540581e43827f049473f0aaf9c352ebca4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+          "sha256": "94dcde676387f2fceb3e467ea3c2c380211b3ee95cacb6b768fd52a774901548"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Program.cs",
+          "sha256": "9a814ebea48588d63f2e42a3ca529b6bc6c2c7187ee175cbdaba225f260afdd3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "sha256": "2c199157bf40bb049a9284cb8c5bfa2da06c4664ddfc9e659d23fe063aefa79d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Transport/ApiExceptionMiddleware.cs",
+          "sha256": "005b82a18f4ede2b2f4706e6d37792e67f63737d2516fcfd83b6e6ce4e8d1f2b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+          "sha256": "9e34f32e712de0e1b4a49906412f909d92632dcf0a41297c12290941aeb4becc"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj",
+          "sha256": "c3f79f391082c8236353cb4ab7a5a4f5974e4a885f9dcd732c27a351f97b0f6e"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
+    "sha": "b8cb0f421205ecf35d36ea67a0794922a0b2384f",
     "kind": "round",
-    "round_id": "WI-02-0005"
+    "round_id": "WI-03-0001"
   },
   "completion": {
     "goal_complete": false,
