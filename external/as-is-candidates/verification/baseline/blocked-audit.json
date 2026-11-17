@@ -1,0 +1,72 @@
+{
+  "schema_version": "verification.blocked-audit.v1",
+  "round_id": "WI-01-0004",
+  "audited_at": "2026-11-17T14:57:03.805757+00:00",
+  "source_head": "725c252171e7e0d9957e414ab93abc69921a020a",
+  "previous_goal_turn_classification": "PROGRESS",
+  "previous_turn_evidence": [
+    "bdd65a2665ef4dfb557c35f8ec93c3aafee0cd35",
+    "c67a368b2514fba09aff4f1c966fc01903220345",
+    "725c252171e7e0d9957e414ab93abc69921a020a"
+  ],
+  "condition_id": "BASELINE-01",
+  "consecutive_goal_turns": 3,
+  "turn_observations": [
+    {
+      "turn": "original goal request",
+      "observation": "X01/X06現行資料與外部寫入者證據未指定；完成SETUP與靜態來源子成果。"
+    },
+    {
+      "turn": "user Legacy no-build steering",
+      "observation": "解除建置提交門檻；完成三輪基線提交，但現行DB／當期表冊／部署與審查窗口仍未指定。"
+    },
+    {
+      "turn": "automatic continuation",
+      "observation": "重新核對最新提交、state、既有模擬README與本機掃描設定；無新增授權來源或外部回覆。"
+    }
+  ],
+  "verified_facts": {
+    "latest_round_commit_reconciled": true,
+    "specification_hashes_verified": 8,
+    "simulation_source": "全合成；正式等價驗收NOT_RUN",
+    "simulation_evidence": "external/as-is-candidates/verification/simulation/README.md",
+    "erd_config_path": ".agents/skills/erd-maintain/scripts/config.json",
+    "erd_config_exists": false,
+    "unrelated_untracked_work_not_used": true
+  },
+  "required_external_inputs": [
+    {
+      "id": "INPUT-DB",
+      "needed": "指定可讀取的現行資料庫與授權範圍，或已核准且可定位來源版本的schema及去識別化資料快照。",
+      "owner_role": "DBA／資料提供者",
+      "unblocks": "31個已知物件的現行DDL／索引／約束與資料剖析。"
+    },
+    {
+      "id": "INPUT-DEPLOYMENT",
+      "needed": "當期FORM／DISPLAY／GROUP表冊清冊、部署assembly與設定版本、外部job／工具／直接SQL寫入者清冊；確認CreateAuditResult與代理View實際使用情況。",
+      "owner_role": "舊站維護者／維運",
+      "unblocks": "動態表冊母體、全部寫入者與舊站可重現輸出。"
+    },
+    {
+      "id": "INPUT-REVIEW",
+      "needed": "維護方及未參與產出的獨立審查窗口與回覆期限。",
+      "owner_role": "專案負責人",
+      "unblocks": "WI-01 Phase 0成功條件的維護方及獨立複核。"
+    }
+  ],
+  "decision": "BLOCK_GOAL_AFTER_COMMIT_RECONCILIATION",
+  "rationale": "本輪可核對的repo證據沒有補齊現行來源與部署母體。未指定正式母體時不能藉增加候選文件、容器模擬或假定全部引用皆現行來通過Phase 0；依使用者要求，WI-01結案前不得進下一WI。",
+  "resume_procedure": [
+    "取得任一具體來源後先驗證授權、來源版本與雜湊，不重建goal或重做已提交輪次。",
+    "依state對帳本輪trailer與提交，再從WI-01對照現行物件、動態母體、寫入者與資料剖析。",
+    "補齊維護方／獨立複核與提交核對後才結案WI-01；WI-02～WI-21仍保留原目標。"
+  ],
+  "not_waived": [
+    "M01–M20／BR／AC",
+    "四個Qc Controller排除範圍",
+    "現行資料及正式入口驗收",
+    "獨立複核",
+    "禁止自動push與正式切換／退役操作"
+  ],
+  "goal_completion_proven": false
+}
