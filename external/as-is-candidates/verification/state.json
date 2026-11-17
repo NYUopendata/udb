@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 29,
+  "state_revision": 30,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:49:41.506352+00:00",
+  "updated_at": "2026-11-17T22:56:07.369184+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -279,14 +279,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-02-0005",
-    "active_work_item_id": "WI-02",
-    "next_work_item_id": "WI-03",
+    "active_round_id": "WI-03-0001",
+    "active_work_item_id": "WI-03",
+    "next_work_item_id": "WI-04",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PREPARE_DEPENDENCY_SCOPED_SLICES",
-      "target": "WI-03",
-      "description": "WI-03依已確認M01～M20與WI-02介接邊界建立可先實作的切片／等價判準，將未知切換、供數、檔案及Second任務政策限縮在各自依賴動作；接續WI-04可執行API環境。"
+      "kind": "BUILD_EXECUTABLE_API_BASELINE",
+      "target": "WI-04",
+      "description": "WI-04建立獨立可建置的Verification API與測試環境，先核對repo慣例及Google API契約；保留未核定操作政策，不把空殼或合成測試當驗收。"
     }
   },
   "authorization": {
@@ -696,7 +696,7 @@
     },
     {
       "id": "WI-02",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "BLOCKED",
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
@@ -732,25 +732,50 @@
         "WI-02-0005"
       ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "ACCEPTANCE_INPUT_PENDING",
+        "message": "介接事實可供下游準備使用；正式證據、具名維護者／期限與未決業務待補，不阻擋不受影響子成果。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-03",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/migration/equivalence.md",
+          "external/as-is-candidates/verification/migration/cutover-plan.md",
+          "external/as-is-candidates/verification/migration/adr-001-slices-and-coexistence.md",
+          "external/as-is-candidates/verification/migration/slices.md",
+          "external/as-is-candidates/verification/migration/checks.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
+          "WI-01",
+          "WI-02",
           "Q08",
           "Q09"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/analysis.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/goal-runbook.md",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification.md"
+        ],
+        "scope": "按實際依賴政策準備隔離切片；未取得歷史保留、正式切換限制及獨立複核，不作結案或正式放行。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-03-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -3727,7 +3752,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-02",
       "started_at": "2026-11-17T22:49:41.506352+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:56:07.369184+00:00",
       "start_head": "0b593992c222fdc19e75eacf369c0b6b431c279e",
       "work_outcome": "COMPLETED",
       "summary": "完成供數、表冊內容／說明、資料包、核章檔、通知及發布的介接邊界；以原始樣板隔離探針確認DownloadFile getter／setter例外，分開來源事實、消費契約與受影響驗收。",
@@ -3830,8 +3855,8 @@
           "external/as-is-candidates/verification/interfaces/probes/mail-template/README.md",
           "external/as-is-candidates/verification/interfaces/content-storage-notification-evidence.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -3867,12 +3892,143 @@
           "sha256": "7a58eaf76d48c6c32abbd291d5508edc0a4eced7f9b9b46a26fd7956a20a7939"
         }
       ]
+    },
+    {
+      "round_id": "WI-03-0001",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-03",
+      "started_at": "2026-11-17T22:56:07.369184+00:00",
+      "finished_at": null,
+      "start_head": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
+      "work_outcome": "COMPLETED",
+      "summary": "交付O/D等價與已確認變更對照、十項切換／回退模型、依賴切片及ADR；保留未知業務及正式環境門檻，接續可執行API環境。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/migration/equivalence.md",
+        "external/as-is-candidates/verification/migration/cutover-plan.md",
+        "external/as-is-candidates/verification/migration/adr-001-slices-and-coexistence.md",
+        "external/as-is-candidates/verification/migration/slices.md",
+        "external/as-is-candidates/verification/migration/checks.json"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-02"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/analysis.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/goal-runbook.md",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification.md"
+        ],
+        "allowed_actions": [
+          "以已確認M／BR與來源證據整理隔離切片、對照判準及受控unknown",
+          "準備WI-04可執行環境"
+        ],
+        "blocked_actions": [
+          "宣稱Phase0、等價或切換方案已獨立核定",
+          "正式搬移、分流、同步、回灌、發布、退役",
+          "以候選數值或未知歷史映射實作依賴行為"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e"
+        },
+        {
+          "id": "migration-plan-traceability",
+          "command": "python3 /tmp/verification-wi03-state.py; git diff --check",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "original_observations_mapped": 19,
+            "delta_rows": 21,
+            "cutover_dimensions": 10,
+            "slice_rows_with_exact_original_dependencies": 20,
+            "total_original_work_items": 23,
+            "unchanged_bound_specifications": 8,
+            "local_links": 16,
+            "WI22_WI23_preparation_only": true,
+            "business_rules_unchanged": 18
+          },
+          "scope": "文件結構與來源追溯，不是架構／業務審查或切換驗收。"
+        },
+        {
+          "id": "api-and-migration-acceptance",
+          "status": "NOT_RUN",
+          "scope": "無新API功能或資料搬移，亦未執行正式入口、切換與回退。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "Q08／Q09及十項模型的具名決定者、日曆期限與正式放行仍待補。",
+        "WI-03完整等價清單審查、五項進入條件及獨立複核尚未通過。"
+      ],
+      "next_action": "WI-04建立獨立可建置的Verification API與測試環境，先核對repo慣例及Google API契約；保留未核定操作政策，不把空殼或合成測試當驗收。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-03-0001",
+        "expected_parent": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/migration/equivalence.md",
+          "external/as-is-candidates/verification/migration/cutover-plan.md",
+          "external/as-is-candidates/verification/migration/adr-001-slices-and-coexistence.md",
+          "external/as-is-candidates/verification/migration/slices.md",
+          "external/as-is-candidates/verification/migration/checks.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:56:07.369184+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/migration/equivalence.md",
+          "sha256": "802030d44f13d4ae3ea707e225ebe85b3d5611d554b1d14e0a5d39d485c6e9b4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/migration/cutover-plan.md",
+          "sha256": "c5bc6f5c6a071e8a3b93add012b118965010f284e0fb1e441eab586431fb4a45"
+        },
+        {
+          "path": "external/as-is-candidates/verification/migration/adr-001-slices-and-coexistence.md",
+          "sha256": "c2d7a0c17047a6c7243317f3cd8fbb7ae32944579a1c793971068ba3671a8009"
+        },
+        {
+          "path": "external/as-is-candidates/verification/migration/slices.md",
+          "sha256": "8a621fc20db6d4993e8e74e06e1398de046e6a722d04ac6386e7db162e19be1b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/migration/checks.json",
+          "sha256": "d2ee0d4a84f8481cf8df143a672c022145f1a655ef0331261ef13340a06e7765"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+    "sha": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
     "kind": "round",
-    "round_id": "WI-02-0004"
+    "round_id": "WI-02-0005"
   },
   "completion": {
     "goal_complete": false,

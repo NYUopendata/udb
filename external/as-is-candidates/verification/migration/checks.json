@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-03-0001",
+  "recorded_at": "2026-11-17T22:56:07.369184+00:00",
+  "evidence_level": "DOCUMENT_STRUCTURE_AND_TRACEABILITY",
+  "status": "PASS",
+  "source_revision": "c3973b1838d45a6920fc7691b7ace0de2dc29a4e",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/analysis.md",
+      "sha256": "300e3ffc9912a5d59760cc38ce57d9a45c058812c254e9f93531056f2679d2d1"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+      "sha256": "98b419ab191be78dc904760edf6ef01f097d931f46783462ef04f84ad257eb91"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+      "sha256": "a9ee77e9c842799ac6c0ad28c05f61c74740a35cb7c4f10c555ae2bf6b200c45"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+      "sha256": "93b63d88d39a4a8667e3f3f9ad8727ecb65e9a08527db928679a58fdad03bbb6"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "a16f2cd98894ccb83d904629dfe6a63d87d1cc3323e9d3090e97ce567e6bbdb8"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
+      "sha256": "93456fa60103107c3f26210392db451534380b9cb360ee02698b9d876790d8db"
+    },
+    {
+      "path": "external/as-is-candidates/verification/interfaces/identity-integration.md",
+      "sha256": "c4422ccb4baa2baff1c534360fee4c97fa22002ce3c9257dfa972e0d5b2b4eba"
+    },
+    {
+      "path": "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+      "sha256": "eeeee50fc461489f2f8406b97e213fbac3b0d35ba6700f08b54b504160394ee0"
+    },
+    {
+      "path": "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+      "sha256": "268a155bc7e48006bfe988ec544e26d97d9cf9f117220a4ff79e3567af0539b0"
+    }
+  ],
+  "checks": {
+    "original_observations_mapped": 19,
+    "delta_rows": 21,
+    "cutover_dimensions": 10,
+    "slice_rows_with_exact_original_dependencies": 20,
+    "total_original_work_items": 23,
+    "unchanged_bound_specifications": 8,
+    "local_links": 16,
+    "WI22_WI23_preparation_only": true,
+    "business_rules_unchanged": 18
+  },
+  "not_proven": [
+    "Independent review or approval of the candidate plan",
+    "Actual API, data migration, cutover or recovery behavior",
+    "Formal dependency integration or final acceptance"
+  ],
+  "runtime_tests": "NOT_RUN",
+  "production_actions": 0
+}
