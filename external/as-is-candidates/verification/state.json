@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 24,
+  "state_revision": 25,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:24:47.143339+00:00",
+  "updated_at": "2026-11-17T22:30:00.898488+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -220,15 +220,15 @@
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "READY_FOR_NEXT_AVAILABLE_DELIVERABLE",
-    "active_round_id": "WI-01-0015",
-    "active_work_item_id": "WI-01",
+    "status": "IN_PROGRESS",
+    "active_round_id": "WI-02-0001",
+    "active_work_item_id": "WI-02",
     "next_work_item_id": "WI-02",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "START_DEPENDENCY_READY_SUBDELIVERABLE",
+      "kind": "CONTINUE_SCOPED_INTERFACE_PREPARATION",
       "target": "WI-02",
-      "description": "開始WI-02第一輪：查找現有IdentityServer接合設定及授權映射來源，列出可驗證邊界；不讀取或輸出secret，不新增登入系統。"
+      "description": "接續WI-02指定來源的表冊／學校授權映射與介接責任；以已確認身分契約交給WI-04隔離環境及WI-05消費端設計，缺部署實證僅保留為接合驗收門檻。"
     }
   },
   "authorization": {
@@ -619,14 +619,16 @@
     },
     {
       "id": "WI-02",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
           "X02",
           "X03",
@@ -634,9 +636,14 @@
           "X05",
           "X08"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+        ],
+        "scope": "本輪X02來源查證可進行；其餘介接及正式接合尚未驗收。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-02-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -2797,7 +2804,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T22:22:33.371660+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:26:28.932396+00:00",
       "start_head": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34",
       "work_outcome": "COMPLETED",
       "summary": "依使用者同意改為按實際依賴開始子成果；三項證據留到相應驗收，所有WI成功條件與審查要求不變。WI-01仍PARTIAL，下一輪可接續WI-02身分介接查證。",
@@ -2852,8 +2859,8 @@
           "external/as-is-candidates/verification/work-items/README.md",
           "external/as-is-candidates/verification/baseline/review-readiness.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -2905,12 +2912,417 @@
           "sha256": "2f03bda38d977017b25bd96c9e552647bdf7c19f70fd6a2e183a8e1b21ceceb6"
         }
       ]
+    },
+    {
+      "round_id": "WI-02-0001",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-02",
+      "started_at": "2026-11-17T22:26:28.932396+00:00",
+      "finished_at": null,
+      "start_head": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
+      "work_outcome": "PARTIAL",
+      "summary": "查得同工作區IdentityServer的Udb／InMemory分流、Udb user_key及sub安全對應、account.*權限界線與現有session有效性入口；交付消費端接合責任與WI-05驗收缺口，未執行登入或資料庫操作。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/interfaces/identity-integration.md"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/01-legacy-contracts.md",
+          "external/as-is-candidates/verification/review/sources.json",
+          "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "使用既有來源與已確認需求查證身分介接、規劃API契約及隔離測試"
+        ],
+        "blocked_actions": [
+          "未確認issuer/audience/claims時宣稱IdentityServer接合驗收",
+          "未複核就將WI-01結案",
+          "未取得樣本就宣稱核章／下載等價"
+        ]
+      },
+      "verification": [
+        {
+          "id": "identity-source-integrity",
+          "command": "Compare 14 source files against exact Git revisions; assert claim/route/provider anchors; verify external tree clean, links and eight specification hashes",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "source_files": 14,
+            "line_anchors": 48,
+            "identity_server_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+            "current_database_connections": 0,
+            "identity_server_mutations": 0,
+            "specification_hashes_unchanged": 8
+          },
+          "scope": "來源與文件，非IdentityServer接合、部署模式確認或API驗收。"
+        },
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "736b4ed9807106bbcd96021903941a2dd3b1f1d4"
+        },
+        {
+          "id": "identity-integration-runtime",
+          "status": "NOT_RUN",
+          "scope": "未啟動IdentityServer、未登入、未呼叫session；未讀私鑰、帳密、真實token。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "WI-05正式接合前仍需部署provider、issuer/audience、公鑰與session URL及隔離實證。",
+        "Verification能力與學校／表冊／內部任務指派映射須明確；不得套用account.*或角色猜測。",
+        "WI-02其餘供數、輸出、儲存／通知及Second介接按原範圍續查；獨立複核未執行。"
+      ],
+      "next_action": "接續WI-02指定來源的表冊／學校授權映射與介接責任；以已確認身分契約交給WI-04隔離環境及WI-05消費端設計，缺部署實證僅保留為接合驗收門檻。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-02-0001",
+        "expected_parent": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "source_evidence": [
+        {
+          "path": "../identity-server/src/IdentityServer/Configurations/IdentityProviderSettings.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "acad57edaa3cbbbd93fa823deda5d0db10840d05319718a1b0a47458a78139d8",
+          "anchors": [
+            {
+              "line": 13,
+              "sha256": "19c6375be103810bbd9cf52c29f838a7be5a318c5a6af620803eb9d0357f59aa"
+            },
+            {
+              "line": 15,
+              "sha256": "3311c9a4053ac411d84a18010f7663df372e4dd6feb64ee305aaaba1cbc12c4a"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Configurations/Registry/CustomServiceCollection.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "e526489ba02f6577021ebf3f4bdfa1379707ec02f36c472818fe88c8ec7c9077",
+          "anchors": [
+            {
+              "line": 21,
+              "sha256": "77a9583087becbf6a7a7d8b7a8e98c8c4c8e95d90b3bced1130b0cb159628e08"
+            },
+            {
+              "line": 34,
+              "sha256": "f33311fd971d01af3e9e369732602edbfe11d2f150b10401fd098d7894389e9c"
+            },
+            {
+              "line": 45,
+              "sha256": "0c9b47fdd684476e827bcfcf906d49f6eb9de57718c19d12b7db3f33a31e67b4"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Applications/Services/TokenService.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "97c0a3199c92ceb766ac745eedccf355eeac07178c3f88c2cba380732eb498aa",
+          "anchors": [
+            {
+              "line": 20,
+              "sha256": "97a1a0ef6974a4b4c838659286b9a1f59d622fe1c29db1f65cd1a9005bd3c36b"
+            },
+            {
+              "line": 38,
+              "sha256": "f862bad915de42023c874adc85fa30e614f4c89ad081fc80afba537693e13a14"
+            },
+            {
+              "line": 39,
+              "sha256": "2e2b93ce859e67cd013cc8e3c9658c73737528f7727512408c3fe08ec6b1d1c3"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Security/RsaSecurityKeyProvider.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "03b251010548bb1c6838bccc72d7bc8131f5a65e9aecfd3fdd3e8d7a8b86d7b0",
+          "anchors": [
+            {
+              "line": 65,
+              "sha256": "044d6f7141f3b3f2f7ee35bd04a000a272360854db92f8eabc6702490c6b3625"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Applications/Services/UdbAuthenticateService.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "b19e99672c199c0ce8c3f2bcf4ed79941c395c0833ce38c5b1db81d764774201",
+          "anchors": [
+            {
+              "line": 43,
+              "sha256": "330a6e78fa668d4fcef995a9d50f0e2f643f8af3bb262a4a50427a85409a6c44"
+            },
+            {
+              "line": 91,
+              "sha256": "d668c28748b3abe20a64e3eabbc500201c827d225833acd51f38394e8883cc7a"
+            },
+            {
+              "line": 93,
+              "sha256": "fb756391d2baeeb23a34632d7bd07a2ff4e7f9bc18a243eb19a5376efc09f436"
+            },
+            {
+              "line": 94,
+              "sha256": "465dbeb1b126c429c761f356fb5ba9b75cf50f995332f975f5630b044fccfbe9"
+            },
+            {
+              "line": 95,
+              "sha256": "4832e28150502415c4d9ece71a3582131f09a211a423c7842243ebf9899cfa38"
+            },
+            {
+              "line": 96,
+              "sha256": "280caaa9fc28e51e19a8efdfd1282abaef9b61e182369ce8d4923d9b10b6fa0c"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Infrastructure/Repositories/UdbIdentityRepository.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "9c5686284c28234fd5f1bb67fb089608276d611aa894dce4bcbf32ff33003860",
+          "anchors": [
+            {
+              "line": 140,
+              "sha256": "307464a01d0867496f2a423c67ba86c4b3c6003faa8526620fee2797d038ad03"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Applications/Services/AuthenticateService.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "352503b1c6d5ada4b0bb42ccbdee157b6866c97ea47fe794ebccba84ec14e28e",
+          "anchors": [
+            {
+              "line": 44,
+              "sha256": "e7b33b6aa95a53f0066626289dc0d1f1afef68fc576da61d101f7f79c719e44e"
+            },
+            {
+              "line": 45,
+              "sha256": "0cc6adb54c646c9b54f7fe9be6b0120a2be7bc6b0166301f4c9bab7f16d7d2a9"
+            },
+            {
+              "line": 100,
+              "sha256": "d4cf47cb2536adce58aed3fbae283ea20830392ca053116e0f9166a788a36b2c"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Applications/Services/UserClaims.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "7b24accadf344e32c925d2cd4dccf95b2ba87c6dd6d149acd8a019f54e0295fc",
+          "anchors": [
+            {
+              "line": 11,
+              "sha256": "fa05a53d57aae534f58d143d8256d5cb3a3962d4087bc9a59ae8b2b1383177ac"
+            },
+            {
+              "line": 12,
+              "sha256": "5ded261f00439cc267f94c378bfa7502529782a408082252d1ecb6f409f4ad64"
+            },
+            {
+              "line": 14,
+              "sha256": "b958fc0d203f7c369400db672df1f38a583f515cac75643e3dffc6ca7fbdcbba"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Infrastructure/Repositories/UdbAuthorizationReader.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "705a42a347b76786f3d4fda27f629371fc9d0176e0b6e0082300155a4ae7c802",
+          "anchors": [
+            {
+              "line": 70,
+              "sha256": "17c9bf73b3b54f61ad1983f46b2452aa0ae8b928abb3ed847a8f6ee73ae2b66c"
+            },
+            {
+              "line": 74,
+              "sha256": "4d663e54e4e426e47e5299d3676b4cad04b419cd8e1441654ec5d81ceac99bb5"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Domain/BusinessRules/AccountOperationCatalog.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "2cec292654eeafe4f63fba5e8ef6b02f49546955f44b699d3009b587a5cdbbb8",
+          "anchors": [
+            {
+              "line": 9,
+              "sha256": "195acfa5c0eddffd38638830bcfb7834eba15dd56155ae2c2ce6f61f221dce69"
+            },
+            {
+              "line": 18,
+              "sha256": "52c8b2bc47adbc26e1d502cfb4a760bfdfe2300a72a279ae9a66c5ef725edf01"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Configurations/Registry/SecurityServiceRegistry.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "8dc9cbb198d81ccfa02a81b431ab61a4b51af04d6deade73777bbb7900330b42",
+          "anchors": [
+            {
+              "line": 45,
+              "sha256": "662000514fe21b091036c4a53cb440e625e3ed803798c16e79cbcf62225763d0"
+            },
+            {
+              "line": 50,
+              "sha256": "391e7c763962fb2b74f1b09473e8439ad5bb56529f9c7e8c5748785498bdc4ed"
+            },
+            {
+              "line": 57,
+              "sha256": "2e3fc83f962a361c97b62331f76429b1856aaba0b5b9d5cd9abcb512e96eca19"
+            },
+            {
+              "line": 80,
+              "sha256": "1b24a137bb47dfeea389a41cae67c6ff3ab266faedbfb65692cfc2e8a578c61d"
+            },
+            {
+              "line": 89,
+              "sha256": "d70ac5a456f557da7cfd01ae4a4e204ec8f35188c56de0b60eba0afbaf9d4cc8"
+            },
+            {
+              "line": 95,
+              "sha256": "64c89fb56cc824516f2de492eecac9bde0fb70f63fea50da17f9462707ed96c8"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "../identity-server/src/IdentityServer/Controllers/AuthController.cs",
+          "source_revision": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+          "sha256": "4d7165f7bcf941fb1eef03f9485050d186c444520c35389045cde2e0e15ee717",
+          "anchors": [
+            {
+              "line": 12,
+              "sha256": "6984eee5c572df7e64938924292067b50f0c4e156f60a000ce83fbe7617de72b"
+            },
+            {
+              "line": 184,
+              "sha256": "3b688e1855bd7dc024008d78d7f7c20e5bda89cb6d3acfffedc71e753380f329"
+            },
+            {
+              "line": 39,
+              "sha256": "b7f4df712b4bf511aeab25d7307fea0c7db3296eb55f221c2592bbaf7fbda640"
+            },
+            {
+              "line": 60,
+              "sha256": "b7f4df712b4bf511aeab25d7307fea0c7db3296eb55f221c2592bbaf7fbda640"
+            },
+            {
+              "line": 116,
+              "sha256": "b7f4df712b4bf511aeab25d7307fea0c7db3296eb55f221c2592bbaf7fbda640"
+            },
+            {
+              "line": 189,
+              "sha256": "b7f4df712b4bf511aeab25d7307fea0c7db3296eb55f221c2592bbaf7fbda640"
+            },
+            {
+              "line": 190,
+              "sha256": "90038e7bc17808c00a61a86330c0d8fc74b795bed18ba44eb7578a4685c26bac"
+            },
+            {
+              "line": 216,
+              "sha256": "765482426c26d610d5e804bcd1fc81d904c2f76891d5e809bfdac1dab86c6563"
+            },
+            {
+              "line": 251,
+              "sha256": "90038e7bc17808c00a61a86330c0d8fc74b795bed18ba44eb7578a4685c26bac"
+            },
+            {
+              "line": 259,
+              "sha256": "90038e7bc17808c00a61a86330c0d8fc74b795bed18ba44eb7578a4685c26bac"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "slnOpenInfo/Models/UserExtended.cs",
+          "source_revision": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
+          "sha256": "1fe6cc70bd3aa468ee40589c0ff2448eb2102174d2514bb424058458f28d5ead",
+          "anchors": [
+            {
+              "line": 25,
+              "sha256": "a17b96c352c863fe1edbe6f9fbc686bf1ebb895bdd5daf806f327b1cdfb8ca3b"
+            },
+            {
+              "line": 32,
+              "sha256": "f416d604272edfdaad720723b685811469a9dc331ae1e8216f021af847286e28"
+            },
+            {
+              "line": 39,
+              "sha256": "f416d604272edfdaad720723b685811469a9dc331ae1e8216f021af847286e28"
+            },
+            {
+              "line": 34,
+              "sha256": "6dc101ca4bdfaa9fdd75af384398863a8d9150be87944ea70a9acf5eb2bdcd14"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "IP_Web.Service.System/SysUserService.cs",
+          "source_revision": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
+          "sha256": "ba113c498dc2bae2e359d5b8541ab315c399f39107a1b7623b18f4066df4ee81",
+          "anchors": [
+            {
+              "line": 98,
+              "sha256": "eb8e055ee2afb4bb234e443f85fa2006d84e618f26030385bf8a3cbd232846d7"
+            },
+            {
+              "line": 104,
+              "sha256": "5b122f1416caccf173f87f812f7b2dbaa7cfaa088181ddd587cd375b43715fba"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        }
+      ],
+      "work_finished_at": "2026-11-17T22:30:00.898488+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "sha256": "710a7a0ae012e947fad738f3bff90af9aa48b9df032069080628eee62eeb3574"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34",
+    "sha": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
     "kind": "round",
-    "round_id": "WI-01-0014"
+    "round_id": "WI-01-0015"
   },
   "completion": {
     "goal_complete": false,
