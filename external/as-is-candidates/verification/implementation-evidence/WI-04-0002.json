@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-04-0002",
+  "recorded_at": "2026-11-17T23:09:28.462106+00:00",
+  "evidence_level": "CANDIDATE_CONTRACT_AND_EXECUTABLE_PARSER",
+  "sdk": "10.0.402",
+  "target_framework": "net10.0",
+  "workdir": "repository root",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "6a14ef6de0e494693b0e45725a00bfb5ecf411d341872805b42df33e82f0f443"
+    },
+    {
+      "path": "src/verification/Verification.slnx",
+      "sha256": "582d310a2080eece6b3fca0a9b0c069e3b57f223648ce76239ed5d91171438db"
+    },
+    {
+      "path": "src/verification/contracts/README.md",
+      "sha256": "6e6ab5de97cf05bc05fbab0224f39d5fb47cde00cabd6f6035ce79c78f5c1933"
+    },
+    {
+      "path": "src/verification/contracts/first-read-test-plan.md",
+      "sha256": "07296840289f1f7b86a747171c8b087fe3885848a8e0fd3ae8a1f3e5b54fbd5e"
+    },
+    {
+      "path": "src/verification/contracts/first-stage-read.openapi.json",
+      "sha256": "173b861ffa9d9ced1150276890797b38ae8c2046e87a414b8834486fec5bbdbc"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+      "sha256": "e5f8c6c3a5fab8620203cbe065e417432ce782460634ddd49f085c66e10ce924"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Contracts/IP.Verification.Contracts.csproj",
+      "sha256": "e69683a96bea2f059e0846b14b349d1b7d064241dcdc6ba0b3f0330e2d9d14fa"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Contracts/VerificationResourceName.cs",
+      "sha256": "b5fa74c01ea876aedb8be04af695ee1de746bb202577736fbc9a5ce2a9e9198a"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ResourceNameTests.cs",
+      "sha256": "28dd6cba3d4425063f6bd32a4e0bc65abea793fd989e4aea2101bd03c1f24a93"
+    },
+    {
+      "path": "src/verification/tools/requirements-contract.txt",
+      "sha256": "8a298867a52656bb77f6d5c971e0707dbd3896d53b8e75eea8f5dbe892d4e874"
+    },
+    {
+      "path": "src/verification/tools/validate_contract.py",
+      "sha256": "a13448ba4066d6a79412a2dedb931665a45a73ab71bbc170081544e8f019754b"
+    }
+  ],
+  "red": {
+    "status": "EXPECTED_ASSERTION_FAILURE",
+    "exit_code": 1,
+    "test_results": {
+      "counters": {
+        "total": 27,
+        "executed": 27,
+        "passed": 22,
+        "failed": 5,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/115-1/schoolVerifications/s-01\"···, period: \"115-1\", school: \"s-01\", check: \"a-b\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unimplemented_routes_return_structured_not_found(route: \"/v1/verificationPeriods\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/P115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"https://example.invalid/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Invalid_json_uses_same_error_contract_without_echoing_input",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/../re\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/-p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01%2\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"v1/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···, period: \"p115\", school: \"s01\", check: \"r1\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115//s01\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115\", period: \"p115\", school: null, check: null)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Development\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Liveness_does_not_claim_business_or_dependency_readiness",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01\", period: \"p115\", school: \"s01\", check: null)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115-\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Production\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/ p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Enforces_documented_identifier_length_boundary",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unimplemented_routes_return_structured_not_found(route: \"/__test/failure\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "parser_stub_sha256": "e23a00867a4c7f03aeb84e1ac2725950b7c582bac95d5b13aeb8261c82ea6d74",
+    "reason": "Compiling parser stub rejects valid scoped names and valid identifier boundary; expected assertions fail."
+  },
+  "build": {
+    "command": "dotnet build src/verification/Verification.slnx --no-restore --nologo",
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "test_results": {
+      "counters": {
+        "total": 27,
+        "executed": 27,
+        "passed": 27,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Invalid_json_uses_same_error_contract_without_echoing_input",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/ p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Liveness_does_not_claim_business_or_dependency_readiness",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/-p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01%2\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"v1/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115-\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01\", period: \"p115\", school: \"s01\", check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/../re\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/P115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unimplemented_routes_return_structured_not_found(route: \"/__test/failure\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/115-1/schoolVerifications/s-01\"···, period: \"115-1\", school: \"s-01\", check: \"a-b\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unimplemented_routes_return_structured_not_found(route: \"/v1/verificationPeriods\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Enforces_documented_identifier_length_boundary",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Production\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···, period: \"p115\", school: \"s01\", check: \"r1\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115\", period: \"p115\", school: null, check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"https://example.invalid/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Development\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115//s01\")",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  },
+  "openapi_document": {
+    "command": "/tmp/verification-contract-venv/bin/python src/verification/tools/validate_contract.py",
+    "validator": "openapi-spec-validator==0.7.2",
+    "exit_code": 0,
+    "result": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "operations": [
+        "ListSchoolVerifications",
+        "GetSchoolVerification",
+        "ListReportChecks",
+        "GetReportCheck"
+      ],
+      "business_acceptance": "NOT_RUN"
+    }
+  },
+  "limitations": [
+    "Four business HTTP operations are candidate contracts, not implemented.",
+    "Resource parser unit tests do not prove framework URL decoding or authorization.",
+    "Signature/freshness/state vocabularies, currentResponse shape, filter/order bindings, pagination limits, zero-applicable representation and consistency thresholds remain unpromoted.",
+    "No actual IdentityServer, SQL, SMTP or file acceptance in this round.",
+    "Business/architecture/QA review and independent review have not occurred."
+  ],
+  "next_dependency": "WI-05 may consume host, scoped resource name parser and confirmed actor boundaries; cannot infer permissions or real Identity connection from the contract."
+}

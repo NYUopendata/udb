@@ -25,6 +25,8 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 ## 依賴與實作界線
 
+首批四個第一階段查詢的 [OpenAPI 候選與審查界線](contracts/README.md)、[後續HTTP案例](contracts/first-read-test-plan.md) 已可閱讀；尚未映射業務路由。Contracts專案提供精確的資源名稱解析，拒絕其他路徑與不合法ID，解析成功不代表通過授權。文件檢查命令見契約README。
+
 現在沒有資料庫連線、帳密、SMTP、檔案儲存或登入端點；沒有匿名業務操作。WI-05接既有IdentityServer並完成資源授權；WI-06接隔離SQL及一致交易；之後依[切片](../../external/as-is-candidates/verification/migration/slices.md)實作。服務啟動及6項host測試不代表檢核功能完成。
 
 來源依據：既有[API契約](../../external/as-is-candidates/verification/review/03-api-contract.md)、[Google AIP-193](https://google.aip.dev/193)、[ASP.NET整合測試](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0)與[錯誤處理](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0)，查閱日期2026-11-18。本輪採用上述錯誤子集及測試主機，沒有宣稱Google認證或正式接合。

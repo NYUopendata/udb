@@ -5,4 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../IP.Verification.Contracts/IP.Verification.Contracts.csproj" />
+  </ItemGroup>
 </Project>

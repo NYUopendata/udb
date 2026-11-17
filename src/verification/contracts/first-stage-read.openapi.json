@@ -1,0 +1,716 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Verification first-stage read contract (candidate)",
+    "version": "0.1.0",
+    "description": "WI-04 candidate only. These four operations are not implemented or accepted. Deferred wire vocabularies, filter bindings and consistency thresholds prevent promotion."
+  },
+  "security": [
+    {
+      "IdentityServerBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/verificationPeriods/{period}/schoolVerifications": {
+      "get": {
+        "operationId": "ListSchoolVerifications",
+        "summary": "List first-stage schoolVerifications",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/period"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/pageToken"
+          },
+          {
+            "$ref": "#/components/parameters/filter"
+          },
+          {
+            "$ref": "#/components/parameters/orderBy"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized first-stage resource projection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSchoolVerificationsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+      }
+    },
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}": {
+      "get": {
+        "operationId": "GetSchoolVerification",
+        "summary": "Get first-stage schoolVerifications",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/period"
+          },
+          {
+            "$ref": "#/components/parameters/school"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized first-stage resource projection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchoolVerification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+      }
+    },
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks": {
+      "get": {
+        "operationId": "ListReportChecks",
+        "summary": "List first-stage reportChecks",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/period"
+          },
+          {
+            "$ref": "#/components/parameters/school"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/pageToken"
+          },
+          {
+            "$ref": "#/components/parameters/filter"
+          },
+          {
+            "$ref": "#/components/parameters/orderBy"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized first-stage resource projection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListReportChecksResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+      }
+    },
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}": {
+      "get": {
+        "operationId": "GetReportCheck",
+        "summary": "Get first-stage reportChecks",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/period"
+          },
+          {
+            "$ref": "#/components/parameters/school"
+          },
+          {
+            "$ref": "#/components/parameters/check"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized first-stage resource projection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "IdentityServerBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing IdentityServer. Exact issuer/audience/active-session configuration is a WI-05 integration dependency."
+      }
+    },
+    "parameters": {
+      "period": {
+        "name": "period",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+          "minLength": 1,
+          "maxLength": 63
+        }
+      },
+      "school": {
+        "name": "school",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+          "minLength": 1,
+          "maxLength": 63
+        }
+      },
+      "check": {
+        "name": "check",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+          "minLength": 1,
+          "maxLength": 63
+        }
+      },
+      "pageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0
+        },
+        "description": "Optional; 0 selects server default. Negative is INVALID_ARGUMENT; above server maximum is clamped. Default and maximum remain proposals until review."
+      },
+      "pageToken": {
+        "name": "pageToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Opaque cursor bound to parent, filter, order and caller scope; reauthorize each request. Invalid/expired token is 400, never restart silently."
+      },
+      "filter": {
+        "name": "filter",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Equality and AND on per-resource allowlist; unknown field/operator is 400. Final field binding is pending query implementation review."
+      },
+      "orderBy": {
+        "name": "orderBy",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Only documented allowed fields; stable name tie-breaker; unknown field/direction is 400."
+      }
+    },
+    "schemas": {
+      "SchoolVerification": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "readOnly": true,
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/schoolVerifications/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "etag": {
+            "readOnly": true,
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque resource version; clients must not interpret it."
+          },
+          "allowedActions": {
+            "readOnly": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "Server-derived hints; never a replacement for authorization."
+          },
+          "school": {
+            "readOnly": true,
+            "type": "string",
+            "minLength": 1
+          },
+          "totalCount": {
+            "readOnly": true,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "completedCount": {
+            "readOnly": true,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "pendingCount": {
+            "readOnly": true,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "signatureState": {
+            "readOnly": true,
+            "type": "string",
+            "description": "Candidate wire vocabulary requires signature contract review."
+          },
+          "signatureRequirementRevision": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "progressState": {
+            "readOnly": true,
+            "type": "string",
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "statusReasons": {
+            "readOnly": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "snapshotTime": {
+            "readOnly": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "freshness": {
+            "readOnly": true,
+            "type": "string",
+            "description": "Candidate vocabulary and delay threshold pending K09."
+          }
+        },
+        "required": [
+          "name",
+          "school",
+          "totalCount",
+          "completedCount",
+          "pendingCount",
+          "signatureState",
+          "signatureRequirementRevision",
+          "allowedActions",
+          "etag"
+        ]
+      },
+      "ReportCheck": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "readOnly": true,
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/schoolVerifications/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportChecks/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "etag": {
+            "readOnly": true,
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque resource version; clients must not interpret it."
+          },
+          "allowedActions": {
+            "readOnly": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "Server-derived hints; never a replacement for authorization."
+          },
+          "reportConfig": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "section": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "dataRevision": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "responseRevision": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentResponse": {
+            "readOnly": true,
+            "type": "object",
+            "description": "Response shape reserved for the Respond contract; not finalized by this read slice."
+          }
+        },
+        "required": [
+          "name",
+          "reportConfig",
+          "section",
+          "dataRevision",
+          "responseRevision",
+          "state",
+          "allowedActions",
+          "etag"
+        ]
+      },
+      "ListSchoolVerificationsResponse": {
+        "type": "object",
+        "properties": {
+          "schoolVerifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchoolVerification"
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Opaque; absent or empty means end. An empty collection alone does not mean end."
+          }
+        },
+        "required": [
+          "schoolVerifications"
+        ]
+      },
+      "ListReportChecksResponse": {
+        "type": "object",
+        "properties": {
+          "reportChecks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportCheck"
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Opaque; absent or empty means end. An empty collection alone does not mean end."
+          }
+        },
+        "required": [
+          "reportChecks"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  },
+  "x-review-status": "CANDIDATE_NOT_PROMOTED",
+  "x-trace": [
+    "review/03-api-contract.md",
+    "WI-04",
+    "WI-05",
+    "WI-07",
+    "BR09",
+    "K09"
+  ],
+  "x-numeric-proposals": {
+    "pageSizeDefault": 50,
+    "pageSizeMaximum": 200,
+    "status": "NOT_APPROVED"
+  }
+}
