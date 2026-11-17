@@ -44,9 +44,9 @@ status: PARTIAL；round: `WI-01-0007`。來源為 legacy `slnOpenInfo/Web.config
 
 ## 唯一失敗查詢與剩餘門檻
 
-查詢 `msdb.dbo.sysjobs`／`sysjobsteps` 的關聯 job 被拒絕，錯誤碼 **229**。記錄為 QUERY_FAILED，沒有把結果當成空清冊。需要維護者提供關聯 job 名稱、步驟、來源版本及脫敏 command，或在既有授權下代跑唯讀查詢；本任務不更改帳號權限。
+查詢 `msdb.dbo.sysjobs`／`sysjobsteps` 的關聯 job 被拒絕，錯誤碼 **229**。記錄為 QUERY_FAILED，沒有把結果當成空清冊。此為 WI-01-0007 的歷史事實。WI-01-0012 已依[使用者範圍確認](../review/05-review-decisions.md#scope-2026-11-18)取消這項要求及查詢，不再要求維護者代查，也不作為阻擋。新的擷取以 NOT_APPLICABLE_USER_CONFIRMED 記錄，不能解讀為查詢結果零筆。
 
-仍待：額外 referencing 對象的語意追查、實際部署／外部工具與動態寫入者確認、檔案實體證據、資料單位的歷史映射及維護方／獨立複核。WI-01 尚未結案，正式 API／UI 驗收仍 NOT_RUN。
+最新交付與剩餘項目見[審查入口](../baseline/review-readiness.md)。額外 referencing 語意已於後續輪次分類；剩餘限既有來源版本、受控輸出及複核，不追查推測的額外外部寫入者。資料單位的歷史映射另依原定切片處理。WI-01 尚未結案，正式 API／UI 驗收仍 NOT_RUN。
 
 ## 重現與保護範圍
 
@@ -61,6 +61,6 @@ python3 external/as-is-candidates/verification/read-only/capture.py --source leg
 
 [capture.py](capture.py) 不接受任意 SQL 或 connection string；來源名稱固定，連線設定變更會拒絕查詢。禁止 mutation、SELECT INTO、多語句及任意 procedure 執行。帳密只從既有設定讀入，不寫入產物或回報。
 
-[12 項本地驗證](checks.json) 使用獨立指定的重複／孤兒／超長鍵預期值，測試查詢判準與禁止寫入語句；fixture 只在已確認隔離的 container 交易中建立，結束後為空。這些測試沒有連到現行 DB，與 live SELECT 證據分開。
+[18 項本地驗證](checks.json) 使用獨立指定的重複／孤兒／超長鍵預期值，測試查詢判準、禁止寫入語句及禁止 SQL Agent 查詢；新的一般擷取執行 327 個 SELECT，狀態聚合另為 12 個 SELECT；fixture 只在已確認隔離的 container 交易中建立，結束後為空。這些測試沒有連到現行 DB，與 live SELECT 證據分開。
 
 完整 catalog definitions 留於 `~/.local/state/udb/verification-migration/read-only/` 的 0600 檔案，確切路徑與雜湊見 snapshot 的 private_metadata_capture。版控內 definition 僅存雜湊與長度，避免將可能含敏感常數的模組文字複製到 repository；沒有個人資料列。私有檔案可供本機授權審查，缺少它時不可假稱已審完 definition 語意。

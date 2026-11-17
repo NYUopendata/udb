@@ -5,6 +5,7 @@ This never opens the legacy connection. Existing local reference rows cause refu
 import importlib.util
 import atexit
 import json
+import re
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -67,6 +68,22 @@ def insert(table, **provided):
     cursor.execute("INSERT dbo.[" + table + "] (" + columns + ") VALUES (" + values + ")", tuple(payload.values()))
 
 
+class ScopedConnection:
+    """Fail before execution if capture attempts an out-of-scope job query."""
+    def cursor(self, **kwargs):
+        underlying = connection.cursor(**kwargs)
+
+        class ScopedCursor:
+            def execute(self, sql, parameters):
+                assert not re.search(r"\b(?:msdb|sysjobs|sysjobsteps)\b", sql, re.I), "Out-of-scope job query"
+                return underlying.execute(sql, parameters)
+
+            def fetchall(self):
+                return underlying.fetchall()
+
+        return ScopedCursor()
+
+
 try:
     insert("SBRD_UNIVERSITY_MTL", UNIVERSITY_KEY="S_1", STAT_UNIVERSITY_ID="T001",
            UNIVERSITY_TYPE="Reg", UNIVERSITY_STATE="Current", ACTIVE="Y")
@@ -83,8 +100,12 @@ try:
            UNIVERSITY_KEY="S_2", ERROR_ID="PRIVATE_VAL", ACTIVE="Y")
     insert("QA_OPENDATA_STAT_AUDIT_SIGNATURE", AUDIT_SIGNATURE_KEY="SIG01", PERIOD_KEY="P_MISSING",
            SECTION="First", UNIVERSITY_KEY="S_1", HAVE_FILE="Y", ACTIVE="Y", ENTITY_STATUS="Processing")
-    result = capture.capture(connection, "local-reference")
+    result = capture.capture(ScopedConnection(), "local-reference")
     assert result["model_comparison"] == []
+    assert result["status"] == "CAPTURED" and result["query_failures"] == []
+    assert len(result["query_audit"]) == 327
+    assert result["job_steps"]["status"] == "NOT_APPLICABLE_USER_CONFIRMED"
+    checks.append({"name": "capture stays within declared scope without SQL Agent query", "pass": True})
     expected = {
         "QA_OPENDATA_STAT_AUDIT_FORM/active_key_duplicates": {"duplicate_groups": 1, "excess_rows": 1},
         "QA_OPENDATA_STAT_AUDIT_RESULT/active_key_duplicates": {"duplicate_groups": 1, "excess_rows": 1},
@@ -123,8 +144,8 @@ checks.append({"name": "local fixture rollback leaves reference empty", "pass": 
 report = {"status": "PASS", "captured_at": datetime.now(timezone.utc).isoformat(),
           "command": "python3 external/as-is-candidates/verification/read-only/verify_capture.py",
           "source": "ISOLATED_LOCAL_SYNTHETIC_FIXTURE", "checks": checks,
-          "local_read_only_capture": {"objects": 31, "queries": 328, "model_differences": 0,
-                                      "expected_gap": "developer account cannot query msdb SQL Agent job metadata (229)"},
+          "local_read_only_capture": {"objects": len(result["objects"]), "queries": len(result["query_audit"]), "model_differences": len(result["model_comparison"]),
+                                      "job_metadata_status": result["job_steps"]["status"]},
           "state_profile_capture": {"queries": 12, "raw_unknown_values_exported": False},
           "current_database_writes_executed": 0, "formal_acceptance": "NOT_RUN"}
 (HERE / "checks.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

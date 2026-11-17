@@ -122,8 +122,9 @@ def capture(connection, source):
     }
     for label, sql in aggregate_queries.items():
         profiles[label] = reader.select(label, sql)
-    values = ",".join("(%s)" for _ in names)
-    jobs = reader.select("job_step_literal_references", "SELECT DISTINCT j.name AS job_name,s.step_id,s.subsystem,v.object_name,CONVERT(varchar(64),HASHBYTES('SHA2_256',CONVERT(varbinary(max),s.command)),2) AS command_sha256 FROM msdb.dbo.sysjobs j JOIN msdb.dbo.sysjobsteps s ON s.job_id=j.job_id CROSS JOIN (VALUES " + values + ") v(object_name) WHERE CHARINDEX(v.object_name,UPPER(s.command))>0", names)
+    jobs = {"status": "NOT_APPLICABLE_USER_CONFIRMED",
+            "reason": "User confirmed no additional background jobs in migration scope; no job query executed.",
+            "decision_ref": "review/05-review-decisions.md#scope-2026-11-18"}
     mismatches = []
     for table, expected in manifest["tables"].items():
         facts = objects[table]
@@ -165,7 +166,7 @@ def capture(connection, source):
             "model_comparison": mismatches, "query_audit": reader.audit, "query_failures": failures,
             "writes_executed": 0, "personal_rows_exported": 0,
             "limitations": ["Separate SELECT statements, not a transactionally consistent full snapshot.",
-                            "Catalog dependencies and literal job references do not prove all dynamic/external writers.",
+                            "Capture covers the declared Verification objects; user scope confirmation is not a database discovery result.",
                             "Row-count estimates are metadata only; explicit profiles are exact at query time.",
                             "Active deployment ownership and independent review remain unverified.",
                             "No production write test, actual file existence check or API acceptance performed."]}

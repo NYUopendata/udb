@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "captured_at": "2026-11-17T21:38:11.091181+00:00",
+  "captured_at": "2026-11-17T22:00:59.251552+00:00",
   "command": "python3 external/as-is-candidates/verification/read-only/verify_capture.py",
   "source": "ISOLATED_LOCAL_SYNTHETIC_FIXTURE",
   "checks": [
@@ -18,6 +18,10 @@
     },
     {
       "name": "reject EXEC",
+      "pass": true
+    },
+    {
+      "name": "capture stays within declared scope without SQL Agent query",
       "pass": true
     },
     {
@@ -147,9 +151,9 @@
   ],
   "local_read_only_capture": {
     "objects": 31,
-    "queries": 328,
+    "queries": 327,
     "model_differences": 0,
-    "expected_gap": "developer account cannot query msdb SQL Agent job metadata (229)"
+    "job_metadata_status": "NOT_APPLICABLE_USER_CONFIRMED"
   },
   "state_profile_capture": {
     "queries": 12,

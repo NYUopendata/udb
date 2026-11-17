@@ -5,7 +5,7 @@
 - legacy revision: `aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5`；來源行號與雜湊見 [來源錨點](sources.md)／[機讀清單](sources.json)。
 - 本稿回填已走查的 Controller、Service、Repository、驗證與資料結構；新設計仍須審查，不是實作或上線放行。
 
-目前基線進度請從 [WI-01 審查交付與剩餘界線](../baseline/review-readiness.md) 進入：已完成現行唯讀 metadata／聚合剖析及隔離容器對照，仍待 job、部署／外部寫入者、受控輸出及獨立複核。舊結構只作現況證據，新設計依[合理設計原則](04-data-and-acceptance.md)與已確認業務規則；歷史各輪「尚未取得 DB」等描述不再當作目前缺口。唯一執行狀態見 [state.json](../state.json)。
+目前基線進度請從 [WI-01 審查交付與剩餘界線](../baseline/review-readiness.md) 進入：已完成現行唯讀 metadata／聚合剖析及隔離容器對照，背景排程已依[使用者範圍確認](05-review-decisions.md#scope-2026-11-18)排除，不再要求 job 清冊；待核對既有來源版本、受控輸出及獨立複核。舊結構只作現況證據，新設計依[合理設計原則](04-data-and-acceptance.md)與已確認業務規則；歷史各輪「尚未取得 DB」等描述不再當作目前缺口。唯一執行狀態見 [state.json](../state.json)。
 
 建議先讀[業務規則與流程](02-requirements-and-flow.md)，再看[審查清單](05-review-decisions.md)。M01–M20已確認的部分不重問；[五項回答紀錄](decisions-2026-11-17.md)回填期程、全校下載門檻、禁止代填及兩階段流程；[M16/M17](decisions-withdrawal-and-batch.md)已確認核章前允許撤回、批次允許部分成功，Q04關閉。最新[M18–M20](06-ui-and-progress.md)補上即時全校進度、核章成功才綠、本期兩階段作業及legacy UI對照。
 
