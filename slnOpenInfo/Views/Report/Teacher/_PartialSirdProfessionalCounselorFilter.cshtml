@@ -81,7 +81,7 @@
         }
     });
     
-    $('#ddlUniversityType').on('changed.bs.select', function (e) {
+    $(document).on('changed.bs.select', '#ddlUniversityType', function (e) {
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
@@ -110,7 +110,7 @@
             }
         });
     });
-    $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
+    $(document).on('changed.bs.select', '#ddlBuildTypeList', function (e) {
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
