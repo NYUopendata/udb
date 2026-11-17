@@ -1,0 +1,838 @@
+{
+  "schema_version": "verification.goal-state.v1",
+  "state_revision": 3,
+  "path_base": "repository-root",
+  "updated_at": "2026-11-17T14:35:28.370765+00:00",
+  "project": "資訊公開表冊檢核遷移",
+  "branch": "feature/openinfo-report-verification-migration",
+  "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+  "specification": {
+    "plan_path": "external/as-is-candidates/verification/work-items/items.json",
+    "plan_status": "candidate/pending-review",
+    "decision_revision": "M01-M20",
+    "rules_count": 18,
+    "acceptance_case_count": 32,
+    "work_item_count": 23,
+    "scenario_outline_count": 45,
+    "inputs": [
+      {
+        "path": "external/as-is-candidates/verification/work-items/items.json",
+        "sha256": "e9746f00b5b7148c80b75e3ffc6e340814aedae21c42aff09f4acd58437e7e99"
+      },
+      {
+        "path": "external/as-is-candidates/verification/work-items/work-items.md",
+        "sha256": "1f5a37498ea142110778affbd759472343fd24a6b12bb545d14d4d327e2b9f07"
+      },
+      {
+        "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
+        "sha256": "42f291f01d47b1f9ddd494adb3615c911ec74dde1ffd64faf5b70898c381fdcf"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "sha256": "37e67e212828c157e7ef2538727f00c6836ff3d96fb5f7e80b986e5388612a2f"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+        "sha256": "53578f4fc14941daa82dfa4c95b255c080a233dee5a31748bd587b6f3961456e"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "sha256": "2b5f1836e07d9c440d475b873db02cd12f800eaf0de7f5dc5d46e471d322ccd0"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "sha256": "f92e41417b34b8b7329f4e4c7a0471f722e692fe5cd9885e537db6ff9517e025"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+        "sha256": "4e9e7c48099dc748553e7b9d9ef63a28f7af1cb81eef9597d89ee46a1b8a2aea"
+      }
+    ]
+  },
+  "goal_binding": {
+    "activation": "STARTED",
+    "active_goal_id": null,
+    "runtime_status_source": "goal tool; this file does not create, resume, pause or complete a goal",
+    "scope_on_activation": {
+      "required_work_item_ids": [
+        "WI-01",
+        "WI-02",
+        "WI-03",
+        "WI-04",
+        "WI-05",
+        "WI-06",
+        "WI-07",
+        "WI-08",
+        "WI-09",
+        "WI-10",
+        "WI-11",
+        "WI-12",
+        "WI-13",
+        "WI-14",
+        "WI-15",
+        "WI-16",
+        "WI-17",
+        "WI-18",
+        "WI-19",
+        "WI-20",
+        "WI-21"
+      ],
+      "preparation_only_work_item_ids": [
+        "WI-22",
+        "WI-23"
+      ],
+      "production_actions_authorized": false
+    },
+    "resume_guide": "external/as-is-candidates/verification/work-items/goal-runbook.md",
+    "active_goal_thread_id": "01a1e83a-e5a4-7a61-a150-3a8679f10686",
+    "activation_evidence": "create_goal succeeded; get_goal confirmed active. Tool exposes threadId, not a separate goal ID."
+  },
+  "execution": {
+    "phase": "PREPARATION",
+    "status": "SETUP_COMMIT_PREPARED",
+    "active_round_id": "SETUP-0001",
+    "active_work_item_id": null,
+    "next_work_item_id": "WI-01",
+    "completed_work_item_count": 0,
+    "next_action": {
+      "kind": "COMMIT_AND_RECONCILE",
+      "target": "SETUP-0001",
+      "description": "使用 coding 提交 SETUP-0001，核對唯一 trailer、parent、16檔 allowlist 與提交內 state；再開始 WI-01。",
+      "after_setup": "透過 coding 提交並核對 SETUP-0001，再從 WI-01 現有來源及缺口查證接續。"
+    }
+  },
+  "authorization": {
+    "state_setup_and_round_commit_policy": "user requested: 新增一個state.json 提供使用goal自行多輪實作，每一輪完成就更新state.json 與atomic coding commit",
+    "goal_activation_this_turn": true,
+    "autonomous_rounds_after_goal_activation": true,
+    "commit_each_round": true,
+    "push_each_round": false,
+    "production_actions": "WI-22/23 require their explicit go/no-go and retirement approvals; no production write/publication/deletion granted by this file",
+    "prior_build_exception": {
+      "commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+      "scope": "前次25個遷移分析檔案提交及推送；不推定自動適用本輪或未來實作",
+      "new_round_exception": {
+        "approved_at": "2026-11-17T14:35:28.370765+00:00",
+        "user_statement": "批准本次 SETUP 文件提交例外",
+        "scope": "SETUP-0001 的16個文件與state檔；legacy build/test 環境失敗仍如實保留；不涵蓋後續輪次、程式提交或驗收，不push。",
+        "rule": "PRINCIPLES.md:39"
+      }
+    }
+  },
+  "round_policy": {
+    "max_active_work_items": 1,
+    "max_work_items_per_round": 1,
+    "multiple_rounds_per_work_item": true,
+    "update_state_before_commit": true,
+    "same_commit_contains_state_and_round_deliverables": true,
+    "state_write": "single writer; temporary file in same directory then atomic replace",
+    "commit_skill": "coding",
+    "commit_chain": [
+      "generate",
+      "validate",
+      "commit"
+    ],
+    "commit_trailer_key": "Verification-Round",
+    "commit_reconciliation": "Resolve unique round trailer in current branch history and verify parent, changed paths and committed state; persist actual SHA in next round, never self-amend for SHA",
+    "skip_empty_commit": true,
+    "required_checks_policy": "Follow PRINCIPLES.md and the applicable WI; failure/NOT_RUN does not become PASS by recording it",
+    "advance_policy": "Only after required acceptance, independent review and verified commit; partial round remains on the same WI"
+  },
+  "blocking_conditions": [
+    {
+      "id": "COMMIT-ENV-01",
+      "status": "RESOLVED_FOR_SETUP_ONLY",
+      "affects": [
+        "SETUP-0001"
+      ],
+      "source_refs": [
+        "PRINCIPLES.md:27",
+        "external/as-is-candidates/verification/work-items/goal-runbook.md"
+      ],
+      "category": "COMMIT_GATE",
+      "can_investigate_autonomously": true,
+      "description": "本輪 dotnet build/test 無法完成，既有例外未明確涵蓋本輪；需可用驗證環境或本次明確例外。",
+      "required_resolution": "完成適用 build/test，或記錄使用者對本次環境阻擋的明確例外；仍不可將正式 API 驗收記為通過。",
+      "owner_roles": [
+        "使用者",
+        "維運"
+      ],
+      "observed_rounds": [
+        "SETUP-0001"
+      ],
+      "goal_observation": {
+        "consecutive_goal_turns": 1,
+        "tool_status": "active",
+        "note": "同一 goal turn 的多次查詢不累加；尚未符合 goal blocked 工具門檻。"
+      },
+      "resolution": {
+        "approved_at": "2026-11-17T14:35:28.370765+00:00",
+        "user_statement": "批准本次 SETUP 文件提交例外",
+        "scope": "SETUP-0001 的16個文件與state檔；legacy build/test 環境失敗仍如實保留；不涵蓋後續輪次、程式提交或驗收，不push。",
+        "rule": "PRINCIPLES.md:39"
+      }
+    },
+    {
+      "id": "BASELINE-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-01",
+        "WI-03"
+      ],
+      "source_refs": [
+        "X01",
+        "X06"
+      ],
+      "category": "EVIDENCE",
+      "can_investigate_autonomously": true,
+      "description": "Phase 0 尚缺現行 DB／資料剖析、完整寫入依賴與獨立複核。",
+      "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
+      "owner_roles": [
+        "分析",
+        "DBA",
+        "獨立審查者"
+      ],
+      "observed_rounds": []
+    },
+    {
+      "id": "IMPLEMENTATION-GATE-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-05",
+        "WI-06",
+        "WI-07",
+        "WI-08",
+        "WI-09",
+        "WI-10",
+        "WI-11",
+        "WI-12",
+        "WI-13",
+        "WI-14",
+        "WI-15",
+        "WI-16",
+        "WI-17",
+        "WI-18",
+        "WI-19",
+        "WI-20",
+        "WI-21",
+        "WI-22",
+        "WI-23"
+      ],
+      "source_refs": [
+        "WI-03",
+        "WI-04"
+      ],
+      "category": "REVIEW",
+      "can_investigate_autonomously": true,
+      "description": "候選規格與切換模型尚未完成實作進入審查；各項 Q/X/K 門檻見 plan。",
+      "required_resolution": "對應規格、等價與切換依賴核定，環境可執行，再依序開始相應切片。",
+      "owner_roles": [
+        "業務",
+        "架構",
+        "QA"
+      ],
+      "observed_rounds": []
+    }
+  ],
+  "work_items": [
+    {
+      "id": "WI-01",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X01",
+          "X06"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-02",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X02",
+          "X03",
+          "X04",
+          "X05",
+          "X08"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-03",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q08",
+          "Q09"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-04",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X07"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-05",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X02"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-06",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X01"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-07",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q01",
+          "X09"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-08",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-09",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-10",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q06",
+          "X04"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-11",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q05",
+          "X05"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-12",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q03"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-13",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q02",
+          "X03"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-14",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X08",
+          "K10"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-15",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q07",
+          "X05"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-16",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q10",
+          "X08"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-17",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q08",
+          "X01"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-18",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "X07",
+          "X09"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-19",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-20",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q01",
+          "X09",
+          "K10"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-21",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q09"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-22",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q09"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    },
+    {
+      "id": "WI-23",
+      "execution_status": "NOT_STARTED",
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence_refs": [],
+        "review_refs": []
+      },
+      "entry_gates": {
+        "status": "NOT_ASSESSED",
+        "source_refs": [
+          "Q08",
+          "Q09"
+        ],
+        "evidence_refs": []
+      },
+      "round_ids": [],
+      "completion_round_id": null,
+      "last_error": null
+    }
+  ],
+  "rounds": [
+    {
+      "round_id": "SETUP-0001",
+      "kind": "SETUP",
+      "work_item_id": null,
+      "started_at": "2026-11-17T14:24:44+00:00",
+      "finished_at": null,
+      "start_head": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+      "work_outcome": "COMPLETED",
+      "summary": "納管23項工作、M18–M20 UI補充與唯一執行狀態，建立每輪更新state及atomic coding commit的恢復規則；尚未實作任何WI。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/README.md",
+        "external/as-is-candidates/verification/analysis-scope.md",
+        "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "external/as-is-candidates/verification/review/03-api-contract.md",
+        "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+        "external/as-is-candidates/verification/review/README.md",
+        "external/as-is-candidates/verification/review/checks.json",
+        "external/as-is-candidates/verification/review/ui-sources.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/work-items/README.md",
+        "external/as-is-candidates/verification/work-items/checks.json",
+        "external/as-is-candidates/verification/work-items/goal-runbook.md",
+        "external/as-is-candidates/verification/work-items/items.json",
+        "external/as-is-candidates/verification/work-items/work-items.md"
+      ],
+      "verification": [
+        {
+          "id": "legacy-build",
+          "command": "dotnet build --no-restore",
+          "exit_code": 1,
+          "status": "ENVIRONMENT_BLOCKED",
+          "error_codes": [
+            "MSB3073",
+            "MSB3644"
+          ],
+          "scope": "unchanged legacy solution; not new API acceptance",
+          "failure_summary": "環境缺少 .NET Framework 4.8 reference assemblies／Mono／舊版 Microsoft.WebApplication.targets；詳見本輪工具執行結果。"
+        },
+        {
+          "id": "legacy-test",
+          "command": "dotnet test --no-restore",
+          "exit_code": 1,
+          "status": "ENVIRONMENT_BLOCKED",
+          "error_codes": [
+            "MSB4019"
+          ],
+          "scope": "unchanged legacy solution; not new API acceptance",
+          "failure_summary": "環境缺少 .NET Framework 4.8 reference assemblies／Mono／舊版 Microsoft.WebApplication.targets；詳見本輪工具執行結果。"
+        },
+        {
+          "id": "state-and-document-validation",
+          "status": "PASS",
+          "scope": "JSON、參照、工作ID／依賴、規格雜湊、唯一狀態來源及檔案範圍",
+          "exit_code": 0,
+          "details": {
+            "work_items": 23,
+            "specification_hashes": 8,
+            "changed_paths": 16,
+            "unique_state_authority": true,
+            "all_implementation_not_started": true
+          }
+        },
+        {
+          "id": "goal-start-and-setup-reconciliation",
+          "status": "PASS",
+          "scope": "執行準備核對，非 WI 驗收",
+          "exit_code": 0,
+          "details": {
+            "branch": "feature/openinfo-report-verification-migration",
+            "head": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+            "specification_hashes": 8,
+            "setup_round_commit_found": false,
+            "goal_status": "active",
+            "goal_scope": "WI-01–WI-21"
+          }
+        },
+        {
+          "id": "build-environment-options",
+          "status": "ENVIRONMENT_BLOCKED",
+          "scope": "查證既有環境及 CI，未執行遠端 CI",
+          "evidence_paths": [
+            ".github/workflows/OpenInfo-build-tests.yaml",
+            ".github/workflows/windows-tests.yml",
+            "Docs/Instructions/container-ci-spec.yaml",
+            "Directory.Build.props"
+          ],
+          "findings": [
+            "OpenInfo workflow 使用 windows-latest、MSBuild、NuGet；檔案內容只有建置步驟，不能因名稱含 tests 就認定測試覆蓋。",
+            "ImportExcel workflow 使用 Windows VSTest，測試範圍是 ImportExcel，不等同 Verification API 驗收。",
+            "container-ci-spec 的 windows-net48 要求 Windows 容器模式，本機 Docker 為 Linux。",
+            "Directory.Build.props 宣告 reference assemblies 套件，仍不能補齊本機缺少的 Mono 與 WebApplication targets。",
+            "workflow_dispatch 僅能執行遠端 ref，未推送的本輪 state 與文件不會包含其中；本輪禁止自動 push。"
+          ],
+          "resolution": "需要能驗證本批內容的 Windows 建置環境，或使用者明確批准本次 16 檔純文件提交的環境失敗例外；不可擴張到未來程式提交。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "提交並核對 SETUP-0001；所有 WI 尚未開始。"
+      ],
+      "next_action": "使用 coding 提交 SETUP-0001，核對唯一 trailer、parent、16檔 allowlist 與提交內 state；再開始 WI-01。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: SETUP-0001",
+        "expected_parent": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/README.md",
+          "external/as-is-candidates/verification/analysis-scope.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/03-api-contract.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+          "external/as-is-candidates/verification/review/README.md",
+          "external/as-is-candidates/verification/review/checks.json",
+          "external/as-is-candidates/verification/review/ui-sources.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/work-items/README.md",
+          "external/as-is-candidates/verification/work-items/checks.json",
+          "external/as-is-candidates/verification/work-items/goal-runbook.md",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/work-items.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NO_MATCHING_COMMIT_FOUND",
+        "exception": {
+          "approved_at": "2026-11-17T14:35:28.370765+00:00",
+          "user_statement": "批准本次 SETUP 文件提交例外",
+          "scope": "SETUP-0001 的16個文件與state檔；legacy build/test 環境失敗仍如實保留；不涵蓋後續輪次、程式提交或驗收，不push。",
+          "rule": "PRINCIPLES.md:39"
+        }
+      },
+      "work_finished_at": "2026-11-17T14:25:29+00:00"
+    }
+  ],
+  "last_verified_commit": {
+    "sha": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+    "kind": "pre-loop-baseline",
+    "round_id": null
+  },
+  "completion": {
+    "goal_complete": false,
+    "all_work_items_accepted": false,
+    "final_commit_verified": false,
+    "release_approved": false,
+    "retirement_approved": false
+  }
+}

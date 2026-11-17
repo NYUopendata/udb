@@ -5,7 +5,7 @@
 - legacy revision: `aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5`；來源行號與雜湊見 [來源錨點](sources.md)／[機讀清單](sources.json)。
 - 本稿回填已走查的 Controller、Service、Repository、驗證與資料結構；新設計仍須審查，不是實作或上線放行。
 
-建議先讀[業務規則與流程](02-requirements-and-flow.md)，再看[審查清單](05-review-decisions.md)。M01–M17已確認的部分不重問；[五項回答紀錄](decisions-2026-11-17.md)回填期程、全校下載門檻、禁止代填及兩階段流程；最新[M16/M17](decisions-withdrawal-and-batch.md)已確認核章前允許撤回、批次允許部分成功，Q04關閉。
+建議先讀[業務規則與流程](02-requirements-and-flow.md)，再看[審查清單](05-review-decisions.md)。M01–M20已確認的部分不重問；[五項回答紀錄](decisions-2026-11-17.md)回填期程、全校下載門檻、禁止代填及兩階段流程；[M16/M17](decisions-withdrawal-and-batch.md)已確認核章前允許撤回、批次允許部分成功，Q04關閉。最新[M18–M20](06-ui-and-progress.md)補上即時全校進度、核章成功才綠、本期兩階段作業及legacy UI對照。
 
 | 文件 | 目的與規格層次 |
 |---|---|
@@ -13,7 +13,9 @@
 | [02 業務規則與流程](02-requirements-and-flow.md) | L1–L3：能力、責任、已確認不變式、狀態與事件 |
 | [03 API 契約](03-api-contract.md) | L4–L5：資源、操作輸入／輸出、授權、HTTP、冪等、錯誤；依 Google AIP |
 | [04 資料與驗收](04-data-and-acceptance.md) | L5–L6：舊表到新概念、唯一性、交易、查證與驗收 |
+| [06 UI 與即時進度](06-ui-and-progress.md) | M18–M20、核章成功才綠、legacy操作對照及來源；不變更階段權限 |
 | [05 待裁定事項](05-review-decisions.md) | 業務問題、技術提案、外部證據缺口分開；每項有建議及影響 |
+| [後續有序工作項目](../work-items/README.md) | 23 項候選工作：依賴、驗收成果、滿足／失敗／終止／成功條件；API 先於 UI，尚未執行 |
 | [M11–M15確認紀錄](decisions-2026-11-17.md) | 使用者原文、已確認範圍及尚未回答部分；避免把對話1–5錯當文件Q01–Q05 |
 | [M16/M17確認紀錄](decisions-withdrawal-and-batch.md) | 核章前撤回與批次部分成功已確認；接續關閉前輪疑義 |
 

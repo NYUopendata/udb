@@ -1,0 +1,119 @@
+{
+  "status": "observed-static",
+  "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+  "runtime_ui_validation": "NOT_RUN",
+  "sources": [
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataCurrentStatus/_QaOpenDataCurrentStatusList.cshtml",
+      "sha256": "f0418a2c41bb3522706d0a58e90359373d23d9e4d0bf879e404a3c32faf2d0f8",
+      "anchors": [
+        {
+          "line": 58,
+          "text": "string RowClass = \"danger\";"
+        },
+        {
+          "line": 59,
+          "text": "if (item.STATUS.Equals(\"Y\"))"
+        },
+        {
+          "line": 67,
+          "text": "RowClass = \"warning\";"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormList.cshtml",
+      "sha256": "a66cdd7248e52852c7d11e0f31eed558c8ede3e91b022572401eee7bf9616d8e",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "<a class=\"btn btn-success\" href=\"#\" title=\"Close\" id=\"close\"><i class=\"fa-solid fa-file-circle-check\"></i> 作業完成</a>"
+        },
+        {
+          "line": 21,
+          "text": "<a class=\"btn btn-primary\" href=\"#\" title=\"commit\" id=\"commit\"><i class=\"fa-solid fa-clipboard-check\"></i> 檢核完成</a>"
+        },
+        {
+          "line": 36,
+          "text": "<input type=\"checkbox\" class=\"form-check-input\" id=\"check_all\">"
+        },
+        {
+          "line": 196,
+          "text": "@Html.NoEncodeActionLink(\"<i class='fa-solid fa-eye'></i> 開始檢核\", \"Edit\", \"Edit\", Model.ControllerName"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/QaOpenDataStatFormAddNew.cshtml",
+      "sha256": "e006ae7348131d3238caddd074c0517c3c5c5c0d6cafdb66dcc977324c4cc9e2",
+      "anchors": [
+        {
+          "line": 26,
+          "text": "@Html.DropDownListFor(model => model.PERIOD_KEY, ViewBag.ComboPeriod as SelectList, new { @class = \"form-control\" })"
+        },
+        {
+          "line": 41,
+          "text": "@Html.DropDownListFor(model => model.SECTION, ViewBag.comboStage as SelectList, new {  @class = \"form-control\", @autocomplete = \"off\"  })"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/QaOpenDataStatFormEdit.cshtml",
+      "sha256": "14a8d8be36602b089c1b6ac13ff5173fa956094db5db33eed7881355e787a9b1",
+      "anchors": [
+        {
+          "line": 28,
+          "text": "<a class=\"nav-link active\" data-bs-toggle=\"tab\" href=\"#Sum\" role=\"tab\" aria-controls=\"Sum\" aria-selected=\"true\">填寫檢核結果</a>"
+        },
+        {
+          "line": 31,
+          "text": "<a class=\"nav-link\" data-bs-toggle=\"tab\" href=\"#Detail\" role=\"tab\" aria-controls=\"Detail\" aria-selected=\"false\">明細資料</a>"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatAuditResult/_QaOpenDataStatAuditResultList.cshtml",
+      "sha256": "7c1b5974a803513d7828a805738487c63bd9a52e0fb5d774abe3ba5257b7d50b",
+      "anchors": [
+        {
+          "line": 38,
+          "text": "@Html.NoEncodeActionLink(\"<span class='fa-solid fa-plus'></span> <span style='white-space: nowrap;'>填寫錯誤原因</span>\", \"AddNew\", \"AddNew\", Model.ControllerName"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatAuditResult/_QaOpenDataStatAuditResultAddNew.cshtml",
+      "sha256": "9e6b99b0deb0c79613a63103d8d451a4ca4a848dad050bfae2b2f6e635d5354e",
+      "anchors": [
+        {
+          "line": 22,
+          "text": "data-val-length-max=\"12\" data-val-required=\"錯誤識別碼為必填欄位\" id=\"ERROR_ID\" name=\"ERROR_ID\" readonly=\"readonly\" type=\"text\" value=\"已檢核\">"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormPreview.cshtml",
+      "sha256": "6799c5b1740b7a38e7fd79673f600b441122f662ef830e3741f219f356b0ef99",
+      "anchors": [
+        {
+          "line": 8,
+          "text": "<input type=\"button\" id=\"btnPrint\" class=\"btn btn-success \" value=\"列印\" />"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "anchors": [
+        {
+          "line": 194,
+          "text": "public ActionResult Close(FormDataRequest Parameter)"
+        },
+        {
+          "line": 211,
+          "text": "public ActionResult Commit(FormDataRequest Parameter)"
+        }
+      ]
+    }
+  ]
+}

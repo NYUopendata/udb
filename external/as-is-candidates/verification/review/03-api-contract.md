@@ -84,6 +84,18 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 
 管理者代校填寫已由M14禁止；核章前撤回已由M16允許，透過Withdraw明確狀態轉移，不能用通用DELETE刪歷史。學校刪除已提交核章或直接撤回不得繞過M06鎖定。M17核定部分成功的批次完成，不包含批次撤回。
 
+## 即時進度與 UI 操作的契約補充（M18–M20）
+
+依[UI 對照](06-ui-and-progress.md)，List/GetSchoolVerification 應涵蓋所選期別全部授權適用學校，包含尚無回報者。SchoolVerification 增補候選 output-only 欄位 `progressState`（NOT_STARTED／IN_PROGRESS／COMPLETED）、`statusReasons`、`snapshotTime` 與 `freshness`；數字及核章狀態必須由同一一致性口徑計算。UI 將狀態映成紅／黃／綠，不傳入顏色要求後端改完成狀態。核章未滿足時，即使 completedCount=totalCount 仍回 IN_PROGRESS；零適用／資料異常不可偽裝業務三色，表達方式須於 K09 核定。
+
+即時包含操作後取得已提交狀態及其他帳號異動的畫面自動更新；推播／輪詢、快取失效、跨頁一致性與可量測延遲依 K09/X09 核定。metadata 時間必須說明資料實際觀測時點，不能以查詢回應時間掩蓋過期投影。未核定且未量測前，不宣稱零延遲或全校快照一致性已達成。
+
+「正確無誤（快速檢核）」是 RespondReportCheck 的便捷操作，送出本次空問題備註並依共同規則建立回報；不能跳過 etag、dataRevision、權限、期程、鎖定、冪等或稽核，也不能覆寫既有歷史。「完成檢核（多選多筆）」使用既有 BatchRespond；UI 明確傳送選取項目及逐筆版本，不將全選解釋為伺服器所有資料。
+
+CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫面共用而混用學校結果。Second 的快速檢核對應 CompleteInternalCheck；內部多選完成需獨立的批次契約（K10），候選操作名 BatchCompleteInternalChecks，parent 為第二階段，輸入為明確內部任務及各自版本。是否沿用逐筆部分成功／Operation、上限與重試語意須於 WI-14 審查；目前不將 First 的 batch API 或 M17 自動擴張成已核定 Second 契約。
+
+管理者「作業完成」對應 CloseReportConfig，僅關閉作業設定。提前關閉及未完成學校處置仍依 Q01；UI 的多選完成檢核不能被綁到 Close。第一階段核章上傳成功即作業結束，不能增加校方 CompleteSchoolVerification 命令；Second 內部完成仍依 BR14 準備公開。
+
 ## L5：HTTP 映射
 
 所有路由前置`/v1/`。以下模板依AIP的`name`／`parent`綁定表示，`*`代表單一ID，不是客戶端可傳入的萬用字元。一般Create／Get／Update／custom同步成功回200，List回資源集合與nextPageToken。

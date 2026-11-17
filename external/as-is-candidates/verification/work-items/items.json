@@ -1,0 +1,1529 @@
+{
+  "schema_version": "verification-work-items.candidate.v1",
+  "status": "candidate/pending-review",
+  "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
+  "legacy_revision": "aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5",
+  "description": "候選排程與驗收設計；非正式測試案例清單或可直接執行的工作流。每項受 README 共通門檻約束。",
+  "items": [
+    {
+      "id": "WI-01",
+      "order": 1,
+      "title": "現況基線、資料結構與全部寫入路徑",
+      "phase": "準備",
+      "kind": "preparation",
+      "depends_on": [],
+      "responsible_roles": [
+        "分析",
+        "DBA",
+        "舊系統維護者",
+        "獨立審查者"
+      ],
+      "assignee": null,
+      "trace": [
+        "O01–O19",
+        "D01–D21",
+        "X01",
+        "X06"
+      ],
+      "decision_or_evidence_gates": [
+        "X01",
+        "X06"
+      ],
+      "prerequisites": [
+        "確認可讀取的資料庫、去識別化樣本授權與維護窗口；指派資料提供者、獨立審查者及回覆期限。"
+      ],
+      "deliverables": [
+        "四個 Qa Controller 到 Service／Repository／View 的完整依賴圖與入口、寫入者清冊。",
+        "現行 DDL、索引、約束、trigger／SP／job／View 快照及來源版本；21 個已知物件的對照與新增依賴說明。",
+        "重複、孤兒、狀態值、期別、檔案關聯剖析；舊站可重現輸出與環境失敗基線；獨立複核紀錄。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-01-A01",
+          "given": "已有 41 個來源檔與靜態 schema 證據，並取得指定資料庫快照。",
+          "when": "逐項對照現行定義與全部寫入路徑。",
+          "then": "每個物件及入口都有來源、版本、差異處置或明確缺口；不把 SSDL、原型交易當現行 DB 及正式寫入證明。"
+        }
+      ],
+      "failure_conditions": [
+        "漏列匯入、背景作業或直接 SQL 寫入者；資料樣本無法定位來源。",
+        "以文件連結檢查或 18 項模擬取代 Phase 0 審查。"
+      ],
+      "termination_conditions": [
+        "目標資料庫或資料存取授權無法確認時，立即停止外部資料讀取；發現正式資料暴露則封存證據並通知負責人。"
+      ],
+      "restart_conditions": [
+        "完成目標及授權核對、補齊缺口與獨立複核後重新執行對照。"
+      ],
+      "success_conditions": [
+        "母體清冊一致、X01/X06 的本範圍必要證據齊備，維護方及獨立審查者確認 Phase 0 通過。"
+      ]
+    },
+    {
+      "id": "WI-02",
+      "order": 2,
+      "title": "外部介接查證與剩餘問題分派",
+      "phase": "準備",
+      "kind": "preparation",
+      "depends_on": [
+        "WI-01"
+      ],
+      "responsible_roles": [
+        "分析",
+        "身分管理",
+        "供數維護",
+        "報表維護",
+        "維運",
+        "內部檢核及發布維護"
+      ],
+      "assignee": null,
+      "trace": [
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X08",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10"
+      ],
+      "decision_or_evidence_gates": [
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X08"
+      ],
+      "prerequisites": [
+        "WI-01 基線通過；各介接維護者與可取得的測試環境已具名。"
+      ],
+      "deliverables": [
+        "IdentityServer 主體／能力／學校／表冊對照及去識別化案例；不保存 token 秘密。",
+        "供數版本與異動配對、報表版本及樣本、儲存／郵件隔離環境、Second 任務與發布交接契約。",
+        "Q01–Q10 剩餘子問題的證據、決定者、回覆期限及阻擋的 WI；M01–M17 與 Q04 不重問。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-02-A01",
+          "given": "一張表冊有 150 校，資料提供者只提供兩校異動；Second 內部流程尚待查證。",
+          "when": "向維護方核對配對、版本可見時點與 Second 任務來源。",
+          "then": "可以獨立驗證兩校配對；Second 粒度及角色有實證，缺漏列 open 並綁定依賴項，不借用排除的 Qc Controller 補猜。"
+        }
+      ],
+      "failure_conditions": [
+        "把管理者人工輸入當供數權威而沒有裁定；以舊帳號名稱猜 IdentityServer subject。",
+        "缺口沒有負責人、期限或受阻工作項。"
+      ],
+      "termination_conditions": [
+        "查證需要分析已排除的四個 Qc Controller 或改動外部系統時，停止該擴張作業並提出邊界變更。"
+      ],
+      "restart_conditions": [
+        "由原範圍內來源補證據，或取得明確範圍變更後再查證。"
+      ],
+      "success_conditions": [
+        "必要介接事實可追溯；尚待業務取捨均有負責人及期限；此項完成不代表所有政策已核定或下游可直接實作。"
+      ]
+    },
+    {
+      "id": "WI-03",
+      "order": 3,
+      "title": "核定等價範圍、切換模型與切片順序",
+      "phase": "準備",
+      "kind": "preparation",
+      "depends_on": [
+        "WI-01",
+        "WI-02"
+      ],
+      "responsible_roles": [
+        "業務放行者",
+        "架構",
+        "QA",
+        "維運"
+      ],
+      "assignee": null,
+      "trace": [
+        "D01–D21",
+        "M01–M17",
+        "Q08",
+        "Q09",
+        "X06"
+      ],
+      "decision_or_evidence_gates": [
+        "Q08",
+        "Q09"
+      ],
+      "prerequisites": [
+        "Phase 0 已通過；原始 O/D 與 M 裁定可追溯；放行與回退責任人具名。"
+      ],
+      "deliverables": [
+        "O→D 處置表、已核定等價清單及變更清單；不覆寫原始觀察。",
+        "cutover-plan 十項：粒度、共存、同步、正本時點、凍結、對帳、go/no-go、回退、不可回退點、下線。",
+        "有依賴圖支撐的切片順序 ADR、保留範圍與可容忍中斷；未知項的責任人、期限及受阻 WI。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-03-A01",
+          "given": "舊進度可能重複計數，M01 要求按學校期別表冊共用完成。",
+          "when": "審核該行為的等價或核准變更分類與切換方案。",
+          "then": "新舊差異有核定 D 可解釋；不把舊缺陷列為必須複製；每個切片有可驗證入口及回退方式。"
+        }
+      ],
+      "failure_conditions": [
+        "migrate 類 D 尚 open、缺等價判準或歷史保留範圍。",
+        "先開發再猜正本時點／同步／回退；未知項未綁定禁止開始的切片。"
+      ],
+      "termination_conditions": [
+        "切換方案存在無人負責的不可回退步驟，或需超出可容忍中斷時窗時，停止核定與實作放行。"
+      ],
+      "restart_conditions": [
+        "業主核定變更或可回退替代方案，重新檢查五項遷移進入條件。"
+      ],
+      "success_conditions": [
+        "遷移規範五項進入條件通過；十項切換模型有核定答案或受控 unknown，unknown 依賴的工作仍不得開始。"
+      ]
+    },
+    {
+      "id": "WI-04",
+      "order": 4,
+      "title": "規格升格、API 契約與可執行驗收環境",
+      "phase": "準備",
+      "kind": "preparation",
+      "depends_on": [
+        "WI-03"
+      ],
+      "responsible_roles": [
+        "架構",
+        "API 開發",
+        "QA",
+        "業務審查者"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR09",
+        "K01–K10",
+        "X07",
+        "AC01–AC32",
+        "E1–E15",
+        "BR17",
+        "BR18",
+        "X09"
+      ],
+      "decision_or_evidence_gates": [
+        "X07"
+      ],
+      "prerequisites": [
+        "WI-03 通過；本輪要升格的對應規則與情境已核定；選定可建置測試的服務環境。"
+      ],
+      "deliverables": [
+        "本範圍 L1–L6 的追溯、審查與 promotion 紀錄；Google API 設計提案逐操作審查。",
+        "首批已核定操作的 OpenAPI／必要協定契約、API 版本與錯誤規格；其餘操作維持待審查。",
+        "Test Plan 與獨立案例清單：受測入口、真實依賴／替身、OS/SDK、工作目錄及命令、獨立預期值；效能與故障回復門檻須核定數值。",
+        "核定即時進度的更新／失聯延遲門檻與跨頁一致性；確認 UI 用語到操作契約的映射，Second 內部批次另審 K10。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-04-A01",
+          "given": "既有 Linux 環境無法建置舊 .NET Framework Web 專案。",
+          "when": "在選定環境執行基線與首批契約檢查。",
+          "then": "保存可重現命令及實際結果；環境錯誤不得當有效 RED；不得沿用前次 commit 例外冒稱本輪測試通過。"
+        }
+      ],
+      "failure_conditions": [
+        "只有 Swagger 畫面而沒有可查核契約；案例預期值直接取受測實作。",
+        "未核定的檔案上限、批次上限、冪等保存期或性能數值被當正式規則。"
+      ],
+      "termination_conditions": [
+        "基線仍不可執行，或契約依賴尚未核定的業務行為時，停止該操作實作。"
+      ],
+      "restart_conditions": [
+        "補齊環境或操作所依賴規格核准，取得可執行基線後再開始。"
+      ],
+      "success_conditions": [
+        "首批操作完成業務／架構／QA 審查，測試環境可重現；後續每個 WI 仍須先核定自己的 L4/L5 與 L6 判準。"
+      ]
+    },
+    {
+      "id": "WI-05",
+      "order": 5,
+      "title": "IdentityServer 接合與資源授權",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-04"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "身分管理",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR01",
+        "BR09",
+        "BR13",
+        "BR14",
+        "AC01",
+        "AC15",
+        "AC18",
+        "X02"
+      ],
+      "decision_or_evidence_gates": [
+        "X02"
+      ],
+      "prerequisites": [
+        "issuer、audience、主體映射、能力與學校／表冊／內部任務授權來源及故障拒絕政策核定。"
+      ],
+      "deliverables": [
+        "API 身分接合與資源授權、實際操作者稽核、契約測試及隔離環境驗證報告。",
+        "無 token、錯 audience、跨校、無表冊權、管理者代填及學校存取 Second 的負向證據。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-05-A01",
+          "given": "甲校 A 與 B 有不同表冊權限，乙校 C 有自己的有效身分。",
+          "when": "C 直接請求甲校 ReportCheck。",
+          "then": "拒絕且零寫入，不洩漏甲校內容；A/B 的共享完成不擴張表冊操作權。"
+        },
+        {
+          "id": "WI-05-A02",
+          "given": "管理者已解鎖甲校表冊。",
+          "when": "管理者嘗試代甲校回報。",
+          "then": "仍拒絕且零寫入；解鎖不產生代填權限。"
+        }
+      ],
+      "failure_conditions": [
+        "僅前端限制、只驗 token 未驗資源、授權服務故障時放行。"
+      ],
+      "termination_conditions": [
+        "任何越權讀寫、敏感 token 寫入日誌，立即停用受影響入口並保留去識別化證據。"
+      ],
+      "restart_conditions": [
+        "修正授權根因，輪替必要憑證並重跑全部授權拒絕案例。"
+      ],
+      "success_conditions": [
+        "AC01/15/18 的對應授權斷言通過，既有 IdentityServer 隔離環境接合有實證；不新增登入系統。"
+      ]
+    },
+    {
+      "id": "WI-06",
+      "order": 6,
+      "title": "持久化、版本、交易與稽核骨幹",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-05"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "DBA",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "K01",
+        "K04",
+        "K05",
+        "AC06",
+        "AC07",
+        "AC14",
+        "X01"
+      ],
+      "decision_or_evidence_gates": [
+        "X01"
+      ],
+      "prerequisites": [
+        "新邏輯模型、唯一性、稽核、版本及恢復策略核定；可用隔離 SQL Server。"
+      ],
+      "deliverables": [
+        "正式候選 schema／可回退 migration、主資料與歷史／稽核一致提交、並行與冪等設計。",
+        "兩輪新增更新、提交中途故障、重送及回退對帳證據；版本與來源鍵映射。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-06-A01",
+          "given": "一筆學校檢核更新準備同時寫主資料與稽核。",
+          "when": "在同次交易的稽核寫入處注入失敗。",
+          "then": "本筆主資料及稽核均不留下部分提交；重試只完成一次。"
+        },
+        {
+          "id": "WI-06-A02",
+          "given": "兩個請求持相同舊 etag。",
+          "when": "第二個請求在第一個已提交後寫入。",
+          "then": "回版本衝突，不能覆蓋第一筆成功結果。"
+        }
+      ],
+      "failure_conditions": [
+        "主資料成功而稽核失敗；不同主體共用去重結果；以原型 SQL 代替正式路徑驗收。"
+      ],
+      "termination_conditions": [
+        "migration 指向非核定資料庫或回退會遺失既有寫入，立即停止執行。"
+      ],
+      "restart_conditions": [
+        "完成目標核對及可回復性演練，重新取得開始前資料快照。"
+      ],
+      "success_conditions": [
+        "AC06/07/14 的骨幹部分通過；唯一性、版本、稽核及回復證據經獨立複核。"
+      ]
+    },
+    {
+      "id": "WI-07",
+      "order": 7,
+      "title": "期程、表冊設定、授權清單與全校進度",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-06"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "業務",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "C01",
+        "C03",
+        "BR10",
+        "BR11",
+        "BR12",
+        "AC11",
+        "AC17",
+        "AC20",
+        "E1",
+        "E4",
+        "BR17",
+        "BR18",
+        "AC26",
+        "AC27",
+        "AC28",
+        "AC31",
+        "X09"
+      ],
+      "decision_or_evidence_gates": [
+        "Q01",
+        "X09"
+      ],
+      "prerequisites": [
+        "Q01 剩餘期程調整、提前 Close、適用集合增減與零表冊處理已裁定；時區與截止邊界明確。",
+        "第一階段三色規則已按 M18 確認；X09 即時更新門檻與一致性方案核定。"
+      ],
+      "deliverables": [
+        "階段／表冊設定 API、個人授權清單與校級進度投影、分頁排序及設定稽核。",
+        "兩階段及跨期隔離、截止未完成原因與配置變更驗收報告。",
+        "所有適用學校（含零回報者）的即時進度 API：計數、核章、progressState、原因及新鮮度；本期 First／Second 建立與管理 Close。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-07-A01",
+          "given": "全校負責 10 表，A 只看得到 3 表且都已完成，其他 7 表中有 1 表未完成。",
+          "when": "查詢校級進度。",
+          "then": "分母為 10、完成 9、待檢 1，不能按 A 的個人清單回全校完成。"
+        },
+        {
+          "id": "WI-07-A02",
+          "given": "甲校有未完成表，乙校已完成；已到期程結束。",
+          "when": "查詢截止後狀態。",
+          "then": "甲校保留未完成原因，乙校及已完成個別表不反轉；First 與 Second 各自計算。"
+        },
+        {
+          "id": "WI-07-A03",
+          "given": "所選期別四校各10表，完成數依序為0、4、10、10；只有最後一校本次核章有效。",
+          "when": "查詢全部適用學校進度。",
+          "then": "四校皆列出，狀態依序未開始／進行中／進行中／全部完成，供 UI 映成紅／黃／黃／綠；數字與核章使用同一口徑。"
+        },
+        {
+          "id": "WI-07-A04",
+          "given": "管理者要在 P1 對同一既有表冊建立 First 與 Second 作業。",
+          "when": "分別依階段變體建立一筆作業設定。",
+          "then": "期別及階段明確且隔離，不新增任何學校完成結果；非法階段與學校建立請求拒絕。"
+        }
+      ],
+      "failure_conditions": [
+        "跨期 join、重複計數、分母受個人權限污染；到期自動補完成。",
+        "零回報學校被漏列；部分已完成仍顯紅；全表完成但未核章顯綠；查詢失敗填0或用不同版本拼成綠。"
+      ],
+      "termination_conditions": [
+        "配置操作將改寫歷史分母而沒有核定規則，停止該設定操作。",
+        "進度來源無法確認版本或超過核定新鮮度門檻時，停止宣告最新狀態，回報可追溯的過期／異常。"
+      ],
+      "restart_conditions": [
+        "補齊規則並對現有適用集合與歷史版本完成影響對照。"
+      ],
+      "success_conditions": [
+        "AC11/17/20 對應進度斷言通過；設定、清單與期程有統一可追溯口徑。",
+        "AC26/27/28/31 的 API 部分通過；Close 未完成處置依 Q01，禁止代校補完成。"
+      ]
+    },
+    {
+      "id": "WI-08",
+      "order": 8,
+      "title": "單筆檢核、問題備註與核章前撤回",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-07"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR01",
+        "BR02",
+        "BR15",
+        "AC01",
+        "AC06",
+        "AC07",
+        "AC22",
+        "AC23",
+        "E2",
+        "E3",
+        "BR18",
+        "AC29"
+      ],
+      "decision_or_evidence_gates": [],
+      "prerequisites": [
+        "單筆回報與撤回操作契約核定；校級進度、版本及稽核骨幹可用。"
+      ],
+      "deliverables": [
+        "Respond／Withdraw、不可變歷史與當前結果查詢、總表版本失效規則。",
+        "問題備註、同校共享、撤回重送及未授權零寫入證據；與真正上傳競爭的整合測試交 WI-11。",
+        "正確無誤快速檢核共用 Respond 規則，以本次空問題備註建立歷史；不靜默清除原有問題或繞過鎖定。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-08-A01",
+          "given": "全校 10 表已完成、尚未上傳；操作者有其中一表操作權。",
+          "when": "撤回該表檢核。",
+          "then": "該表回未檢核、完成 9／待檢 1；原備註與操作者留存、舊總表失效，重送不再扣數。"
+        },
+        {
+          "id": "WI-08-A02",
+          "given": "一表資料有問題、校方有權且在作業期間。",
+          "when": "送出含問題備註的回報。",
+          "then": "本表完成且備註保留，不等待外部資料修正。"
+        },
+        {
+          "id": "WI-08-A03",
+          "given": "校方有權、期程開放且指定表冊目前版本尚未檢核。",
+          "when": "按正確無誤（快速檢核）。",
+          "then": "只完成指定表冊、記實際操作者且本次問題備註為空；保留舊歷史，不產生核章或關閉設定。"
+        }
+      ],
+      "failure_conditions": [
+        "撤回刪掉歷史；問題備註阻擋完成；非完成項目可撤回；重試再扣數。",
+        "快速檢核未驗版本、期程或權限，或把舊備註及歷史清空。"
+      ],
+      "termination_conditions": [
+        "撤回導致其他校／表或來源資料被修改，停止寫入並執行本筆回復及範圍核對。"
+      ],
+      "restart_conditions": [
+        "受影響範圍恢復並通過版本、歷史與重送測試。"
+      ],
+      "success_conditions": [
+        "AC01/22 及 AC23 的本切片斷言通過，跨校及截止後零寫入；上傳競爭未測部分明列交接，整體 AC23 不得提前標 PASS。",
+        "AC29 快速檢核成功與拒絕斷言通過；與一般檢核一致。"
+      ]
+    },
+    {
+      "id": "WI-09",
+      "order": 9,
+      "title": "批次部分成功、結果查詢與中斷恢復",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-08"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR16",
+        "K02",
+        "AC08",
+        "AC24",
+        "AC25",
+        "E2",
+        "E10",
+        "BR18",
+        "AC30"
+      ],
+      "decision_or_evidence_gates": [],
+      "prerequisites": [
+        "單筆操作驗收通過；Operation、逐筆結果、授權、重試與保留期契約核定。"
+      ],
+      "deliverables": [
+        "批次完成與 Operation 查詢服務；逐筆結果持久化及中斷對帳／續作。",
+        "逐筆失敗、整體受理拒絕、成功後撤回再恢復、跨截止與重送證據。",
+        "多選完成 API 明確處理選取清單，顯示逐筆結果，不能把操作綁到管理 Close 或擴大選取範圍。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-09-A01",
+          "given": "10 筆皆通過業務前置，第 4 筆發生可確認的儲存失敗。",
+          "when": "執行批次完成。",
+          "then": "保留 9 成功、1 失敗、0 待處理，以原始 index 定位失敗；只有失敗筆可用新請求補做。"
+        },
+        {
+          "id": "WI-09-A02",
+          "given": "批次部分已提交且其中一個成功項後來被合法撤回。",
+          "when": "重啟中斷的批次處理。",
+          "then": "對帳後不重做已提交項；該表維持撤回狀態；尚未處理項重新驗期程及權限。"
+        }
+      ],
+      "failure_conditions": [
+        "單筆失敗回滾其他成功、只給整批布林值、重播重新完成已撤回項。"
+      ],
+      "termination_conditions": [
+        "無法判定某筆是否已提交時停止該筆重試；若結果帳本損毀則停止整批續作，保留已確認成功。"
+      ],
+      "restart_conditions": [
+        "以持久化交易／稽核結果對帳確認各筆狀態，再從未完成項恢復；不猜成功或失敗。"
+      ],
+      "success_conditions": [
+        "AC08/24/25 全部通過；部分成功是業務允許結果，測試必須完整驗證 9＋1，不能把測試本身失敗當部分成功放行。"
+      ]
+    },
+    {
+      "id": "WI-10",
+      "order": 10,
+      "title": "表冊預覽、資料包與核章總表",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-08",
+        "WI-09"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "報表維護",
+        "業務",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "C04",
+        "C06",
+        "BR12",
+        "AC13",
+        "AC17",
+        "AC22",
+        "E5",
+        "E9",
+        "BR18"
+      ],
+      "decision_or_evidence_gates": [
+        "Q06",
+        "X04"
+      ],
+      "prerequisites": [
+        "版面／必要欄位、學校包與管理者全校包保留範圍核定；取得獨立正式樣本及版本介接。"
+      ],
+      "deliverables": [
+        "授權預覽與資料包下載、全校門檻控制的總表與快照。",
+        "逐列逐欄、型別、排序、備註、期別、版本與 checksum 對照報告。",
+        "依 legacy 核章表預覽／列印資訊架構交付有效版本總表；僅 First 適用。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-10-A01",
+          "given": "全校 10 表完成 9 表，個人可見 3 表皆完成。",
+          "when": "直接請求核章總表下載。",
+          "then": "拒絕；不能用個人完成代替全校門檻；一般資料包不自行套用核章門檻。"
+        },
+        {
+          "id": "WI-10-A02",
+          "given": "舊總表已下載後，一表被撤回或資料版本變更。",
+          "when": "再次使用舊總表版本下載。",
+          "then": "拒絕過期快照；重新完成後取得新版本總表。"
+        }
+      ],
+      "failure_conditions": [
+        "只比檔案大小；下載內容與檢核資料版本不一致；任意 URL／實體路徑外洩。"
+      ],
+      "termination_conditions": [
+        "報表供應者無法提供一致版本或獨立樣本時停止該下載能力驗收，不自行重寫表冊計算。"
+      ],
+      "restart_conditions": [
+        "取得可核對的版本內容與樣本，重新執行逐欄比較。"
+      ],
+      "success_conditions": [
+        "AC13/17 及總表失效情境通過；Q06 範圍內輸出與核定版面一致。"
+      ]
+    },
+    {
+      "id": "WI-11",
+      "order": 11,
+      "title": "核章整組上傳、證據保存與立即鎖定",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-10"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "儲存維運",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR04",
+        "BR05",
+        "AC03",
+        "AC06",
+        "AC09",
+        "AC13",
+        "AC23",
+        "E6",
+        "E7",
+        "E13",
+        "BR17",
+        "AC26"
+      ],
+      "decision_or_evidence_gates": [
+        "Q05",
+        "X05"
+      ],
+      "prerequisites": [
+        "檔案格式、每檔／整組大小、數量、保留、讀取權及傳輸方案核定；真實儲存隔離環境可用。"
+      ],
+      "deliverables": [
+        "整組核章提交、歷史檔讀取、快照校驗及成功立即鎖定。",
+        "檔案／metadata 故障補償與清理紀錄；與撤回、來源版本變更的並行驗收。",
+        "成功整組上傳後，校級進度由待核章黃色語意轉為全部完成綠色語意；過期附件不計。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-11-A01",
+          "given": "全校已完成且總表有效，提交含兩個合規檔案。",
+          "when": "第二個檔案持久化失敗。",
+          "then": "整次不結束、不產生有效核章；已暫存檔可追蹤清理，重試不重複有效提交。"
+        },
+        {
+          "id": "WI-11-A02",
+          "given": "撤回與上傳針對同一核章要求並行。",
+          "when": "依序製造兩種先提交順序。",
+          "then": "撤回先成功則舊快照上傳被拒；上傳先成功則撤回被鎖定拒絕；不存在兩者同時有效。"
+        }
+      ],
+      "failure_conditions": [
+        "只成功一檔便結束；上傳後仍需確認完成按鈕；刪檔能解鎖；大小／格式只驗前端。"
+      ],
+      "termination_conditions": [
+        "證據檔不可讀、metadata 與實體不一致或無法補償，停止對外宣告成功並保留原鎖定事實與修復紀錄。"
+      ],
+      "restart_conditions": [
+        "逐檔對帳、恢復或清理完成，再重跑整組提交及競爭案例。"
+      ],
+      "success_conditions": [
+        "AC03/09/23 及相關下載／競爭斷言通過；正式同等儲存邊界實測，成功提交立即結束且無自助解鎖途徑。"
+      ]
+    },
+    {
+      "id": "WI-12",
+      "order": 12,
+      "title": "管理者解鎖及重新核章",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-11"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "業務",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR06",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR13",
+        "AC04",
+        "AC05",
+        "AC16",
+        "AC18",
+        "E14",
+        "E15"
+      ],
+      "decision_or_evidence_gates": [
+        "Q03"
+      ],
+      "prerequisites": [
+        "解鎖未修改的舊核章效力、提前撤銷及期程變動對 grant 的影響已裁定。"
+      ],
+      "deliverables": [
+        "單表／整校同期解鎖、必要的撤銷操作與期限稽核；修改後新核章義務與再次鎖定。",
+        "精準範圍、截止邊界、未修改與重新上傳後舊 grant 失效證據。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-12-A01",
+          "given": "甲校 P1 已核章，管理者只解鎖 R1，P2 與乙校皆存在。",
+          "when": "甲校修改 P1/R1。",
+          "then": "只有指定表可改；舊核章失效且需新總表再上傳；P1 其他表完成、P2 與乙校不變。"
+        },
+        {
+          "id": "WI-12-A02",
+          "given": "甲校在期限前重新上傳完成，原 grant 的期程尚未結束。",
+          "when": "再用舊 grant 修改。",
+          "then": "拒絕且零寫入；完成上傳已消耗本輪例外。"
+        }
+      ],
+      "failure_conditions": [
+        "可自行指定超期期限、擴大到他校、管理者代填、未裁定就假定解鎖不影響舊核章。"
+      ],
+      "termination_conditions": [
+        "grant 範圍擴大或截止後仍授權寫入，停止該授權路徑並核對受影響紀錄。"
+      ],
+      "restart_conditions": [
+        "修正並確認授權與期程一致，重跑單表／整期與截止邊界。"
+      ],
+      "success_conditions": [
+        "AC04/05/16/18 通過，Q03 對應案例已定案且實測；不得以提案代替裁定。"
+      ]
+    },
+    {
+      "id": "WI-13",
+      "order": 13,
+      "title": "可信供數異動與精準再檢核",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-11",
+        "WI-12"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "供數維護",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR03",
+        "BR04",
+        "K05",
+        "AC02",
+        "AC06",
+        "AC07",
+        "E11",
+        "E12"
+      ],
+      "decision_or_evidence_gates": [
+        "Q02",
+        "X03"
+      ],
+      "prerequisites": [
+        "供數權威、衍生表冊配對、初始版本、版本順序與資料可見時點核定；具獨立配對證據。"
+      ],
+      "deliverables": [
+        "來源異動接收、去重、順序檢查、精準重開與核章要求更新。",
+        "150 校配對對帳、跨表／跨期不變、重送、亂序、來源未可見及上傳競爭證據。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-13-A01",
+          "given": "R1 有 150 校完成，獨立供數清單只列 P1 的甲乙 R1 已異動。",
+          "when": "套用一次來源異動批次。",
+          "then": "只重開兩個配對；其餘 148 校、甲乙其他表及其他期不變；甲乙舊核章不能充當新義務。"
+        },
+        {
+          "id": "WI-13-A02",
+          "given": "相同來源批次已完整套用。",
+          "when": "重送同批同內容。",
+          "then": "不新增重驗輪次或重複失效紀錄；同批不同內容拒絕。"
+        }
+      ],
+      "failure_conditions": [
+        "用學校與表冊清單交叉組合、全校全表重開、亂序覆蓋新版本、資料未可讀就先開放重驗。"
+      ],
+      "termination_conditions": [
+        "來源無法證明異動配對或順序時停止套用；提交結果不明則先對帳，不盲目重播。"
+      ],
+      "restart_conditions": [
+        "來源完成提交並提供可驗證版本鏈，消費端對帳後再續作。"
+      ],
+      "success_conditions": [
+        "AC02/06/07 的來源情境通過；供數權威有真實介接證據，150 校模擬單獨通過不能宣稱來源辨識已驗證。"
+      ]
+    },
+    {
+      "id": "WI-14",
+      "order": 14,
+      "title": "第二階段內部檢核",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-07",
+        "WI-08",
+        "WI-13"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "內部檢核負責人",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR14",
+        "AC19",
+        "AC20",
+        "X08",
+        "BR18",
+        "AC32",
+        "K10"
+      ],
+      "decision_or_evidence_gates": [
+        "X08",
+        "K10"
+      ],
+      "prerequisites": [
+        "Second 任務粒度、分派與權限、可操作期程、資料版本已查明並核定。",
+        "Second 快速檢核與多選完成的內部批次契約已審查；不得把 First 的校方 batch 直接套用。"
+      ],
+      "deliverables": [
+        "獨立的內部任務清單／檢核／進度、操作者歷史與準備公開投影。",
+        "學校拒絕、內部跨任務拒絕、First/Second 隔離及免核章證據。",
+        "內部快速檢核及多選完成能力與逐筆結果；依核定 K10 處理失敗／重試，不要求列印或上傳核章。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-14-A01",
+          "given": "學校帳號有第一階段檢核權；另有內部人員被指派 Second 任務。",
+          "when": "學校帳號直接請求 Second 檢核入口。",
+          "then": "拒絕且零寫入，不因第一階段權限而取得內部權限。"
+        },
+        {
+          "id": "WI-14-A02",
+          "given": "Second 只有最後一項任務尚未完成。",
+          "when": "被指派內部人員完成該任務。",
+          "then": "保存實際操作者並結束檢核、標為準備公開；不產生核章附件待辦，不直接發布。"
+        }
+      ],
+      "failure_conditions": [
+        "Second 混入校方分母、要求核章、以管理者代校填寫實作內部檢核。",
+        "Second 操作寫入校方回報或以校方批次 parent 處理；未核定內部批次語意便視同驗收通過。"
+      ],
+      "termination_conditions": [
+        "任務粒度與新證據矛盾時停止建置／改寫該批任務，回到 X08 補查。"
+      ],
+      "restart_conditions": [
+        "核定修正映射及歷史影響，重新建立獨立預期任務集合。"
+      ],
+      "success_conditions": [
+        "AC19/20 通過；兩階段結果、參與者與核章義務分離，內部完成可追溯。",
+        "AC32 內部操作的 API 部分在 K10 核定後通過；原校方批次邊界不變。"
+      ]
+    },
+    {
+      "id": "WI-15",
+      "order": 15,
+      "title": "催辦、派送與可查失敗結果",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-07",
+        "WI-11",
+        "WI-14"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "郵件維運",
+        "業務",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "C05",
+        "K07",
+        "AC12",
+        "E8"
+      ],
+      "decision_or_evidence_gates": [
+        "Q07",
+        "X05"
+      ],
+      "prerequisites": [
+        "收件人、副本、節流與重試政策核定；隔離郵件 sink 及服務契約可用。"
+      ],
+      "deliverables": [
+        "催辦請求與派送紀錄、收件／內容快照、嘗試及接受狀態分離。",
+        "缺表、只缺核章、已完成、SMTP 失敗與接受後失聯的驗收報告。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-15-A01",
+          "given": "甲校檢核已完成但欠核章，乙校已全部完成。",
+          "when": "分別建立一次催辦請求。",
+          "then": "甲校內容明確指出待核章；乙校記略過且不寄送；入列不代表接受或送達。"
+        },
+        {
+          "id": "WI-15-A02",
+          "given": "郵件服務接受後連線中斷，無法確認客戶端取得結果。",
+          "when": "記錄該次派送結果。",
+          "then": "狀態保留未知及追蹤資訊，不能冒稱未寄出並無限制重寄。"
+        }
+      ],
+      "failure_conditions": [
+        "任取第一帳號收信、通知次數冒稱送達、Second 因缺附件被催辦。"
+      ],
+      "termination_conditions": [
+        "收件解析可能寄到未授權對象或測試連到正式寄信端時，立即停止派送。"
+      ],
+      "restart_conditions": [
+        "修正收件與環境設定，核對既有派送結果，再以隔離 sink 驗證。"
+      ],
+      "success_conditions": [
+        "AC12 通過，重試遵守核定政策；內容、次數與實際派送狀態可以對帳。"
+      ]
+    },
+    {
+      "id": "WI-16",
+      "order": 16,
+      "title": "準備公開狀態與發布邊界交接",
+      "phase": "API",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-11",
+        "WI-13",
+        "WI-14"
+      ],
+      "responsible_roles": [
+        "API 開發",
+        "發布維護",
+        "業務放行者",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR14",
+        "AC21",
+        "Q10",
+        "X08"
+      ],
+      "decision_or_evidence_gates": [
+        "Q10",
+        "X08"
+      ],
+      "prerequisites": [
+        "預定公開日、到日仍未完成的範圍、Second 實際發布時點與放行者核定；發布接收契約可測。"
+      ],
+      "deliverables": [
+        "帶期別、階段及版本的準備公開交接與稽核；具體重送／失敗處理。",
+        "排程尚未到、已到但未完成、Second 完成及交接失敗證據；不接管外部發布平台。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-16-A01",
+          "given": "First 已核章但尚未到公開日期。",
+          "when": "查詢或交接本期檢核結果。",
+          "then": "可以表達檢核結束與其版本，不能由 Verification 提前標成已公開。"
+        },
+        {
+          "id": "WI-16-A02",
+          "given": "已到公開日且部分學校未完成，Q10 已有核定政策。",
+          "when": "發布方評估本期可發布範圍。",
+          "then": "範圍符合核定政策；未完成檢核事實保留，不為發布補成完成。"
+        }
+      ],
+      "failure_conditions": [
+        "完成檢核直接發布；日期一到自動補完成；沒有接收方證據就稱介接完成。"
+      ],
+      "termination_conditions": [
+        "公開範圍未核定或接收版本不一致，停止發布交接並保留檢核事實。"
+      ],
+      "restart_conditions": [
+        "取得放行政策及版本對帳結果，重新驗證交接。"
+      ],
+      "success_conditions": [
+        "AC21 的所有分支經 Q10 核定後通過，外部發布責任與 Verification 準備公開責任可區分。"
+      ]
+    },
+    {
+      "id": "WI-17",
+      "order": 17,
+      "title": "歷史資料與核章附件搬移演練",
+      "phase": "資料",
+      "kind": "migration",
+      "depends_on": [
+        "WI-06",
+        "WI-11",
+        "WI-14",
+        "WI-16"
+      ],
+      "responsible_roles": [
+        "DBA",
+        "API 開發",
+        "業務資料負責人",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "Q08",
+        "X01",
+        "AC10",
+        "AC13",
+        "AC14",
+        "E3",
+        "E4",
+        "E10"
+      ],
+      "decision_or_evidence_gates": [
+        "Q08",
+        "X01"
+      ],
+      "prerequisites": [
+        "歷史保留、舊碼、重複、缺校及無法辨識期別處置核定；具授權去識別化正式樣本與附件。"
+      ],
+      "deliverables": [
+        "欄位／鍵／狀態／版本／附件對照、可重跑搬移工具與隔離清單。",
+        "首輪新增及次輪增量更新逐列逐欄對帳、checksum、故障與回退報告；原始來源留存。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-17-A01",
+          "given": "舊資料同校同表有重複結果、停用操作者及一筆缺期別的紀錄。",
+          "when": "依核定映射執行搬移。",
+          "then": "重複與歷史按 Q08 保留／映射；無法唯一歸屬者列隔離待處理，不猜期別或直接完成。"
+        },
+        {
+          "id": "WI-17-A02",
+          "given": "第一輪已搬移且核章實體檔可讀。",
+          "when": "執行包含新增與更新的第二輪。",
+          "then": "沒有重複有效結果或附件，更新與歷史可對帳，既有校期歸屬不漂移。"
+        }
+      ],
+      "failure_conditions": [
+        "只核對筆數或加總；無法歸屬資料自動補值；把 HAVE_FILE 當新版本核章證明。"
+      ],
+      "termination_conditions": [
+        "原始資料／檔案毀損或發生不可解釋差異，立即停止本輪並依演練程序回復，不刪除原始證據。"
+      ],
+      "restart_conditions": [
+        "釐清差異、取得必要業務裁定並重新準備可回退快照。"
+      ],
+      "success_conditions": [
+        "AC10/13/14 及 E3/E4/E10 的搬移情境通過；每個差異都有核定處置，隔離清單經資料負責人簽認。"
+      ]
+    },
+    {
+      "id": "WI-18",
+      "order": 18,
+      "title": "API 全流程與故障驗收",
+      "phase": "API 放行",
+      "kind": "acceptance",
+      "depends_on": [
+        "WI-05",
+        "WI-06",
+        "WI-07",
+        "WI-08",
+        "WI-09",
+        "WI-10",
+        "WI-11",
+        "WI-12",
+        "WI-13",
+        "WI-14",
+        "WI-15",
+        "WI-16",
+        "WI-17"
+      ],
+      "responsible_roles": [
+        "QA",
+        "業務驗收者",
+        "獨立審查者",
+        "API 開發"
+      ],
+      "assignee": null,
+      "trace": [
+        "AC01–AC32",
+        "E1–E15",
+        "X07",
+        "BR17",
+        "BR18",
+        "X09"
+      ],
+      "decision_or_evidence_gates": [
+        "X07",
+        "X09"
+      ],
+      "prerequisites": [
+        "WI-05–17 個別驗收及結案通過；相關 Q/K 全部定案；正式同等依賴與獨立資料可用。"
+      ],
+      "deliverables": [
+        "E1–E15、AC01–AC32 的 API 斷言追溯與實測證據；UI 呈現及操作斷言交 WI-19/20，WI-21 再彙核完整端到端結果，不提前標整案 PASS。",
+        "並行、截止、批次恢復、檔案補償、權限與效能／容量驗收；獨立複核與 API 放行紀錄。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-18-A01",
+          "given": "具兩個期別、兩階段、多校與 150 校單表的獨立資料集。",
+          "when": "沿正式 API 寫入路徑執行核定案例套件。",
+          "then": "每案有預期與實際差異、資料前後狀態及命令；所有必驗案例通過，未測或阻擋項不能計為通過。"
+        }
+      ],
+      "failure_conditions": [
+        "只有單元測試或模擬 PASS；AC23 競爭、AC25 中斷恢復等跨項案例漏驗。",
+        "效能門檻未核定便稱夠快，或使用被測轉換產生預期值。"
+      ],
+      "termination_conditions": [
+        "發現未核定業務差異、越權或不可回復資料損壞，停止 API 放行並退回對應 WI。"
+      ],
+      "restart_conditions": [
+        "對應 WI 修正與複核後重跑受影響案例及回歸；需求差異需新 D 核定。"
+      ],
+      "success_conditions": [
+        "E/AC 的本階段 API 斷言完整覆蓋且正式入口證據通過、零未解釋差異、獨立複核完成；清楚列出尚待 UI 驗收的斷言，由責任人簽認 API 可供 UI 接合。"
+      ]
+    },
+    {
+      "id": "WI-19",
+      "order": 19,
+      "title": "學校端 UI 與操作驗收",
+      "phase": "UI",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-18"
+      ],
+      "responsible_roles": [
+        "UI 開發",
+        "校方代表",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "BR01",
+        "BR02",
+        "BR05",
+        "BR12",
+        "BR15",
+        "BR16",
+        "AC17",
+        "AC22",
+        "AC24",
+        "BR17",
+        "BR18",
+        "AC26",
+        "AC29",
+        "AC30",
+        "AC32"
+      ],
+      "decision_or_evidence_gates": [],
+      "prerequisites": [
+        "API 放行；UI 流程、提示與可及性判準核定；校方代表及測試帳號已具備。",
+        "依 review/06 的 legacy 對照完成畫面審查；不把管理者 Close 按鈕放到學校完成流程。"
+      ],
+      "deliverables": [
+        "學校清單／預覽／單筆與批次回報／撤回／進度／總表／核章上傳畫面。",
+        "瀏覽器端操作錄證、批次逐筆失敗與補做、狀態刷新及使用者驗收。",
+        "依 legacy 的列表／明細分頁／檢核／列印流程提供正確無誤快速檢核、多選完成及色彩＋文字狀態；全校完成未核章仍黃。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-19-A01",
+          "given": "全校十表完成九表，其中失敗表冊由目前使用者負責。",
+          "when": "查看批次結果及校級進度。",
+          "then": "呈現九成功一失敗與原因、可補做失敗項；總表不能下載，不顯示全校完成。"
+        },
+        {
+          "id": "WI-19-A02",
+          "given": "全校已完成且使用者成功上傳核章整組檔案。",
+          "when": "顯示上傳結果。",
+          "then": "立即呈現結束與鎖定，沒有額外確認完成步驟，也沒有繼續修改入口。"
+        },
+        {
+          "id": "WI-19-A03",
+          "given": "全校10表已檢核，當前核章尚未上傳。",
+          "when": "開啟校級進度與核章功能。",
+          "then": "顯示黃色／進行中及待核章上傳；可列印有效總表，不能顯示綠色全部完成。"
+        },
+        {
+          "id": "WI-19-A04",
+          "given": "學校清單中明確選取10張可操作表，第4筆會失敗。",
+          "when": "按完成檢核。",
+          "then": "只送出選取範圍，逐筆顯示9成功1失敗及補做方式；不呼叫 Close；全校未達門檻仍黃色。"
+        }
+      ],
+      "failure_conditions": [
+        "前端自行重算不同完成口徑；用隱藏按鈕取代 API 授權；將上傳與結束拆成額外步驟。",
+        "按預覽即完成、全表檢核完成就變綠、全選擴到未授權校期，或以學校作業完成按鈕取代核章。"
+      ],
+      "termination_conditions": [
+        "UI 需要繞過 API 規則或依賴未核定操作時，停止該畫面接合並回到契約審查。"
+      ],
+      "restart_conditions": [
+        "API 與 UI 契約一致、修正可用操作後重跑校方任務。"
+      ],
+      "success_conditions": [
+        "校方核定任務均可完成，錯誤及部分成功可辨識；核心規則仍由 API 強制，校方代表簽認。",
+        "AC26/29/30/32 的校方 UI 部分通過；UI 與後端狀態及作用範圍一致。"
+      ]
+    },
+    {
+      "id": "WI-20",
+      "order": 20,
+      "title": "管理及內部檢核 UI",
+      "phase": "UI",
+      "kind": "implementation",
+      "depends_on": [
+        "WI-18",
+        "WI-19"
+      ],
+      "responsible_roles": [
+        "UI 開發",
+        "管理者",
+        "內部檢核代表",
+        "QA"
+      ],
+      "assignee": null,
+      "trace": [
+        "C01",
+        "C03",
+        "C05",
+        "C08",
+        "C09",
+        "BR13",
+        "BR14",
+        "AC04",
+        "AC12",
+        "AC18",
+        "AC19",
+        "BR17",
+        "BR18",
+        "AC26",
+        "AC27",
+        "AC28",
+        "AC31",
+        "AC32",
+        "X09"
+      ],
+      "decision_or_evidence_gates": [
+        "Q01",
+        "X09",
+        "K10"
+      ],
+      "prerequisites": [
+        "API 放行；管理者與 Second 內部角色、畫面範圍及資訊揭露已核定。"
+      ],
+      "deliverables": [
+        "期程／表冊設定、跨校進度、指定範圍解鎖、催辦、稽核與 Second 內部任務畫面。",
+        "管理與內部角色分離、解鎖範圍提示及零代填操作驗收紀錄。",
+        "legacy 風格的全校進度一覽：所有適用學校、紅黃綠＋文字＋數字、更新時間；其他帳號變更自動反映，失聯清楚標示。",
+        "建立本期 First／Second 表冊、管理作業完成 Close 與內部快速／多選檢核；角色入口分離。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-20-A01",
+          "given": "管理者選定甲校 P1/R1 解鎖。",
+          "when": "確認範圍後送出解鎖操作。",
+          "then": "畫面清楚顯示該校該期該表與截止時間，不提供代校完成按鈕；其他校期不受影響。"
+        },
+        {
+          "id": "WI-20-A02",
+          "given": "內部人員完成 Second 最後一個被指派任務。",
+          "when": "查看內部階段結果。",
+          "then": "顯示檢核結束與準備公開，無校方核章待辦，不混入 First 完成分母。"
+        },
+        {
+          "id": "WI-20-A03",
+          "given": "管理者開啟150校進度，甲校由另一帳號成功上傳本次核章，其他校不變。",
+          "when": "接收畫面自動更新。",
+          "then": "在核定延遲內甲校由黃轉綠且數字／版本一致，不需人工重整；其他校不誤變。"
+        },
+        {
+          "id": "WI-20-A04",
+          "given": "管理者操作本期表冊設定，尚有學校未完成，Close 政策已由 Q01 核定。",
+          "when": "按管理者作業完成。",
+          "then": "僅依核定政策關閉指定作業，不補學校結果或核章，也不自動發布；違反前置則零寫入。"
+        }
+      ],
+      "failure_conditions": [
+        "管理者／內部角色共用代填入口；預設全校解鎖；無權資料在隱藏欄位仍外洩。",
+        "部分已檢核仍紅、核章未上傳卻綠、漏列零回報學校、畫面只有手動刷新或失聯時仍冒稱即時。"
+      ],
+      "termination_conditions": [
+        "介面導致解鎖範圍與送出內容不同或越權揭露時，停止該操作並核對請求紀錄。",
+        "跨校畫面數字與版本無法核對或更新管道失效時，停止宣告即時，保留最後成功時間與可見錯誤。"
+      ],
+      "restart_conditions": [
+        "修正範圍確認及資料呈現，重跑角色與跨校拒絕案例。"
+      ],
+      "success_conditions": [
+        "管理與內部任務驗收通過，操作、API 稽核及畫面顯示範圍一致，代表角色簽認。",
+        "AC26–AC32 的管理及內部 UI 斷言通過；150 校更新延遲滿足核定 X09 門檻；Close 不改學校結果。"
+      ]
+    },
+    {
+      "id": "WI-21",
+      "order": 21,
+      "title": "端到端、切換與回退全程演練",
+      "phase": "切換",
+      "kind": "acceptance",
+      "depends_on": [
+        "WI-17",
+        "WI-18",
+        "WI-19",
+        "WI-20"
+      ],
+      "responsible_roles": [
+        "QA",
+        "維運",
+        "DBA",
+        "業務放行者",
+        "新舊維護者"
+      ],
+      "assignee": null,
+      "trace": [
+        "Q09",
+        "X07",
+        "AC01–AC32",
+        "E1–E15"
+      ],
+      "decision_or_evidence_gates": [
+        "Q09"
+      ],
+      "prerequisites": [
+        "UI/API 與資料搬移通過；正式候選部署設定、監控與告警、數值化窗口／對帳／回復門檻已核定。"
+      ],
+      "deliverables": [
+        "使用去識別化正式資料的全程演練、備份復原、增量搬移、對帳及實測 runbook。",
+        "切換後新寫入如何回復／補錄的證據；各步耗時、責任、觸發門檻與不可回退點簽核。",
+        "彙核 AC01–AC32 的 API 與 UI 全部斷言，特別驗證150校即時色彩、失聯恢復、兩階段角色及三種作業完成語意。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-21-A01",
+          "given": "演練環境完成首輪搬移且已有切換後新增回報與附件。",
+          "when": "觸發核定的回退程序。",
+          "then": "新寫入、歷史、檔案及稽核按核定方式保全，舊入口恢復且對帳一致；耗時不超過核定窗口。"
+        }
+      ],
+      "failure_conditions": [
+        "只還原 DB 不處理新檔案或新寫入；runbook 只有推測步驟；耗時或差異超門檻。"
+      ],
+      "termination_conditions": [
+        "演練指向正式發信／公開端，或不可回退點未簽核，立即終止該次演練並依程序復原。"
+      ],
+      "restart_conditions": [
+        "修正隔離與程序、核定必要變更後從已確認的恢復點重演。"
+      ],
+      "success_conditions": [
+        "端到端與實測切換／回退均通過，所有必備數值門檻滿足，業主取得可簽核的 go/no-go 報告。"
+      ]
+    },
+    {
+      "id": "WI-22",
+      "order": 22,
+      "title": "正式切換與觀察",
+      "phase": "切換",
+      "kind": "release",
+      "depends_on": [
+        "WI-21"
+      ],
+      "responsible_roles": [
+        "業務放行者",
+        "維運",
+        "DBA",
+        "新舊維護者"
+      ],
+      "assignee": null,
+      "trace": [
+        "Q09",
+        "X07"
+      ],
+      "decision_or_evidence_gates": [
+        "Q09"
+      ],
+      "prerequisites": [
+        "業主簽核本波 go/no-go；首波範圍、凍結與通知、備份、回退值班及觀察期已核定。"
+      ],
+      "deliverables": [
+        "正式凍結／最後增量／對帳／入口切換紀錄、正本時點與實際版本。",
+        "觀察期監控、缺陷與對帳報告；是否回退的決策及執行證據。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-22-A01",
+          "given": "本波核定學校期別已完成最後增量，對帳無未解釋差異。",
+          "when": "在核定窗口切換本波入口。",
+          "then": "只有核定範圍以新系統為正本，未切範圍不漂移；觀察期內新寫入與外部副作用可追溯。"
+        }
+      ],
+      "failure_conditions": [
+        "對帳不符仍切換、未凍結既有寫入、雙邊同時當正本、觀察期門檻未滿即結案。"
+      ],
+      "termination_conditions": [
+        "任何 go/no-go 項不滿足即 no-go；觀察期觸發核定回退條件即停止本波擴張並執行 runbook；不可回退點後依已簽核應變處理。"
+      ],
+      "restart_conditions": [
+        "完成回退／補救及影響對帳，重新演練與取得新一輪 go/no-go，不沿用前次放行。"
+      ],
+      "success_conditions": [
+        "本波切換成功且完整觀察期通過、對帳及監控達標，業主確認接受；實際發布仍由發布方依 Q10 執行。"
+      ]
+    },
+    {
+      "id": "WI-23",
+      "order": 23,
+      "title": "舊入口退役、歷史留存與維運交接",
+      "phase": "收尾",
+      "kind": "retirement",
+      "depends_on": [
+        "WI-22"
+      ],
+      "responsible_roles": [
+        "業主",
+        "維運",
+        "舊系統維護者",
+        "資料負責人"
+      ],
+      "assignee": null,
+      "trace": [
+        "Q08",
+        "Q09",
+        "X06"
+      ],
+      "decision_or_evidence_gates": [
+        "Q08",
+        "Q09"
+      ],
+      "prerequisites": [
+        "對應波次已完成觀察期；共用入口與其他模組依賴核對完成；保留期限及退役時間到期並核准。"
+      ],
+      "deliverables": [
+        "範圍內舊入口唯讀／關閉紀錄、依賴解除、歷史與附件可讀及備份還原驗證。",
+        "維運手冊、監控與事故處理、權限交接、資料保留／到期處置及退役簽認。"
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "WI-23-A01",
+          "given": "本波已接受且歷史保留方式核定，其他模組仍依賴共用 SysFile。",
+          "when": "關閉本波舊檢核寫入入口。",
+          "then": "本波不再經舊路徑寫入，歷史依政策可讀；共用 SysFile 與其他未遷移模組不被關閉。"
+        }
+      ],
+      "failure_conditions": [
+        "觀察期未完先下線、停掉共用依賴、歷史或附件無法讀回、沒有維運承接者。"
+      ],
+      "termination_conditions": [
+        "發現仍有範圍外依賴或保留期未滿，停止關閉／刪除；不得為達成進度移除證據。"
+      ],
+      "restart_conditions": [
+        "完成依賴移轉與歷史驗證，保留／退役責任人重新核准後執行。"
+      ],
+      "success_conditions": [
+        "核定範圍退役完成、歷史可讀與還原通過、維運正式接手；所有波次完成才可宣告整體遷移結案。"
+      ]
+    }
+  ],
+  "working_revision": "M01–M20；含即時進度與 legacy UI 補充",
+  "execution_state_ref": "external/as-is-candidates/verification/state.json"
+}
