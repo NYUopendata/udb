@@ -1525,5 +1525,49 @@
     }
   ],
   "working_revision": "M01–M20；含即時進度與 legacy UI 補充",
-  "execution_state_ref": "external/as-is-candidates/verification/state.json"
+  "execution_state_ref": "external/as-is-candidates/verification/state.json",
+  "execution_policy": {
+    "authority": "使用者2026-11-18回覆「是」，確認不把來源版本、舊站輸出及獨立複核全面設為前期阻擋。",
+    "decision_ref": "external/as-is-candidates/verification/work-items/goal-runbook.md#dependency-gates-2026-11-18",
+    "dependency_semantics": "depends_on維持交付依賴與優先順序；開始子成果時核對它實際消費的上游成果，不要求所有上游WI先整項結案。",
+    "entry_requirement": "每輪在state記錄消費的上游成果、證據、允許動作及仍受阻動作；未知政策不得自行補猜。",
+    "completion_requirement": "各WI原成功條件及獨立複核不變；準備、模擬、實作、正式接合與驗收分別記錄，未完成不得標DONE或ACCEPTED。",
+    "single_round_scope": "每輪只執行一個WI的一個可驗證成果；依優先順序選擇有可執行成果的項目。",
+    "deferred_evidence": [
+      {
+        "id": "READY-02",
+        "evidence": "既有來源部署版本與使用情況確認",
+        "retained_in": "WI-01",
+        "required_for": [
+          "WI-17:歷史搬移來源對帳",
+          "WI-18:正式新舊等價結論",
+          "WI-21:切換演練來源核對"
+        ],
+        "does_not_block": "依已讀來源及已確認需求進行API設計、隔離實作及合成測試。"
+      },
+      {
+        "id": "READY-03",
+        "evidence": "受控舊站輸出、核章與下載實際檔案",
+        "retained_in": "WI-01",
+        "required_for": [
+          "WI-10:版面與下載內容驗收",
+          "WI-11:實際附件讀取及保存驗收",
+          "WI-18:輸出相關API驗收"
+        ],
+        "does_not_block": "身分介接查證、核心規則設計與不依賴正式樣本的隔離實作；樣本未知不得自行宣稱等價。"
+      },
+      {
+        "id": "READY-04",
+        "evidence": "維護方及獨立複核",
+        "retained_in": "各WI驗收與結案",
+        "required_for": [
+          "WI-01:基線結案",
+          "各WI:受驗範圍結案",
+          "WI-18:API放行",
+          "WI-21:整體驗收"
+        ],
+        "does_not_block": "可追溯既有成果供後續不受影響子項使用；使用不等同複核完成。"
+      }
+    ]
+  }
 }

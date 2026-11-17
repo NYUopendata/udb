@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 23,
+  "state_revision": 24,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:09:31.334595+00:00",
+  "updated_at": "2026-11-17T22:24:47.143339+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -17,15 +17,15 @@
     "inputs": [
       {
         "path": "external/as-is-candidates/verification/work-items/items.json",
-        "sha256": "dc338464262e843409541f05601ca89e2188830a66faca9e9e4eccdd9ef62149"
+        "sha256": "a16f2cd98894ccb83d904629dfe6a63d87d1cc3323e9d3090e97ce567e6bbdb8"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/work-items.md",
-        "sha256": "d985f6ba76d27b47d444f25df9a54350c2d4f5d6ef4635f5c48caa1ee9ccdf23"
+        "sha256": "63670ace7d620b543fe3467ee2079ba91057843c09d8dbaf29a25b92b0ce9e79"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
-        "sha256": "42f291f01d47b1f9ddd494adb3615c911ec74dde1ffd64faf5b70898c381fdcf"
+        "sha256": "93456fa60103107c3f26210392db451534380b9cb360ee02698b9d876790d8db"
       },
       {
         "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
@@ -106,6 +106,48 @@
           "WI-01",
           "WI-02"
         ]
+      },
+      {
+        "round_id": "WI-01-0015",
+        "recorded_at": "2026-11-17T22:24:47.143339+00:00",
+        "path": "external/as-is-candidates/verification/work-items/items.json",
+        "previous_sha256": "dc338464262e843409541f05601ca89e2188830a66faca9e9e4eccdd9ef62149",
+        "sha256": "a16f2cd98894ccb83d904629dfe6a63d87d1cc3323e9d3090e97ce567e6bbdb8",
+        "user_statement": "是",
+        "confirmed_proposal": "部分來源版本、舊站實際輸出及獨立複核證據留到對應功能驗收補齊，不全面阻擋不受影響的設計與實作。",
+        "reason": "移除整項結案才可開始下游的全域限制，按當輪實際消費成果判定；保留全部驗收條件。",
+        "impact": "23個WI、45個情境、depends_on、成功條件、M01–M20、BR及AC不變。",
+        "affected_items": [
+          "WI-01..WI-21"
+        ]
+      },
+      {
+        "round_id": "WI-01-0015",
+        "recorded_at": "2026-11-17T22:24:47.143339+00:00",
+        "path": "external/as-is-candidates/verification/work-items/work-items.md",
+        "previous_sha256": "d985f6ba76d27b47d444f25df9a54350c2d4f5d6ef4635f5c48caa1ee9ccdf23",
+        "sha256": "63670ace7d620b543fe3467ee2079ba91057843c09d8dbaf29a25b92b0ce9e79",
+        "user_statement": "是",
+        "confirmed_proposal": "部分來源版本、舊站實際輸出及獨立複核證據留到對應功能驗收補齊，不全面阻擋不受影響的設計與實作。",
+        "reason": "移除整項結案才可開始下游的全域限制，按當輪實際消費成果判定；保留全部驗收條件。",
+        "impact": "23個WI、45個情境、depends_on、成功條件、M01–M20、BR及AC不變。",
+        "affected_items": [
+          "WI-01..WI-21"
+        ]
+      },
+      {
+        "round_id": "WI-01-0015",
+        "recorded_at": "2026-11-17T22:24:47.143339+00:00",
+        "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
+        "previous_sha256": "42f291f01d47b1f9ddd494adb3615c911ec74dde1ffd64faf5b70898c381fdcf",
+        "sha256": "93456fa60103107c3f26210392db451534380b9cb360ee02698b9d876790d8db",
+        "user_statement": "是",
+        "confirmed_proposal": "部分來源版本、舊站實際輸出及獨立複核證據留到對應功能驗收補齊，不全面阻擋不受影響的設計與實作。",
+        "reason": "移除整項結案才可開始下游的全域限制，按當輪實際消費成果判定；保留全部驗收條件。",
+        "impact": "23個WI、45個情境、depends_on、成功條件、M01–M20、BR及AC不變。",
+        "affected_items": [
+          "WI-01..WI-21"
+        ]
       }
     ]
   },
@@ -168,19 +210,25 @@
       "requested_status": "blocked",
       "execution_order": "commit and reconcile this checkpoint, then update_goal blocked",
       "runtime_status_source": "goal tool; this checkpoint does not itself change runtime status"
+    },
+    "latest_user_direction": {
+      "recorded_at": "2026-11-17T22:24:47.143339+00:00",
+      "direction": "同意修正前期門檻並接續不受影響工作",
+      "runtime_status_observed": "blocked",
+      "note": "目前turn依使用者授權接續；JSON不會恢復goal工具狀態，未另行建立或重定義goal。"
     }
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "BLOCKED_EXTERNAL_REVIEW",
-    "active_round_id": "WI-01-0014",
+    "status": "READY_FOR_NEXT_AVAILABLE_DELIVERABLE",
+    "active_round_id": "WI-01-0015",
     "active_work_item_id": "WI-01",
-    "next_work_item_id": "WI-01",
+    "next_work_item_id": "WI-02",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "WAIT_FOR_DECLARED_BASELINE_REVIEW",
-      "target": "WI-01",
-      "description": "取得既有範圍的來源版本確認、受控輸出及獨立審查紀錄後恢復；先以WI-01-0014 trailer對帳，再依READY-02–04結案條件審查。未取得證據不重複掃描或製造進度提交，不要求job清冊，不進WI-02。"
+      "kind": "START_DEPENDENCY_READY_SUBDELIVERABLE",
+      "target": "WI-02",
+      "description": "開始WI-02第一輪：查找現有IdentityServer接合設定及授權映射來源，列出可驗證邊界；不讀取或輸出secret，不新增登入系統。"
     }
   },
   "authorization": {
@@ -259,6 +307,13 @@
       "job_metadata_queries_authorized_in_this_scope": false,
       "reopen_condition": "使用者提供新的範圍說明；不得由歷史229或掃描未命中自行擴張。",
       "evidence_ref": "external/as-is-candidates/verification/review/05-review-decisions.md"
+    },
+    "dependency_gate_policy": {
+      "recorded_at": "2026-11-17T22:22:33.371660+00:00",
+      "user_statement": "是",
+      "confirmed_proposal": "部分來源版本、舊站實際輸出及獨立複核證據留到對應功能驗收補齊，不全面阻擋不受影響的設計與實作。",
+      "effect": "取代上一項全部結案才開始下一項的全域門檻；每輪仍只處理一項可驗證成果。WI成功條件、正式驗收與獨立複核不豁免。",
+      "scope": "既有WI-01～21；不變更業務規則，不增加正式環境寫入或push授權。"
     }
   },
   "round_policy": {
@@ -278,7 +333,7 @@
     "commit_reconciliation": "Resolve unique round trailer in current branch history and verify parent, changed paths and committed state; persist actual SHA in next round, never self-amend for SHA",
     "skip_empty_commit": true,
     "required_checks_policy": "Follow PRINCIPLES.md and the applicable WI; failure/NOT_RUN does not become PASS by recording it",
-    "advance_policy": "Only after required acceptance, independent review and verified commit; partial round remains on the same WI"
+    "advance_policy": "依使用者2026-11-18確認，按當輪實際消費的上游成果與操作前置開始；各WI結案仍需完整驗收、獨立複核及提交核對。"
   },
   "blocking_conditions": [
     {
@@ -319,16 +374,20 @@
       "status": "OPEN",
       "affects": [
         "WI-01",
-        "WI-03"
+        "WI-10",
+        "WI-11",
+        "WI-17",
+        "WI-18",
+        "WI-21"
       ],
       "source_refs": [
         "X01",
         "X06"
       ],
-      "category": "EVIDENCE",
+      "category": "ACCEPTANCE_GATE",
       "can_investigate_autonomously": false,
-      "description": "READY-01已關閉；核章靜態輸出已定位，來源版本、受控輸出與獨立複核尚未完成。",
-      "required_resolution": "依收斂後READY-02–04核對既有來源與輸出、完成維護方及獨立複核；不要求job清冊或推測的額外寫入者。",
+      "description": "基線複核、部署及輸出實證留到各自驗收；不影響已知需求的API準備與隔離實作。",
+      "required_resolution": "依items.execution_policy.deferred_evidence逐項完成，結案時核對；不得以模擬或本裁定當實際驗收。",
       "owner_roles": [
         "分析",
         "DBA",
@@ -364,19 +423,11 @@
         "external/as-is-candidates/verification/baseline/reference-dispositions.md",
         "external/as-is-candidates/verification/baseline/summary-output-evidence.md"
       ],
-      "next_external_input": "既有範圍的來源版本／受控輸出與獨立複核結論；不再要求背景排程清冊或額外外部工具證明。",
+      "next_external_input": "各切片到相應驗收時補真實接合／輸出與獨立複核，不作全域前置。",
       "goal_observation": {
-        "consecutive_goal_turns": 3,
-        "distinct_goal_turn_rounds": [
-          "WI-01-0012",
-          "WI-01-0013",
-          "WI-01-0014"
-        ],
-        "previous_turn_classification": "PROGRESS_STATIC_OUTPUT_EVIDENCE",
-        "current_turn_classification": "NO_PROGRESS_EXTERNAL_REVIEW_IMPASSE",
-        "tool_status_before_commit": "active",
-        "next_tool_action": "blocked after successful commit reconciliation",
-        "note": "恢復後三個獨立goal turn均未取得READY-02–04結案所需的既有來源確認、受控輸出及獨立複核。0012收斂範圍、0013補齊靜態輸出；本turn僅核對缺口未變。不是計算同turn內的查詢或等待次數，亦非SQL Agent權限阻擋。"
+        "consecutive_goal_turns": 0,
+        "distinct_goal_turn_rounds": [],
+        "note": "使用者已移除全域前期阻擋，可接續WI-02；不沿用先前三輪blocked計數。"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY",
       "assessment_history": [
@@ -399,6 +450,24 @@
             "next_tool_action": "blocked after successful commit reconciliation",
             "note": "前兩個獨立goal turn各有容器／設計原則及狀態聚合成果，但相同READY外部證據與複核缺口均未解除；本turn完成最後來源分類，job SELECT再次229且未收到外部回覆。只計三個不同goal turn，不把同turn的WI-01-0008與0009分別計數。"
           }
+        },
+        {
+          "superseded_by": "WI-01-0015",
+          "description": "READY-01已關閉；核章靜態輸出已定位，來源版本、受控輸出與獨立複核尚未完成。",
+          "goal_observation": {
+            "consecutive_goal_turns": 3,
+            "distinct_goal_turn_rounds": [
+              "WI-01-0012",
+              "WI-01-0013",
+              "WI-01-0014"
+            ],
+            "previous_turn_classification": "PROGRESS_STATIC_OUTPUT_EVIDENCE",
+            "current_turn_classification": "NO_PROGRESS_EXTERNAL_REVIEW_IMPASSE",
+            "tool_status_before_commit": "active",
+            "next_tool_action": "blocked after successful commit reconciliation",
+            "note": "恢復後三個獨立goal turn均未取得READY-02–04結案所需的既有來源確認、受控輸出及獨立複核。0012收斂範圍、0013補齊靜態輸出；本turn僅核對缺口未變。不是計算同turn內的查詢或等待次數，亦非SQL Agent權限阻擋。"
+          },
+          "reason": "使用者確認改為依實際依賴判斷，舊全域阻擋不再適用。"
         }
       ],
       "scope_resolution": {
@@ -406,7 +475,8 @@
         "READY-02": "NARROWED_TO_DECLARED_SOURCES",
         "decision_ref": "external/as-is-candidates/verification/review/05-review-decisions.md",
         "round_id": "WI-01-0012"
-      }
+      },
+      "blocks_entire_goal": false
     },
     {
       "id": "IMPLEMENTATION-GATE-01",
@@ -541,10 +611,11 @@
         "WI-01-0011",
         "WI-01-0012",
         "WI-01-0013",
-        "WI-01-0014"
+        "WI-01-0014",
+        "WI-01-0015"
       ],
       "completion_round_id": null,
-      "last_error": "READY-01已關閉；核章靜態輸出已定位，來源版本、受控輸出與獨立複核尚未完成。"
+      "last_error": "只保留基線結案與相應輸出／等價驗收缺口，不全面阻擋其他WI。"
     },
     {
       "id": "WI-02",
@@ -2651,7 +2722,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T22:09:31.334595+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:22:33.371660+00:00",
       "start_head": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
       "work_outcome": "BLOCKED",
       "summary": "核對前輪提交、來源及規格；READY-01保持關閉，READY-02–04所需的既有來源確認、受控輸出與獨立複核未取得。恢復後第三個goal turn仍為相同外部門檻，提交後將goal標blocked，不宣稱WI-01或WI-01～21完成。",
@@ -2708,8 +2779,8 @@
         "allowed_paths": [
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -2720,12 +2791,126 @@
       },
       "work_finished_at": "2026-11-17T22:09:31.334595+00:00",
       "artifact_hashes": []
+    },
+    {
+      "round_id": "WI-01-0015",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T22:22:33.371660+00:00",
+      "finished_at": null,
+      "start_head": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者同意改為按實際依賴開始子成果；三項證據留到相應驗收，所有WI成功條件與審查要求不變。WI-01仍PARTIAL，下一輪可接續WI-02身分介接查證。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/work-items/items.json",
+        "external/as-is-candidates/verification/work-items/work-items.md",
+        "external/as-is-candidates/verification/work-items/goal-runbook.md",
+        "external/as-is-candidates/verification/work-items/README.md",
+        "external/as-is-candidates/verification/baseline/review-readiness.md"
+      ],
+      "verification": [
+        {
+          "id": "policy-integrity",
+          "command": "Python asserts: exact 23 WI definitions preserved, three traced spec hash revisions, local links, source evidence paths, unchanged business specs",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "items_unchanged": 23,
+            "specification_hashes": 8,
+            "authorized_policy_revisions": 3,
+            "business_specifications_unchanged": 5
+          },
+          "scope": "工作門檻文件檢查；不是WI驗收。"
+        },
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "WI-01獨立複核與延後的實際證據保留；不阻擋WI-02不受影響子成果。"
+      ],
+      "next_action": "開始WI-02第一輪：查找現有IdentityServer接合設定及授權映射來源，列出可驗證邊界；不讀取或輸出secret，不新增登入系統。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0015",
+        "expected_parent": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/work-items.md",
+          "external/as-is-candidates/verification/work-items/goal-runbook.md",
+          "external/as-is-candidates/verification/work-items/README.md",
+          "external/as-is-candidates/verification/baseline/review-readiness.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:24:47.143339+00:00",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/01-legacy-contracts.md",
+          "external/as-is-candidates/verification/review/sources.json",
+          "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "使用既有來源與已確認需求查證身分介接、規劃API契約及隔離測試"
+        ],
+        "blocked_actions": [
+          "未確認issuer/audience/claims時宣稱IdentityServer接合驗收",
+          "未複核就將WI-01結案",
+          "未取得樣本就宣稱核章／下載等價"
+        ]
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/work-items/items.json",
+          "sha256": "a16f2cd98894ccb83d904629dfe6a63d87d1cc3323e9d3090e97ce567e6bbdb8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/work-items.md",
+          "sha256": "63670ace7d620b543fe3467ee2079ba91057843c09d8dbaf29a25b92b0ce9e79"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
+          "sha256": "93456fa60103107c3f26210392db451534380b9cb360ee02698b9d876790d8db"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/README.md",
+          "sha256": "e6a675325c4c9f892f92d59403f023b654872eae54544a34edfb998095bc12a3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/review-readiness.md",
+          "sha256": "2f03bda38d977017b25bd96c9e552647bdf7c19f70fd6a2e183a8e1b21ceceb6"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
+    "sha": "92d68f67e5970b1d2bfbae78ec3a781cf5f60d34",
     "kind": "round",
-    "round_id": "WI-01-0013"
+    "round_id": "WI-01-0014"
   },
   "completion": {
     "goal_complete": false,

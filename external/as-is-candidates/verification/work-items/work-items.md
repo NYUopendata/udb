@@ -4,6 +4,8 @@ status: candidate / pending-review（工作定義）；各項執行與驗收進�
 
 本檔是 [items.json](items.json) 的閱讀投影；欄位語意、共通門檻、證據及狀態以 [工作項目總覽](README.md) 為準。這是交付排程，不取代 L1–L6 正式規格或正式案例清單。
 
+執行門檻依[2026-11-18使用者確認](goal-runbook.md#dependency-gates-2026-11-18)及 `items.json.execution_policy`：以下「通過／開始前」對開始子成果指實際消費的前置成果，不是全部上游WI都先結案。部署版本、實際輸出與獨立複核留在相應驗收；各項成功條件仍完整保留。
+
 ## WI-01 現況基線、資料結構與範圍內寫入路徑
 
 - 階段：準備；類型：preparation；執行／驗收狀態見 state.json。
