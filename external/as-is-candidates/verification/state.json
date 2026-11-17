@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 26,
+  "state_revision": 27,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:33:36.073965+00:00",
+  "updated_at": "2026-11-17T22:37:21.360332+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -29,7 +29,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
-        "sha256": "e896e922a83855c69e363a101150c58e7c5d1da521d08e2a8cb61da8c05ae0ac"
+        "sha256": "98b419ab191be78dc904760edf6ef01f097d931f46783462ef04f84ad257eb91"
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
@@ -41,7 +41,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
-        "sha256": "add293e309c9ef549f056eac4ca28c7f6c6a6cfd2af6b6a3a966ee2349131b3b"
+        "sha256": "93b63d88d39a4a8667e3f3f9ad8727ecb65e9a08527db928679a58fdad03bbb6"
       },
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
@@ -165,6 +165,40 @@
           "WI-19",
           "WI-20"
         ]
+      },
+      {
+        "round_id": "WI-02-0003",
+        "recorded_at": "2026-11-17T22:37:21.360332+00:00",
+        "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "previous_sha256": "e896e922a83855c69e363a101150c58e7c5d1da521d08e2a8cb61da8c05ae0ac",
+        "sha256": "98b419ab191be78dc904760edf6ef01f097d931f46783462ef04f84ad257eb91",
+        "user_statement": "作業小組",
+        "confirmed_question": "第二階段的內部檢核，是由作業小組、表冊資料提供者，還是兩者依表冊指派執行？",
+        "reason": "明確第二階段內部檢核責任並關閉執行者待裁定；保留任務映射及發布證據缺口。",
+        "impact": "BR14執行者明確化；不變更兩階段流程、核章規則、其他17條BR或工作項目範圍。",
+        "affected_items": [
+          "WI-02",
+          "WI-05",
+          "WI-14",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-02-0003",
+        "recorded_at": "2026-11-17T22:37:21.360332+00:00",
+        "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "previous_sha256": "add293e309c9ef549f056eac4ca28c7f6c6a6cfd2af6b6a3a966ee2349131b3b",
+        "sha256": "93b63d88d39a4a8667e3f3f9ad8727ecb65e9a08527db928679a58fdad03bbb6",
+        "user_statement": "作業小組",
+        "confirmed_question": "第二階段的內部檢核，是由作業小組、表冊資料提供者，還是兩者依表冊指派執行？",
+        "reason": "明確第二階段內部檢核責任並關閉執行者待裁定；保留任務映射及發布證據缺口。",
+        "impact": "BR14執行者明確化；不變更兩階段流程、核章規則、其他17條BR或工作項目範圍。",
+        "affected_items": [
+          "WI-02",
+          "WI-05",
+          "WI-14",
+          "WI-20"
+        ]
       }
     ]
   },
@@ -238,14 +272,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-02-0002",
+    "active_round_id": "WI-02-0003",
     "active_work_item_id": "WI-02",
     "next_work_item_id": "WI-02",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "CONTINUE_SCOPED_AUTHORIZATION_MAPPING",
       "target": "WI-02",
-      "description": "沿四類使用者整理既有操作能力與校期表冊指派來源；收到Second執行者回覆後補X08，其他已確認能力繼續進行。"
+      "description": "接續WI-02操作能力與資源授權映射，依已確認作業小組責任整理Second任務介接；保留真實接合與獨立複核門檻。"
     }
   },
   "authorization": {
@@ -342,6 +376,13 @@
         "系統管理者"
       ],
       "scope": "確認業務使用者分類；不等同IdentityServer角色字串或未指派操作的授權。",
+      "decision_ref": "external/as-is-candidates/verification/review/02-requirements-and-flow.md#primary-actors"
+    },
+    "second_stage_executor": {
+      "recorded_at": "2026-11-17T22:37:21.360332+00:00",
+      "user_statement": "作業小組",
+      "question": "第二階段的內部檢核，是由作業小組、表冊資料提供者，還是兩者依表冊指派執行？",
+      "actor": "作業小組",
       "decision_ref": "external/as-is-candidates/verification/review/02-requirements-and-flow.md#primary-actors"
     }
   },
@@ -653,7 +694,8 @@
         "status": "PARTIAL",
         "evidence_refs": [
           "external/as-is-candidates/verification/interfaces/identity-integration.md",
-          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md"
         ],
         "review_refs": []
       },
@@ -673,7 +715,8 @@
       },
       "round_ids": [
         "WI-02-0001",
-        "WI-02-0002"
+        "WI-02-0002",
+        "WI-02-0003"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -3354,7 +3397,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-02",
       "started_at": "2026-11-17T22:32:24.390977+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:37:21.360332+00:00",
       "start_head": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2",
       "work_outcome": "COMPLETED",
       "summary": "回填使用者確認的學校／表冊資料提供者／作業小組／系統管理者四類主體，分開業務分類與技術claim、操作能力及資源範圍；既有業務規則不變。",
@@ -3427,8 +3470,8 @@
           "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
           "external/as-is-candidates/verification/interfaces/identity-integration.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "49ced7713055def2db698f588fd04a62ee9d7e5e",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -3442,11 +3485,14 @@
         {
           "source_ref": "X08",
           "question": "第二階段的內部檢核，是由作業小組、表冊資料提供者，還是兩者依表冊指派執行？",
-          "status": "AWAITING_USER",
+          "status": "RESOLVED",
           "blocks": [
             "WI-14:Second執行者與任務指派映射"
           ],
-          "blocks_entire_goal": false
+          "blocks_entire_goal": false,
+          "answer": "作業小組",
+          "resolved_in_round": "WI-02-0003",
+          "resolved_at": "2026-11-17T22:37:21.360332+00:00"
         }
       ],
       "artifact_hashes": [
@@ -3459,12 +3505,112 @@
           "sha256": "045fa967158d5cb5cf2f475edd6d4c80b426f703335772c2077a46f1a8f98b3b"
         }
       ]
+    },
+    {
+      "round_id": "WI-02-0003",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-02",
+      "started_at": "2026-11-17T22:37:21.360332+00:00",
+      "finished_at": null,
+      "start_head": "49ced7713055def2db698f588fd04a62ee9d7e5e",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者回覆確認第二階段由作業小組檢核；同步流程、BR14、身分接合與X08邊界，解除執行者待裁定。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "external/as-is-candidates/verification/interfaces/identity-integration.md",
+        "external/as-is-candidates/verification/review/05-review-decisions.md"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-02"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+        ],
+        "allowed_actions": [
+          "回填已確認Second執行者及對應拒絕情境"
+        ],
+        "blocked_actions": [
+          "將業務角色直接視為已部署claim或已具全部任務權",
+          "未取得發布介接證據即宣布可公開"
+        ]
+      },
+      "verification": [
+        {
+          "id": "second-actor-specification-integrity",
+          "status": "PASS",
+          "exit_code": 0,
+          "command": "Python verify 18 BR rows, only BR14 actor clarification, resolved pending question, eight specification hashes; git diff --check",
+          "scope": "文件檢查；非API授權測試。"
+        },
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "49ced7713055def2db698f588fd04a62ee9d7e5e",
+          "scope": "唯一trailer、parent、三檔allowlist、已提交state與全部雜湊一致。"
+        },
+        {
+          "id": "api-authorization-acceptance",
+          "status": "NOT_RUN",
+          "scope": "尚未實作驗證Second角色授權，不宣稱驗收。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "實際權限claim、內部任務粒度與指派來源仍須查證。",
+        "本輪僅規格回填，尚無角色API驗收或獨立複核。"
+      ],
+      "next_action": "接續WI-02操作能力與資源授權映射，依已確認作業小組責任整理Second任務介接；保留真實接合與獨立複核門檻。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-02-0003",
+        "expected_parent": "49ced7713055def2db698f588fd04a62ee9d7e5e",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:37:21.360332+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "sha256": "98b419ab191be78dc904760edf6ef01f097d931f46783462ef04f84ad257eb91"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "sha256": "c4422ccb4baa2baff1c534360fee4c97fa22002ce3c9257dfa972e0d5b2b4eba"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "sha256": "93b63d88d39a4a8667e3f3f9ad8727ecb65e9a08527db928679a58fdad03bbb6"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2",
+    "sha": "49ced7713055def2db698f588fd04a62ee9d7e5e",
     "kind": "round",
-    "round_id": "WI-02-0001"
+    "round_id": "WI-02-0002"
   },
   "completion": {
     "goal_complete": false,
