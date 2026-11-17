@@ -13,6 +13,9 @@ internal static class ApiErrors
     public static ApiErrorEnvelope PermissionDenied() => Create(403, "PERMISSION_DENIED", "ACCESS_DENIED",
         "The requested operation is not permitted.", "沒有執行此操作的權限。");
 
+    public static ApiErrorEnvelope AccessUnavailable() => Create(503, "UNAVAILABLE", "ACCESS_SOURCE_UNAVAILABLE",
+        "Resource authorization is temporarily unavailable.", "暫時無法確認資源權限，請稍後再試。");
+
     public static ApiErrorEnvelope IdentityUnavailable() => Create(503, "UNAVAILABLE", "IDENTITY_UNAVAILABLE",
         "Identity session verification is temporarily unavailable.", "暫時無法確認登入狀態，請稍後再試。");
 

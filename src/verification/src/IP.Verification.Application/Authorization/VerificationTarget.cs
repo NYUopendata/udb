@@ -1,0 +1,37 @@
+using IP.Verification.Contracts;
+
+namespace IP.Verification.Application.Authorization;
+
+public enum VerificationTargetKind { SchoolVerification, ReportCheck, InternalCheck }
+
+public sealed record VerificationTarget
+{
+    private VerificationTarget(string name, string period, string? school, VerificationTargetKind kind)
+        => (Name, Period, School, Kind) = (name, period, school, kind);
+
+    public string Name { get; }
+    public string Period { get; }
+    public string? School { get; }
+    public VerificationTargetKind Kind { get; }
+
+    public static bool TryParse(string? name, out VerificationTarget? target)
+    {
+        target = null;
+        if (VerificationResourceName.TryParse(name, out var first) && first!.School is not null)
+            target = new(first.Name, first.Period, first.School,
+                first.Check is null ? VerificationTargetKind.SchoolVerification : VerificationTargetKind.ReportCheck);
+        else if (InternalCheckName.TryParse(name, out var second))
+            target = new(second!.Name, second.Period, null, VerificationTargetKind.InternalCheck);
+        return target is not null;
+    }
+
+    public bool Supports(VerificationOperation operation) => operation switch
+    {
+        VerificationOperation.ReadSchoolProgress or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature
+            => Kind == VerificationTargetKind.SchoolVerification,
+        VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
+            => Kind == VerificationTargetKind.ReportCheck,
+        VerificationOperation.RespondInternalCheck => Kind == VerificationTargetKind.InternalCheck,
+        _ => false
+    };
+}

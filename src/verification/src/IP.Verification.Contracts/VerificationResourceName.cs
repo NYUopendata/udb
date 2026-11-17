@@ -19,19 +19,11 @@ public sealed record VerificationResourceName
         if (parts.Length >= 4 && parts[2] != "schoolVerifications") return false;
         if (parts.Length == 6 && parts[4] != "reportChecks") return false;
         for (var i = 1; i < parts.Length; i += 2)
-            if (!IsIdentifier(parts[i])) return false;
+            if (!ResourceIdentifier.IsValid(parts[i])) return false;
 
         resource = new(value, parts[1], parts.Length >= 4 ? parts[3] : null,
             parts.Length == 6 ? parts[5] : null);
         return true;
     }
 
-    private static bool IsIdentifier(string value)
-    {
-        if (value.Length is < 1 or > 63 || !IsAlphaNumeric(value[0]) || !IsAlphaNumeric(value[^1]))
-            return false;
-        return value.All(c => IsAlphaNumeric(c) || c == '-');
-    }
-
-    private static bool IsAlphaNumeric(char value) => value is >= 'a' and <= 'z' or >= '0' and <= '9';
 }

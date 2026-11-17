@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using IP.Verification.Application.Authorization;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using IP.Verification.Api.Transport;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -13,6 +15,8 @@ internal static class IdentityRegistration
 
     public static IServiceCollection AddVerificationIdentity(this IServiceCollection services)
     {
+        services.TryAddScoped<IAccessGrantSource, UnconfiguredAccessGrantSource>();
+        services.AddScoped<ResourceAuthorizer>();
         services.AddSingleton<IValidateOptions<IdentityOptions>, IdentityOptionsValidator>();
         services.AddOptions<IdentityOptions>().BindConfiguration("Identity").ValidateOnStart();
         services.AddScoped<IdentitySessionClient>();
