@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "captured_at": "2026-11-17T21:19:33.864297+00:00",
+  "captured_at": "2026-11-17T21:38:11.091181+00:00",
   "command": "python3 external/as-is-candidates/verification/read-only/verify_capture.py",
   "source": "ISOLATED_LOCAL_SYNTHETIC_FIXTURE",
   "checks": [
@@ -95,6 +95,52 @@
       "pass": true
     },
     {
+      "name": "QA_OPENDATA_STAT_AUDIT_FORM/CHECK_STATUS fixed state buckets",
+      "expected": {
+        "Processing": 1,
+        "NULL": 1,
+        "OTHER": 1
+      },
+      "actual": {
+        "NULL": 1,
+        "OTHER": 1,
+        "Processing": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "QA_OPENDATA_STAT_AUDIT_RESULT/ERROR_ID fixed state buckets",
+      "expected": {
+        "已檢核": 2,
+        "OTHER": 1
+      },
+      "actual": {
+        "OTHER": 1,
+        "已檢核": 2
+      },
+      "pass": true
+    },
+    {
+      "name": "QA_OPENDATA_STAT_AUDIT_SIGNATURE/ENTITY_STATUS fixed state buckets",
+      "expected": {
+        "Processing": 1
+      },
+      "actual": {
+        "Processing": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "QA_OPENDATA_STAT_AUDIT_NOTIFY/ITEM_TYPE fixed state buckets",
+      "expected": {},
+      "actual": {},
+      "pass": true
+    },
+    {
+      "name": "unlisted state values are never exported",
+      "pass": true
+    },
+    {
       "name": "local fixture rollback leaves reference empty",
       "pass": true
     }
@@ -104,6 +150,10 @@
     "queries": 328,
     "model_differences": 0,
     "expected_gap": "developer account cannot query msdb SQL Agent job metadata (229)"
+  },
+  "state_profile_capture": {
+    "queries": 12,
+    "raw_unknown_values_exported": false
   },
   "current_database_writes_executed": 0,
   "formal_acceptance": "NOT_RUN"

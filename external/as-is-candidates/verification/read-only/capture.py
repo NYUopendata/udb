@@ -185,6 +185,42 @@ def publicize(value):
     return value
 
 
+def capture_state_profiles(connection, source):
+    """Only counts of fixed, known labels; unknown source values are never exported."""
+    reader = Reader(connection)
+    identity = reader.select("identity", "SELECT DB_NAME() AS database_name")
+    expected = DATABASE if source == "legacy" else "VerificationLegacyReference"
+    if identity["status"] != "PASS" or identity["rows"][0]["database_name"] != expected:
+        raise RuntimeError("Connected database identity could not be verified")
+    scopes = {
+        "QA_OPENDATA_STAT_AUDIT_FORM": {"CHECK_STATUS": ["Processing", "Finished", "Y"], "SECTION": ["First", "Second"]},
+        "QA_OPENDATA_STAT_AUDIT_RESULT": {"ERROR_ID": ["已檢核"]},
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE": {"SECTION": ["First", "Second"], "HAVE_FILE": ["Y", "N"], "ENTITY_STATUS": ["Processing"]},
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY": {"ITEM_TYPE": ["OpenDataAudit"]},
+    }
+    profiles = {}
+    for table, fields in scopes.items():
+        for column, known in {"ACTIVE": ["Y", "N"], **fields}.items():
+            # Labels are fixed constants, not source values; comparisons use parameters.
+            cases = "CASE " + " ".join(f"WHEN [{column}]=%s THEN N'{label}'" for label in known)
+            cases += f" WHEN [{column}] IS NULL THEN N'NULL' ELSE N'OTHER' END"
+            sql = f"SELECT bucket,COUNT_BIG(*) AS row_count FROM (SELECT {cases} AS bucket FROM dbo.[{table}]) p GROUP BY bucket ORDER BY bucket"
+            label = table + "/" + column
+            profiles[label] = reader.select(label, sql, known)
+    failures = [q for q in reader.audit if q["status"] != "PASS"]
+    return {"schema_version": "verification.state-profile.v1", "captured_at": datetime.now(timezone.utc).isoformat(),
+            "source_kind": "LIVE_READ_ONLY" if source == "legacy" else "LOCAL_MODEL_ONLY",
+            "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "source_configuration": "slnOpenInfo/Web.config:IP_Conn" if source == "legacy" else "local-db/manage.py",
+            "status": "CAPTURED_WITH_QUERY_GAPS" if failures else "CAPTURED", "identity": identity,
+            "profiles": profiles, "query_audit": reader.audit, "query_failures": failures,
+            "writes_executed": 0, "personal_rows_exported": 0,
+            "limitations": ["All historical rows, not a selected current period; each field is a separate SELECT.",
+                            "Comparisons use source collation; known labels are fixed, not raw stored spelling.",
+                            "OTHER combines all unlisted values without disclosing them or declaring them invalid.",
+                            "Observed legacy labels are not approved new domain states."]}
+
+
 def save(result, output):
     folder = Path.home() / ".local/state/udb/verification-migration/read-only"
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -203,14 +239,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=["legacy", "local-reference"], required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile-states", action="store_true", help="Only aggregate fixed state buckets; no raw values")
     args = parser.parse_args()
     try:
         with closing(source_connection(args.source)) as connection:
-            result = capture(connection, args.source)
+            result = capture_state_profiles(connection, args.source) if args.profile_states else capture(connection, args.source)
         save(result, args.output)
-        print(json.dumps({"status": result["status"], "source_kind": result["source_kind"], "objects": len(result["objects"]),
+        print(json.dumps({"status": result["status"], "source_kind": result["source_kind"], "objects": len(result["objects"]) if "objects" in result else None,
                           "queries": len(result["query_audit"]), "query_failures": len(result["query_failures"]),
-                          "model_differences": len(result["model_comparison"]), "writes_executed": 0}))
+                          "model_differences": len(result["model_comparison"]) if "model_comparison" in result else None, "writes_executed": 0}))
     except Exception as error:
         failure = {"status": "FAIL", "error_type": type(error).__name__, "writes_executed": 0,
                    "captured_at": datetime.now(timezone.utc).isoformat(), "source_kind": args.source}

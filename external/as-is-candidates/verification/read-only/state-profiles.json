@@ -1,0 +1,237 @@
+{
+  "schema_version": "verification.state-profile.v1",
+  "captured_at": "2026-11-17T21:38:18.185414+00:00",
+  "source_kind": "LIVE_READ_ONLY",
+  "source_revision": "ff74f948e9034903b09a7cefa4f80f11b05e630d",
+  "source_configuration": "slnOpenInfo/Web.config:IP_Conn",
+  "status": "CAPTURED",
+  "identity": {
+    "status": "PASS",
+    "rows": [
+      {
+        "database_name": "IP_114_PRODUCTION"
+      }
+    ]
+  },
+  "profiles": {
+    "QA_OPENDATA_STAT_AUDIT_FORM/ACTIVE": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "Y",
+          "row_count": 886
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM/CHECK_STATUS": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "Finished",
+          "row_count": 780
+        },
+        {
+          "bucket": "Processing",
+          "row_count": 106
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM/SECTION": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "First",
+          "row_count": 565
+        },
+        {
+          "bucket": "Second",
+          "row_count": 321
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT/ACTIVE": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "Y",
+          "row_count": 69230
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT/ERROR_ID": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "已檢核",
+          "row_count": 69230
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE/ACTIVE": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "Y",
+          "row_count": 1251
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE/SECTION": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "First",
+          "row_count": 322
+        },
+        {
+          "bucket": "NULL",
+          "row_count": 929
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE/HAVE_FILE": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "N",
+          "row_count": 19
+        },
+        {
+          "bucket": "Y",
+          "row_count": 1232
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE/ENTITY_STATUS": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "OTHER",
+          "row_count": 1104
+        },
+        {
+          "bucket": "Processing",
+          "row_count": 147
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY/ACTIVE": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "Y",
+          "row_count": 264
+        }
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY/ITEM_TYPE": {
+      "status": "PASS",
+      "rows": [
+        {
+          "bucket": "OpenDataAudit",
+          "row_count": 264
+        }
+      ]
+    }
+  },
+  "query_audit": [
+    {
+      "label": "identity",
+      "statement_sha256": "02721714f86f0bb7027f5dc43f7019113b7e89f7f4a557bac19399c288f7f0d8",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_FORM/ACTIVE",
+      "statement_sha256": "fc4fa76eb2a332aca276f9a629908f10f2b3a614a65c52c805525e188cbed99e",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_FORM/CHECK_STATUS",
+      "statement_sha256": "58caa597d76a724208f7abe98654b7f883732787afc4e640d01e84ef060ade20",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 2
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_FORM/SECTION",
+      "statement_sha256": "37d9f56875b67effe2809c9dbea9782ea8fe1b1b34bfaa9aad3742361bdb8c05",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 2
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_RESULT/ACTIVE",
+      "statement_sha256": "0bb0b79488b91d864b6b9ae07dcfd336145765820331aa1ae885de3f0b5c9d24",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_RESULT/ERROR_ID",
+      "statement_sha256": "2e32c841a066763b5c35147bca9605b769dded5b1b6aaf61a53db761a6e2ee2e",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_SIGNATURE/ACTIVE",
+      "statement_sha256": "8485374f3a56ae92e6c53e131274afa796b432f4ffc9f40eb1fce13cfea7f7e1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_SIGNATURE/SECTION",
+      "statement_sha256": "227c2378c04d50d58a0b0ecb539907a76a1676c87072604662cdcd630bde287e",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 2
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_SIGNATURE/HAVE_FILE",
+      "statement_sha256": "0908c572949edb5d6d17f03e1a42076c07a2b0f3cae7ce5aea74195df3020098",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 2
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_SIGNATURE/ENTITY_STATUS",
+      "statement_sha256": "ecfa4da0ea40a2c046949ee788d79583be1ad1e2282b5592fb5368640d90c861",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 2
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_NOTIFY/ACTIVE",
+      "statement_sha256": "3b49a6dae390dcbe561a2b8a60861586e17aa17ed25af6e865ab6833d636711c",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_AUDIT_NOTIFY/ITEM_TYPE",
+      "statement_sha256": "051e037913bffbfd6f7d48c561d97713f6477a1b918fd3e841b1778e0f6dd628",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    }
+  ],
+  "query_failures": [],
+  "writes_executed": 0,
+  "personal_rows_exported": 0,
+  "limitations": [
+    "All historical rows, not a selected current period; each field is a separate SELECT.",
+    "Comparisons use source collation; known labels are fixed, not raw stored spelling.",
+    "OTHER combines all unlisted values without disclosing them or declaring them invalid.",
+    "Observed legacy labels are not approved new domain states."
+  ],
+  "private_metadata_capture": {
+    "path": "/home/cys/.local/state/udb/verification-migration/read-only/9f95e01813fb476caf163a45cff1dd25.json",
+    "sha256": "457548b93bbd6ea61a913c57d7b0e61fd86bebe5f95622f3225bec186cb2cc25",
+    "contains_personal_rows": false
+  }
+}

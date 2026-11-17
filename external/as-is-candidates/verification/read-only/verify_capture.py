@@ -72,14 +72,17 @@ try:
            UNIVERSITY_TYPE="Reg", UNIVERSITY_STATE="Current", ACTIVE="Y")
     for key in ["CFORM001", "CFORM002"]:
         insert("QA_OPENDATA_STAT_AUDIT_FORM", QA_OPENDATA_STAT_KEY=key, PERIOD_KEY="P1",
-               SECTION="First", FORM_KEY="R_TEST", ACTIVE="Y")
+               SECTION="First", FORM_KEY="R_TEST", ACTIVE="Y",
+               CHECK_STATUS="Processing" if key == "CFORM001" else None)
+    insert("QA_OPENDATA_STAT_AUDIT_FORM", QA_OPENDATA_STAT_KEY="CFORM003", PERIOD_KEY="P1",
+           SECTION="First", FORM_KEY="R_OTHER", ACTIVE="Y", CHECK_STATUS="PRIVATE_VALUE")
     for key in ["RESULT01", "RESULT02"]:
         insert("QA_OPENDATA_STAT_AUDIT_RESULT", AUDIT_RESULT_KEY=key, QA_OPENDATA_STAT_KEY="CFORM001",
                UNIVERSITY_KEY="S_1", ERROR_ID="已檢核", ACTIVE="Y")
     insert("QA_OPENDATA_STAT_AUDIT_RESULT", AUDIT_RESULT_KEY="RESULT03", QA_OPENDATA_STAT_KEY="LONG_MISSING_FORM_KEY",
-           UNIVERSITY_KEY="S_2", ERROR_ID="已檢核", ACTIVE="Y")
+           UNIVERSITY_KEY="S_2", ERROR_ID="PRIVATE_VAL", ACTIVE="Y")
     insert("QA_OPENDATA_STAT_AUDIT_SIGNATURE", AUDIT_SIGNATURE_KEY="SIG01", PERIOD_KEY="P_MISSING",
-           SECTION="First", UNIVERSITY_KEY="S_1", HAVE_FILE="Y", ACTIVE="Y")
+           SECTION="First", UNIVERSITY_KEY="S_1", HAVE_FILE="Y", ACTIVE="Y", ENTITY_STATUS="Processing")
     result = capture.capture(connection, "local-reference")
     assert result["model_comparison"] == []
     expected = {
@@ -95,6 +98,20 @@ try:
         actual = result["profiles"][name]
         assert actual["status"] == "PASS" and actual["rows"] == [wanted], (name, actual, wanted)
         checks.append({"name": name, "expected": wanted, "actual": actual["rows"][0], "pass": True})
+    state_profiles = capture.capture_state_profiles(connection, "local-reference")
+    assert state_profiles["status"] == "CAPTURED" and len(state_profiles["query_audit"]) == 12
+    expected_states = {
+        "QA_OPENDATA_STAT_AUDIT_FORM/CHECK_STATUS": {"Processing": 1, "NULL": 1, "OTHER": 1},
+        "QA_OPENDATA_STAT_AUDIT_RESULT/ERROR_ID": {"已檢核": 2, "OTHER": 1},
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE/ENTITY_STATUS": {"Processing": 1},
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY/ITEM_TYPE": {},
+    }
+    for name, wanted in expected_states.items():
+        actual = {r["bucket"]: r["row_count"] for r in state_profiles["profiles"][name]["rows"]}
+        assert actual == wanted, name
+        checks.append({"name": name + " fixed state buckets", "expected": wanted, "actual": actual, "pass": True})
+    assert "PRIVATE_VAL" not in json.dumps(state_profiles, ensure_ascii=False)
+    checks.append({"name": "unlisted state values are never exported", "pass": True})
 finally:
     connection.rollback()
     connection.close()
@@ -108,6 +125,7 @@ report = {"status": "PASS", "captured_at": datetime.now(timezone.utc).isoformat(
           "source": "ISOLATED_LOCAL_SYNTHETIC_FIXTURE", "checks": checks,
           "local_read_only_capture": {"objects": 31, "queries": 328, "model_differences": 0,
                                       "expected_gap": "developer account cannot query msdb SQL Agent job metadata (229)"},
+          "state_profile_capture": {"queries": 12, "raw_unknown_values_exported": False},
           "current_database_writes_executed": 0, "formal_acceptance": "NOT_RUN"}
 (HERE / "checks.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 completed = True
