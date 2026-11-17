@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "captured_at": "2026-11-17T21:19:33.864297+00:00",
+  "command": "python3 external/as-is-candidates/verification/read-only/verify_capture.py",
+  "source": "ISOLATED_LOCAL_SYNTHETIC_FIXTURE",
+  "checks": [
+    {
+      "name": "reject UPDATE",
+      "pass": true
+    },
+    {
+      "name": "reject SELECT INTO",
+      "pass": true
+    },
+    {
+      "name": "reject SELECT",
+      "pass": true
+    },
+    {
+      "name": "reject EXEC",
+      "pass": true
+    },
+    {
+      "name": "QA_OPENDATA_STAT_AUDIT_FORM/active_key_duplicates",
+      "expected": {
+        "duplicate_groups": 1,
+        "excess_rows": 1
+      },
+      "actual": {
+        "duplicate_groups": 1,
+        "excess_rows": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "QA_OPENDATA_STAT_AUDIT_RESULT/active_key_duplicates",
+      "expected": {
+        "duplicate_groups": 1,
+        "excess_rows": 1
+      },
+      "actual": {
+        "duplicate_groups": 1,
+        "excess_rows": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "active_results_missing_form",
+      "expected": {
+        "row_count": 1
+      },
+      "actual": {
+        "row_count": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "active_results_missing_school",
+      "expected": {
+        "row_count": 1
+      },
+      "actual": {
+        "row_count": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "active_signature_missing_period",
+      "expected": {
+        "row_count": 1
+      },
+      "actual": {
+        "row_count": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "active_signature_claiming_file_without_metadata",
+      "expected": {
+        "row_count": 1
+      },
+      "actual": {
+        "row_count": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "active_results_form_key_exceeds_model_form_width",
+      "expected": {
+        "row_count": 1
+      },
+      "actual": {
+        "row_count": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "local fixture rollback leaves reference empty",
+      "pass": true
+    }
+  ],
+  "local_read_only_capture": {
+    "objects": 31,
+    "queries": 328,
+    "model_differences": 0,
+    "expected_gap": "developer account cannot query msdb SQL Agent job metadata (229)"
+  },
+  "current_database_writes_executed": 0,
+  "formal_acceptance": "NOT_RUN"
+}

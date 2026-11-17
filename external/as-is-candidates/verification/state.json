@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 14,
+  "state_revision": 16,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T21:05:52.865626+00:00",
+  "updated_at": "2026-11-17T21:20:54.177292+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -95,15 +95,15 @@
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "LOCAL_DATABASE_READY",
-    "active_round_id": "WI-01-0006",
+    "status": "READ_ONLY_BASELINE_PARTIALLY_CAPTURED",
+    "active_round_id": "WI-01-0007",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "USE_ISOLATED_DATABASE_AND_CONFIRM_READ_ONLY_SOURCE",
+      "kind": "TRACE_LIVE_DEPENDENCIES_AND_REQUEST_JOB_EVIDENCE",
       "target": "WI-01",
-      "description": "提交後核對容器仍運行與本輪Git；使用local-db環境接續隔離驗證，取得現行唯讀來源後比對31物件及資料基線。"
+      "description": "核對本輪提交後，追查新增Qa統計View與共用procedure依賴；取得SQL Agent唯讀清冊並安排獨立複核，持續WI-01。"
     }
   },
   "authorization": {
@@ -139,11 +139,14 @@
       "schema_changes_authorized": false,
       "write_tests_even_with_rollback_authorized": false,
       "indirect_writes_via_legacy_or_api_authorized": false,
-      "target_identity_status": "NOT_CONFIRMED",
-      "connection_status": "NOT_CONFIRMED",
-      "query_execution_this_round": "NOT_RUN",
+      "target_identity_status": "IDENTIFIED_FROM_LEGACY_REPOSITORY_CONFIGURATION",
+      "connection_status": "CONNECTED",
+      "query_execution_this_round": "328 built-in SELECT statements; 327 succeeded, 1 permission denial; writes 0",
       "write_validation_environment": "Only separately authorized and verified isolated container test database",
-      "evidence_ref": "external/as-is-candidates/verification/baseline/database-access-boundary.md"
+      "evidence_ref": "external/as-is-candidates/verification/baseline/database-access-boundary.md",
+      "source_configuration": "slnOpenInfo/Web.config:IP_Conn (matches IPEntities)",
+      "source_database": "IP_114_PRODUCTION",
+      "deployment_target_confirmation": "Repository target verified by DB_NAME; active deployment ownership still requires maintenance review"
     },
     "isolated_migration_database": {
       "recorded_at": "2026-11-17T20:57:29.149001+00:00",
@@ -218,8 +221,8 @@
         "X06"
       ],
       "category": "EVIDENCE",
-      "can_investigate_autonomously": false,
-      "description": "隔離容器環境已具備；現行唯讀來源、部署／表冊母體、完整寫入者與獨立複核仍缺。",
+      "can_investigate_autonomously": true,
+      "description": "來源連線／31物件metadata與聚合剖析已取得；SQL Agent權限229、完整外部寫入者、部署與獨立複核仍缺。",
       "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
       "owner_roles": [
         "分析",
@@ -232,7 +235,8 @@
         "WI-01-0003",
         "WI-01-0004",
         "WI-01-0005",
-        "WI-01-0006"
+        "WI-01-0006",
+        "WI-01-0007"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
@@ -240,9 +244,10 @@
         "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
         "external/as-is-candidates/verification/baseline/blocked-audit.json",
         "external/as-is-candidates/verification/baseline/database-access-boundary.md",
-        "external/as-is-candidates/verification/local-db/README.md"
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/read-only/README.md"
       ],
-      "next_external_input": "現行DB唯讀授權已確認；仍需目標環境／資料庫與連線來源，或可定位版本的快照，以及部署、當期表冊與審查窗口。",
+      "next_external_input": "SQL Agent關聯job的唯讀匯出或維護代查、部署／外部工具確認與獨立複核窗口；不再要求已找到的DB連線或重做表格分析。",
       "goal_observation": {
         "consecutive_goal_turns": 0,
         "note": "使用者恢復goal並授權建立container；本輪有可獨立進行的環境工作，重新計算blocked audit。"
@@ -338,7 +343,10 @@
           "external/as-is-candidates/verification/baseline/database-access-boundary.md",
           "external/as-is-candidates/verification/local-db/README.md",
           "external/as-is-candidates/verification/local-db/checks.json",
-          "external/as-is-candidates/verification/local-db/schema-manifest.json"
+          "external/as-is-candidates/verification/local-db/schema-manifest.json",
+          "external/as-is-candidates/verification/read-only/README.md",
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/read-only/checks.json"
         ],
         "review_refs": []
       },
@@ -350,7 +358,8 @@
         ],
         "evidence_refs": [
           "external/as-is-candidates/verification/baseline/writer-analysis.md",
-          "external/as-is-candidates/verification/local-db/README.md"
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/read-only/snapshot.json"
         ]
       },
       "round_ids": [
@@ -359,10 +368,11 @@
         "WI-01-0003",
         "WI-01-0004",
         "WI-01-0005",
-        "WI-01-0006"
+        "WI-01-0006",
+        "WI-01-0007"
       ],
       "completion_round_id": null,
-      "last_error": "隔離容器環境已具備；現行唯讀來源、部署／表冊母體、完整寫入者與獨立複核仍缺。"
+      "last_error": "來源連線／31物件metadata與聚合剖析已取得；SQL Agent權限229、完整外部寫入者、部署與獨立複核仍缺。"
     },
     {
       "id": "WI-02",
@@ -1337,7 +1347,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T20:57:29.149001+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T21:10:44.173899+00:00",
       "start_head": "9064995b175e06a706925dcc87356777e395dbf3",
       "work_outcome": "COMPLETED",
       "summary": "建立可持續使用的SQL Server 2022容器、專用network及volume，固定loopback14339；初始化29表2View參考庫及空遷移庫，70項環境檢查通過，寫入與重啟測試只在隔離容器執行。",
@@ -1419,8 +1429,8 @@
           "external/as-is-candidates/verification/local-db/requirements.txt",
           "external/as-is-candidates/verification/local-db/checks.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "f2ed251fb0585e6c938cdac2a6b640aef238b167",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -1456,12 +1466,124 @@
           "sha256": "361a3da53480d312df4d9446ae32e32f6ec1ce93d3bff90fe7fd403e2bc06ba4"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0007",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T21:10:44.173899+00:00",
+      "finished_at": null,
+      "start_head": "f2ed251fb0585e6c938cdac2a6b640aef238b167",
+      "work_outcome": "PARTIAL",
+      "summary": "實際唯讀擷取IP_114_PRODUCTION的31物件metadata及聚合資料：328 SELECT中327成功，SQL Agent job查詢229；欄位／PK與模型一致，但新增確認28個UK，並記錄重複、NULL學校鍵及孤兒等歷史資料差異。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/read-only/capture.py",
+        "external/as-is-candidates/verification/read-only/snapshot.json",
+        "external/as-is-candidates/verification/read-only/checks.json",
+        "external/as-is-candidates/verification/read-only/README.md",
+        "external/as-is-candidates/verification/read-only/verify_capture.py"
+      ],
+      "verification": [
+        {
+          "id": "local-synthetic-read-only-capture",
+          "command": "python3 external/as-is-candidates/verification/read-only/verify_capture.py",
+          "exit_code": 0,
+          "status": "PASS",
+          "evidence_ref": "external/as-is-candidates/verification/read-only/checks.json",
+          "scope": "12個獨立預期fixture／唯讀語句guard案例；寫入僅在local container交易中，rollback後為空。"
+        },
+        {
+          "id": "live-read-only-capture",
+          "command": "python3 external/as-is-candidates/verification/read-only/capture.py --source legacy --output external/as-is-candidates/verification/read-only/snapshot.json",
+          "exit_code": 0,
+          "status": "PARTIAL",
+          "evidence_ref": "external/as-is-candidates/verification/read-only/snapshot.json",
+          "scope": "live SELECT metadata與去識別化aggregate；非正式入口/API/全部寫入者驗收",
+          "details": {
+            "objects": 31,
+            "queries": 328,
+            "query_successes": 327,
+            "query_failures": 1,
+            "failed_query": "job_step_literal_references",
+            "error_code": 229,
+            "column_and_pk_differences": 0,
+            "additional_unique_constraints": 28,
+            "writes": 0,
+            "personal_rows_exported": 0
+          }
+        },
+        {
+          "id": "artifact-and-scope-validation",
+          "status": "PASS",
+          "exit_code": 0,
+          "scope": "Python語法、連結、8規格hash、private capture hash、credentials未入產物、資料統計與結論範圍一致。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "沿用使用者Legacy不要求建置；唯讀工具已經local/live SELECT驗證。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "SQL Agent清冊需維護方提供唯讀匯出或代查；不更改帳號權限。",
+        "額外catalog依賴的語意、部署與外部工具寫入者、歷史映射與實體檔案證據、維護方及獨立複核尚未完成。"
+      ],
+      "next_action": "核對本輪提交後，追查新增Qa統計View與共用procedure依賴；取得SQL Agent唯讀清冊並安排獨立複核，持續WI-01。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0007",
+        "expected_parent": "f2ed251fb0585e6c938cdac2a6b640aef238b167",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/read-only/capture.py",
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/read-only/checks.json",
+          "external/as-is-candidates/verification/read-only/README.md",
+          "external/as-is-candidates/verification/read-only/verify_capture.py"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T21:20:54.177292+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/read-only/capture.py",
+          "sha256": "52faa78c8b1324e2555d3f0961c88b6b21b741ee353afc41b032fc982f3cbe47"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/snapshot.json",
+          "sha256": "abe7997cb5e9a3b9105fea15d2d1a0842da92cbc81ac9d29f76f78c5f2603da0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/checks.json",
+          "sha256": "5a5da08ba0e2c05eafb5221c34400bc2569c828bf30d1015d514c1e6433b0a2e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/README.md",
+          "sha256": "5d8cfb97bdadc87a1cace91a689769cfd29b6e56ea75d249d608754488ac7350"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/verify_capture.py",
+          "sha256": "4bb2caa2d2ce93c3ea0f63abfda99d50b889bdbe6f9386c21bff2f3da363d1f7"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "9064995b175e06a706925dcc87356777e395dbf3",
+    "sha": "f2ed251fb0585e6c938cdac2a6b640aef238b167",
     "kind": "round",
-    "round_id": "WI-01-0005"
+    "round_id": "WI-01-0006"
   },
   "completion": {
     "goal_complete": false,
