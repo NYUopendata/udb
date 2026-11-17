@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 8,
+  "state_revision": 10,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T14:49:36.710264+00:00",
+  "updated_at": "2026-11-17T14:54:19.941724+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -90,14 +90,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "ROUND_COMMIT_PREPARED",
-    "active_round_id": "WI-01-0002",
+    "active_round_id": "WI-01-0003",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "COMMIT_AND_RECONCILE",
-      "target": "WI-01-0002",
-      "description": "核對本輪提交後，接續WI-01原始供數、序號與動態報表依賴查證；等待已授權DB／快照與維護窗口資訊。"
+      "kind": "COMMIT_THEN_AWAIT_BASELINE_INPUT",
+      "target": "WI-01-0003",
+      "description": "核對提交後等待已提出的環境／快照來源及維護窗口回覆；取得當期母體後，續做WI-01逐項對照、資料剖析與獨立複核。"
     }
   },
   "authorization": {
@@ -191,7 +191,7 @@
       ],
       "category": "EVIDENCE",
       "can_investigate_autonomously": true,
-      "description": "Phase 0 尚缺現行 DB／資料剖析、完整寫入依賴與獨立複核。",
+      "description": "三輪靜態子成果已補31個已知物件與必要依賴；缺現行DB／去識別化資料、當期表冊及部署母體、外部寫入者確認與獨立複核，WI-01不能結案。",
       "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
       "owner_roles": [
         "分析",
@@ -200,12 +200,19 @@
       ],
       "observed_rounds": [
         "WI-01-0001",
-        "WI-01-0002"
+        "WI-01-0002",
+        "WI-01-0003"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
-        "external/as-is-candidates/verification/baseline/shared-dependencies.md"
-      ]
+        "external/as-is-candidates/verification/baseline/shared-dependencies.md",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.md"
+      ],
+      "next_external_input": "已提出async問題：已授權環境／快照路徑、唯讀與去識別化範圍、DBA／維護／獨立審查窗口。尚未收到回覆。",
+      "goal_observation": {
+        "consecutive_goal_turns": 2,
+        "note": "最初goal工作turn與本次Legacy指示turn均觀察到來源未指定；本turn已完成可獨立追查的共用／動態依賴子成果。尚未達goal blocked三turn門檻。"
+      }
     },
     {
       "id": "IMPLEMENTATION-GATE-01",
@@ -281,7 +288,7 @@
   "work_items": [
     {
       "id": "WI-01",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "BLOCKED",
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
@@ -289,7 +296,9 @@
           "external/as-is-candidates/verification/baseline/repo-references.json",
           "external/as-is-candidates/verification/baseline/checks.json",
           "external/as-is-candidates/verification/baseline/shared-dependencies.md",
-          "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+          "external/as-is-candidates/verification/baseline/shared-write-paths.json",
+          "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
+          "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
         ],
         "review_refs": []
       },
@@ -305,10 +314,11 @@
       },
       "round_ids": [
         "WI-01-0001",
-        "WI-01-0002"
+        "WI-01-0002",
+        "WI-01-0003"
       ],
       "completion_round_id": null,
-      "last_error": "現行DB來源與授權、部署及獨立審查尚未確認；靜態子成果不能滿足WI-01成功條件。"
+      "last_error": "現行DB／快照、當期表冊及部署版本與維護窗口尚未指定，無法證明正式母體、全部寫入者、資料差異與Phase 0複核。"
     },
     {
       "id": "WI-02",
@@ -967,7 +977,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T14:45:41.374168+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T14:51:50.508752+00:00",
       "start_head": "bdd65a2665ef4dfb557c35f8ec93c3aafee0cd35",
       "work_outcome": "PARTIAL",
       "summary": "補查9組共用維護Controller／Service／Repository鏈，新增9張LOG的SSDL模型證據，已知物件聯集30；區分登入與資源授權、指派母體與外部維護邊界。",
@@ -1023,8 +1033,8 @@
           "external/as-is-candidates/verification/baseline/shared-dependencies.md",
           "external/as-is-candidates/verification/baseline/verify-shared-evidence.py"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "c67a368b2514fba09aff4f1c966fc01903220345",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -1048,12 +1058,94 @@
           "sha256": "79c70a8030e17aeef443858c6277f216b1aab5b57411624ef8591f9140083ca0"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0003",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T14:51:50.508752+00:00",
+      "finished_at": null,
+      "start_head": "c67a368b2514fba09aff4f1c966fc01903220345",
+      "work_outcome": "PARTIAL",
+      "summary": "補查SYS_SEQ讀改寫與共用序號鏈、動態DefinitionCollection版本選擇、140個定義檔候選、未找到代理View與預先匯出下載邊界；已知物件聯集31。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
+        "external/as-is-candidates/verification/baseline/verify-dynamic-evidence.py"
+      ],
+      "verification": [
+        {
+          "id": "dynamic-dependency-evidence",
+          "command": "python3 external/as-is-candidates/verification/baseline/verify-dynamic-evidence.py",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "靜態證據一致性；不執行legacy或DB",
+          "details": {
+            "sources": 11,
+            "anchors": 59,
+            "definition_file_candidates": 140,
+            "proxy_view_tracked_paths": [],
+            "known_object_union": 31,
+            "local_links": 2
+          }
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "依authorization.legacy_build_policy；正式入口與實際驗收未豁免。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "現行DB／去識別化快照、當期表冊清冊與部署manifest尚未指定。",
+        "需要維護者確認外部job、直接SQL、工具及動態表冊實際母體，才能關閉全部寫入者與版本對照。",
+        "舊站輸出、資料剖析、維護方與獨立複核仍未取得；不得進入WI-02或實作階段。"
+      ],
+      "next_action": "核對提交後等待已提出的環境／快照來源及維護窗口回覆；取得當期母體後，續做WI-01逐項對照、資料剖析與獨立複核。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0003",
+        "expected_parent": "c67a368b2514fba09aff4f1c966fc01903220345",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/baseline/dynamic-dependencies.json",
+          "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
+          "external/as-is-candidates/verification/baseline/verify-dynamic-evidence.py"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T14:54:19.941724+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/baseline/dynamic-dependencies.json",
+          "sha256": "3d3a3c60c8f3d6783c8ae87a679391be641d15fdde7a35c9d42067c7e898ecc9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
+          "sha256": "4c35697cbdfb1543d62b749bbc1740ece7c6c9b792575d4097c5f7b264074772"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/verify-dynamic-evidence.py",
+          "sha256": "0093efc1e2f619250fb80429702d0ba9bb4944f0f075bb1c74d6d06cd148f547"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "bdd65a2665ef4dfb557c35f8ec93c3aafee0cd35",
+    "sha": "c67a368b2514fba09aff4f1c966fc01903220345",
     "kind": "round",
-    "round_id": "WI-01-0001"
+    "round_id": "WI-01-0002"
   },
   "completion": {
     "goal_complete": false,

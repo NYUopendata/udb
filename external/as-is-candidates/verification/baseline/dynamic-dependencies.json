@@ -1,0 +1,1068 @@
+{
+  "schema_version": "verification.dynamic-dependencies.v1",
+  "round_id": "WI-01-0003",
+  "source_revision": "c67a368b2514fba09aff4f1c966fc01903220345",
+  "status": "PARTIAL_STATIC",
+  "sources": [
+    {
+      "path": "IP_Web.Service.System/SysSequenceService.cs",
+      "sha256": "f5594ee298191847c6bbadbb04f3b26ce942d8a9ffd5d97b3d4b4b0317e028b3",
+      "anchors": [
+        {
+          "line": 13,
+          "text": "public class SysSequenceService : ServiceBase<SysSequenceModel, SYS_SEQ, SysSequence>, ISysSequenceService"
+        },
+        {
+          "line": 30,
+          "text": "private int GetSysKey(string sID)"
+        },
+        {
+          "line": 34,
+          "text": "int10 = Convert.ToInt32(seq.NOW_VALUE) + 1;"
+        },
+        {
+          "line": 36,
+          "text": "Update(seq);"
+        },
+        {
+          "line": 42,
+          "text": "string date = DateTime.Now.ToString(\"yyyy/MM/dd HH:mm:ss\");"
+        },
+        {
+          "line": 46,
+          "text": "public string GetsysKey(string SeqID)"
+        },
+        {
+          "line": 52,
+          "text": "public string[] GetsysKey(string SeqID, int Count)"
+        },
+        {
+          "line": 56,
+          "text": "int int10 = Convert.ToInt32(seq.NOW_VALUE);"
+        },
+        {
+          "line": 63,
+          "text": "Update(seq);"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysSequence.cs",
+      "sha256": "519f4a4e4b2cd68a3d9e33ab36320a1bf5713fb15d3ac33b1fd9060d5fdcab5e",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class SysSequence : RepositoryBase<SYS_SEQ>, ISysSequence"
+        },
+        {
+          "line": 27,
+          "text": "protected override Expression<Func<SYS_SEQ, object>> pkFieldExpression"
+        },
+        {
+          "line": 31,
+          "text": "throw new NotImplementedException();"
+        },
+        {
+          "line": 37,
+          "text": "return x => x.ID == \"1\" ;"
+        },
+        {
+          "line": 42,
+          "text": "return x => x.ID == update.ID;"
+        },
+        {
+          "line": 47,
+          "text": "return x => x.ID == pk;"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "sha256": "a6032d06273e25d768f47bfa3a568c5d4779fa59bfd983f4e6b60c4474d9b09f",
+      "anchors": [
+        {
+          "line": 183,
+          "text": "public IResult Update(TViewModel entity)"
+        },
+        {
+          "line": 192,
+          "text": "Entity.Update(tEntity, model);"
+        },
+        {
+          "line": 368,
+          "text": "public IResult Update(TViewModel entity)"
+        },
+        {
+          "line": 377,
+          "text": "Entity.Update(tEntity, model);"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/Repository/RepositoryBase.cs",
+      "sha256": "1d776894d98da0a8976688a9c622a2d33d39ad10bd0af53c95521425fbdaeb6f",
+      "anchors": [
+        {
+          "line": 56,
+          "text": "contect.SaveChanges();"
+        },
+        {
+          "line": 74,
+          "text": "contect.SaveChanges();"
+        },
+        {
+          "line": 78,
+          "text": "public void Update(TEntity entity, TEntity NewEntity)"
+        },
+        {
+          "line": 83,
+          "text": "contect.SaveChanges();"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/App_Start/UnityConfig.cs",
+      "sha256": "27c0df4fbeb2f9030d8257d68032fa52d452e956d9c937960a946f522487f36e",
+      "anchors": [
+        {
+          "line": 65,
+          "text": "container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Transient);"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterBaseController.cs",
+      "sha256": "d5c63f808f303220ce1a6f6f8d393ae2ec612837d2fc993855ed6e73a89d1377",
+      "anchors": [
+        {
+          "line": 63,
+          "text": "this.ISysSeqService = new SysSequenceService();"
+        },
+        {
+          "line": 260,
+          "text": "property.SetValue(obj, ISysSeqService.GetsysKey(\"SEQ_RPT\"));"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/DetailBaseController.cs",
+      "sha256": "6af0e4a6e3c463f9042ab16978acd10bbd1962639834449b9db2f779fea65ed1",
+      "anchors": [
+        {
+          "line": 79,
+          "text": "this.ISysSeqService = new SysSequenceService();"
+        },
+        {
+          "line": 306,
+          "text": "property.SetValue(obj, ISysSeqService.GetsysKey(\"SEQ_RPT\"));"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "anchors": [
+        {
+          "line": 170,
+          "text": "DefinitionFindAssembly(definition.REPORT_ID, definition.GROUP_ID);"
+        },
+        {
+          "line": 234,
+          "text": "targetObject.AUDIT_RESULT_KEY = _seq.GetsysKey(\"SEQ_RPT\");"
+        },
+        {
+          "line": 259,
+          "text": "public void DefinitionFindAssembly(string definitionID, string reportGroupID)"
+        },
+        {
+          "line": 262,
+          "text": "string targetClassName = $\"IP_Web.Domain.{reportGroupID}.ServiceLayer.StatDefinition.{definitionName}\";"
+        },
+        {
+          "line": 263,
+          "text": "Assembly targetAssembly = AppDomain.CurrentDomain.GetAssemblies()"
+        },
+        {
+          "line": 265,
+          "text": "Type targetClassType = targetAssembly.GetType(targetClassName);"
+        },
+        {
+          "line": 266,
+          "text": "var targetClassinstance = Activator.CreateInstance(targetClassType);"
+        },
+        {
+          "line": 267,
+          "text": "MethodInfo targetMethodInfo = targetClassType.GetMethod(\"GetVersion\", new Type[] { typeof(bool) });"
+        },
+        {
+          "line": 268,
+          "text": "var result = targetMethodInfo.Invoke(targetClassinstance, new object[] { true });"
+        },
+        {
+          "line": 273,
+          "text": "public ActionResult Download(string user, string fileType)"
+        },
+        {
+          "line": 336,
+          "text": "string filePath = Server.MapPath($\"~/Download/University/{universityName}.{fileType}\");"
+        },
+        {
+          "line": 354,
+          "text": "public ActionResult ProxyReportRead(string reportId, string filterParameters)"
+        },
+        {
+          "line": 361,
+          "text": "var iframeUrl = $\"/Backend/{reportId}/Read?FilterParameters={filterParameters}\";"
+        },
+        {
+          "line": 364,
+          "text": "return PartialView(\"_ProxyReportRead\");"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "anchors": [
+        {
+          "line": 141,
+          "text": "FileModel.FILE_KEY = ISysSeqService.GetsysKey(\"SEQ_RPT\");"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "sha256": "7aa1fe5698d8dd9eb1609fc5999375b2aff52dca38af0003d551a7642902698a",
+      "anchors": [
+        {
+          "line": 77,
+          "text": "ISysSequenceService Sequence = new SysSequenceService();"
+        },
+        {
+          "line": 96,
+          "text": "AuditNotify.AUDIT_NOTIFY_KEY = Sequence.GetsysKey(\"SEQ_RPT\");"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain/Entities/ReportDefinition/DefinitionCollection.cs",
+      "sha256": "da01b531c795f39f81c84ea723cd245411cc0880402605227a1b4591a66a2866",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "List<IStatDefinition> GetVersion(bool isAuthenticated);"
+        },
+        {
+          "line": 52,
+          "text": "public List<IStatDefinition> GetVersion(bool isAuthenticated)"
+        },
+        {
+          "line": 54,
+          "text": "string version = \"Current\";"
+        },
+        {
+          "line": 55,
+          "text": "if (isAuthenticated)"
+        },
+        {
+          "line": 56,
+          "text": "if (_versionList.Keys.Contains(\"Test\"))"
+        },
+        {
+          "line": 57,
+          "text": "version = \"Test\";"
+        },
+        {
+          "line": 132,
+          "text": "public void LoadFromJson(string jsonFilePath, string version = null)"
+        },
+        {
+          "line": 146,
+          "text": "string currentYear = ConfigurationManager.AppSettings[\"CurrentAcademicYear\"] ?? \"113\";"
+        },
+        {
+          "line": 147,
+          "text": "string testYear = ConfigurationManager.AppSettings[\"TestAcademicYear\"] ?? \"113\";"
+        },
+        {
+          "line": 235,
+          "text": "string testAcademicYear = System.Configuration.ConfigurationManager.AppSettings[\"TestAcademicYear\"];"
+        },
+        {
+          "line": 238,
+          "text": "string currentAcademicYear = System.Configuration.ConfigurationManager.AppSettings[\"CurrentAcademicYear\"];"
+        },
+        {
+          "line": 293,
+          "text": "string currentYear = ConfigurationManager.AppSettings[\"CurrentAcademicYear\"] ?? \"113\";"
+        },
+        {
+          "line": 294,
+          "text": "string testYear = ConfigurationManager.AppSettings[\"TestAcademicYear\"] ?? \"113\";"
+        },
+        {
+          "line": 371,
+          "text": "public void LoadFromJsonString(string jsonContent, string version = \"Current\")"
+        }
+      ]
+    }
+  ],
+  "definition_file_candidates": [
+    {
+      "path": "IP_Web.Domain.Evaluation/ServiceLayer/StatDefinition/InstitutionalEvaluationCycle1DefinitionCollection.cs",
+      "sha256": "e7365bff6aef445139f3264ac5b48f5d3db0ff39b8afd92692821e901b216690",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Evaluation/ServiceLayer/StatDefinition/InstitutionalEvaluationCycle2DefinitionCollection.cs",
+      "sha256": "cde7336f51715c3045baf27f19ba6e2859cdc0d9d641495e21ba1704d6d4e82b",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Evaluation/ServiceLayer/StatDefinition/InstitutionalEvaluationCycle3DefinitionCollection.cs",
+      "sha256": "22ea8475074ca101f5c9ad5f04a1c0679c1535aefa3bccfb9e60d45b0348d729",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Evaluation/ServiceLayer/StatDefinition/InstitutionalEvaluationCycleTech1DefinitionCollection.cs",
+      "sha256": "b832e1ee713376d42e1cb0314eb4f40dfcea681365e5fb3e875c1083cdb54625",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Evaluation/ServiceLayer/StatDefinition/InstitutionalEvaluationCycleTech2DefinitionCollection.cs",
+      "sha256": "5bbeb63b2383bf3f59fc78cab06e1f1aa561007859f6f614b02ba3e4a28caced",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingBalanceSheetDefinitionCollection.cs",
+      "sha256": "8184781226848685444c903fe0bbd64669a4b8eb1ee5eb59a1f51bfed8861790",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingCashFlowsStatementDefinitionCollection.cs",
+      "sha256": "068e3384bc3169d99bccba92d48b264f69f01a5cbb3e396cd3591c6e0dcb5c79",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingFinanceUrlDefinitionCollection.cs",
+      "sha256": "956c2bc54ebccbff62fb7ab57d68327b1b9a56457e58a27dd63330920605e270",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateBalanceOfPaymentsDefinitionCollection.cs",
+      "sha256": "3c417055c7307984bb9ccf59a08b65327ad11b00070c2f01b8b24532b3031f59",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateBalanceSheetDefinitionCollection.cs",
+      "sha256": "086712779e91f22d792059f46abb55a9ea5014e1a8b5658860572c19fe1597c4",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateCapitalExpendituresDefinitionCollection.cs",
+      "sha256": "9836a4c268058221a266defc509fedd1f48f21cb0bd30a7b08803f5b11015765",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateCashFlowsStatementDefinitionCollection.cs",
+      "sha256": "d26739ddf978e2a56fb81fb0fd8dcaaf8df4db0b2b2376403c3f41f078584882",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateCurrentExpenditureDefinitionCollection.cs",
+      "sha256": "e15c748c7b1e6ad2c817918342832094405f8275a308271e0500f52dec5704f4",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection.cs",
+      "sha256": "a7ee0c28e5b5e2b30878534c7f87806d20f8c97c76cc0cec58dc124f86912cd4",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateFinanceRatioDefinitionCollection.cs",
+      "sha256": "f7fe07520ebb943b2a4257bd3b36900b1d3bca3189e77efb0ca902985c300294",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateFinanceUrlDefinitionCollection.cs",
+      "sha256": "12b9ddf76f7cfb60d7c89cb099c63650ffa8250d77229b9e74547daebbb6b7f7",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateFinancialStatusFollowUpDefinitionCollection.cs",
+      "sha256": "4a9635b57096e6fd899a377bbd59c7f6193d889a9efdcfe14ad173e88e6cd7cd",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateIncomeDefinitionCollection.cs",
+      "sha256": "e9b6e039d7742959ad2bba688c6fe53f845b71682c304c0e3eb69578b015864f",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPrivateTuitionsFeesIncomeDefinitionCollection.cs",
+      "sha256": "1f864bdd2c16f62014e9b22ee6e632419075bad3f2bed8d5d21cb4e5006ecc84",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPublicFinanceRatioDefinitionCollection.cs",
+      "sha256": "a898169e04db84724f2b14a5297fa37a4ef19fd69e811620c2ebe677877b886e",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingPublicFinancialStatusFollowUpDefinitionCollection.cs",
+      "sha256": "15269cee831b91d46611b155319540b6d02ae076579db8feb4947f4b11fb4ae1",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Finance/ServiceLayer/StatDefinition/AccountingTuitionsFeesIncomeDefinitionCollection.cs",
+      "sha256": "d021cce095e935237b90bba85e5994bc0227773df85682061083bb263595d875",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/MoeTuitionsFeesWavierDefinitionCollection.cs",
+      "sha256": "8a5e31898930edadfc71d9ad35406e6ed01cf25ee815f0379779bac4893aa87a",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdAssistancesForStudentDefinitionCollection.cs",
+      "sha256": "ae0cf0532f569b78d19a16b49bc4a507026a6936e6c7516a28e63a62a4aefbca",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdAssistancesForStudentResourceDefinitionCollection.cs",
+      "sha256": "68e2f12c64571ba97d7e2c4bfd68cf19fd3f10fca7aa5ac7d618cd490de28d51",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdCoursesAndRatioDefinitionCollection.cs",
+      "sha256": "89c483b3c610b532001d480519a8c1fb26f8e2aac35853bcc2ed39d6f01a91db",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdDirectorAndSupervisorListDefinitionCollection.cs",
+      "sha256": "945f23128c3dc1ffd8adf346b82586a3759c3b37150c19941c57406d8f69b93e",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdGraduateEarnDefinitionCollection.cs",
+      "sha256": "eceea18ac440a7cc68503e3d2b7a0ad03efb9cb742ad4f99ea674f39f77e71df",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdIRWebsiteListDefinitionCollection.cs",
+      "sha256": "2cb6db87b10da0cd453858196527026f9749c325132d8ce76a34c1424130163d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdMemberOfTheBoardRelativesByBloodDefinitionCollection.cs",
+      "sha256": "ddd3cc8141205117ecae4f6e919bff3ebfbb879035038327438384c2d35e9ed1",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdRegularAdjunctTeacherRatioDefinitionCollection.cs",
+      "sha256": "b86d6975fe0fdf7a5e2f080c219207deeb202cb3d4771ded6b06c0c0a9d1f81d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdRequiredElectiveSubjectEarnDefinitionCollection.cs",
+      "sha256": "df5aec4cb841147d6896ea88122153dd822482ce921f8785b987f0efbb88bcd4",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdSchoolEstablishForeighnLanguageTeachingDefinitionCollection.cs",
+      "sha256": "37f47462f4d6ee85c6c74dc4894f952cfb1cac5402ea4e143f24a76a953544f0",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdSchoolFeesChargesStandardsDefinitionCollection.cs",
+      "sha256": "20fd264391847f99f2d354e212c5ef6ac032780b367a02f1f9fe00b517524c1e",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdTuitionTollCollegeDefinitionCollection.cs",
+      "sha256": "7af1cad6a6232e3bb247b207db3b206d9ee366e872dda15eb0e58bbfeba834d7",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/SirdTuitionTollCollege_NewDefinitionCollection.cs",
+      "sha256": "be2a4a4f4f12791534efcddc75816a018719551d44e4abd60ae2b8a1bc5ccc95",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/StatAccommodationStatusDefinitionCollection.cs",
+      "sha256": "c9cd75101453eb16f8c3d2dbbcadc96ae66ca75e8cdf36067235beafada20b05",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/StatLibaryBookInforMationFundingDefinitionCollection.cs",
+      "sha256": "5e1e56de510fb3ba8bebaf76a6fdee7c8e301d08116c541d5f71f0292e9ee477",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/StatLibaryDefinitionCollection.cs",
+      "sha256": "d1bf426e3f693c92a27d58afdbd235ab6f1c6a74f04e71a6696e7f588152ccdf",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/StatSchoolBuildingsAndAreaDefinitionCollection.cs",
+      "sha256": "191a2999c5073e0f9436dc538a732b8d8d91a89f8f8729482b594fb88bae7de9",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.School/ServiceLayer/StatDefinition/StatStudentDormitoryDefinitionCollection.cs",
+      "sha256": "d8dd47987e2e663a9320864e8a4f8bc88fc5cc3643b533dfee04c937194f0623",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdCollegeGrandPeopleDefinitionCollection.cs",
+      "sha256": "0a3835f00e271ed1bbb96970e07a602dd037253ae609c7b9050d55e252851646",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdContinuingEducationAndExchangeStudent108DefinitionCollection.cs",
+      "sha256": "f067a7cc7bf7ea5d5ab029d37915123e8cc6f11b0f416481ef747cdcd0aa6f9a",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdContinuingEducationAndExchangeStudentDefinitionCollection.cs",
+      "sha256": "453e55fe300dd42009b625e88c44162fc96d28f95483ea9b0e4323bd8ed792ab",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdFreshmanSourceDefinitionCollection.cs",
+      "sha256": "d7f822a3186956ed5db9b2d7ef06c558f6cb88d8e8f57d2c15148c00614b38bb",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdGraudatedMasterAndDoctorateThesisDefinitionCollection.cs",
+      "sha256": "c3c23f6e5d1eb63291ff522eef4b48063d3c5087411b16575e6594b1eaac117a",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdInternshipRightsProtectionDefinitionCollection.cs",
+      "sha256": "8eaf11530aead48f5ba3a7b36168b8993d0b5d56469fac7aab04baaac672f665",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdInternshipSituationDefinitionCollection.cs",
+      "sha256": "f807ed1f8aa8aba8735d71417ed9a122060d63971c34d866303fcff617d10ac4",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdJointDualDegreeCase108DefinitionCollection.cs",
+      "sha256": "449b0954a1a708fe3af588d6b270451059ac2bb2d0a72073c122818383aac595",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdJointDualDegreeCaseDefinitionCollection.cs",
+      "sha256": "6e271cf12abfb63b908a0e8554b1d22a00e905e9019b85075e8b430318b75286",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdJointDualDegreeStudent108DefinitionCollection.cs",
+      "sha256": "44875a893b9729cda5b039db1050a3492820b394b06f89f090f52eb068bb43bd",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdJointDualDegreeStudentDefinitionCollection.cs",
+      "sha256": "496c41e744bbf1461995537e9f6a69991d7b581c50499488022447dd47d86b71",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdJointDualTransnationalDegree108DefinitionCollection.cs",
+      "sha256": "0ebc237c7e7177e1238d2cbce1d974a97e83e7500e33f8dbf2367ca48a844cd5",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdJointDualTransnationalDegreeDefinitionCollection.cs",
+      "sha256": "d7f19bcd3313459aeeda4c07c1b5c6a59a00050bc2c363a8b1cbc43616791826",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdParticipationDefinitionCollection.cs",
+      "sha256": "554a8f1a3ea19c40fd14c1bbdecc616adb991c0712293240779f02cb2b0239cb",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdProlongedStudyStudentDefinitionCollection.cs",
+      "sha256": "be42cf6b3a972e790b3da9ed623c6b2b7860b668f6bf6c33af3c16b8f5dad0d5",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdStudentOutsideSchoolTrainingDefinitionCollection.cs",
+      "sha256": "fbbee5d2c344a4093dfcf48c44c026dc6c8af76c158e41468c2ef0174943e071",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdStudySituationDoubleMajorDefinitionCollection.cs",
+      "sha256": "5adaed24f457d7b48e6b90124fecf113053f3edb14a333392f1226816c90e194",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdStudySituationInterscholasticDefinitionCollection.cs",
+      "sha256": "4d67bbe2a6192afa58acbe9a781e044daaa6600d9599fe7aa7c47be78404412e",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdStudySituationMinorDefinitionCollection.cs",
+      "sha256": "3880e9217226c480d35d9e521d2e168bd51f0418ec6cefa8bb6d2260bbc46f28",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdUniversityAdjunctAssistantDefinitionCollection.cs",
+      "sha256": "aaa1996119fe310ce4a75160b09ad5e12ae53786aa5fcdb2caba219870468846",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdUniversityAdjunctAssistantPaymentAmountDefinitionCollection.cs",
+      "sha256": "abaeb71ac68d933aee12e8b7690faa37231d9d6f5a64e41009ae4186ebd5863b",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdUniversityGraudatedMasterAndDoctorateThesisDefinitionCollection.cs",
+      "sha256": "9d7ede8ae5884367ae623f763701dc689c491c2fae3783939537295cdbf2ca51",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdUniversityPartTimeStipendSituationDefinitionCollection.cs",
+      "sha256": "1f019c908e1c016bbd77b5904a0f2a56b65008124463852be781e3c45cd69aa8",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdUniversityParticipationDefinitionCollection.cs",
+      "sha256": "60f38204f7cc15d3fd7db194d772b01d2e85e4a0a9b76f33742470ddf50df3b9",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/SirdUniversityStudentOutsideSchoolTrainingDefinitionCollection.cs",
+      "sha256": "8e221e06e293faf61d2a1e3aa1f909bc38eda9af807d168d8dd1a90ca97ccb17",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatDepartmentRegistrationRateDefinitionCollection.cs",
+      "sha256": "521f396e5b7c3b4a41e1aa782194b65987f32c0fdc13e9be2385f6abecf08690",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatDropOutStudentDefinitionCollection.cs",
+      "sha256": "457ee4fc77e82d2e9c23d89fd3b619343df19178d2738925ae1ae0c7b5581b8c",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatDropOutStudent_NewDefinitionCollection.cs",
+      "sha256": "6e463126f17c55717cb0f376dde700db47d245ef019e80fa3f4c3c1e59660576",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatForeignGraduateStudent108DefinitionCollection.cs",
+      "sha256": "ca5afaf42393776d05171e34c81adfdb4a3a31f69c3619b4fb33ad52aabac0b0",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatForeignGraduateStudentDefinitionCollection.cs",
+      "sha256": "849e714e9581f7ef73975b92e663c1dafe249e4b1dcd2e8d34673f1f040c50ad",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatForeignStudentDefinitionCollection.cs",
+      "sha256": "53a3381c229b78b7550bb693746ed9d14733c79ba4e91f80ddc4b048d2a058fc",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatForeignStudentGroupByIdentityDefinitionCollection.cs",
+      "sha256": "a0d8b3c216f0bf7b0ce978a9584f5db35be096fecddf9f2d3049b22fa59d8450",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatGraduateStudentDefinitionCollection.cs",
+      "sha256": "ece535947e2fc1477136b421a1ab5aceb1d5f8f46ae3aa16c98f0afc8a75e2b2",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatOutlandStudentDefinitionCollection.cs",
+      "sha256": "d7e4dfe436e4fc266b77e2be2b9f3d78815ee7bca2cadfed2f776bb92ab4c75d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatStudentChinaDefinitionCollection.cs",
+      "sha256": "fb37178cf1e11040ad904abf100936740b8bfbd432493f0ca9da2cb2963247cf",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatStudentDefinitionCollection.cs",
+      "sha256": "8886b988f727a5b60135af7116a3368e9a7b72c872716f17c388b8d60e831942",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatStudentOverseasHKDefinitionCollection.cs",
+      "sha256": "26f052c87ae3f37dff25ac0e8c6959f5876b705701d386720447593a2b552a17",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatSuspendStudentDefinitionCollection.cs",
+      "sha256": "40dbb6e245f2ecda73acbfd3d2cc3789fdb7f5cb5fc0bf039058c7fa9b26d5e4",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatSuspendStudent_NewDefinitionCollection.cs",
+      "sha256": "7011d24fe642775849dad22ebab5ae7d107bf360260ea6fe7f414c93a48062e8",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatSystemRegistrationRateDefinitionCollection.cs",
+      "sha256": "760d997ddf5575f5b8a99b5735b467af7fdf27150a4fe08d22ead79d33937a1a",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityDropOutStudentDefinitionCollection.cs",
+      "sha256": "a1a78c81217c97cdc82526ff9c4f55d956046c2e934f4a95e42f7798c54e4052",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityDropOutStudent_NewDefinitionCollection.cs",
+      "sha256": "c82e022d4d0bdf1fc1021e64b354b9ff59472910c8a19d6930d7d4b94d25d51d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityForeignGraduateStudent108DefinitionCollection.cs",
+      "sha256": "2fe1d39ca4cde239d4e7db5370595138d97caa1de38dc325343eced150af56ee",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityForeignGraduateStudentDefinitionCollection.cs",
+      "sha256": "b5554ab31537de8218bc232ab4385f0b190cbfeb3839856660f2dcad3a57f29e",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityGraduateStudentDefinitionCollection.cs",
+      "sha256": "8d4f21f116504f3fff697216e7751c7ed8810e0ccf235e082b6dc397552f50ab",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityRegistrationRateDefinitionCollection.cs",
+      "sha256": "d9dc67b43b9f2f2b940cc48994ae8950b2d4537a91109d12972f4ecb2048a146",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversityStudentDefinitionCollection.cs",
+      "sha256": "38715427c48d37e4b4d1008396c51bbcbb6f42ed61bc406471b21f70d110cac6",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversitySuspendStudentDefinitionCollection.cs",
+      "sha256": "30892c4bd9624b35fa93d71c13af838b413216a9e8e309d6478189fc2e17b8dd",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StatUniversitySuspendStudent_NewDefinitionCollection.cs",
+      "sha256": "738edc3508a7ac6800ff0241cbbaf492b2603fcb95404dfb31b8ed037622f78f",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StudbChineseDegreeDropOutStatusDefinitionCollection.cs",
+      "sha256": "3e018c2c5353ab40da05760c4ff25aa16fc9eb3cfdf0fdd167173ff69b64afdd",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StudbChineseDegreeSuspensionStatusDefinitionCollection.cs",
+      "sha256": "56149537f28a91f0eb76ef13a024af479f847f157eb7988742dd5c0244db7118",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/StatDefinition/StudbUniversityStudentSchoolAttendanceRateDefinitionCollection.cs",
+      "sha256": "353fba9254c0a8b976820d8893c709456811bf8344b8b48968bff6afbbf3f2ea",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Student/ServiceLayer/ToruCard/SirdInternshipRightsProtectionDefinitionCollection.cs",
+      "sha256": "ffe4c9fe327f7d98c0db031ad64046eee555088a636fd5d06ed84333bf5745a7",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection.cs",
+      "sha256": "150e65a0acb0d6625fb0f2f9510be014ca5e8261557831d93e1c97c412f0f6dd",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection.cs",
+      "sha256": "7adf7ef078f7776955020e8abc44eedb8598a6f7e7124696f8bd6e8d16a55bc0",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdActualTeachingMoreThanBasicTeachHoursDefinitionCollection.cs",
+      "sha256": "4e6d194809021da67b51d46e22c6dee953f7666688eb797d53ea48ad0d6b8f4b",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdEmplotmentCounselorDefinitionCollection.cs",
+      "sha256": "bd5603ba150538d1df361ac8725fd3ae76d008f13be627e0948e33adeb743caa",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdFullTeacherArrearsDefinitionCollection.cs",
+      "sha256": "0a81328ee17dd63ce2046b1fcd56b9b224e66c3286fc042688fd3262895daf23",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdPrivateUniversityBackPayDefinitionCollection.cs",
+      "sha256": "fe7d733336977717e87d2caa26513bc437e4903ce6f23414f9b36129b0a88a12",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdReduceTeachingHoursDefinitionCollection.cs",
+      "sha256": "82f1733cb14cb1c23c978fb3ae7dba180f6bfa4506d0699dfb1f61f8ce792a9c",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdRegularTeacherClassHourDefinitionCollection.cs",
+      "sha256": "769033f794ad23d8a5e1ed9eddd3cbca73021192f52ca60e6f135a774fc0c001",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityActualTeachingMoreThanBasicTeachHoursDefinitionCollection.cs",
+      "sha256": "0790b1aa036380888eb2a62d341ccdfae75ad66ec420d148198525a51de655c3",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityAdjunctTeacherAppointedReasonsDefinitionCollection.cs",
+      "sha256": "3bf4adaedc8e5ad67cde1d7517e6c79ca45f8e6b4eb7a0cef1a84d0fa972f74d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityAdjunctTeacherNotRenewingReasonsDefinitionCollection.cs",
+      "sha256": "8ec716c1290ebc58439b0cf0c744f1d9b82d750a07ccfbfe6d94b0fca0cc1e63",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityBasicTeachHoursDefinitionCollection.cs",
+      "sha256": "0d2e7f922394fbb36f34880ff1216e12e42e221f938126091b72513dfe20d6bf",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityFullTeacherLvUpAndRateDefinitionCollection.cs",
+      "sha256": "d05905cb363ae477c60abeb7d6b8e410c63decf1f01b838605f08571a4777e56",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityNonRegularOutsideTeacherAndRateDefinitionCollection.cs",
+      "sha256": "3da2fc68553c500024cf5ad4623647384969b9b9b12f451b64b857d58f2b6ab7",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityNotReEmploymentReasonDefinitionCollection.cs",
+      "sha256": "8149275e1c6970661bd4142f6285c36b5048a37274727693a13ea88a519f76ae",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityOutsideTeacherAndRateDefinitionCollection.cs",
+      "sha256": "e1246965befd602b5d08dd08dc19604c75e8959d976de0cc59f1fff357404101",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityOutsideTeacherAndRate_NewDefinitionCollection.cs",
+      "sha256": "627b06a7213c41222c17dd1628ebca2fbe2b8e0a3abbd301769f45384bb71043",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityPartTimeTeacherEmploymentSituationDefinitionCollection.cs",
+      "sha256": "8a02c2bd5e74fd2343b90c0b87496be4ca3346eabab80d39ddf343007993d775",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityPartTimeTeacherNotRehireReasonsDefinitionCollection.cs",
+      "sha256": "6946f8d5a847b987855f12c2981f470da60daf543a5e84d10574f39dee99c48b",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityPaymentOfAcademicDefinitionCollection.cs",
+      "sha256": "d43ed9fb6f159771f30516a6e8eeb281d68d530afb9de79a2a46629cae501af2",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityReduceTeachingHoursDefinitionCollection.cs",
+      "sha256": "52c22bafc57a2c3b28ce0a00db9e1e065e65157d8f2899e90d0fd5753b52fcde",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityRegularTeacherClassHourDefinitionCollection.cs",
+      "sha256": "af783407311b77e3fcdd9ba236b1450fd24b67fdc43e534867b14f7edc93d377",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection.cs",
+      "sha256": "0990f2a90feba8c4db9ddb5638f905e96b95a3fa3a7a2e9563b09c3da5b24ccd",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityRetirePrivateSchoolDefinitionCollection.cs",
+      "sha256": "22b251cfd07ea68beb8661a419d349fe9845c24215695145a703082ac63b2dfe",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/SirdUniversityUnqualifiedAcadDirectorDefinitionCollection.cs",
+      "sha256": "1bb44a7e01d28767cef3c237b2434130a0f077972234f9fb6be2033cf9fd5d10",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatForeignTeacherDefinitionCollection.cs",
+      "sha256": "959d6e0949051133a71a4d65fad4b86165600e5dd63672eb86ceca4a0e7fb661",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatForeignTeacherUniversityDefinitionCollection.cs",
+      "sha256": "4ec88ffb24840cedcca7bdfd7da1b0af764c89966b80fa62970660f8a4dca42e",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatPartTimeDefinitionCollection.cs",
+      "sha256": "e7359240d7a6dae3f12d1ed2fcde3d5d8f282ab62088949e66f9d5097caffc68",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatRegularTeacherDefinitionCollection.cs",
+      "sha256": "c205b5a2ced4a2006bd86538a5267e7b0ad0cedbb51ea47bed8d6ba8abbc3594",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityPartTimeTeacherDefinitionCollection.cs",
+      "sha256": "54b0c1bba4dfe1a65db35f51adf5e432159957725c9a7aed728010d536409a6d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection.cs",
+      "sha256": "473e44325bafa95ac7837203e5f55d77bb3d3f60191597596ac2057aacd622c5",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityRegularTeacherDefinitionCollection.cs",
+      "sha256": "58de988900e97ddb2855d9a904773f7d835d2be9b5de3a6ec4a24a92f2bf51df",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityRegularTeacherPreparedByAgeDefinitionCollection.cs",
+      "sha256": "876f7af42c47be902268dbfa19df116a13f281368643ce358d61b89746727f50",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityRegularTeacherPreparedByDegreeDefinitionCollection.cs",
+      "sha256": "819eb70f98d47dcc5b12d4af2b333d473f6874649a91305267e31f5e41da40ef",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityRegularTeacherPreparedByTotalDefinitionCollection.cs",
+      "sha256": "298afd009481a90e83140b1daa002a059d795764d6ecdfe75d4dcc1a8eb08d52",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityRegularTeacherYearRatioDefinitionCollection.cs",
+      "sha256": "a7941a901bd45ee3785e278ec700025fcdd395ac29ed6664921b63bdd0ed64e0",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain.Teacher/ServiceLayer/StatDefinition/StatUniversityTeacherStudentRatioDefinitionCollection.cs",
+      "sha256": "5509be8501d30658ad33dd3be498b91710b546a10e6ba6b71524facf672a02ca",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain/Entities/ReportDefinition/DefinitionCollection.cs",
+      "sha256": "da01b531c795f39f81c84ea723cd245411cc0880402605227a1b4591a66a2866",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "IP_Web.Domain/Entities/ReportDefinition/interface/IReportDefinitionCollection.cs",
+      "sha256": "e95792754a107ae858b0a6852562834dca419fde67dc89a6384a82bc5f1edf5d",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdDerivativesDefinitionCollection.cs",
+      "sha256": "1da36dd274d9cae9860ff9ffb8852ec390a63bf123f2a80f89e570c78546eeb2",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdIndustryCooperativeResearchProjectDefinitionCollection.cs",
+      "sha256": "71036689f47dd5861a8564b6c5e8a44c23a5ee3b3fc1fb55e8aa2aa719cdc6ac",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdIndustryCooperativeResearchProjectRatioDefinitionCollection.cs",
+      "sha256": "dbcb51fb97b1c68ee225a14bcd079f55df0c4f5d3b9da6f9934d9e811f6b898a",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdIntellectualPropertyUseDefinitionCollection.cs",
+      "sha256": "c521b9724aa806e57c186de28b4867a829b74c79d20e6fa7d7c37ead492b6451",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdPatentAndAuthorizedCountRatioDefinitionCollection.cs",
+      "sha256": "bd5346dc3a8bc984bf6978df12594826524b5fca0ba7f3b080b348f61be474c7",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdRegularTeacherSurveyProjectFundsDefinitionCollection.cs",
+      "sha256": "3236fd838dcf29f17772af557c52c4c0acac15c72c001f5122133bf75c31ee48",
+      "kind": "filename_candidate_only"
+    },
+    {
+      "path": "Service/Research/IP_Web.Domain.Research/ServiceLayer/StatDefinition/SirdSpinOutAndCooperativeEmployeesDefinitionCollection.cs",
+      "sha256": "acb24e081396b3290319c5e357db9d1a4cc096a271311ef6daebcef22f8b7275",
+      "kind": "filename_candidate_only"
+    }
+  ],
+  "proxy_view_tracked_paths": [],
+  "additional_objects": {
+    "SYS_SEQ": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "ID"
+      ],
+      "columns": [
+        {
+          "Name": "ID",
+          "Type": "varchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DESCRIPTION",
+          "Type": "varchar",
+          "MaxLength": "50"
+        },
+        {
+          "Name": "NOW_VALUE",
+          "Type": "bigint"
+        },
+        {
+          "Name": "START_VAL",
+          "Type": "int"
+        },
+        {
+          "Name": "MAX_VAL",
+          "Type": "bigint"
+        },
+        {
+          "Name": "ID_LEN",
+          "Type": "int"
+        }
+      ]
+    }
+  },
+  "model_source": {
+    "path": "IP_Web.DataAccess.IP/IP.edmx",
+    "sha256": "36a579a8e2a6cd3e873f461d50f3d6564635e05b5347e4c8e4a7b372f071783f"
+  },
+  "known_object_count_after": 31,
+  "limitations": [
+    "Definition filenames do not prove runtime assembly loading or active report assignments.",
+    "Missing tracked proxy view does not prove it is missing from deployed filesystem.",
+    "Sequence read/modify/write is observed; concurrency and rollback results are not executed.",
+    "Current deployment configuration, export files, source change events and DB evidence are not available."
+  ],
+  "acceptance": {
+    "legacy_build": "NOT_REQUIRED_BY_USER",
+    "legacy_runtime": "NOT_RUN",
+    "live_database": "NOT_RUN",
+    "independent_review": "NOT_RUN",
+    "all_writers_complete": false
+  }
+}
