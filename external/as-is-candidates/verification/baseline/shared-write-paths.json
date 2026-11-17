@@ -1,0 +1,1650 @@
+{
+  "schema_version": "verification.shared-write-paths.v1",
+  "round_id": "WI-01-0002",
+  "source_revision": "bdd65a2665ef4dfb557c35f8ec93c3aafee0cd35",
+  "status": "PARTIAL_STATIC",
+  "chains": [
+    {
+      "id": "SW01",
+      "object": "SYS_B_PERIOD",
+      "audit_object": "SYS_B_PERIOD_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/System/PeriodController.cs",
+      "controller_parent": "EditBaseController",
+      "service": "IP_Web.Service.System/SysPeriodService.cs",
+      "repository": "IP_Web.Domain.System/SysPeriod.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "期別識別與顯示，影響FORM／SIGNATURE／NOTIFY關聯；期程異動政策仍待Q01。"
+    },
+    {
+      "id": "SW02",
+      "object": "SBRD_UNIVERSITY_MTL",
+      "audit_object": "SBRD_UNIVERSITY_MTL_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/System/UniversityMtlController.cs",
+      "controller_parent": "EditFormBaseController",
+      "service": "IP_Web.Service.System/UniversityMtlService.cs",
+      "repository": "IP_Web.Domain.System/UniversityMtl.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "學校鍵／代碼及學校母體；異動可能改變清冊與彙總分母。"
+    },
+    {
+      "id": "SW03",
+      "object": "SYS_B_USER",
+      "audit_object": "SYS_B_USER_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/System/UserController.cs",
+      "controller_parent": "EditFormBaseController",
+      "service": "IP_Web.Service.System/SysUserService.cs",
+      "repository": "IP_Web.Domain.System/SysUser.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "舊使用者識別與所屬學校；登入由既有IdentityServer管理，不遷移舊密碼流程。"
+    },
+    {
+      "id": "SW04",
+      "object": "SYS_B_USER_GROUP",
+      "audit_object": "SYS_B_USER_GROUP_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupController.cs",
+      "controller_parent": "MasterBaseController",
+      "service": "IP_Web.Service.System/SysUserGroupService.cs",
+      "repository": "IP_Web.Domain.System/SysUserGroup.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "群組是舊表冊指派與角色關聯的必要依賴。"
+    },
+    {
+      "id": "SW05",
+      "object": "SYS_B_USER_GROUP_MATCH",
+      "audit_object": "SYS_B_USER_GROUP_MATCH_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupMatchController.cs",
+      "controller_parent": "DetailBaseController",
+      "service": "IP_Web.Service.System/SysUserGroupMatchService.cs",
+      "repository": "IP_Web.Domain.System/SysUserGroupMatch.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "群組成員變動會改變舊查詢可見表冊與授權候選。"
+    },
+    {
+      "id": "SW06",
+      "object": "SBR_REPORT_DISPLAY",
+      "audit_object": "SBR_REPORT_DISPLAY_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayController.cs",
+      "controller_parent": "MasterFormBaseController",
+      "service": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+      "repository": "IP_Web.Domain.ReportBase/ReportDisplay.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "表冊定義及群組歸屬，影響FORM關聯、名稱與匯出。"
+    },
+    {
+      "id": "SW07",
+      "object": "SBR_REPORT_GROUP",
+      "audit_object": "SBR_REPORT_GROUP_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportGroupController.cs",
+      "controller_parent": "EditBaseController",
+      "service": "IP_Web.Service.ReportBase/RptGeoupService.cs",
+      "repository": "IP_Web.Domain.ReportBase/ReportGroups.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "分類與GROUP_TYPE決定OpenData表冊讀取範圍。"
+    },
+    {
+      "id": "SW08",
+      "object": "SBR_REPORT_OPERATOR",
+      "audit_object": "SBR_REPORT_OPERATOR_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportOperatorController.cs",
+      "controller_parent": "DetailBaseController",
+      "service": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+      "repository": "IP_Web.Domain.ReportBase/ReportOperator.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "群組／表冊指派，影響檢核範圍；不能由舊查詢推定新授權政策。"
+    },
+    {
+      "id": "SW09",
+      "object": "SBR_REPORT_DISPLAY_CONTACT",
+      "audit_object": "SBR_REPORT_DISPLAY_CONTACT_LOG",
+      "controller": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayContactController.cs",
+      "controller_parent": "DetailBaseController",
+      "service": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+      "repository": "IP_Web.Domain.ReportBase/ReportDisplayContact.cs",
+      "write_path": "Inherited CRUD -> ServiceBase -> Entity/ILog -> RepositoryBase.SaveChanges",
+      "status": "STATIC_WRITE_PATH",
+      "runtime_reachability": "NOT_RUN",
+      "impact": "表冊聯絡人，影響聯繫與查詢；不是校方完成紀錄。"
+    }
+  ],
+  "sources": [
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/PeriodController.cs",
+      "sha256": "a545b132d4f561f5cedbd4819535cd156b855fe11f2c33e689d1aefc275ba7cf",
+      "anchors": [
+        {
+          "line": 14,
+          "text": "public class PeriodController : EditBaseController<SysPeriodViewModel, SYS_B_PERIOD, ISysPeriod>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysPeriodService.cs",
+      "sha256": "1b4ae141a49f2a7256a14cccb5e6743d33a01f669ad5d9932b77063b69673a6e",
+      "anchors": [
+        {
+          "line": 11,
+          "text": "public class SysPeriodService : ServiceBase<SysPeriodViewModel, SYS_B_PERIOD, SysPeriod, SYS_B_PERIOD_LOG>, ISysPeriodService"
+        },
+        {
+          "line": 22,
+          "text": "public override IResult Validation(SysPeriodViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysPeriod.cs",
+      "sha256": "5ea0b005de15566ea7fea22e19f900d77becd324833b19ea97f0f58a38052b6a",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class SysPeriod : RepositoryBase<SYS_B_PERIOD>, ISysPeriod"
+        },
+        {
+          "line": 26,
+          "text": "protected override Expression<Func<SYS_B_PERIOD, object>> pkFieldExpression"
+        },
+        {
+          "line": 47,
+          "text": "public class SysPeriodLog : RepositoryBase<SYS_B_PERIOD_LOG>, ISysPeriodLog"
+        },
+        {
+          "line": 58,
+          "text": "protected override Expression<Func<SYS_B_PERIOD_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UniversityMtlController.cs",
+      "sha256": "e39b058f8319abfc5dc052ae39d2144865de96aff7bf1def86f3054c00397241",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "public class UniversityMtlController : EditFormBaseController<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, IUniversityMtl>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/UniversityMtlService.cs",
+      "sha256": "b3fd9b687a7bd8f06e65d64ef6e18131177f7f82726a874f97400d32f023993b",
+      "anchors": [
+        {
+          "line": 17,
+          "text": "public class UniversityMtlService : ServiceBase<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, UniversityMtl, SBRD_UNIVERSITY_MTL_LOG>, IUniversityMtlService"
+        },
+        {
+          "line": 44,
+          "text": "public List<UniversityMtlViewModel> GetCurrentUniversityList()"
+        },
+        {
+          "line": 47,
+          "text": "var query = GetAll(x => x.ACTIVE.Equals(\"Y\", StringComparison.OrdinalIgnoreCase) && x.UNIVERSITY_STATE.Equals(\"Current\", StringComparison.OrdinalIgnoreCase) && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))"
+        },
+        {
+          "line": 55,
+          "text": "var query = GetAll(x => x.ACTIVE.Equals(\"Y\", StringComparison.OrdinalIgnoreCase) && x.UNIVERSITY_STATE.Equals(\"Current\", StringComparison.OrdinalIgnoreCase) || x.UNIVERSITY_STATE.Equals(\"Close\", StringComparison.OrdinalIgnoreCase) && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))"
+        },
+        {
+          "line": 85,
+          "text": "public override IResult Validation(UniversityMtlViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/UniversityMtl.cs",
+      "sha256": "e7304f416bc502c56399318174cc1f028067365722102ca935ebf82df9e78855",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class UniversityMtl : RepositoryBase<SBRD_UNIVERSITY_MTL>, IUniversityMtl"
+        },
+        {
+          "line": 26,
+          "text": "protected override Expression<Func<SBRD_UNIVERSITY_MTL, object>> pkFieldExpression"
+        },
+        {
+          "line": 50,
+          "text": "public class UniversityMtlLog : RepositoryBase<SBRD_UNIVERSITY_MTL_LOG>, IUniversityMtlLog"
+        },
+        {
+          "line": 61,
+          "text": "protected override Expression<Func<SBRD_UNIVERSITY_MTL_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserController.cs",
+      "sha256": "39818b4eeb465a3529c49ecdb9a9bb5cf776169bd8f3f0e635d047ae34f6b84b",
+      "anchors": [
+        {
+          "line": 22,
+          "text": "public class UserController : EditFormBaseController<SysUserViewModel, SYS_B_USER, ISysUser>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserService.cs",
+      "sha256": "ba113c498dc2bae2e359d5b8541ab315c399f39107a1b7623b18f4066df4ee81",
+      "anchors": [
+        {
+          "line": 28,
+          "text": "public class SysUserService : ServiceBase<SysUserViewModel, SYS_B_USER, SysUser, SYS_B_USER_LOG>, ISysUserService"
+        },
+        {
+          "line": 48,
+          "text": "public override IResult Validation(SysUserViewModel entity)"
+        },
+        {
+          "line": 233,
+          "text": "return base.Update(objUser).Success;"
+        },
+        {
+          "line": 256,
+          "text": "public IResult PermissionReset(string UserId)"
+        },
+        {
+          "line": 268,
+          "text": "return base.Update(objUser);"
+        },
+        {
+          "line": 271,
+          "text": "public IResult PermissionReset(string UserId, string ip, string hostName)"
+        },
+        {
+          "line": 283,
+          "text": "return base.Update(objUser);"
+        },
+        {
+          "line": 286,
+          "text": "public bool UpdateErrorTimes(string userId)"
+        },
+        {
+          "line": 301,
+          "text": "return base.Update(objUser).Success;"
+        },
+        {
+          "line": 304,
+          "text": "public bool ClearErrorTimes(ClearLoginLockCommand command)"
+        },
+        {
+          "line": 312,
+          "text": "return base.Update(objUser).Success;"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUser.cs",
+      "sha256": "5ce3d9cc97f61f6091b099d741c1e556cb4e3cb9e4605a6b868fecafc74841cf",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class SysUser : RepositoryBase<SYS_B_USER>, ISysUser"
+        },
+        {
+          "line": 25,
+          "text": "protected override Expression<Func<SYS_B_USER, object>> pkFieldExpression"
+        },
+        {
+          "line": 49,
+          "text": "public class SysUserLog : RepositoryBase<SYS_B_USER_LOG>, ISysUserLog"
+        },
+        {
+          "line": 60,
+          "text": "protected override Expression<Func<SYS_B_USER_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupController.cs",
+      "sha256": "e0db5d3f560d2284746ee291a93af6be8f1877c31ffe75f950ede2e53a958fc4",
+      "anchors": [
+        {
+          "line": 14,
+          "text": "public class UserGroupController : MasterBaseController<SysUserGroupViewModel, SYS_B_USER_GROUP, ISysUserGroup>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupService.cs",
+      "sha256": "248bc66cafe51c5640bc07e7146c6a4b7c473564d3d18e898dd39516ffca111d",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "public class SysUserGroupService : ServiceBase<SysUserGroupViewModel, SYS_B_USER_GROUP, SysUserGroup, SYS_B_USER_GROUP_LOG>, ISysUserGroupService"
+        },
+        {
+          "line": 61,
+          "text": "public override IResult Validation(SysUserGroupViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUserGroup.cs",
+      "sha256": "a59eddf73305a6ec1880ffc3a0184922eb9093b1fe2c1ea7ce3be2dc9fcf1f78",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class SysUserGroup : RepositoryBase<SYS_B_USER_GROUP>, ISysUserGroup"
+        },
+        {
+          "line": 25,
+          "text": "protected override Expression<Func<SYS_B_USER_GROUP, object>> pkFieldExpression"
+        },
+        {
+          "line": 49,
+          "text": "public class SysUserGrouplog : RepositoryBase<SYS_B_USER_GROUP_LOG>, ISysUserGroupLog"
+        },
+        {
+          "line": 60,
+          "text": "protected override Expression<Func<SYS_B_USER_GROUP_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupMatchController.cs",
+      "sha256": "ac704d42659ad71f4146245ea6db9fa17f3397541f4410c320c1fe283c36b239",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "public class UserGroupMatchController : DetailBaseController<SysUserGroupMatchViewModel, SYS_B_USER_GROUP_MATCH, ISysUserGroupMatch>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupMatchService.cs",
+      "sha256": "bc3719dc43c9219c76d307cc3e6648c495d354fef1b768b6a84282a70a693a5f",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class SysUserGroupMatchService : ServiceBase<SysUserGroupMatchViewModel, SYS_B_USER_GROUP_MATCH, SysUserGroupMatch, SYS_B_USER_GROUP_MATCH_LOG>, ISysUserGroupMatchService"
+        },
+        {
+          "line": 26,
+          "text": "public override IResult Validation(SysUserGroupMatchViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUserGroupMatch.cs",
+      "sha256": "4be4faed790792935a17ea2698deb596c6dccc7ebea54e71c164dbfa69d6dc4f",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class SysUserGroupMatch : RepositoryBase<SYS_B_USER_GROUP_MATCH>, ISysUserGroupMatch"
+        },
+        {
+          "line": 26,
+          "text": "protected override Expression<Func<SYS_B_USER_GROUP_MATCH, object>> pkFieldExpression"
+        },
+        {
+          "line": 50,
+          "text": "public class SysUserGroupMatchLog : RepositoryBase<SYS_B_USER_GROUP_MATCH_LOG>, ISysUserGroupMatchLog"
+        },
+        {
+          "line": 60,
+          "text": "protected override Expression<Func<SYS_B_USER_GROUP_MATCH_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayController.cs",
+      "sha256": "d5a7e9c32cf7de154ecb1b8d592bd5d0dcbe1f58c2c7e7b76cb1a72cc29bf61e",
+      "anchors": [
+        {
+          "line": 25,
+          "text": "public class ReportDisplayController : MasterFormBaseController<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+      "sha256": "358f2ab1034a0cbd57659200caa8b2ff7be200474c9d5d2be378a081e6b0b4d5",
+      "anchors": [
+        {
+          "line": 20,
+          "text": "public class ReportDisplayService : ServiceBase<ReportDisplayViewModel, SBR_REPORT_DISPLAY, ReportDisplay, SBR_REPORT_DISPLAY_LOG>, IReportDisplayService"
+        },
+        {
+          "line": 34,
+          "text": "public override IResult Validation(ReportDisplayViewModel entity)"
+        },
+        {
+          "line": 50,
+          "text": "where ReportDisplay.ACTIVE.Equals(\"Y\") && groupTypes.Contains(ReportGroup.GROUP_TYPE)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportDisplay.cs",
+      "sha256": "7a3beccf028606805d6053398766dd5eb66463b5533b3ad231e431f8ac861880",
+      "anchors": [
+        {
+          "line": 13,
+          "text": "public class ReportDisplay : RepositoryBase<SBR_REPORT_DISPLAY>, IReportDisplay"
+        },
+        {
+          "line": 15,
+          "text": "protected override Expression<Func<SBR_REPORT_DISPLAY, object>> pkFieldExpression"
+        },
+        {
+          "line": 36,
+          "text": "public class ReportDisplayLog : RepositoryBase<SBR_REPORT_DISPLAY_LOG>, IReportDisplayLog"
+        },
+        {
+          "line": 38,
+          "text": "protected override Expression<Func<SBR_REPORT_DISPLAY_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportGroupController.cs",
+      "sha256": "a7011925707bd09adae0632ed10441fc0d1d36cbceb594df769db7ce03b8f024",
+      "anchors": [
+        {
+          "line": 14,
+          "text": "public class ReportGroupController : EditBaseController<ReportGroupViewModel, SBR_REPORT_GROUP, IReportGroup>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/RptGeoupService.cs",
+      "sha256": "55513962ee0c1bc61f261753a70de6e6efa150d53deb0f5956f5f40b0f7a2fd6",
+      "anchors": [
+        {
+          "line": 13,
+          "text": "public class RptGeoupService : ServiceBase<ReportGroupViewModel, SBR_REPORT_GROUP, ReportGroup, SBR_REPORT_GROUP_LOG>, IReportGroupService"
+        },
+        {
+          "line": 29,
+          "text": "public override IResult Validation(ReportGroupViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportGroups.cs",
+      "sha256": "96ebecf6ec8858843e1b458234aabb32edebb573e41acf08b6d741fdaca01947",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public class ReportGroup : RepositoryBase<SBR_REPORT_GROUP>, IReportGroup"
+        },
+        {
+          "line": 17,
+          "text": "protected override Expression<Func<SBR_REPORT_GROUP, object>> pkFieldExpression"
+        },
+        {
+          "line": 46,
+          "text": "public class ReportGroupLog: RepositoryBase<SBR_REPORT_GROUP_LOG>"
+        },
+        {
+          "line": 57,
+          "text": "protected override Expression<Func<SBR_REPORT_GROUP_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportOperatorController.cs",
+      "sha256": "e7d5ba351f85fb50bb11ddf4e1c5f1b97867edca149e20d8b3906478f9308857",
+      "anchors": [
+        {
+          "line": 17,
+          "text": "public class ReportOperatorController : DetailBaseController<ReportOperatorViewModel, SBR_REPORT_OPERATOR, IReportOperator>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+      "sha256": "fbc8ce4fff6389318200c358dd219e5c95da8d3271714a4d4162271933e7dcc6",
+      "anchors": [
+        {
+          "line": 18,
+          "text": "public class ReportOperatorService : ServiceBase<ReportOperatorViewModel, SBR_REPORT_OPERATOR, ReportOperator, SBR_REPORT_OPERATOR_LOG>, IReportOperatorService"
+        },
+        {
+          "line": 24,
+          "text": "public override IResult Validation(ReportOperatorViewModel entity)"
+        },
+        {
+          "line": 40,
+          "text": "where tblReportOperator.ACTIVE.Equals(\"Y\") && tblReportOperator.OPERATOR_TYPE.Equals(\"Group\")"
+        },
+        {
+          "line": 80,
+          "text": "public bool IsReportAuditOperator(string ReportName, string UserName)"
+        },
+        {
+          "line": 90,
+          "text": "where tblReportOperator.ACTIVE.Equals(\"Y\") && tblReportOperator.OPERATOR_TYPE.Equals(\"Group\")"
+        },
+        {
+          "line": 111,
+          "text": "return resultTable.Any(x => x.REPORT_ID.Equals(ReportName) && x.USER_NAME.Equals(UserName));"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportOperator.cs",
+      "sha256": "bd506171130fca944d9f9c78c3d7cab1cd015aa935c86b62832ea3160e8f8f8e",
+      "anchors": [
+        {
+          "line": 13,
+          "text": "public class ReportOperator : RepositoryBase<SBR_REPORT_OPERATOR>, IReportOperator"
+        },
+        {
+          "line": 15,
+          "text": "protected override Expression<Func<SBR_REPORT_OPERATOR, object>> pkFieldExpression"
+        },
+        {
+          "line": 36,
+          "text": "public class ReportOperatorLog : RepositoryBase<SBR_REPORT_OPERATOR_LOG>, IReportOperatorLog"
+        },
+        {
+          "line": 38,
+          "text": "protected override Expression<Func<SBR_REPORT_OPERATOR_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayContactController.cs",
+      "sha256": "de1564cd495d593185acc6d6130e70dce11deec253507728b86cd4ff545cd269",
+      "anchors": [
+        {
+          "line": 16,
+          "text": "public class ReportDisplayContactController : DetailBaseController<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, IReportDisplayContact>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+      "sha256": "b43e1046642f71d055660b90fc67d96c3f75e8bce709193c4d9fbf9dc2fa642f",
+      "anchors": [
+        {
+          "line": 18,
+          "text": "public class ReportDisplayContactService : ServiceBase<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, ReportDisplayContact, SBR_REPORT_DISPLAY_CONTACT_LOG>, IReportDisplayContactService"
+        },
+        {
+          "line": 29,
+          "text": "public override IResult Validation(ReportDisplayContactViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportDisplayContact.cs",
+      "sha256": "78598d22cb29333c45207b387b488e281892ad1ecdeb477f9aa645d36bbf13f6",
+      "anchors": [
+        {
+          "line": 14,
+          "text": "public class ReportDisplayContact : RepositoryBase<SBR_REPORT_DISPLAY_CONTACT>, IReportDisplayContact"
+        },
+        {
+          "line": 16,
+          "text": "protected override Expression<Func<SBR_REPORT_DISPLAY_CONTACT, object>> pkFieldExpression"
+        },
+        {
+          "line": 37,
+          "text": "public class ReportDisplayContactLog : RepositoryBase<SBR_REPORT_DISPLAY_CONTACT_LOG>, IReportDisplayContactLog"
+        },
+        {
+          "line": 39,
+          "text": "protected override Expression<Func<SBR_REPORT_DISPLAY_CONTACT_LOG, object>> pkFieldExpression"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/EditBaseController.cs",
+      "sha256": "bb622c95f677efcf7ad6ec424ddca8a49eb277197ccc4a1d4b836163582ad509",
+      "anchors": [
+        {
+          "line": 151,
+          "text": "IResult addRestult = Service.Add(SetSystemValue(obj, FormMode.AddNew));"
+        },
+        {
+          "line": 200,
+          "text": "IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));"
+        },
+        {
+          "line": 244,
+          "text": "IResult result = Service.Delete(SetSystemValue(obj.Entity, FormMode.Delete));"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/EditFormBaseController.cs",
+      "sha256": "136be850e207196d8e6a1b677d8fa18aa11c30af88f412b64b1c10371f67d801",
+      "anchors": [
+        {
+          "line": 59,
+          "text": "IResult addRestult = Service.Add(SetSystemValue(model, FormMode.AddNew));"
+        },
+        {
+          "line": 111,
+          "text": "IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));"
+        },
+        {
+          "line": 159,
+          "text": "IResult result = Service.Delete(SetSystemValue(model.Entity, FormMode.Delete));"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterBaseController.cs",
+      "sha256": "d5c63f808f303220ce1a6f6f8d393ae2ec612837d2fc993855ed6e73a89d1377",
+      "anchors": [
+        {
+          "line": 84,
+          "text": "IResult addRestult = Service.Add(SetSystemValue(obj, FormMode.AddNew));"
+        },
+        {
+          "line": 128,
+          "text": "IResult result = Service.Delete(obj.Entity);"
+        },
+        {
+          "line": 148,
+          "text": "IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/DetailBaseController.cs",
+      "sha256": "6af0e4a6e3c463f9042ab16978acd10bbd1962639834449b9db2f779fea65ed1",
+      "anchors": [
+        {
+          "line": 92,
+          "text": "addRestult.InnerResults.Add(Service.Add(SetSystemValue(obj, FormMode.AddNew)));"
+        },
+        {
+          "line": 99,
+          "text": "deleteResult.InnerResults.Add(Service.Delete(obj));"
+        },
+        {
+          "line": 193,
+          "text": "result.InnerResults.Add(Service.Update(SetSystemValue(obj.Entity, FormMode.Modify)));"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterFormBaseController.cs",
+      "sha256": "17bde8e7dba6ead118825d956e28f8422719c8c3e5c72158eb0f5c66d0e4e52d",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "public abstract class MasterFormBaseController<TViewModel, TEntity, TRepository> : EditFormBaseController<TViewModel, TEntity, TRepository>"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "sha256": "a6032d06273e25d768f47bfa3a568c5d4779fa59bfd983f4e6b60c4474d9b09f",
+      "anchors": [
+        {
+          "line": 132,
+          "text": "public IResult Add(TViewModel entity)"
+        },
+        {
+          "line": 157,
+          "text": "public IResult Delete(TViewModel entity)"
+        },
+        {
+          "line": 183,
+          "text": "public IResult Update(TViewModel entity)"
+        },
+        {
+          "line": 293,
+          "text": "public IResult Add(TViewModel entity)"
+        },
+        {
+          "line": 332,
+          "text": "public IResult Delete(TViewModel entity)"
+        },
+        {
+          "line": 368,
+          "text": "public IResult Update(TViewModel entity)"
+        },
+        {
+          "line": 433,
+          "text": "ILog.Add(model);"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/Repository/RepositoryBase.cs",
+      "sha256": "1d776894d98da0a8976688a9c622a2d33d39ad10bd0af53c95521425fbdaeb6f",
+      "anchors": [
+        {
+          "line": 48,
+          "text": "public void Add(TEntity entity)"
+        },
+        {
+          "line": 56,
+          "text": "contect.SaveChanges();"
+        },
+        {
+          "line": 61,
+          "text": "//_Context.SaveChanges();"
+        },
+        {
+          "line": 74,
+          "text": "contect.SaveChanges();"
+        },
+        {
+          "line": 78,
+          "text": "public void Update(TEntity entity, TEntity NewEntity)"
+        },
+        {
+          "line": 83,
+          "text": "contect.SaveChanges();"
+        },
+        {
+          "line": 86,
+          "text": "public void Delete(TEntity entity)"
+        },
+        {
+          "line": 89,
+          "text": "_Context.SaveChanges();"
+        },
+        {
+          "line": 156,
+          "text": "_Context.SaveChanges();"
+        }
+      ]
+    }
+  ],
+  "additional_objects": {
+    "SYS_B_PERIOD_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SBRD_UNIVERSITY_MTL_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "STAT_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "EXTERNAL_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_CHT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_ENG_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "BUILD_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_STATE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_VERSION",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SYS_B_USER_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PASSWORD",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TELEPHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "IP_ADR",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "MOBILE_PHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "FIRST_TIME",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ORGAN_ID",
+          "Type": "varchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "ORGAN_NAME",
+          "Type": "varchar",
+          "MaxLength": "100"
+        }
+      ]
+    },
+    "SYS_B_USER_GROUP_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "USER_GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SYS_B_USER_GROUP_MATCH_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SBR_REPORT_DISPLAY_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_ID",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "REPORT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DESC",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DISPLAY_ON_OPENDATA",
+          "Type": "varchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "COLLECTION_TIME",
+          "Type": "varchar",
+          "MaxLength": "30"
+        }
+      ]
+    },
+    "SBR_REPORT_GROUP_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_TYPE",
+          "Type": "varchar",
+          "MaxLength": "120"
+        }
+      ]
+    },
+    "SBR_REPORT_OPERATOR_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_TYPE",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_STATUS",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SBR_REPORT_DISPLAY_CONTACT_LOG": {
+      "status": "SSDL_SNAPSHOT_ONLY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT_PHONE",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SOURCE",
+          "Type": "varchar",
+          "MaxLength": "400",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ]
+    }
+  },
+  "model_source": {
+    "path": "IP_Web.DataAccess.IP/IP.edmx",
+    "sha256": "36a579a8e2a6cd3e873f461d50f3d6564635e05b5347e4c8e4a7b372f071783f"
+  },
+  "known_object_count_before": 21,
+  "known_object_count_after": 30,
+  "limitations": [
+    "Only named inherited CRUD chains traced; runtime routing and authorization not executed.",
+    "Additional LOG definitions are SSDL snapshots, not live DB DDL or verified keys.",
+    "Shared maintenance stays an external dependency; no new authority to migrate account or report management modules.",
+    "Dynamic SQL, DB jobs, deployment tools and all other reference candidates still need closure."
+  ],
+  "acceptance": {
+    "legacy_build": "NOT_REQUIRED_BY_USER",
+    "legacy_runtime": "NOT_RUN",
+    "live_database": "NOT_RUN",
+    "independent_review": "NOT_RUN",
+    "all_writers_complete": false
+  }
+}
