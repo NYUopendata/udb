@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 27,
+  "state_revision": 28,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:37:21.360332+00:00",
+  "updated_at": "2026-11-17T22:44:14.615380+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -242,10 +242,10 @@
     "blocking_audit_ref": "external/as-is-candidates/verification/baseline/review-readiness.md",
     "resume_observation": {
       "user_set_status": "active",
-      "observed_at": "2026-11-17T22:00:27.882124+00:00",
+      "observed_at": "2026-11-17T22:44:14.615380+00:00",
       "fresh_blocked_audit": true,
-      "consecutive_blocked_goal_turns": 3,
-      "note": "恢復後WI-01-0012／0013／0014為三個不同goal turn；同一受控輸出與獨立審查缺口持續，核對提交後由工具更新goal blocked。"
+      "consecutive_blocked_goal_turns": 0,
+      "note": "使用者恢復goal；get_goal確認active。前輪角色裁定已提交，屬progress；本輪持續授權來源查證，無全域阻擋。"
     },
     "observation_history": [
       {
@@ -253,6 +253,13 @@
         "fresh_blocked_audit": true,
         "consecutive_blocked_goal_turns": 3,
         "note": "本次恢復後的不同goal turn 0009/0010/0011持續同一外部缺口；0011收尾後已無可獨立完成的必要工作，提交核對後依工具規則blocked。"
+      },
+      {
+        "user_set_status": "active",
+        "observed_at": "2026-11-17T22:00:27.882124+00:00",
+        "fresh_blocked_audit": true,
+        "consecutive_blocked_goal_turns": 3,
+        "note": "恢復後WI-01-0012／0013／0014為三個不同goal turn；同一受控輸出與獨立審查缺口持續，核對提交後由工具更新goal blocked。"
       }
     ],
     "blocked_transition": {
@@ -263,23 +270,23 @@
       "runtime_status_source": "goal tool; this checkpoint does not itself change runtime status"
     },
     "latest_user_direction": {
-      "recorded_at": "2026-11-17T22:24:47.143339+00:00",
-      "direction": "同意修正前期門檻並接續不受影響工作",
-      "runtime_status_observed": "blocked",
-      "note": "目前turn依使用者授權接續；JSON不會恢復goal工具狀態，未另行建立或重定義goal。"
+      "recorded_at": "2026-11-17T22:44:14.615380+00:00",
+      "direction": "恢復既有WI-01～WI-21 goal並接續",
+      "runtime_status_observed": "active",
+      "note": "以本輪get_goal確認；未縮小目標。"
     }
   },
   "execution": {
     "phase": "PREPARATION",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-02-0003",
+    "active_round_id": "WI-02-0004",
     "active_work_item_id": "WI-02",
     "next_work_item_id": "WI-02",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_SCOPED_AUTHORIZATION_MAPPING",
+      "kind": "CONTINUE_EXTERNAL_INTERFACE_EVIDENCE",
       "target": "WI-02",
-      "description": "接續WI-02操作能力與資源授權映射，依已確認作業小組責任整理Second任務介接；保留真實接合與獨立複核門檻。"
+      "description": "接續WI-02報表／供數／檔案與通知介接，使用既有來源與快照；已取得授權鏈可供WI-03／04契約切片準備，未決能力映射保留對應門檻。"
     }
   },
   "authorization": {
@@ -695,7 +702,9 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/interfaces/identity-integration.md",
           "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
-          "external/as-is-candidates/verification/review/05-review-decisions.md"
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json"
         ],
         "review_refs": []
       },
@@ -716,7 +725,8 @@
       "round_ids": [
         "WI-02-0001",
         "WI-02-0002",
-        "WI-02-0003"
+        "WI-02-0003",
+        "WI-02-0004"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -3511,7 +3521,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-02",
       "started_at": "2026-11-17T22:37:21.360332+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:44:14.615380+00:00",
       "start_head": "49ced7713055def2db698f588fd04a62ee9d7e5e",
       "work_outcome": "COMPLETED",
       "summary": "依使用者回覆確認第二階段由作業小組檢核；同步流程、BR14、身分接合與X08邊界，解除執行者待裁定。",
@@ -3580,8 +3590,8 @@
           "external/as-is-candidates/verification/interfaces/identity-integration.md",
           "external/as-is-candidates/verification/review/05-review-decisions.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -3605,12 +3615,115 @@
           "sha256": "93b63d88d39a4a8667e3f3f9ad8727ecb65e9a08527db928679a58fdad03bbb6"
         }
       ]
+    },
+    {
+      "round_id": "WI-02-0004",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-02",
+      "started_at": "2026-11-17T22:44:14.615380+00:00",
+      "finished_at": null,
+      "start_head": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "work_outcome": "COMPLETED",
+      "summary": "查證表冊DataIdentifier群組指派、學校識別與功能選單的不同來源；明列View缺少有效性過濾及兩種Service條件差異，形成四類使用者的能力／資源授權接合表及10個待實作驗收案例。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+        "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-02"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "查證既有授權鏈與整理接合提案、負向案例"
+        ],
+        "blocked_actions": [
+          "複製View未過濾停用資料為新授權規則",
+          "猜測正式permission或Second任務指派",
+          "以靜態證據宣稱產品驗收完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-and-setup-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+          "scope": "前輪trailer唯一、parent與四檔allowlist一致；SETUP-0001已提交。"
+        },
+        {
+          "id": "authorization-source-and-metadata",
+          "status": "PASS",
+          "exit_code": 0,
+          "command": "python3 /tmp/verification-auth-map-state.py",
+          "details": {
+            "source_files": 10,
+            "source_anchors": 14,
+            "view_definition_checks": 10,
+            "specification_hashes": 8,
+            "local_links": "PASS"
+          },
+          "scope": "既有程式及快照定義查核，沒有本輪live DB query或產品測試。"
+        },
+        {
+          "id": "api-authorization-acceptance",
+          "status": "NOT_RUN",
+          "scope": "10個後續授權案例尚未實作執行。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "管理能力分派、Second任務來源及正式身份接合案例尚未核定／驗證。",
+        "WI-02其餘介接查證與獨立複核尚未完成。"
+      ],
+      "next_action": "接續WI-02報表／供數／檔案與通知介接，使用既有來源與快照；已取得授權鏈可供WI-03／04契約切片準備，未決能力映射保留對應門檻。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-02-0004",
+        "expected_parent": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:44:14.615380+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+          "sha256": "eeeee50fc461489f2f8406b97e213fbac3b0d35ba6700f08b54b504160394ee0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json",
+          "sha256": "f044e27f6210a975f9f243377bac0b541e7d7cd7f3c9952265d7a0ec10ead93c"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "49ced7713055def2db698f588fd04a62ee9d7e5e",
+    "sha": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
     "kind": "round",
-    "round_id": "WI-02-0002"
+    "round_id": "WI-02-0003"
   },
   "completion": {
     "goal_complete": false,

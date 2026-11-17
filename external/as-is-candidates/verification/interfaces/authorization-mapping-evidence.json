@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-02-0004",
+  "recorded_at": "2026-11-17T22:44:14.615380+00:00",
+  "evidence_level": "SOURCE_AND_PREVIOUS_METADATA",
+  "source_revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+  "source_files": [
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084",
+      "anchors": [
+        {
+          "start_line": 38,
+          "end_line": 66,
+          "text_sha256": "75105d2a8bf9a8b9d2a11487436f11c21538945d7df8287524e5a3b1bd9c5918"
+        },
+        {
+          "start_line": 108,
+          "end_line": 135,
+          "text_sha256": "a9450bbc92533bd04df7b0faa21595bc6345dd6b1369b61f3e53ea91724d6182"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserService.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "ba113c498dc2bae2e359d5b8541ab315c399f39107a1b7623b18f4066df4ee81",
+      "anchors": [
+        {
+          "start_line": 57,
+          "end_line": 119,
+          "text_sha256": "d1ba6e73c29019525e092faf812b8c99f83e049bbced6e6b19813e155dbbd85f"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "fbc8ce4fff6389318200c358dd219e5c95da8d3271714a4d4162271933e7dcc6",
+      "anchors": [
+        {
+          "start_line": 33,
+          "end_line": 64,
+          "text_sha256": "48ae3e0cd8fb973e01a8829181f9409d235f7c6d6cd41e58278d9ca95cbf7020"
+        },
+        {
+          "start_line": 82,
+          "end_line": 114,
+          "text_sha256": "6388a6c5478e744fa86bad0a6ab97cf0602cf0ffa7bacd51da77fb29b66b7465"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Models/MenuModel/CreateMenuModel.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "5a87936f0cf65b25068604eb11b289b0584ca388622bd4c10dbec5102923548b",
+      "anchors": [
+        {
+          "start_line": 19,
+          "end_line": 46,
+          "text_sha256": "d390ce26239459d9618dcdba44245f8649821f32a2f48c0bec6d71d259de4f8f"
+        },
+        {
+          "start_line": 60,
+          "end_line": 77,
+          "text_sha256": "2038950bc02fefc919597d104cf95e040ad4dff12b61fc87c239ba5352131809"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/ActionFilter/CreateMenuAttribute.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "e1d05b8df110b744f9ec1b6ee8edfefdc1896c4de684b38fa7cc610b9acc9140",
+      "anchors": [
+        {
+          "start_line": 17,
+          "end_line": 31,
+          "text_sha256": "98d3bf807595a05566296e4eea74e160d5aeeb36e9e5e05a634390310c67dce4"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Models/UserExtended.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "1fe6cc70bd3aa468ee40589c0ff2448eb2102174d2514bb424058458f28d5ead",
+      "anchors": [
+        {
+          "start_line": 17,
+          "end_line": 44,
+          "text_sha256": "ea077c039193001d6abc905fd5ac0af2fc975c830149fe97d432bf27cf41f8f6"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "anchors": [
+        {
+          "start_line": 69,
+          "end_line": 101,
+          "text_sha256": "cf609628767a8202486974b0a4d9080371eb3f7a4dcde27648766aba6ff03f6e"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "c7ead4a8c24de540f75ee7e0a3b7f1d67af346d06082e4069f2c1c4b050e8761",
+      "anchors": [
+        {
+          "start_line": 62,
+          "end_line": 87,
+          "text_sha256": "673a8565bef277ce98daf50a72eb12090338bb072f008cf181b322b0d69940fa"
+        },
+        {
+          "start_line": 102,
+          "end_line": 121,
+          "text_sha256": "11c8f6620bc898498f10de96762a2c51d8af011d7bb9159171917ecb5f9d9dc4"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.IP/SBR_REPORT_OPERATOR.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "dd8790cc11523818b4d5e4b93eee7cd809e403f78afeaf28b97a27faf2676445",
+      "anchors": [
+        {
+          "start_line": 16,
+          "end_line": 30,
+          "text_sha256": "2386549eb7a9b40e378df90807ca7d2b7b3499060329b158c149b7aadd73a288"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.IP/SYS_B_USER_GROUP_MATCH.cs",
+      "revision": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+      "sha256": "474b9ca04d55c0d6dc1375dcbdceba47688e7e24f3e34f9f6e19357d5c5200ba",
+      "anchors": [
+        {
+          "start_line": 16,
+          "end_line": 27,
+          "text_sha256": "3c01b89b94bfab64e6c30759bc393efa62300efc51f0bd77fdf1cf87357ff8a8"
+        }
+      ]
+    }
+  ],
+  "captured_view": {
+    "public_snapshot": "external/as-is-candidates/verification/read-only/snapshot.json",
+    "public_snapshot_sha256": "abe7997cb5e9a3b9105fea15d2d1a0842da92cbc81ac9d29f76f78c5f2603da0",
+    "json_pointer": "/objects/QA_OPENDATA_STAT_AUDIT_FORM_VIEW/module/rows/0/definition",
+    "definition_sha256": "c1c8630dad16c3675c7d70c5a031bc5cce07cb0963225634d34407ac74634657",
+    "private_capture_hash_verified": true,
+    "source_checks": {
+      "form_period_join": true,
+      "form_display_join": true,
+      "operator_display_join": true,
+      "operator_group_membership_join": true,
+      "membership_user_join": true,
+      "active_processing_form_only": true,
+      "data_identifier_filter": true,
+      "no_user_member_operator_display_active_filter": true,
+      "no_operator_type_filter": true,
+      "no_group_master_join": true
+    }
+  },
+  "verified_source_facts": [
+    "ReportOperatorService has two Group-type guards and no DataIdentifier predicate",
+    "10 source files exactly match selected Git revision"
+  ],
+  "live_database_queries_this_round": 0,
+  "writes_executed": 0,
+  "product_authorization_tests": "NOT_RUN",
+  "limitations": [
+    "Source inspection does not establish actual active production assignments.",
+    "No runtime actor or token samples were exported.",
+    "Second executor is a user decision; legacy non-school branch is not its authorization evidence."
+  ]
+}
