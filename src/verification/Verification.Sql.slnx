@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/IP.Verification.Contracts/IP.Verification.Contracts.csproj" />
+  <Project Path="src/IP.Verification.Application/IP.Verification.Application.csproj" />
+  <Project Path="src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj" />
+  <Project Path="tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj" />
+</Solution>

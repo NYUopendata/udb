@@ -1,0 +1,815 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-06-0001",
+  "recorded_at": "2026-11-17T23:38:44.278844+00:00",
+  "evidence_level": "DOTNET_MIGRATION_REAL_ISOLATED_SQL",
+  "sdk": "10.0.402",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "d13899a89fda349c3d26953ec5ab53bcee81bd2af63e403c68a67fb1a23c34a0"
+    },
+    {
+      "path": "src/verification/Verification.Sql.slnx",
+      "sha256": "772969d25e323a6402313dcd5854790b534d326e52546b9a35484258874434e4"
+    },
+    {
+      "path": "src/verification/Verification.slnx",
+      "sha256": "9df3004e99baf531db9604da97cfe9b0b006ddbc09f7fb96a4a43b58b582c1d5"
+    },
+    {
+      "path": "src/verification/contracts/persistence.md",
+      "sha256": "44c9b0af4f87997f191c3d0d3f3641823dfe7c5487d7a95d5c3a9e7092142559"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj",
+      "sha256": "c0fec142d20fe0d4ea7f2cc69444669b88a1980d9ed6d018cebf26e13177e95f"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/IsolatedSqlDatabase.cs",
+      "sha256": "e845d65f11c3905290f17c6d2e40e6cfdddb0940c4b6a70ed308ece69224c799"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/001-first-stage.sql",
+      "sha256": "d013912274c60970074c3422b9075f165892e958ae9d203b78e0184a3830e88f"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "ffbec7aa48b1fcdb1b4762302b05edd48c0fe8d780e29bd13b122d43a049cc02"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+      "sha256": "2db4c701e37ceff957dda537451b170a810a2d2181ba1ceff91d3cf57e27fc73"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "27242b243c5bc954e1505a63e8ac834bdb739e48f1a80e9b2778f8e82437c28d"
+    },
+    {
+      "path": "src/verification/tools/run_sql_tests.py",
+      "sha256": "50bbe1df06fd954e33b24e3a4cbb1bfeec33be8515a61b39d29642ae34abce80"
+    }
+  ],
+  "target": {
+    "container": "udb-verification-migration-sql",
+    "endpoint": "127.0.0.1,14339",
+    "database": "VerificationMigration",
+    "before_tables": [],
+    "guard": "Existing manage.py container label/image/volume/network/port guard, then .NET connection target and live machine/database/read-write checks.",
+    "credential_location": "Private local state, not copied into evidence or repository.",
+    "source_data_imported": false,
+    "current_legacy_database_contacted": false,
+    "reference_databases_modified": false
+  },
+  "red": {
+    "status": "EXPECTED_ASSERTION_FAILURE",
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi06-0001-red",
+    "exit_code": 1,
+    "test_results": {
+      "counters": {
+        "total": 15,
+        "executed": 15,
+        "passed": 7,
+        "failed": 8,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Wrong_container_identity_refuses_open_before_migration",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-state\", expectedNumber: 547)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-response\", expectedNumber: 547)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=master;User ID=ver\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-json\", expectedNumber: 547)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=example.invalid;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-school\", expectedNumber: 547)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"duplicate-report\", expectedNumber: 2627)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "stub_migrator_sha256": "9892c2b827138e88b53ae56cc7f55a91718633e0ed12932754ada39f58e44ad8",
+    "reason": "Compiling no-op migrator leaves zero tables; eight AssertReady expectations fail. Seven target guard cases pass; SQL environment is available."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --no-restore --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi06-0001-green",
+    "exit_code": 0,
+    "test_results": {
+      "counters": {
+        "total": 17,
+        "executed": 17,
+        "passed": 17,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-response\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Wrong_container_identity_refuses_open_before_migration",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-json\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=example.invalid;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"duplicate-report\", expectedNumber: 2627)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-state\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-school\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=master;User ID=ver\"···)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "coverage_notes": [
+      "Two cases added after initial RED: concurrent migration and injected DDL fault/rollback/retry. No individual RED recorded for those two.",
+      "Real .NET SchemaMigrator and SQL Server are exercised, not an in-memory database.",
+      "Negative target tests reject before connection; wrong-machine test reads only target identity.",
+      "Temporary local DDL trigger raises error 51000 at ReportCheck creation; failed migration leaves zero module tables and no schema, then succeeds after trigger removal.",
+      "Nonempty rollback test retains its committed synthetic school until finally deleting only that exact fixture key.",
+      "Schema drift test adds/removes one named probe column; no automatic repair."
+    ]
+  },
+  "api_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "test_results": {
+      "counters": {
+        "total": 122,
+        "executed": 122,
+        "passed": 122,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"query\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"other-report\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Application_boundary_rejects_operation_target_mismatch_without_source_lookup(operation: RespondInternalCheck, name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"mixed-roles\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"v1/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Application_boundary_rejects_operation_target_mismatch_without_source_lookup(operation: RespondReportCheck, name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: Workgroup, action: \"respond\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Audience\", value: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/-p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"issuer\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Source_failure_denies_before_action_and_is_not_an_empty_success(unexpected: False, expected: 503)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/ p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Application_boundary_rejects_operation_target_mismatch_without_source_lookup(operation: 999, name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Invalid_scopes_never_reach_access_source(period: \"P115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"no-account\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Valid_signed_token_requires_active_session_and_preserves_subject_and_legacy_key",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_transport_disables_redirects_and_shared_cookies",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: SystemAdministrator, action: \"withdraw\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"upload\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: SystemAdministrator, action: \"upload\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Invalid_json_uses_same_error_contract_without_echoing_input",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"no-expiry\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 0, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"read\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"mixed-grants\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Duplicate_equivalent_assignments_do_not_require_arbitrary_selection",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Internal_names_do_not_reuse_school_completion_identity(name: \"verificationPeriods/p115/stages/second/internalChe\"···, expected: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01\", period: \"p115\", school: \"s01\", check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···, period: \"p115\", school: \"s01\", check: \"r1\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: DataProvider, action: \"internal\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Production\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Invalid_scopes_never_reach_access_source(period: \"p115%2Fother\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"missing-school\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Internal_names_do_not_reuse_school_completion_identity(name: \"verificationPeriods/p115/stages/first/internalChec\"···, expected: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01%2\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"other-school\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"other-subject\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Invalid_scopes_never_reach_access_source(period: \"p115%252Fother\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://example.invalid/session#fragment\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"summary\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: DataProvider, action: \"respond\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Authenticated_unknown_route_returns_404_after_identity_validation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"progress\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"signature\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Profile\", value: \"InMemory\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"no-grants\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 500, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Unconfigured_real_source_refuses_access",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionTimeoutSeconds\", value: \"0\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"algorithm\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Cross_school_request_cannot_override_route_scope_with_query_or_body",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Authorization_denial_precedes_body_validation_and_action",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"other-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:PublicKeyPem\", value: \"invalid\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"withdraw\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: SystemAdministrator, action: \"respond\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115//s01\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Application_boundary_rejects_operation_target_mismatch_without_source_lookup(operation: UploadSignature, name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Workgroup_must_hold_the_exact_internal_task(period: \"p114\", check: \"r1\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Revocation_is_observed_on_next_request_without_session_cache",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"unknown-role\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-empty\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Enforces_documented_identifier_length_boundary",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"future\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"user-missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-empty\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"other-issuer\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115\", period: \"p115\", school: null, check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"https://example.invalid/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"ambiguous-school\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 401, code: 401, status: \"UNAUTHENTICATED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/115-1/schoolVerifications/s-01\"···, period: \"115-1\", school: \"s-01\", check: \"a-b\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Missing_token_stops_before_access_source",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"respond\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Internal_names_do_not_reuse_school_completion_identity(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···, expected: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"http://identity.example.invalid/session\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: SystemAdministrator, action: \"summary\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"user-duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Development\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Anonymous_unknown_routes_require_identity(route: \"/__test/failure\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: Workgroup, action: \"internal\", expected: 200)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Workgroup_must_hold_the_exact_internal_task(period: \"p115\", check: \"r2\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Liveness_does_not_claim_business_or_dependency_readiness",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Revoked_assignment_is_rechecked_on_next_request",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 200, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Anonymous_unknown_routes_require_identity(route: \"/v1/verificationPeriods\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"disabled-account\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Source_failure_denies_before_action_and_is_not_an_empty_success(unexpected: True, expected: 500)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115-\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Internal_names_do_not_reuse_school_completion_identity(name: \"verificationPeriods/p115/stages/second/internalChe\"···, expected: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: -1, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://user:secret@example.invalid/session\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/../re\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Authenticated_actor_without_required_policy_receives_safe_forbidden",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/P115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://example.invalid/session?token=secret\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"prefix-only\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"other-user-key\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"read-only\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"unsigned\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"audience\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 302, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 403, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Exact_active_actor_operation_and_resource_are_all_required(variant: \"disabled-grant\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Issuer\", value: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"cookie\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: SystemAdministrator, action: \"internal\", expected: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Internal_names_do_not_reuse_school_completion_identity(name: \"verificationPeriods/p115/stages/second/internalChe\"···, expected: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"expired\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceAuthorizationTests.Enforces_business_responsibility_even_when_source_grants_the_operation(role: School, action: \"internal\", expected: 403)",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  },
+  "final_database_state": {
+    "database": "VerificationMigration",
+    "machine": "a454ddf5b58e",
+    "sql_version": "16.0.4250.1",
+    "table_counts": {
+      "SchemaMigration": 1,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0
+    },
+    "migration": {
+      "version": 1,
+      "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+      "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+    },
+    "temporary_fault_trigger_count": 0
+  },
+  "limitations": [
+    "Schema remains a candidate first-stage foundation; no Second task grain or formal migration promotion.",
+    "No application repository for response/history/audit/idempotency transactions yet. AC06/07/14 business assertions remain NOT_RUN.",
+    "No actual IdentityServer/permission adapter or business HTTP write acceptance.",
+    "History/audit immutability, least-privilege runtime identity, retention, source-key mapping and later schemas remain pending.",
+    "Independent review and production cutover not performed; no push."
+  ],
+  "references": [
+    "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+    "https://learn.microsoft.com/en-us/sql/t-sql/data-types/rowversion-transact-sql?view=sql-server-ver15",
+    "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-getapplock-transact-sql?view=sql-server-ver17"
+  ]
+}

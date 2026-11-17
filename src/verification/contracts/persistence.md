@@ -1,0 +1,65 @@
+# 隔離持久化基礎
+
+WI-06-0001：依[資料責任及約束](../../../external/as-is-candidates/verification/review/04-data-and-acceptance.md)建立第一階段候選schema與可執行.NET migration。這不是正式切換DDL或已升格模型；目前只套用到使用者授權的 `VerificationMigration` 容器資料庫。
+
+## 資料責任與關聯
+
+| 表 | 鍵與責任 | 本輪約束 |
+|---|---|---|
+| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 只承認版本1與相符雜湊，拒絕未知schema或自動接管 |
+| SchoolVerification | period＋school | 核章要求revision為正整數；rowversion保存校期版本 |
+| ReportCheck | period＋school＋check；另以period＋school＋report唯一 | 第一階段有效作業；PENDING／COMPLETED與目前回報參照一致；rowversion |
+| CheckResponseHistory | period＋school＋check＋responseRevision | 資料版本、原始備註、issuer／subject／舊帳號鍵、UTC時間；FK指回同一check |
+| AuditEvent | AuditId | 實際操作者、操作、資源、前後rowversion、原因、requestId及UTC時間 |
+| IdempotencyRecord | KeyHash | 保存完整主體／操作／目標／requestId及payload hash、回應JSON、建立與到期時間 |
+
+```mermaid
+erDiagram
+    SchoolVerification ||--o{ ReportCheck : applies
+    ReportCheck ||--o{ CheckResponseHistory : history
+    CheckResponseHistory o|--o| ReportCheck : current_response
+```
+
+兩個FK方向確保目前有效回報不能指到其他校期或表冊；先建立PENDING check，再新增歷史，最後指向該歷史即可於同交易完成。撤回或資料異動可解除目前參照，歷史另外保留。此輪只建立資料結構與約束，尚未實作這些命令或其交易。
+
+完成歸屬沒有actor鍵，不因填表人不同增加作業。Second沒有借用此表；其任務粒度尚待X08。來源鍵映射、期程／ReportConfig、核章提交／檔案、解鎖、批次結果及通知資料於對應切片補上，不從legacy表名直接複製。
+
+## 技術綁定與未決項
+
+- 新period／school／check／report識別採既有候選name的ASCII、長度63與區分大小寫儲存；ReportId是新目錄識別，不是把舊來源鍵截短後塞入。正式來源鍵映射仍待對帳。
+- dataRevision、備註、issuer、舊帳號鍵以Unicode文字保存，不設定任意業務字數上限。操作64及name256為目前已列舉操作與完整resource name的儲存容量，不代表任意輸入可直接寫入；Application仍須精確驗證。
+- rowversion是SQL Server產生的8-byte並行版本，不是時間或連續業務序號；回滾亦可能留下序號間隔。HTTP etag轉碼及衝突回應於Repository／API切片驗證。
+- UTC欄位使用datetime2(7)及SYSUTCDATETIME，不能用來猜測legacy文字時間的時區。
+- 冪等KeyHash預定涵蓋issuer＋subject＋operation＋target＋requestId；完整欄位保留供碰撞／範圍核對。語意payload hash、鎖定、重送結果與到期處理尚未實作。ExpiresAtUtc必填且晚於建立時間，**沒有把24小時提案設定為預設**；測試用一天只是合成fixture。
+- FK與CHECK不代表所有業務不變式已完成。歷史／Audit的不可變性仍須Repository只追加與後續最小寫入權限落實；本地migration帳號為db_owner，不能宣稱已有不可竄改稽核。
+
+## 目標防護與migration
+
+`run_sql_tests.py` 沿用既有local-db工具驗證container label、固定image digest、volume、專用network與loopback port，再將私有憑證經子程序環境交給.NET；不輸出或提交憑證。`IsolatedSqlDatabase` 僅接受 `127.0.0.1,14339`、`VerificationMigration`、開發帳號，拒絕其他DB、sa、整合驗證、附加檔案及failover。連線後再次核對DB_NAME、container machine與READ_WRITE，才交給migration。它沒有正式資料庫連線路徑。
+
+migration使用Serializable交易及transaction-owned sp_getapplock序列化。DDL、metadata fingerprint與版本紀錄同交易；建立中途失敗不留下半套物件。腳本嵌入組件，SQL identifiers來自固定manifest，不接受用戶輸入DDL。
+
+重複套用核對腳本hash與實際schema fingerprint，保留原本套用時間。fingerprint含本schema物件、欄位、索引、FK、CHECK、default與SQL module定義，完整串接SQL FOR JSON多段結果；不包含資料值、object id或變動時間。它是漂移檢查，不是抵抗db_owner改寫紀錄的密碼學稽核。
+
+`RevertEmptyAsync` 先核對版本與結構，再鎖住所有五張業務表檢查無資料，才刪除本module六表及schema。任一業務資料存在便拒絕，禁止為回退清空資料；有資料時須採保留資料的後續migration或經核定備份恢復。未知／漂移結構不自動修復。
+
+## 驗證與執行
+
+從repository根目錄：
+
+```sh
+dotnet build src/verification/Verification.slnx --nologo
+dotnet test src/verification/Verification.slnx --no-build --nologo
+dotnet build src/verification/Verification.Sql.slnx --nologo
+python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-sql-results
+```
+
+SQL測試使用獨立solution與真實專用SQL Server，沒有skip或in-memory替代；缺環境會失敗，不能算PASS。一般API solution不包含SQL tests，因此只跑一般dotnet test不代表已跑SQL驗證。此輪未把migration註冊到API啟動，API也未提供表冊資料寫入入口。
+
+SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空schema回退再套用、兩個並行migration、結構漂移與復原、非空拒絕回退、唯一報表／外鍵／有效狀態／JSON約束，以及建立ReportCheck時注入DDL失敗後整體回滾再重試。DDL故障trigger只在本容器本DB短暫存在，finally移除；中斷恢復須先核對並清除本次具名測試trigger，不能盲目重建環境。
+
+合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。測試結束核對六表存在、五張業務表皆0筆、SchemaMigration一筆、暫時故障trigger為0。不清除其他資料、不重置容器。
+
+本輪通過的是.NET migration實際SQL路徑與schema測試。AC06／07／14所需的回報、歷史、校期版本、稽核與冪等同交易，兩次更新／同etag競爭／中途故障重試、正式授權／API及獨立複核仍未完成；下一輪接續實際Repository，WI-06維持PARTIAL。
+
+參考：[SQL Server rowversion](https://learn.microsoft.com/en-us/sql/t-sql/data-types/rowversion-transact-sql?view=sql-server-ver15)、[sp_getapplock](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-getapplock-transact-sql?view=sql-server-ver17)，查閱日期2026-11-18。版本與交易語意採官方文件，業務約束仍以M／BR／AC為準。
