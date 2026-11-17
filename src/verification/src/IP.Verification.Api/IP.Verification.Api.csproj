@@ -6,6 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
     <ProjectReference Include="../IP.Verification.Contracts/IP.Verification.Contracts.csproj" />
   </ItemGroup>
 </Project>

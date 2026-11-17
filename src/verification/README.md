@@ -14,10 +14,13 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 本輪驗證SDK 10.0.402；測試套件版本固定於csproj。WebApplicationFactory測試真實ASP.NET pipeline，以測試組件注入故障Controller；故障路由不編譯進API。TestServer是HTTP pipeline整合，不是IdentityServer、SQL或正式環境驗收。
 
+`dotnet run` 前必須由環境提供 [Identity 設定](contracts/identity.md)；缺漏或不合法時拒絕啟動。測試自行提供合成公鑰、token及session HTTP替身，不需正式設定或資料庫。
+
 ## 目前提供的行為
 
 - GET `/_health/live`回200及`{"status":"alive"}`，只代表程序存活，不代表資料庫、身分服務或業務已就緒。
-- 未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND；尚無任何表冊資料或寫入入口，不回傳假清單。
+- 除明確匿名的liveness外，預設要求有效身分。未驗證的請求（含未知路由）回401；已驗證的未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND。尚無任何表冊資料或寫入入口。
+- Udb profile驗證RS256、issuer、audience、期限、唯一sub／auth_ver／user_key，再向固定session端點查證。session回401拒絕身分；其他非204、連線或逾時失敗回503，不離線放行。權限政策拒絕回403；身分成功不代表具有表冊權限。
 - MVC請求解析／模型驗證失敗回400、INVALID_ARGUMENT及REQUEST_INVALID；不回傳輸入值或解析器原始訊息。
 - 尚未送出回應時的未處理例外回500、INTERNAL及INTERNAL_ERROR，提供追蹤識別、no-store與中文訊息；Development也不把內部例外輸出給客戶端。已開始回應或用戶取消不偽造完整成功／錯誤回應。
 
@@ -27,6 +30,6 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 首批四個第一階段查詢的 [OpenAPI 候選與審查界線](contracts/README.md)、[後續HTTP案例](contracts/first-read-test-plan.md) 已可閱讀；尚未映射業務路由。Contracts專案提供精確的資源名稱解析，拒絕其他路徑與不合法ID，解析成功不代表通過授權。文件檢查命令見契約README。
 
-現在沒有資料庫連線、帳密、SMTP、檔案儲存或登入端點；沒有匿名業務操作。WI-05接既有IdentityServer並完成資源授權；WI-06接隔離SQL及一致交易；之後依[切片](../../external/as-is-candidates/verification/migration/slices.md)實作。服務啟動及6項host測試不代表檢核功能完成。
+現在沒有資料庫連線、帳密、SMTP、檔案儲存或登入端點；沒有匿名業務操作。WI-05已完成身分消費端的合成驗證，仍待資源授權及真實IdentityServer接合；WI-06接隔離SQL及一致交易；之後依[切片](../../external/as-is-candidates/verification/migration/slices.md)實作。主機、parser及身分測試不代表檢核功能完成。
 
 來源依據：既有[API契約](../../external/as-is-candidates/verification/review/03-api-contract.md)、[Google AIP-193](https://google.aip.dev/193)、[ASP.NET整合測試](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0)與[錯誤處理](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0)，查閱日期2026-11-18。本輪採用上述錯誤子集及測試主機，沒有宣稱Google認證或正式接合。

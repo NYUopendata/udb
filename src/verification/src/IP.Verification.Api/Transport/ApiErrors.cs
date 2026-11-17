@@ -7,6 +7,15 @@ internal static class ApiErrors
     // Logical service identity; independent of environment-specific host names.
     private const string Domain = "verification.udb";
 
+    public static ApiErrorEnvelope Unauthenticated() => Create(401, "UNAUTHENTICATED", "IDENTITY_REQUIRED",
+        "A valid identity and active session are required.", "需要有效身分及登入狀態。");
+
+    public static ApiErrorEnvelope PermissionDenied() => Create(403, "PERMISSION_DENIED", "ACCESS_DENIED",
+        "The requested operation is not permitted.", "沒有執行此操作的權限。");
+
+    public static ApiErrorEnvelope IdentityUnavailable() => Create(503, "UNAVAILABLE", "IDENTITY_UNAVAILABLE",
+        "Identity session verification is temporarily unavailable.", "暫時無法確認登入狀態，請稍後再試。");
+
     public static ApiErrorEnvelope NotFound() => Create(404, "NOT_FOUND", "ROUTE_NOT_FOUND",
         "The requested API route was not found.", "找不到指定的 API 路由。");
 

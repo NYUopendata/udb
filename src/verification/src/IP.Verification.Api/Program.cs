@@ -1,7 +1,11 @@
 using IP.Verification.Api.Transport;
+using IP.Verification.Api.Security;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
+// Default request-start logs include the raw query string, which may contain rejected credentials.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+builder.Services.AddVerificationIdentity();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());
@@ -11,9 +15,14 @@ app.UseMiddleware<ApiExceptionMiddleware>();
 app.UseStatusCodePages(async statusContext =>
 {
     if (statusContext.HttpContext.Response.StatusCode == StatusCodes.Status404NotFound)
+    {
+        statusContext.HttpContext.Response.Headers.CacheControl = "no-store";
         await statusContext.HttpContext.Response.WriteAsJsonAsync(ApiErrors.NotFound());
+    }
 });
-app.MapGet("/_health/live", () => Results.Ok(new { status = "alive" }));
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapGet("/_health/live", () => Results.Ok(new { status = "alive" })).AllowAnonymous();
 app.MapControllers();
 app.Run();
 

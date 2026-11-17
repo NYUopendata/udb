@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,7 +14,7 @@ public sealed class HostContractTests
     [Fact]
     public async Task Liveness_does_not_claim_business_or_dependency_readiness()
     {
-        await using var factory = new WebApplicationFactory<Program>();
+        await using var factory = new IdentityTestFactory();
         using var client = factory.CreateClient();
         using var response = await client.GetAsync("/_health/live");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -23,12 +24,12 @@ public sealed class HostContractTests
     [Theory]
     [InlineData("/v1/verificationPeriods")]
     [InlineData("/__test/failure")]
-    public async Task Unimplemented_routes_return_structured_not_found(string route)
+    public async Task Anonymous_unknown_routes_require_identity(string route)
     {
-        await using var factory = new WebApplicationFactory<Program>();
+        await using var factory = new IdentityTestFactory();
         using var client = factory.CreateClient();
         using var response = await client.GetAsync(route);
-        await AssertError(response, 404, "NOT_FOUND", "ROUTE_NOT_FOUND");
+        await AssertError(response, 401, "UNAUTHENTICATED", "IDENTITY_REQUIRED");
     }
 
     [Theory]
@@ -62,7 +63,7 @@ public sealed class HostContractTests
     }
 
     private static WebApplicationFactory<Program> TestFactory(string environment) =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        new IdentityTestFactory().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment(environment);
             builder.ConfigureServices(services => services.AddControllers()
@@ -91,6 +92,7 @@ public sealed class HostContractTests
 
 // Only injected by TestFactory. No fault endpoint is compiled into the API assembly.
 [ApiController]
+[AllowAnonymous]
 public sealed class FaultController : ControllerBase
 {
     [HttpGet("/__test/failure")]

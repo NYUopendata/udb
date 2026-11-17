@@ -1,0 +1,678 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-05-0001",
+  "recorded_at": "2026-11-17T23:18:22.614502+00:00",
+  "evidence_level": "HTTP_PIPELINE_SYNTHETIC_IDENTITY",
+  "sdk": "10.0.402",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "c70f85dcc8b2942947f36719422fc9586c25a979a2a6575191ab9622efc6e640"
+    },
+    {
+      "path": "src/verification/contracts/identity.md",
+      "sha256": "03316ffeabc4f9a487b4cf8aa5c34f4ed239d102840e779a3835c75a1d6e7931"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+      "sha256": "778bc588cba6c46871f8669fc5e3422d2b34b3a7e25587ff7f2a9b0deb63f3df"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "554c13e75e86c2a0cc09bba466f8e343be753e40784c070823d2cdbabf0d7e8d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/IdentityOptions.cs",
+      "sha256": "7b9fd87acec15e03d407cbc65109e19e8fc5a819949dca020aedea80f6ef6770"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/IdentityRegistration.cs",
+      "sha256": "4c4bf2b6c36e16b89c4504f6e123fb2a13fb39ffc9d54e3c867141e9001f1cf6"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/IdentitySessionClient.cs",
+      "sha256": "9d0050be2e0054cdd206c0b367f23ab175179296958b924b8bc053948a620678"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "f99b2a3bb4ae792f066ba8c54431a52a470a75ec67c6d71038d8c34271aea1c1"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "sha256": "95ae7ef9c0886b7024165c4a41fb81da52f02e2308ddff20bcb8c62c577f70f6"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "sha256": "5edd42c64f36a35ca72242f96c20776d2961ff87cf20b67366dec4a238ab4401"
+    }
+  ],
+  "identity_source": {
+    "repository": "../identity-server",
+    "commit": "0a360e774c47b9883c1b8ea95ab3416af8561806",
+    "worktree_clean": true,
+    "files": [
+      {
+        "path": "../identity-server/src/IdentityServer/Configurations/Registry/SecurityServiceRegistry.cs",
+        "sha256": "8dc9cbb198d81ccfa02a81b431ab61a4b51af04d6deade73777bbb7900330b42"
+      },
+      {
+        "path": "../identity-server/src/IdentityServer/Controllers/AuthController.cs",
+        "sha256": "4d7165f7bcf941fb1eef03f9485050d186c444520c35389045cde2e0e15ee717"
+      },
+      {
+        "path": "../identity-server/src/IdentityServer/Security/RsaSecurityKeyProvider.cs",
+        "sha256": "03b251010548bb1c6838bccc72d7bc8131f5a65e9aecfd3fdd3e8d7a8b86d7b0"
+      }
+    ],
+    "access": "Read source only; no settings/secrets, server startup, login or database access."
+  },
+  "red": {
+    "status": "EXPECTED_ASSERTION_FAILURE",
+    "command": "dotnet test src/verification/Verification.slnx --nologo",
+    "exit_code": 1,
+    "test_results": {
+      "counters": {
+        "total": 64,
+        "executed": 64,
+        "passed": 27,
+        "failed": 37,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/115-1/schoolVerifications/s-01\"···, period: \"115-1\", school: \"s-01\", check: \"a-b\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-empty\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Liveness_does_not_claim_business_or_dependency_readiness",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unimplemented_routes_return_structured_not_found(route: \"/v1/verificationPeriods\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Audience\", value: \"\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01\", period: \"p115\", school: \"s01\", check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: -1, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01%2\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···, period: \"p115\", school: \"s01\", check: \"r1\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"query\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"cookie\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Production\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 0, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://user:secret@example.invalid/session\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115-\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"missing\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Development\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"expired\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/-p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"user-duplicate\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 500, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"http://identity.example.invalid/session\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionTimeoutSeconds\", value: \"0\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Invalid_json_uses_same_error_contract_without_echoing_input",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-empty\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/ p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-duplicate\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Enforces_documented_identifier_length_boundary",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115//s01\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"issuer\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-missing\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 403, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/P115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Revocation_is_observed_on_next_request_without_session_cache",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"audience\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/../re\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"https://example.invalid/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"future\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://example.invalid/session?token=secret\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Authenticated_actor_without_required_policy_receives_safe_forbidden",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://example.invalid/session#fragment\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"v1/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"signature\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 401, code: 401, status: \"UNAUTHENTICATED\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Profile\", value: \"InMemory\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"user-missing\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 302, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-missing\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:PublicKeyPem\", value: \"invalid\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 200, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-duplicate\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Authenticated_unknown_route_returns_404_after_identity_validation",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Valid_signed_token_requires_active_session_and_preserves_subject_and_legacy_key",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Issuer\", value: \"\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unimplemented_routes_return_structured_not_found(route: \"/__test/failure\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"algorithm\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115\", period: \"p115\", school: null, check: null)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "preimplementation_program_sha256": "9a814ebea48588d63f2e42a3ca529b6bc6c2c7187ee175cbdaba225f260afdd3",
+    "reason": "37 new tests expose absent authentication/session/configuration boundary; existing 27 tests pass."
+  },
+  "intermediate": {
+    "status": "FAILED_THEN_FIXED",
+    "passed": 63,
+    "failed": 1,
+    "cause": "Test fixture used reference equality for AuthenticationHeaderValue. Replaced with exact scheme and parameter comparison; did not weaken the expected forwarded token."
+  },
+  "build": {
+    "command": "dotnet build src/verification/Verification.slnx --no-restore --nologo",
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "green": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo",
+    "exit_code": 0,
+    "test_results": {
+      "counters": {
+        "total": 67,
+        "executed": 67,
+        "passed": 67,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "results": [
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"v1/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://example.invalid/session?token=secret\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 200, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Profile\", value: \"InMemory\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"unsigned\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Anonymous_unknown_routes_require_identity(route: \"/v1/verificationPeriods\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"https://example.invalid/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://user:secret@example.invalid/session\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Issuer\", value: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 0, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"http://identity.example.invalid/session\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:Audience\", value: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"audience\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"/verificationPeriods/p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"user-duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: -1, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:PublicKeyPem\", value: \"invalid\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"cookie\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Development\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Revocation_is_observed_on_next_request_without_session_cache",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···, period: \"p115\", school: \"s01\", check: \"r1\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionTimeoutSeconds\", value: \"0\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_transport_disables_redirects_and_shared_cookies",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"issuer\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"expired\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Valid_signed_token_requires_active_session_and_preserves_subject_and_legacy_key",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Invalid_security_configuration_prevents_startup(key: \"Identity:SessionEndpoint\", value: \"https://example.invalid/session#fragment\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-empty\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115/schoolVerifications/s01\", period: \"p115\", school: \"s01\", check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/P115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"algorithm\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115-\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 403, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Authenticated_unknown_route_returns_404_after_identity_validation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"query\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"future\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"user-missing\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 500, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Liveness_does_not_claim_business_or_dependency_readiness",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/p115\", period: \"p115\", school: null, check: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"version-duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Enforces_documented_identifier_length_boundary",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 401, code: 401, status: \"UNAUTHENTICATED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Authenticated_actor_without_required_policy_receives_safe_forbidden",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Invalid_json_uses_same_error_contract_without_echoing_input",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/ p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"no-expiry\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Parses_exact_scope_without_decoding_or_normalizing(name: \"verificationPeriods/115-1/schoolVerifications/s-01\"···, period: \"115-1\", school: \"s-01\", check: \"a-b\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Session_revocation_or_dependency_failure_never_accepts_offline_signature(reply: 302, code: 503, status: \"UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Anonymous_unknown_routes_require_identity(route: \"/__test/failure\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115//s01\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/../re\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"subject-empty\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.HostContractTests.Unhandled_exception_never_returns_internal_details(environment: \"Production\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/-p115\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ResourceNameTests.Rejects_ambiguous_or_other_resource_shapes(name: \"verificationPeriods/p115/schoolVerifications/s01%2\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.IdentityTests.Rejects_invalid_identity_before_session_lookup(variant: \"signature\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "coverage_notes": [
+      "Three cases added after initial RED: unsigned token, no expiration, actual registered handler redirect/cookie options. Their individual RED was not recorded.",
+      "Token signatures, issuer/audience/lifetime, ASP.NET authentication/authorization and error JSON are real implementations.",
+      "Session replies, HttpRequestException and TaskCanceledException are simulated by a test transport; no real IdentityServer request.",
+      "Logged synthetic token absence asserted for success and invalid identity cases; not a claim about deployment proxies.",
+      "403 probe has a deliberately denying test policy; does not prove cross-school or report authorization."
+    ]
+  },
+  "limitations": [
+    "Actual IdentityServer issuer/audience/profile/public key/session URL and key rotation integration remain unverified.",
+    "No resource authorization or actor audit model implemented; cross-school, admin proxy and Second task permission tests not yet run.",
+    "No database connection or write, SMTP, file operation, production release or push.",
+    "No business acceptance or independent review; WI-05 remains PARTIAL."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclienthandler.allowautoredirect?view=net-10.0"
+  ]
+}
