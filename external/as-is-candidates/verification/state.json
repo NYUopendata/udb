@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 28,
+  "state_revision": 29,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:44:14.615380+00:00",
+  "updated_at": "2026-11-17T22:49:41.506352+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -279,14 +279,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-02-0004",
+    "active_round_id": "WI-02-0005",
     "active_work_item_id": "WI-02",
-    "next_work_item_id": "WI-02",
+    "next_work_item_id": "WI-03",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_EXTERNAL_INTERFACE_EVIDENCE",
-      "target": "WI-02",
-      "description": "接續WI-02報表／供數／檔案與通知介接，使用既有來源與快照；已取得授權鏈可供WI-03／04契約切片準備，未決能力映射保留對應門檻。"
+      "kind": "PREPARE_DEPENDENCY_SCOPED_SLICES",
+      "target": "WI-03",
+      "description": "WI-03依已確認M01～M20與WI-02介接邊界建立可先實作的切片／等價判準，將未知切換、供數、檔案及Second任務政策限縮在各自依賴動作；接續WI-04可執行API環境。"
     }
   },
   "authorization": {
@@ -704,7 +704,9 @@
           "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
           "external/as-is-candidates/verification/review/05-review-decisions.md",
           "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
-          "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json"
+          "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification-evidence.json"
         ],
         "review_refs": []
       },
@@ -726,7 +728,8 @@
         "WI-02-0001",
         "WI-02-0002",
         "WI-02-0003",
-        "WI-02-0004"
+        "WI-02-0004",
+        "WI-02-0005"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -3621,7 +3624,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-02",
       "started_at": "2026-11-17T22:44:14.615380+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:49:41.506352+00:00",
       "start_head": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
       "work_outcome": "COMPLETED",
       "summary": "查證表冊DataIdentifier群組指派、學校識別與功能選單的不同來源；明列View缺少有效性過濾及兩種Service條件差異，形成四類使用者的能力／資源授權接合表及10個待實作驗收案例。",
@@ -3697,8 +3700,8 @@
           "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
           "external/as-is-candidates/verification/interfaces/authorization-mapping-evidence.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -3718,12 +3721,158 @@
           "sha256": "f044e27f6210a975f9f243377bac0b541e7d7cd7f3c9952265d7a0ec10ead93c"
         }
       ]
+    },
+    {
+      "round_id": "WI-02-0005",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-02",
+      "started_at": "2026-11-17T22:49:41.506352+00:00",
+      "finished_at": null,
+      "start_head": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "work_outcome": "COMPLETED",
+      "summary": "完成供數、表冊內容／說明、資料包、核章檔、通知及發布的介接邊界；以原始樣板隔離探針確認DownloadFile getter／setter例外，分開來源事實、消費契約與受影響驗收。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+        "external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj",
+        "external/as-is-candidates/verification/interfaces/probes/mail-template/Program.cs",
+        "external/as-is-candidates/verification/interfaces/probes/mail-template/ConfigurationStub.cs",
+        "external/as-is-candidates/verification/interfaces/probes/mail-template/README.md",
+        "external/as-is-candidates/verification/interfaces/content-storage-notification-evidence.json"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-02"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/baseline/summary-output-evidence.md",
+          "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
+          "external/as-is-candidates/verification/baseline/writer-analysis.md"
+        ],
+        "allowed_actions": [
+          "沿既有必要依賴查證外部讀寫邊界",
+          "在無外部副作用環境編譯原始樣板並驗證例外"
+        ],
+        "blocked_actions": [
+          "使用或複製舊SMTP憑證",
+          "執行legacy上傳／刪檔／寄信或供數寫入",
+          "以未核定限制宣稱WI-11／15驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "0b593992c222fdc19e75eacf369c0b6b431c279e"
+        },
+        {
+          "id": "probe-build",
+          "command": "dotnet build external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj --nologo --ignore-failed-sources",
+          "status": "PASS",
+          "exit_code": 0,
+          "scope": "新建隔離探針，連結三個legacy來源；無完整legacy專案建置。"
+        },
+        {
+          "id": "probe-execution",
+          "command": "dotnet run --project external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj --no-build",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "cases": 2,
+            "smtp_calls": 0,
+            "db_connections": 0
+          },
+          "scope": "確認原始樣板例外；不是成功寄送或產品驗收。"
+        },
+        {
+          "id": "source-and-document-check",
+          "command": "python3 /tmp/verification-wi02-0005-state.py; git diff --check",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "source_files": 13,
+            "symbol_anchors": 21,
+            "specification_hashes": 8,
+            "credential_literal_copied": false
+          },
+          "scope": "來源／連結／編譯輸入及規格一致性檢查。"
+        },
+        {
+          "id": "api-acceptance-and-legacy-web-entry",
+          "status": "NOT_RUN",
+          "scope": "沒有正式入口、外部供應者、產品測試或獨立複核。"
+        },
+        {
+          "id": "legacy-full-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "WI-02具名介接維護者及日曆期限未指派；表內里程碑不是已約定日期。",
+        "Q02／05／06／07／10、真實介接證據及Second任務粒度仍待對應切片補齊。",
+        "獨立複核及完整介接驗收尚未完成，WI-02維持PARTIAL。"
+      ],
+      "next_action": "WI-03依已確認M01～M20與WI-02介接邊界建立可先實作的切片／等價判準，將未知切換、供數、檔案及Second任務政策限縮在各自依賴動作；接續WI-04可執行API環境。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-02-0005",
+        "expected_parent": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+          "external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj",
+          "external/as-is-candidates/verification/interfaces/probes/mail-template/Program.cs",
+          "external/as-is-candidates/verification/interfaces/probes/mail-template/ConfigurationStub.cs",
+          "external/as-is-candidates/verification/interfaces/probes/mail-template/README.md",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification-evidence.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:49:41.506352+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+          "sha256": "268a155bc7e48006bfe988ec544e26d97d9cf9f117220a4ff79e3567af0539b0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj",
+          "sha256": "e809dcbc56e88c1fbc49406491e946262442547eeaf0a5106daba2acea310196"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/Program.cs",
+          "sha256": "484d7313e3093c2e7b97c9addac37a552019f0061a066dbb0020e8fa8135af70"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/ConfigurationStub.cs",
+          "sha256": "5f4d57a4766016d31507d7e70d668a98bd60993626394f685d7f29b14cba65aa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/README.md",
+          "sha256": "93f2e713ec368110c282866ce20a634aa470647470346c77a1a15a6331dd072a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/content-storage-notification-evidence.json",
+          "sha256": "7a58eaf76d48c6c32abbd291d5508edc0a4eced7f9b9b46a26fd7956a20a7939"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "77346a0ac366eebb08b7693e8ac27d00d0758b01",
+    "sha": "0b593992c222fdc19e75eacf369c0b6b431c279e",
     "kind": "round",
-    "round_id": "WI-02-0003"
+    "round_id": "WI-02-0004"
   },
   "completion": {
     "goal_complete": false,

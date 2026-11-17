@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-02-0005",
+  "recorded_at": "2026-11-17T22:49:41.506352+00:00",
+  "source_revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+  "source_files": [
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "anchors": [
+        {
+          "line": 63,
+          "symbol": "public ActionResult FileUpload",
+          "line_sha256": "c2d8d11e59e2faa2d613ed8a01f5af04922bf1c8ab5ae9c553724c5bea887a61"
+        },
+        {
+          "line": 126,
+          "symbol": "public void AddNewFile",
+          "line_sha256": "91885016df6ce4920887d76db9f7e56718057f84b6056e29fc326278bb52613b"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "anchors": [
+        {
+          "line": 273,
+          "symbol": "public ActionResult Download",
+          "line_sha256": "6e5a25e531ed36bb78eb84ffe492ca3b851225b3b5ab75194e37d4af42756b6c"
+        },
+        {
+          "line": 354,
+          "symbol": "public ActionResult ProxyReportRead",
+          "line_sha256": "f4d9933a182f31ee298dca506c16ec42ee47debefae201b5e7d1c127e9bd81c6"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "7aa1fe5698d8dd9eb1609fc5999375b2aff52dca38af0003d551a7642902698a",
+      "anchors": [
+        {
+          "line": 58,
+          "symbol": "public ActionResult SendUndoNotify",
+          "line_sha256": "b1de4535c5825448e8565ade30d2dcd15f511522b0f835de0a91878714f3b80b"
+        },
+        {
+          "line": 75,
+          "symbol": "private IResult AddAuditNotifyTimes",
+          "line_sha256": "b44fefd360ed5736ff9164f1ffdf0968cba9f902118b28ac5ef81b9352cd1289"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "7c8ef44c161cb607c21384e827956e5034d7de559f7a65e798fcbc81513a85aa",
+      "anchors": [
+        {
+          "line": 40,
+          "symbol": "protected override IResult ServiceDeleteCommit",
+          "line_sha256": "fd2c23fdf29eaee6de70219883eb93c9efe5f6333842172df880ddafc3e52af4"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Models/FileOperation.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "428dd279fb8a0c51f9f3f9e8057e5f4029a9661881684163df0d98aef46a501b",
+      "anchors": [
+        {
+          "line": 11,
+          "symbol": "public static bool FileDelete",
+          "line_sha256": "38b62976aedf866c16f325f356e89554b79cd689757ba4e57cfa7bacd132d5ad"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysFileService.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "07232e1758592304656f5785c744cd7d890a5f37ccd92a00cdf6e29adc34b790",
+      "anchors": [
+        {
+          "line": 27,
+          "symbol": "public override IResult Validation",
+          "line_sha256": "36af638e1800b96099a8d3e06e7abb12a9c482ef06322295072cb90b78990bf6"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8",
+      "anchors": [
+        {
+          "line": 49,
+          "symbol": "public Result SendUndoReportNotify",
+          "line_sha256": "daaaf984c6436b96c58f6996751d71d9dc49e60372d28ce1749f3b82e80d4f83"
+        },
+        {
+          "line": 70,
+          "symbol": "private OpenDataVerifyUndoNotify CreateEmailContactInfo",
+          "line_sha256": "997000119ddc1f5ee5ea4884ada9a70b9ee1fafc868a0675338f17538e3dfabd"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.Common/Email/EmailService.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "fb1998cf888eabb326272a5b097641d3a7eec663175a003a2c5764283ff919fe",
+      "anchors": [
+        {
+          "line": 38,
+          "symbol": "public Result Send",
+          "line_sha256": "476fb3e7b68556bf5b88d2c39c3743c8b3ef61fc68a91a5372dc78208238f6db"
+        },
+        {
+          "line": 60,
+          "symbol": "mail.CC.Add",
+          "line_sha256": "53f682a0247dcb5b77f770a593228a7817f5336daef36568a3f95d2e5d957a7f"
+        },
+        {
+          "line": 65,
+          "symbol": "if (!string.IsNullOrEmpty(_emailNotification.DownloadFile))",
+          "line_sha256": "867ae6b570b6566194a34c70360b83adac94cae7e4e08492f7de1085d89ff928"
+        },
+        {
+          "line": 86,
+          "symbol": "catch (SmtpException",
+          "line_sha256": "85d76cd778852fa6a9271c4536f17ac1cacf5205d56cadb0c085237da165be82"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.Common/Email/Template/OpenDataVerifyUndoNotify.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "bc45c7e1666d98886ca4b31d68043cbad0b3a99a639d5033b61e6ead9a359df7",
+      "anchors": [
+        {
+          "line": 29,
+          "symbol": "public string Body",
+          "line_sha256": "80e11cc1c2f0f1ac29edbf8ffb5ea91558c9194b628179eaea592256e2be75c6"
+        },
+        {
+          "line": 61,
+          "symbol": "public string DownloadFile",
+          "line_sha256": "0037fa9ff8a5308f670df71a9c0867576511a8eceecb85796c3edf736dcbeb3a"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.Common/Email/Interface/IEmailNotification.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "ac40102fbdc2b096062a02908230e888e704f3a2185d31d1ea1432ef94583afe",
+      "anchors": [
+        {
+          "line": 16,
+          "symbol": "string DownloadFile",
+          "line_sha256": "63d36d8790e3ccb70c7fa04cc288d85bfaea12eb6db4c6b68ce79166e76f4fab"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.Common/Email/ContactInfo.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "f943a78966a0fbf0628b229caa7248006c42993fca3b33d1b821d436d09c476a",
+      "anchors": [
+        {
+          "line": 9,
+          "symbol": "public class ContactInfo",
+          "line_sha256": "bb8f48a9b9d6433a3e7ae6e0181099ffbbda5a375f6525444a2e6cad0f86dca3"
+        }
+      ]
+    },
+    {
+      "path": "ExportExcel/Stage/StageList.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "6236410f40be14116e446e04d477ede544b01abb2938350d230dda5fb37e35df",
+      "anchors": [
+        {
+          "line": 99,
+          "symbol": "private static List<string> FirstStageList",
+          "line_sha256": "9810f78ca957d89afe01ab2228c9f5731793c0d2d7ad9c4380b07eda68f69e50"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Program.cs",
+      "revision": "0b593992c222fdc19e75eacf369c0b6b431c279e",
+      "sha256": "d798cb86517efcfcfe5b54138b169afe03fc6b70edc841a5c93a093b579ed88f",
+      "anchors": [
+        {
+          "line": 72,
+          "symbol": "public static void CreateAuditResult",
+          "line_sha256": "5012bd5478965ed141d84364f8f8e72f531b39f4f826018e06a96b6d2246993c"
+        }
+      ]
+    }
+  ],
+  "source_checks": {
+    "attachment_read_precedes_smtp_try": true,
+    "smtp_catch_handles_smtp_exception_only": true,
+    "probe_excludes_email_service_and_project_references": true,
+    "no_credential_literal_in_deliverables": true
+  },
+  "isolated_probe": {
+    "sdk": "10.0.402",
+    "os": "Linux",
+    "build_command": "dotnet build external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj --nologo --ignore-failed-sources",
+    "build_exit_code": 0,
+    "build_warnings": 0,
+    "build_errors": 0,
+    "run_command": "dotnet run --project external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj --no-build",
+    "run_exit_code": 0,
+    "result": {
+      "evidenceLevel": "ISOLATED_LEGACY_TEMPLATE_CHARACTERIZATION",
+      "status": "PASS",
+      "cases": [
+        {
+          "id": "attachment_getter_throws",
+          "expected": "System.NotImplementedException",
+          "actual": "System.NotImplementedException",
+          "passed": true
+        },
+        {
+          "id": "attachment_setter_throws",
+          "expected": "System.NotImplementedException",
+          "actual": "System.NotImplementedException",
+          "passed": true
+        }
+      ],
+      "smtpInvocations": 0,
+      "databaseConnections": 0,
+      "limitations": [
+        "Only the original template, interface and ContactInfo are compiled with a configuration stub.",
+        "Does not execute EmailService.Send, ASP.NET endpoints or deployed .NET Framework behavior.",
+        "A PASS confirms the legacy exception, not successful delivery or new API acceptance."
+      ]
+    },
+    "input_hashes": [
+      {
+        "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/MailTemplateProbe.csproj",
+        "sha256": "e809dcbc56e88c1fbc49406491e946262442547eeaf0a5106daba2acea310196"
+      },
+      {
+        "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/Program.cs",
+        "sha256": "484d7313e3093c2e7b97c9addac37a552019f0061a066dbb0020e8fa8135af70"
+      },
+      {
+        "path": "external/as-is-candidates/verification/interfaces/probes/mail-template/ConfigurationStub.cs",
+        "sha256": "5f4d57a4766016d31507d7e70d668a98bd60993626394f685d7f29b14cba65aa"
+      }
+    ]
+  },
+  "live_database_queries": 0,
+  "live_smtp_calls": 0,
+  "live_files_read_or_written": 0,
+  "api_acceptance": "NOT_RUN",
+  "legacy_web_entry_verification": "NOT_RUN",
+  "limitations": [
+    "No end-to-end legacy or new API delivery has been verified.",
+    "Selected source templates executed on .NET 10 with a configuration stub, not deployed .NET Framework.",
+    "External versions, retention, recipients, authoritative change pairs and Second task shape remain unverified."
+  ]
+}
