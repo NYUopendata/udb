@@ -1,0 +1,129 @@
+{
+  "schema_version": "verification.baseline-checks.v1",
+  "round_id": "WI-01-0001",
+  "captured_at": "2026-11-17T14:41:33.604456+00:00",
+  "status": "STATIC_PASS_ENVIRONMENT_BLOCKED",
+  "validation": {
+    "static_snapshot": "PASS",
+    "source_revision_hash_match": "PASS",
+    "source_files_compared_to_git": 165,
+    "local_document_links": 21,
+    "source_anchors": 12,
+    "source_objects": 21,
+    "scanned_files": 5215,
+    "excluded_controllers": 4
+  },
+  "commands": [
+    {
+      "command": "python3 external/as-is-candidates/verification/baseline/scan-references.py --check",
+      "exit_code": 0,
+      "status": "PASS",
+      "scope": "static evidence consistency only"
+    },
+    {
+      "command": "dotnet build --no-restore",
+      "exit_code": 1,
+      "status": "ENVIRONMENT_BLOCKED",
+      "error_codes": [
+        "MSB3073",
+        "MSB3644"
+      ],
+      "summary": "Missing Mono and .NET Framework reference assemblies in local Linux toolchain."
+    },
+    {
+      "command": "dotnet test --no-restore",
+      "exit_code": 1,
+      "status": "ENVIRONMENT_BLOCKED",
+      "error_codes": [
+        "MSB4019"
+      ],
+      "summary": "Missing legacy Microsoft.WebApplication.targets; product assertions not executed."
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "ImportExcel/Program.cs",
+      "line": 72,
+      "text": "public static void CreateAuditResult()"
+    },
+    {
+      "path": "ImportExcel/Program.cs",
+      "line": 106,
+      "text": "auditResultService.Add(auditModel);"
+    },
+    {
+      "path": "slnOpenInfo/App_Start/StartupAuth.cs",
+      "line": 100,
+      "text": "public class SessionExpireFilterAttribute"
+    },
+    {
+      "path": "slnOpenInfo/App_Start/StartupAuth.cs",
+      "line": 107,
+      "text": "if (!filterContext.HttpContext.Request.IsAuthenticated)"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "line": 40,
+      "text": "ServiceDeleteCommit"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "line": 75,
+      "text": "AddAuditNotifyTimes"
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "line": 293,
+      "text": "public IResult Add("
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "line": 332,
+      "text": "public IResult Delete("
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "line": 368,
+      "text": "public IResult Update("
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "line": 430,
+      "text": "public void AddLog("
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/Repository/RepositoryBase.cs",
+      "line": 48,
+      "text": "public void Add("
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/DbContextFactory.cs",
+      "line": 89,
+      "text": "public class IPContextFactory"
+    }
+  ],
+  "artifact_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/baseline/scan-references.py",
+      "sha256": "846ce38b5456f831938b7a4405aee72f97ea50189452e5f4d3fb7c0c3a62ac6b"
+    },
+    {
+      "path": "external/as-is-candidates/verification/baseline/repo-references.json",
+      "sha256": "127b164272095504d0f0fae0b6556e3ed67f0622efae8b76e0f94ee9d2da8ba3"
+    },
+    {
+      "path": "external/as-is-candidates/verification/baseline/writer-analysis.md",
+      "sha256": "3ba7e3146bb092637ec29c5f4622b442c7aa5afdfca830b65a92c82bd66058d7"
+    }
+  ],
+  "acceptance": {
+    "live_database": "NOT_RUN",
+    "legacy_entrypoints": "NOT_RUN",
+    "simulation_this_round": "NOT_RUN",
+    "new_api": "NOT_RUN",
+    "ui": "NOT_RUN",
+    "all_writers_complete": false,
+    "independent_review": "NOT_RUN",
+    "WI-01": "PARTIAL"
+  }
+}

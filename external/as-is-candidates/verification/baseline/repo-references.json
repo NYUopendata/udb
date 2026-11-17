@@ -1,0 +1,3418 @@
+{
+  "schema_version": "verification.repository-references.v1",
+  "status": "STATIC_CANDIDATES",
+  "source_revision": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985",
+  "live_database": "NOT_RUN",
+  "runtime_reachability": "NOT_RUN",
+  "all_writers_complete": false,
+  "objects": [
+    "QA_OPENDATA_STAT_AUDIT_FORM",
+    "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+    "QA_OPENDATA_STAT_AUDIT_FORM_VIEW",
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+    "QA_OPENDATA_STAT_AUDIT_RESULT",
+    "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+    "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+    "SBRD_UNIVERSITY_MTL",
+    "SBR_REPORT_DISPLAY",
+    "SBR_REPORT_DISPLAY_CONTACT",
+    "SBR_REPORT_GROUP",
+    "SBR_REPORT_OPERATOR",
+    "SYS_B_FILE",
+    "SYS_B_FILE_LOG",
+    "SYS_B_PERIOD",
+    "SYS_B_USER",
+    "SYS_B_USER_GROUP",
+    "SYS_B_USER_GROUP_MATCH"
+  ],
+  "symbol_candidates": [
+    "QaOpenDataStatFormAuditService",
+    "QaOpenDataStatAuditResultService",
+    "QaOpendataStatAuditSignatureService",
+    "QaOpenDataStatAuditNotifyService",
+    "QaOpenDataCurrentStatusService",
+    "SysFileService",
+    "QaOpenDataStatAuditForm",
+    "QaOpenDataStatAuditResult",
+    "QaOpendataStatAuditSignature",
+    "QaOpenDataStatAuditNotify",
+    "SessionExpireFilter",
+    "SessionExpireFilterAttribute",
+    "CreateAuditResult",
+    "IQaOpenDataStatFormAuditService",
+    "IQaOpenDataStatAuditResultService",
+    "IQaOpendataStatAuditSignatureService",
+    "IQaOpenDataStatAuditNotifyService",
+    "IQaOpenDataCurrentStatusService",
+    "ISysFileService",
+    "IQaOpenDataStatAuditForm",
+    "IQaOpenDataStatAuditResult",
+    "IQaOpendataStatAuditSignature",
+    "IQaOpenDataStatAuditNotify"
+  ],
+  "excluded_controllers": [
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcPublishedController.cs",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcPublishedErrorController.cs",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcTExpertiseErrorController.cs",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcTeacherExpertiseController.cs"
+  ],
+  "scope": {
+    "tracked_files_only": true,
+    "suffixes": [
+      ".cs",
+      ".cshtml",
+      ".ps1",
+      ".py",
+      ".sh",
+      ".sql"
+    ],
+    "excluded_path_components": [
+      ".agents",
+      ".codex",
+      ".git",
+      "Docs",
+      "IP_Web.DataAccess.Heip",
+      "IP_Web.DataAccess.IP",
+      "IP_Web.Model",
+      "TestResults",
+      "bin",
+      "external",
+      "node_modules",
+      "obj",
+      "packages",
+      "research",
+      "view"
+    ],
+    "scanned_file_count": 5215,
+    "counts_by_suffix": {
+      ".py": 575,
+      ".cs": 4127,
+      ".ps1": 15,
+      ".sql": 16,
+      ".sh": 7,
+      ".cshtml": 475
+    },
+    "source_set_sha256": "2f1d47805f771446eafa362a07dc0a5686256757cab26b11c5564db48e12b3c2"
+  },
+  "limitations": [
+    "Text candidates can include comments, dead code and strings; no AST or data-flow proof.",
+    "Inherited/aliased/dynamic/assembled SQL and external writers may lack these identifiers.",
+    "DB triggers, SPs, jobs, deployment-only tools and runtime routing require external evidence.",
+    "Generated EF models are excluded as business references; use schema snapshot separately.",
+    "Excluded Qc controllers are not read or analyzed; no completeness claim across that boundary."
+  ],
+  "scanner_sha256": "39beea121d6d832ce6992f4e2f713d3bfa80e4bc1119f270aea35b0565a96d28",
+  "schema_inventory_sha256": "434ad75f414a22d780b2df1b08c95a1a6f55d19a084afecbb009d16d532f5959",
+  "matched_file_count": 165,
+  "files": [
+    {
+      "path": "ExportExcel/ExportReport.cs",
+      "sha256": "5d2926a92a950f007e4077fd53243703c91056dc05b34265cc48210153a28029",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          68
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Program.cs",
+      "sha256": "141ff0517b8d4dbad91f02f9fd5b9bbc3b7bb3c91f566778ace5f8f8b3b6ee36",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          188,
+          230
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+          "file": "ExportExcel/Program.cs",
+          "line": 230,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "ExportExcel/Report/Finance.cs",
+      "sha256": "e85e04a084b42821a04b8f1220836f96c97e394fcf306262e9076c823ce79646",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          61,
+          62
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Report/Research.cs",
+      "sha256": "ba89ae9675e8eb112af5ab51d6c8b1e54c21432c9e8505c09e6bba7732e7dcdc",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          60,
+          61
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Report/School.cs",
+      "sha256": "b6e996e73de9dacc0154301bca38a08aa444eda6ecb2422cd9d069a0a25520a3",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          61,
+          62
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Report/Student.cs",
+      "sha256": "304667fe904544bf8390c384f132bf0629f91f3c041d46b187f84e5d4cce86e3",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          65,
+          66,
+          325,
+          351,
+          377,
+          402,
+          428,
+          453,
+          479,
+          505
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Report/Teacher.cs",
+      "sha256": "ff4be7fcdb3373979900724f4a3ad5ec4af41039a7ee65b4869672683915d82d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          62,
+          63
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Stage/FirstStage.cs",
+      "sha256": "42f7f61fe6946142c273c38506cf2075f423aa996388a0346f546a736401509a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          60,
+          96
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Stage/SingleCheck.cs",
+      "sha256": "9de70892490c672c0b143631b177d8bdfee0b1d0328057cf71596ca31d3063cc",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          88
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/Stage/StageList.cs",
+      "sha256": "6236410f40be14116e446e04d477ede544b01abb2938350d230dda5fb37e35df",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          75,
+          103
+        ],
+        "SBR_REPORT_GROUP": [
+          75
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          103
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/check/check_all_definitions.py",
+      "sha256": "40528ef8b3436c3515ec3a821605ea8dc3430f158d03af35897a570b4e9abc83",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          30
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/check/check_eval_reports.py",
+      "sha256": "c9c63dd5b5b37e4de3769cf21dff8e07a81c4930f9cf90a8ccfa4b4476eb45d9",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          23
+        ],
+        "SBR_REPORT_DISPLAY": [
+          24
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/check/check_report_category.py",
+      "sha256": "aa77f68f73492dbb24eee6f1b23ef8090263ca1df727291baa57c776b5b7fb20",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          10,
+          41
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/check/test_category_unified.py",
+      "sha256": "98e057b91c09c73dfea66437d1b3677fd78eb7def827cf81c7e069770c7664fc",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          40,
+          121
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/db_service.py",
+      "sha256": "a1adf499c367d5776480b091a659a189abe46f53b8301c46d3a26004c7625eea",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          185
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/全部匯出/check_reports.py",
+      "sha256": "112a011c1069e81146cb1f70f9ece3bbb15b1221f4344e82e542d58389bd70e6",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          38
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/全部匯出/export_all_reports.py",
+      "sha256": "6c81d07fbcb49f10f94ce33b89c59e4266337ef36d24982a60fa16d1fbcf381b",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          95,
+          112,
+          201
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          200
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/學生類/student.py",
+      "sha256": "0bee664271d32bb82f3379cf543945be310a13874ecea6696fda1a81e91a700e",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          248
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/校務評鑑/evaluation.py",
+      "sha256": "e33a40f7b8c19bc7a390ebbf3547fbefa1905b97ff43a3027549f02a1b972fe5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          43
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/第一階段/export_first_stage.py",
+      "sha256": "a654d163a39e7a566bd5318979d9a36b4922b55689eb1ea0676fad5da583b2ea",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          97,
+          114,
+          211
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          210
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/第一階段/export_first_stage_by_university.py",
+      "sha256": "0c26ea0c9ff8d03d3be494219784b9b1f8db76033e2dcfdc83792eeab36f7a31",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          109,
+          126,
+          277
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          276
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ExportExcel/tool/export/第一階段/get_first_stage_list.py",
+      "sha256": "0c6794cc7ad282522672040e82d56a2a23a911f6e4ec9976dc5f46c4b98490c3",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          46
+        ],
+        "SBR_REPORT_DISPLAY": [
+          47
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/DbContextFactory.cs",
+      "sha256": "5a7438864260bb56aaf4664f14877f4e5371225594bf2c43ad5476e6e6519815",
+      "manually_traced_dependency": true,
+      "identifier_candidates": {},
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/IPContextManager.cs",
+      "sha256": "0bac96c11370cb19a48af4f840db8a4e7d5dbcceef031c4a4f1a20c969c8b54f",
+      "manually_traced_dependency": true,
+      "identifier_candidates": {},
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/Repository/RepositoryBase.cs",
+      "sha256": "1d776894d98da0a8976688a9c622a2d33d39ad10bd0af53c95521425fbdaeb6f",
+      "manually_traced_dependency": true,
+      "identifier_candidates": {},
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportDisplay.cs",
+      "sha256": "4a7493466205ac1699118eb2a7aeea1a9469d3d89869551e6851b127fe90711e",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Domain.ReportBase/Interface/IReportDisplay.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportDisplayContact.cs",
+      "sha256": "8b8819b115c9fb152dc000f761753d41e48576fa3cb9d7d5797f4fb43140aabb",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY_CONTACT",
+          "file": "IP_Web.Domain.ReportBase/Interface/IReportDisplayContact.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportGroup.cs",
+      "sha256": "e378527009d114be647f9e535af1b1c0197a4c2844c7753f65f5ea88ecfdcada",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_GROUP": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_GROUP",
+          "file": "IP_Web.Domain.ReportBase/Interface/IReportGroup.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportOperator.cs",
+      "sha256": "837aade3b28e6e67f144f3d02e929e935f610ed7bcd0d5072b157db5d0bdd3e9",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_OPERATOR": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_OPERATOR",
+          "file": "IP_Web.Domain.ReportBase/Interface/IReportOperator.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportDisplay.cs",
+      "sha256": "7a3beccf028606805d6053398766dd5eb66463b5533b3ad231e431f8ac861880",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          13,
+          15,
+          20,
+          25,
+          30
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Domain.ReportBase/ReportDisplay.cs",
+          "line": 13,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportDisplayContact.cs",
+      "sha256": "78598d22cb29333c45207b387b488e281892ad1ecdeb477f9aa645d36bbf13f6",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          14,
+          16,
+          21,
+          26,
+          31
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY_CONTACT",
+          "file": "IP_Web.Domain.ReportBase/ReportDisplayContact.cs",
+          "line": 14,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportGroups.cs",
+      "sha256": "96ebecf6ec8858843e1b458234aabb32edebb573e41acf08b6d741fdaca01947",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_GROUP": [
+          15,
+          17,
+          31,
+          35,
+          40
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_GROUP",
+          "file": "IP_Web.Domain.ReportBase/ReportGroups.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportOperator.cs",
+      "sha256": "bd506171130fca944d9f9c78c3d7cab1cd015aa935c86b62832ea3160e8f8f8e",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_OPERATOR": [
+          13,
+          15,
+          20,
+          25,
+          30
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_OPERATOR",
+          "file": "IP_Web.Domain.ReportBase/ReportOperator.cs",
+          "line": 13,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataCurrentStatus.cs",
+      "sha256": "51dfddf9aa9361d12fd93e9125ef5d9ac4cb2b62e55388c331e32fd52b853c3c",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataCurrentStatus.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditForm.cs",
+      "sha256": "3bb5057deae6e00c7cf187a4a4e6e67fc8ce754f64afd36374329b7271512947",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditForm": [
+          11
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          11
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM_LOG": [
+          15
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditForm.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditForm.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditNotify.cs",
+      "sha256": "6748019c2a7ec5833dcec0edd7a0001108fcae882c83b1586e58895dfef2418a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditNotify": [
+          11
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY": [
+          11
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG": [
+          15
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditNotify.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditNotify.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditResult.cs",
+      "sha256": "d3f2c4ff7dbb13a13a83b25ee8d62863f0d94cdfc9f9c87d892117125c2be158",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditResult": [
+          11
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT": [
+          11
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT_LOG": [
+          15
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditResult.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditResult.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpendataStatAuditSignature.cs",
+      "sha256": "a91c456349ac73d8e67ad0587830a6d0e7f0b214b3b28c219628ee5e53edb8d1",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpendataStatAuditSignature": [
+          12
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE": [
+          12
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG": [
+          17
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpendataStatAuditSignature.cs",
+          "line": 12,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpendataStatAuditSignature.cs",
+          "line": 17,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "sha256": "c3ba6f85d0a44fd7e77020fc22c5e240297ef7334444813137e69bb0b2cf63af",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          15,
+          27,
+          32,
+          42,
+          47
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "sha256": "66083ab93e69e84a944ead191154f454cc5b06042640e880054a446558167e7d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditForm": [
+          15
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          15,
+          27,
+          32,
+          37,
+          42
+        ],
+        "QaOpenDataStatAuditForm": [
+          15,
+          17,
+          22
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM_LOG": [
+          48,
+          60,
+          65,
+          70,
+          75
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+          "line": 48,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "sha256": "c73d0229d2a593b2a0af829bb2f724f17b97507ab4bd7d71ecc0416875b5fce5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditNotify": [
+          15
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY": [
+          15,
+          27,
+          29,
+          31,
+          33
+        ],
+        "QaOpenDataStatAuditNotify": [
+          15,
+          17,
+          22
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG": [
+          36,
+          48,
+          50,
+          52,
+          54
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+          "line": 36,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "sha256": "1581c2720ffdd72ed65f1ff333bf3c1950a6449da80ae8f1fa8d85f85a68350b",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditResult": [
+          15
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT": [
+          15,
+          27,
+          32,
+          37,
+          42
+        ],
+        "QaOpenDataStatAuditResult": [
+          15,
+          17,
+          22
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT_LOG": [
+          48,
+          60,
+          65,
+          70,
+          75
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+          "line": 48,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "sha256": "49940de91550496807ef3ad17ee547e967e96bba66feccc31d5eb71c04cb2ede",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpendataStatAuditSignature": [
+          16
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE": [
+          16,
+          28,
+          33,
+          47,
+          52
+        ],
+        "QaOpendataStatAuditSignature": [
+          16,
+          18,
+          23
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG": [
+          58,
+          70,
+          75,
+          80,
+          85
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+          "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+          "line": 16,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+          "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+          "line": 58,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysFile.cs",
+      "sha256": "4ad9927782b40e24668a1aa719028d45cd2232bafe1b06b0f82384256d2d3089",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_FILE": [
+          12,
+          14
+        ],
+        "SYS_B_FILE_LOG": [
+          17
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_FILE",
+          "file": "IP_Web.Domain.System/Interface/ISysFile.cs",
+          "line": 12,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "SYS_B_FILE_LOG",
+          "file": "IP_Web.Domain.System/Interface/ISysFile.cs",
+          "line": 17,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysPeriod.cs",
+      "sha256": "2541320e79341ebd520be3437d38b849d54c17824f4e2fa5aa7a247054182b96",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Domain.System/Interface/ISysPeriod.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysUser.cs",
+      "sha256": "2509fd47e2942373350911e93afbff47a632715e8fb50d82d9bca547b88aef12",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Domain.System/Interface/ISysUser.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysUserGroup.cs",
+      "sha256": "9c2d6cbf58ca8368bf4d38b4e579ad6a4a6063d47b5e402389b6491432ab2198",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Domain.System/Interface/ISysUserGroup.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysUserGroupMatch.cs",
+      "sha256": "84ac033d8c5e69509e28efae969b5f49d4cff9dd36620ae7ad97509bffc08429",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP_MATCH": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER_GROUP_MATCH",
+          "file": "IP_Web.Domain.System/Interface/ISysUserGroupMatch.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/IUniversityMtl.cs",
+      "sha256": "512bb1f1ef0601d8b8cfbf87653a5a0b45aa66dbe25bb3ecc28efad904151b61",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Domain.System/Interface/IUniversityMtl.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysFile.cs",
+      "sha256": "b6f0ee82f0d85b038328ac9e56bf6665609d372e37ea779f0200d10d26099383",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_FILE": [
+          15,
+          27,
+          32,
+          37,
+          42,
+          47
+        ],
+        "SYS_B_FILE_LOG": [
+          53,
+          65,
+          70,
+          75,
+          80
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_FILE",
+          "file": "IP_Web.Domain.System/SysFile.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "table": "SYS_B_FILE_LOG",
+          "file": "IP_Web.Domain.System/SysFile.cs",
+          "line": 53,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysPeriod.cs",
+      "sha256": "5ea0b005de15566ea7fea22e19f900d77becd324833b19ea97f0f58a38052b6a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          15,
+          26,
+          31,
+          36,
+          41
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Domain.System/SysPeriod.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUser.cs",
+      "sha256": "5ce3d9cc97f61f6091b099d741c1e556cb4e3cb9e4605a6b868fecafc74841cf",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          15,
+          25,
+          33,
+          38,
+          43
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Domain.System/SysUser.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUserGroup.cs",
+      "sha256": "a59eddf73305a6ec1880ffc3a0184922eb9093b1fe2c1ea7ce3be2dc9fcf1f78",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          15,
+          25,
+          33,
+          38,
+          43
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Domain.System/SysUserGroup.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUserGroupMatch.cs",
+      "sha256": "4be4faed790792935a17ea2698deb596c6dccc7ebea54e71c164dbfa69d6dc4f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP_MATCH": [
+          15,
+          26,
+          34,
+          39,
+          44
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER_GROUP_MATCH",
+          "file": "IP_Web.Domain.System/SysUserGroupMatch.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/UniversityMtl.cs",
+      "sha256": "e7304f416bc502c56399318174cc1f028067365722102ca935ebf82df9e78855",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          15,
+          26,
+          34,
+          39,
+          44
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Domain.System/UniversityMtl.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.UniversityMaterial/Interface/IUniversityMaterial.cs",
+      "sha256": "139fa83107af1b3787ef4a23cb21ad384f642830c375b83d27d3f7b24cb88da9",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          12,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Domain.UniversityMaterial/Interface/IUniversityMaterial.cs",
+          "line": 12,
+          "pattern": "repository_generic"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "sha256": "a6032d06273e25d768f47bfa3a568c5d4779fa59bfd983f4e6b60c4474d9b09f",
+      "manually_traced_dependency": true,
+      "identifier_candidates": {},
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportDisplayCantactService.cs",
+      "sha256": "8cfc6899f88bc11963fff0be6419b729c7ab463924fad1c64f8e0c4209adba5c",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          8
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportDisplayService.cs",
+      "sha256": "92df18928c3085bc2ac0c56dcb0b0f25e5e995a3ad77876b3fc1aeb0ab1b9dfa",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          8
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportGroupService.cs",
+      "sha256": "b5940297b97f71e1dd753b982f2d144148dd4ee456aafc211c9a4c0c64307009",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_GROUP": [
+          9
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportOperatorService.cs",
+      "sha256": "186c802ec1f6379f759c486ca99f9218f3bb643e13ee9e96ebcba58796c6fee8",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_OPERATOR": [
+          8
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+      "sha256": "b43e1046642f71d055660b90fc67d96c3f75e8bce709193c4d9fbf9dc2fa642f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          18,
+          37,
+          42,
+          72
+        ],
+        "SBR_REPORT_DISPLAY": [
+          43
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY_CONTACT",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+          "line": 18,
+          "pattern": "service_base"
+        },
+        {
+          "table": "SBR_REPORT_DISPLAY_CONTACT",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+          "line": 42,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+          "line": 43,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayFormService.cs",
+      "sha256": "25147b67ed593efd65d7f919ce848fcb6b9913f07c319613385b5d5a80043b8f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          48
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayFormService.cs",
+          "line": 48,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+      "sha256": "358f2ab1034a0cbd57659200caa8b2ff7be200474c9d5d2be378a081e6b0b4d5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          20,
+          42,
+          48,
+          83
+        ],
+        "SBR_REPORT_GROUP": [
+          49
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+          "line": 20,
+          "pattern": "service_base"
+        },
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+          "line": 48,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBR_REPORT_GROUP",
+          "file": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+          "line": 49,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+      "sha256": "fbc8ce4fff6389318200c358dd219e5c95da8d3271714a4d4162271933e7dcc6",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_OPERATOR": [
+          18,
+          32,
+          37,
+          69,
+          85
+        ],
+        "SBR_REPORT_DISPLAY": [
+          38,
+          86
+        ],
+        "SYS_B_USER_GROUP": [
+          39,
+          87
+        ],
+        "SYS_B_USER_GROUP_MATCH": [
+          88
+        ],
+        "SYS_B_USER": [
+          89
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_OPERATOR",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 18,
+          "pattern": "service_base"
+        },
+        {
+          "table": "SBR_REPORT_OPERATOR",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 37,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 38,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 39,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBR_REPORT_OPERATOR",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 85,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBR_REPORT_DISPLAY",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 86,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 87,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER_GROUP_MATCH",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 88,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+          "line": 89,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/RptGeoupService.cs",
+      "sha256": "55513962ee0c1bc61f261753a70de6e6efa150d53deb0f5956f5f40b0f7a2fd6",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_GROUP": [
+          13
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBR_REPORT_GROUP",
+          "file": "IP_Web.Service.ReportBase/RptGeoupService.cs",
+          "line": 13,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataCurrentStatusService.cs",
+      "sha256": "b62692ae67adb7225a98281cc3f8de7a6391733401b544582f86ea81ee7c5855",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataCurrentStatusService": [
+          9
+        ],
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          9
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataStatAuditNotifyService.cs",
+      "sha256": "daa705390ec7a02a90521176f84c5350c851483a5703e3dd484853afae09e9cc",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditNotify": [
+          8
+        ],
+        "IQaOpenDataStatAuditNotifyService": [
+          8
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY": [
+          8
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataStatAuditResultService.cs",
+      "sha256": "f58d5038d178848912ccdf5d56bb8c4f2445211ca8f18abbc3c4bbbe83c6d2ee",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditResult": [
+          13
+        ],
+        "IQaOpenDataStatAuditResultService": [
+          13
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT": [
+          13
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataStatFormAuditService.cs",
+      "sha256": "c21c41b0ee73bf193e86d76e63ed1b972048bd46eaf71e3faf10ac7046582963",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditForm": [
+          9
+        ],
+        "IQaOpenDataStatFormAuditService": [
+          9
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          9
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpendataStatAuditSignatureService.cs",
+      "sha256": "b53182ce4431cc7024f18c83c9056a917866585fdb0cd6431360eee361f72ddd",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpendataStatAuditSignature": [
+          8
+        ],
+        "IQaOpendataStatAuditSignatureService": [
+          8
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE": [
+          8
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "sha256": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataCurrentStatusService": [
+          25
+        ],
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          25
+        ],
+        "QaOpenDataCurrentStatusService": [
+          25,
+          30
+        ],
+        "IQaOpenDataStatFormAuditService": [
+          27,
+          30
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+          "line": 25,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "sha256": "9599e2abc8628c0dddc7e373f2dbb89af40500d5e556a835952236e77d05ada5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QaOpenDataStatAuditNotifyService": [
+          19,
+          22,
+          28
+        ],
+        "IQaOpenDataStatAuditNotifyService": [
+          20
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY": [
+          20,
+          39,
+          44
+        ],
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG": [
+          20
+        ],
+        "QaOpenDataStatAuditNotify": [
+          20,
+          24,
+          28
+        ],
+        "SYS_B_PERIOD": [
+          45
+        ],
+        "SBRD_UNIVERSITY_MTL": [
+          46
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 44,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 45,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 46,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "sha256": "04b02151a693c4f6e5e13202a2d420eef664c5f9c129ec413152c4da2ced32a5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditResultService": [
+          20
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT": [
+          20,
+          34,
+          39,
+          80
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT_LOG": [
+          20
+        ],
+        "QaOpenDataStatAuditResult": [
+          20
+        ],
+        "QaOpenDataStatAuditResultService": [
+          20,
+          23
+        ],
+        "IQaOpenDataStatAuditResult": [
+          23
+        ],
+        "SYS_B_USER": [
+          41
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 20,
+          "pattern": "service_base"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 39,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 41,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatFormAuditService": [
+          19
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          19,
+          39,
+          75
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM_LOG": [
+          19
+        ],
+        "QaOpenDataStatAuditForm": [
+          19
+        ],
+        "QaOpenDataStatFormAuditService": [
+          19,
+          26
+        ],
+        "IQaOpenDataStatAuditResult": [
+          24,
+          26
+        ],
+        "IQaOpenDataStatAuditForm": [
+          26
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM_VIEW": [
+          44
+        ],
+        "SYS_B_USER": [
+          86
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT": [
+          110,
+          115
+        ],
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          111,
+          116
+        ],
+        "SBRD_UNIVERSITY_MTL": [
+          112,
+          117
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+          "line": 19,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "sha256": "cb147dee3c364842483292decf157f9a711f636a7fa5b665e4d8f84ae05eb910",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpendataStatAuditSignatureService": [
+          19
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE": [
+          19,
+          37,
+          45,
+          81
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG": [
+          19
+        ],
+        "QaOpendataStatAuditSignature": [
+          19,
+          22,
+          26
+        ],
+        "QaOpendataStatAuditSignatureService": [
+          19,
+          21,
+          26
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          42
+        ],
+        "SYS_B_PERIOD": [
+          43,
+          49
+        ],
+        "SBRD_UNIVERSITY_MTL": [
+          47,
+          48
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 19,
+          "pattern": "service_base"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 42,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 43,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 45,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 47,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 48,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 49,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+      "sha256": "d9d435331da55fda846613a5efd9de65fea2d0573e32b0eed35fb1b559eaf58d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          46,
+          74
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 46,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+      "sha256": "df50dc27a5018db1d4153acebe7c0a6d3db61bc15c598dd51d7400e38f2f102a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          54
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 54,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatFormAuditViewModel.cs",
+      "sha256": "8437f317166100c8afc836c5e5d4b47aed0edb1dda5c0a10724ab7f7d65453bd",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          98
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/AccountingWebService.cs",
+      "sha256": "e751d7c0b60637ed3531bb33929d90ed7112aa982f081029716809e945201d4f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          78,
+          102
+        ],
+        "SYS_B_USER": [
+          103
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Service.System/AccountingWebService.cs",
+          "line": 78,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysFileService.cs",
+      "sha256": "7f1177985294280cf4c58314c5140a325238d844eaf975ce8e812129a3861861",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "ISysFileService": [
+          13
+        ],
+        "SYS_B_FILE": [
+          13
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysPeriodService.cs",
+      "sha256": "f30c6f5130e06258ea2fd4c577dc17ce6c76018c71f3dd50c6201afe6aa5d76f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          13
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysUserGroupMatchService.cs",
+      "sha256": "cf0471c7e9caf340c4e9f5584e0a3b39c771e6b7ddeafab487b6a52828c81e25",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP_MATCH": [
+          13
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysUserGroupService.cs",
+      "sha256": "a44baf007bff8bbe940f56e5a7b9e3ca86624d71638b12325d7e2bf906da5c66",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          14,
+          16
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysUserService.cs",
+      "sha256": "b9fae11a8d4e2da206680a095fe6e4950941ba3d029d946bbc7c87f63e13d375",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          17,
+          23
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/IUniversityMtlService.cs",
+      "sha256": "2a36dfca79fc85e6253ab91b17202ba80d8ba92c9de2ef1a31dda7d0e2c30039",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          9
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/SqcmUniversityService.cs",
+      "sha256": "d14c41410beb33abc731470a676243dfb8ecbd53f189f20061bd3a7487f5b236",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          46,
+          100,
+          101
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.System/SqcmUniversityService.cs",
+          "line": 100,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.System/SqcmUniversityService.cs",
+          "line": 101,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SwipEntityService.cs",
+      "sha256": "86baecb68f4873de70ebf3efa7c24cf2e7e3de84090beb767794d849e98d9f88",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          43
+        ],
+        "SYS_B_USER": [
+          46
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Service.System/SwipEntityService.cs",
+          "line": 43,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.System/SwipEntityService.cs",
+          "line": 46,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysFileService.cs",
+      "sha256": "07232e1758592304656f5785c744cd7d890a5f37ccd92a00cdf6e29adc34b790",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "ISysFileService": [
+          16
+        ],
+        "SYS_B_FILE": [
+          16
+        ],
+        "SYS_B_FILE_LOG": [
+          16
+        ],
+        "SysFileService": [
+          16,
+          18,
+          23
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_FILE",
+          "file": "IP_Web.Service.System/SysFileService.cs",
+          "line": 16,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysPeriodService.cs",
+      "sha256": "1b4ae141a49f2a7256a14cccb5e6743d33a01f669ad5d9932b77063b69673a6e",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          11
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "IP_Web.Service.System/SysPeriodService.cs",
+          "line": 11,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysStepUserService.cs",
+      "sha256": "820f3ef5107c3ba2587c985cc71922dc31080a8f343546a24465edbbc6dafcc5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          40,
+          75
+        ],
+        "SYS_B_USER_GROUP": [
+          41,
+          76
+        ],
+        "SYS_B_USER_GROUP_MATCH": [
+          42,
+          77
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupFunctionService.cs",
+      "sha256": "b6ae37fcadfe6981d365245db84c53ec2d3c57989df8f8aa9513ec810eab3a07",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          32
+        ],
+        "SYS_B_USER": [
+          33
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupMatchService.cs",
+      "sha256": "bc3719dc43c9219c76d307cc3e6648c495d354fef1b768b6a84282a70a693a5f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP_MATCH": [
+          15,
+          33
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER_GROUP_MATCH",
+          "file": "IP_Web.Service.System/SysUserGroupMatchService.cs",
+          "line": 15,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupService.cs",
+      "sha256": "248bc66cafe51c5640bc07e7146c6a4b7c473564d3d18e898dd39516ffca111d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          19,
+          30,
+          35
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Service.System/SysUserGroupService.cs",
+          "line": 19,
+          "pattern": "service_base"
+        },
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Service.System/SysUserGroupService.cs",
+          "line": 35,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserService.cs",
+      "sha256": "ba113c498dc2bae2e359d5b8541ab315c399f39107a1b7623b18f4066df4ee81",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          28,
+          57,
+          61,
+          103
+        ],
+        "SYS_B_USER_GROUP_MATCH": [
+          63
+        ],
+        "SYS_B_USER_GROUP": [
+          65
+        ],
+        "SBRD_UNIVERSITY_MTL": [
+          104
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.System/SysUserService.cs",
+          "line": 28,
+          "pattern": "service_base"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.System/SysUserService.cs",
+          "line": 61,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER_GROUP_MATCH",
+          "file": "IP_Web.Service.System/SysUserService.cs",
+          "line": 63,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER_GROUP",
+          "file": "IP_Web.Service.System/SysUserService.cs",
+          "line": 65,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "IP_Web.Service.System/SysUserService.cs",
+          "line": 103,
+          "pattern": "linq_from_in"
+        },
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Service.System/SysUserService.cs",
+          "line": 104,
+          "pattern": "linq_from_in"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/UniversityMtlService.cs",
+      "sha256": "b3fd9b687a7bd8f06e65d64ef6e18131177f7f82726a874f97400d32f023993b",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          17
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "IP_Web.Service.System/UniversityMtlService.cs",
+          "line": 17,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysPeriodViewModel.cs",
+      "sha256": "c90d952d5a3bcfc3f282e49442b772b926c8d0838937215b615a11b32da6877a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          39
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysUserGroupMatchViewModel.cs",
+      "sha256": "5997d14f64347f9091d543f892dcc71dc90d5712a89cb681e0bbae9c42da510d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP_MATCH": [
+          49
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysUserGroupViewModel.cs",
+      "sha256": "55d84443bb86b38015700082284a95b3a1f5bf23089976911c314deb9f6be9ab",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          45
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysUserViewModel.cs",
+      "sha256": "d9667b95995640a7fbcf61434a2d3e8517c9e572df0c2ad53b4201f275d3237d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          117
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ImportExcel/Program.cs",
+      "sha256": "d798cb86517efcfcfe5b54138b169afe03fc6b70edc841a5c93a093b579ed88f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "CreateAuditResult": [
+          72
+        ],
+        "QaOpenDataStatAuditResult": [
+          77
+        ],
+        "QaOpenDataStatAuditResultService": [
+          77
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+      "sha256": "a5f7e5b73854c30afe4af4078554885caa81d2a33d93c5d8c3cb7a3d45acb157",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          25,
+          60,
+          121,
+          242,
+          293,
+          347,
+          413,
+          480,
+          530,
+          579,
+          633,
+          685,
+          745,
+          794,
+          831,
+          863
+        ],
+        "SYS_B_USER": [
+          64
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 25,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 60,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_USER",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 64,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 121,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 242,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 293,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 347,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 413,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 480,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 530,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 579,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 633,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 685,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 745,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 794,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 831,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+          "line": 863,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Queries/OpenData/UniversityContactQueryService.cs",
+      "sha256": "f9cfd6e7d67aa1f1c20d2ed371deab3b0a1eeaf734541ae9f96b3550924d9bb0",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          64
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SBRD_UNIVERSITY_MTL",
+          "file": "ImportExcel/Queries/OpenData/UniversityContactQueryService.cs",
+          "line": 64,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Queries/UserQueries.cs",
+      "sha256": "f2c9c430673d27b527722e89b5e51d7f7f82bc5a916abd724929818102b21716",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          21
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "ImportExcel/Queries/UserQueries.cs",
+          "line": 21,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmQueryBook.cs",
+      "sha256": "ef61834e89ec8647d8056468f5a4ef8c2b4d6999004e78a56f8d9bd95cda60bb",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          864,
+          872,
+          880,
+          889,
+          898
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmQueryBook.cs",
+          "line": 864,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmQueryBook.cs",
+          "line": 872,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmQueryBook.cs",
+          "line": 880,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmQueryBook.cs",
+          "line": 889,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmQueryBook.cs",
+          "line": 898,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+      "sha256": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          1612
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+          "line": 1612,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+      "sha256": "5759020ce61868c70cd7350a39ee7af58fa9b9c16b55f558047591098697fdca",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          48,
+          58,
+          73,
+          82,
+          98,
+          109,
+          172
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 48,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 58,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 73,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 82,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 98,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 109,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+          "line": 172,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+      "sha256": "c2925c14f4ea67d01ba96ba28a3f32040023a722bb53347a9568745a5af5a6cd",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          108,
+          151,
+          189
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+          "line": 108,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+          "line": 151,
+          "pattern": "raw_sql"
+        },
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+          "line": 189,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-bootstrap.py",
+      "sha256": "c95baf5c7e5f1a809e8fbefdc047dd850f77f4f45f468f6cdce185fefccc8cba",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          29
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-private-all-incomes-bootstrap.py",
+      "sha256": "3bb0aa745a0f6aaabaec27322ed76fa85fcd5567d2415669998b6b11ca6fc9e8",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          29
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-private-capital-expenditure-bootstrap.py",
+      "sha256": "80d7d4f0339c508cee3b53dd30274423758059b75e1ed6ea93220342d9bad290",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          29
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-private-current-expenditure-bootstrap.py",
+      "sha256": "68769b62b2c961825b42fe60e4ed70947eaee2c14ba230b0b80830a91a99d478",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          29
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-related-ratio-bootstrap.py",
+      "sha256": "4888464771ccc6222b6c062f7a2994087c54b30d64583528a462a6f9d07f6ba1",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          29
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/App_Start/IdentityConfig.cs",
+      "sha256": "28623739f1f9b64c304308a688e32d7c980a59820b6d0b50c22f437f28a45927",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          119,
+          120
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/App_Start/StartupAuth.cs",
+      "sha256": "1fc99b53dd2ca632a29f7a60f94c0f9abc667025fefe5c395e1e492398716515",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SessionExpireFilterAttribute": [
+          100
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/App_Start/UnityConfig.cs",
+      "sha256": "27c0df4fbeb2f9030d8257d68032fa52d452e956d9c937960a946f522487f36e",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditForm": [
+          97
+        ],
+        "QaOpenDataStatAuditForm": [
+          97
+        ],
+        "ISysFileService": [
+          99
+        ],
+        "SysFileService": [
+          99
+        ],
+        "IQaOpenDataStatFormAuditService": [
+          100
+        ],
+        "QaOpenDataStatFormAuditService": [
+          100
+        ],
+        "IQaOpenDataCurrentStatusService": [
+          103
+        ],
+        "QaOpenDataCurrentStatusService": [
+          103
+        ],
+        "IQaOpenDataStatAuditResult": [
+          104
+        ],
+        "QaOpenDataStatAuditResult": [
+          104
+        ],
+        "IQaOpenDataStatAuditResultService": [
+          106
+        ],
+        "QaOpenDataStatAuditResultService": [
+          106
+        ],
+        "IQaOpendataStatAuditSignatureService": [
+          107
+        ],
+        "QaOpendataStatAuditSignatureService": [
+          107
+        ],
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          111
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+          "file": "slnOpenInfo/App_Start/UnityConfig.cs",
+          "line": 111,
+          "pattern": "service_base"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Account/AccountController.cs",
+      "sha256": "58036493f11f2e834d87aed3f98373eeb97bc201d2a201788366317897df3bbe",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SessionExpireFilter": [
+          112,
+          123
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/HomeController.cs",
+      "sha256": "a2980e51ba9f8c17bb85e9567e854a52211a146b2b6cb8753ad3da6983f13b42",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataCurrentStatusService": [
+          19,
+          20
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayContactController.cs",
+      "sha256": "de1564cd495d593185acc6d6130e70dce11deec253507728b86cd4ff545cd269",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY_CONTACT": [
+          16,
+          79
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayController.cs",
+      "sha256": "d5a7e9c32cf7de154ecb1b8d592bd5d0dcbe1f58c2c7e7b76cb1a72cc29bf61e",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          25
+        ],
+        "SBR_REPORT_GROUP": [
+          65
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportGroupController.cs",
+      "sha256": "a7011925707bd09adae0632ed10441fc0d1d36cbceb594df769db7ce03b8f024",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_GROUP": [
+          14
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportOperatorController.cs",
+      "sha256": "e7d5ba351f85fb50bb11ddf4e1c5f1b97867edca149e20d8b3906478f9308857",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_OPERATOR": [
+          17,
+          88
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/PeriodController.cs",
+      "sha256": "a545b132d4f561f5cedbd4819535cd156b855fe11f2c33e689d1aefc275ba7cf",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          14
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SqcmUniversityController.cs",
+      "sha256": "6602cc7746d2bfd34e522056bf2f8b68fb5967fe009746d1990fdd08d1391f0a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          78
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SwipEntityController.cs",
+      "sha256": "869d26009350b71b219655f10918314b074686f06edfabbefe997b13ab33c65a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          74
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "sha256": "7c8ef44c161cb607c21384e827956e5034d7de559f7a65e798fcbc81513a85aa",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_FILE": [
+          21,
+          105
+        ],
+        "ISysFileService": [
+          23
+        ],
+        "QaOpendataStatAuditSignature": [
+          51,
+          52,
+          59
+        ],
+        "QaOpendataStatAuditSignatureService": [
+          51
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysStepUserController.cs",
+      "sha256": "9eac0ffc61e5438bc8724b1352c14caeebe85014ab56423ac736534355c8ba64",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          57
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UniversityMtlController.cs",
+      "sha256": "e39b058f8319abfc5dc052ae39d2144865de96aff7bf1def86f3054c00397241",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          21
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserController.cs",
+      "sha256": "39818b4eeb465a3529c49ecdb9a9bb5cf776169bd8f3f0e635d047ae34f6b84b",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          22
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupController.cs",
+      "sha256": "e0db5d3f560d2284746ee291a93af6be8f1877c31ffe75f950ede2e53a958fc4",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          14
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupFunctionController.cs",
+      "sha256": "d0d37c348a577cab72deb196e489dc30b6337ab43f483c474709ff7c5b7c14a4",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP": [
+          49
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupMatchController.cs",
+      "sha256": "ac704d42659ad71f4146245ea6db9fa17f3397541f4410c320c1fe283c36b239",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER_GROUP_MATCH": [
+          19,
+          58,
+          94
+        ],
+        "SYS_B_USER": [
+          57
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "sha256": "7aa1fe5698d8dd9eb1609fc5999375b2aff52dca38af0003d551a7642902698a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": [
+          19
+        ],
+        "IQaOpenDataCurrentStatusService": [
+          21,
+          23
+        ],
+        "QaOpenDataStatAuditNotifyService": [
+          80
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "sha256": "c7ead4a8c24de540f75ee7e0a3b7f1d67af346d06082e4069f2c1c4b050e8761",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditResult": [
+          19
+        ],
+        "QA_OPENDATA_STAT_AUDIT_RESULT": [
+          19,
+          128
+        ],
+        "IQaOpenDataCurrentStatusService": [
+          21,
+          23
+        ],
+        "IQaOpenDataStatAuditResultService": [
+          23,
+          70
+        ],
+        "QaOpenDataStatAuditResult": [
+          27
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpenDataStatAuditForm": [
+          24
+        ],
+        "QA_OPENDATA_STAT_AUDIT_FORM": [
+          24,
+          154
+        ],
+        "IQaOpenDataStatFormAuditService": [
+          26,
+          36
+        ],
+        "IQaOpenDataCurrentStatusService": [
+          27,
+          37
+        ],
+        "IQaOpenDataStatAuditResultService": [
+          28,
+          38
+        ],
+        "SYS_B_USER": [
+          66
+        ],
+        "SBRD_UNIVERSITY_MTL": [
+          67
+        ],
+        "SYS_B_PERIOD": [
+          126
+        ],
+        "SBR_REPORT_DISPLAY": [
+          132,
+          153
+        ],
+        "SBR_REPORT_GROUP": [
+          155
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "IQaOpendataStatAuditSignature": [
+          26
+        ],
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE": [
+          26,
+          195
+        ],
+        "IQaOpenDataCurrentStatusService": [
+          28,
+          36
+        ],
+        "IQaOpendataStatAuditSignatureService": [
+          29,
+          35,
+          127
+        ],
+        "ISysFileService": [
+          31,
+          38,
+          126
+        ],
+        "QaOpendataStatAuditSignature": [
+          48,
+          127,
+          138
+        ],
+        "SYS_B_PERIOD": [
+          189
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Home/Index.cshtml",
+      "sha256": "c19db01abdccd175dd7b1e4d8f17435084376ca07468873e2c9693fec8d5777a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QaOpendataStatAuditSignature": [
+          171
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatAuditResult/_QaOpenDataStatAuditResultList.cshtml",
+      "sha256": "7c1b5974a803513d7828a805738487c63bd9a52e0fb5d774abe3ba5257b7d50b",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QaOpendataStatAuditSignature": [
+          63
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/QaOpenDataStatFormEdit.cshtml",
+      "sha256": "14a8d8be36602b089c1b6ac13ff5173fa956094db5db33eed7881355e787a9b1",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QaOpenDataStatAuditResult": [
+          58
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpendataStatAuditSignature/QaOpenDataStatAuditSignatureEdit.cshtml",
+      "sha256": "19d9c38158f68bdea215c6b4ec78f3a802c3ef341eefdc80791476fc97e9b3e3",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "QaOpendataStatAuditSignature": [
+          109
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/DownloadController.cs",
+      "sha256": "1a035bc0681e553a64c5e4cfa62f0f198d6fc96f920fb4270af2009942cf5be6",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          58,
+          81
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/Report/ReportController.cs",
+      "sha256": "bf192a900cfeccac8eeb8e579343b0e847d6141693cd654e0c22ac8e5e3b9699",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBR_REPORT_DISPLAY": [
+          34,
+          38
+        ],
+        "SBR_REPORT_GROUP": [
+          35
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/DetailBaseController.cs",
+      "sha256": "6af0e4a6e3c463f9042ab16978acd10bbd1962639834449b9db2f779fea65ed1",
+      "manually_traced_dependency": true,
+      "identifier_candidates": {
+        "SessionExpireFilter": [
+          29
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/EditBaseController.cs",
+      "sha256": "bb622c95f677efcf7ad6ec424ddca8a49eb277197ccc4a1d4b836163582ad509",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SessionExpireFilter": [
+          26
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/EditFormBaseController.cs",
+      "sha256": "136be850e207196d8e6a1b677d8fa18aa11c30af88f412b64b1c10371f67d801",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SessionExpireFilter": [
+          19
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterBaseController.cs",
+      "sha256": "d5c63f808f303220ce1a6f6f8d393ae2ec612837d2fc993855ed6e73a89d1377",
+      "manually_traced_dependency": true,
+      "identifier_candidates": {
+        "SessionExpireFilter": [
+          26
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterFormBaseController.cs",
+      "sha256": "17bde8e7dba6ead118825d956e28f8422719c8c3e5c72158eb0f5c66d0e4e52d",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SessionExpireFilter": [
+          12
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "slnOpenInfo/Models/IdentityModels.cs",
+      "sha256": "4fb18774826fcc50098f7b69cfd07f558217219c859bbab9b15e7e24cfe5a261",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_USER": [
+          39,
+          119,
+          122,
+          138,
+          140
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_USER",
+          "file": "slnOpenInfo/Models/IdentityModels.cs",
+          "line": 39,
+          "pattern": "dbset"
+        }
+      ]
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/moe-lecture-info/physical-projection/reproduce/run_acceptance.py",
+      "sha256": "47de7c797dbbea7e244050644e282b9becea4e2cd96ba3b5f96b8a7e809f6c14",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          45
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/read_baseline.py",
+      "sha256": "1736e153f13410082ffabda2f839ba99a6d2333cc79ca35869a89717d02b5f41",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          12,
+          13
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/run_acceptance.py",
+      "sha256": "0ea4c13c100453857260f95b981a3377ac1d7a1615d61ccc5a773f19b62dbb90",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          30
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/docs/student/report-migration/stage-role-audit-2026-10-01/registration/capture-db.py",
+      "sha256": "3ca73fac97ce9ae0ab1e09cf3c47e9a39e575125b669e63f96cbd33960b0cf37",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          20
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-integration/bootstrap-schema-gate.sql",
+      "sha256": "3297053a9edff7cf32e5aef12e9f48299af30ad0d048783234cc3001fbe0e6d5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          71,
+          74
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/src/IPWeb.ReportImport.Cli/Queries/MoeLectureInfoCurrentSchoolQueryService.cs",
+      "sha256": "dd748e09993bdba2c88865be68577d5dbaf2a31f0a4dc6c9fb12ca16b03fcf63",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          16
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/src/IPWeb.ReportImport.Cli/School/PeriodKeyResolvers.cs",
+      "sha256": "4b6f8a3e8763d07edec1a54cc2bfbaa0f2fc1267e2c4dedb33572743ba02326a",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          22
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "src/cli/src/IPWeb.ReportImport.Cli/School/PeriodKeyResolvers.cs",
+          "line": 22,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "src/cli/tests/IPWeb.AccountingImport.IntegrationTests/StatTeacherIntegrationPeriodSqlTests.cs",
+      "sha256": "a29fe996451565790428fb5240f00a513cc748214ba20eff7e046a614189febc",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          20,
+          41
+        ]
+      },
+      "skill_table_candidates": [
+        {
+          "table": "SYS_B_PERIOD",
+          "file": "src/cli/tests/IPWeb.AccountingImport.IntegrationTests/StatTeacherIntegrationPeriodSqlTests.cs",
+          "line": 20,
+          "pattern": "raw_sql"
+        }
+      ]
+    },
+    {
+      "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/School/School04_MoeLectureInfo/MoeLectureInfoTests.cs",
+      "sha256": "17adf64092539fca0be754bd03422269b7c9b7a7acf6468905e3cd35620cd545",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          452
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/bootstrap_acceptance_db.py",
+      "sha256": "ca9040c8fd808dfaf49b7bb2f5396c8f06ad28fcae20183e478aa4356ed50c49",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          474,
+          578,
+          643,
+          645,
+          686,
+          714,
+          720,
+          801,
+          850
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_authorization_acceptance.py",
+      "sha256": "7cbe209db55904cd99a4b394f2c21403860068e29ee3a758ec13efa8dd6f644f",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          113
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_cooperative_acceptance.py",
+      "sha256": "9e3eff7d09422de321ac721085d0bdb9b55cb977f54a6a1e398ce9dbc31d4081",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          137
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_spin_out_acceptance.py",
+      "sha256": "de28c0f210c67669d472f9838daef031cc872137847e803568e1db6636021f10",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          137
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/school_moe_lecture_info_acceptance.py",
+      "sha256": "68523b5636fbdeacd94e86149892fb8147094d3657d85f0fc715c7525b7f0d62",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SBRD_UNIVERSITY_MTL": [
+          124,
+          125,
+          135,
+          160
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/school_teacher_teaching_ratio_acceptance.py",
+      "sha256": "d01ab2db95672ac96a3e10b834de71bdaad57d4f4ebedda193b0a951b85d0a07",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          109
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/snapshot_student_references.py",
+      "sha256": "dda05f908c01cc282839437c6285b9149d83dab7968fccab141fecb8bf1eecb5",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          16,
+          199
+        ]
+      },
+      "skill_table_candidates": []
+    },
+    {
+      "path": "src/cli/tools/acceptance/snapshot_teacher_references.py",
+      "sha256": "4fdf411c49a2b2b18d33b54c4c0334417bcb3a771f77e3b4d9e81ee7e9f67268",
+      "manually_traced_dependency": false,
+      "identifier_candidates": {
+        "SYS_B_PERIOD": [
+          17
+        ]
+      },
+      "skill_table_candidates": []
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 3,
+  "state_revision": 6,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T14:35:28.370765+00:00",
+  "updated_at": "2026-11-17T14:44:58.479609+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -89,16 +89,15 @@
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "SETUP_COMMIT_PREPARED",
-    "active_round_id": "SETUP-0001",
-    "active_work_item_id": null,
+    "status": "ROUND_COMMIT_PREPARED",
+    "active_round_id": "WI-01-0001",
+    "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMMIT_AND_RECONCILE",
-      "target": "SETUP-0001",
-      "description": "使用 coding 提交 SETUP-0001，核對唯一 trailer、parent、16檔 allowlist 與提交內 state；再開始 WI-01。",
-      "after_setup": "透過 coding 提交並核對 SETUP-0001，再從 WI-01 現有來源及缺口查證接續。"
+      "target": "WI-01-0001",
+      "description": "使用 coding 提交 WI-01-0001 並核對，續做 WI-01 其餘共用表與外部寫入依賴查證。"
     }
   },
   "authorization": {
@@ -117,6 +116,13 @@
         "scope": "SETUP-0001 的16個文件與state檔；legacy build/test 環境失敗仍如實保留；不涵蓋後續輪次、程式提交或驗收，不push。",
         "rule": "PRINCIPLES.md:39"
       }
+    },
+    "legacy_build_policy": {
+      "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+      "user_statement": "Legacyㄨˊ建制",
+      "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+      "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+      "push_authorized": false
     }
   },
   "round_policy": {
@@ -192,7 +198,12 @@
         "DBA",
         "獨立審查者"
       ],
-      "observed_rounds": []
+      "observed_rounds": [
+        "WI-01-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/baseline/writer-analysis.md"
+      ]
     },
     {
       "id": "IMPLEMENTATION-GATE-01",
@@ -232,28 +243,67 @@
         "QA"
       ],
       "observed_rounds": []
+    },
+    {
+      "id": "COMMIT-ENV-02",
+      "status": "RESOLVED_BY_USER_LEGACY_BUILD_POLICY",
+      "affects": [
+        "WI-01-0001"
+      ],
+      "source_refs": [
+        "PRINCIPLES.md:39"
+      ],
+      "category": "COMMIT_GATE",
+      "can_investigate_autonomously": false,
+      "description": "本輪build/test再次確認為同一Linux legacy建置環境限制；SETUP-0001的明確例外只涵蓋前輪16檔，不適用本輪5檔分析證據與掃描器。",
+      "required_resolution": "取得能驗證本輪內容的Windows建置環境或本輪明確提交例外；不變更驗收結論。",
+      "owner_roles": [
+        "使用者",
+        "維運"
+      ],
+      "observed_rounds": [
+        "WI-01-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/baseline/checks.json"
+      ],
+      "resolution": {
+        "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+        "user_statement": "Legacyㄨˊ建制",
+        "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+        "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+        "push_authorized": false
+      }
     }
   ],
   "work_items": [
     {
       "id": "WI-01",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/baseline/writer-analysis.md",
+          "external/as-is-candidates/verification/baseline/repo-references.json",
+          "external/as-is-candidates/verification/baseline/checks.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
           "X01",
           "X06"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/baseline/writer-analysis.md"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-01-0001"
+      ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": "現行DB來源與授權、部署及獨立審查尚未確認；靜態子成果不能滿足WI-01成功條件。"
     },
     {
       "id": "WI-02",
@@ -691,7 +741,7 @@
       "kind": "SETUP",
       "work_item_id": null,
       "started_at": "2026-11-17T14:24:44+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T14:36:44.909289+00:00",
       "start_head": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
       "work_outcome": "COMPLETED",
       "summary": "納管23項工作、M18–M20 UI補充與唯一執行狀態，建立每輪更新state及atomic coding commit的恢復規則；尚未實作任何WI。",
@@ -811,8 +861,8 @@
           "external/as-is-candidates/verification/work-items/items.json",
           "external/as-is-candidates/verification/work-items/work-items.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NO_MATCHING_COMMIT_FOUND",
+        "resolved_commit": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "approved_at": "2026-11-17T14:35:28.370765+00:00",
           "user_statement": "批准本次 SETUP 文件提交例外",
@@ -821,12 +871,97 @@
         }
       },
       "work_finished_at": "2026-11-17T14:25:29+00:00"
+    },
+    {
+      "round_id": "WI-01-0001",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T14:36:44.909289+00:00",
+      "finished_at": null,
+      "start_head": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985",
+      "work_outcome": "PARTIAL",
+      "summary": "完成21物件的受版控來源母體掃描、165來源雜湊與W01–W06寫入鏈候選；補查ImportExcel未找到呼叫端的寫入方法、SessionExpireFilter、共用保存及匯出讀取依賴。現行DB、全部寫入者及獨立複核仍未完成。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/baseline/scan-references.py",
+        "external/as-is-candidates/verification/baseline/repo-references.json",
+        "external/as-is-candidates/verification/baseline/writer-analysis.md",
+        "external/as-is-candidates/verification/baseline/checks.json"
+      ],
+      "verification": [
+        {
+          "id": "repository-static-evidence",
+          "command": "python3 external/as-is-candidates/verification/baseline/scan-references.py --check",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "靜態證據一致性；不是正式入口或業務驗收",
+          "evidence_ref": "external/as-is-candidates/verification/baseline/checks.json",
+          "details": {
+            "scanned_files": 5215,
+            "evidence_files": 165,
+            "objects": 21,
+            "source_anchors": 12,
+            "local_links": 21,
+            "source_hashes_match_git_baseline": true
+          }
+        },
+        {
+          "id": "legacy-build",
+          "command": "dotnet build --no-restore",
+          "exit_code": 1,
+          "status": "ENVIRONMENT_BLOCKED",
+          "error_codes": [
+            "MSB3073",
+            "MSB3644"
+          ],
+          "evidence_ref": "external/as-is-candidates/verification/baseline/checks.json"
+        },
+        {
+          "id": "legacy-test",
+          "command": "dotnet test --no-restore",
+          "exit_code": 1,
+          "status": "ENVIRONMENT_BLOCKED",
+          "error_codes": [
+            "MSB4019"
+          ],
+          "evidence_ref": "external/as-is-candidates/verification/baseline/checks.json"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "WI-01未結案：現行DB及剖析、其餘共用表引用語意分類、完整遞移圖與外部寫入者、舊站可重現輸出、維護方與獨立複核仍缺。"
+      ],
+      "next_action": "使用 coding 提交 WI-01-0001 並核對，續做 WI-01 其餘共用表與外部寫入依賴查證。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0001",
+        "expected_parent": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/baseline/scan-references.py",
+          "external/as-is-candidates/verification/baseline/repo-references.json",
+          "external/as-is-candidates/verification/baseline/writer-analysis.md",
+          "external/as-is-candidates/verification/baseline/checks.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T14:42:23.923958+00:00"
     }
   ],
   "last_verified_commit": {
-    "sha": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
-    "kind": "pre-loop-baseline",
-    "round_id": null
+    "sha": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985",
+    "kind": "round",
+    "round_id": "SETUP-0001"
   },
   "completion": {
     "goal_complete": false,
