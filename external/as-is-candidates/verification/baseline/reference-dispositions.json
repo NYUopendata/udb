@@ -1,0 +1,4732 @@
+{
+  "schema_version": "verification.reference-dispositions.v1",
+  "round_id": "WI-01-0011",
+  "source_revision": "951564c430e993aa25d74440b9d85a021f27a50e",
+  "source_inventory": "external/as-is-candidates/verification/baseline/repo-references.json",
+  "source_inventory_sha256": "127b164272095504d0f0fae0b6556e3ed67f0622efae8b76e0f94ee9d2da8ba3",
+  "status": "CLASSIFIED_WITH_EXTERNAL_GAPS",
+  "classification_complete": true,
+  "all_writers_complete": false,
+  "independent_review": "NOT_RUN",
+  "categories": {
+    "CORE_CHAIN": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+    "SHARED_MAINTENANCE": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+    "CONTRACT_DECLARATION": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+    "VIEW_MODEL": "欄位／驗證／清單型別；不是直接DB寫入證據。",
+    "LEGACY_UI": "畫面／導航／子action引用；後端能力與授權另查，不能用按鈕有無決定可達性。",
+    "EXPORT_READ_REFERENCE": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+    "READ_REFERENCE": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+    "EXTERNAL_MODULE_BOUNDARY": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+    "AUTH_SHARED_WRITER": "舊登入／帳號與Identity store會呼叫SysUser寫入；作外部依賴，未來登入仍IdentityServer。",
+    "AUTH_OR_DI_BOUNDARY": "既有驗登入／DI註冊依賴；不等於新API資源授權或新登入實作。",
+    "IMPORT_WRITER": "W06：存在建立Qa結果的程式呼叫，呼叫端／現行部署未證實。",
+    "UNIMPLEMENTED_STUB": "同名介面路徑下實際為stub類別；方法拋NotImplementedException，不是可用持久化實作。",
+    "TEST_OR_REPRODUCTION_TOOL": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+    "EXCLUDED_FEATURE_BOUNDARY": "與排除功能相關的Service命中，保留共用引用邊界，不分析其功能或排除Controller。"
+  },
+  "counts": {
+    "AUTH_OR_DI_BOUNDARY": 2,
+    "AUTH_SHARED_WRITER": 3,
+    "CONTRACT_DECLARATION": 30,
+    "CORE_CHAIN": 23,
+    "EXCLUDED_FEATURE_BOUNDARY": 2,
+    "EXPORT_READ_REFERENCE": 22,
+    "EXTERNAL_MODULE_BOUNDARY": 14,
+    "IMPORT_WRITER": 1,
+    "LEGACY_UI": 4,
+    "READ_REFERENCE": 8,
+    "SHARED_MAINTENANCE": 30,
+    "TEST_OR_REPRODUCTION_TOOL": 20,
+    "UNIMPLEMENTED_STUB": 1,
+    "VIEW_MODEL": 5
+  },
+  "excluded_controllers": [
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcPublishedController.cs",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcPublishedErrorController.cs",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcTExpertiseErrorController.cs",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QcTeacherExpertiseController.cs"
+  ],
+  "entries": [
+    {
+      "path": "ExportExcel/ExportReport.cs",
+      "sha256": "5d2926a92a950f007e4077fd53243703c91056dc05b34265cc48210153a28029",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 68,
+          "line_sha256": "dfa80d071628b6b1a231f5fa3e1b9c47adc07e016f162d442dcf73fa4c953fce"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Program.cs",
+      "sha256": "141ff0517b8d4dbad91f02f9fd5b9bbc3b7bb3c91f566778ace5f8f8b3b6ee36",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "Export_AuditList讀結果與進度，輸出Excel及檔案log；不是QA主表寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS"
+      ],
+      "anchors": [
+        {
+          "line": 124,
+          "line_sha256": "e7833b6fc929cea725bdbdb42c402df7c3c83a2aa5786637b885a7537c040fae"
+        },
+        {
+          "line": 161,
+          "line_sha256": "3a4ceace6c21919f7b4a1b29fb681fb5c5965817844b64d5a33eec6f4e613070"
+        },
+        {
+          "line": 188,
+          "line_sha256": "997cd840ac44d0e718d562c4592dda934f5c853e07c5e5933101c156bedc5bef"
+        },
+        {
+          "line": 192,
+          "line_sha256": "32bbebeb6afa3dc1a8e87874da3f3e612d572a6ac1e53d5806787bd777602005"
+        },
+        {
+          "line": 205,
+          "line_sha256": "44ff2107eae7e025117e00ee2c225647bfa74d30162a254d36bb46f0fe948aa9"
+        },
+        {
+          "line": 230,
+          "line_sha256": "fca36953a7b3b503ac97b623b23ed6759ad4747e7af76534860bc0f7c54f623c"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Report/Finance.cs",
+      "sha256": "e85e04a084b42821a04b8f1220836f96c97e394fcf306262e9076c823ce79646",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 61,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 62,
+          "line_sha256": "ce8efc1abf032cde36387dc5c90cf516ed01e3dbf91b6806df2f25254e5f0060"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Report/Research.cs",
+      "sha256": "ba89ae9675e8eb112af5ab51d6c8b1e54c21432c9e8505c09e6bba7732e7dcdc",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 60,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 61,
+          "line_sha256": "ce8efc1abf032cde36387dc5c90cf516ed01e3dbf91b6806df2f25254e5f0060"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Report/School.cs",
+      "sha256": "b6e996e73de9dacc0154301bca38a08aa444eda6ecb2422cd9d069a0a25520a3",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 61,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 62,
+          "line_sha256": "ce8efc1abf032cde36387dc5c90cf516ed01e3dbf91b6806df2f25254e5f0060"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Report/Student.cs",
+      "sha256": "304667fe904544bf8390c384f132bf0629f91f3c041d46b187f84e5d4cce86e3",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 65,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 66,
+          "line_sha256": "ce8efc1abf032cde36387dc5c90cf516ed01e3dbf91b6806df2f25254e5f0060"
+        },
+        {
+          "line": 325,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 351,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 377,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 402,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 428,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 453,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 479,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 505,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Report/Teacher.cs",
+      "sha256": "ff4be7fcdb3373979900724f4a3ad5ec4af41039a7ee65b4869672683915d82d",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 62,
+          "line_sha256": "d9019eb1eeae5db114ce091360686484c3ba9b6020574f6b75f37dfa623b0174"
+        },
+        {
+          "line": 63,
+          "line_sha256": "ce8efc1abf032cde36387dc5c90cf516ed01e3dbf91b6806df2f25254e5f0060"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Stage/FirstStage.cs",
+      "sha256": "42f7f61fe6946142c273c38506cf2075f423aa996388a0346f546a736401509a",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 60,
+          "line_sha256": "50247e69ad80d42284e545065488e0b457039fca8402a9720c5b2598cc6145a4"
+        },
+        {
+          "line": 96,
+          "line_sha256": "df794e9d7db8524eec637b8233d26c27ba883138495dfb563005297aada5320a"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Stage/SingleCheck.cs",
+      "sha256": "9de70892490c672c0b143631b177d8bdfee0b1d0328057cf71596ca31d3063cc",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 88,
+          "line_sha256": "dfa80d071628b6b1a231f5fa3e1b9c47adc07e016f162d442dcf73fa4c953fce"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/Stage/StageList.cs",
+      "sha256": "6236410f40be14116e446e04d477ede544b01abb2938350d230dda5fb37e35df",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 75,
+          "line_sha256": "d9725c17c347bfa1fecb22a84d81d3048b19dc220376b8e05fdf8e5632baa688"
+        },
+        {
+          "line": 103,
+          "line_sha256": "a462f65b8ba7ab3693528599d546c18de0b5b3b98ae548e2b50b4433512d0d2a"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/check/check_all_definitions.py",
+      "sha256": "40528ef8b3436c3515ec3a821605ea8dc3430f158d03af35897a570b4e9abc83",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 30,
+          "line_sha256": "a3635d365e1b50380de984b0bf412c9bf2ec6aeb80b56ffff551f352c069172f"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/check/check_eval_reports.py",
+      "sha256": "c9c63dd5b5b37e4de3769cf21dff8e07a81c4930f9cf90a8ccfa4b4476eb45d9",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 23,
+          "line_sha256": "d6198aee568f3935ede6b9ab9f4ec4194b2fd43c535318d106e7e99113149e22"
+        },
+        {
+          "line": 24,
+          "line_sha256": "17f21c64f48677f712d171ec1e90e02c5675c9d772608b597115112f9cee42e6"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/check/check_report_category.py",
+      "sha256": "aa77f68f73492dbb24eee6f1b23ef8090263ca1df727291baa57c776b5b7fb20",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 10,
+          "line_sha256": "f25f83a63f0713896065662c49518d00cff3dc6795c3a4ecdf53341fcd4490fb"
+        },
+        {
+          "line": 41,
+          "line_sha256": "a3635d365e1b50380de984b0bf412c9bf2ec6aeb80b56ffff551f352c069172f"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/check/test_category_unified.py",
+      "sha256": "98e057b91c09c73dfea66437d1b3677fd78eb7def827cf81c7e069770c7664fc",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 40,
+          "line_sha256": "44348f5ae69330d8fdf656784a8684f6fdccf35915fb8e81c7673c8e672ace10"
+        },
+        {
+          "line": 121,
+          "line_sha256": "e3c571415755117895525450165801c989db1b18c99897dd9fc7b71932770c9d"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/db_service.py",
+      "sha256": "a1adf499c367d5776480b091a659a189abe46f53b8301c46d3a26004c7625eea",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次表冊名查詢為SELECT；execute_query接受傳入query，不能由此宣告所有呼叫都唯讀。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 79,
+          "line_sha256": "d3696852318d727dea4b35ba546f8cec3bf78d2c8004e9addad85e0ba184bc48"
+        },
+        {
+          "line": 81,
+          "line_sha256": "ae339c4c70e4f855456a69cde2dcf1ea55f89df37fc1f5f900d56cf8711a62e1"
+        },
+        {
+          "line": 185,
+          "line_sha256": "09c4c19f11f8b1cb16c9d2412ffed10446ad24cbe35efa706ba888b26ab4af2e"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/全部匯出/check_reports.py",
+      "sha256": "112a011c1069e81146cb1f70f9ece3bbb15b1221f4344e82e542d58389bd70e6",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 38,
+          "line_sha256": "3089bf0a41372e8faab1711c19fc52f1c6e8ef2d0b5cd98bee0208f583ae6955"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/全部匯出/export_all_reports.py",
+      "sha256": "6c81d07fbcb49f10f94ce33b89c59e4266337ef36d24982a60fa16d1fbcf381b",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 95,
+          "line_sha256": "b87e979e71eaa87ee71d885cf5e86a11a4a788649737fca163e09fda1a7355f2"
+        },
+        {
+          "line": 112,
+          "line_sha256": "44348f5ae69330d8fdf656784a8684f6fdccf35915fb8e81c7673c8e672ace10"
+        },
+        {
+          "line": 200,
+          "line_sha256": "b5364e398cbb97b9a8245114a97e2a4221e236ab03a2aeb9aad6dd09eabfdd01"
+        },
+        {
+          "line": 201,
+          "line_sha256": "cf046820a00fbeebe37fe120a552ddbd9c0b3c7b68d8c65637e2cffa7eb5baca"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/學生類/student.py",
+      "sha256": "0bee664271d32bb82f3379cf543945be310a13874ecea6696fda1a81e91a700e",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 248,
+          "line_sha256": "568fc480dc933350df99f0e84c0e450641ea610e643091b5fc26f36f1457ea20"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/校務評鑑/evaluation.py",
+      "sha256": "e33a40f7b8c19bc7a390ebbf3547fbefa1905b97ff43a3027549f02a1b972fe5",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 43,
+          "line_sha256": "568fc480dc933350df99f0e84c0e450641ea610e643091b5fc26f36f1457ea20"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/第一階段/export_first_stage.py",
+      "sha256": "a654d163a39e7a566bd5318979d9a36b4922b55689eb1ea0676fad5da583b2ea",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 97,
+          "line_sha256": "b87e979e71eaa87ee71d885cf5e86a11a4a788649737fca163e09fda1a7355f2"
+        },
+        {
+          "line": 114,
+          "line_sha256": "44348f5ae69330d8fdf656784a8684f6fdccf35915fb8e81c7673c8e672ace10"
+        },
+        {
+          "line": 210,
+          "line_sha256": "b5364e398cbb97b9a8245114a97e2a4221e236ab03a2aeb9aad6dd09eabfdd01"
+        },
+        {
+          "line": 211,
+          "line_sha256": "cf046820a00fbeebe37fe120a552ddbd9c0b3c7b68d8c65637e2cffa7eb5baca"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/第一階段/export_first_stage_by_university.py",
+      "sha256": "0c26ea0c9ff8d03d3be494219784b9b1f8db76033e2dcfdc83792eeab36f7a31",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 109,
+          "line_sha256": "b87e979e71eaa87ee71d885cf5e86a11a4a788649737fca163e09fda1a7355f2"
+        },
+        {
+          "line": 126,
+          "line_sha256": "44348f5ae69330d8fdf656784a8684f6fdccf35915fb8e81c7673c8e672ace10"
+        },
+        {
+          "line": 276,
+          "line_sha256": "b5364e398cbb97b9a8245114a97e2a4221e236ab03a2aeb9aad6dd09eabfdd01"
+        },
+        {
+          "line": 277,
+          "line_sha256": "cf046820a00fbeebe37fe120a552ddbd9c0b3c7b68d8c65637e2cffa7eb5baca"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ExportExcel/tool/export/第一階段/get_first_stage_list.py",
+      "sha256": "0c6794cc7ad282522672040e82d56a2a23a911f6e4ec9976dc5f46c4b98490c3",
+      "category": "EXPORT_READ_REFERENCE",
+      "rationale": "本次物件引用為表冊／學校／進度查詢；匯出或檔案副作用另列，未宣稱整個工具無副作用。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 46,
+          "line_sha256": "b5364e398cbb97b9a8245114a97e2a4221e236ab03a2aeb9aad6dd09eabfdd01"
+        },
+        {
+          "line": 47,
+          "line_sha256": "cf046820a00fbeebe37fe120a552ddbd9c0b3c7b68d8c65637e2cffa7eb5baca"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/DbContextFactory.cs",
+      "sha256": "5a7438864260bb56aaf4664f14877f4e5371225594bf2c43ad5476e6e6519815",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [],
+      "anchors": [],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/IPContextManager.cs",
+      "sha256": "0bac96c11370cb19a48af4f840db8a4e7d5dbcceef031c4a4f1a20c969c8b54f",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [],
+      "anchors": [],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/Repository/RepositoryBase.cs",
+      "sha256": "1d776894d98da0a8976688a9c622a2d33d39ad10bd0af53c95521425fbdaeb6f",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [],
+      "anchors": [],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportDisplay.cs",
+      "sha256": "4a7493466205ac1699118eb2a7aeea1a9469d3d89869551e6851b127fe90711e",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "1490a6ad7e992c4b0083be58abb8f1209dac5776e6142fb1d7219ad76a343841"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportDisplayContact.cs",
+      "sha256": "8b8819b115c9fb152dc000f761753d41e48576fa3cb9d7d5797f4fb43140aabb",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY_CONTACT"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "5a1c5e4536e30b5ba7ef99d617ded5950e93772a9c027ac294474b691efef84c"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportGroup.cs",
+      "sha256": "e378527009d114be647f9e535af1b1c0197a4c2844c7753f65f5ea88ecfdcada",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "b4d0ee4c78a58a5ac0d88e7c3dc0be20181b9556b7e1bd89f95579029c62926b"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/Interface/IReportOperator.cs",
+      "sha256": "837aade3b28e6e67f144f3d02e929e935f610ed7bcd0d5072b157db5d0bdd3e9",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_OPERATOR"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "16d5c4fa71278e9391d2da4d9796c13145e315058c5ae65f671b53a77757408a"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportDisplay.cs",
+      "sha256": "7a3beccf028606805d6053398766dd5eb66463b5533b3ad231e431f8ac861880",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "21e22a60f07708008d6a7c7daeaa2ba412b3226dd71ce636a23d42eded0bb7b9"
+        },
+        {
+          "line": 15,
+          "line_sha256": "fa0d5c1c0ded6fff45c36cf137cd6412ba13b7fdc447daa65f1800d732f55692"
+        },
+        {
+          "line": 20,
+          "line_sha256": "98f29498363d35cde8111a735dea21e39b8353ef71b1877eccfaed9957b96e39"
+        },
+        {
+          "line": 25,
+          "line_sha256": "2c16ec089cc4d52bff86ecb4b4cf6cf0ab37b31d488da283355651b2b65f1ff7"
+        },
+        {
+          "line": 30,
+          "line_sha256": "02b9fb5ee841d1fd2cf3f595e9d0df00761e186e37c5f5ef9f933113ce5655a1"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportDisplayContact.cs",
+      "sha256": "78598d22cb29333c45207b387b488e281892ad1ecdeb477f9aa645d36bbf13f6",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY_CONTACT"
+      ],
+      "anchors": [
+        {
+          "line": 14,
+          "line_sha256": "0adf2e0d638f891dc1ece2841794b8f703005dfefa08cfb1b04164e69b00d78a"
+        },
+        {
+          "line": 16,
+          "line_sha256": "153450cf10aee687b8a427c80cd48037be9b3edd3b54ee907fc13e41e42a1b37"
+        },
+        {
+          "line": 21,
+          "line_sha256": "1d8f400d13dd8f927eae884edbd6d5ec1e4bf9feb0aa0d8ce4ab7574c1a77662"
+        },
+        {
+          "line": 26,
+          "line_sha256": "6a452df1ff84af94d04eeb703f6fbfccf19257ecb38f4c74d749af1145152cff"
+        },
+        {
+          "line": 31,
+          "line_sha256": "10e80890d820a3a9652f8f6497551d1cd99c489ecf419b191140abf4f6b1bd1a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportGroups.cs",
+      "sha256": "96ebecf6ec8858843e1b458234aabb32edebb573e41acf08b6d741fdaca01947",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "85e513d1acb683ab35cf9c702452d560391c46d840f67c487ca5631585d57e79"
+        },
+        {
+          "line": 17,
+          "line_sha256": "7cb9f378e6326d958f48937a2f6c7349f04ee84ac5bc20c56e1a5fd3b1035962"
+        },
+        {
+          "line": 31,
+          "line_sha256": "6aed2b53cd3853a46bfc953ca13216af2ff15ecd63f4f19d260a2972abdc4a26"
+        },
+        {
+          "line": 35,
+          "line_sha256": "eef377681537e6628783f1007695f5c28a25a3ac9bdda36159c07f46d6be7b0d"
+        },
+        {
+          "line": 40,
+          "line_sha256": "478c5c7e0ab3aff3961ccc0b028de47d3581686da7b4622c2ee7aeda02d4d4d9"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportBase/ReportOperator.cs",
+      "sha256": "bd506171130fca944d9f9c78c3d7cab1cd015aa935c86b62832ea3160e8f8f8e",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_OPERATOR"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "d8103057cba106854a9818242f306569030e619b40f8c0cf6c3ca41a5c779baf"
+        },
+        {
+          "line": 15,
+          "line_sha256": "2a3fa69d0197edc96a2b5c05617fb6e7dd953697e16ecbad4199cd6445cafce9"
+        },
+        {
+          "line": 20,
+          "line_sha256": "296e80523c5e54e6a19286287a85677e6dfba1dea4f3eb81003e5edb887637b3"
+        },
+        {
+          "line": 25,
+          "line_sha256": "02bb3116b4c80fc92d6f32318646bca92c2965a47350823c2e982d5406ff516e"
+        },
+        {
+          "line": 30,
+          "line_sha256": "7460125e8b49c23794cde5ec2299260302be31588c65f1ceefad0dfcd8974248"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataCurrentStatus.cs",
+      "sha256": "51dfddf9aa9361d12fd93e9125ef5d9ac4cb2b62e55388c331e32fd52b853c3c",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "e2126f991571df3b8286f4a728e31f9306949dd9d61548ae80cac7810b1e5047"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditForm.cs",
+      "sha256": "3bb5057deae6e00c7cf187a4a4e6e67fc8ce754f64afd36374329b7271512947",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditForm",
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "QA_OPENDATA_STAT_AUDIT_FORM_LOG"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "bf6067519fd5c714f88c8ea472cc4c1a7e27f1e856b69529fc3ba1c924863a46"
+        },
+        {
+          "line": 15,
+          "line_sha256": "c47cd1453d8cff7d099fcfc5a7a0e01f360cdb04921829e423b1242d558fac5f"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditNotify.cs",
+      "sha256": "6748019c2a7ec5833dcec0edd7a0001108fcae882c83b1586e58895dfef2418a",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditNotify",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "9bffa7a782d4cca454504fbcad8ce33d287b4cf4a3375c00900acf1bdd6d1e7c"
+        },
+        {
+          "line": 15,
+          "line_sha256": "d8ed5be2a70725255935f04295a0466f0b9ba670e12ed026baa6eecff65d3138"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditResult.cs",
+      "sha256": "d3f2c4ff7dbb13a13a83b25ee8d62863f0d94cdfc9f9c87d892117125c2be158",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditResult",
+        "QA_OPENDATA_STAT_AUDIT_RESULT",
+        "QA_OPENDATA_STAT_AUDIT_RESULT_LOG"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "9978cffac71650dabf5fb6b108aebe0a002248db5812ec12798596886bf2a0c0"
+        },
+        {
+          "line": 15,
+          "line_sha256": "8f4805086d8d158a1a6b318cc50c77b31b297d1c5cfc04a0d772d91f477a3def"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/Interface/IQaOpendataStatAuditSignature.cs",
+      "sha256": "a91c456349ac73d8e67ad0587830a6d0e7f0b214b3b28c219628ee5e53edb8d1",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpendataStatAuditSignature",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG"
+      ],
+      "anchors": [
+        {
+          "line": 12,
+          "line_sha256": "1975bea957a57b37b99c7920efc5b43f5750b3e7cab7e49f7c05f095cb6e305d"
+        },
+        {
+          "line": 17,
+          "line_sha256": "a8cb95ab87f438403ffaa35af9d4659c75b9014cd87d39a35ce91691c55e5406"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "sha256": "c3ba6f85d0a44fd7e77020fc22c5e240297ef7334444813137e69bb0b2cf63af",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "58f7a7be1a105ba9b4cdd1bf1d6722e1456c67ac5c7dfb28885977c429b93649"
+        },
+        {
+          "line": 27,
+          "line_sha256": "c1cfbb624f9c255cf345cad818736d59aea8ff121e16c334ad32aef939d488c8"
+        },
+        {
+          "line": 32,
+          "line_sha256": "7998c1030b9a03597ca78d657c3fefa89ff2eacd5c696faca36312d07c609b4e"
+        },
+        {
+          "line": 42,
+          "line_sha256": "b8102c6fce2325042af67a69b7f9201c7ca5fcaf07407897e99ce0f659f73c6a"
+        },
+        {
+          "line": 47,
+          "line_sha256": "845c7e60d37c67b77a2161868f68083e58208d162402723948c39cc634f1fd1a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "sha256": "66083ab93e69e84a944ead191154f454cc5b06042640e880054a446558167e7d",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditForm",
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+        "QaOpenDataStatAuditForm"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "e6543aa3967e66dada6c5926d2d97e10e3ea5f528c53b275440687efb0739a40"
+        },
+        {
+          "line": 17,
+          "line_sha256": "774cc0677c1403e9f45964da506f2df1c6d7d9abbfc8f213db3f4ed8e3cab8f5"
+        },
+        {
+          "line": 22,
+          "line_sha256": "b447b018758c815ae1e6c0c7dd65249ac3f93dc0e49046855d4e527c89603a38"
+        },
+        {
+          "line": 27,
+          "line_sha256": "81b5db2155ee06fed939c68a9206ad0564857aa7aaefc3c1794fe000b3bda5b5"
+        },
+        {
+          "line": 32,
+          "line_sha256": "f50babe021a36b1160c61d76a09539a57086df3506ef7cc2a0c0ef09005c491e"
+        },
+        {
+          "line": 37,
+          "line_sha256": "cd46e05684aafa0e8c67880eb3d8a55d1fbe61c75093f539cb2950340cf4a04b"
+        },
+        {
+          "line": 42,
+          "line_sha256": "eb108be4c7e3e3518ae472928efaf156d9f1c053a5825f234c011186e8fed461"
+        },
+        {
+          "line": 48,
+          "line_sha256": "560a13729a848121e62abc986d4302bd9f41ea675f9633519ba3d7e7a9766204"
+        },
+        {
+          "line": 60,
+          "line_sha256": "9be4446c63d57af6f5aff1dddcf4f676c20ac002d4bf69e845764ec063469652"
+        },
+        {
+          "line": 65,
+          "line_sha256": "9a7ee370ba28944f49e3a965e6bd4c345ea44b888310c2f2a2d82d13d5c14da0"
+        },
+        {
+          "line": 70,
+          "line_sha256": "2ed8bed18d273f5b64ac74a12fe54620c66a745610efec2b7eecfa3a3fd85a91"
+        },
+        {
+          "line": 75,
+          "line_sha256": "f10e8d4e580a43266b6820ca9b28bf84d993d8e0e1c02a25627f06f27d5d0a7a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "sha256": "c73d0229d2a593b2a0af829bb2f724f17b97507ab4bd7d71ecc0416875b5fce5",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditNotify",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+        "QaOpenDataStatAuditNotify"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "bda7532ca3aa2c102fba2fcca98f685efe27863c217b8272b6ec29156434669b"
+        },
+        {
+          "line": 17,
+          "line_sha256": "117c3e4fe1ac3470f01d289047f0dc37410ef6313e05b5b951477e4fd7bc4ab8"
+        },
+        {
+          "line": 22,
+          "line_sha256": "f6505b851b4a63c94fb2360bf5cfc570f9a523a5794fc7a5931c9a4311c8753d"
+        },
+        {
+          "line": 27,
+          "line_sha256": "15a704704707341cee23a113f8d668adc90a66c4dbe57ea79bc2d3863b3d77ee"
+        },
+        {
+          "line": 29,
+          "line_sha256": "b05ff930093d24655eaf65b5d35fa803be9e012a8494cd87a47bc778598ac1d3"
+        },
+        {
+          "line": 31,
+          "line_sha256": "fa294cd7046e0de4d4b3161b8fa9f0785ddd822300a43da93cbbaa4a7cb89bad"
+        },
+        {
+          "line": 33,
+          "line_sha256": "603d8c1d9f5c51f9e82999eb930152c87191c083714aff64273f7554fee54cec"
+        },
+        {
+          "line": 36,
+          "line_sha256": "239b360423c877eff0a64b94d925a89979b884f4e543ef8d2b152308577cce87"
+        },
+        {
+          "line": 48,
+          "line_sha256": "51a33c13406ea363e3d0c6d1f7ffd3d3fccf353826d7b4509f01b723fd29d988"
+        },
+        {
+          "line": 50,
+          "line_sha256": "e02dd5cf1fdfd251f6365902fdd81a1c0162457f2b23ca3dc2b4a5fe7c1063f8"
+        },
+        {
+          "line": 52,
+          "line_sha256": "60324d9bfbb0c5efced3661666943d7dfa0ba09d24d82f2973ef6ae125c61a4e"
+        },
+        {
+          "line": 54,
+          "line_sha256": "425651cc1ca3f6c35c146094e883d57abd73225b1bbc6e382dfd6a22ebb74afc"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "sha256": "1581c2720ffdd72ed65f1ff333bf3c1950a6449da80ae8f1fa8d85f85a68350b",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditResult",
+        "QA_OPENDATA_STAT_AUDIT_RESULT",
+        "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+        "QaOpenDataStatAuditResult"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "bd038bbc8a34c59e9a9aca84716972a1c41be2f8fa24be945ca948b3b6608d1a"
+        },
+        {
+          "line": 17,
+          "line_sha256": "be102791cb2422e1229f7a171505613454e90c9b444657f5536848086090db50"
+        },
+        {
+          "line": 22,
+          "line_sha256": "7828a074dd5c82a0dc7c4e89e10f6fa6ae6114b080842e8cdc04d8f26cf7bc50"
+        },
+        {
+          "line": 27,
+          "line_sha256": "3b05bcb5819f556ab20acedcdbeb4cca5b19dfb0ad39bdd35b975b9c3948f1d9"
+        },
+        {
+          "line": 32,
+          "line_sha256": "1e5958f4203307cf26bcb06bd0d490e6a488012d2d494a88bf87731a67cbef22"
+        },
+        {
+          "line": 37,
+          "line_sha256": "8c993c130bdb29f8466ad09f5cb78f70c0afc9230d9298eed3f94f2a678edc4f"
+        },
+        {
+          "line": 42,
+          "line_sha256": "ddaf748a0cb3d104cee7437c7e3ad53fe93289e5b9feefd39bc609f1b61b2c49"
+        },
+        {
+          "line": 48,
+          "line_sha256": "48df8b0c21f99704ad075ecab42f24e56d9f36b23a2a602f68c6bfe54ef8fb8d"
+        },
+        {
+          "line": 60,
+          "line_sha256": "102d8a5e654ba060ae57b4dbae23717487c84dc907b37b8dc766fa5e6edfb897"
+        },
+        {
+          "line": 65,
+          "line_sha256": "4e01d61d86b1d906f9c6ec37614f0e3fd366ae4d76c7cfa8e4f402dac25bd908"
+        },
+        {
+          "line": 70,
+          "line_sha256": "aa5169a67b5a2a15483522a92974ea273db0521085f235f321619200c2a54593"
+        },
+        {
+          "line": 75,
+          "line_sha256": "149a6d7f2e6d5650b695d0433d9468ac7e63e76f549442843ecc202c7812bfc3"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "sha256": "49940de91550496807ef3ad17ee547e967e96bba66feccc31d5eb71c04cb2ede",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpendataStatAuditSignature",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+        "QaOpendataStatAuditSignature"
+      ],
+      "anchors": [
+        {
+          "line": 16,
+          "line_sha256": "f5dde6406ad6d4eaf950932159ae2fadc397015641b5202468ccc05aa7d028a5"
+        },
+        {
+          "line": 18,
+          "line_sha256": "fb5c7e022ad7899159d51c4242833a0828cf4c58bc67932348ed29c71637572a"
+        },
+        {
+          "line": 23,
+          "line_sha256": "8774f3baf42ee913a95c246997d72c6285bf4d640e254a64e203e9c08492d7cb"
+        },
+        {
+          "line": 28,
+          "line_sha256": "5cb1ba14731f18a470c349a4f49517ae3018a62e28be9d1974432c6b2288c49c"
+        },
+        {
+          "line": 33,
+          "line_sha256": "d356cd66cd064fb9b8cadd3a8602b1cfda8e6f90e0015b32d3a2aef9d7d10e28"
+        },
+        {
+          "line": 47,
+          "line_sha256": "32b4de10f89e10e9322fe94189f1f4114b3c07ac67eac7551bf14ef9783907f6"
+        },
+        {
+          "line": 52,
+          "line_sha256": "f8ecc66f3a9b6699082e31fbe35cea854eb96511703bb94de628753ebddd8072"
+        },
+        {
+          "line": 58,
+          "line_sha256": "9aec8a0a42dfce8519593af2cf34dcd38cd31c5459e1b887c35cb42853710599"
+        },
+        {
+          "line": 70,
+          "line_sha256": "d09e7ddd0bebf6b4ed3193512f1c4c798d9f71938a4ee77f191c9d0363053283"
+        },
+        {
+          "line": 75,
+          "line_sha256": "7822462c23b677155c388a8dcbd29fac2faede82e5f576dafd5552581f2e5790"
+        },
+        {
+          "line": 80,
+          "line_sha256": "441a6d439019adcf0c4a6e0633e183bda3e3c552a158be3ec78d607eef54b192"
+        },
+        {
+          "line": 85,
+          "line_sha256": "a17282efba5643885823c5f0321a433a54b56e8a66cf3475f7fe319a9cb60768"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysFile.cs",
+      "sha256": "4ad9927782b40e24668a1aa719028d45cd2232bafe1b06b0f82384256d2d3089",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_FILE",
+        "SYS_B_FILE_LOG"
+      ],
+      "anchors": [
+        {
+          "line": 12,
+          "line_sha256": "05ce972cf40c14e5ad5395010ab1c4c90cd26e9b9c92bfe23c28b3b126621cae"
+        },
+        {
+          "line": 14,
+          "line_sha256": "ed57a0b663b677d25b3fca420f9e06f9c3dfbfb7c6c100b459af47871215360e"
+        },
+        {
+          "line": 17,
+          "line_sha256": "96588a9360b6876eb9fccb364e71d11b09e494752946a22efd17ca4e451937ba"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysPeriod.cs",
+      "sha256": "2541320e79341ebd520be3437d38b849d54c17824f4e2fa5aa7a247054182b96",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "9835c879ec9875057e72c0473de799f38bdefe8c10bd93efa203b41b8350e153"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysUser.cs",
+      "sha256": "2509fd47e2942373350911e93afbff47a632715e8fb50d82d9bca547b88aef12",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "2cc18b4dbc97e5285c7492057487521bb9d7c2fec20798b82cf725c4f79343cb"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysUserGroup.cs",
+      "sha256": "9c2d6cbf58ca8368bf4d38b4e579ad6a4a6063d47b5e402389b6491432ab2198",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "8266709a332957c2ddc2292ceb7ca83894e0409d6875341e01fb177c9d892e94"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/ISysUserGroupMatch.cs",
+      "sha256": "84ac033d8c5e69509e28efae969b5f49d4cff9dd36620ae7ad97509bffc08429",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "aa972be7eec9fe6dbaff7b65e4c7225329f134fa9906d7399cfce536917e95c1"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/Interface/IUniversityMtl.cs",
+      "sha256": "512bb1f1ef0601d8b8cfbf87653a5a0b45aa66dbe25bb3ecc28efad904151b61",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "c521f56a62bf80e44738a3a928096c924d92b6c86a0899ddfba543002e5a0989"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/SysFile.cs",
+      "sha256": "b6f0ee82f0d85b038328ac9e56bf6665609d372e37ea779f0200d10d26099383",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_FILE",
+        "SYS_B_FILE_LOG"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "1eba0b1fb98872ad19aec22e43c61b6aa2dd76bcbd7df13e89a1d43d4d646358"
+        },
+        {
+          "line": 27,
+          "line_sha256": "c3949c476dc0eeb5e5ce616a136df0d3395b4b17a6ca5cddc6224a518d3182d9"
+        },
+        {
+          "line": 32,
+          "line_sha256": "250def5823b8138c1fd21d9b3b995462e3f5d040ce4d10c46d6d5ebc0ceb6554"
+        },
+        {
+          "line": 37,
+          "line_sha256": "ac26e2a8bb4c7beceb5a2a6036305b296b01e0516ca42987389812938de6e65c"
+        },
+        {
+          "line": 42,
+          "line_sha256": "79dd194231e8333e2b30c5eb77313f184b7d12e8e3cb031d38758397c6380c73"
+        },
+        {
+          "line": 47,
+          "line_sha256": "31af1549410069f8ab8b4b1c2d17912a7b2cfb750d2a47e02bb386e9d8dda5cb"
+        },
+        {
+          "line": 53,
+          "line_sha256": "4c5981b3b8e6daa5565a4cb6d6b2cab4dd4e45a3ca8ed9a31b5438828775e6f0"
+        },
+        {
+          "line": 65,
+          "line_sha256": "ef0661d1da686fae1cbf307e9e5b98d467bb52402f39f2d352cca136c4f74444"
+        },
+        {
+          "line": 70,
+          "line_sha256": "90b93063eb2125007cf98acd5778cbcf93e68df3ca43ee1f6ef4a75bfaf20bb6"
+        },
+        {
+          "line": 75,
+          "line_sha256": "a6c8cd0b60f1eecc31056b7b8d3f3228f0f635de3e26d3be2a698de0644368b2"
+        },
+        {
+          "line": 80,
+          "line_sha256": "bf52e7f5b0d9da22a78445aa754d33a4fdb79934b112f6e7feaa9e7cb89414f6"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/SysPeriod.cs",
+      "sha256": "5ea0b005de15566ea7fea22e19f900d77becd324833b19ea97f0f58a38052b6a",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "e94c3e3eae436025edb361edcb78461ad0a66bb9cfb551b3714ca0b2b56fedec"
+        },
+        {
+          "line": 26,
+          "line_sha256": "9b8f31cf34bfd6b65621024addd490118373975ee4e2a8555bbed39e6c89ec8d"
+        },
+        {
+          "line": 31,
+          "line_sha256": "3064156d924c295057bba6aa1615255975994790641175c8df0b78dbac09116a"
+        },
+        {
+          "line": 36,
+          "line_sha256": "ccf0dd82592520b52ce44f064358b17e44fd7722d149398e49430a5a3ecff214"
+        },
+        {
+          "line": 41,
+          "line_sha256": "b9a228b97c5d43d51c8da019d131f38a7c48e4c6b697df9078a807dc8fbafd47"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUser.cs",
+      "sha256": "5ce3d9cc97f61f6091b099d741c1e556cb4e3cb9e4605a6b868fecafc74841cf",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "6c06c6c22ed392c390b629c865c475bdeca42c3b1ba7ef851ee2ddc2b4161b3e"
+        },
+        {
+          "line": 25,
+          "line_sha256": "bf6dc2fbe171f98209b9efdc874bdc5ef8fc8016d30498889a8d31056896efcf"
+        },
+        {
+          "line": 33,
+          "line_sha256": "f3d8d681f992a47768fe505a40e36abac0a5364fcb33a566f23a435361b98f26"
+        },
+        {
+          "line": 38,
+          "line_sha256": "77e610e1561e956b5657b619c28eb0467ed09df4a157ebb8a7791fe942a11bba"
+        },
+        {
+          "line": 43,
+          "line_sha256": "6ac1cdd6fdddfbf1fe5bd0e7b2c8e7075313e8a2364567fd403493c6ee6f6d98"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUserGroup.cs",
+      "sha256": "a59eddf73305a6ec1880ffc3a0184922eb9093b1fe2c1ea7ce3be2dc9fcf1f78",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "85d78d45d728b64c46e9add2eb3b7809a7a3fb302677df625e1227afc47f35c8"
+        },
+        {
+          "line": 25,
+          "line_sha256": "23d94429b46d1303e2e1a2e12eb10a30aecfd504af8cb96e8346e4397f3089b6"
+        },
+        {
+          "line": 33,
+          "line_sha256": "09ae465a1429022d30b8fcc5ae301b275fc0b7eabcc3341d626c2b1c2685fe0c"
+        },
+        {
+          "line": 38,
+          "line_sha256": "5cf2908634fbab912d9b9edf3c1a512305764b436cf9683bbabc9b93e4aafdd2"
+        },
+        {
+          "line": 43,
+          "line_sha256": "8f1c6b288d35948d96a9a8df42fd1c0a4ce3bcba79b3bc8441f511f936cf7715"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/SysUserGroupMatch.cs",
+      "sha256": "4be4faed790792935a17ea2698deb596c6dccc7ebea54e71c164dbfa69d6dc4f",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "70702e7c30a1ce5ccc2c19bc97e733e6e79873c9338951c9cba19a8a9d1d27d6"
+        },
+        {
+          "line": 26,
+          "line_sha256": "5e15bc94e6586812c1a7dcd1da671f967581d5183f364faf600de36d9ecc162a"
+        },
+        {
+          "line": 34,
+          "line_sha256": "1db9f67da642f2f4f1d989d1b117a0b8fac4ca3726639d456e4d81006d7ab820"
+        },
+        {
+          "line": 39,
+          "line_sha256": "57966e87ca6b8423b43096a1327366c097671089b9ae5de4d8d85b307a3aadf1"
+        },
+        {
+          "line": 44,
+          "line_sha256": "d538bcc57117dd2790566e807ced4f34455005535c097789cf942c26c33f7c1f"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.System/UniversityMtl.cs",
+      "sha256": "e7304f416bc502c56399318174cc1f028067365722102ca935ebf82df9e78855",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "4c700ffdc74a9437ad2a0ce086e446fa2bc5a7ba1d76e6a103b1396989e9a1c4"
+        },
+        {
+          "line": 26,
+          "line_sha256": "29aff2295b139235c9c9c74a87fa0ac728a08bafb26ceee769943d61826a0ef1"
+        },
+        {
+          "line": 34,
+          "line_sha256": "1b2a9a6e6224403268d980d6f181e97af94aef950e48795f84609f3c94bc943f"
+        },
+        {
+          "line": 39,
+          "line_sha256": "25838e2a267fcc3d10bb92f557f2b97deba10955c2b7c76aae349ed7cbfd7732"
+        },
+        {
+          "line": 44,
+          "line_sha256": "ca91b837cfeb9b5af4c85da0139381b3a8a68f2e32fbee681e1c826a5a2a5040"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain.UniversityMaterial/Interface/IUniversityMaterial.cs",
+      "sha256": "139fa83107af1b3787ef4a23cb21ad384f642830c375b83d27d3f7b24cb88da9",
+      "category": "UNIMPLEMENTED_STUB",
+      "rationale": "內部class的Add/Delete/Update/讀取方法皆拋NotImplementedException；不能因IRepository宣告計為已完成DB寫入鏈。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 12,
+          "line_sha256": "20b50131b01529083f8f834da04adc805b5790afacbe1b40d1f05cada577f393"
+        },
+        {
+          "line": 14,
+          "line_sha256": "91b2b2e3498e8a8b81c73f30dc72cbc6ac63990d8888fe0f4c3d257ad4a98386"
+        },
+        {
+          "line": 16,
+          "line_sha256": "a01a1dca7afe4edfdc070a125ab2c3388d29ab0a7f3575374a75c313ec514c16"
+        },
+        {
+          "line": 19,
+          "line_sha256": "271a746b8793c808c8245d89655a6fe604fd6733a29b0a2c94a89ec3ff8d1c98"
+        },
+        {
+          "line": 21,
+          "line_sha256": "a01a1dca7afe4edfdc070a125ab2c3388d29ab0a7f3575374a75c313ec514c16"
+        },
+        {
+          "line": 24,
+          "line_sha256": "dbf0e327ca31de92cf4d3ec6a26666a05b4120f12eeb5f402d2e80d23d6cde80"
+        },
+        {
+          "line": 26,
+          "line_sha256": "a01a1dca7afe4edfdc070a125ab2c3388d29ab0a7f3575374a75c313ec514c16"
+        },
+        {
+          "line": 29,
+          "line_sha256": "27eede4d9868ad66d2a919dd265ec59e3e38eda9390cda5af3706cfda05da0c2"
+        },
+        {
+          "line": 31,
+          "line_sha256": "a01a1dca7afe4edfdc070a125ab2c3388d29ab0a7f3575374a75c313ec514c16"
+        },
+        {
+          "line": 34,
+          "line_sha256": "1eda14d7a588ab7ba112c168c8bbab9e416f53aceac56efb8a82eb87d2a7883f"
+        },
+        {
+          "line": 36,
+          "line_sha256": "a01a1dca7afe4edfdc070a125ab2c3388d29ab0a7f3575374a75c313ec514c16"
+        },
+        {
+          "line": 39,
+          "line_sha256": "1f5e6e84428f4ade34c518500a7c5aa37a86647ada66458a5707d1b21bc44b9e"
+        },
+        {
+          "line": 41,
+          "line_sha256": "a01a1dca7afe4edfdc070a125ab2c3388d29ab0a7f3575374a75c313ec514c16"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "sha256": "a6032d06273e25d768f47bfa3a568c5d4779fa59bfd983f4e6b60c4474d9b09f",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [],
+      "anchors": [],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportDisplayCantactService.cs",
+      "sha256": "8cfc6899f88bc11963fff0be6419b729c7ab463924fad1c64f8e0c4209adba5c",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY_CONTACT"
+      ],
+      "anchors": [
+        {
+          "line": 8,
+          "line_sha256": "d0b7827c9bdf30b5d974687819d09b8ac5aabcea1061a7fc0d2fcab584f1e0a6"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportDisplayService.cs",
+      "sha256": "92df18928c3085bc2ac0c56dcb0b0f25e5e995a3ad77876b3fc1aeb0ab1b9dfa",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 8,
+          "line_sha256": "1360789a72ba2044a367d78d2954480e9fb364bf67dc9839f05f91222199638f"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportGroupService.cs",
+      "sha256": "b5940297b97f71e1dd753b982f2d144148dd4ee456aafc211c9a4c0c64307009",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 9,
+          "line_sha256": "090cca1c795566d77ad395018a8afc24dc2e4958a6c7f565c415b90b46723702"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/Interface/IReportOperatorService.cs",
+      "sha256": "186c802ec1f6379f759c486ca99f9218f3bb643e13ee9e96ebcba58796c6fee8",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_OPERATOR"
+      ],
+      "anchors": [
+        {
+          "line": 8,
+          "line_sha256": "f2795ad3d07d2c77cbd993f4857904de1254ae5a2ca7ac6f145ee9d893160037"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayContactService.cs",
+      "sha256": "b43e1046642f71d055660b90fc67d96c3f75e8bce709193c4d9fbf9dc2fa642f",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_DISPLAY_CONTACT"
+      ],
+      "anchors": [
+        {
+          "line": 18,
+          "line_sha256": "8f08efa505d766e4ead8c7c02b0652c799d7be39513ba9c632e87cf71220dd25"
+        },
+        {
+          "line": 37,
+          "line_sha256": "8f1adb50c9071375836655711ce1f61402a1c4fac610e16c48a2821bf464535f"
+        },
+        {
+          "line": 42,
+          "line_sha256": "9ed027da941d4358d609134e331f376264b9b7f06b3774d0b8474cc8b889e657"
+        },
+        {
+          "line": 43,
+          "line_sha256": "f479f03522cfd37255320700b62edc8b54827baa1f150ee88b52df8fdbd59cde"
+        },
+        {
+          "line": 72,
+          "line_sha256": "fbc456c166ea7cbad7a8327f6944d99d792cc58ef1c98b8cb33a17c728db8779"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayFormService.cs",
+      "sha256": "25147b67ed593efd65d7f919ce848fcb6b9913f07c319613385b5d5a80043b8f",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "SBR_REPORT_DISPLAY僅JOIN讀名稱；ServiceBase持久化型別是SBR_REPORT_DISPLAY_FORM，不是DISPLAY本表。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 18,
+          "line_sha256": "d9cce5a7fca9a64230908b89869c73cdac536e93d0322cdef7fdcc25151bc4c4"
+        },
+        {
+          "line": 48,
+          "line_sha256": "5c42127044a204597177c7e232577006df828e4e19951c6c413b06f92bc67f60"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportDisplayService.cs",
+      "sha256": "358f2ab1034a0cbd57659200caa8b2ff7be200474c9d5d2be378a081e6b0b4d5",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 20,
+          "line_sha256": "100daec1bd7714332e6a72f818593ef6bddf0355427a15297af001007ac0e82f"
+        },
+        {
+          "line": 42,
+          "line_sha256": "f12fc442f6d7e52bd8112c5b5eb90272dd9f11a8445f62d9598dd27ae270970e"
+        },
+        {
+          "line": 48,
+          "line_sha256": "89fd2a783ba3f0275669d078013fbccabbae9b8eebdf6038850442405996dc6e"
+        },
+        {
+          "line": 49,
+          "line_sha256": "708abd7b03417ceab3b212d0951e0fc7e0acbc774debcfc62ae54dfea113e794"
+        },
+        {
+          "line": 83,
+          "line_sha256": "ed87fa24d7b9bf67cbef3f2bfa7ab83771207771eda822cbddc2fb8661f51b7a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/ReportOperatorService.cs",
+      "sha256": "fbc8ce4fff6389318200c358dd219e5c95da8d3271714a4d4162271933e7dcc6",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_OPERATOR",
+        "SYS_B_USER",
+        "SYS_B_USER_GROUP",
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 18,
+          "line_sha256": "4fa54f3ddc7bd4e8a005a3b416e02fb6177dbdd27168b64de2f4f8168041a893"
+        },
+        {
+          "line": 32,
+          "line_sha256": "efe2b2cc0f3788b0d4ec8316d390723c284b44c5e33d4ed48cc4c4cc48d0e1ee"
+        },
+        {
+          "line": 37,
+          "line_sha256": "47786291d2023d83012de26a8a8b5f89839ae7b60803b5ab4daa52038d3cc393"
+        },
+        {
+          "line": 38,
+          "line_sha256": "141b16ea15b2b222d74641a370cdc9305c521ea1ff4552b66565cd6deedae5ff"
+        },
+        {
+          "line": 39,
+          "line_sha256": "f922ca1e73f173bac12adde2971326e9dd8576162e2af15334f535e129895690"
+        },
+        {
+          "line": 69,
+          "line_sha256": "20b2514125d050cdb4dddd49ffe1d7d25365fbdba8f6b4a66a04e0381b418951"
+        },
+        {
+          "line": 85,
+          "line_sha256": "81d76a309602ea3f5be22795ef6a4b386291904d70ee0c35f8119a337ea19833"
+        },
+        {
+          "line": 86,
+          "line_sha256": "141b16ea15b2b222d74641a370cdc9305c521ea1ff4552b66565cd6deedae5ff"
+        },
+        {
+          "line": 87,
+          "line_sha256": "f922ca1e73f173bac12adde2971326e9dd8576162e2af15334f535e129895690"
+        },
+        {
+          "line": 88,
+          "line_sha256": "6175f73e5ac318e8700f5abc2b9a5e2d36e7904437e2230238e7e79ba697e66e"
+        },
+        {
+          "line": 89,
+          "line_sha256": "c5b231426a2ec8782a9e1c9553331cb956039d8a8420c5170fee1488ad13b463"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportBase/RptGeoupService.cs",
+      "sha256": "55513962ee0c1bc61f261753a70de6e6efa150d53deb0f5956f5f40b0f7a2fd6",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "88adabf958d96c5e10f015797ede2082aaaab29590bd02384e4e6a299f49ffda"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataCurrentStatusService.cs",
+      "sha256": "b62692ae67adb7225a98281cc3f8de7a6391733401b544582f86ea81ee7c5855",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS"
+      ],
+      "anchors": [
+        {
+          "line": 9,
+          "line_sha256": "8f3b1714c35c3f8c3986b85c998f53a3ed26412d3623d56a084145392ad955f0"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataStatAuditNotifyService.cs",
+      "sha256": "daa705390ec7a02a90521176f84c5350c851483a5703e3dd484853afae09e9cc",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditNotify",
+        "IQaOpenDataStatAuditNotifyService",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY"
+      ],
+      "anchors": [
+        {
+          "line": 8,
+          "line_sha256": "31e1545e762266d73fcd749e773e2d341fcb8fa7b9f91093f0b4299ead3ffb96"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataStatAuditResultService.cs",
+      "sha256": "f58d5038d178848912ccdf5d56bb8c4f2445211ca8f18abbc3c4bbbe83c6d2ee",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditResult",
+        "IQaOpenDataStatAuditResultService",
+        "QA_OPENDATA_STAT_AUDIT_RESULT"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "31f899b968d3fe90e0633a9c8fa67a43a47246251857c735a3b30e363b1bd756"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpenDataStatFormAuditService.cs",
+      "sha256": "c21c41b0ee73bf193e86d76e63ed1b972048bd46eaf71e3faf10ac7046582963",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditForm",
+        "IQaOpenDataStatFormAuditService",
+        "QA_OPENDATA_STAT_AUDIT_FORM"
+      ],
+      "anchors": [
+        {
+          "line": 9,
+          "line_sha256": "bf0db33a7b400bbcb19731805e03142d75f289317fac526a3442a75ff638235a"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/Interface/IQaOpendataStatAuditSignatureService.cs",
+      "sha256": "b53182ce4431cc7024f18c83c9056a917866585fdb0cd6431360eee361f72ddd",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpendataStatAuditSignature",
+        "IQaOpendataStatAuditSignatureService",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE"
+      ],
+      "anchors": [
+        {
+          "line": 8,
+          "line_sha256": "04bad66b0a63bfc9f2c0d60c717d5b583f0cca35b16c7448877d39358979d502"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "sha256": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "IQaOpenDataStatFormAuditService",
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+        "QaOpenDataCurrentStatusService"
+      ],
+      "anchors": [
+        {
+          "line": 25,
+          "line_sha256": "ae6a1f02b167047e16bf6ed5bbeda94b919e1cd7e7109fcbb5f8799c4ea31cde"
+        },
+        {
+          "line": 27,
+          "line_sha256": "242a38d3e95acf204b994ab62452edd63ae007c4a9b42e186803e6e32cb5ed53"
+        },
+        {
+          "line": 30,
+          "line_sha256": "d7d4aa17644328c9189c390206d9ae30aeea416c83d2ab01e1e79be28887e27d"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "sha256": "9599e2abc8628c0dddc7e373f2dbb89af40500d5e556a835952236e77d05ada5",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditNotifyService",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+        "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+        "QaOpenDataStatAuditNotify",
+        "QaOpenDataStatAuditNotifyService",
+        "SBRD_UNIVERSITY_MTL",
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "d191cad31b353865398e194c6ee93cd171fdb66216260bc9abd1b3528de9739e"
+        },
+        {
+          "line": 20,
+          "line_sha256": "cc1ef7c68b4c0cc8b10ebcf1d1f04ca7c0583242bbacabe08706157b019bc519"
+        },
+        {
+          "line": 22,
+          "line_sha256": "80b7ef1c3aa7034c6e1fb4c9ab4fe7648ebd4ad2b182b957f531d470d26413b8"
+        },
+        {
+          "line": 24,
+          "line_sha256": "7aa1f249775824188a9e0e246195aa72cd283c942291d7652ad959cf7c201cbf"
+        },
+        {
+          "line": 28,
+          "line_sha256": "552168c72c7630724967d28601723f2b7df475180a5227e12457a348e03fcdb6"
+        },
+        {
+          "line": 39,
+          "line_sha256": "b2e7d265b5b4fbbab260f3f95c90e58b353bced84a188a8c0ce885b3e9775b65"
+        },
+        {
+          "line": 44,
+          "line_sha256": "d74e1a6b2ce0821c28250f990dde51295a217f752b91a57c238f3ad9c189137e"
+        },
+        {
+          "line": 45,
+          "line_sha256": "eb19a8839e6c4a39439da6382bda0452b3212b22faaf66cae6f3eff4132b9e39"
+        },
+        {
+          "line": 46,
+          "line_sha256": "805691cb416db7ca4d57774512252f579a1a6ad27cc595b9b6bb2c8e7f09346b"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "sha256": "04b02151a693c4f6e5e13202a2d420eef664c5f9c129ec413152c4da2ced32a5",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditResult",
+        "IQaOpenDataStatAuditResultService",
+        "QA_OPENDATA_STAT_AUDIT_RESULT",
+        "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+        "QaOpenDataStatAuditResult",
+        "QaOpenDataStatAuditResultService",
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 20,
+          "line_sha256": "cd8791da574d8ca96c39712fa7cb7bf74286bbdba7fa5509bf4e9b3a94b3a2f2"
+        },
+        {
+          "line": 23,
+          "line_sha256": "38fe769dafd73ae9793361afe7e698b59f85cc7e16a0ed0d85d653c241073bfc"
+        },
+        {
+          "line": 34,
+          "line_sha256": "699324ea54144ad1a27b8773d5cae6b8414ccaf595ba8f63806d0160401e7f96"
+        },
+        {
+          "line": 39,
+          "line_sha256": "7fe5f7ed8803d462310d0ac1ede6d05ebe0b3dd3cb0c87696393e566123243d1"
+        },
+        {
+          "line": 41,
+          "line_sha256": "dd8e32597228227f0a18e6cd22f7b71896c0ec65cab6966531aa0fde8440114f"
+        },
+        {
+          "line": 80,
+          "line_sha256": "620d318c2f277ecf05b9bba12f3cc316db898d10f2436604858669821e51acad"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataStatAuditForm",
+        "IQaOpenDataStatAuditResult",
+        "IQaOpenDataStatFormAuditService",
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+        "QA_OPENDATA_STAT_AUDIT_FORM_VIEW",
+        "QA_OPENDATA_STAT_AUDIT_RESULT",
+        "QaOpenDataStatAuditForm",
+        "QaOpenDataStatFormAuditService",
+        "SBRD_UNIVERSITY_MTL",
+        "SBR_REPORT_DISPLAY_CONTACT",
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "67cca5e95b3b17fa56e13743a927134f9051f04a19c9931fad8a420aff72a745"
+        },
+        {
+          "line": 24,
+          "line_sha256": "cc5c75847748beaa1eaf602943d3fb96bc5a36bb66b78ffe4ecf6b76af372be8"
+        },
+        {
+          "line": 26,
+          "line_sha256": "98f5f300a79519ce9658a1d72542ecf8f790fde41f6fc020b1764e05cd4ea2ca"
+        },
+        {
+          "line": 39,
+          "line_sha256": "b1b9c036d3a77557a7e078cf77fb4b2be1b7aab60f36a1da3138c9015eb6d0e2"
+        },
+        {
+          "line": 44,
+          "line_sha256": "865b01200f1f3f41dc51b6c810f085d74f25866be4c7254242b9fe25532cf45b"
+        },
+        {
+          "line": 75,
+          "line_sha256": "9a6de3ffd607015bc0fa90602320bd1bc0c0b664140ea5658cd9af23559c0721"
+        },
+        {
+          "line": 86,
+          "line_sha256": "c98487e5eab6d8b2e312aa9702d540dff1f5c8cebb580279821a70c31276762d"
+        },
+        {
+          "line": 110,
+          "line_sha256": "962cccd50c957f475f8bb58299c37a76486ddcc246b67b20f013cc3450238977"
+        },
+        {
+          "line": 111,
+          "line_sha256": "b97ea73026cd5538023333720ed24e09a1bf70c2438f603b00313d20062da762"
+        },
+        {
+          "line": 112,
+          "line_sha256": "08f04ffb454a004e31c5c6a700cc0359b816a3cad6c7899e62bedaf2f3cc59d7"
+        },
+        {
+          "line": 115,
+          "line_sha256": "3b6e03876a64955d51961abeb8be193a16b121f6e7007ecad8ff7aba834f7556"
+        },
+        {
+          "line": 116,
+          "line_sha256": "9c41ee1ebf6ce04b73f802f8ece8792454d324d431693f49738ddcd14a59d138"
+        },
+        {
+          "line": 117,
+          "line_sha256": "200d311b39e4495e02ac12b9bc8a3939e6b652914b22785921ca6f1fff4e86a2"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "sha256": "cb147dee3c364842483292decf157f9a711f636a7fa5b665e4d8f84ae05eb910",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpendataStatAuditSignatureService",
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+        "QaOpendataStatAuditSignature",
+        "QaOpendataStatAuditSignatureService",
+        "SBRD_UNIVERSITY_MTL",
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "9790d1a4f0fd18d795a97d97e372c9b848d9f39cce219381fe5966a19fe020ca"
+        },
+        {
+          "line": 21,
+          "line_sha256": "e9dec67764dce0eae7a1eeedaa94b2829c0e9bb6f7d3c453e215a14bbb71ae51"
+        },
+        {
+          "line": 22,
+          "line_sha256": "76b3b87069f07a5c495c51b46b813d80ed88e7be4cf02f653f886c0a82fa21a0"
+        },
+        {
+          "line": 26,
+          "line_sha256": "b3a03b538950664dba927166f47371f76aefaada1afb9d1eec68198c7854819a"
+        },
+        {
+          "line": 37,
+          "line_sha256": "2b2558bf05f5aab0d903f604e58d82854c416bfc871825ed7c6855b4db923528"
+        },
+        {
+          "line": 42,
+          "line_sha256": "c3bfd27657e0ee11a7a9bbe987bd271c6653efbb8a1a88d233f728c66a5e69d4"
+        },
+        {
+          "line": 43,
+          "line_sha256": "275b29189e903fcdc1da3e7a1f11af4c554c58b19bfac8f15795092807255048"
+        },
+        {
+          "line": 45,
+          "line_sha256": "a4ef6e6dff247f9ed5edc2fe8851f354f6c00259b4e8c6711623e3dae095b850"
+        },
+        {
+          "line": 47,
+          "line_sha256": "db6b414ee14f3114beeb4042e1804baae08301d1ce5024a29ddb285108f5b148"
+        },
+        {
+          "line": 48,
+          "line_sha256": "e3a8d86ca1c91da7ae8618e877252812749f8b0e9ebc246592811d0e28db7793"
+        },
+        {
+          "line": 49,
+          "line_sha256": "975315237d7d1119b899c944ce24ed547ac7a528bb97f1a686d3a944a9013746"
+        },
+        {
+          "line": 81,
+          "line_sha256": "fe26f183815dcae593739514eb94bbce6c038598e0db70d4975e1ec917c18182"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+      "sha256": "d9d435331da55fda846613a5efd9de65fea2d0573e32b0eed35fb1b559eaf58d",
+      "category": "EXCLUDED_FEATURE_BOUNDARY",
+      "rationale": "與排除功能相關的Service命中，保留共用引用邊界，不分析其功能或排除Controller。",
+      "review_scope": "existing scan boundary only; feature implementation excluded",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 46,
+          "line_sha256": "8cf0a1e25de50c2c52e303228d8a81bc349ce2e1ff34ca5ed42350425d05fe7d"
+        },
+        {
+          "line": 74,
+          "line_sha256": "bc170cf42e8798aeefd592d96948d40f9a083c725da05c1d16e23f907f683fd9"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+      "sha256": "df50dc27a5018db1d4153acebe7c0a6d3db61bc15c598dd51d7400e38f2f102a",
+      "category": "EXCLUDED_FEATURE_BOUNDARY",
+      "rationale": "與排除功能相關的Service命中，保留共用引用邊界，不分析其功能或排除Controller。",
+      "review_scope": "existing scan boundary only; feature implementation excluded",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 54,
+          "line_sha256": "0d596244f43de4c86c8812108172ee4238771aec8b7ad1d2b25bde4ac6598086"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatFormAuditViewModel.cs",
+      "sha256": "8437f317166100c8afc836c5e5d4b47aed0edb1dda5c0a10724ab7f7d65453bd",
+      "category": "VIEW_MODEL",
+      "rationale": "欄位／驗證／清單型別；不是直接DB寫入證據。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY_CONTACT"
+      ],
+      "anchors": [
+        {
+          "line": 98,
+          "line_sha256": "ec5ae2322c01b8b5635309beb9762f7ba0aa368b90508c85fdea79485ddbb50b"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/AccountingWebService.cs",
+      "sha256": "e751d7c0b60637ed3531bb33929d90ed7112aa982f081029716809e945201d4f",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL",
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 78,
+          "line_sha256": "b3ed3cb2fe23734a14d9b0682c6a86443e92e6659ed892c370c048220e2fec6d"
+        },
+        {
+          "line": 102,
+          "line_sha256": "7ab3043db9e6b7e2a7d6f3d2aba62ff94a3ab568896d5e5dd71929d696dd891b"
+        },
+        {
+          "line": 103,
+          "line_sha256": "1c462ae71cdaed5782b3cbe98dce6d797aebbed88f8fcb8d389cc280cb66bd49"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysFileService.cs",
+      "sha256": "7f1177985294280cf4c58314c5140a325238d844eaf975ce8e812129a3861861",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "ISysFileService",
+        "SYS_B_FILE"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "72a2d4f04950992eea7a3c31efcf7f4351227f69e9d9c478405b4ddaf7bf6829"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysPeriodService.cs",
+      "sha256": "f30c6f5130e06258ea2fd4c577dc17ce6c76018c71f3dd50c6201afe6aa5d76f",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "135fab6489668ea2ad7a01e4bff02408be1d87b0e396f172c1195268b6b1f7c0"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysUserGroupMatchService.cs",
+      "sha256": "cf0471c7e9caf340c4e9f5584e0a3b39c771e6b7ddeafab487b6a52828c81e25",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 13,
+          "line_sha256": "c6d1b09e8700be21ca329e206b1d07838f96c2023dbc6360d3f82195f26b4ac8"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysUserGroupService.cs",
+      "sha256": "a44baf007bff8bbe940f56e5a7b9e3ca86624d71638b12325d7e2bf906da5c66",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 14,
+          "line_sha256": "50a5628fb19c09fbe5fecc0245668582ed893066cc8b09a3ed5b93f6b593d71f"
+        },
+        {
+          "line": 16,
+          "line_sha256": "cf4d2173bb6d5f0721d4e3ff7d11b098b37902d68927194aa7868621ea91278b"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/ISysUserService.cs",
+      "sha256": "b9fae11a8d4e2da206680a095fe6e4950941ba3d029d946bbc7c87f63e13d375",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 17,
+          "line_sha256": "9226072108bd049f4e287780542b0c1f8cfa6bdc4187f9682c1b019d3581bdc6"
+        },
+        {
+          "line": 23,
+          "line_sha256": "e927e1450eee31132fdcc13e6696fcf939b3ec5f20eb7ee44ebdbdfd9fbfa661"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Interface/IUniversityMtlService.cs",
+      "sha256": "2a36dfca79fc85e6253ab91b17202ba80d8ba92c9de2ef1a31dda7d0e2c30039",
+      "category": "CONTRACT_DECLARATION",
+      "rationale": "介面／泛型契約；型別引用不構成已執行SQL，具體寫入見對應Service/Repository。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 9,
+          "line_sha256": "7625b6142b4c44ab1ea8d4a3c0e9df789f0b9ace9d24d46c54a4b6550a8baf66"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SqcmUniversityService.cs",
+      "sha256": "d14c41410beb33abc731470a676243dfb8ecbd53f189f20061bd3a7487f5b236",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 46,
+          "line_sha256": "0fa58d969b015450fbec64dcfc89af15f8fa8f9543528dd840e20e08ccdaec61"
+        },
+        {
+          "line": 100,
+          "line_sha256": "b7744babb814ccf92ee579b11e99c7ea19897cfdf54130a90bf87df0aee6baa8"
+        },
+        {
+          "line": 101,
+          "line_sha256": "ce85ebdfb64432d140963c2e10d72c044b4911848238e170acf353687462658b"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SwipEntityService.cs",
+      "sha256": "86baecb68f4873de70ebf3efa7c24cf2e7e3de84090beb767794d849e98d9f88",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD",
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 43,
+          "line_sha256": "3d681c629ae34e6128a6445193519f66009fc06a2eb1cbe05e1275b4fe1d8401"
+        },
+        {
+          "line": 46,
+          "line_sha256": "f2c5e8ca48a27be5a1c07fc4af6cccb9a107888319d1bd6057fa90a60f410e53"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysFileService.cs",
+      "sha256": "07232e1758592304656f5785c744cd7d890a5f37ccd92a00cdf6e29adc34b790",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "ISysFileService",
+        "SYS_B_FILE",
+        "SYS_B_FILE_LOG",
+        "SysFileService"
+      ],
+      "anchors": [
+        {
+          "line": 16,
+          "line_sha256": "a5551ca7134b42c391e1c8abf84613d3f034e46eb4dec64063430a458718850f"
+        },
+        {
+          "line": 18,
+          "line_sha256": "59fad734424f17a4a66ae029d497a38f10db60d9efe424a4b0d214d32fae4786"
+        },
+        {
+          "line": 23,
+          "line_sha256": "d93d7218b8f1760172b7f63656f28a3d24cd5263361d6357a380fd3a8673b635"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysPeriodService.cs",
+      "sha256": "1b4ae141a49f2a7256a14cccb5e6743d33a01f669ad5d9932b77063b69673a6e",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 11,
+          "line_sha256": "75b8867dcb416fd3664c84ed05fad6fe710e07d6b20de3728f8b3dcd9459adb4"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysStepUserService.cs",
+      "sha256": "820f3ef5107c3ba2587c985cc71922dc31080a8f343546a24465edbbc6dafcc5",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER",
+        "SYS_B_USER_GROUP",
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 40,
+          "line_sha256": "bc170cf42e8798aeefd592d96948d40f9a083c725da05c1d16e23f907f683fd9"
+        },
+        {
+          "line": 41,
+          "line_sha256": "e3ee74e3db21d310060908a917bfd9ae2ab5037febf7b919c815efccbf4fa6b9"
+        },
+        {
+          "line": 42,
+          "line_sha256": "fc96f598046886fe4bceacd27440ae0342ce6b8d6e77ac76880ca460a02e8045"
+        },
+        {
+          "line": 75,
+          "line_sha256": "bc170cf42e8798aeefd592d96948d40f9a083c725da05c1d16e23f907f683fd9"
+        },
+        {
+          "line": 76,
+          "line_sha256": "e3ee74e3db21d310060908a917bfd9ae2ab5037febf7b919c815efccbf4fa6b9"
+        },
+        {
+          "line": 77,
+          "line_sha256": "fc96f598046886fe4bceacd27440ae0342ce6b8d6e77ac76880ca460a02e8045"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupFunctionService.cs",
+      "sha256": "b6ae37fcadfe6981d365245db84c53ec2d3c57989df8f8aa9513ec810eab3a07",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER",
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 32,
+          "line_sha256": "e3ee74e3db21d310060908a917bfd9ae2ab5037febf7b919c815efccbf4fa6b9"
+        },
+        {
+          "line": 33,
+          "line_sha256": "cdf0e00b82959148e9ffd8b01dea3e818a93ba87a18f371404f197c344ae8466"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupMatchService.cs",
+      "sha256": "bc3719dc43c9219c76d307cc3e6648c495d354fef1b768b6a84282a70a693a5f",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "e8071ebd0b4ef620e6ca51917b79088bb4b744746474a1fed1ce9699db510c7d"
+        },
+        {
+          "line": 33,
+          "line_sha256": "46ab6c3b88ab74ab91a827f4be47e3630cc8d1f9be530b9996f0a3d7bdc2a922"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserGroupService.cs",
+      "sha256": "248bc66cafe51c5640bc07e7146c6a4b7c473564d3d18e898dd39516ffca111d",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "3a6f15e2655ac0e7ed2909f3b7fdfb19a4d4a030c7702a846538d77dced4e9e0"
+        },
+        {
+          "line": 30,
+          "line_sha256": "c84a322bcf356e8ef72aac1f285210ae16fef20a0d33292cbb92d8dc2debba2f"
+        },
+        {
+          "line": 35,
+          "line_sha256": "3b1dd2e1af05dba62b0422689e980b991a1c468f5b6dc46ef5dffe48c2eaafea"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserService.cs",
+      "sha256": "ba113c498dc2bae2e359d5b8541ab315c399f39107a1b7623b18f4066df4ee81",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用使用者主表／LOG寫入；IsExistUser失敗呼叫UpdateErrorTimes；重設、清除計數走base.Update。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL",
+        "SYS_B_USER",
+        "SYS_B_USER_GROUP",
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 28,
+          "line_sha256": "7eee463424ed52d0ed744bf3e83c05850caa8ebcdffa776242366800e39befdd"
+        },
+        {
+          "line": 57,
+          "line_sha256": "da7b4d0d62d3b64363c16ababde7589b37bbd18dc68d920694a6eaf5f3668fc7"
+        },
+        {
+          "line": 61,
+          "line_sha256": "d2ab9a332c47d1348e2ceeefe2bb3030c53c9c51a37d52959a3927fc7ca9a31e"
+        },
+        {
+          "line": 63,
+          "line_sha256": "c4b0d3523db7e365e70abf6813f412ad02c3cba5cfc0d41edd65b08b1db6432c"
+        },
+        {
+          "line": 65,
+          "line_sha256": "a2f007604582bba3f1408da64b634787c5e9e458c5292db8e5b7df7820a5dbda"
+        },
+        {
+          "line": 103,
+          "line_sha256": "71e966b48a169a56b6f05709dc4c03e87861c5facd0636b82d0b836c6393bc4d"
+        },
+        {
+          "line": 104,
+          "line_sha256": "e859aea9ea0a7ba7829deb7487748138a56e16fcafdd042387a0cb88efef70ee"
+        },
+        {
+          "line": 154,
+          "line_sha256": "b1a2415ee3a8de12d36fb8a34fe50503d540d6181f54a57e746156bf1e33d912"
+        },
+        {
+          "line": 158,
+          "line_sha256": "28a7eb01093a3857f8b98b514bcef0014031a0a4516dc8eff38ba1b372e6336b"
+        },
+        {
+          "line": 201,
+          "line_sha256": "aec6c1a8e44a05f849c7613c1cb9eab558b24b9112230020eec56614011ab67f"
+        },
+        {
+          "line": 210,
+          "line_sha256": "e2a5742601fa55035e3b8380614734a70975af2e27247ab489dd839615819537"
+        },
+        {
+          "line": 233,
+          "line_sha256": "5d449cf33fe8f6970923d686fe65271af3066f75b522b705a1ffb3dd6a4fdf51"
+        },
+        {
+          "line": 286,
+          "line_sha256": "74eda28ec5251006e0aa875abdf3d1f5698345c272663da31d4843498f745e9e"
+        },
+        {
+          "line": 301,
+          "line_sha256": "5d449cf33fe8f6970923d686fe65271af3066f75b522b705a1ffb3dd6a4fdf51"
+        },
+        {
+          "line": 304,
+          "line_sha256": "36cb0801aeb0cecfc52c8ae647700a3cacde683bd8b1b961b4db16dfa14ad8a6"
+        },
+        {
+          "line": 312,
+          "line_sha256": "5d449cf33fe8f6970923d686fe65271af3066f75b522b705a1ffb3dd6a4fdf51"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/UniversityMtlService.cs",
+      "sha256": "b3fd9b687a7bd8f06e65d64ef6e18131177f7f82726a874f97400d32f023993b",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 17,
+          "line_sha256": "67c5da3801d55cf3409d1f2833616606f5e3de4e5f200eef6c58df84eb60a4cc"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysPeriodViewModel.cs",
+      "sha256": "c90d952d5a3bcfc3f282e49442b772b926c8d0838937215b615a11b32da6877a",
+      "category": "VIEW_MODEL",
+      "rationale": "欄位／驗證／清單型別；不是直接DB寫入證據。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 39,
+          "line_sha256": "672e2a0202fb98c6e6fd917288bbf1a45e65d370567e9e2708e08e860c1698e6"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysUserGroupMatchViewModel.cs",
+      "sha256": "5997d14f64347f9091d543f892dcc71dc90d5712a89cb681e0bbae9c42da510d",
+      "category": "VIEW_MODEL",
+      "rationale": "欄位／驗證／清單型別；不是直接DB寫入證據。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 49,
+          "line_sha256": "65f4dbae2f55fadfed69869e6b38b70924c8a92d04b27478e1254d4e80e39133"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysUserGroupViewModel.cs",
+      "sha256": "55d84443bb86b38015700082284a95b3a1f5bf23089976911c314deb9f6be9ab",
+      "category": "VIEW_MODEL",
+      "rationale": "欄位／驗證／清單型別；不是直接DB寫入證據。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 45,
+          "line_sha256": "d3aad814497c4c0856bfcfbe57a6ad7c57cff2d6b66092c5d764f8b84375b65e"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "IP_Web.Service.System/Viewmodel/SysUserViewModel.cs",
+      "sha256": "d9667b95995640a7fbcf61434a2d3e8517c9e572df0c2ad53b4201f275d3237d",
+      "category": "VIEW_MODEL",
+      "rationale": "欄位／驗證／清單型別；不是直接DB寫入證據。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 117,
+          "line_sha256": "87f39a795c959464a362ae26b99743c791e7ea2c0dec726eac3e921d8a0eb756"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Program.cs",
+      "sha256": "d798cb86517efcfcfe5b54138b169afe03fc6b70edc841a5c93a093b579ed88f",
+      "category": "IMPORT_WRITER",
+      "rationale": "W06：存在建立Qa結果的程式呼叫，呼叫端／現行部署未證實。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "CreateAuditResult",
+        "QaOpenDataStatAuditResult",
+        "QaOpenDataStatAuditResultService"
+      ],
+      "anchors": [
+        {
+          "line": 72,
+          "line_sha256": "5012bd5478965ed141d84364f8f8e72f531b39f4f826018e06a96b6d2246993c"
+        },
+        {
+          "line": 77,
+          "line_sha256": "82d8a6f5a4f8d90eb9b61cdec967cdd816298ca76d4cda223d4282571a999e28"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs",
+      "sha256": "a5f7e5b73854c30afe4af4078554885caa81d2a33d93c5d8c3cb7a3d45acb157",
+      "category": "READ_REFERENCE",
+      "rationale": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD",
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 25,
+          "line_sha256": "4a441c4d59eddc7db526784aca2078b8eef6b6ba6569ebefd8890fd260a42394"
+        },
+        {
+          "line": 60,
+          "line_sha256": "7c0a7435e8a5ff5412a73c63bb18be7d48d5c16650e1add79c1225536743db6c"
+        },
+        {
+          "line": 64,
+          "line_sha256": "63133c3ba36223659da908468751e762dcad95ccb10c9c233e573e81578b5119"
+        },
+        {
+          "line": 121,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 242,
+          "line_sha256": "87d3c345c4be79beee3b9d08bdf23dba939481d13bf91414a6724ddab05babf4"
+        },
+        {
+          "line": 293,
+          "line_sha256": "d4b2a8b9ba66f0a49803cd9a6495edd1e7d2d574356a8d3a411886d273138b10"
+        },
+        {
+          "line": 347,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 413,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 480,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 530,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 579,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 633,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 685,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 745,
+          "line_sha256": "af52025c728e0a05f9ba0d7096f2849af9e8d588363ae5d584821e74ec7be3f9"
+        },
+        {
+          "line": 794,
+          "line_sha256": "a1d6a8148647946277353d9cc1eb554f5851a517899742764d74c63a7412b9eb"
+        },
+        {
+          "line": 831,
+          "line_sha256": "a1d6a8148647946277353d9cc1eb554f5851a517899742764d74c63a7412b9eb"
+        },
+        {
+          "line": 863,
+          "line_sha256": "a1d6a8148647946277353d9cc1eb554f5851a517899742764d74c63a7412b9eb"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Queries/OpenData/UniversityContactQueryService.cs",
+      "sha256": "f9cfd6e7d67aa1f1c20d2ed371deab3b0a1eeaf734541ae9f96b3550924d9bb0",
+      "category": "READ_REFERENCE",
+      "rationale": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 64,
+          "line_sha256": "6d253d04d7f30c592e883af7dcdc001c535ec6fc572821401329f6d8fdc7602a"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Queries/UserQueries.cs",
+      "sha256": "f2c9c430673d27b527722e89b5e51d7f7f82bc5a916abd724929818102b21716",
+      "category": "READ_REFERENCE",
+      "rationale": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 21,
+          "line_sha256": "d9af6f5bf158fcb5399d57ff819b512412ec6b98dca93d8dc67a27990e7a1833"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmQueryBook.cs",
+      "sha256": "ef61834e89ec8647d8056468f5a4ef8c2b4d6999004e78a56f8d9bd95cda60bb",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 864,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 872,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 880,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 889,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 898,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+      "sha256": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "GetPeriod唯讀SYS_B_PERIOD；匯入方法有多個ExecuteSqlBulkInsert作用於Ulist資料表，不能把整個匯入工具宣稱唯讀。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 1528,
+          "line_sha256": "44bbef9731ab5cef674236faf49a3a121749b20cf71d95fd384f93e6cdf79422"
+        },
+        {
+          "line": 1539,
+          "line_sha256": "5aff3e3573f2a6ffb5e7f28ee87c6046cf5c8c0b3187688b2ef90e9ece9b7b13"
+        },
+        {
+          "line": 1612,
+          "line_sha256": "68e54b35aa10f4c7921ccdb4e7ae36518ffa1061de22a302e6fd571769d2f6c2"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+      "sha256": "5759020ce61868c70cd7350a39ee7af58fa9b9c16b55f558047591098697fdca",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 48,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 58,
+          "line_sha256": "191a2bb559a7456506c1bc1cf0a40708e430b276b663b7d883ad1de971bd0980"
+        },
+        {
+          "line": 73,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 82,
+          "line_sha256": "3f27cb07a986fee3daa807efe451704b88fdf4306d6c4f49c037aae6378ab403"
+        },
+        {
+          "line": 98,
+          "line_sha256": "53a6088a3fd84aad95e873d5926531f6b09492c58b603b24d44df271b0207528"
+        },
+        {
+          "line": 109,
+          "line_sha256": "191a2bb559a7456506c1bc1cf0a40708e430b276b663b7d883ad1de971bd0980"
+        },
+        {
+          "line": 172,
+          "line_sha256": "578889efdb451b4f43f439d06df81090ec165c6a82ff0598832d1119ca53887c"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+      "sha256": "c2925c14f4ea67d01ba96ba28a3f32040023a722bb53347a9568745a5af5a6cd",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 108,
+          "line_sha256": "31c48df24e80a18dc4ed2c9ebf9fcb871b467416152f0948376e8ffadac658da"
+        },
+        {
+          "line": 151,
+          "line_sha256": "31c48df24e80a18dc4ed2c9ebf9fcb871b467416152f0948376e8ffadac658da"
+        },
+        {
+          "line": 189,
+          "line_sha256": "31c48df24e80a18dc4ed2c9ebf9fcb871b467416152f0948376e8ffadac658da"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-financial-situation-bootstrap.py",
+      "sha256": "c95baf5c7e5f1a809e8fbefdc047dd850f77f4f45f468f6cdce185fefccc8cba",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 29,
+          "line_sha256": "2b146d902d0e04314887cfa563a9cab9beda6ff7de3c349483169c5c836f54e3"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-private-all-incomes-bootstrap.py",
+      "sha256": "3bb0aa745a0f6aaabaec27322ed76fa85fcd5567d2415669998b6b11ca6fc9e8",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 29,
+          "line_sha256": "2b146d902d0e04314887cfa563a9cab9beda6ff7de3c349483169c5c836f54e3"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-private-capital-expenditure-bootstrap.py",
+      "sha256": "80d7d4f0339c508cee3b53dd30274423758059b75e1ed6ea93220342d9bad290",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 29,
+          "line_sha256": "2b146d902d0e04314887cfa563a9cab9beda6ff7de3c349483169c5c836f54e3"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-private-current-expenditure-bootstrap.py",
+      "sha256": "68769b62b2c961825b42fe60e4ed70947eaee2c14ba230b0b80830a91a99d478",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 29,
+          "line_sha256": "2b146d902d0e04314887cfa563a9cab9beda6ff7de3c349483169c5c836f54e3"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "plan/reviews/migration-batch-closeout/2026-10-02-related-ratio-bootstrap.py",
+      "sha256": "4888464771ccc6222b6c062f7a2994087c54b30d64583528a462a6f9d07f6ba1",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 29,
+          "line_sha256": "2b146d902d0e04314887cfa563a9cab9beda6ff7de3c349483169c5c836f54e3"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/App_Start/IdentityConfig.cs",
+      "sha256": "28623739f1f9b64c304308a688e32d7c980a59820b6d0b50c22f437f28a45927",
+      "category": "AUTH_SHARED_WRITER",
+      "rationale": "FindAsync呼叫IsExistUser，失敗計數更新由SysUserService執行；不是純讀登入查詢。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 119,
+          "line_sha256": "fae7fe3fbecf721ca6df587cd52a6cb0652fbee58aee01e0ee5c29398de542da"
+        },
+        {
+          "line": 120,
+          "line_sha256": "0c4c8de9d9565deec7bdd03f8f35de1eca5659731650ae50d2a1dcee8f4c277b"
+        },
+        {
+          "line": 248,
+          "line_sha256": "0a5e955565a819aac2b132643472a52c5b4839eaa3228a83d56a0ba2542b12fe"
+        },
+        {
+          "line": 252,
+          "line_sha256": "0cda3019800416c570e32cd7b6a90e4d1ee07c8a2ed07429e53d8e2269c6aa49"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/App_Start/StartupAuth.cs",
+      "sha256": "1fc99b53dd2ca632a29f7a60f94c0f9abc667025fefe5c395e1e492398716515",
+      "category": "AUTH_OR_DI_BOUNDARY",
+      "rationale": "既有驗登入／DI註冊依賴；不等於新API資源授權或新登入實作。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilterAttribute"
+      ],
+      "anchors": [
+        {
+          "line": 100,
+          "line_sha256": "cedf1c8000b0b6db8dde4d888556715f1e3bbb8d8fe79d121b900f6372695162"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/App_Start/UnityConfig.cs",
+      "sha256": "27c0df4fbeb2f9030d8257d68032fa52d452e956d9c937960a946f522487f36e",
+      "category": "AUTH_OR_DI_BOUNDARY",
+      "rationale": "既有驗登入／DI註冊依賴；不等於新API資源授權或新登入實作。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "IQaOpenDataStatAuditForm",
+        "IQaOpenDataStatAuditResult",
+        "IQaOpenDataStatAuditResultService",
+        "IQaOpenDataStatFormAuditService",
+        "IQaOpendataStatAuditSignatureService",
+        "ISysFileService",
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+        "QaOpenDataCurrentStatusService",
+        "QaOpenDataStatAuditForm",
+        "QaOpenDataStatAuditResult",
+        "QaOpenDataStatAuditResultService",
+        "QaOpenDataStatFormAuditService",
+        "QaOpendataStatAuditSignatureService",
+        "SysFileService"
+      ],
+      "anchors": [
+        {
+          "line": 97,
+          "line_sha256": "101ac25e1d6e4c53ff56819ef149ec0ead10182dc03b37beaaa77ef5f30aa126"
+        },
+        {
+          "line": 99,
+          "line_sha256": "516ecd48e8a1cd9028cbb19d748a575fc31595296f5308e7f689844b74dc6a34"
+        },
+        {
+          "line": 100,
+          "line_sha256": "4f66e1e78487faf0aa7f898c83f4035fba40434d8beee327a5f02ae9c30ad75f"
+        },
+        {
+          "line": 103,
+          "line_sha256": "086449d77b1680d4ce089e994d0d3a9f9cd769c934f01d4a760e102286ce904f"
+        },
+        {
+          "line": 104,
+          "line_sha256": "432c0bd96c0b07a7235c939f05583326f7f369cc9be719d40d7faf5bcffc024d"
+        },
+        {
+          "line": 106,
+          "line_sha256": "0ff29de75d7098d549485bf6d3c83ce10b411748b499b1aa17cc0c41336b759d"
+        },
+        {
+          "line": 107,
+          "line_sha256": "040c2a71e63bcc85f46aec6b54005da2d71cd029ff6ffe57090f0d4dd677f705"
+        },
+        {
+          "line": 111,
+          "line_sha256": "bf3a88258169fb18f91bc4fab22f5328955ec7acbc71f5d4984aa415313b033c"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Account/AccountController.cs",
+      "sha256": "58036493f11f2e834d87aed3f98373eeb97bc201d2a201788366317897df3bbe",
+      "category": "AUTH_SHARED_WRITER",
+      "rationale": "Login呼叫FindAsync及ClearErrorTimes；ChangePassWord呼叫ChangePassword，均可能寫SYS_B_USER／LOG。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilter"
+      ],
+      "anchors": [
+        {
+          "line": 74,
+          "line_sha256": "05a8475feebbfea685ece06045be63722edc61bb2ade8060a9f03aed6d49f454"
+        },
+        {
+          "line": 79,
+          "line_sha256": "941b9a6025758989a62aa16189ed57b894f35985a776ed6817df098682985895"
+        },
+        {
+          "line": 112,
+          "line_sha256": "b104e94612a1a3c728915a79f81d31b8f47cc064be64bc4038db26814e060f46"
+        },
+        {
+          "line": 123,
+          "line_sha256": "b104e94612a1a3c728915a79f81d31b8f47cc064be64bc4038db26814e060f46"
+        },
+        {
+          "line": 128,
+          "line_sha256": "bc29ab1d8631514b6e9c00d843fccd5a636e32cf0cbfa4e3901f4415c6f97502"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/HomeController.cs",
+      "sha256": "a2980e51ba9f8c17bb85e9567e854a52211a146b2b6cb8753ad3da6983f13b42",
+      "category": "READ_REFERENCE",
+      "rationale": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "3322be6f82d97b355d133eedb57621fa32fc757deb09b4da0fd5bc5a91bcfea2"
+        },
+        {
+          "line": 20,
+          "line_sha256": "4e55da855530a215073ba6e60056d23f7dca9ffd444224978e054d7cecf9dc3d"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayContactController.cs",
+      "sha256": "de1564cd495d593185acc6d6130e70dce11deec253507728b86cd4ff545cd269",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY_CONTACT"
+      ],
+      "anchors": [
+        {
+          "line": 16,
+          "line_sha256": "4d075cbd6c2a5374564495075ee7bc0cd623f84809cdd32d5b0a4593a7fea7c0"
+        },
+        {
+          "line": 79,
+          "line_sha256": "96d7f7de486e8fb76d266ad6facf705cee534a0a6ad7afaa6862f05428b86317"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportDisplayController.cs",
+      "sha256": "d5a7e9c32cf7de154ecb1b8d592bd5d0dcbe1f58c2c7e7b76cb1a72cc29bf61e",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 25,
+          "line_sha256": "7cd9fdda28ccd4dda82ef6703b2fc6ba53ea5f1e4676c53d0551590d35d99b8e"
+        },
+        {
+          "line": 65,
+          "line_sha256": "829eb328f8fe893d55eb61c82a0f445d05bae912ed0fc741e7dc8c2ef1eb2867"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportGroupController.cs",
+      "sha256": "a7011925707bd09adae0632ed10441fc0d1d36cbceb594df769db7ce03b8f024",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 14,
+          "line_sha256": "6f09e0cd7112921762da76e9384a4b9192231fd0dcaf77aa8fb6537ca574cc12"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/ReportBaseSet/ReportOperatorController.cs",
+      "sha256": "e7d5ba351f85fb50bb11ddf4e1c5f1b97867edca149e20d8b3906478f9308857",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_OPERATOR"
+      ],
+      "anchors": [
+        {
+          "line": 17,
+          "line_sha256": "673f1c23b15dad2082f972153c1653992bd8b3cbaf3dcc95340b16c96f788077"
+        },
+        {
+          "line": 88,
+          "line_sha256": "535ed8e0576fde918efb8317063a52f677b8fc59bce45e36452a983f50849e44"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/PeriodController.cs",
+      "sha256": "a545b132d4f561f5cedbd4819535cd156b855fe11f2c33e689d1aefc275ba7cf",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 14,
+          "line_sha256": "6c5321182868ba27b825aba4c2e2e34ade649d5425f73bee67267af88c025d43"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SqcmUniversityController.cs",
+      "sha256": "6602cc7746d2bfd34e522056bf2f8b68fb5967fe009746d1990fdd08d1391f0a",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 78,
+          "line_sha256": "6d49d5ee7fc47f69ea2b537fd30f63002e9a08878c6fd2c017ce6309e6383252"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SwipEntityController.cs",
+      "sha256": "869d26009350b71b219655f10918314b074686f06edfabbefe997b13ab33c65a",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 74,
+          "line_sha256": "0a14e1d91ff26562439a9a3b5e9890bb45a3d923982fe6ac897f1526ea3740f0"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "sha256": "7c8ef44c161cb607c21384e827956e5034d7de559f7a65e798fcbc81513a85aa",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "ISysFileService",
+        "QaOpendataStatAuditSignature",
+        "QaOpendataStatAuditSignatureService",
+        "SYS_B_FILE"
+      ],
+      "anchors": [
+        {
+          "line": 21,
+          "line_sha256": "f4f3fc1cff90685af54e989768013596e1a70aead47418f42b5efe8fbc971403"
+        },
+        {
+          "line": 23,
+          "line_sha256": "291584da2b7a8dbc281c8e53af43bde9b2acea216f14232490b204bec01d4ac0"
+        },
+        {
+          "line": 51,
+          "line_sha256": "fdcd1b5cbddaf6a887f76e77a72d7984bd09cba4ce241c4a2815d8f7650a1394"
+        },
+        {
+          "line": 52,
+          "line_sha256": "175ca733e4c670b4a12cdee24e97b11a5f3a79a8d430ff4f22d6239e3a97eab2"
+        },
+        {
+          "line": 59,
+          "line_sha256": "4ad02c7f55bab662debdfc8ef16d23caa467454f61e29df2c7c536b9f14a2dce"
+        },
+        {
+          "line": 105,
+          "line_sha256": "3ed1db5a9f59051aecd39cc818b455187ba8e6ee279df6be04daae18d9a56514"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysStepUserController.cs",
+      "sha256": "9eac0ffc61e5438bc8724b1352c14caeebe85014ab56423ac736534355c8ba64",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 57,
+          "line_sha256": "bc170cf42e8798aeefd592d96948d40f9a083c725da05c1d16e23f907f683fd9"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UniversityMtlController.cs",
+      "sha256": "e39b058f8319abfc5dc052ae39d2144865de96aff7bf1def86f3054c00397241",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 21,
+          "line_sha256": "194f204b88daeafbcbe8326c2a43b5e06a45742501af80b265f7a5683ff536c2"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserController.cs",
+      "sha256": "39818b4eeb465a3529c49ecdb9a9bb5cf776169bd8f3f0e635d047ae34f6b84b",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 22,
+          "line_sha256": "d38daa845c4da21201c036d2e565fa9c1929210c9561c97d98215045db94697c"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupController.cs",
+      "sha256": "e0db5d3f560d2284746ee291a93af6be8f1877c31ffe75f950ede2e53a958fc4",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 14,
+          "line_sha256": "719866b92a98bf83d77f3e4526c3ca5707e81eaf84724288fe844282fc1def25"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupFunctionController.cs",
+      "sha256": "d0d37c348a577cab72deb196e489dc30b6337ab43f483c474709ff7c5b7c14a4",
+      "category": "EXTERNAL_MODULE_BOUNDARY",
+      "rationale": "共用物件供其他功能讀取／選項；該功能可寫自己的資料，僅界定與本次物件的關係。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 49,
+          "line_sha256": "e3ee74e3db21d310060908a917bfd9ae2ab5037febf7b919c815efccbf4fa6b9"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/UserGroupMatchController.cs",
+      "sha256": "ac704d42659ad71f4146245ea6db9fa17f3397541f4410c320c1fe283c36b239",
+      "category": "SHARED_MAINTENANCE",
+      "rationale": "共用主檔及檔案維護；承接SW01-SW09及W03/W04，不搬入整套主檔功能。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER",
+        "SYS_B_USER_GROUP_MATCH"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "c1a9fd155633ae79f1e1a54c19724c7a4488d78dc5da8693a55fe8ad53bf1d41"
+        },
+        {
+          "line": 57,
+          "line_sha256": "bc170cf42e8798aeefd592d96948d40f9a083c725da05c1d16e23f907f683fd9"
+        },
+        {
+          "line": 58,
+          "line_sha256": "718e4b2e89017c3273d23b709c0793969a01bea5a32dc16a04d837b890e97a14"
+        },
+        {
+          "line": 94,
+          "line_sha256": "ea96510f1c10523da8cc334acfd76491ef77c2e1dfa90c581c9d7f6e8cd256ef"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "sha256": "7aa1fe5698d8dd9eb1609fc5999375b2aff52dca38af0003d551a7642902698a",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+        "QaOpenDataStatAuditNotifyService"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "ba1bb90bb6a9f8590cebf415cda73306d74f0d8af6dc3d383d30a66cf870323d"
+        },
+        {
+          "line": 21,
+          "line_sha256": "ef4349fae6fbadd4b97ce3a9e75b520005ab7ba5b88c8603ce94a4515b4acc4c"
+        },
+        {
+          "line": 23,
+          "line_sha256": "c29af98308f22c11e77ed7a4af3cd74989856a4c98177339c2af4cd9b2a3cac6"
+        },
+        {
+          "line": 80,
+          "line_sha256": "bed02e723b06d96c5bc73b82eab120cebbdf5318381a7bfb77f8930284388092"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "sha256": "c7ead4a8c24de540f75ee7e0a3b7f1d67af346d06082e4069f2c1c4b050e8761",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "IQaOpenDataStatAuditResult",
+        "IQaOpenDataStatAuditResultService",
+        "QA_OPENDATA_STAT_AUDIT_RESULT",
+        "QaOpenDataStatAuditResult"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "e0f0e4ac5906bee5f5e1230d2c635f66f7132ffb017cb6efa418160469e3c16c"
+        },
+        {
+          "line": 21,
+          "line_sha256": "22008a42d5a5f5b1619b9af09dcf29b81a2908791723848ea15621e3b7c11444"
+        },
+        {
+          "line": 23,
+          "line_sha256": "e6e30e3947945186b96ef115cf26baf113519cfa9dd4442cd9f538552b4f22e4"
+        },
+        {
+          "line": 27,
+          "line_sha256": "b118567e0eb2ca0dbc380548f683c73ccf0e83c2b78be62dfda3e74b00db6d77"
+        },
+        {
+          "line": 70,
+          "line_sha256": "f01ca12faa4e46ebebe969149e739196934ed5082fe7ee83ef6c7edcf13afe90"
+        },
+        {
+          "line": 128,
+          "line_sha256": "a5adf969dab66d18cb7995011562bddfadd88c79345cf8a9721e0cb0819110a8"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "IQaOpenDataStatAuditForm",
+        "IQaOpenDataStatAuditResultService",
+        "IQaOpenDataStatFormAuditService",
+        "QA_OPENDATA_STAT_AUDIT_FORM",
+        "SBRD_UNIVERSITY_MTL",
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_GROUP",
+        "SYS_B_PERIOD",
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 24,
+          "line_sha256": "7878484579ccaf09e8d10bbb823c95a8b5907786042622dc67b5af394ced348b"
+        },
+        {
+          "line": 26,
+          "line_sha256": "242a38d3e95acf204b994ab62452edd63ae007c4a9b42e186803e6e32cb5ed53"
+        },
+        {
+          "line": 27,
+          "line_sha256": "ef4349fae6fbadd4b97ce3a9e75b520005ab7ba5b88c8603ce94a4515b4acc4c"
+        },
+        {
+          "line": 28,
+          "line_sha256": "6cf74ac4d50bc5c2053e5c36b76bce294279c6ffb64c17c38275caa499036a74"
+        },
+        {
+          "line": 36,
+          "line_sha256": "717d00586d1fc06fcff42d31575e59018388f4026cf0f50b6594b5d9178b7a3a"
+        },
+        {
+          "line": 37,
+          "line_sha256": "09f80c6c54275ec3a433a417a0c78e414813d60eb31102490fd7371de42fb732"
+        },
+        {
+          "line": 38,
+          "line_sha256": "26244618aec9eadde300b81e9091ead8a238c179ea71fe1e26da380b1da7e9d7"
+        },
+        {
+          "line": 66,
+          "line_sha256": "1250d10d60a6cfe7578be78086c536b27159f4cb1270364845d9b9a57375bca8"
+        },
+        {
+          "line": 67,
+          "line_sha256": "2ffb3094d41072b4279e9d2fe42a4930e2435ab3b082926c32994c92648c04c7"
+        },
+        {
+          "line": 126,
+          "line_sha256": "b45a2d3582fcedf5205438c69e12f595bfe401cadfc35e3962f9d50eeafb548d"
+        },
+        {
+          "line": 132,
+          "line_sha256": "90cb323ec72c583469904801db9a1591112f5c55797a0a6db94a00fe61a3301f"
+        },
+        {
+          "line": 153,
+          "line_sha256": "61ae57b1816eb2653c6017885deb675e27ebb55f0f4abfcd024b2fc0310fb153"
+        },
+        {
+          "line": 154,
+          "line_sha256": "6903f9674561ad3d85735ee62dd3674bdfd7e04307275e4a25969ecfe3d75e7a"
+        },
+        {
+          "line": 155,
+          "line_sha256": "da27349a03e05729217b04d2502dd7120e365878baec997a9b8c4f17f0f3efe7"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "IQaOpenDataCurrentStatusService",
+        "IQaOpendataStatAuditSignature",
+        "IQaOpendataStatAuditSignatureService",
+        "ISysFileService",
+        "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+        "QaOpendataStatAuditSignature",
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 26,
+          "line_sha256": "55558bb7edc5457cbb46f2ee32cb0de22e2689f0cd77fb2dc52274cfc6ef1f16"
+        },
+        {
+          "line": 28,
+          "line_sha256": "ef4349fae6fbadd4b97ce3a9e75b520005ab7ba5b88c8603ce94a4515b4acc4c"
+        },
+        {
+          "line": 29,
+          "line_sha256": "671b211407db586ee26858ec59c4a79a4be34ccf8f2ce138e19edf5132615f2b"
+        },
+        {
+          "line": 31,
+          "line_sha256": "4912bcd078f0925cb138fd8559a32729e0deab4d6b76b8107d0d801475c9d38f"
+        },
+        {
+          "line": 35,
+          "line_sha256": "22a3d2cb982808f87c6668ff7444811c2497d79eedddea095cfd7b6bf85ae368"
+        },
+        {
+          "line": 36,
+          "line_sha256": "09f80c6c54275ec3a433a417a0c78e414813d60eb31102490fd7371de42fb732"
+        },
+        {
+          "line": 38,
+          "line_sha256": "78893587bbbb9049c515c42fcbb40bfc08964a9905815366a7a65d0515319846"
+        },
+        {
+          "line": 48,
+          "line_sha256": "79c7f2782967eb2a772f2c1a8061378be81ce5c6d47bce83e7192b59b21d3c8d"
+        },
+        {
+          "line": 126,
+          "line_sha256": "91885016df6ce4920887d76db9f7e56718057f84b6056e29fc326278bb52613b"
+        },
+        {
+          "line": 127,
+          "line_sha256": "9da5926114b572052e1f56cf756b326434537fea9d0f398006febbbb4b215bed"
+        },
+        {
+          "line": 138,
+          "line_sha256": "7f2e179ce318774749b8385a78297fbf6d7ed36b522ca569978c81d854908819"
+        },
+        {
+          "line": 189,
+          "line_sha256": "b45a2d3582fcedf5205438c69e12f595bfe401cadfc35e3962f9d50eeafb548d"
+        },
+        {
+          "line": 195,
+          "line_sha256": "f27ba0ec296efe651f9035b6b325446b5238c7e0a435832dea344663a9dde651"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Home/Index.cshtml",
+      "sha256": "c19db01abdccd175dd7b1e4d8f17435084376ca07468873e2c9693fec8d5777a",
+      "category": "LEGACY_UI",
+      "rationale": "畫面／導航／子action引用；後端能力與授權另查，不能用按鈕有無決定可達性。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QaOpendataStatAuditSignature"
+      ],
+      "anchors": [
+        {
+          "line": 171,
+          "line_sha256": "4e89e5add18ac25e5c7e13dbaee2641ceb752e3bba12b8ddc2f899938dd45ea9"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatAuditResult/_QaOpenDataStatAuditResultList.cshtml",
+      "sha256": "7c1b5974a803513d7828a805738487c63bd9a52e0fb5d774abe3ba5257b7d50b",
+      "category": "LEGACY_UI",
+      "rationale": "畫面／導航／子action引用；後端能力與授權另查，不能用按鈕有無決定可達性。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QaOpendataStatAuditSignature"
+      ],
+      "anchors": [
+        {
+          "line": 63,
+          "line_sha256": "547af212f74947e7a51fbb65058a0ff7f46a9a14cf03f721cec92863d708c939"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/QaOpenDataStatFormEdit.cshtml",
+      "sha256": "14a8d8be36602b089c1b6ac13ff5173fa956094db5db33eed7881355e787a9b1",
+      "category": "LEGACY_UI",
+      "rationale": "畫面／導航／子action引用；後端能力與授權另查，不能用按鈕有無決定可達性。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QaOpenDataStatAuditResult"
+      ],
+      "anchors": [
+        {
+          "line": 58,
+          "line_sha256": "6e499db25e751134c3a5232fdbfb4ce7853b6fb81bb5f141b1f1699a0bd5c042"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpendataStatAuditSignature/QaOpenDataStatAuditSignatureEdit.cshtml",
+      "sha256": "19d9c38158f68bdea215c6b4ec78f3a802c3ef341eefdc80791476fc97e9b3e3",
+      "category": "LEGACY_UI",
+      "rationale": "畫面／導航／子action引用；後端能力與授權另查，不能用按鈕有無決定可達性。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "QaOpendataStatAuditSignature"
+      ],
+      "anchors": [
+        {
+          "line": 109,
+          "line_sha256": "81c4c7670cec80f2284b35217442960cc31b1fd2728c179dd06e4db19b6583be"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/DownloadController.cs",
+      "sha256": "1a035bc0681e553a64c5e4cfa62f0f198d6fc96f920fb4270af2009942cf5be6",
+      "category": "READ_REFERENCE",
+      "rationale": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY"
+      ],
+      "anchors": [
+        {
+          "line": 58,
+          "line_sha256": "06632662250098c891aa3d49092b6c2cc5981233c6a7a532e1b1ca08d2a6590c"
+        },
+        {
+          "line": 81,
+          "line_sha256": "30de5a135a139ce4eb926a5b81d1facdb72b17f9000bd43fc402ad422104c853"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/Report/ReportController.cs",
+      "sha256": "bf192a900cfeccac8eeb8e579343b0e847d6141693cd654e0c22ac8e5e3b9699",
+      "category": "READ_REFERENCE",
+      "rationale": "本次指定物件引用為SELECT/LINQ查詢；不把外部模組的其他資料寫入混作Verification寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBR_REPORT_DISPLAY",
+        "SBR_REPORT_GROUP"
+      ],
+      "anchors": [
+        {
+          "line": 34,
+          "line_sha256": "30d42cb91c35096094bb968718ecfef177c10a3100c21ac544fb63fcadd1ff6c"
+        },
+        {
+          "line": 35,
+          "line_sha256": "6a7563ec3153829d7fe406545f7a23bc1cf29131ebbfeadc33f4085500f14527"
+        },
+        {
+          "line": 38,
+          "line_sha256": "6745f7e64ab7d681123b29ae8321eca1d4a29d0efdba6155007dc5159221869f"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/DetailBaseController.cs",
+      "sha256": "6af0e4a6e3c463f9042ab16978acd10bbd1962639834449b9db2f779fea65ed1",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilter"
+      ],
+      "anchors": [
+        {
+          "line": 29,
+          "line_sha256": "fe0f84b5689dd4b7227123e073ccae997e6e06fa14a2283afe5a9bd6a0e8649a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/EditBaseController.cs",
+      "sha256": "bb622c95f677efcf7ad6ec424ddca8a49eb277197ccc4a1d4b836163582ad509",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilter"
+      ],
+      "anchors": [
+        {
+          "line": 26,
+          "line_sha256": "fe0f84b5689dd4b7227123e073ccae997e6e06fa14a2283afe5a9bd6a0e8649a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/EditFormBaseController.cs",
+      "sha256": "136be850e207196d8e6a1b677d8fa18aa11c30af88f412b64b1c10371f67d801",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilter"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "fe0f84b5689dd4b7227123e073ccae997e6e06fa14a2283afe5a9bd6a0e8649a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterBaseController.cs",
+      "sha256": "d5c63f808f303220ce1a6f6f8d393ae2ec612837d2fc993855ed6e73a89d1377",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilter"
+      ],
+      "anchors": [
+        {
+          "line": 26,
+          "line_sha256": "fe0f84b5689dd4b7227123e073ccae997e6e06fa14a2283afe5a9bd6a0e8649a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/review/sources.json",
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json",
+        "external/as-is-candidates/verification/baseline/dynamic-dependencies.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterFormBaseController.cs",
+      "sha256": "17bde8e7dba6ead118825d956e28f8422719c8c3e5c72158eb0f5c66d0e4e52d",
+      "category": "CORE_CHAIN",
+      "rationale": "Qa應用／領域與共用CRUD骨幹；承接已走查W01-W05，分類不證明執行時交易或授權。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SessionExpireFilter"
+      ],
+      "anchors": [
+        {
+          "line": 12,
+          "line_sha256": "fe0f84b5689dd4b7227123e073ccae997e6e06fa14a2283afe5a9bd6a0e8649a"
+        }
+      ],
+      "prior_evidence_refs": [
+        "external/as-is-candidates/verification/baseline/shared-write-paths.json"
+      ],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "slnOpenInfo/Models/IdentityModels.cs",
+      "sha256": "4fb18774826fcc50098f7b69cfd07f558217219c859bbab9b15e7e24cfe5a261",
+      "category": "AUTH_SHARED_WRITER",
+      "rationale": "UpdateAsync經SysUserService.Update更新使用者；ApplicationDbContext建構時Database.Initialize(true)，initializer實際行為待部署設定；未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_USER"
+      ],
+      "anchors": [
+        {
+          "line": 36,
+          "line_sha256": "14c6863ea242da6ae343f4d79106df5285c9a47f804b23e8ead9b790add8c33d"
+        },
+        {
+          "line": 39,
+          "line_sha256": "9cb674246d4d1162f11086624c708195b11cede9965c6597122800715e4639f6"
+        },
+        {
+          "line": 96,
+          "line_sha256": "0ed2801021e1048ba1cb3305b7f266e18a051077b4088dbb9a4e92fc73577b0c"
+        },
+        {
+          "line": 103,
+          "line_sha256": "7cf230bf60cfcc5a7fef44d44e89bf2a69b402db2a25ddbcd6176af9ffc5894a"
+        },
+        {
+          "line": 119,
+          "line_sha256": "fbf9861ff9514c04152202ec77b5b3cb26aaf25555dbf7a5788ccafc27b3e1ab"
+        },
+        {
+          "line": 122,
+          "line_sha256": "0266602c91aba0d26bffdc9a7537ab21fc2581eb68698d989e95d130f728a0ee"
+        },
+        {
+          "line": 138,
+          "line_sha256": "fbf9861ff9514c04152202ec77b5b3cb26aaf25555dbf7a5788ccafc27b3e1ab"
+        },
+        {
+          "line": 140,
+          "line_sha256": "0ad96e450528eb2609fc33f1260b4618a182807bbd5fd88d647da7cb5817b503"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/moe-lecture-info/physical-projection/reproduce/run_acceptance.py",
+      "sha256": "47de7c797dbbea7e244050644e282b9becea4e2cd96ba3b5f96b8a7e809f6c14",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 45,
+          "line_sha256": "942bda99db031faceaf2955b1335876fca1e2d467399705670db9e5c3c097983"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/read_baseline.py",
+      "sha256": "1736e153f13410082ffabda2f839ba99a6d2333cc79ca35869a89717d02b5f41",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 12,
+          "line_sha256": "92a69c70bc75e1211fefe12ae7d52c6cfbf0bb884230eca34d90a792583c9b9b"
+        },
+        {
+          "line": 13,
+          "line_sha256": "dbdab264422d94ed5a698ad2207d76758d8278829084eb5723cf90d60252bce3"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/docs/school/report-migration/teacher-teaching-ratio/normalization/reproduce/run_acceptance.py",
+      "sha256": "0ea4c13c100453857260f95b981a3377ac1d7a1615d61ccc5a773f19b62dbb90",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 30,
+          "line_sha256": "a49bea97cb99c03b94081b00c7e137e0e14d233ef43e5b29ecf81c8e686e1811"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/docs/student/report-migration/stage-role-audit-2026-10-01/registration/capture-db.py",
+      "sha256": "3ca73fac97ce9ae0ab1e09cf3c47e9a39e575125b669e63f96cbd33960b0cf37",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 20,
+          "line_sha256": "72efba76eeeb16921eda353a4bb65427734a46ba2cc8795e581b74068c8d59b2"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/docs/teacher/report-migration/teacher-integration/bootstrap-schema-gate.sql",
+      "sha256": "3297053a9edff7cf32e5aef12e9f48299af30ad0d048783234cc3001fbe0e6d5",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 71,
+          "line_sha256": "446a548f6e977c8bd8e37f118d8dba1c6552181ece53a22075324fc44de215be"
+        },
+        {
+          "line": 74,
+          "line_sha256": "fc82297b379e523bdf1356c22a24e9f63a751d6e9ec347dcbc61f96758fcb6cb"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/src/IPWeb.ReportImport.Cli/Queries/MoeLectureInfoCurrentSchoolQueryService.cs",
+      "sha256": "dd748e09993bdba2c88865be68577d5dbaf2a31f0a4dc6c9fb12ca16b03fcf63",
+      "category": "READ_REFERENCE",
+      "rationale": "學校名稱／Current檢查查詢，不是學校主檔寫入。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 15,
+          "line_sha256": "8066a7b2b1cd7f461df06a2b29e82bfa33d6e37b68995fe7aae9c20db5233729"
+        },
+        {
+          "line": 16,
+          "line_sha256": "1b06e12dbcd7a4514619ab029a5148d914ef8a086b5fbede54932013743b033d"
+        },
+        {
+          "line": 32,
+          "line_sha256": "7ae79ab9b9d50c27957d4e462d8ddfe157c349189363c288f2eb7053f0841643"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/src/IPWeb.ReportImport.Cli/School/PeriodKeyResolvers.cs",
+      "sha256": "4b6f8a3e8763d07edec1a54cc2bfbaa0f2fc1267e2c4dedb33572743ba02326a",
+      "category": "READ_REFERENCE",
+      "rationale": "SELECT期別鍵，缺少時拋例外，沒有自行INSERT期別。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 19,
+          "line_sha256": "0c7c473e9efef610ed3e190f9058e778cf61328443519af0388e6668e93b79ff"
+        },
+        {
+          "line": 22,
+          "line_sha256": "d76b35cbe813d87520256ab4b0fd1f45cbae4d2e4254be1bb44bd636ef8e2f13"
+        },
+        {
+          "line": 39,
+          "line_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.AccountingImport.IntegrationTests/StatTeacherIntegrationPeriodSqlTests.cs",
+      "sha256": "a29fe996451565790428fb5240f00a513cc748214ba20eff7e046a614189febc",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 20,
+          "line_sha256": "2fe341c04a0a71232df47bb3685d2a67e397ec3092667cb1783fdc95fb14e590"
+        },
+        {
+          "line": 41,
+          "line_sha256": "07f8d16da90b48c602ee7acc9b67047e4760b7c17442289afef743081646b773"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tests/IPWeb.AccountingImport.UnitTests/School/School04_MoeLectureInfo/MoeLectureInfoTests.cs",
+      "sha256": "17adf64092539fca0be754bd03422269b7c9b7a7acf6468905e3cd35620cd545",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 452,
+          "line_sha256": "8a3818ef14aaa4d49afa53252f966bfcb3726864a2816d0b4ac2493b02b0305e"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/bootstrap_acceptance_db.py",
+      "sha256": "ca9040c8fd808dfaf49b7bb2f5396c8f06ad28fcae20183e478aa4356ed50c49",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "render產生測試DDL及SYS_B_PERIOD等seed文字；不得在現行DB執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 65,
+          "line_sha256": "006faa322092ebb409292d50a424aaa78097593d89d39a67671c7d92868ba1ea"
+        },
+        {
+          "line": 73,
+          "line_sha256": "67d1092cd37d6aef7263f397a72f4ee7b34b7c43480cd2199e0c5519613eba5a"
+        },
+        {
+          "line": 474,
+          "line_sha256": "6e3c16eda7901c0932940e23ced277fc2dfabcb20c010781e2351916c64f5836"
+        },
+        {
+          "line": 578,
+          "line_sha256": "62e92ea4061a64ddfa0a482e8641dbd970fd886e7364000a21b6ab1e36079ec3"
+        },
+        {
+          "line": 643,
+          "line_sha256": "3f5aaaa84c5d0d3f446b1b86153a13150daf8e77a5cd52a1be19d76871052c61"
+        },
+        {
+          "line": 645,
+          "line_sha256": "38dcbfef037b6e2d2a67a5af14d412dc7d537a99505e62119ca7b93c78d5384b"
+        },
+        {
+          "line": 686,
+          "line_sha256": "11b136eca59c6fd6a5c76d87e95287449ace88667a1f8dee7a160a0ede9d3fc4"
+        },
+        {
+          "line": 714,
+          "line_sha256": "340c9a746ed1794c7dfde60b7c33a75ea1352138971f81d43304eaf008b58133"
+        },
+        {
+          "line": 720,
+          "line_sha256": "850cf4be9d872bf14237ebe2b4505af80b734bbcec93090b05474cce8c02452f"
+        },
+        {
+          "line": 801,
+          "line_sha256": "fc0d9e6f3c34d43a6fc1be10b095ac119f655bb2ce55964240e014e3949afee9"
+        },
+        {
+          "line": 850,
+          "line_sha256": "12ac55adfbc6150e12449707e62988efa5ad77d99642de979391d4a7f4537505"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_authorization_acceptance.py",
+      "sha256": "7cbe209db55904cd99a4b394f2c21403860068e29ee3a758ec13efa8dd6f644f",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 113,
+          "line_sha256": "6835dd9e364947cd626c9e7c2e0fd579c9867f0fa29165361e4b38a8e8d60154"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_cooperative_acceptance.py",
+      "sha256": "9e3eff7d09422de321ac721085d0bdb9b55cb977f54a6a1e398ce9dbc31d4081",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 137,
+          "line_sha256": "6835dd9e364947cd626c9e7c2e0fd579c9867f0fa29165361e4b38a8e8d60154"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/research_spin_out_acceptance.py",
+      "sha256": "de28c0f210c67669d472f9838daef031cc872137847e803568e1db6636021f10",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 137,
+          "line_sha256": "6835dd9e364947cd626c9e7c2e0fd579c9867f0fa29165361e4b38a8e8d60154"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/school_moe_lecture_info_acceptance.py",
+      "sha256": "68523b5636fbdeacd94e86149892fb8147094d3657d85f0fc715c7525b7f0d62",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SBRD_UNIVERSITY_MTL"
+      ],
+      "anchors": [
+        {
+          "line": 124,
+          "line_sha256": "e6a5a274ca1d84c42b579ce012b0618a9c206c37c597b382aa809e41ea7d0ac4"
+        },
+        {
+          "line": 125,
+          "line_sha256": "9f7df2c2101f073a06794ffaab15ce61ff1997a4f11f91eb7f4fcfe0b2bbe8a1"
+        },
+        {
+          "line": 135,
+          "line_sha256": "56a78ad53aafc2fe93eff5dc5e8f4621c8fffeb5742a1d964824835a401d49cc"
+        },
+        {
+          "line": 160,
+          "line_sha256": "2d0ad3ec428803620768941469bdf4d954c89c4dd41a000b761a8cc3a0be19e4"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/school_teacher_teaching_ratio_acceptance.py",
+      "sha256": "d01ab2db95672ac96a3e10b834de71bdaad57d4f4ebedda193b0a951b85d0a07",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "驗收／模擬／快照工具的引用；可能產生或執行DDL/DML，不當成現行部署寫入證據，本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 109,
+          "line_sha256": "a49bea97cb99c03b94081b00c7e137e0e14d233ef43e5b29ecf81c8e686e1811"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/snapshot_student_references.py",
+      "sha256": "dda05f908c01cc282839437c6285b9149d83dab7968fccab141fecb8bf1eecb5",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "從指定來源capture metadata／參考資料，產生本地建庫／seed文字；本輪未執行，原始快照可能含稽核識別。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 16,
+          "line_sha256": "6a8820ea5f40a31acf18b431398a360d575fd2adc3f15200f8b49a9b9f1a88a2"
+        },
+        {
+          "line": 91,
+          "line_sha256": "3ecf56c0d6a3e21d6790e66f85323aa93c1b17989dff0e23f43645a5a2897dbb"
+        },
+        {
+          "line": 178,
+          "line_sha256": "2c4c5b0ebed3de9b574a3757903571ebf0dcaec6764f9f8d245ce0740a619321"
+        },
+        {
+          "line": 199,
+          "line_sha256": "5f73e124d0571298a3e75a688e6c98ab7bc88ccd74fb404e673fd51e18ac9202"
+        },
+        {
+          "line": 212,
+          "line_sha256": "cfd14eb532b16f958109cd2a308e0963b64abe780a9e3332ccb2b6e68b630add"
+        },
+        {
+          "line": 220,
+          "line_sha256": "2c47a09f46e054e0c15b9554ba2dfc12d30a9f776c9f178161f2b43423cfc85b"
+        },
+        {
+          "line": 227,
+          "line_sha256": "db9f12a6955cdf963ee6fe40abee0918635df60e8522535815de7a3a3e331d1d"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "src/cli/tools/acceptance/snapshot_teacher_references.py",
+      "sha256": "4fdf411c49a2b2b18d33b54c4c0334417bcb3a771f77e3b4d9e81ee7e9f67268",
+      "category": "TEST_OR_REPRODUCTION_TOOL",
+      "rationale": "唯讀來源metadata／View與參考資料，產生隔離重現SQL；本輪未執行。",
+      "review_scope": "candidate references and enclosing responsibility; not all runtime behavior",
+      "symbols": [
+        "SYS_B_PERIOD"
+      ],
+      "anchors": [
+        {
+          "line": 17,
+          "line_sha256": "7a4be7fca5a7264ce883899f35a7ee1d2046bc4a8a1758c3ee3b12a58907178b"
+        },
+        {
+          "line": 29,
+          "line_sha256": "302a8a20a0501af57fd3412b2a7ec2cddced418c17696cdf134c0dc194f3146b"
+        },
+        {
+          "line": 60,
+          "line_sha256": "d76278afc6bc083241331ec6a25e7f31ad9768141847368d9684e85be08a15cb"
+        },
+        {
+          "line": 77,
+          "line_sha256": "920742f3fccc04e93b684629937938612d13cb8de0f8796adf883e16e00fd136"
+        },
+        {
+          "line": 95,
+          "line_sha256": "80feb50303ac46c5209969b097ea45c4ddc588c32b2a54f3406263ea53639db2"
+        },
+        {
+          "line": 103,
+          "line_sha256": "2c47a09f46e054e0c15b9554ba2dfc12d30a9f776c9f178161f2b43423cfc85b"
+        }
+      ],
+      "prior_evidence_refs": [],
+      "deployment_status": "NOT_VERIFIED"
+    }
+  ],
+  "limitations": [
+    "One disposition per existing candidate; not a new whole-repository discovery or formal call graph proof.",
+    "No excluded Controller source was read; related Service entries are boundary-only.",
+    "Static writes, generated SQL, test fixtures and deployed operations are distinct; no source program was executed.",
+    "Dynamic SQL, scheduled jobs, direct maintenance and actual deployment still need external evidence."
+  ]
+}

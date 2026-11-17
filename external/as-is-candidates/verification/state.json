@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 19,
+  "state_revision": 20,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T21:43:23.485064+00:00",
+  "updated_at": "2026-11-17T21:52:24.829744+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -104,24 +104,25 @@
     "resume_guide": "external/as-is-candidates/verification/work-items/goal-runbook.md",
     "active_goal_thread_id": "01a1e83a-e5a4-7a61-a150-3a8679f10686",
     "activation_evidence": "create_goal succeeded; get_goal confirmed active. Tool exposes threadId, not a separate goal ID.",
-    "blocking_audit_ref": "external/as-is-candidates/verification/baseline/blocked-audit.json",
+    "blocking_audit_ref": "external/as-is-candidates/verification/baseline/review-readiness.md",
     "resume_observation": {
       "user_set_status": "active",
       "fresh_blocked_audit": true,
-      "consecutive_blocked_goal_turns": 0
+      "consecutive_blocked_goal_turns": 3,
+      "note": "本次恢復後的不同goal turn 0009/0010/0011持續同一外部缺口；0011收尾後已無可獨立完成的必要工作，提交核對後依工具規則blocked。"
     }
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "BASELINE_SOURCE_DISPOSITION_PENDING",
-    "active_round_id": "WI-01-0010",
+    "status": "WAITING_EXTERNAL_BASELINE_EVIDENCE",
+    "active_round_id": "WI-01-0011",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CLASSIFY_EXISTING_REFERENCE_CANDIDATES",
+      "kind": "WAIT_FOR_BASELINE_EVIDENCE_AND_INDEPENDENT_REVIEW",
       "target": "WI-01",
-      "description": "核對本輪提交；依repo-references.json對165個候選檔逐一分類並核對必要寫入／消費路徑，以有限範圍補齊WI-01來源覆蓋；外部4項缺口維持待回覆。"
+      "description": "等待READY-01–04具體證據或審查安排；收到後先核對來源／版本與本輪commit，再續WI-01。未結案不跳WI-02；不重做已完成分類，不擴張legacy模擬或製造空提交。"
     }
   },
   "authorization": {
@@ -166,10 +167,11 @@
       "source_database": "IP_114_PRODUCTION",
       "deployment_target_confirmation": "Repository target verified by DB_NAME; active deployment ownership still requires maintenance review",
       "latest_read_capture": {
-        "round_id": "WI-01-0010",
-        "queries": 12,
+        "round_id": "WI-01-0011",
+        "queries": 2,
         "writes": 0,
-        "evidence_ref": "external/as-is-candidates/verification/read-only/state-profiles.json"
+        "job_metadata_status": "QUERY_FAILED",
+        "error_code": 229
       }
     },
     "isolated_migration_database": {
@@ -255,9 +257,9 @@
         "X06"
       ],
       "category": "EVIDENCE",
-      "can_investigate_autonomously": true,
-      "description": "狀態聚合與審查交付已補；165命中處置分類仍可自主完成，READY-01–04外部證據及複核未齊。",
-      "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
+      "can_investigate_autonomously": false,
+      "description": "本地候選分類完成；READY-01–04外部證據與維護方／獨立複核未齊。",
+      "required_resolution": "取得READY-01–04的必要外部證據、維護方及獨立審查結論；不變更現行DB權限或繞過WI-01結案條件。",
       "owner_roles": [
         "分析",
         "DBA",
@@ -273,7 +275,8 @@
         "WI-01-0007",
         "WI-01-0008",
         "WI-01-0009",
-        "WI-01-0010"
+        "WI-01-0010",
+        "WI-01-0011"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
@@ -285,12 +288,22 @@
         "external/as-is-candidates/verification/read-only/README.md",
         "external/as-is-candidates/verification/read-only/module-analysis.md",
         "external/as-is-candidates/verification/local-db/catalog-checks.json",
-        "external/as-is-candidates/verification/baseline/review-readiness.md"
+        "external/as-is-candidates/verification/baseline/review-readiness.md",
+        "external/as-is-candidates/verification/baseline/reference-dispositions.md"
       ],
       "next_external_input": "SQL Agent關聯job的唯讀匯出或維護代查、部署／外部工具確認與獨立複核窗口；不再要求已找到的DB連線或重做表格分析。",
       "goal_observation": {
-        "consecutive_goal_turns": 0,
-        "note": "本輪取得實際狀態聚合及審查交付，屬progress；來源候選分類仍可自主進行，未到goal阻擋。"
+        "consecutive_goal_turns": 3,
+        "distinct_goal_turn_rounds": [
+          "WI-01-0009",
+          "WI-01-0010",
+          "WI-01-0011"
+        ],
+        "previous_turn_classification": "PROGRESS",
+        "current_turn_classification": "PROGRESS_THEN_EXTERNAL_IMPASSE",
+        "tool_status_before_commit": "active",
+        "next_tool_action": "blocked after successful commit reconciliation",
+        "note": "前兩個獨立goal turn各有容器／設計原則及狀態聚合成果，但相同READY外部證據與複核缺口均未解除；本turn完成最後來源分類，job SELECT再次229且未收到外部回覆。只計三個不同goal turn，不把同turn的WI-01-0008與0009分別計數。"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY"
     },
@@ -368,7 +381,7 @@
   "work_items": [
     {
       "id": "WI-01",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "BLOCKED",
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
@@ -393,7 +406,9 @@
           "external/as-is-candidates/verification/local-db/catalog-checks.json",
           "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
           "external/as-is-candidates/verification/read-only/state-profiles.json",
-          "external/as-is-candidates/verification/baseline/review-readiness.md"
+          "external/as-is-candidates/verification/baseline/review-readiness.md",
+          "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+          "external/as-is-candidates/verification/baseline/reference-dispositions.md"
         ],
         "review_refs": []
       },
@@ -419,10 +434,11 @@
         "WI-01-0007",
         "WI-01-0008",
         "WI-01-0009",
-        "WI-01-0010"
+        "WI-01-0010",
+        "WI-01-0011"
       ],
       "completion_round_id": null,
-      "last_error": "狀態聚合與審查交付已補；165命中處置分類仍可自主完成，READY-01–04外部證據及複核未齊。"
+      "last_error": "本地候選分類完成；READY-01–04外部證據與維護方／獨立複核未齊。"
     },
     {
       "id": "WI-02",
@@ -1905,7 +1921,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T21:37:31.077431+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T21:44:53.867945+00:00",
       "start_head": "ff74f948e9034903b09a7cefa4f80f11b05e630d",
       "work_outcome": "PARTIAL",
       "summary": "新增12次唯讀狀態聚合與17項隔離測試；完成WI-01逐項審查交付表、合理設計差異追溯及4類外部缺口，修正入口過時的未取得DB描述。",
@@ -2001,8 +2017,8 @@
           "external/as-is-candidates/verification/read-only/checks.json",
           "external/as-is-candidates/verification/review/README.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "951564c430e993aa25d74440b9d85a021f27a50e",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -2038,12 +2054,135 @@
           "sha256": "779b1ab046404592f5b5eb5d1c8ff3dddd5e710bdaa0edecff7b2ce3157226bc"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0011",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T21:44:53.867945+00:00",
+      "finished_at": null,
+      "start_head": "951564c430e993aa25d74440b9d85a021f27a50e",
+      "work_outcome": "PARTIAL",
+      "summary": "完成165候選14類處置及530來源錨點，補W07登入／帳號共用使用者寫入；來源分類與4個負向檢查通過。現行job權限再次229，READY-01–04仍缺，WI-01停在外部證據／複核門檻。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+        "external/as-is-candidates/verification/baseline/reference-dispositions.md",
+        "external/as-is-candidates/verification/baseline/verify-reference-dispositions.py",
+        "external/as-is-candidates/verification/baseline/review-readiness.md"
+      ],
+      "verification": [
+        {
+          "id": "reference-disposition-integrity",
+          "command": "python3 external/as-is-candidates/verification/baseline/verify-reference-dispositions.py --self-test",
+          "exit_code": 0,
+          "status": "PASS",
+          "evidence_ref": "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+          "scope": "靜態候選涵蓋／來源完整性，非執行時語意或獨立複核",
+          "details": {
+            "files": 165,
+            "categories": 14,
+            "anchors": 530,
+            "negative_cases": [
+              "missing candidate",
+              "duplicate candidate",
+              "stale anchor",
+              "unsupported completeness"
+            ],
+            "all_writers_complete": false
+          }
+        },
+        {
+          "id": "source-inventory",
+          "command": "python3 external/as-is-candidates/verification/baseline/scan-references.py --check",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "5215檔母體與165命中快照一致；四Qc Controller仍排除"
+        },
+        {
+          "id": "documentation-and-specification",
+          "command": "Python inline checks: markdown links, AST and eight bound specification hashes",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "文件與語法；規格不變"
+        },
+        {
+          "id": "external-job-permission-recheck",
+          "command": "capture.Reader: SELECT DB_NAME(); SELECT TOP (0) job name/step id from msdb.dbo.sysjobs JOIN msdb.dbo.sysjobsteps",
+          "status": "QUERY_FAILED",
+          "expected": "read-only job metadata access or explicit failure evidence",
+          "actual": {
+            "identity": "IP_114_PRODUCTION verified",
+            "queries": 2,
+            "job_query_status": "QUERY_FAILED",
+            "error_type": "OperationalError",
+            "error_code": 229,
+            "writes": 0
+          },
+          "scope": "權限仍拒絕，不代表沒有job；不授權改權限"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "沿用使用者Legacy不要求建置；不以靜態檢查取代新API或正式入口驗收。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "READY-01：DBA提供唯讀job清冊／間接SP或腳本關係；目前SELECT仍229。",
+        "READY-02：維護方確認部署版本與W01–W07、SW01–SW09、序號／外部寫入者。",
+        "READY-03：受控舊站輸出、檔案／核章樣本及獨立預期值，維持現行唯讀。",
+        "READY-04：維護方及獨立審查者確認Phase 0；第二agent選項尚未取得回覆。"
+      ],
+      "next_action": "等待READY-01–04具體證據或審查安排；收到後先核對來源／版本與本輪commit，再續WI-01。未結案不跳WI-02；不重做已完成分類，不擴張legacy模擬或製造空提交。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0011",
+        "expected_parent": "951564c430e993aa25d74440b9d85a021f27a50e",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+          "external/as-is-candidates/verification/baseline/reference-dispositions.md",
+          "external/as-is-candidates/verification/baseline/verify-reference-dispositions.py",
+          "external/as-is-candidates/verification/baseline/review-readiness.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T21:52:24.829744+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/baseline/reference-dispositions.json",
+          "sha256": "42a170ea49c7be61f2f1e8a0d694944f27871b4fb66a8a8863c082c01f4e722c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/reference-dispositions.md",
+          "sha256": "761b2246cdf5fb6da5e40fbc342d7d3e511d5c93ce95bc89685afe8469b7db0e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/verify-reference-dispositions.py",
+          "sha256": "a5abccd095936fa450c9ee42ee8dab2928e54c2a06313cf1d57fb6c25b03e6a4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/review-readiness.md",
+          "sha256": "76ab512c5a9768705e6a7ffeeda87d82ef8ea18ffc0465800d22e054f7a67324"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "ff74f948e9034903b09a7cefa4f80f11b05e630d",
+    "sha": "951564c430e993aa25d74440b9d85a021f27a50e",
     "kind": "round",
-    "round_id": "WI-01-0009"
+    "round_id": "WI-01-0010"
   },
   "completion": {
     "goal_complete": false,
