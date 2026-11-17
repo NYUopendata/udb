@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 21,
+  "state_revision": 22,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:02:15.851315+00:00",
+  "updated_at": "2026-11-17T22:07:28.175610+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -151,8 +151,8 @@
       "user_set_status": "active",
       "observed_at": "2026-11-17T22:00:27.882124+00:00",
       "fresh_blocked_audit": true,
-      "consecutive_blocked_goal_turns": 1,
-      "note": "使用者恢復goal並明確收斂範圍；前次三輪blocked觀察保留為歷史，不沿用為本次阻擋計數。"
+      "consecutive_blocked_goal_turns": 2,
+      "note": "使用者範圍確認已解除排程要求；恢復後兩個goal turn持續缺既有來源／受控輸出／獨立複核，尚未達三輪blocked門檻。"
     },
     "observation_history": [
       {
@@ -166,14 +166,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "WAITING_BASELINE_REVIEW",
-    "active_round_id": "WI-01-0012",
+    "active_round_id": "WI-01-0013",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "REVIEW_DECLARED_BASELINE",
       "target": "WI-01",
-      "description": "核對本輪提交；依收斂後READY-02–04審查既有來源版本、受控輸出及獨立複核，先沿用已完成證據，不再查排程或新增外部寫入者清冊。WI-01維持PARTIAL，未完成複核不進WI-02。"
+      "description": "取得已提出的來源版本、受控輸出或獨立複核回覆後，依現有基線逐項對帳；維持WI-01 PARTIAL，不追加排程／未知寫入者，也不以靜態範本取代實際輸出。"
     }
   },
   "authorization": {
@@ -320,7 +320,7 @@
       ],
       "category": "EVIDENCE",
       "can_investigate_autonomously": false,
-      "description": "READY-01依使用者確認關閉；目前僅保留已指定範圍的來源版本、受控輸出及獨立複核未完成。",
+      "description": "READY-01已關閉；核章靜態輸出已定位，來源版本、受控輸出與獨立複核尚未完成。",
       "required_resolution": "依收斂後READY-02–04核對既有來源與輸出、完成維護方及獨立複核；不要求job清冊或推測的額外寫入者。",
       "owner_roles": [
         "分析",
@@ -339,7 +339,8 @@
         "WI-01-0009",
         "WI-01-0010",
         "WI-01-0011",
-        "WI-01-0012"
+        "WI-01-0012",
+        "WI-01-0013"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
@@ -352,17 +353,20 @@
         "external/as-is-candidates/verification/read-only/module-analysis.md",
         "external/as-is-candidates/verification/local-db/catalog-checks.json",
         "external/as-is-candidates/verification/baseline/review-readiness.md",
-        "external/as-is-candidates/verification/baseline/reference-dispositions.md"
+        "external/as-is-candidates/verification/baseline/reference-dispositions.md",
+        "external/as-is-candidates/verification/baseline/summary-output-evidence.md"
       ],
       "next_external_input": "既有範圍的來源版本／受控輸出與獨立複核結論；不再要求背景排程清冊或額外外部工具證明。",
       "goal_observation": {
-        "consecutive_goal_turns": 1,
+        "consecutive_goal_turns": 2,
         "distinct_goal_turn_rounds": [
-          "WI-01-0012"
+          "WI-01-0012",
+          "WI-01-0013"
         ],
         "tool_status": "active",
-        "note": "本turn解除READY-01並交付可驗證修正；剩餘READY-02–04首次於恢復後評估，不沿用前次阻擋次數。",
-        "current_turn_classification": "SCOPE_CORRECTED_REMAINING_REVIEW_PENDING"
+        "note": "恢復後兩個獨立goal turn仍缺相同READY-02–04；本輪補齊可由既有來源辨識的輸出內容，未把靜態證據當正式渲染或獨立審查。",
+        "current_turn_classification": "PROGRESS_STATIC_OUTPUT_EVIDENCE",
+        "previous_turn_classification": "PROGRESS_SCOPE_CORRECTION"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY",
       "assessment_history": [
@@ -496,7 +500,8 @@
           "external/as-is-candidates/verification/baseline/review-readiness.md",
           "external/as-is-candidates/verification/baseline/reference-dispositions.json",
           "external/as-is-candidates/verification/baseline/reference-dispositions.md",
-          "external/as-is-candidates/verification/review/05-review-decisions.md"
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/baseline/summary-output-evidence.md"
         ],
         "review_refs": []
       },
@@ -524,10 +529,11 @@
         "WI-01-0009",
         "WI-01-0010",
         "WI-01-0011",
-        "WI-01-0012"
+        "WI-01-0012",
+        "WI-01-0013"
       ],
       "completion_round_id": null,
-      "last_error": "READY-01依使用者確認關閉；目前僅保留已指定範圍的來源版本、受控輸出及獨立複核未完成。"
+      "last_error": "READY-01已關閉；核章靜態輸出已定位，來源版本、受控輸出與獨立複核尚未完成。"
     },
     {
       "id": "WI-02",
@@ -2272,7 +2278,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T22:00:27.882124+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:05:09.928772+00:00",
       "start_head": "65eaf21b0fc7d5249373028b4b8dcffa64e6e010",
       "work_outcome": "COMPLETED",
       "summary": "依使用者確認撤銷job清冊／代查與推測外部寫入者要求；停止自動SQL Agent查詢，更新工作定義、審查入口及state。18項本地測試通過；本輪未連現行DB，未進行新API驗收。",
@@ -2364,8 +2370,8 @@
           "external/as-is-candidates/verification/read-only/checks.json",
           "external/as-is-candidates/verification/read-only/README.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -2413,12 +2419,227 @@
           "sha256": "552ffd0317fa4e12de00d928e7abaee81cab72313706568d03c97a321580f3c1"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0013",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T22:05:09.928772+00:00",
+      "finished_at": null,
+      "start_head": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
+      "work_outcome": "COMPLETED",
+      "summary": "定位核章總表的五欄內容、三個紙本核章欄、Razor／瀏覽器列印鏈及資料包邊界；記錄無條件毋須修正、未賦值學校類型與個人回報清單差異。這是靜態輸出對照，不是正式渲染或驗收。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/baseline/summary-output-evidence.md",
+        "external/as-is-candidates/verification/baseline/review-readiness.md"
+      ],
+      "verification": [
+        {
+          "id": "summary-source-and-document-check",
+          "command": "Python source/line-span hashes, content assertions, local links and eight bound specification hashes",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "source_files": 6,
+            "source_spans": 15,
+            "bound_specification_hashes_unchanged": 8,
+            "tracked_download_university_files": 0,
+            "current_database_connections": 0,
+            "source_files_changed": 0
+          },
+          "scope": "文件及靜態來源；非瀏覽器、舊站、API或業務驗收。"
+        },
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "commit": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
+            "checks": [
+              "unique trailer",
+              "parent",
+              "allowlist",
+              "committed state",
+              "artifact hashes"
+            ]
+          }
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        },
+        {
+          "id": "legacy-rendered-output-and-independent-review",
+          "status": "NOT_RUN",
+          "scope": "未取得受控舊站渲染、實際核章或資料包、獨立複核紀錄；不以本文件替代。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "READY-02：指定範圍的來源版本及使用情況確認。",
+        "READY-03：來源欄位已定位，受控渲染／實際檔案與預期值仍缺。",
+        "READY-04：維護方及獨立複核結論未取得；先前審查安排問題未回覆。"
+      ],
+      "next_action": "取得已提出的來源版本、受控輸出或獨立複核回覆後，依現有基線逐項對帳；維持WI-01 PARTIAL，不追加排程／未知寫入者，也不以靜態範本取代實際輸出。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0013",
+        "expected_parent": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/baseline/summary-output-evidence.md",
+          "external/as-is-candidates/verification/baseline/review-readiness.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "source_evidence": [
+        {
+          "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+          "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+          "anchors": [
+            {
+              "start_line": 32,
+              "end_line": 33,
+              "sha256": "92814179d4031016f884b95c5591e58edc5b6dc1a56598f79a5c0414aefa1ab2"
+            },
+            {
+              "start_line": 178,
+              "end_line": 190,
+              "sha256": "9eb9131afb9120bde0206062df3539aeb6539a510ec0d89622d9306e1dc3cb73"
+            },
+            {
+              "start_line": 273,
+              "end_line": 350,
+              "sha256": "29926532edf8336fef44fc6ce16fd7dc7eb961f089eba281dc84fdc867fe5d30"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+          "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084",
+          "anchors": [
+            {
+              "start_line": 39,
+              "end_line": 68,
+              "sha256": "7c26f733184ea2762a8f91430327e74154d519ef86ab6ccde8d89b72360335cf"
+            },
+            {
+              "start_line": 108,
+              "end_line": 135,
+              "sha256": "a9450bbc92533bd04df7b0faa21595bc6345dd6b1369b61f3e53ea91724d6182"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "IP_Web.Service.ReportVerification/ViewModel/AuditResultViewModel.cs",
+          "sha256": "b2c7a035affb2509bd55b7bd951354416a0895ecec35cf466544cb2f8cfbf209",
+          "anchors": [
+            {
+              "start_line": 9,
+              "end_line": 22,
+              "sha256": "0fd1d48633067a794f927539d420c1f01b0b2e70d529000c76f97083367b0baf"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatFormAuditViewModel.cs",
+          "sha256": "8437f317166100c8afc836c5e5d4b47aed0edb1dda5c0a10724ab7f7d65453bd",
+          "anchors": [
+            {
+              "start_line": 55,
+              "end_line": 56,
+              "sha256": "0e097c65ae8f4279e2b4415c5da36ab59799b6fce94183a75fed5d739567f38d"
+            },
+            {
+              "start_line": 109,
+              "end_line": 111,
+              "sha256": "2b72b880222b6451784d9a3fe56d18d3e82d01b417d4280dafc07269652631d9"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormPreview.cshtml",
+          "sha256": "6799c5b1740b7a38e7fd79673f600b441122f662ef830e3741f219f356b0ef99",
+          "anchors": [
+            {
+              "start_line": 14,
+              "end_line": 21,
+              "sha256": "9c95925cfd115ec9c1372319bfada45af8afe17e277ba57d13d7da9bca781045"
+            },
+            {
+              "start_line": 27,
+              "end_line": 28,
+              "sha256": "815cf80ea0dcb1fd0b0dc9e42458c49991f259fcd825a2d5985534654e766696"
+            },
+            {
+              "start_line": 37,
+              "end_line": 41,
+              "sha256": "9d1b21fcaebc0a87e9006277c95fb77100911bc0634753b7ce2657d5e0650fd8"
+            },
+            {
+              "start_line": 45,
+              "end_line": 82,
+              "sha256": "0223b3472da28732142615fa227a81a6ed5b4a05ba987e06f1f29a0bc63f8a8f"
+            },
+            {
+              "start_line": 86,
+              "end_line": 106,
+              "sha256": "2a244aefee93a54438eea9345d42b808210f2b0f225c6929eea4bfda1ec28b93"
+            },
+            {
+              "start_line": 116,
+              "end_line": 158,
+              "sha256": "b102255e9fbb5820e40566bf3eba505e68e7424ae82d90c2f88c159347f414ab"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        },
+        {
+          "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormList.cshtml",
+          "sha256": "a66cdd7248e52852c7d11e0f31eed558c8ede3e91b022572401eee7bf9616d8e",
+          "anchors": [
+            {
+              "start_line": 21,
+              "end_line": 26,
+              "sha256": "21ee1c6930a30dc23ea418571d1b44b0d3618a41f70c5cbc713212a7df7da724"
+            }
+          ],
+          "evidence_type": "STATIC_SOURCE_ONLY"
+        }
+      ],
+      "work_finished_at": "2026-11-17T22:07:28.175610+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/baseline/summary-output-evidence.md",
+          "sha256": "399c5506a0ee46942538dd72a55dbfdafe0cff87355e44832ff2818593049690"
+        },
+        {
+          "path": "external/as-is-candidates/verification/baseline/review-readiness.md",
+          "sha256": "b93f696cbc801d9bed3837be00cc99f506791949167f34b37573f7c21ed40f49"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "65eaf21b0fc7d5249373028b4b8dcffa64e6e010",
+    "sha": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
     "kind": "round",
-    "round_id": "WI-01-0011"
+    "round_id": "WI-01-0012"
   },
   "completion": {
     "goal_complete": false,
