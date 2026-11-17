@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 22,
+  "state_revision": 23,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:07:28.175610+00:00",
+  "updated_at": "2026-11-17T22:09:31.334595+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -151,8 +151,8 @@
       "user_set_status": "active",
       "observed_at": "2026-11-17T22:00:27.882124+00:00",
       "fresh_blocked_audit": true,
-      "consecutive_blocked_goal_turns": 2,
-      "note": "使用者範圍確認已解除排程要求；恢復後兩個goal turn持續缺既有來源／受控輸出／獨立複核，尚未達三輪blocked門檻。"
+      "consecutive_blocked_goal_turns": 3,
+      "note": "恢復後WI-01-0012／0013／0014為三個不同goal turn；同一受控輸出與獨立審查缺口持續，核對提交後由工具更新goal blocked。"
     },
     "observation_history": [
       {
@@ -161,19 +161,26 @@
         "consecutive_blocked_goal_turns": 3,
         "note": "本次恢復後的不同goal turn 0009/0010/0011持續同一外部缺口；0011收尾後已無可獨立完成的必要工作，提交核對後依工具規則blocked。"
       }
-    ]
+    ],
+    "blocked_transition": {
+      "round_id": "WI-01-0014",
+      "recorded_at": "2026-11-17T22:09:31.334595+00:00",
+      "requested_status": "blocked",
+      "execution_order": "commit and reconcile this checkpoint, then update_goal blocked",
+      "runtime_status_source": "goal tool; this checkpoint does not itself change runtime status"
+    }
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "WAITING_BASELINE_REVIEW",
-    "active_round_id": "WI-01-0013",
+    "status": "BLOCKED_EXTERNAL_REVIEW",
+    "active_round_id": "WI-01-0014",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "REVIEW_DECLARED_BASELINE",
+      "kind": "WAIT_FOR_DECLARED_BASELINE_REVIEW",
       "target": "WI-01",
-      "description": "取得已提出的來源版本、受控輸出或獨立複核回覆後，依現有基線逐項對帳；維持WI-01 PARTIAL，不追加排程／未知寫入者，也不以靜態範本取代實際輸出。"
+      "description": "取得既有範圍的來源版本確認、受控輸出及獨立審查紀錄後恢復；先以WI-01-0014 trailer對帳，再依READY-02–04結案條件審查。未取得證據不重複掃描或製造進度提交，不要求job清冊，不進WI-02。"
     }
   },
   "authorization": {
@@ -340,7 +347,8 @@
         "WI-01-0010",
         "WI-01-0011",
         "WI-01-0012",
-        "WI-01-0013"
+        "WI-01-0013",
+        "WI-01-0014"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
@@ -358,15 +366,17 @@
       ],
       "next_external_input": "既有範圍的來源版本／受控輸出與獨立複核結論；不再要求背景排程清冊或額外外部工具證明。",
       "goal_observation": {
-        "consecutive_goal_turns": 2,
+        "consecutive_goal_turns": 3,
         "distinct_goal_turn_rounds": [
           "WI-01-0012",
-          "WI-01-0013"
+          "WI-01-0013",
+          "WI-01-0014"
         ],
-        "tool_status": "active",
-        "note": "恢復後兩個獨立goal turn仍缺相同READY-02–04；本輪補齊可由既有來源辨識的輸出內容，未把靜態證據當正式渲染或獨立審查。",
-        "current_turn_classification": "PROGRESS_STATIC_OUTPUT_EVIDENCE",
-        "previous_turn_classification": "PROGRESS_SCOPE_CORRECTION"
+        "previous_turn_classification": "PROGRESS_STATIC_OUTPUT_EVIDENCE",
+        "current_turn_classification": "NO_PROGRESS_EXTERNAL_REVIEW_IMPASSE",
+        "tool_status_before_commit": "active",
+        "next_tool_action": "blocked after successful commit reconciliation",
+        "note": "恢復後三個獨立goal turn均未取得READY-02–04結案所需的既有來源確認、受控輸出及獨立複核。0012收斂範圍、0013補齊靜態輸出；本turn僅核對缺口未變。不是計算同turn內的查詢或等待次數，亦非SQL Agent權限阻擋。"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY",
       "assessment_history": [
@@ -530,7 +540,8 @@
         "WI-01-0010",
         "WI-01-0011",
         "WI-01-0012",
-        "WI-01-0013"
+        "WI-01-0013",
+        "WI-01-0014"
       ],
       "completion_round_id": null,
       "last_error": "READY-01已關閉；核章靜態輸出已定位，來源版本、受控輸出與獨立複核尚未完成。"
@@ -2425,7 +2436,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T22:05:09.928772+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:09:31.334595+00:00",
       "start_head": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
       "work_outcome": "COMPLETED",
       "summary": "定位核章總表的五欄內容、三個紙本核章欄、Razor／瀏覽器列印鏈及資料包邊界；記錄無條件毋須修正、未賦值學校類型與個人回報清單差異。這是靜態輸出對照，不是正式渲染或驗收。",
@@ -2494,8 +2505,8 @@
           "external/as-is-candidates/verification/baseline/summary-output-evidence.md",
           "external/as-is-candidates/verification/baseline/review-readiness.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -2634,12 +2645,87 @@
           "sha256": "b93f696cbc801d9bed3837be00cc99f506791949167f34b37573f7c21ed40f49"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0014",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T22:09:31.334595+00:00",
+      "finished_at": null,
+      "start_head": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
+      "work_outcome": "BLOCKED",
+      "summary": "核對前輪提交、來源及規格；READY-01保持關閉，READY-02–04所需的既有來源確認、受控輸出與獨立複核未取得。恢復後第三個goal turn仍為相同外部門檻，提交後將goal標blocked，不宣稱WI-01或WI-01～21完成。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "verification": [
+        {
+          "id": "previous-commit-and-current-evidence",
+          "command": "Git trailer/parent/path/committed-state reconciliation; SHA256 of eight specifications, two artifacts and six source files; inspect current WI-01 review_refs and gates",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "previous_commit": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
+            "specification_hashes": 8,
+            "artifact_hashes": 2,
+            "source_hashes": 6,
+            "review_refs_count": 0,
+            "tracked_changes_before_round": 0
+          },
+          "scope": "完整性與缺口核對，不是業務驗收。"
+        },
+        {
+          "id": "wi01-success-gate",
+          "status": "BLOCKED",
+          "evidence_refs": [
+            "external/as-is-candidates/verification/work-items/items.json",
+            "external/as-is-candidates/verification/work-items/goal-runbook.md",
+            "external/as-is-candidates/verification/baseline/review-readiness.md",
+            "external/as-is-candidates/verification/baseline/summary-output-evidence.md"
+          ],
+          "actual": "維護方及獨立Phase 0結論未取得；沒有受控舊站輸出或實際核章檔驗證。",
+          "scope": "未符合使用者第9項及WI-01成功條件，不跳到WI-02。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "READY-02：指定範圍的來源版本及使用情況確認。",
+        "READY-03：來源欄位已定位，受控渲染／實際檔案與預期值仍缺。",
+        "READY-04：維護方及獨立複核結論未取得；先前審查安排問題未回覆。"
+      ],
+      "next_action": "取得既有範圍的來源版本確認、受控輸出及獨立審查紀錄後恢復；先以WI-01-0014 trailer對帳，再依READY-02–04結案條件審查。未取得證據不重複掃描或製造進度提交，不要求job清冊，不進WI-02。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0014",
+        "expected_parent": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:09:31.334595+00:00",
+      "artifact_hashes": []
     }
   ],
   "last_verified_commit": {
-    "sha": "c4e35d3ab3cfaecae12217ae552205ccfbdfc170",
+    "sha": "bae6210da5568ab8c0edf391f14b3dc845013b3d",
     "kind": "round",
-    "round_id": "WI-01-0012"
+    "round_id": "WI-01-0013"
   },
   "completion": {
     "goal_complete": false,
