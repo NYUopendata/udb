@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 35,
+  "state_revision": 36,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T23:38:44.278844+00:00",
+  "updated_at": "2026-11-17T23:52:52.720432+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -279,14 +279,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0001",
+    "active_round_id": "WI-06-0002",
     "active_work_item_id": "WI-06",
-    "next_work_item_id": "WI-06",
+    "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_ATOMIC_REPORT_REPOSITORY",
-      "target": "WI-06",
-      "description": "接續WI-06實作第一階段Repository寫入路徑：校期版本、回報歷史、目前結果、稽核及按主體／操作／目標分隔的冪等紀錄同交易；驗證兩輪更新、同etag競爭、稽核中途故障與重試。先補可執行契約，未核定冪等保存期不得預設24h。"
+      "kind": "BACKFILL_CONFIRMED_Q01_AND_IMPLEMENT_PROGRESS",
+      "target": "WI-07",
+      "description": "進入WI-07前先將state所記兩項新裁定回填規格與驗收：零適用為無需檢核／不列三色／免核章；允許提前Close且保留未完成。依裁定追溯更新規格雜湊，再實作已確認期程／適用集合與校級進度子成果；作業中調整期程或增減適用集合仍不得補猜。"
     }
   },
   "authorization": {
@@ -864,7 +864,9 @@
         "status": "PARTIAL",
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0001.json",
-          "src/verification/contracts/persistence.md"
+          "src/verification/contracts/persistence.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0002.json",
+          "src/verification/contracts/response-persistence.md"
         ],
         "review_refs": []
       },
@@ -884,7 +886,8 @@
         "scope": "已確認第一階段責任與隔離目標可用；本輪候選schema，正式升格與外部依賴尚未完成。"
       },
       "round_ids": [
-        "WI-06-0001"
+        "WI-06-0001",
+        "WI-06-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -4899,7 +4902,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-06",
       "started_at": "2026-11-17T23:31:35.388218+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T23:41:01.408902+00:00",
       "start_head": "27c90a52e3d33b2f9a9675f94166aaee8dc33bb9",
       "work_outcome": "COMPLETED",
       "summary": "新增隔離SQL目標防護、六表第一階段候選schema及交易式.NET migration；實證重入、並行、漂移拒絕、空回退與非空拒絕、DDL故障全回滾重試。17項SQL與122項既有測試通過。",
@@ -5068,8 +5071,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
           "src/verification/tools/run_sql_tests.py"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "3216a9cacc5d572650ca92c13044a8830cdbc6ca",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -5145,12 +5148,276 @@
           "sha256": "50bbe1df06fd954e33b24e3a4cbb1bfeec33be8515a61b39d29642ae34abce80"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-17T23:41:01.408902+00:00",
+      "finished_at": null,
+      "start_head": "3216a9cacc5d572650ca92c13044a8830cdbc6ca",
+      "work_outcome": "COMPLETED",
+      "summary": "完成真實SQL回報Repository：五項資料同交易、精確etag與資料版本、按主體／操作／target去重；16項讀寫RED後37項SQL及122項既有測試通過，稽核／冪等末段故障全回滾重試。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/resource-authorization.md",
+          "src/verification/contracts/persistence.md",
+          "external/as-is-candidates/verification/review/03-api-contract.md"
+        ],
+        "allowed_actions": [
+          "已確認回報及版本一致性的隔離Repository實作",
+          "合成校期表冊與故障注入驗證"
+        ],
+        "blocked_actions": [
+          "新增未核定業務API或繞過期程／授權／鎖定",
+          "採用未核定24h作正式冪等保存期",
+          "正式資料或參考庫寫入及push"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "3216a9cacc5d572650ca92c13044a8830cdbc6ca"
+        },
+        {
+          "id": "read-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 33,
+            "executed": 33,
+            "passed": 17,
+            "failed": 16,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "write-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 33,
+            "executed": 33,
+            "passed": 17,
+            "failed": 16,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "fixture-ddl-fix",
+          "status": "FAILED_THEN_FIXED",
+          "details": {
+            "status": "FAILED_THEN_FIXED",
+            "passed": 31,
+            "failed": 2,
+            "reason": "Synthetic audit trigger DDL syntax/parameterization failed before the intended injection. Wrapped trigger body and avoided unrelated parameters for DDL; reran actual fault cases. Not counted as a business RED."
+          }
+        },
+        {
+          "id": "both-solution-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --no-restore --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "real-sql-repository",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 37,
+            "executed": 37,
+            "passed": 37,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "api-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 122,
+            "executed": 122,
+            "passed": 122,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "target-cleanup-reconciliation",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "SchemaMigration": 1,
+              "SchoolVerification": 0,
+              "ReportCheck": 0,
+              "CheckResponseHistory": 0,
+              "AuditEvent": 0,
+              "IdempotencyRecord": 0
+            },
+            "migration_version": 1,
+            "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+            "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B",
+            "temporary_fault_trigger_count": 0
+          }
+        },
+        {
+          "id": "complete-http-workflow-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0002",
+        "expected_parent": "3216a9cacc5d572650ca92c13044a8830cdbc6ca",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0002.json",
+          "src/verification/contracts/response-persistence.md",
+          "src/verification/contracts/persistence.md",
+          "src/verification/README.md",
+          "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0002.json",
+        "src/verification/contracts/response-persistence.md",
+        "src/verification/contracts/persistence.md",
+        "src/verification/README.md",
+        "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs"
+      ],
+      "remaining_work": [
+        "Full Application authorization, period/lock/recheck policy and API command integration are not implemented by the repository.",
+        "Actual IdentityServer and permission adapter remain external acceptance dependencies.",
+        "Retention requires an explicit positive value; fixture five minutes and proposed 24 hours are not product policy approvals.",
+        "Batch operation persistence, withdrawal, signature concurrency and source-change ordering remain in later items.",
+        "No current/legacy database or reference database writes, production release, push or independent review."
+      ],
+      "incoming_user_decisions": [
+        {
+          "id": "Q01-ZERO-APPLICABLE-20261118",
+          "source": "User answer to call_8703a45c057f4784a50e31d9b937d1f0 item 0",
+          "confirmed_text": "顯示「無需檢核」，不列入紅／黃／綠，也不要求核章",
+          "scope": "第一階段學校期別沒有任何適用表冊",
+          "status": "CONFIRMED_PENDING_SPEC_BACKFILL",
+          "apply_before": "WI-07 dependent implementation"
+        },
+        {
+          "id": "Q01-EARLY-CLOSE-20261118",
+          "source": "User answer to call_8703a45c057f4784a50e31d9b937d1f0 item 1",
+          "confirmed_text": "允許提前關閉；未完成紀錄保留為未完成",
+          "scope": "管理者於截止前Close；不得代校補完成",
+          "status": "CONFIRMED_PENDING_SPEC_BACKFILL",
+          "apply_before": "WI-07 dependent implementation"
+        }
+      ],
+      "next_action": "進入WI-07前先將state所記兩項新裁定回填規格與驗收：零適用為無需檢核／不列三色／免核章；允許提前Close且保留未完成。依裁定追溯更新規格雜湊，再實作已確認期程／適用集合與校級進度子成果；作業中調整期程或增減適用集合仍不得補猜。",
+      "work_finished_at": "2026-11-17T23:52:52.720432+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0002.json",
+          "sha256": "d744a1612fd1ec0758577f215809ac6961374eb15803922fe53d1895afe66f21"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "65732d195e6595cbe9fc21df460319bb263d34543d043ac2e7fc0e40eb6dcc73"
+        },
+        {
+          "path": "src/verification/contracts/persistence.md",
+          "sha256": "9fe7b9236636c56eb34da21c9dc35bf89210666ca69b78efa6222baccb8e7b89"
+        },
+        {
+          "path": "src/verification/contracts/response-persistence.md",
+          "sha256": "87ca6cdff588dd1c00878dd367e2765db860309702083c4908f655617c3085a4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+          "sha256": "beec9f605373bc2045a501173c12475edaa733153f20dad23fc9989e7f0c3256"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+          "sha256": "88650733695cf3fe48cf8c4622dfe4d6700465911a1d3ad05248ac277837366b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+          "sha256": "61f4e5141094a035d4b2bb945619ef6c79adc46fffa12b6ec79ee990dbafb38b"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "27c90a52e3d33b2f9a9675f94166aaee8dc33bb9",
+    "sha": "3216a9cacc5d572650ca92c13044a8830cdbc6ca",
     "kind": "round",
-    "round_id": "WI-05-0002"
+    "round_id": "WI-06-0001"
   },
   "completion": {
     "goal_complete": false,
@@ -5182,5 +5449,23 @@
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
     "design_boundary": "Legacy references are characterization only; VerificationMigration domain schema remains uncreated and will follow confirmed invariants, not old schema."
-  }
+  },
+  "pending_specification_updates": [
+    {
+      "id": "Q01-ZERO-APPLICABLE-20261118",
+      "source": "User answer to call_8703a45c057f4784a50e31d9b937d1f0 item 0",
+      "confirmed_text": "顯示「無需檢核」，不列入紅／黃／綠，也不要求核章",
+      "scope": "第一階段學校期別沒有任何適用表冊",
+      "status": "CONFIRMED_PENDING_SPEC_BACKFILL",
+      "apply_before": "WI-07 dependent implementation"
+    },
+    {
+      "id": "Q01-EARLY-CLOSE-20261118",
+      "source": "User answer to call_8703a45c057f4784a50e31d9b937d1f0 item 1",
+      "confirmed_text": "允許提前關閉；未完成紀錄保留為未完成",
+      "scope": "管理者於截止前Close；不得代校補完成",
+      "status": "CONFIRMED_PENDING_SPEC_BACKFILL",
+      "apply_before": "WI-07 dependent implementation"
+    }
+  ]
 }

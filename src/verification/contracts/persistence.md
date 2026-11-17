@@ -20,7 +20,7 @@ erDiagram
     CheckResponseHistory o|--o| ReportCheck : current_response
 ```
 
-兩個FK方向確保目前有效回報不能指到其他校期或表冊；先建立PENDING check，再新增歷史，最後指向該歷史即可於同交易完成。撤回或資料異動可解除目前參照，歷史另外保留。此輪只建立資料結構與約束，尚未實作這些命令或其交易。
+兩個FK方向確保目前有效回報不能指到其他校期或表冊；先建立PENDING check，再新增歷史，最後指向該歷史即可於同交易完成。撤回或資料異動可解除目前參照，歷史另外保留。此處描述schema責任；[回報持久化](response-persistence.md)已有實際SQL交易驗證，完整撤回／供數命令另依對應切片。
 
 完成歸屬沒有actor鍵，不因填表人不同增加作業。Second沒有借用此表；其任務粒度尚待X08。來源鍵映射、期程／ReportConfig、核章提交／檔案、解鎖、批次結果及通知資料於對應切片補上，不從legacy表名直接複製。
 
@@ -30,7 +30,7 @@ erDiagram
 - dataRevision、備註、issuer、舊帳號鍵以Unicode文字保存，不設定任意業務字數上限。操作64及name256為目前已列舉操作與完整resource name的儲存容量，不代表任意輸入可直接寫入；Application仍須精確驗證。
 - rowversion是SQL Server產生的8-byte並行版本，不是時間或連續業務序號；回滾亦可能留下序號間隔。HTTP etag轉碼及衝突回應於Repository／API切片驗證。
 - UTC欄位使用datetime2(7)及SYSUTCDATETIME，不能用來猜測legacy文字時間的時區。
-- 冪等KeyHash預定涵蓋issuer＋subject＋operation＋target＋requestId；完整欄位保留供碰撞／範圍核對。語意payload hash、鎖定、重送結果與到期處理尚未實作。ExpiresAtUtc必填且晚於建立時間，**沒有把24小時提案設定為預設**；測試用一天只是合成fixture。
+- 冪等KeyHash預定涵蓋issuer＋subject＋operation＋target＋requestId；完整欄位保留供碰撞／範圍核對。語意payload hash、鎖定、重送結果與到期紀錄處理已有[Repository實作](response-persistence.md)，正式保存期及完整API政策仍待核定。ExpiresAtUtc必填且晚於建立時間，**沒有把24小時提案設定為預設**；測試用一天只是合成fixture。
 - FK與CHECK不代表所有業務不變式已完成。歷史／Audit的不可變性仍須Repository只追加與後續最小寫入權限落實；本地migration帳號為db_owner，不能宣稱已有不可竄改稽核。
 
 ## 目標防護與migration
@@ -60,6 +60,6 @@ SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空sche
 
 合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。測試結束核對六表存在、五張業務表皆0筆、SchemaMigration一筆、暫時故障trigger為0。不清除其他資料、不重置容器。
 
-本輪通過的是.NET migration實際SQL路徑與schema測試。AC06／07／14所需的回報、歷史、校期版本、稽核與冪等同交易，兩次更新／同etag競爭／中途故障重試、正式授權／API及獨立複核仍未完成；下一輪接續實際Repository，WI-06維持PARTIAL。
+本文件的migration證據涵蓋.NET實際SQL路徑與schema測試。後續[Repository證據](response-persistence.md)已涵蓋回報／歷史／校期版本／稽核／冪等同交易、兩次更新、同etag競爭及中途故障重試；完整HTTP、期程／核章並行、正式授權與獨立複核仍未完成。只能支持AC06／07／14的骨幹子斷言，WI-06維持PARTIAL。
 
 參考：[SQL Server rowversion](https://learn.microsoft.com/en-us/sql/t-sql/data-types/rowversion-transact-sql?view=sql-server-ver15)、[sp_getapplock](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-getapplock-transact-sql?view=sql-server-ver17)，查閱日期2026-11-18。版本與交易語意採官方文件，業務約束仍以M／BR／AC為準。
