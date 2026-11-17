@@ -1,0 +1,2503 @@
+{
+  "source": "repository SSDL and historical ERD views; no live DB data",
+  "tables": {
+    "QA_OPENDATA_STAT_AUDIT_FORM": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FORM_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "15"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FORM_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "15"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSTIY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ITEM_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "30",
+          "Nullable": "false"
+        },
+        {
+          "Name": "NOTIFY_COUNT",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSTIY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ITEM_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "30",
+          "Nullable": "false"
+        },
+        {
+          "Name": "NOTIFY_COUNT",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ERROR_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ERROR_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "HAVE_FILE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "ENTITY_STATUS",
+          "Type": "varchar",
+          "MaxLength": "25"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "HAVE_FILE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBRD_UNIVERSITY_MTL": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "STAT_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "EXTERNAL_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_CHT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_ENG_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "BUILD_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_STATE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_VERSION",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBRD_UNIVERSITY_MTL_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "STAT_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "EXTERNAL_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_CHT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_ENG_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "BUILD_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_STATE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_VERSION",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_DISPLAY": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_ID",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "REPORT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DESC",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DISPLAY_ON_OPENDATA",
+          "Type": "varchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "COLLECTION_TIME",
+          "Type": "varchar",
+          "MaxLength": "30"
+        },
+        {
+          "Name": "LINE_WRAP",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DATA_YEAR",
+          "Type": "varchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "DATA_UN_UPDATE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_DISPLAY_CONTACT": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT_PHONE",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SOURCE",
+          "Type": "varchar",
+          "MaxLength": "400",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_DISPLAY_CONTACT_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT_PHONE",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SOURCE",
+          "Type": "varchar",
+          "MaxLength": "400",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_DISPLAY_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_ID",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "REPORT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DESC",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DISPLAY_ON_OPENDATA",
+          "Type": "varchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "COLLECTION_TIME",
+          "Type": "varchar",
+          "MaxLength": "30"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_GROUP": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_TYPE",
+          "Type": "varchar",
+          "MaxLength": "120"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_GROUP_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_TYPE",
+          "Type": "varchar",
+          "MaxLength": "120"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_OPERATOR": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_TYPE",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_STATUS",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SBR_REPORT_OPERATOR_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_TYPE",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_STATUS",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_FILE": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_ID",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_NAME",
+          "Type": "varchar",
+          "MaxLength": "150",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_PATH",
+          "Type": "varchar",
+          "MaxLength": "250",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_SIZE",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_FILE_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_ID",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_NAME",
+          "Type": "varchar",
+          "MaxLength": "150",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_PATH",
+          "Type": "varchar",
+          "MaxLength": "150",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_SIZE",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_PERIOD": {
+      "columns": [
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_PERIOD_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_USER": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACCOUT_SECRETKEY",
+          "Type": "varchar",
+          "MaxLength": "255"
+        },
+        {
+          "Name": "PASSWORD",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TELEPHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "IP_ADR",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "MOBILE_PHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "FIRST_TIME",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ORGAN_ID",
+          "Type": "varchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "ORGAN_NAME",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "PWD",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "ERROR_TIMES",
+          "Type": "int"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_USER_GROUP": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "USER_GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_USER_GROUP_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "USER_GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_USER_GROUP_MATCH": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_USER_GROUP_MATCH_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_B_USER_LOG": {
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PASSWORD",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TELEPHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "IP_ADR",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "MOBILE_PHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "FIRST_TIME",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ORGAN_ID",
+          "Type": "varchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "ORGAN_NAME",
+          "Type": "varchar",
+          "MaxLength": "100"
+        }
+      ],
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ]
+    },
+    "SYS_SEQ": {
+      "columns": [
+        {
+          "Name": "ID",
+          "Type": "varchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DESCRIPTION",
+          "Type": "varchar",
+          "MaxLength": "50"
+        },
+        {
+          "Name": "NOW_VALUE",
+          "Type": "bigint"
+        },
+        {
+          "Name": "START_VAL",
+          "Type": "int"
+        },
+        {
+          "Name": "MAX_VAL",
+          "Type": "bigint"
+        },
+        {
+          "Name": "ID_LEN",
+          "Type": "int"
+        }
+      ],
+      "pk_in_ssdl": [
+        "ID"
+      ]
+    }
+  },
+  "views": [
+    "QA_OPENDATA_STAT_AUDIT_FORM_VIEW",
+    "QA_OPENDATA_STAT_FORM_CURRENT_STATUS"
+  ],
+  "object_count": 31,
+  "inputs": [
+    {
+      "path": "external/as-is-candidates/verification/baseline/repo-references.json",
+      "sha256": "127b164272095504d0f0fae0b6556e3ed67f0622efae8b76e0f94ee9d2da8ba3"
+    },
+    {
+      "path": "external/as-is-candidates/verification/baseline/shared-write-paths.json",
+      "sha256": "3b868457db810d706828ff2f76108520d411c92730505e8b73f81d923b59f311"
+    },
+    {
+      "path": "external/as-is-candidates/verification/baseline/dynamic-dependencies.json",
+      "sha256": "3d3a3c60c8f3d6783c8ae87a679391be641d15fdde7a35c9d42067c7e898ecc9"
+    },
+    {
+      "path": "IP_Web.DataAccess.IP/IP.edmx",
+      "sha256": "36a579a8e2a6cd3e873f461d50f3d6564635e05b5347e4c8e4a7b372f071783f"
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_AUDIT_FORM_VIEW.md",
+      "sha256": "48e906893159219b8021941aa1b5f6c69bd31c5c6911a93622d68dd894044841"
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_FORM_CURRENT_STATUS.md",
+      "sha256": "25c7aeeb83f06457044d4ca549d298f5eaa4c56fb769e723f9708518552e0276"
+    }
+  ],
+  "limitations": [
+    "SSDL identity/key assumptions, not verified production constraints.",
+    "No invented FK, unique, check, trigger, job or source data.",
+    "Migration database domain schema remains unapproved and uninitialized."
+  ]
+}

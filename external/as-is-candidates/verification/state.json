@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 12,
+  "state_revision": 14,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T20:55:24.069050+00:00",
+  "updated_at": "2026-11-17T21:05:52.865626+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -86,19 +86,24 @@
     "resume_guide": "external/as-is-candidates/verification/work-items/goal-runbook.md",
     "active_goal_thread_id": "01a1e83a-e5a4-7a61-a150-3a8679f10686",
     "activation_evidence": "create_goal succeeded; get_goal confirmed active. Tool exposes threadId, not a separate goal ID.",
-    "blocking_audit_ref": "external/as-is-candidates/verification/baseline/blocked-audit.json"
+    "blocking_audit_ref": "external/as-is-candidates/verification/baseline/blocked-audit.json",
+    "resume_observation": {
+      "user_set_status": "active",
+      "fresh_blocked_audit": true,
+      "consecutive_blocked_goal_turns": 0
+    }
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "BLOCKED_EXTERNAL_EVIDENCE",
-    "active_round_id": "WI-01-0005",
+    "status": "LOCAL_DATABASE_READY",
+    "active_round_id": "WI-01-0006",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IDENTIFY_READ_ONLY_TARGET",
+      "kind": "USE_ISOLATED_DATABASE_AND_CONFIRM_READ_ONLY_SOURCE",
       "target": "WI-01",
-      "description": "確認目標識別與連線來源，依唯讀限制接續31物件現行比對；寫入驗證僅限隔離測試庫。"
+      "description": "提交後核對容器仍運行與本輪Git；使用local-db環境接續隔離驗證，取得現行唯讀來源後比對31物件及資料基線。"
     }
   },
   "authorization": {
@@ -139,6 +144,13 @@
       "query_execution_this_round": "NOT_RUN",
       "write_validation_environment": "Only separately authorized and verified isolated container test database",
       "evidence_ref": "external/as-is-candidates/verification/baseline/database-access-boundary.md"
+    },
+    "isolated_migration_database": {
+      "recorded_at": "2026-11-17T20:57:29.149001+00:00",
+      "user_statement": "你可以建立container database 作為後續遷移使用",
+      "allowed": "建立並管理獨立持久化容器與本地測試DB；容器內schema初始化及寫入驗證。",
+      "production_writes_authorized": false,
+      "push_authorized": false
     }
   },
   "round_policy": {
@@ -207,7 +219,7 @@
       ],
       "category": "EVIDENCE",
       "can_investigate_autonomously": false,
-      "description": "現行DB唯讀查詢已獲允許；具體目標與連線尚未確認，部署／表冊母體與複核證據仍缺。",
+      "description": "隔離容器環境已具備；現行唯讀來源、部署／表冊母體、完整寫入者與獨立複核仍缺。",
       "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
       "owner_roles": [
         "分析",
@@ -219,21 +231,21 @@
         "WI-01-0002",
         "WI-01-0003",
         "WI-01-0004",
-        "WI-01-0005"
+        "WI-01-0005",
+        "WI-01-0006"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
         "external/as-is-candidates/verification/baseline/shared-dependencies.md",
         "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
         "external/as-is-candidates/verification/baseline/blocked-audit.json",
-        "external/as-is-candidates/verification/baseline/database-access-boundary.md"
+        "external/as-is-candidates/verification/baseline/database-access-boundary.md",
+        "external/as-is-candidates/verification/local-db/README.md"
       ],
       "next_external_input": "現行DB唯讀授權已確認；仍需目標環境／資料庫與連線來源，或可定位版本的快照，以及部署、當期表冊與審查窗口。",
       "goal_observation": {
-        "consecutive_goal_turns": 3,
-        "audit_ref": "external/as-is-candidates/verification/baseline/blocked-audit.json",
-        "requested_runtime_transition": "blocked",
-        "note": "同一外部證據缺口已連續三goal回合；實際goal狀態仍以工具為準。"
+        "consecutive_goal_turns": 0,
+        "note": "使用者恢復goal並授權建立container；本輪有可獨立進行的環境工作，重新計算blocked audit。"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY"
     },
@@ -311,7 +323,7 @@
   "work_items": [
     {
       "id": "WI-01",
-      "execution_status": "BLOCKED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
@@ -323,7 +335,10 @@
           "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
           "external/as-is-candidates/verification/baseline/dynamic-dependencies.json",
           "external/as-is-candidates/verification/baseline/blocked-audit.json",
-          "external/as-is-candidates/verification/baseline/database-access-boundary.md"
+          "external/as-is-candidates/verification/baseline/database-access-boundary.md",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/local-db/checks.json",
+          "external/as-is-candidates/verification/local-db/schema-manifest.json"
         ],
         "review_refs": []
       },
@@ -334,7 +349,8 @@
           "X06"
         ],
         "evidence_refs": [
-          "external/as-is-candidates/verification/baseline/writer-analysis.md"
+          "external/as-is-candidates/verification/baseline/writer-analysis.md",
+          "external/as-is-candidates/verification/local-db/README.md"
         ]
       },
       "round_ids": [
@@ -342,10 +358,11 @@
         "WI-01-0002",
         "WI-01-0003",
         "WI-01-0004",
-        "WI-01-0005"
+        "WI-01-0005",
+        "WI-01-0006"
       ],
       "completion_round_id": null,
-      "last_error": "現行DB唯讀查詢已獲允許；具體目標與連線尚未確認，部署／表冊母體與複核證據仍缺。"
+      "last_error": "隔離容器環境已具備；現行唯讀來源、部署／表冊母體、完整寫入者與獨立複核仍缺。"
     },
     {
       "id": "WI-02",
@@ -1256,7 +1273,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T20:55:24.069050+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T20:57:29.149001+00:00",
       "work_finished_at": "2026-11-17T20:55:24.069050+00:00",
       "start_head": "03e237228d4d654b726a18c3ee65be3bbc631097",
       "work_outcome": "PARTIAL",
@@ -1304,6 +1321,104 @@
           "external/as-is-candidates/verification/state.json",
           "external/as-is-candidates/verification/baseline/database-access-boundary.md"
         ],
+        "resolved_commit": "9064995b175e06a706925dcc87356777e395dbf3",
+        "reconciliation_status": "VERIFIED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      }
+    },
+    {
+      "round_id": "WI-01-0006",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T20:57:29.149001+00:00",
+      "finished_at": null,
+      "start_head": "9064995b175e06a706925dcc87356777e395dbf3",
+      "work_outcome": "COMPLETED",
+      "summary": "建立可持續使用的SQL Server 2022容器、專用network及volume，固定loopback14339；初始化29表2View參考庫及空遷移庫，70項環境檢查通過，寫入與重啟測試只在隔離容器執行。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/local-db/manage.py",
+        "external/as-is-candidates/verification/local-db/reference-schema.sql",
+        "external/as-is-candidates/verification/local-db/schema-manifest.json",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/local-db/requirements.txt",
+        "external/as-is-candidates/verification/local-db/checks.json"
+      ],
+      "verification": [
+        {
+          "id": "local-environment-runtime",
+          "command": "python3 external/as-is-candidates/verification/local-db/manage.py verify --restart",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "SQL容器環境驗證，非正式API／現行DB／WI-01完整驗收",
+          "evidence_ref": "external/as-is-candidates/verification/local-db/checks.json",
+          "details": {
+            "checks": 70,
+            "reference_tables": 29,
+            "reference_views": 2,
+            "restart_data_persistence": "PASS",
+            "stable_port_after_restart": 14339,
+            "reference_write_denied": "PASS",
+            "repeated_up_init_preserve_data": "PASS"
+          }
+        },
+        {
+          "id": "environment-boundary-and-artifacts",
+          "status": "PASS",
+          "exit_code": 0,
+          "scope": "Python語法、本地連結、憑證不入產物與容器身分拒絕測試",
+          "details": {
+            "guard_negative_cases": [
+              "wrong owner",
+              "wrong volume",
+              "public bind",
+              "wrong network"
+            ],
+            "credentials_mode": "0600",
+            "reference_rows": 0,
+            "target_tables_after_probe_cleanup": 0,
+            "secrets_absent_from_artifacts": true
+          }
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "沿用使用者Legacy不要求建置；本輪管理工具已以實際container驗證。"
+        },
+        {
+          "id": "generated-sql-whitespace",
+          "command": "python3 external/as-is-candidates/verification/local-db/manage.py init",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "僅去除產物尾端空白；比對前後SQL文字除尾端空白外完全相同；既有70項runtime結果仍適用。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "WI-01現行DB唯讀目標、當期表冊／部署母體、全部寫入者與獨立複核仍未齊；容器可供後續隔離實作與驗證，不能代替現行證據。"
+      ],
+      "next_action": "提交後核對容器仍運行與本輪Git；使用local-db環境接續隔離驗證，取得現行唯讀來源後比對31物件及資料基線。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0006",
+        "expected_parent": "9064995b175e06a706925dcc87356777e395dbf3",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/local-db/manage.py",
+          "external/as-is-candidates/verification/local-db/reference-schema.sql",
+          "external/as-is-candidates/verification/local-db/schema-manifest.json",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/local-db/requirements.txt",
+          "external/as-is-candidates/verification/local-db/checks.json"
+        ],
         "resolved_commit": null,
         "reconciliation_status": "NOT_CHECKED",
         "exception": {
@@ -1313,13 +1428,40 @@
           "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
           "push_authorized": false
         }
-      }
+      },
+      "work_finished_at": "2026-11-17T21:05:52.865626+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/manage.py",
+          "sha256": "bf8e42731dd4d0c90abc6e047c3656a3cc3e9bffb7b725f512fb9c67b325c034"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/reference-schema.sql",
+          "sha256": "102a41e945b909de255e9816891f66c562735eb36299afcd06938d7cc55d50d9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/schema-manifest.json",
+          "sha256": "3cf766bb6f508e84a22332b7c0d4b5ece8edb8763fd7d1a2dfff63168ff92f59"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "471564f365d11c165a66d977f44466bc15002d6cb31572fe1bf3230cf8e8d05a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/requirements.txt",
+          "sha256": "a0fb31c138327b94185d6e04234baf1e3c31619de31309f6490e08f49fa03956"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/checks.json",
+          "sha256": "361a3da53480d312df4d9446ae32e32f6ec1ce93d3bff90fe7fd403e2bc06ba4"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "03e237228d4d654b726a18c3ee65be3bbc631097",
+    "sha": "9064995b175e06a706925dcc87356777e395dbf3",
     "kind": "round",
-    "round_id": "WI-01-0004"
+    "round_id": "WI-01-0005"
   },
   "completion": {
     "goal_complete": false,
@@ -1327,5 +1469,25 @@
     "final_commit_verified": false,
     "release_approved": false,
     "retirement_approved": false
+  },
+  "local_migration_environment": {
+    "container": "udb-verification-migration-sql",
+    "container_id": "a454ddf5b58e8b73133146fa106e7dc3b3219f28fd330b9dd7f6de0eb72096d1",
+    "status": "running",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "host": "127.0.0.1",
+    "port": 14339,
+    "volume": "udb-verification-migration-data",
+    "network": "udb-verification-migration-net",
+    "reference_database": "VerificationLegacyReference",
+    "migration_database": "VerificationMigration",
+    "username": "verification_migration",
+    "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
+    "observed_at": "2026-11-17T21:04:15.654421+00:00",
+    "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
+    "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
+    "migration_domain_schema_status": "NOT_CREATED_PENDING_CONTRACT",
+    "data_origin": "No current DB data; only synthetic probe created and removed",
+    "production_database_accessed": false
   }
 }

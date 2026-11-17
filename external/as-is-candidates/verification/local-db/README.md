@@ -1,0 +1,65 @@
+# Verification 遷移用本地 SQL Server
+
+用途：後續 API 開發、遷移對照及可寫入的隔離驗證環境。依使用者授權建立，與現行資料庫分離；現行資料庫仍遵守[唯讀邊界](../baseline/database-access-boundary.md)。
+
+## 連線與資料保存
+
+| 項目 | 設定 |
+|---|---|
+| Container | `udb-verification-migration-sql` |
+| 主機連線 | `127.0.0.1,14339`；只綁 loopback |
+| Docker network | `udb-verification-migration-net`；後續 API container 可加入此網路 |
+| 同網路連線 | `udb-verification-migration-sql,1433` |
+| 持久化 volume | `udb-verification-migration-data`，掛載 `/var/opt/mssql` |
+| SQL Server | 2022 Developer，映像以 digest 固定於 manage.py |
+| 開發帳號 | `verification_migration` |
+| 憑證 | `~/.local/state/udb/verification-migration/credentials.json`，權限 0600，不入版控 |
+| 自動啟動 | `unless-stopped`；手動 stop 後需執行 up |
+
+憑證檔 `username`／`password` 供本地開發連線；`sa_password` 僅供管理工具初始化環境。不得將檔案或其內容放入提交、驗證證據或對話。後續應用程式以自己的本地 secret 設定讀入開發帳號，勿改用目前資料庫的連線。
+
+| Database | 用途與權限 |
+|---|---|
+| `VerificationLegacyReference` | 依已分析模型建立 29 張表及 2 個 View；開發帳號為 db_datareader 並有 VIEW DEFINITION，沒有寫入權限。 |
+| `VerificationMigration` | 後續新 API／遷移可寫入目標；開發帳號為此庫的 db_owner。尚未建立產品領域 schema，待相應契約與 WI 門檻通過後實作。 |
+
+本輪未從現行資料庫匯入資料。參考庫是空的模型快照；必要的合成 fixture 或經核准的去識別化資料應另以可追溯輪次載入。開發帳號在本地參考庫的唯讀限制與現行 DB 的唯讀裁定是兩件事；不要調高現行 DB 權限來完成測試。
+
+## 啟停與初始化
+
+前置：Docker、Python 3 及 [requirements.txt](requirements.txt)。從 repository 根目錄執行：
+
+```sh
+python3 external/as-is-candidates/verification/local-db/manage.py up
+python3 external/as-is-candidates/verification/local-db/manage.py init
+python3 external/as-is-candidates/verification/local-db/manage.py status
+```
+
+`up` 會使用固定名稱、label、映像、volume 與網路；名稱碰撞或身分不符時拒絕操作。`init` 只建立缺少的資料庫、模型物件與開發權限，不刪除既有資料或重置密碼。反覆執行會保留資料；模型變更必須另外核對差異，工具不會 ALTER 已存在的表。
+
+```sh
+python3 external/as-is-candidates/verification/local-db/manage.py stop
+python3 external/as-is-candidates/verification/local-db/manage.py up
+```
+
+stop 保留 container 與 volume；up 恢復原環境。若 container 已被移除，保留原 volume 與憑證後再執行 up，可建立連接原 volume 的 container。固定 port 被其他程式占用時會失敗，不自動更換端點或操作占用者。
+
+工具沒有 reset、刪庫或刪 volume 指令。若需清空測試資料，先界定該輪 fixture 範圍；若需全新環境或升級映像，應另外準備備份與重建步驟，不能把 init 當成破壞式重建。
+
+## 環境驗證
+
+```sh
+python3 external/as-is-candidates/verification/local-db/manage.py verify
+# 專用容器會短暫停止／啟動；執行前結束正在使用它的其他開發作業。
+python3 external/as-is-candidates/verification/local-db/manage.py verify --restart
+```
+
+驗證涵蓋：31 物件名稱、29 張表逐欄型別／長度／NULL／IDENTITY／PK、View 可查詢、參考庫拒絕開發帳號寫入、遷移庫可建立／新增測試資料、重複 up／init 保留原 container 與資料、UPDATE rollback、重啟後資料保留及固定 port。測試建立唯一命名的 probe 表，完成後只清除此輪 probe，不清除其他資料。
+
+[checks.json](checks.json) 記錄最近一次實測；verify 失敗會寫入 FAIL，避免沿用舊 PASS。一般 verify 的 restart_test 是 NOT_RUN，只有 --restart 成功才能記為 PASS。該紀錄證明本地環境能力，不是舊站、新 API、正式資料或 WI-01 完整驗收。
+
+## Schema 來源與限制
+
+[schema-manifest.json](schema-manifest.json) 列出全部 31 個模型物件與來源 SHA-256；[reference-schema.sql](reference-schema.sql) 為本地參考庫的重現產物，含 29 張表及 2 個 View。請透過 manage.py init 使用，不要套用至現行資料庫。
+
+欄位／PK／IDENTITY 取自既有 EF SSDL，View 取自歷史 ERD 文件；未虛構 FK、unique、check、trigger、job 或實際資料。它們仍須與現行唯讀 metadata 比對。原本 [simulation](../simulation/README.md) 的全合成行為測試及容器保留原樣，未混入本環境或重新標成驗收成果。
