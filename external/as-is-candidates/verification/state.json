@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 16,
+  "state_revision": 17,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T21:20:54.177292+00:00",
+  "updated_at": "2026-11-17T21:28:06.037644+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -95,15 +95,15 @@
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "READ_ONLY_BASELINE_PARTIALLY_CAPTURED",
-    "active_round_id": "WI-01-0007",
+    "status": "LIVE_DEPENDENCY_SEMANTICS_PARTIALLY_CAPTURED",
+    "active_round_id": "WI-01-0008",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "TRACE_LIVE_DEPENDENCIES_AND_REQUEST_JOB_EVIDENCE",
+      "kind": "VERIFY_LIVE_CONSTRAINTS_IN_ISOLATED_CONTAINER",
       "target": "WI-01",
-      "description": "核對本輪提交後，追查新增Qa統計View與共用procedure依賴；取得SQL Agent唯讀清冊並安排獨立複核，持續WI-01。"
+      "description": "核對本輪提交；以已擷取metadata在獨立container驗證28個unique constraint，保留模型／live證據版本；等待job清冊與獨立複核回覆。"
     }
   },
   "authorization": {
@@ -222,7 +222,7 @@
       ],
       "category": "EVIDENCE",
       "can_investigate_autonomously": true,
-      "description": "來源連線／31物件metadata與聚合剖析已取得；SQL Agent權限229、完整外部寫入者、部署與獨立複核仍缺。",
+      "description": "已補齊新增catalog module責任；SQL Agent 229、外部寫入者／部署／實體檔案與獨立複核仍缺。",
       "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
       "owner_roles": [
         "分析",
@@ -236,7 +236,8 @@
         "WI-01-0004",
         "WI-01-0005",
         "WI-01-0006",
-        "WI-01-0007"
+        "WI-01-0007",
+        "WI-01-0008"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
@@ -245,12 +246,13 @@
         "external/as-is-candidates/verification/baseline/blocked-audit.json",
         "external/as-is-candidates/verification/baseline/database-access-boundary.md",
         "external/as-is-candidates/verification/local-db/README.md",
-        "external/as-is-candidates/verification/read-only/README.md"
+        "external/as-is-candidates/verification/read-only/README.md",
+        "external/as-is-candidates/verification/read-only/module-analysis.md"
       ],
       "next_external_input": "SQL Agent關聯job的唯讀匯出或維護代查、部署／外部工具確認與獨立複核窗口；不再要求已找到的DB連線或重做表格分析。",
       "goal_observation": {
         "consecutive_goal_turns": 0,
-        "note": "使用者恢復goal並授權建立container；本輪有可獨立進行的環境工作，重新計算blocked audit。"
+        "note": "本輪取得新metadata與入口證據，可接續隔離constraint驗證；仍有自主工作，非goal阻擋。"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY"
     },
@@ -346,7 +348,9 @@
           "external/as-is-candidates/verification/local-db/schema-manifest.json",
           "external/as-is-candidates/verification/read-only/README.md",
           "external/as-is-candidates/verification/read-only/snapshot.json",
-          "external/as-is-candidates/verification/read-only/checks.json"
+          "external/as-is-candidates/verification/read-only/checks.json",
+          "external/as-is-candidates/verification/read-only/modules.json",
+          "external/as-is-candidates/verification/read-only/module-analysis.md"
         ],
         "review_refs": []
       },
@@ -369,10 +373,11 @@
         "WI-01-0004",
         "WI-01-0005",
         "WI-01-0006",
-        "WI-01-0007"
+        "WI-01-0007",
+        "WI-01-0008"
       ],
       "completion_round_id": null,
-      "last_error": "來源連線／31物件metadata與聚合剖析已取得；SQL Agent權限229、完整外部寫入者、部署與獨立複核仍缺。"
+      "last_error": "已補齊新增catalog module責任；SQL Agent 229、外部寫入者／部署／實體檔案與獨立複核仍缺。"
     },
     {
       "id": "WI-02",
@@ -1472,7 +1477,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T21:10:44.173899+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T21:25:01.185193+00:00",
       "start_head": "f2ed251fb0585e6c938cdac2a6b640aef238b167",
       "work_outcome": "PARTIAL",
       "summary": "實際唯讀擷取IP_114_PRODUCTION的31物件metadata及聚合資料：328 SELECT中327成功，SQL Agent job查詢229；欄位／PK與模型一致，但新增確認28個UK，並記錄重複、NULL學校鍵及孤兒等歷史資料差異。",
@@ -1545,8 +1550,8 @@
           "external/as-is-candidates/verification/read-only/README.md",
           "external/as-is-candidates/verification/read-only/verify_capture.py"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "00fd6228516591b0f23504db19e36dfb90b365fb",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -1578,12 +1583,136 @@
           "sha256": "4bb2caa2d2ce93c3ea0f63abfda99d50b889bdbe6f9386c21bff2f3da363d1f7"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0008",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T21:25:01.185193+00:00",
+      "finished_at": null,
+      "start_head": "00fd6228516591b0f23504db19e36dfb90b365fb",
+      "work_outcome": "PARTIAL",
+      "summary": "以25次唯讀SELECT補查8個額外catalog module：7個View與1個只查詢Notice的procedure；回填3個Qa統計View語意及Excel匯出入口，未執行procedure或匯出。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/read-only/capture_modules.py",
+        "external/as-is-candidates/verification/read-only/modules.json",
+        "external/as-is-candidates/verification/read-only/module-analysis.md"
+      ],
+      "verification": [
+        {
+          "id": "live-module-metadata",
+          "command": "python3 external/as-is-candidates/verification/read-only/capture_modules.py",
+          "exit_code": 0,
+          "status": "PASS",
+          "evidence_ref": "external/as-is-candidates/verification/read-only/modules.json",
+          "scope": "25 SELECT metadata查詢、8份definition可見；未執行View／procedure或個人資料匯出",
+          "details": {
+            "queries": 25,
+            "modules": 8,
+            "views": 7,
+            "procedures": 1,
+            "writes": 0,
+            "procedures_executed": 0
+          }
+        },
+        {
+          "id": "artifact-and-negative-path-checks",
+          "command": "Python inline validation of modules.json, private capture, documentation links, AST, credential absence and FixtureReader failure cases",
+          "exit_code": 0,
+          "status": "PASS",
+          "scope": "文件／工具檢查，非業務或API驗收",
+          "details": {
+            "private_mode": "0600",
+            "private_and_definition_hashes": "MATCH",
+            "additional_modules_match_previous_catalog": true,
+            "negative_cases": [
+              "wrong database identity raises before module reads",
+              "missing module cannot be CAPTURED",
+              "hidden definition cannot be CAPTURED",
+              "query permission failure cannot be CAPTURED"
+            ],
+            "fixtures": "mock SELECT boundary only; no DB connections"
+          }
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "沿用使用者Legacy不要求建置；本輪25個metadata查詢與4個失敗路徑已驗證。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "SQL Agent job清冊仍需維護方唯讀匯出或代查，不能更改現行權限。",
+        "部署／外部寫入者、實體檔案證據及獨立複核仍待補；WI-01未驗收。",
+        "現行28個UK尚未納入隔離環境的對照驗證，模型庫不能宣稱完整schema等價。"
+      ],
+      "next_action": "核對本輪提交；以已擷取metadata在獨立container驗證28個unique constraint，保留模型／live證據版本；等待job清冊與獨立複核回覆。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0008",
+        "expected_parent": "00fd6228516591b0f23504db19e36dfb90b365fb",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/read-only/capture_modules.py",
+          "external/as-is-candidates/verification/read-only/modules.json",
+          "external/as-is-candidates/verification/read-only/module-analysis.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T21:28:06.037644+00:00",
+      "source_hashes": [
+        {
+          "path": "ExportExcel/Program.cs",
+          "sha256": "141ff0517b8d4dbad91f02f9fd5b9bbc3b7bb3c91f566778ace5f8f8b3b6ee36"
+        },
+        {
+          "path": "ExportExcel/MainWindow.xaml.cs",
+          "sha256": "4cf49c854a49e482c049bde99a7d4128a485591a9fcb389106f92e32e93f23b1"
+        },
+        {
+          "path": "ExportExcel/MainWindow.xaml",
+          "sha256": "bd224a85ed31796eba307a882dc8e993ecaab21e7b96ae0c4b94f57f5a413c02"
+        },
+        {
+          "path": "IP_Web.DataAccess.IP/IP.Context.cs",
+          "sha256": "446f4a4956b5bbe1753b2d1364c44f5053adfbd160764f5000004f7bf3ca92eb"
+        },
+        {
+          "path": "ImportExcel/Ulist/ExportDoc.cs",
+          "sha256": "97366735b2918bc2940abf1985f3e0d7e25f74e331ed4832b0d25041d5a9f33e"
+        }
+      ],
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/read-only/capture_modules.py",
+          "sha256": "4918f822fcffa36e9d602d0c1b2243f5b006b25e310f53b41720a0a922cb2a8d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/modules.json",
+          "sha256": "de0d0f80ac991b49b78f9cbd9373a32a9448f8ba2405e01aa570a34c78cffe6e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/module-analysis.md",
+          "sha256": "44839edff932c503f85eb4ca3998a4e10235720608f17d503e236c357e563ec9"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "f2ed251fb0585e6c938cdac2a6b640aef238b167",
+    "sha": "00fd6228516591b0f23504db19e36dfb90b365fb",
     "kind": "round",
-    "round_id": "WI-01-0006"
+    "round_id": "WI-01-0007"
   },
   "completion": {
     "goal_complete": false,

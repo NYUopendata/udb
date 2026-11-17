@@ -1,0 +1,1635 @@
+{
+  "schema_version": "verification.module-capture.v1",
+  "captured_at": "2026-11-17T21:25:31.217677+00:00",
+  "source_kind": "LIVE_READ_ONLY",
+  "source_configuration": "slnOpenInfo/Web.config:IP_Conn",
+  "source_revision": "00fd6228516591b0f23504db19e36dfb90b365fb",
+  "status": "CAPTURED",
+  "identity": {
+    "status": "PASS",
+    "rows": [
+      {
+        "database_name": "IP_114_PRODUCTION",
+        "can_view_definition": 1
+      }
+    ]
+  },
+  "modules": {
+    "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2023-12-21 17:11:25.500000",
+            "definition": {
+              "sha256": "9f2db72542e6aaed607d89b81349294717730f8c894e7cf1d5c82204a8c0d748",
+              "characters": 3277,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "YEAR",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 2,
+            "name": "BUILD_TYPE_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 3,
+            "name": "UNIVERSITY_TYPE_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 4,
+            "name": "STAT_UNIVERSITY_ID",
+            "type_name": "varchar",
+            "max_length": 12,
+            "is_nullable": false
+          },
+          {
+            "column_id": 5,
+            "name": "UNIVERSITY_CHT_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": false
+          },
+          {
+            "column_id": 6,
+            "name": "GROUP_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": false
+          },
+          {
+            "column_id": 7,
+            "name": "REPORT_ID",
+            "type_name": "varchar",
+            "max_length": 100,
+            "is_nullable": true
+          },
+          {
+            "column_id": 8,
+            "name": "REPORT_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": false
+          },
+          {
+            "column_id": 9,
+            "name": "ERROR_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": true
+          },
+          {
+            "column_id": 10,
+            "name": "COMMENT",
+            "type_name": "nvarchar",
+            "max_length": 400,
+            "is_nullable": true
+          },
+          {
+            "column_id": 11,
+            "name": "TRX_DATE",
+            "type_name": "nvarchar",
+            "max_length": 38,
+            "is_nullable": true
+          },
+          {
+            "column_id": 12,
+            "name": "GROUP_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 13,
+            "name": "REPORT_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_AUDIT_FORM",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBR_REPORT_DISPLAY",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBR_REPORT_GROUP",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBR_REPORT_OPERATOR",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBRD_UNIVERSITY_MTL",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SSYS_COMBOBOX_LIST",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_PERIOD",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_USER",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_USER_GROUP",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_USER_GROUP_MATCH",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2023-12-22 09:04:16.080000",
+            "definition": {
+              "sha256": "87dd1b3dcd9f3da3a03fca4979d7cc0ccd4b2b5d05ae90c92ee2ff250b39cae7",
+              "characters": 3185,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "BUILD_TYPE_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 2,
+            "name": "UNIVERSITY_TYPE_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": true
+          },
+          {
+            "column_id": 3,
+            "name": "STAT_UNIVERSITY_ID",
+            "type_name": "varchar",
+            "max_length": 12,
+            "is_nullable": true
+          },
+          {
+            "column_id": 4,
+            "name": "UNIVERSITY_CHT_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": true
+          },
+          {
+            "column_id": 5,
+            "name": "FINISH_COUNT",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": true
+          },
+          {
+            "column_id": 6,
+            "name": "UNDONE_COUNT",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": true
+          },
+          {
+            "column_id": 7,
+            "name": "NOTIFY_COUNT",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": true
+          },
+          {
+            "column_id": 8,
+            "name": "STATUS",
+            "type_name": "varchar",
+            "max_length": 1,
+            "is_nullable": false
+          },
+          {
+            "column_id": 9,
+            "name": "HAVE_FILE",
+            "type_name": "nvarchar",
+            "max_length": 2,
+            "is_nullable": true
+          },
+          {
+            "column_id": 10,
+            "name": "RESULT",
+            "type_name": "nvarchar",
+            "max_length": -1,
+            "is_nullable": true
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_AUDIT_FORM",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_AUDIT_RESULT",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBR_REPORT_DISPLAY",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBRD_UNIVERSITY_MTL",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SSYS_COMBOBOX_LIST",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "sys_b_period",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_USER",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "QA_OPENDATA_STAT_FORM_AUDIT_RESULT": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2022-12-23 10:11:04.183000",
+            "definition": {
+              "sha256": "4a855b1f8c038d4871ba0085fd181257eddabad43982427895e546d8dfae4571",
+              "characters": 1738,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "SERIALNO",
+            "type_name": "bigint",
+            "max_length": 8,
+            "is_nullable": true
+          },
+          {
+            "column_id": 2,
+            "name": "YEAR",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 3,
+            "name": "BUILD_TYPE_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 4,
+            "name": "UNIVERSITY_TYPE_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 5,
+            "name": "STAT_UNIVERSITY_ID",
+            "type_name": "varchar",
+            "max_length": 12,
+            "is_nullable": false
+          },
+          {
+            "column_id": 6,
+            "name": "UNIVERSITY_CHT_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": false
+          },
+          {
+            "column_id": 7,
+            "name": "GROUP_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": false
+          },
+          {
+            "column_id": 8,
+            "name": "REPORT_ID",
+            "type_name": "varchar",
+            "max_length": 100,
+            "is_nullable": true
+          },
+          {
+            "column_id": 9,
+            "name": "REPORT_NAME",
+            "type_name": "varchar",
+            "max_length": 120,
+            "is_nullable": false
+          },
+          {
+            "column_id": 10,
+            "name": "ERROR_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 11,
+            "name": "COMMENT",
+            "type_name": "nvarchar",
+            "max_length": 400,
+            "is_nullable": true
+          },
+          {
+            "column_id": 12,
+            "name": "TRX_DATE",
+            "type_name": "nvarchar",
+            "max_length": 38,
+            "is_nullable": false
+          },
+          {
+            "column_id": 13,
+            "name": "GROUP_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 14,
+            "name": "REPORT_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_AUDIT_FORM",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "QA_OPENDATA_STAT_AUDIT_RESULT",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBR_REPORT_DISPLAY",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBR_REPORT_GROUP",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SBRD_UNIVERSITY_MTL",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SSYS_COMBOBOX_LIST",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_PERIOD",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_USER",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "SYS_B_NOTICE_READ": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "SQL_STORED_PROCEDURE",
+            "modify_date": "2017-03-08 15:45:14.933000",
+            "definition": {
+              "sha256": "26630ef32f677bd48edf4fd7098d26e7b1b1ac5e75ade4a07138b3aa8a338627",
+              "characters": 773,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": []
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "SYS_B_NOTICE_READ",
+            "referencing_type": "SQL_STORED_PROCEDURE",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_NOTICE",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "SYS_B_NOTICE_READ",
+            "referencing_type": "SQL_STORED_PROCEDURE",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_USER",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "ULISTBOOK_UNIVERSITY_LIST": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2025-12-17 15:20:49.257000",
+            "definition": {
+              "sha256": "604ffb0075e315bd5f4efc4a715da0de2f60b117901e5f38221d11ae89ec6cb2",
+              "characters": 2823,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "ROWID",
+            "type_name": "bigint",
+            "max_length": 8,
+            "is_nullable": true
+          },
+          {
+            "column_id": 2,
+            "name": "UNIVERSITY_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 3,
+            "name": "UNIVERSITY_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 4,
+            "name": "UNIVERSITY_NAME",
+            "type_name": "nvarchar",
+            "max_length": 160,
+            "is_nullable": false
+          },
+          {
+            "column_id": 5,
+            "name": "COMMENT",
+            "type_name": "nvarchar",
+            "max_length": 3600,
+            "is_nullable": true
+          },
+          {
+            "column_id": 6,
+            "name": "WEB_ADDRESS",
+            "type_name": "nvarchar",
+            "max_length": 200,
+            "is_nullable": true
+          },
+          {
+            "column_id": 7,
+            "name": "UNIVERSITY_TYPE_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 8,
+            "name": "BUILD_TYPE_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 9,
+            "name": "SORTING_CODE3",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULISTBOOK_UNIVERSITY_LIST",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SSYS_COMBOBOX_LIST",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULISTBOOK_UNIVERSITY_LIST",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_PERIOD",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULISTBOOK_UNIVERSITY_LIST",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_UNIVERSITY",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2026-01-06 10:52:21.183000",
+            "definition": {
+              "sha256": "cb923f5bac213ecad0e71f2b47ad497473a1c3e931aeb0a71a687e94bed61d9d",
+              "characters": 1096,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "YEAR",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 2,
+            "name": "UNIVERSITY_KIND_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 3,
+            "name": "UNIVERSITY_TYPE_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 4,
+            "name": "UNIVERSITY_KIND",
+            "type_name": "varchar",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 5,
+            "name": "UNIVERSITY_TYPE",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 6,
+            "name": "UNIVERSITY_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 7,
+            "name": "UNIVERSITY_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 8,
+            "name": "UNIVERSITY_NAME",
+            "type_name": "nvarchar",
+            "max_length": 160,
+            "is_nullable": false
+          },
+          {
+            "column_id": 9,
+            "name": "AREA",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 10,
+            "name": "AREA_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 11,
+            "name": "WEB_ADDRESS",
+            "type_name": "nvarchar",
+            "max_length": 200,
+            "is_nullable": true
+          },
+          {
+            "column_id": 12,
+            "name": "SORTING_CODE",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 13,
+            "name": "IMPORT_TYPE",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 14,
+            "name": "ACTIVE",
+            "type_name": "nvarchar",
+            "max_length": 2,
+            "is_nullable": false
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SSYS_COMBOBOX_LIST",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_PERIOD",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_UNIVERSITY",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_UNIVERSITY_AREA",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "ULIST_COMPLEX_QUERY_REPORT_VIEW": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2026-01-06 10:52:05.730000",
+            "definition": {
+              "sha256": "e0c88b5a0d2aae1568786c885f1e4fe63d2a5550f5ae51f58d407a4142e11819",
+              "characters": 1761,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "YEAR",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 2,
+            "name": "UNIVERSITY_KIND_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 3,
+            "name": "UNIVERSITY_TYPE_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 4,
+            "name": "UNIVERSITY_KIND",
+            "type_name": "varchar",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 5,
+            "name": "UNIVERSITY_TYPE",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 6,
+            "name": "UNIVERSITY_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 7,
+            "name": "UNIVERSITY_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 8,
+            "name": "UNIVERSITY_NAME",
+            "type_name": "nvarchar",
+            "max_length": 160,
+            "is_nullable": false
+          },
+          {
+            "column_id": 9,
+            "name": "AREA",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 10,
+            "name": "CollegeName",
+            "type_name": "nvarchar",
+            "max_length": 80,
+            "is_nullable": true
+          },
+          {
+            "column_id": 11,
+            "name": "DEPARTMENT_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 12,
+            "name": "DEPARTMENT_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 13,
+            "name": "DEPARTMENT_NAME",
+            "type_name": "nvarchar",
+            "max_length": 100,
+            "is_nullable": true
+          },
+          {
+            "column_id": 14,
+            "name": "WEB_ADDRESS",
+            "type_name": "nvarchar",
+            "max_length": 200,
+            "is_nullable": true
+          },
+          {
+            "column_id": 15,
+            "name": "SORTING_CODE",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 16,
+            "name": "IMPORT_TYPE",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 17,
+            "name": "ACTIVE",
+            "type_name": "nvarchar",
+            "max_length": 2,
+            "is_nullable": false
+          },
+          {
+            "column_id": 18,
+            "name": "LEVEL",
+            "type_name": "varchar",
+            "max_length": 12,
+            "is_nullable": false
+          },
+          {
+            "column_id": 19,
+            "name": "AREA_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          },
+          {
+            "column_id": 20,
+            "name": "LEVEL_NAME",
+            "type_name": "varchar",
+            "max_length": 800,
+            "is_nullable": false
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SSYS_COMBOBOX_LIST",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "STAT_ISCED",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_COLLEGE",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_COLLEGE_GROUP",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_DEP_DET",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_DEPARTMENT",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_PERIOD",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_UNIVERSITY",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_UNIVERSITY_AREA",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_COMPLEX_QUERY_REPORT_VIEW",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_SYSTEM_DET",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    },
+    "ULIST_UNIVERSITY": {
+      "module": {
+        "status": "PASS",
+        "rows": [
+          {
+            "type_desc": "VIEW",
+            "modify_date": "2026-01-06 11:38:40.340000",
+            "definition": {
+              "sha256": "682c490cb17038928d870b87d1cf5d5320361428b1f912b8f37dfd865aa3f649",
+              "characters": 715,
+              "text_in_private_capture_only": true
+            },
+            "is_schema_bound": false,
+            "uses_ansi_nulls": true,
+            "uses_quoted_identifier": true
+          }
+        ]
+      },
+      "columns": {
+        "status": "PASS",
+        "rows": [
+          {
+            "column_id": 1,
+            "name": "UNIVERSITY_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 2,
+            "name": "UNIVERSITY_SERIAL_KEY",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 3,
+            "name": "RPT_MST_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": true
+          },
+          {
+            "column_id": 4,
+            "name": "CUSTOMIEZ_UNIVERSITY_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 5,
+            "name": "UNIVERSITY_ID",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 6,
+            "name": "UNIVERSITY_TYPE",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 7,
+            "name": "UNIVERSITY_KIND",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 8,
+            "name": "UNIVERSITY_SORT",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 9,
+            "name": "IMPORT_TYPE",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 10,
+            "name": "UNIVERSITY_NAME",
+            "type_name": "nvarchar",
+            "max_length": 160,
+            "is_nullable": false
+          },
+          {
+            "column_id": 11,
+            "name": "SHORT_NAME",
+            "type_name": "nvarchar",
+            "max_length": 80,
+            "is_nullable": true
+          },
+          {
+            "column_id": 12,
+            "name": "ENGLISH_NAME",
+            "type_name": "nvarchar",
+            "max_length": 200,
+            "is_nullable": true
+          },
+          {
+            "column_id": 13,
+            "name": "WEB_ADDRESS",
+            "type_name": "nvarchar",
+            "max_length": 200,
+            "is_nullable": true
+          },
+          {
+            "column_id": 14,
+            "name": "COMMENT",
+            "type_name": "nvarchar",
+            "max_length": 3600,
+            "is_nullable": true
+          },
+          {
+            "column_id": 15,
+            "name": "ACTIVE",
+            "type_name": "nvarchar",
+            "max_length": 2,
+            "is_nullable": false
+          },
+          {
+            "column_id": 16,
+            "name": "TRX_DATE",
+            "type_name": "nvarchar",
+            "max_length": 38,
+            "is_nullable": false
+          },
+          {
+            "column_id": 17,
+            "name": "TRX_USER_KEY",
+            "type_name": "nvarchar",
+            "max_length": 24,
+            "is_nullable": false
+          },
+          {
+            "column_id": 18,
+            "name": "TRX_USER_SERIAL_KEY",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          },
+          {
+            "column_id": 19,
+            "name": "RPT_SEQ",
+            "type_name": "int",
+            "max_length": 4,
+            "is_nullable": false
+          }
+        ]
+      },
+      "dependencies": {
+        "status": "PASS",
+        "rows": [
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_UNIVERSITY",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "SYS_B_PERIOD",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_UNIVERSITY",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": "dbo",
+            "referenced_entity_name": "SYS_B_UNIVERSITY",
+            "is_ambiguous": false
+          },
+          {
+            "referencing_schema": "dbo",
+            "referencing_object": "ULIST_UNIVERSITY_STAT",
+            "referencing_type": "VIEW",
+            "referenced_server_name": null,
+            "referenced_database_name": null,
+            "referenced_schema_name": null,
+            "referenced_entity_name": "ULIST_UNIVERSITY",
+            "is_ambiguous": false
+          }
+        ]
+      }
+    }
+  },
+  "unavailable_definitions": [],
+  "query_audit": [
+    {
+      "label": "identity",
+      "statement_sha256": "18df37af33007878fa7454917bbbcf4d93208c2ff057dda45d89f572d9b9a0ad",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 13
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 11
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 10
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDIT_ERROR_RESULT_REPORT/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 8
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 14
+    },
+    {
+      "label": "QA_OPENDATA_STAT_FORM_AUDIT_RESULT/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 9
+    },
+    {
+      "label": "SYS_B_NOTICE_READ/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "SYS_B_NOTICE_READ/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 0
+    },
+    {
+      "label": "SYS_B_NOTICE_READ/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 2
+    },
+    {
+      "label": "ULISTBOOK_UNIVERSITY_LIST/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "ULISTBOOK_UNIVERSITY_LIST/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 9
+    },
+    {
+      "label": "ULISTBOOK_UNIVERSITY_LIST/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 3
+    },
+    {
+      "label": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 14
+    },
+    {
+      "label": "ULIST_COMPLEX_QUERY_FOR_UNIVERSITY_REPORT_VIEW/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 4
+    },
+    {
+      "label": "ULIST_COMPLEX_QUERY_REPORT_VIEW/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "ULIST_COMPLEX_QUERY_REPORT_VIEW/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 20
+    },
+    {
+      "label": "ULIST_COMPLEX_QUERY_REPORT_VIEW/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 10
+    },
+    {
+      "label": "ULIST_UNIVERSITY/module",
+      "statement_sha256": "745fa602c01fdf7b94f514e50722986c687ddffc3df4e25e1021e18b4847623b",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "ULIST_UNIVERSITY/columns",
+      "statement_sha256": "97d940bead16fea533c41c0657fb821e054e557bebf4a0f4c660cdf99c978554",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 19
+    },
+    {
+      "label": "ULIST_UNIVERSITY/dependencies",
+      "statement_sha256": "e26d749823d338df9538d96b2a6aa9d74ace0f648fd02c7509890a7b3abf71c1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 3
+    }
+  ],
+  "query_failures": [],
+  "writes_executed": 0,
+  "procedures_executed": 0,
+  "personal_rows_exported": 0,
+  "limitations": [
+    "Catalog references do not prove external callers, dynamic SQL or scheduled execution.",
+    "Module semantics require source review; capture does not classify business ownership.",
+    "No procedure/view execution, deployment or independent acceptance performed."
+  ],
+  "private_metadata_capture": {
+    "path": "/home/cys/.local/state/udb/verification-migration/read-only/0e11bebf55c6428d9e23dc4ac22dec77.json",
+    "sha256": "182022a35741b87bc66bb2cdbcad08aaccebae63a0a5e4afab8ae929fe5519cd",
+    "contains_personal_rows": false
+  }
+}
