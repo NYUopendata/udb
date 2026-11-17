@@ -1,0 +1,1584 @@
+{
+  "status": "observed-static",
+  "captured": "2026-11-17",
+  "revision": "aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5",
+  "anchor_method": "declaration line scan; not AST or route reachability proof",
+  "sources": [
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_AUDIT_FORM_VIEW.md",
+      "sha256": "48e906893159219b8021941aa1b5f6c69bd31c5c6911a93622d68dd894044841",
+      "line_count": 107,
+      "anchors": []
+    },
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_FORM_CURRENT_STATUS.md",
+      "sha256": "25c7aeeb83f06457044d4ca549d298f5eaa4c56fb769e723f9708518552e0276",
+      "line_count": 358,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.DataAccess.IP/IP.edmx",
+      "sha256": "36a579a8e2a6cd3e873f461d50f3d6564635e05b5347e4c8e4a7b372f071783f",
+      "line_count": 7805,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/ContextManager.cs",
+      "sha256": "a619761f5c61d66ca4893ce1fb3913f9d6761906e968dc853452fc941e1f6902",
+      "line_count": 225,
+      "anchors": [
+        {
+          "line": 26,
+          "declaration": "public static IDbSet<T> GetObjectSet<T>(T entity, string contextKey)"
+        },
+        {
+          "line": 35,
+          "declaration": "public static DbContext GetObjectContext(string contextKey)"
+        },
+        {
+          "line": 65,
+          "declaration": "public static object GetRepositoryContext(string contextKey)"
+        },
+        {
+          "line": 74,
+          "declaration": "public static void SetRepositoryContext(object repositoryContext, string contextKey)"
+        },
+        {
+          "line": 91,
+          "declaration": "private static DbContext GetCurrentObjectContext(string contextKey)"
+        },
+        {
+          "line": 104,
+          "declaration": "private static void StoreCurrentObjectContext(DbContext objectContext, string contextKey)"
+        },
+        {
+          "line": 115,
+          "declaration": "private static void RemoveCurrentObjectContext(string contextKey)"
+        },
+        {
+          "line": 128,
+          "declaration": "private static DbContext GetCurrentHttpContextObjectContext(string contextKey)"
+        },
+        {
+          "line": 136,
+          "declaration": "private static void StoreCurrentHttpContextObjectContext(DbContext objectContext, string contextKey)"
+        },
+        {
+          "line": 147,
+          "declaration": "private static void RemoveCurrentHttpContextObjectContext(string contextKey)"
+        },
+        {
+          "line": 164,
+          "declaration": "private static DbContext GetCurrentThreadObjectContext(string contextKey)"
+        },
+        {
+          "line": 183,
+          "declaration": "private static void StoreCurrentThreadObjectContext(DbContext objectContext, string contextKey)"
+        },
+        {
+          "line": 194,
+          "declaration": "private static void RemoveCurrentThreadObjectContext(string contextKey)"
+        },
+        {
+          "line": 211,
+          "declaration": "private static string BuildContextThreadName()"
+        },
+        {
+          "line": 216,
+          "declaration": "private static string BuildHttpContextName()"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/DbContextFactory.cs",
+      "sha256": "5a7438864260bb56aaf4664f14877f4e5371225594bf2c43ad5476e6e6519815",
+      "line_count": 421,
+      "anchors": [
+        {
+          "line": 13,
+          "declaration": "public DbContextFactory(string connectionString)"
+        },
+        {
+          "line": 34,
+          "declaration": "public DbContext GetDbContext()"
+        },
+        {
+          "line": 47,
+          "declaration": "public IDbSet<T> GetObjectSet<T>() where T : class"
+        },
+        {
+          "line": 52,
+          "declaration": "public int SaveChanges()"
+        },
+        {
+          "line": 57,
+          "declaration": "public void Terminate()"
+        },
+        {
+          "line": 62,
+          "declaration": "public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext"
+        },
+        {
+          "line": 67,
+          "declaration": "public int TransactionSaveChanges()"
+        },
+        {
+          "line": 132,
+          "declaration": "public DbContext GetDbContext()"
+        },
+        {
+          "line": 137,
+          "declaration": "public IDbSet<T> GetObjectSet<T>() where T : class"
+        },
+        {
+          "line": 142,
+          "declaration": "public int SaveChanges()"
+        },
+        {
+          "line": 147,
+          "declaration": "public int TransactionSaveChanges()"
+        },
+        {
+          "line": 168,
+          "declaration": "public void Terminate()"
+        },
+        {
+          "line": 173,
+          "declaration": "public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext"
+        },
+        {
+          "line": 208,
+          "declaration": "public DbContext GetDbContext()"
+        },
+        {
+          "line": 213,
+          "declaration": "public IDbSet<T> GetObjectSet<T>() where T : class"
+        },
+        {
+          "line": 218,
+          "declaration": "public int SaveChanges()"
+        },
+        {
+          "line": 223,
+          "declaration": "public int TransactionSaveChanges()"
+        },
+        {
+          "line": 244,
+          "declaration": "public void Terminate()"
+        },
+        {
+          "line": 249,
+          "declaration": "public void Dispose()"
+        },
+        {
+          "line": 254,
+          "declaration": "public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext"
+        },
+        {
+          "line": 289,
+          "declaration": "public DbContext GetDbContext()"
+        },
+        {
+          "line": 294,
+          "declaration": "public IDbSet<T> GetObjectSet<T>() where T : class"
+        },
+        {
+          "line": 299,
+          "declaration": "public int SaveChanges()"
+        },
+        {
+          "line": 304,
+          "declaration": "public int TransactionSaveChanges()"
+        },
+        {
+          "line": 325,
+          "declaration": "public void Terminate()"
+        },
+        {
+          "line": 330,
+          "declaration": "public void Dispose()"
+        },
+        {
+          "line": 335,
+          "declaration": "public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext"
+        },
+        {
+          "line": 370,
+          "declaration": "public DbContext GetDbContext()"
+        },
+        {
+          "line": 375,
+          "declaration": "public IDbSet<T> GetObjectSet<T>() where T : class"
+        },
+        {
+          "line": 380,
+          "declaration": "public int SaveChanges()"
+        },
+        {
+          "line": 385,
+          "declaration": "public int TransactionSaveChanges()"
+        },
+        {
+          "line": 406,
+          "declaration": "public void Terminate()"
+        },
+        {
+          "line": 411,
+          "declaration": "public void Dispose()"
+        },
+        {
+          "line": 416,
+          "declaration": "public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/DbContextFactory/IPContextManager.cs",
+      "sha256": "0bac96c11370cb19a48af4f840db8a4e7d5dbcceef031c4a4f1a20c969c8b54f",
+      "line_count": 202,
+      "anchors": [
+        {
+          "line": 18,
+          "declaration": "public static IDbSet<T> GetObjectSet<T>(T entity, string contextKey)"
+        },
+        {
+          "line": 27,
+          "declaration": "public static DbContext GetObjectContext(string contextKey)"
+        },
+        {
+          "line": 42,
+          "declaration": "public static object GetRepositoryContext(string contextKey)"
+        },
+        {
+          "line": 51,
+          "declaration": "public static void SetRepositoryContext(object repositoryContext, string contextKey)"
+        },
+        {
+          "line": 68,
+          "declaration": "private static DbContext GetCurrentObjectContext(string contextKey)"
+        },
+        {
+          "line": 81,
+          "declaration": "private static void StoreCurrentObjectContext(DbContext objectContext, string contextKey)"
+        },
+        {
+          "line": 92,
+          "declaration": "private static void RemoveCurrentObjectContext(string contextKey)"
+        },
+        {
+          "line": 105,
+          "declaration": "private static DbContext GetCurrentHttpContextObjectContext(string contextKey)"
+        },
+        {
+          "line": 113,
+          "declaration": "private static void StoreCurrentHttpContextObjectContext(DbContext objectContext, string contextKey)"
+        },
+        {
+          "line": 124,
+          "declaration": "private static void RemoveCurrentHttpContextObjectContext(string contextKey)"
+        },
+        {
+          "line": 141,
+          "declaration": "private static DbContext GetCurrentThreadObjectContext(string contextKey)"
+        },
+        {
+          "line": 160,
+          "declaration": "private static void StoreCurrentThreadObjectContext(DbContext objectContext, string contextKey)"
+        },
+        {
+          "line": 171,
+          "declaration": "private static void RemoveCurrentThreadObjectContext(string contextKey)"
+        },
+        {
+          "line": 188,
+          "declaration": "private static string BuildContextThreadName()"
+        },
+        {
+          "line": 193,
+          "declaration": "private static string BuildHttpContextName()"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.DataAccess.Repository/Repository/RepositoryBase.cs",
+      "sha256": "1d776894d98da0a8976688a9c622a2d33d39ad10bd0af53c95521425fbdaeb6f",
+      "line_count": 177,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public RepositoryBase()"
+        },
+        {
+          "line": 22,
+          "declaration": "public RepositoryBase(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 29,
+          "declaration": "public abstract Expression<Func<TEntity, bool>> SearchFilters(TEntity obj);"
+        },
+        {
+          "line": 31,
+          "declaration": "public abstract Expression<Func<TEntity, bool>> SearchFiltersByPk(string pk);"
+        },
+        {
+          "line": 33,
+          "declaration": "public abstract Expression<Func<TEntity, bool>> GetFilters();"
+        },
+        {
+          "line": 48,
+          "declaration": "public void Add(TEntity entity)"
+        },
+        {
+          "line": 64,
+          "declaration": "public void AddRange(ICollection<TEntity> entityList)"
+        },
+        {
+          "line": 69,
+          "declaration": "public void Insert(TEntity entity)"
+        },
+        {
+          "line": 78,
+          "declaration": "public void Update(TEntity entity, TEntity NewEntity)"
+        },
+        {
+          "line": 86,
+          "declaration": "public void Delete(TEntity entity)"
+        },
+        {
+          "line": 92,
+          "declaration": "public virtual IEnumerable<TEntity> GetAll()"
+        },
+        {
+          "line": 97,
+          "declaration": "public virtual IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 102,
+          "declaration": "public TEntity GetSingle(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 107,
+          "declaration": "public void Attach(TEntity entity)"
+        },
+        {
+          "line": 112,
+          "declaration": "public virtual IQueryable<TEntity> GetQueryable()"
+        },
+        {
+          "line": 117,
+          "declaration": "public long Count()"
+        },
+        {
+          "line": 122,
+          "declaration": "public long Count(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 134,
+          "declaration": "protected Expression<Func<TEntity, bool>> FilterByPk(object Pk)"
+        },
+        {
+          "line": 145,
+          "declaration": "public virtual TEntity Load(object Pk)"
+        },
+        {
+          "line": 153,
+          "declaration": "public TEntity Insert(TEntity entity, bool status)"
+        },
+        {
+          "line": 162,
+          "declaration": "public async Task<IList<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 167,
+          "declaration": "public async Task<IList<TEntity>> GetAllAsync()"
+        },
+        {
+          "line": 172,
+          "declaration": "public async Task<TEntity> GetSingleAsync(Expression<Func<TEntity, bool>> whereCondition)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain/Service/Report/BaseService.cs",
+      "sha256": "a6032d06273e25d768f47bfa3a568c5d4779fa59bfd983f4e6b60c4474d9b09f",
+      "line_count": 483,
+      "anchors": [
+        {
+          "line": 25,
+          "declaration": "public BaseService(IBaseRepository<T> respository)"
+        },
+        {
+          "line": 30,
+          "declaration": "public virtual T Create(T obj)"
+        },
+        {
+          "line": 35,
+          "declaration": "public virtual bool Delete(T obj)"
+        },
+        {
+          "line": 40,
+          "declaration": "public virtual bool Delete(string key)"
+        },
+        {
+          "line": 45,
+          "declaration": "public virtual bool Delete(Expression<Func<T, bool>> predicate)"
+        },
+        {
+          "line": 50,
+          "declaration": "public virtual void Dispose()"
+        },
+        {
+          "line": 56,
+          "declaration": "public virtual T Find(string key)"
+        },
+        {
+          "line": 61,
+          "declaration": "public virtual T Find(Expression<Func<T, bool>> predicate)"
+        },
+        {
+          "line": 66,
+          "declaration": "public abstract object GenerateDataList();"
+        },
+        {
+          "line": 68,
+          "declaration": "public virtual IList<T> Select("
+        },
+        {
+          "line": 76,
+          "declaration": "public virtual IList<T> SelectAsQuery("
+        },
+        {
+          "line": 84,
+          "declaration": "public virtual T Update(T obj)"
+        },
+        {
+          "line": 96,
+          "declaration": "public ServiceBase(RepositoryBase<TEntity> obj)"
+        },
+        {
+          "line": 107,
+          "declaration": "public ServiceBase(IRepository<TEntity> obj)"
+        },
+        {
+          "line": 118,
+          "declaration": "public virtual TViewModel GetSingle(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 124,
+          "declaration": "public virtual TViewModel GetSingle(string pk)"
+        },
+        {
+          "line": 130,
+          "declaration": "public abstract IResult Validation(TViewModel entity);"
+        },
+        {
+          "line": 132,
+          "declaration": "public IResult Add(TViewModel entity)"
+        },
+        {
+          "line": 157,
+          "declaration": "public IResult Delete(TViewModel entity)"
+        },
+        {
+          "line": 183,
+          "declaration": "public IResult Update(TViewModel entity)"
+        },
+        {
+          "line": 209,
+          "declaration": "public virtual IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 214,
+          "declaration": "public virtual IEnumerable<TViewModel> GetAll()"
+        },
+        {
+          "line": 219,
+          "declaration": "public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 224,
+          "declaration": "public long Count(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 229,
+          "declaration": "public long Count()"
+        },
+        {
+          "line": 234,
+          "declaration": "public TEntity Find(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 239,
+          "declaration": "public TEntity Load(object Pk)"
+        },
+        {
+          "line": 253,
+          "declaration": "public ServiceBase(RepositoryBase<TEntity> obj, RepositoryBase<TLog> objlog)"
+        },
+        {
+          "line": 266,
+          "declaration": "public ServiceBase(IRepository<TEntity> obj, IRepository<TLog> objlog)"
+        },
+        {
+          "line": 279,
+          "declaration": "public virtual TViewModel GetSingle(System.Linq.Expressions.Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 285,
+          "declaration": "public virtual TViewModel GetSingle(string pk)"
+        },
+        {
+          "line": 291,
+          "declaration": "public abstract IResult Validation(TViewModel entity);"
+        },
+        {
+          "line": 293,
+          "declaration": "public IResult Add(TViewModel entity)"
+        },
+        {
+          "line": 332,
+          "declaration": "public IResult Delete(TViewModel entity)"
+        },
+        {
+          "line": 368,
+          "declaration": "public IResult Update(TViewModel entity)"
+        },
+        {
+          "line": 405,
+          "declaration": "public virtual IEnumerable<TViewModel> GetAll(System.Linq.Expressions.Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 410,
+          "declaration": "public virtual IEnumerable<TViewModel> GetAll()"
+        },
+        {
+          "line": 415,
+          "declaration": "public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 420,
+          "declaration": "public long Count(Expression<Func<TEntity, bool>> whereCondition)"
+        },
+        {
+          "line": 425,
+          "declaration": "public long Count()"
+        },
+        {
+          "line": 430,
+          "declaration": "public void AddLog(TViewModel entity)"
+        },
+        {
+          "line": 436,
+          "declaration": "public TEntity Find(Expression<Func<TEntity, bool>> whereCondition)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "sha256": "c3ba6f85d0a44fd7e77020fc22c5e240297ef7334444813137e69bb0b2cf63af",
+      "line_count": 52,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public QaOpenDataCurrentStatus()"
+        },
+        {
+          "line": 22,
+          "declaration": "public QaOpenDataCurrentStatus(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 32,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> GetFilters()"
+        },
+        {
+          "line": 37,
+          "declaration": "public int GetQaStatFormCurrentStatusYear()"
+        },
+        {
+          "line": 42,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> SearchFilters(QA_OPENDATA_STAT_FORM_CURRENT_STATUS obj)"
+        },
+        {
+          "line": 47,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> SearchFiltersByPk(string pk)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "sha256": "66083ab93e69e84a944ead191154f454cc5b06042640e880054a446558167e7d",
+      "line_count": 80,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public QaOpenDataStatAuditForm()"
+        },
+        {
+          "line": 22,
+          "declaration": "public QaOpenDataStatAuditForm(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 32,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> GetFilters()"
+        },
+        {
+          "line": 37,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_FORM obj)"
+        },
+        {
+          "line": 42,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> SearchFiltersByPk(string pk)"
+        },
+        {
+          "line": 50,
+          "declaration": "public QaOpenDataStatFormLog()"
+        },
+        {
+          "line": 55,
+          "declaration": "public QaOpenDataStatFormLog(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 65,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM_LOG, bool>> GetFilters()"
+        },
+        {
+          "line": 70,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM_LOG, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_FORM_LOG obj)"
+        },
+        {
+          "line": 75,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM_LOG, bool>> SearchFiltersByPk(string pk)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "sha256": "c73d0229d2a593b2a0af829bb2f724f17b97507ab4bd7d71ecc0416875b5fce5",
+      "line_count": 56,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public QaOpenDataStatAuditNotify()"
+        },
+        {
+          "line": 22,
+          "declaration": "public QaOpenDataStatAuditNotify(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 29,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY, bool>> GetFilters() => x => x.ACTIVE == \"Y\";"
+        },
+        {
+          "line": 31,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_NOTIFY obj) => x => x.AUDIT_NOTIFY_KEY.Equals(obj.AUDIT_NOTIFY_KEY);"
+        },
+        {
+          "line": 33,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY, bool>> SearchFiltersByPk(string pk) => x => x.AUDIT_NOTIFY_KEY.Equals(pk);"
+        },
+        {
+          "line": 38,
+          "declaration": "public QaOpenDataStatAuditNotifyLog()"
+        },
+        {
+          "line": 43,
+          "declaration": "public QaOpenDataStatAuditNotifyLog(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 50,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG, bool>> GetFilters() => x => x.ACTIVE == \"Y\";"
+        },
+        {
+          "line": 52,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG obj) => x => x.AUDIT_NOTIFY_KEY.Equals(obj.AUDIT_NOTIFY_KEY);"
+        },
+        {
+          "line": 54,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG, bool>> SearchFiltersByPk(string pk) => x => x.AUDIT_NOTIFY_KEY.Equals(pk);"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "sha256": "1581c2720ffdd72ed65f1ff333bf3c1950a6449da80ae8f1fa8d85f85a68350b",
+      "line_count": 80,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public QaOpenDataStatAuditResult()"
+        },
+        {
+          "line": 22,
+          "declaration": "public QaOpenDataStatAuditResult(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 32,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> GetFilters()"
+        },
+        {
+          "line": 37,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_RESULT obj)"
+        },
+        {
+          "line": 42,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> SearchFiltersByPk(string pk)"
+        },
+        {
+          "line": 50,
+          "declaration": "public QaOpenDataStatAuditResultLog()"
+        },
+        {
+          "line": 55,
+          "declaration": "public QaOpenDataStatAuditResultLog(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 65,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT_LOG, bool>> GetFilters()"
+        },
+        {
+          "line": 70,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT_LOG, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_RESULT_LOG obj)"
+        },
+        {
+          "line": 75,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT_LOG, bool>> SearchFiltersByPk(string pk)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "sha256": "49940de91550496807ef3ad17ee547e967e96bba66feccc31d5eb71c04cb2ede",
+      "line_count": 90,
+      "anchors": [
+        {
+          "line": 18,
+          "declaration": "public QaOpendataStatAuditSignature()"
+        },
+        {
+          "line": 23,
+          "declaration": "public QaOpendataStatAuditSignature(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 33,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> GetFilters()"
+        },
+        {
+          "line": 38,
+          "declaration": "public bool HasSignatureFile(string universityKey)"
+        },
+        {
+          "line": 47,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_SIGNATURE obj)"
+        },
+        {
+          "line": 52,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> SearchFiltersByPk(string pk)"
+        },
+        {
+          "line": 60,
+          "declaration": "public QaOpendataStatAuditSignatureLog()"
+        },
+        {
+          "line": 65,
+          "declaration": "public QaOpendataStatAuditSignatureLog(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 75,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG, bool>> GetFilters()"
+        },
+        {
+          "line": 80,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG obj)"
+        },
+        {
+          "line": 85,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG, bool>> SearchFiltersByPk(string pk)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Domain.System/SysFile.cs",
+      "sha256": "b6f0ee82f0d85b038328ac9e56bf6665609d372e37ea779f0200d10d26099383",
+      "line_count": 85,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public SysFile()"
+        },
+        {
+          "line": 22,
+          "declaration": "public SysFile(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 32,
+          "declaration": "public override Expression<Func<SYS_B_FILE, bool>> GetFilters()"
+        },
+        {
+          "line": 37,
+          "declaration": "public bool HasSignatureFile(Expression<Func<SYS_B_FILE, bool>> whereCondition)"
+        },
+        {
+          "line": 42,
+          "declaration": "public override Expression<Func<SYS_B_FILE, bool>> SearchFilters(SYS_B_FILE obj)"
+        },
+        {
+          "line": 47,
+          "declaration": "public override Expression<Func<SYS_B_FILE, bool>> SearchFiltersByPk(string pk)"
+        },
+        {
+          "line": 55,
+          "declaration": "public SysFileLog()"
+        },
+        {
+          "line": 60,
+          "declaration": "public SysFileLog(IDbContextFactory repositoryContext)"
+        },
+        {
+          "line": 70,
+          "declaration": "public override Expression<Func<SYS_B_FILE_LOG, bool>> GetFilters()"
+        },
+        {
+          "line": 75,
+          "declaration": "public override Expression<Func<SYS_B_FILE_LOG, bool>> SearchFilters(SYS_B_FILE_LOG obj)"
+        },
+        {
+          "line": 80,
+          "declaration": "public override Expression<Func<SYS_B_FILE_LOG, bool>> SearchFiltersByPk(string pk)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "sha256": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8",
+      "line_count": 134,
+      "anchors": [
+        {
+          "line": 30,
+          "declaration": "public QaOpenDataCurrentStatusService(IQaOpenDataCurrentStatus obj, IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService)"
+        },
+        {
+          "line": 37,
+          "declaration": "public override IResult Validation(QaOpenDataCurrentStatusViewModel entity)"
+        },
+        {
+          "line": 44,
+          "declaration": "public override IEnumerable<QaOpenDataCurrentStatusViewModel> GetAll()"
+        },
+        {
+          "line": 49,
+          "declaration": "public Result SendUndoReportNotify(string UniversityId)"
+        },
+        {
+          "line": 70,
+          "declaration": "private OpenDataVerifyUndoNotify CreateEmailContactInfo(string UniversityId, string UndoReportList, int UndoReportCount, bool IsUndoUploadSignatureFile)"
+        },
+        {
+          "line": 99,
+          "declaration": "public override QaOpenDataCurrentStatusViewModel GetSingle(string pk)"
+        },
+        {
+          "line": 105,
+          "declaration": "public Result GetUniversityAuditCurrentStatus(string UniversityKey)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "sha256": "9599e2abc8628c0dddc7e373f2dbb89af40500d5e556a835952236e77d05ada5",
+      "line_count": 69,
+      "anchors": [
+        {
+          "line": 22,
+          "declaration": "public QaOpenDataStatAuditNotifyService()"
+        },
+        {
+          "line": 28,
+          "declaration": "public QaOpenDataStatAuditNotifyService(QaOpenDataStatAuditNotify obj, QaOpenDataStatAuditNotifyLog log)"
+        },
+        {
+          "line": 32,
+          "declaration": "public override IResult Validation(QaOpenDataStatAuditNotifyViewModel entity)"
+        },
+        {
+          "line": 39,
+          "declaration": "public override IEnumerable<QaOpenDataStatAuditNotifyViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY, bool>> whereCondition)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "sha256": "04b02151a693c4f6e5e13202a2d420eef664c5f9c129ec413152c4da2ced32a5",
+      "line_count": 96,
+      "anchors": [
+        {
+          "line": 23,
+          "declaration": "public QaOpenDataStatAuditResultService(IQaOpenDataStatAuditResult obj, IQaOpenDataStatAuditResultLog log)"
+        },
+        {
+          "line": 27,
+          "declaration": "public override IResult Validation(QaOpenDataStatAuditResultViewModel entity)"
+        },
+        {
+          "line": 34,
+          "declaration": "private List<QaOpenDataStatAuditResultViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> whereCondition)"
+        },
+        {
+          "line": 75,
+          "declaration": "public override IEnumerable<QaOpenDataStatAuditResultViewModel> GetAll()"
+        },
+        {
+          "line": 80,
+          "declaration": "public override IEnumerable<QaOpenDataStatAuditResultViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> whereCondition)"
+        },
+        {
+          "line": 85,
+          "declaration": "public override QaOpenDataStatAuditResultViewModel GetSingle(string pk)"
+        },
+        {
+          "line": 91,
+          "declaration": "public bool HasSameData(QaOpenDataStatAuditResultViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084",
+      "line_count": 135,
+      "anchors": [
+        {
+          "line": 26,
+          "declaration": "public QaOpenDataStatFormAuditService(IQaOpenDataStatAuditForm obj, IQaOpenDataStatFormLog log, IQaOpenDataStatAuditResult auditResult)"
+        },
+        {
+          "line": 32,
+          "declaration": "public override IResult Validation(QaOpenDataStatFormAuditViewModel entity)"
+        },
+        {
+          "line": 39,
+          "declaration": "private List<QaOpenDataStatFormAuditViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition = null)"
+        },
+        {
+          "line": 70,
+          "declaration": "public override IEnumerable<QaOpenDataStatFormAuditViewModel> GetAll()"
+        },
+        {
+          "line": 75,
+          "declaration": "public override IEnumerable<QaOpenDataStatFormAuditViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition)"
+        },
+        {
+          "line": 80,
+          "declaration": "public override QaOpenDataStatFormAuditViewModel GetSingle(string pk)"
+        },
+        {
+          "line": 92,
+          "declaration": "public string CreateUndoReportContent(string UnitId)"
+        },
+        {
+          "line": 108,
+          "declaration": "public List<QaOpenDataStatFormAuditViewModel> GetProcessingAuditForm(string UserKey)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "sha256": "cb147dee3c364842483292decf157f9a711f636a7fa5b665e4d8f84ae05eb910",
+      "line_count": 92,
+      "anchors": [
+        {
+          "line": 21,
+          "declaration": "public QaOpendataStatAuditSignatureService()"
+        },
+        {
+          "line": 26,
+          "declaration": "public QaOpendataStatAuditSignatureService(QaOpendataStatAuditSignature obj, QaOpendataStatAuditSignatureLog log)"
+        },
+        {
+          "line": 30,
+          "declaration": "public override IResult Validation(QaOpendataStatAuditSignatureViewModel entity)"
+        },
+        {
+          "line": 37,
+          "declaration": "private List<QaOpendataStatAuditSignatureViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> whereCondition)"
+        },
+        {
+          "line": 76,
+          "declaration": "public override IEnumerable<QaOpendataStatAuditSignatureViewModel> GetAll()"
+        },
+        {
+          "line": 81,
+          "declaration": "public override IEnumerable<QaOpendataStatAuditSignatureViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> whereCondition)"
+        },
+        {
+          "line": 86,
+          "declaration": "public override QaOpendataStatAuditSignatureViewModel GetSingle(string pk)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataCurrentStatusViewModel.cs",
+      "sha256": "ce7040d1b06d2c07ffd53c3a64bf25954f2823ab597253120db2633d605c770d",
+      "line_count": 56,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatAuditNotifyViewModel.cs",
+      "sha256": "f4fdb0ddcae7fcdf6813d629192c3e142f126bf03205e7468b5ea1c2d18d894d",
+      "line_count": 54,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatAuditResultlViewModel.cs",
+      "sha256": "f45a500b45d68b23098d1c81f4b6639eebd8e87446354ad36e547b61a03cd989",
+      "line_count": 66,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatFormAuditViewModel.cs",
+      "sha256": "8437f317166100c8afc836c5e5d4b47aed0edb1dda5c0a10724ab7f7d65453bd",
+      "line_count": 134,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpenDataStatFormCurrentStatusViewModel.cs",
+      "sha256": "7fcdc92c0efd561ab61c29387aaf9efdd990a98290d568d2657ab91d7bcb1214",
+      "line_count": 28,
+      "anchors": []
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpendataStatAuditSignatureViewModel.cs",
+      "sha256": "f2484a2924d144cd4a7268ca1f0d19d24e73860b79f997bb51eb8f9855cb66dc",
+      "line_count": 86,
+      "anchors": [
+        {
+          "line": 15,
+          "declaration": "public QaOpendataStatAuditSignatureViewModel()"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysFileService.cs",
+      "sha256": "07232e1758592304656f5785c744cd7d890a5f37ccd92a00cdf6e29adc34b790",
+      "line_count": 34,
+      "anchors": [
+        {
+          "line": 18,
+          "declaration": "public SysFileService()"
+        },
+        {
+          "line": 23,
+          "declaration": "public SysFileService(SysFile obj, SysFileLog log)"
+        },
+        {
+          "line": 27,
+          "declaration": "public override IResult Validation(SysFileViewModel entity)"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.System/SysUserService.cs",
+      "sha256": "ba113c498dc2bae2e359d5b8541ab315c399f39107a1b7623b18f4066df4ee81",
+      "line_count": 315,
+      "anchors": [
+        {
+          "line": 30,
+          "declaration": "public SysUserService()"
+        },
+        {
+          "line": 36,
+          "declaration": "public SysUserService(SysUser user, SysUserLog userlog)"
+        },
+        {
+          "line": 48,
+          "declaration": "public override IResult Validation(SysUserViewModel entity)"
+        },
+        {
+          "line": 57,
+          "declaration": "public async Task<List<SysUserAuthorizedFunctionViewModel>> GetAuthorizedUserFunctionList(Expression<Func<SYS_B_USER, bool>> whereCondition)"
+        },
+        {
+          "line": 98,
+          "declaration": "public string GetUserGroupUniversity(string userKey)"
+        },
+        {
+          "line": 113,
+          "declaration": "public bool IsUniversity(string userKey)"
+        },
+        {
+          "line": 121,
+          "declaration": "public Result SendPasswordMail(string UserId)"
+        },
+        {
+          "line": 135,
+          "declaration": "private AccountNotify CreateEmailContactInfo(string UserId, string NewPassWord)"
+        },
+        {
+          "line": 154,
+          "declaration": "public Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword)"
+        },
+        {
+          "line": 171,
+          "declaration": "private bool IsPassWordFormatCrroect(string OldPassword, string NewPassword, string ConfirmPassword)"
+        },
+        {
+          "line": 201,
+          "declaration": "public bool IsExistUser(string UserId, string password)"
+        },
+        {
+          "line": 221,
+          "declaration": "private bool IsResetPassWordSuccess(string UserId, string PassWord)"
+        },
+        {
+          "line": 236,
+          "declaration": "public Result SendAlarmNotify(string UserId)"
+        },
+        {
+          "line": 256,
+          "declaration": "public IResult PermissionReset(string UserId)"
+        },
+        {
+          "line": 271,
+          "declaration": "public IResult PermissionReset(string UserId, string ip, string hostName)"
+        },
+        {
+          "line": 286,
+          "declaration": "public bool UpdateErrorTimes(string userId)"
+        },
+        {
+          "line": 304,
+          "declaration": "public bool ClearErrorTimes(ClearLoginLockCommand command)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/ActionFilter/ActionTimeAttribute.cs",
+      "sha256": "bba9dea3dad159eed35e5dcbbd863e5b2c3d02b7e2d98074da0dad504151e5d6",
+      "line_count": 84,
+      "anchors": [
+        {
+          "line": 19,
+          "declaration": "public ActionTimeAttribute()"
+        },
+        {
+          "line": 26,
+          "declaration": "public override void OnActionExecuting(ActionExecutingContext filterContext)"
+        },
+        {
+          "line": 33,
+          "declaration": "public override void OnActionExecuted(ActionExecutedContext filterContext)"
+        },
+        {
+          "line": 59,
+          "declaration": "public override void OnResultExecuting(ResultExecutingContext filterContext)"
+        },
+        {
+          "line": 65,
+          "declaration": "public override void OnResultExecuted(ResultExecutedContext filterContext)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/ActionFilter/CreateMenuAttribute.cs",
+      "sha256": "e1d05b8df110b744f9ec1b6ee8edfefdc1896c4de684b38fa7cc610b9acc9140",
+      "line_count": 33,
+      "anchors": [
+        {
+          "line": 13,
+          "declaration": "public CreateMenuAttribute()"
+        },
+        {
+          "line": 17,
+          "declaration": "public override void OnActionExecuting(ActionExecutingContext filterContext)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "sha256": "7c8ef44c161cb607c21384e827956e5034d7de559f7a65e798fcbc81513a85aa",
+      "line_count": 110,
+      "anchors": [
+        {
+          "line": 23,
+          "declaration": "public SysFileController(ISysFileService sysFileService) : base(sysFileService)"
+        },
+        {
+          "line": 40,
+          "declaration": "protected override IResult ServiceDeleteCommit(SysFileViewModel obj)"
+        },
+        {
+          "line": 65,
+          "declaration": "public override Result AfterConfirm(SysFileViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 74,
+          "declaration": "public override Result BeforeAddorUpdate(FormDataRequest Parameter)"
+        },
+        {
+          "line": 85,
+          "declaration": "public override Result Initial(FormDataRequest Parameter)"
+        },
+        {
+          "line": 100,
+          "declaration": "public override string GetMasterKey(SysFileViewModel obj)"
+        },
+        {
+          "line": 105,
+          "declaration": "public override Expression<Func<SYS_B_FILE, bool>> MasterFieldExpression(string value)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "sha256": "7aa1fe5698d8dd9eb1609fc5999375b2aff52dca38af0003d551a7642902698a",
+      "line_count": 114,
+      "anchors": [
+        {
+          "line": 23,
+          "declaration": "public QaOpenDataCurrentStatusController(IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService) : base(qaOpenDataCurrentStatusService)"
+        },
+        {
+          "line": 41,
+          "declaration": "public override Result AfterConfirm(QaOpenDataCurrentStatusViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 46,
+          "declaration": "public override Result BeforeAddorUpdate(FormDataRequest Parameter)"
+        },
+        {
+          "line": 51,
+          "declaration": "public override Result Initial(FormDataRequest Parameter)"
+        },
+        {
+          "line": 58,
+          "declaration": "public ActionResult SendUndoNotify(string UniversityId)"
+        },
+        {
+          "line": 75,
+          "declaration": "private IResult AddAuditNotifyTimes(string UniversityId)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "sha256": "c7ead4a8c24de540f75ee7e0a3b7f1d67af346d06082e4069f2c1c4b050e8761",
+      "line_count": 133,
+      "anchors": [
+        {
+          "line": 23,
+          "declaration": "public QaOpenDataStatAuditResultController(IQaOpenDataStatAuditResultService qaOpenDataStatAuditResultService, IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService) : base(qaOpenDataStatAuditResultService)"
+        },
+        {
+          "line": 48,
+          "declaration": "protected override IResult ServiceAddNewCommit(QaOpenDataStatAuditResultViewModel obj)"
+        },
+        {
+          "line": 62,
+          "declaration": "public override Result AfterConfirm(QaOpenDataStatAuditResultViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 91,
+          "declaration": "public override Result BeforeAddorUpdate(FormDataRequest Parameter)"
+        },
+        {
+          "line": 102,
+          "declaration": "public override Result Initial(FormDataRequest Parameter)"
+        },
+        {
+          "line": 123,
+          "declaration": "public override string GetMasterKey(QaOpenDataStatAuditResultViewModel obj)"
+        },
+        {
+          "line": 128,
+          "declaration": "public override Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> MasterFieldExpression(string value)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "line_count": 367,
+      "anchors": [
+        {
+          "line": 35,
+          "declaration": "public QaOpenDataStatFormController("
+        },
+        {
+          "line": 69,
+          "declaration": "public override Result Initial(FormDataRequest Parameter)"
+        },
+        {
+          "line": 102,
+          "declaration": "public override Result AfterConfirm(QaOpenDataStatFormAuditViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 121,
+          "declaration": "public override Result BeforeAddorUpdate(FormDataRequest Parameter)"
+        },
+        {
+          "line": 178,
+          "declaration": "public ActionResult Preview(FormDataRequest Parameter)"
+        },
+        {
+          "line": 194,
+          "declaration": "public ActionResult Close(FormDataRequest Parameter)"
+        },
+        {
+          "line": 211,
+          "declaration": "public ActionResult Commit(FormDataRequest Parameter)"
+        },
+        {
+          "line": 259,
+          "declaration": "public void DefinitionFindAssembly(string definitionID, string reportGroupID)"
+        },
+        {
+          "line": 273,
+          "declaration": "public ActionResult Download(string user, string fileType)"
+        },
+        {
+          "line": 354,
+          "declaration": "public ActionResult ProxyReportRead(string reportId, string filterParameters)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "line_count": 234,
+      "anchors": [
+        {
+          "line": 34,
+          "declaration": "public QaOpendataStatAuditSignatureController("
+        },
+        {
+          "line": 63,
+          "declaration": "public ActionResult FileUpload()"
+        },
+        {
+          "line": 126,
+          "declaration": "public void AddNewFile(ISysFileService SysFile"
+        },
+        {
+          "line": 158,
+          "declaration": "public override Result AfterConfirm(QaOpendataStatAuditSignatureViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 178,
+          "declaration": "public override Result BeforeAddorUpdate(FormDataRequest Parameter)"
+        },
+        {
+          "line": 204,
+          "declaration": "public override Result Initial(FormDataRequest Parameter)"
+        },
+        {
+          "line": 223,
+          "declaration": "public Result CheckFinishStatus()"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Models/FileOperation.cs",
+      "sha256": "428dd279fb8a0c51f9f3f9e8057e5f4029a9661881684163df0d98aef46a501b",
+      "line_count": 28,
+      "anchors": [
+        {
+          "line": 11,
+          "declaration": "public static bool FileDelete(string FilePath)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/System/SysFile/_SysFileList.cshtml",
+      "sha256": "30c19284766f806bf989ed2364a47033f8dc0620c46b203a22a480a0cf022759",
+      "line_count": 84,
+      "anchors": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatAuditResult/_QaOpenDataStatAuditResultList.cshtml",
+      "sha256": "7c1b5974a803513d7828a805738487c63bd9a52e0fb5d774abe3ba5257b7d50b",
+      "line_count": 95,
+      "anchors": []
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormPreview.cshtml",
+      "sha256": "6799c5b1740b7a38e7fd79673f600b441122f662ef830e3741f219f356b0ef99",
+      "line_count": 158,
+      "anchors": []
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/DetailBaseController.cs",
+      "sha256": "6af0e4a6e3c463f9042ab16978acd10bbd1962639834449b9db2f779fea65ed1",
+      "line_count": 455,
+      "anchors": [
+        {
+          "line": 55,
+          "declaration": "public abstract Expression<Func<TEntity, bool>> MasterFieldExpression(string value);"
+        },
+        {
+          "line": 65,
+          "declaration": "public DetailBaseController(IService<TViewModel, TEntity, TRepository> service)"
+        },
+        {
+          "line": 83,
+          "declaration": "public virtual ActionResult AddNew(FormDataRequest Parameter)"
+        },
+        {
+          "line": 89,
+          "declaration": "protected virtual IResult ServiceAddNewCommit(TViewModel obj)"
+        },
+        {
+          "line": 96,
+          "declaration": "protected virtual IResult ServiceDeleteCommit(TViewModel obj)"
+        },
+        {
+          "line": 105,
+          "declaration": "public virtual ActionResult AddNew(TViewModel obj)"
+        },
+        {
+          "line": 136,
+          "declaration": "public virtual PartialViewResult _MessageBox(IResult Result)"
+        },
+        {
+          "line": 143,
+          "declaration": "public virtual ActionResult Delete(FormDataRequest Parameter)"
+        },
+        {
+          "line": 160,
+          "declaration": "public virtual ActionResult DeleteConfirmed(FormModel<TViewModel> obj)"
+        },
+        {
+          "line": 185,
+          "declaration": "public virtual ActionResult Edit(FormModel<TViewModel> obj)"
+        },
+        {
+          "line": 219,
+          "declaration": "public virtual ActionResult Edit(FormDataRequest Parameter)"
+        },
+        {
+          "line": 236,
+          "declaration": "public virtual ActionResult Index(int? PageIndex)"
+        },
+        {
+          "line": 257,
+          "declaration": "public virtual ActionResult Read(FormDataRequest Parameter)"
+        },
+        {
+          "line": 274,
+          "declaration": "public virtual string GetMasterKey(TViewModel obj)"
+        },
+        {
+          "line": 287,
+          "declaration": "public abstract Result Initial(FormDataRequest Parameter);"
+        },
+        {
+          "line": 289,
+          "declaration": "public abstract Result AfterConfirm(TViewModel obj, FormMode mode);"
+        },
+        {
+          "line": 291,
+          "declaration": "public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);"
+        },
+        {
+          "line": 293,
+          "declaration": "public virtual TViewModel SetSystemValue(TViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 403,
+          "declaration": "public virtual ActionResult List(string PrimaryKey)"
+        },
+        {
+          "line": 409,
+          "declaration": "public virtual ActionResult Index(string PrimaryKey, int? PageIndex)"
+        },
+        {
+          "line": 438,
+          "declaration": "public ActionResult DetailRead(string PrimaryKey, int PageIndex)"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Controllers/ReportBase/MasterBaseController.cs",
+      "sha256": "d5c63f808f303220ce1a6f6f8d393ae2ec612837d2fc993855ed6e73a89d1377",
+      "line_count": 363,
+      "anchors": [
+        {
+          "line": 50,
+          "declaration": "public MasterBaseController(IService<TViewModel, TEntity, TRepository> service)"
+        },
+        {
+          "line": 68,
+          "declaration": "public ActionResult AddNew(FormDataRequest Parameter)"
+        },
+        {
+          "line": 78,
+          "declaration": "public ActionResult AddNew(TViewModel obj)"
+        },
+        {
+          "line": 106,
+          "declaration": "public ActionResult Delete(FormDataRequest Parameter)"
+        },
+        {
+          "line": 125,
+          "declaration": "public ActionResult DeleteConfirmed(FormModel<TViewModel> obj)"
+        },
+        {
+          "line": 143,
+          "declaration": "public ActionResult Edit(FormModel<TViewModel> obj)"
+        },
+        {
+          "line": 168,
+          "declaration": "public ActionResult Edit(FormDataRequest Parameter)"
+        },
+        {
+          "line": 190,
+          "declaration": "public virtual PartialViewResult _MessageBox(IResult Result)"
+        },
+        {
+          "line": 197,
+          "declaration": "public ActionResult Index(int? PageNumber)"
+        },
+        {
+          "line": 225,
+          "declaration": "public ActionResult Read(FormDataRequest Parameter)"
+        },
+        {
+          "line": 247,
+          "declaration": "public TViewModel SetSystemValue(TViewModel obj, FormMode mode)"
+        },
+        {
+          "line": 357,
+          "declaration": "public abstract Result Initial(FormDataRequest Parameter);"
+        },
+        {
+          "line": 359,
+          "declaration": "public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);"
+        },
+        {
+          "line": 361,
+          "declaration": "public abstract Result AfterConfirm(TViewModel obj, FormMode mode);"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Models/UserExtended.cs",
+      "sha256": "1fe6cc70bd3aa468ee40589c0ff2448eb2102174d2514bb424058458f28d5ead",
+      "line_count": 45,
+      "anchors": [
+        {
+          "line": 17,
+          "declaration": "public static string GetGroupID(this IPrincipal user)"
+        },
+        {
+          "line": 23,
+          "declaration": "public static string GetUserKey(this IPrincipal user)"
+        },
+        {
+          "line": 29,
+          "declaration": "public static string GetUserGroupUniversity(this IPrincipal user)"
+        },
+        {
+          "line": 37,
+          "declaration": "public static bool IsUniversity(this IPrincipal user)"
+        }
+      ]
+    }
+  ]
+}

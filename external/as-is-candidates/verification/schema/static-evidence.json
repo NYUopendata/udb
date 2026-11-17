@@ -1,0 +1,2655 @@
+{
+  "status": "candidate-static",
+  "live_db": "NOT_RUN",
+  "revision": "aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5",
+  "excluded_controllers": [
+    "QcTeacherExpertise",
+    "QcTExpertiseError",
+    "QcPublished",
+    "QcPublishedError"
+  ],
+  "scope": "selected direct sources plus manually identified view dependencies; not full transitive scan",
+  "references": [
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "line": 15,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "line": 15,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "line": 27,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "line": 32,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "line": 42,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+      "line": 47,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 15,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 48,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 15,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 27,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 29,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 32,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 37,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 39,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 42,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 44,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 48,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 60,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 62,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 65,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 70,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 72,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 75,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+      "line": 77,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 15,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 36,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 15,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 27,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 29,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 31,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 33,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 36,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 48,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 50,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 52,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+      "line": 54,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 15,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 48,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 15,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 27,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 32,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 37,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 42,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 48,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 60,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 65,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 70,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+      "line": 75,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 16,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 58,
+      "pattern": "repository_generic"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 16,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 28,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 33,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 47,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 52,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 58,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 70,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 75,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 80,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+      "line": 85,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "line": 25,
+      "pattern": "service_base"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "line": 25,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "NOTIFY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 44,
+      "pattern": "raw_sql"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 44,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 45,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "UNIVERSITYLIST",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 46,
+      "pattern": "raw_sql"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 46,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 20,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 20,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 39,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 44,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 45,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+      "line": 46,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 20,
+      "pattern": "service_base"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 39,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "SSYS_COMBOBOX_LIST",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 40,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "SYS_B_USER",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 41,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 20,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 20,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 34,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 39,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_USER",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 41,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 48,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 61,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 80,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+      "line": 93,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 19,
+      "pattern": "service_base"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 19,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 19,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 39,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_VIEW",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 44,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 48,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_SERIAL_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 49,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 75,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_USER",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 86,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 88,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 110,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY_CONTACT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 111,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 112,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 115,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY_CONTACT",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 116,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 117,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 123,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "line": 127,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 19,
+      "pattern": "service_base"
+    },
+    {
+      "table": "QAFORM",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 42,
+      "pattern": "raw_sql"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 42,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 43,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "QASIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 45,
+      "pattern": "raw_sql"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 45,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "SYS_B_UNIVERSITY",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 46,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "UNIVERSITYMTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 47,
+      "pattern": "raw_sql"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 47,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "UNIVERSITYMTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 48,
+      "pattern": "raw_sql"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 48,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 49,
+      "pattern": "linq_from_in"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 19,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 19,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 37,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 45,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 48,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 49,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+      "line": 81,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_FILE",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "line": 21,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_FILE",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs",
+      "line": 105,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_FORM_CURRENT_STATUS",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "line": 19,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "line": 19,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "line": 96,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "line": 115,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "line": 125,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "line": 128,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "line": 130,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 24,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_USER",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 66,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 67,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 126,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 132,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 153,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 154,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SBR_REPORT_GROUP",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 155,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 162,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 199,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_KEY",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "line": 236,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "line": 26,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "line": 189,
+      "pattern": "supplemental_identifier_candidate"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "file": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "line": 195,
+      "pattern": "supplemental_identifier_candidate"
+    }
+  ],
+  "objects": {
+    "QA_OPENDATA_STAT_AUDIT_FORM": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FORM_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "15"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_FORM.md"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ERROR_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_RESULT.md"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "HAVE_FILE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "ENTITY_STATUS",
+          "Type": "varchar",
+          "MaxLength": "25"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_SIGNATURE.md"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSTIY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ITEM_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "30",
+          "Nullable": "false"
+        },
+        {
+          "Name": "NOTIFY_COUNT",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_NOTIFY.md"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM_LOG": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FORM_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "15"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": []
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT_LOG": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_RESULT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ERROR_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        }
+      ],
+      "ddl_documents": []
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_SIGNATURE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "HAVE_FILE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        }
+      ],
+      "ddl_documents": []
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AUDIT_NOTIFY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSTIY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ITEM_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "30",
+          "Nullable": "false"
+        },
+        {
+          "Name": "NOTIFY_COUNT",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_MODE",
+          "Type": "varchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_IP",
+          "Type": "varchar",
+          "MaxLength": "15",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LOCAL_HOST_NAME",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": []
+    },
+    "SYS_B_FILE": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_ID",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_NAME",
+          "Type": "varchar",
+          "MaxLength": "150",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_PATH",
+          "Type": "varchar",
+          "MaxLength": "250",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FILE_SIZE",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_FILE.md"
+      ]
+    },
+    "SYS_B_PERIOD": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md"
+      ]
+    },
+    "SYS_B_USER": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACCOUT_SECRETKEY",
+          "Type": "varchar",
+          "MaxLength": "255"
+        },
+        {
+          "Name": "PASSWORD",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TELEPHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "IP_ADR",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "MOBILE_PHONE",
+          "Type": "varchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "FIRST_TIME",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ORGAN_ID",
+          "Type": "varchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "ORGAN_NAME",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "PWD",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "ERROR_TIMES",
+          "Type": "int"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_USER.md"
+      ]
+    },
+    "SYS_B_USER_GROUP": {
+      "status": "DEPENDENCY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "USER_GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_USER_GROUP.md"
+      ]
+    },
+    "SYS_B_USER_GROUP_MATCH": {
+      "status": "DEPENDENCY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_MATCH_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_USER_GROUP_MATCH.md"
+      ]
+    },
+    "SBRD_UNIVERSITY_MTL": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "STAT_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "EXTERNAL_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_CHT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_ENG_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "BUILD_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_STATE",
+          "Type": "varchar",
+          "MaxLength": "25",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_VERSION",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SBRD_UNIVERSITY_MTL.md"
+      ]
+    },
+    "SBR_REPORT_DISPLAY": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_ID",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "REPORT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DESC",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DISPLAY_ON_OPENDATA",
+          "Type": "varchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "COLLECTION_TIME",
+          "Type": "varchar",
+          "MaxLength": "30"
+        },
+        {
+          "Name": "LINE_WRAP",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DATA_YEAR",
+          "Type": "varchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "DATA_UN_UPDATE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_DISPLAY.md"
+      ]
+    },
+    "SBR_REPORT_GROUP": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_ID",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_DESC",
+          "Type": "varchar",
+          "MaxLength": "500"
+        },
+        {
+          "Name": "GROUP_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_TYPE",
+          "Type": "varchar",
+          "MaxLength": "120"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_GROUP.md"
+      ]
+    },
+    "SBR_REPORT_OPERATOR": {
+      "status": "DEPENDENCY",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_OPERATOR_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_TYPE",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "OPERATOR_STATUS",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_OPERATOR.md"
+      ]
+    },
+    "SBR_REPORT_DISPLAY_CONTACT": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DISPLAY_CONTACT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CONTACT_PHONE",
+          "Type": "varchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_SOURCE",
+          "Type": "varchar",
+          "MaxLength": "400",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_DISPLAY_CONTACT.md"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM_VIEW": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "RPT_SEQ",
+        "QA_OPENDATA_STAT_KEY",
+        "QA_OPENDATA_STAT_SERIAL_KEY",
+        "SECTION",
+        "ACTIVE",
+        "PERIOD_KEY",
+        "YEAR",
+        "SEMESTER",
+        "USER_KEY",
+        "REPORT_DISPLAY_KEY",
+        "REPORT_NAME",
+        "REPORT_SEQ",
+        "GROUP_SEQ"
+      ],
+      "columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QA_OPENDATA_STAT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ORGAN_ID",
+          "Type": "varchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "REPORT_DISPLAY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REPORT_ID",
+          "Type": "varchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "REPORT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "15"
+        },
+        {
+          "Name": "REPORT_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GROUP_SEQ",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_AUDIT_FORM_VIEW.md"
+      ]
+    },
+    "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": {
+      "status": "IN_USE",
+      "pk_in_ssdl": [
+        "STATUS",
+        "SERIALNO"
+      ],
+      "columns": [
+        {
+          "Name": "SERIALNO",
+          "Type": "bigint",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int"
+        },
+        {
+          "Name": "SECTION",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "varchar",
+          "MaxLength": "25"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "STAT_UNIVERSITY_ID",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "UNIVERSITY_CHT_NAME",
+          "Type": "varchar",
+          "MaxLength": "120"
+        },
+        {
+          "Name": "FINISH_COUNT",
+          "Type": "int"
+        },
+        {
+          "Name": "UNDONE_COUNT",
+          "Type": "int"
+        },
+        {
+          "Name": "NOTIFY_COUNT",
+          "Type": "int"
+        },
+        {
+          "Name": "STATUS",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "HAVE_FILE",
+          "Type": "nvarchar",
+          "MaxLength": "1"
+        }
+      ],
+      "ddl_documents": [
+        "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_FORM_CURRENT_STATUS.md"
+      ]
+    }
+  },
+  "source_hashes": {
+    "IP_Web.DataAccess.IP/IP.edmx": "36a579a8e2a6cd3e873f461d50f3d6564635e05b5347e4c8e4a7b372f071783f",
+    "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs": "c3ba6f85d0a44fd7e77020fc22c5e240297ef7334444813137e69bb0b2cf63af",
+    "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs": "66083ab93e69e84a944ead191154f454cc5b06042640e880054a446558167e7d",
+    "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs": "c73d0229d2a593b2a0af829bb2f724f17b97507ab4bd7d71ecc0416875b5fce5",
+    "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs": "1581c2720ffdd72ed65f1ff333bf3c1950a6449da80ae8f1fa8d85f85a68350b",
+    "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs": "49940de91550496807ef3ad17ee547e967e96bba66feccc31d5eb71c04cb2ede",
+    "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8",
+    "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs": "9599e2abc8628c0dddc7e373f2dbb89af40500d5e556a835952236e77d05ada5",
+    "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs": "04b02151a693c4f6e5e13202a2d420eef664c5f9c129ec413152c4da2ced32a5",
+    "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084",
+    "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs": "cb147dee3c364842483292decf157f9a711f636a7fa5b665e4d8f84ae05eb910",
+    "slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs": "7c8ef44c161cb607c21384e827956e5034d7de559f7a65e798fcbc81513a85aa",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataCurrentStatusController.cs": "7aa1fe5698d8dd9eb1609fc5999375b2aff52dca38af0003d551a7642902698a",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs": "c7ead4a8c24de540f75ee7e0a3b7f1d67af346d06082e4069f2c1c4b050e8761",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+    "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+    "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_FORM.md": "8ca58b46de524ceff815a6df599e173969be16e5316a18655d8873c8bd799d77",
+    "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_RESULT.md": "10103653283dfec210b92b8c76d183d3ee632ea74b381bcba8d0c638ef9d156e",
+    "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_SIGNATURE.md": "7554adb2cb54d9a217f8a5f3799d3d65191b712fe8aed621f759ec64a4df825d",
+    "Docs/ERD/IP_114_PRODUCTION/tables/QA_OPENDATA_STAT_AUDIT_NOTIFY.md": "657bba4994a26c46d41c05324de929a7af56aaeac7330859bee27595e39821e5",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_FILE.md": "33bb430be4985665c71681a8bd2286521bc82f08496cffe04af5bf2f27cc7805",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md": "139d95bbefbf466860e89bcccc18680949c50518eaf05e1b4ab61933ad3652e9",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_USER.md": "115eb623047f670688422a8721870a9a6ec32bce2b4c1b2235445c4c7454e57d",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_USER_GROUP.md": "592f3c7f3f4eabcaf3cff90458c446e0181d74956faf645fa851ace2dd85d419",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_USER_GROUP_MATCH.md": "96734016895274a6db2773ef4b0bfc55fd1b8c1d5d7e3cea093f7184558e91d0",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SBRD_UNIVERSITY_MTL.md": "48c5f7acb3677e377de5fe17e679b713ce054a2648019a33aebb64c07caf5961",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_DISPLAY.md": "79beaed21ec3f1f5f4f4b424f99fa74aed9e98445131e96ec562403c2dc3ea12",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_GROUP.md": "d43cd376898732aa0b4960651ab70f6a727ff925a018da9ea68315a9fe9c26ae",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_OPERATOR.md": "76feadb507cb04acc7d072b010eaca285482683e5473331d52bf5e4703e4891b",
+    "Docs/ERD/IP_114_PRODUCTION/tables/SBR_REPORT_DISPLAY_CONTACT.md": "682896de957151ad2e4ca3d4fc5e81d76de24be0a45c35746f7912b228d5425a",
+    "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_AUDIT_FORM_VIEW.md": "48e906893159219b8021941aa1b5f6c69bd31c5c6911a93622d68dd894044841",
+    "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_FORM_CURRENT_STATUS.md": "25c7aeeb83f06457044d4ca549d298f5eaa4c56fb769e723f9708518552e0276"
+  }
+}

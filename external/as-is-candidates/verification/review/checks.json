@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "captured": "2026-11-17",
+  "scope": "documentation links, source hashes/declaration anchors, exclusions, decision trace IDs and stale contract statements; not API/AIP compliance or business validation",
+  "markdown_files_checked": 12,
+  "local_links_checked": 433,
+  "source_files_checked": 41,
+  "source_anchors_checked": 325,
+  "legacy_revision": "aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5",
+  "legacy_execution": "NOT_RUN",
+  "formal_api_tests": "NOT_RUN",
+  "live_db": "NOT_RUN",
+  "sql_simulation": "prior 18 checks retained; not rerun in this revision",
+  "issues": [],
+  "decision_revision": "M01-M17",
+  "acceptance_scenarios_documented": 25
+}

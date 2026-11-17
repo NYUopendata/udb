@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "container": "udb-verification-sim-e401b22b81",
+  "database": "VerificationSimulation",
+  "source": "synthetic",
+  "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+  "schema_source_sha256": "434ad75f414a22d780b2df1b08c95a1a6f55d19a084afecbb009d16d532f5959",
+  "checks": [
+    {
+      "name": "legacy assigned school rows",
+      "kind": "legacy-characterization",
+      "actual": 150,
+      "expected": 150,
+      "pass": true
+    },
+    {
+      "name": "legacy pending school count",
+      "kind": "legacy-characterization",
+      "actual": 150,
+      "expected": 150,
+      "pass": true
+    },
+    {
+      "name": "issue comment does not prevent completion",
+      "kind": "legacy-characterization",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "legacy different error codes inflate completed count",
+      "kind": "legacy-characterization",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "legacy pending count becomes negative",
+      "kind": "legacy-characterization",
+      "actual": -1,
+      "expected": -1,
+      "pass": true
+    },
+    {
+      "name": "rollback preserves legacy fixture rows",
+      "kind": "legacy-characterization",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "prototype 150 schools x 2 reports x 2 periods",
+      "kind": "candidate-behavior",
+      "actual": 600,
+      "expected": 600,
+      "pass": true
+    },
+    {
+      "name": "only two changed school-report pairs reopen",
+      "kind": "candidate-behavior",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "other 148 schools remain complete",
+      "kind": "candidate-behavior",
+      "actual": 148,
+      "expected": 148,
+      "pass": true
+    },
+    {
+      "name": "unaffected reports and periods remain locked",
+      "kind": "candidate-behavior",
+      "actual": 450,
+      "expected": 450,
+      "pass": true
+    },
+    {
+      "name": "recheck requires renewed signature",
+      "kind": "candidate-behavior",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "upload locks response mutation",
+      "kind": "candidate-behavior",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "school cannot issue administrative unlock",
+      "kind": "candidate-behavior",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "single report unlock scope",
+      "kind": "candidate-behavior",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "admin unlocked edit invalidates current signature",
+      "kind": "candidate-behavior",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "school result records actual operator",
+      "kind": "candidate-behavior",
+      "actual": "OperatorB",
+      "expected": "OperatorB",
+      "pass": true
+    },
+    {
+      "name": "whole period unlock remains one school and period",
+      "kind": "candidate-behavior",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "other period stays locked",
+      "kind": "candidate-behavior",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Not the legacy MVC application or new API.",
+    "SSDL snapshot schema with Identity hypothesis; no verified live FK/UK/default/trigger metadata.",
+    "sim schema is a disposable behavior prototype, not an approved migration schema.",
+    "No IdentityServer, real file storage or email integration."
+  ],
+  "object_counts": {
+    "tables": 18,
+    "legacy_views": 2
+  },
+  "container_state": "stopped; retained for inspection"
+}

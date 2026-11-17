@@ -1,0 +1,30 @@
+# Verification 遷移規格審查稿
+
+- status: candidate / pending-review；2026-11-17。
+- owner: 業務與系統負責人待指派；起草：Codex。
+- legacy revision: `aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5`；來源行號與雜湊見 [來源錨點](sources.md)／[機讀清單](sources.json)。
+- 本稿回填已走查的 Controller、Service、Repository、驗證與資料結構；新設計仍須審查，不是實作或上線放行。
+
+建議先讀[業務規則與流程](02-requirements-and-flow.md)，再看[審查清單](05-review-decisions.md)。M01–M17已確認的部分不重問；[五項回答紀錄](decisions-2026-11-17.md)回填期程、全校下載門檻、禁止代填及兩階段流程；最新[M16/M17](decisions-withdrawal-and-batch.md)已確認核章前允許撤回、批次允許部分成功，Q04關閉。
+
+| 文件 | 目的與規格層次 |
+|---|---|
+| [01 現況行為契約](01-legacy-contracts.md) | As-Is：逐入口、Service 查詢語意、驗證及副作用，不把程式缺陷提升成需求 |
+| [02 業務規則與流程](02-requirements-and-flow.md) | L1–L3：能力、責任、已確認不變式、狀態與事件 |
+| [03 API 契約](03-api-contract.md) | L4–L5：資源、操作輸入／輸出、授權、HTTP、冪等、錯誤；依 Google AIP |
+| [04 資料與驗收](04-data-and-acceptance.md) | L5–L6：舊表到新概念、唯一性、交易、查證與驗收 |
+| [05 待裁定事項](05-review-decisions.md) | 業務問題、技術提案、外部證據缺口分開；每項有建議及影響 |
+| [M11–M15確認紀錄](decisions-2026-11-17.md) | 使用者原文、已確認範圍及尚未回答部分；避免把對話1–5錯當文件Q01–Q05 |
+| [M16/M17確認紀錄](decisions-withdrawal-and-batch.md) | 核章前撤回與批次部分成功已確認；接續關閉前輪疑義 |
+
+本輪 API 審查以 03 為準；上層 [api-preparation.md](../api-preparation.md) 的舊路由與錯誤封裝只保留為前版紀錄，不能混用。完整舊觀察 O01–O19、差異 D01–D21、M01–M09 與 E1–E15 仍保留在 [analysis.md](../analysis.md)、[前版提案](../api-preparation.md)，本稿以穩定編號串接，不覆寫原始事實。
+
+範圍固定為四個 Qa Controller。`QcTeacherExpertiseController`、`QcTExpertiseErrorController`、`QcPublishedController`、`QcPublishedErrorController` 不分析。SysFile、身分／學校對照、共用 Controller／Service／Repository 僅作為必要依賴分析。
+
+採用 context：[棕地規範](/home/cys/core/research/core/knowledge/brownfield-requirements-interview-standard.md)、[遷移規範](/home/cys/core/research/core/knowledge/migration-standard.md)、[規格分層](/home/cys/core/research/core/knowledge/spec-layering-policy.md)，以及專案 CHARTER／PRINCIPLES。依 `external/README.md` 留在候選層，未升格 `core/`。
+
+證據級別：**observed** 是指定版本的靜態程式／模型事實；**confirmed** 是使用者已確認業務規則；**proposed** 是可供審查的設計；**open** 必須補證據或裁定。Google 指引決定 API 表達方式，不替代業務決策。
+
+目前完成的是可審查規格，不是完整遷移驗收。正式 DB、舊站執行、外部登入權限實例、正式 API、實際檔案／郵件故障測試仍未驗證；既有 SQL 容器 18 項模擬 PASS 的證據邊界不變，不涵蓋本輪期程及Second內部檢核新增規格。Second的舊入口／任務粒度與發布邊界（X08）、第二分析者、正式資料剖析與cutover核定也尚未完成。
+
+本輪[文件檢查紀錄](checks.json)核對本地連結、41個來源檔的SHA-256與325個宣告行錨點，以及排除範圍；未把文件檢查標作API、AIP合規或業務驗收通過。
