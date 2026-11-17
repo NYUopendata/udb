@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 11,
+  "state_revision": 12,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T14:57:03.805757+00:00",
+  "updated_at": "2026-11-17T20:55:24.069050+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -91,14 +91,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "BLOCKED_EXTERNAL_EVIDENCE",
-    "active_round_id": "WI-01-0004",
+    "active_round_id": "WI-01-0005",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "AWAIT_EXTERNAL_BASELINE",
+      "kind": "IDENTIFY_READ_ONLY_TARGET",
       "target": "WI-01",
-      "description": "等待INPUT-DB／INPUT-DEPLOYMENT／INPUT-REVIEW；取得來源後恢復WI-01，不跳過Phase 0。"
+      "description": "確認目標識別與連線來源，依唯讀限制接續31物件現行比對；寫入驗證僅限隔離測試庫。"
     }
   },
   "authorization": {
@@ -124,6 +124,21 @@
       "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
       "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
       "push_authorized": false
+    },
+    "current_database_access": {
+      "recorded_at": "2026-11-17T20:55:24.069050+00:00",
+      "user_statement": "目前資料庫禁止寫入，只能唯讀查詢",
+      "mode": "READ_ONLY",
+      "read_queries_authorized": true,
+      "writes_authorized": false,
+      "schema_changes_authorized": false,
+      "write_tests_even_with_rollback_authorized": false,
+      "indirect_writes_via_legacy_or_api_authorized": false,
+      "target_identity_status": "NOT_CONFIRMED",
+      "connection_status": "NOT_CONFIRMED",
+      "query_execution_this_round": "NOT_RUN",
+      "write_validation_environment": "Only separately authorized and verified isolated container test database",
+      "evidence_ref": "external/as-is-candidates/verification/baseline/database-access-boundary.md"
     }
   },
   "round_policy": {
@@ -192,7 +207,7 @@
       ],
       "category": "EVIDENCE",
       "can_investigate_autonomously": false,
-      "description": "三輪靜態子成果已補31個已知物件與必要依賴；缺現行DB／去識別化資料、當期表冊及部署母體、外部寫入者確認與獨立複核，WI-01不能結案。",
+      "description": "現行DB唯讀查詢已獲允許；具體目標與連線尚未確認，部署／表冊母體與複核證據仍缺。",
       "required_resolution": "完成 WI-01 的授權來源查證與必要外部證據，取得基線審查；可先讀取已存在 repository 證據。",
       "owner_roles": [
         "分析",
@@ -203,21 +218,24 @@
         "WI-01-0001",
         "WI-01-0002",
         "WI-01-0003",
-        "WI-01-0004"
+        "WI-01-0004",
+        "WI-01-0005"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
         "external/as-is-candidates/verification/baseline/shared-dependencies.md",
         "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
-        "external/as-is-candidates/verification/baseline/blocked-audit.json"
+        "external/as-is-candidates/verification/baseline/blocked-audit.json",
+        "external/as-is-candidates/verification/baseline/database-access-boundary.md"
       ],
-      "next_external_input": "已提出async問題：已授權環境／快照路徑、唯讀與去識別化範圍、DBA／維護／獨立審查窗口。尚未收到回覆。",
+      "next_external_input": "現行DB唯讀授權已確認；仍需目標環境／資料庫與連線來源，或可定位版本的快照，以及部署、當期表冊與審查窗口。",
       "goal_observation": {
         "consecutive_goal_turns": 3,
         "audit_ref": "external/as-is-candidates/verification/baseline/blocked-audit.json",
         "requested_runtime_transition": "blocked",
         "note": "同一外部證據缺口已連續三goal回合；實際goal狀態仍以工具為準。"
-      }
+      },
+      "read_authorization_status": "CONFIRMED_READ_ONLY"
     },
     {
       "id": "IMPLEMENTATION-GATE-01",
@@ -304,7 +322,8 @@
           "external/as-is-candidates/verification/baseline/shared-write-paths.json",
           "external/as-is-candidates/verification/baseline/dynamic-dependencies.md",
           "external/as-is-candidates/verification/baseline/dynamic-dependencies.json",
-          "external/as-is-candidates/verification/baseline/blocked-audit.json"
+          "external/as-is-candidates/verification/baseline/blocked-audit.json",
+          "external/as-is-candidates/verification/baseline/database-access-boundary.md"
         ],
         "review_refs": []
       },
@@ -322,10 +341,11 @@
         "WI-01-0001",
         "WI-01-0002",
         "WI-01-0003",
-        "WI-01-0004"
+        "WI-01-0004",
+        "WI-01-0005"
       ],
       "completion_round_id": null,
-      "last_error": "現行DB／快照、當期表冊及部署版本與維護窗口尚未指定，無法證明正式母體、全部寫入者、資料差異與Phase 0複核。"
+      "last_error": "現行DB唯讀查詢已獲允許；具體目標與連線尚未確認，部署／表冊母體與複核證據仍缺。"
     },
     {
       "id": "WI-02",
@@ -1153,7 +1173,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T14:57:03.805757+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T20:55:24.069050+00:00",
       "work_finished_at": "2026-11-17T14:57:03.805757+00:00",
       "start_head": "725c252171e7e0d9957e414ab93abc69921a020a",
       "work_outcome": "BLOCKED",
@@ -1220,6 +1240,70 @@
           "external/as-is-candidates/verification/state.json",
           "external/as-is-candidates/verification/baseline/blocked-audit.json"
         ],
+        "resolved_commit": "03e237228d4d654b726a18c3ee65be3bbc631097",
+        "reconciliation_status": "VERIFIED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      }
+    },
+    {
+      "round_id": "WI-01-0005",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T20:55:24.069050+00:00",
+      "finished_at": null,
+      "work_finished_at": "2026-11-17T20:55:24.069050+00:00",
+      "start_head": "03e237228d4d654b726a18c3ee65be3bbc631097",
+      "work_outcome": "PARTIAL",
+      "summary": "記錄使用者現行資料庫唯讀裁定，禁止直接／間接寫入與rollback寫入測試；區分唯讀授權已確認與目標識別待確認。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/baseline/database-access-boundary.md"
+      ],
+      "verification": [
+        {
+          "id": "access-boundary-and-state",
+          "status": "PASS",
+          "scope": "授權邊界及狀態一致性；非DB或功能驗收",
+          "exit_code": 0,
+          "details": {
+            "prior_round_commit_verified": "03e237228d4d654b726a18c3ee65be3bbc631097",
+            "specification_hashes_verified": 8,
+            "database_operations_executed": 0
+          }
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "純文件／state更新，沿用使用者Legacy不要求建置指示。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "指定現行資料庫與連線來源後執行唯讀metadata／資料剖析；仍缺部署清冊及獨立複核。"
+      ],
+      "next_action": "確認目標識別與連線來源，依唯讀限制接續31物件現行比對；寫入驗證僅限隔離測試庫。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/baseline/database-access-boundary.md",
+          "sha256": "41c80c4038d25c84321b1f7bcd1a83c443fe117a99a4b60a688fd9fc0e647976"
+        }
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0005",
+        "expected_parent": "03e237228d4d654b726a18c3ee65be3bbc631097",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/baseline/database-access-boundary.md"
+        ],
         "resolved_commit": null,
         "reconciliation_status": "NOT_CHECKED",
         "exception": {
@@ -1233,9 +1317,9 @@
     }
   ],
   "last_verified_commit": {
-    "sha": "725c252171e7e0d9957e414ab93abc69921a020a",
+    "sha": "03e237228d4d654b726a18c3ee65be3bbc631097",
     "kind": "round",
-    "round_id": "WI-01-0003"
+    "round_id": "WI-01-0004"
   },
   "completion": {
     "goal_complete": false,
