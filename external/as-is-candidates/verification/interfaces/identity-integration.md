@@ -28,6 +28,14 @@ status: candidate / source-verified；round: WI-02-0001。這是既有登入服�
 
 這是根據 BR01／09／13／14 與既有來源形成的接合提案，不核定新角色名稱、不擴寫 account.* 權限目錄，也不把 IdentityServer 的安全表納入本次資料搬移 schema。
 
+## 四類主要使用者的映射（WI-02-0002）
+
+使用者已確認[學校、表冊資料提供者、作業小組、系統管理者](../review/02-requirements-and-flow.md#primary-actors)為本功能主要使用者。這是業務分類確認，尚非 IdentityServer 已存在四個對應role的證據。
+
+API授權分開判斷可信主體、操作能力與資源範圍。學校依本校與負責表冊操作；表冊資料提供者的供數責任不產生代校回報權；作業小組與系統管理者分別配置能力，不以單一Administrator代表兩者。前述Udb模式的user_key／group_key可供權限解析使用，但account.*權限不直接轉為Verification操作權。
+
+Second仍拒絕學校；其內部執行者在作業小組與表冊資料提供者之間的分派待使用者回覆。這不是新增登入角色或供數工具需求，也不改變資料修正另行處理、管理者不得代校檢核及核章上傳即結束的規則。
+
 ## WI-05 的驗證範圍與尚缺條件
 
 沿用 AC01／15／18，實作前列獨立案例：合法主體、缺 token、錯 issuer／audience、過期或錯簽章、缺失／重複主體、失效 auth_ver、session 依賴不可用、跨校／無表冊權、管理者代填、學校呼叫 Second。每個寫入拒絕都要證明零異動；已通過身分驗證不等於具有資源權。

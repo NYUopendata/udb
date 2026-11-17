@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 25,
+  "state_revision": 26,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T22:30:00.898488+00:00",
+  "updated_at": "2026-11-17T22:33:36.073965+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -29,7 +29,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
-        "sha256": "37e67e212828c157e7ef2538727f00c6836ff3d96fb5f7e80b986e5388612a2f"
+        "sha256": "e896e922a83855c69e363a101150c58e7c5d1da521d08e2a8cb61da8c05ae0ac"
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
@@ -148,6 +148,23 @@
         "affected_items": [
           "WI-01..WI-21"
         ]
+      },
+      {
+        "round_id": "WI-02-0002",
+        "recorded_at": "2026-11-17T22:33:36.073965+00:00",
+        "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "previous_sha256": "37e67e212828c157e7ef2538727f00c6836ff3d96fb5f7e80b986e5388612a2f",
+        "sha256": "e896e922a83855c69e363a101150c58e7c5d1da521d08e2a8cb61da8c05ae0ac",
+        "user_statement": "本功能主要使用者為學校，表冊資料提供者，作業小組，系統管理者",
+        "reason": "補齊已確認主要使用者分類，分開資料提供、作業小組與系統管理職責。",
+        "impact": "保留M01–M20、BR18條與既有AC；角色分類不自行擴張操作權，Second分派仍待回覆。",
+        "affected_items": [
+          "WI-02",
+          "WI-05",
+          "WI-14",
+          "WI-19",
+          "WI-20"
+        ]
       }
     ]
   },
@@ -221,14 +238,14 @@
   "execution": {
     "phase": "PREPARATION",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-02-0001",
+    "active_round_id": "WI-02-0002",
     "active_work_item_id": "WI-02",
     "next_work_item_id": "WI-02",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_SCOPED_INTERFACE_PREPARATION",
+      "kind": "CONTINUE_SCOPED_AUTHORIZATION_MAPPING",
       "target": "WI-02",
-      "description": "接續WI-02指定來源的表冊／學校授權映射與介接責任；以已確認身分契約交給WI-04隔離環境及WI-05消費端設計，缺部署實證僅保留為接合驗收門檻。"
+      "description": "沿四類使用者整理既有操作能力與校期表冊指派來源；收到Second執行者回覆後補X08，其他已確認能力繼續進行。"
     }
   },
   "authorization": {
@@ -314,6 +331,18 @@
       "confirmed_proposal": "部分來源版本、舊站實際輸出及獨立複核證據留到對應功能驗收補齊，不全面阻擋不受影響的設計與實作。",
       "effect": "取代上一項全部結案才開始下一項的全域門檻；每輪仍只處理一項可驗證成果。WI成功條件、正式驗收與獨立複核不豁免。",
       "scope": "既有WI-01～21；不變更業務規則，不增加正式環境寫入或push授權。"
+    },
+    "primary_actors": {
+      "recorded_at": "2026-11-17T22:32:24.390977+00:00",
+      "user_statement": "本功能主要使用者為學校，表冊資料提供者，作業小組，系統管理者",
+      "actors": [
+        "學校",
+        "表冊資料提供者",
+        "作業小組",
+        "系統管理者"
+      ],
+      "scope": "確認業務使用者分類；不等同IdentityServer角色字串或未指派操作的授權。",
+      "decision_ref": "external/as-is-candidates/verification/review/02-requirements-and-flow.md#primary-actors"
     }
   },
   "round_policy": {
@@ -623,7 +652,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+          "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
         ],
         "review_refs": []
       },
@@ -642,7 +672,8 @@
         "scope": "本輪X02來源查證可進行；其餘介接及正式接合尚未驗收。"
       },
       "round_ids": [
-        "WI-02-0001"
+        "WI-02-0001",
+        "WI-02-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -2918,7 +2949,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-02",
       "started_at": "2026-11-17T22:26:28.932396+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T22:32:24.390977+00:00",
       "start_head": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
       "work_outcome": "PARTIAL",
       "summary": "查得同工作區IdentityServer的Udb／InMemory分流、Udb user_key及sub安全對應、account.*權限界線與現有session有效性入口；交付消費端接合責任與WI-05驗收缺口，未執行登入或資料庫操作。",
@@ -2994,8 +3025,8 @@
           "external/as-is-candidates/verification/state.json",
           "external/as-is-candidates/verification/interfaces/identity-integration.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -3317,12 +3348,123 @@
           "sha256": "710a7a0ae012e947fad738f3bff90af9aa48b9df032069080628eee62eeb3574"
         }
       ]
+    },
+    {
+      "round_id": "WI-02-0002",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-02",
+      "started_at": "2026-11-17T22:32:24.390977+00:00",
+      "finished_at": null,
+      "start_head": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2",
+      "work_outcome": "COMPLETED",
+      "summary": "回填使用者確認的學校／表冊資料提供者／作業小組／系統管理者四類主體，分開業務分類與技術claim、操作能力及資源範圍；既有業務規則不變。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "external/as-is-candidates/verification/interfaces/identity-integration.md"
+      ],
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-02"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+        ],
+        "allowed_actions": [
+          "回填四類主要使用者與已確認責任邊界"
+        ],
+        "blocked_actions": [
+          "由角色名稱自行授予Second或代校檢核權",
+          "將業務角色當IdentityServer既有claim字串"
+        ]
+      },
+      "verification": [
+        {
+          "id": "actor-specification-integrity",
+          "command": "Python exact preservation of previous requirements outside inserted actor section; 18 BR IDs, four actor rows, links and eight bound hashes",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "primary_actors": 4,
+            "existing_requirements_preserved": true,
+            "business_rules": 18,
+            "specification_hashes": 8,
+            "traced_specification_revisions": 1
+          },
+          "scope": "規格文件驗證，未執行角色授權API測試。"
+        },
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "exit_code": 0,
+          "commit": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2"
+        },
+        {
+          "id": "api-authorization-acceptance",
+          "status": "NOT_RUN",
+          "scope": "尚未實作本輪角色映射；不得以分類確認當作驗權完成。"
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。"
+        }
+      ],
+      "blocker_ids": [],
+      "remaining_work": [
+        "已提出Second執行者的單一釐清問題，尚待回覆；只影響X08／WI-14對應映射。",
+        "四類業務使用者到具體能力與資源指派需接續WI-02／05對照，不能由IdentityServer現有role名稱猜測。"
+      ],
+      "next_action": "沿四類使用者整理既有操作能力與校期表冊指派來源；收到Second執行者回覆後補X08，其他已確認能力繼續進行。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-02-0002",
+        "expected_parent": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/interfaces/identity-integration.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "work_finished_at": "2026-11-17T22:33:36.073965+00:00",
+      "pending_questions": [
+        {
+          "source_ref": "X08",
+          "question": "第二階段的內部檢核，是由作業小組、表冊資料提供者，還是兩者依表冊指派執行？",
+          "status": "AWAITING_USER",
+          "blocks": [
+            "WI-14:Second執行者與任務指派映射"
+          ],
+          "blocks_entire_goal": false
+        }
+      ],
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "sha256": "e896e922a83855c69e363a101150c58e7c5d1da521d08e2a8cb61da8c05ae0ac"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "sha256": "045fa967158d5cb5cf2f475edd6d4c80b426f703335772c2077a46f1a8f98b3b"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "736b4ed9807106bbcd96021903941a2dd3b1f1d4",
+    "sha": "02f2680cf3702920ffc2fa41a8fbefbcbb5ddcf2",
     "kind": "round",
-    "round_id": "WI-01-0015"
+    "round_id": "WI-02-0001"
   },
   "completion": {
     "goal_complete": false,
