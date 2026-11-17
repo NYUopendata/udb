@@ -30,6 +30,7 @@ LABEL = "udb.purpose"
 PURPOSE = "verification-migration-local"
 IMAGE = "mcr.microsoft.com/mssql/server@sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905"
 REFERENCE = "VerificationLegacyReference"
+CATALOG = "VerificationLegacyCatalog"
 TARGET = "VerificationMigration"
 USER = "verification_migration"
 PRIVATE = Path.home() / ".local/state/udb/verification-migration"
@@ -97,7 +98,7 @@ def endpoint():
 
 
 def connect(database, admin=False):
-    if database not in {"master", REFERENCE, TARGET}:
+    if database not in {"master", REFERENCE, CATALOG, TARGET}:
         raise RuntimeError("Database outside sandbox allowlist")
     port = endpoint()  # Validate container identity before any DB connection.
     secret = credentials()
@@ -161,6 +162,7 @@ def status():
             "status": info["State"]["Status"], "image_id": info["Image"],
             "host": "127.0.0.1", "port": endpoint() if info["State"]["Running"] else None,
             "volume": VOLUME, "network": NETWORK, "reference_database": REFERENCE, "migration_database": TARGET,
+            "catalog_reference_database": CATALOG,
             "username": USER, "credentials_file": str(CREDENTIALS)}
 
 

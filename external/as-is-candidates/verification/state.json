@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 17,
+  "state_revision": 18,
   "path_base": "repository-root",
-  "updated_at": "2026-11-17T21:28:06.037644+00:00",
+  "updated_at": "2026-11-17T21:34:48.848770+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -37,7 +37,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
-        "sha256": "2b5f1836e07d9c440d475b873db02cd12f800eaf0de7f5dc5d46e471d322ccd0"
+        "sha256": "a9ee77e9c842799ac6c0ad28c05f61c74740a35cb7c4f10c555ae2bf6b200c45"
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
@@ -46,6 +46,24 @@
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
         "sha256": "4e9e7c48099dc748553e7b9d9ef63a28f7af1cb81eef9597d89ee46a1b8a2aea"
+      }
+    ],
+    "change_history": [
+      {
+        "round_id": "WI-01-0009",
+        "recorded_at": "2026-11-17T21:34:48.848770+00:00",
+        "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "previous_sha256": "2b5f1836e07d9c440d475b873db02cd12f800eaf0de7f5dc5d46e471d322ccd0",
+        "sha256": "a9ee77e9c842799ac6c0ad28c05f61c74740a35cb7c4f10c555ae2bf6b200c45",
+        "reason": "依使用者明示合理設計遷移，補充現況／新判準分界並回填已取得的實際metadata；不是自動重置hash。",
+        "user_statement": "舊的是目前的處理方式，不代表是對的，依照合理設計的方式遷移",
+        "impact": "不變更M01-M20、BR18條、AC32項、items.json與依賴順序；後續設計與驗收不以legacy缺陷作正確性判準。",
+        "affected_items": [
+          "WI-01",
+          "WI-03",
+          "WI-04",
+          "WI-05..WI-21"
+        ]
       }
     ]
   },
@@ -95,15 +113,15 @@
   },
   "execution": {
     "phase": "PREPARATION",
-    "status": "LIVE_DEPENDENCY_SEMANTICS_PARTIALLY_CAPTURED",
-    "active_round_id": "WI-01-0008",
+    "status": "BASELINE_REVIEW_PREPARATION",
+    "active_round_id": "WI-01-0009",
     "active_work_item_id": "WI-01",
     "next_work_item_id": "WI-01",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_LIVE_CONSTRAINTS_IN_ISOLATED_CONTAINER",
+      "kind": "PREPARE_BASELINE_REVIEW_AND_DESIGN_DIFFERENCES",
       "target": "WI-01",
-      "description": "核對本輪提交；以已擷取metadata在獨立container驗證28個unique constraint，保留模型／live證據版本；等待job清冊與獨立複核回覆。"
+      "description": "核對提交後整理WI-01基線審查交付與待補證據，將保留能力及改善差異連至新設計；等待已提出的job清冊與獨立複核安排，不繼續為複製legacy擴張範圍。"
     }
   },
   "authorization": {
@@ -154,6 +172,16 @@
       "allowed": "建立並管理獨立持久化容器與本地測試DB；容器內schema初始化及寫入驗證。",
       "production_writes_authorized": false,
       "push_authorized": false
+    },
+    "migration_design_policy": {
+      "user_statement": "舊的是目前的處理方式，不代表是對的，依照合理設計的方式遷移",
+      "principle": "能力、職責、核心邏輯等價與已確認業務不變式優先；legacy行為與schema是差異分析依據，不是新系統的正確性標準。",
+      "boundaries": [
+        "保留有效業務能力、歷史追溯及對照證據",
+        "不搬用錯誤公式、重複鍵語意或過度耦合",
+        "新設計受已確認M01-M20、BR與AC約束，未決業務不自行補猜",
+        "容器legacy參考庫不作新API目標schema"
+      ]
     }
   },
   "round_policy": {
@@ -237,7 +265,8 @@
         "WI-01-0005",
         "WI-01-0006",
         "WI-01-0007",
-        "WI-01-0008"
+        "WI-01-0008",
+        "WI-01-0009"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/baseline/writer-analysis.md",
@@ -247,12 +276,13 @@
         "external/as-is-candidates/verification/baseline/database-access-boundary.md",
         "external/as-is-candidates/verification/local-db/README.md",
         "external/as-is-candidates/verification/read-only/README.md",
-        "external/as-is-candidates/verification/read-only/module-analysis.md"
+        "external/as-is-candidates/verification/read-only/module-analysis.md",
+        "external/as-is-candidates/verification/local-db/catalog-checks.json"
       ],
       "next_external_input": "SQL Agent關聯job的唯讀匯出或維護代查、部署／外部工具確認與獨立複核窗口；不再要求已找到的DB連線或重做表格分析。",
       "goal_observation": {
         "consecutive_goal_turns": 0,
-        "note": "本輪取得新metadata與入口證據，可接續隔離constraint驗證；仍有自主工作，非goal阻擋。"
+        "note": "本輪取得新隔離驗證與使用者設計原則；後續有限審查交付仍可進行，尚未進入無法自主推進狀態。"
       },
       "read_authorization_status": "CONFIRMED_READ_ONLY"
     },
@@ -350,7 +380,10 @@
           "external/as-is-candidates/verification/read-only/snapshot.json",
           "external/as-is-candidates/verification/read-only/checks.json",
           "external/as-is-candidates/verification/read-only/modules.json",
-          "external/as-is-candidates/verification/read-only/module-analysis.md"
+          "external/as-is-candidates/verification/read-only/module-analysis.md",
+          "external/as-is-candidates/verification/local-db/catalog-manifest.json",
+          "external/as-is-candidates/verification/local-db/catalog-checks.json",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md"
         ],
         "review_refs": []
       },
@@ -374,7 +407,8 @@
         "WI-01-0005",
         "WI-01-0006",
         "WI-01-0007",
-        "WI-01-0008"
+        "WI-01-0008",
+        "WI-01-0009"
       ],
       "completion_round_id": null,
       "last_error": "已補齊新增catalog module責任；SQL Agent 229、外部寫入者／部署／實體檔案與獨立複核仍缺。"
@@ -1589,7 +1623,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-01",
       "started_at": "2026-11-17T21:25:01.185193+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-17T21:29:34.988569+00:00",
       "start_head": "00fd6228516591b0f23504db19e36dfb90b365fb",
       "work_outcome": "PARTIAL",
       "summary": "以25次唯讀SELECT補查8個額外catalog module：7個View與1個只查詢Notice的procedure；回填3個Qa統計View語意及Excel匯出入口，未執行procedure或匯出。",
@@ -1660,8 +1694,8 @@
           "external/as-is-candidates/verification/read-only/modules.json",
           "external/as-is-candidates/verification/read-only/module-analysis.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED",
+        "resolved_commit": "5bbad3442a9e3ae1cedc3251851a524974cb6838",
+        "reconciliation_status": "VERIFIED",
         "exception": {
           "recorded_at": "2026-11-17T14:44:58.479609+00:00",
           "user_statement": "Legacyㄨˊ建制",
@@ -1707,12 +1741,159 @@
           "sha256": "44839edff932c503f85eb4ca3998a4e10235720608f17d503e236c357e563ec9"
         }
       ]
+    },
+    {
+      "round_id": "WI-01-0009",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-01",
+      "started_at": "2026-11-17T21:29:34.988569+00:00",
+      "finished_at": null,
+      "start_head": "5bbad3442a9e3ae1cedc3251851a524974cb6838",
+      "work_outcome": "PARTIAL",
+      "summary": "建立獨立VerificationLegacyCatalog對照庫，29表2View加28個實際UK，156項隔離驗證通過；依使用者重申合理設計，明確分開legacy對照與新API設計判準。",
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/local-db/manage.py",
+        "external/as-is-candidates/verification/local-db/catalog.py",
+        "external/as-is-candidates/verification/local-db/catalog-manifest.json",
+        "external/as-is-candidates/verification/local-db/catalog-constraints.sql",
+        "external/as-is-candidates/verification/local-db/catalog-checks.json",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/review/04-data-and-acceptance.md"
+      ],
+      "verification": [
+        {
+          "id": "local-catalog-initialization",
+          "command": "python3 external/as-is-candidates/verification/local-db/catalog.py apply",
+          "exit_code": 0,
+          "status": "PASS",
+          "details": {
+            "database": "VerificationLegacyCatalog",
+            "tables": 29,
+            "views": 2,
+            "created_unique_constraints": 28,
+            "source_data_imported": false,
+            "live_database": "NOT_ACCESSED"
+          }
+        },
+        {
+          "id": "local-catalog-runtime",
+          "command": "python3 external/as-is-candidates/verification/local-db/catalog.py verify",
+          "exit_code": 0,
+          "status": "PASS",
+          "evidence_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
+          "scope": "156項local schema／合成fixture／權限／冪等檢查；非新領域設計或API驗收",
+          "details": {
+            "checks": 156,
+            "fixture_rows_rolled_back": true,
+            "identity_counters_may_advance": true,
+            "repeated_apply_new_constraints": 0,
+            "original_model_unique_constraints": 0
+          },
+          "resolved_failure": {
+            "first_result": "FAIL",
+            "check": "table names",
+            "cause": "SQL collation排序與Python排序不同，集合相同但比較順序不同。",
+            "fix": "實際與預期名稱皆明確使用Python排序後比較；後續完整156項通過。"
+          }
+        },
+        {
+          "id": "guard-and-document-checks",
+          "command": "Python inline assertions: snapshot/model hash mismatch, invalid identifier, wrong database, links, syntax, other specification digests and credential absence",
+          "exit_code": 0,
+          "status": "PASS",
+          "details": {
+            "negative_guards": 4,
+            "other_specification_inputs_unchanged": 7,
+            "specification_changed_with_user_trace": "external/as-is-candidates/verification/review/04-data-and-acceptance.md"
+          }
+        },
+        {
+          "id": "legacy-build-and-test",
+          "status": "NOT_RUN_USER_DIRECTED",
+          "scope": "沿用使用者不要求Legacy建置；本輪新管理工具以實際隔離SQL容器及負向guard驗證。"
+        }
+      ],
+      "blocker_ids": [
+        "BASELINE-01"
+      ],
+      "remaining_work": [
+        "WI-01尚缺SQL Agent唯讀job清冊、部署／外部寫入者確認、實體檔案證據及獨立複核。",
+        "新API資料模型與實作尚未建立；legacy對照庫通過不表示新設計通過，依M01-M20、BR、AC及待決門檻審查。"
+      ],
+      "next_action": "核對提交後整理WI-01基線審查交付與待補證據，將保留能力及改善差異連至新設計；等待已提出的job清冊與獨立複核安排，不繼續為複製legacy擴張範圍。",
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-01-0009",
+        "expected_parent": "5bbad3442a9e3ae1cedc3251851a524974cb6838",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/local-db/manage.py",
+          "external/as-is-candidates/verification/local-db/catalog.py",
+          "external/as-is-candidates/verification/local-db/catalog-manifest.json",
+          "external/as-is-candidates/verification/local-db/catalog-constraints.sql",
+          "external/as-is-candidates/verification/local-db/catalog-checks.json",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED",
+        "exception": {
+          "recorded_at": "2026-11-17T14:44:58.479609+00:00",
+          "user_statement": "Legacyㄨˊ建制",
+          "interpretation": "依當下提交門檻問題，理解為 Legacy 不需要建置；已在 commentary 明示此解讀。",
+          "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
+          "push_authorized": false
+        }
+      },
+      "scope_adjustment": {
+        "user_statement": "舊的是目前的處理方式，不代表是對的，依照合理設計的方式遷移",
+        "reason": "將已確認的能力與合理設計優先原則回填資料規格，明確限制legacy catalog只作差異證據；不增加功能或略過驗收。",
+        "affected_items": [
+          "WI-01",
+          "WI-03",
+          "WI-04",
+          "WI-05..WI-21"
+        ],
+        "prior_specification_sha256": "2b5f1836e07d9c440d475b873db02cd12f800eaf0de7f5dc5d46e471d322ccd0"
+      },
+      "work_finished_at": "2026-11-17T21:34:48.848770+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/manage.py",
+          "sha256": "effa4ab4a353a58d3feefa29fde7c00ff37ab7e265796209adc0f1b993a20eee"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/catalog.py",
+          "sha256": "2b37e4be8bbb417689a961bec7a1659bf39f3221a4b627fa2b41be03d37ab457"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/catalog-manifest.json",
+          "sha256": "f020b068820ba59d1359f75ea28b715ed7551f9938d58236670dae8b3d7c13e7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/catalog-constraints.sql",
+          "sha256": "196315f08e5cb74cad128f8fb64a0b1553b6e930bdea676764ef0e660d7ce7c9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/catalog-checks.json",
+          "sha256": "b525bc5a1a2dbc131cd25fb350e43d1083571b1bc47f01e43878176fbe2c3e62"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "459e31e6548bdc1252994252071f33ffb6d65ae1be02e0c1b9d889197abfc81b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "sha256": "a9ee77e9c842799ac6c0ad28c05f61c74740a35cb7c4f10c555ae2bf6b200c45"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "00fd6228516591b0f23504db19e36dfb90b365fb",
+    "sha": "5bbad3442a9e3ae1cedc3251851a524974cb6838",
     "kind": "round",
-    "round_id": "WI-01-0007"
+    "round_id": "WI-01-0008"
   },
   "completion": {
     "goal_complete": false,
@@ -1734,11 +1915,15 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-17T21:04:15.654421+00:00",
+    "observed_at": "2026-11-17T21:34:48.848770+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "NOT_CREATED_PENDING_CONTRACT",
     "data_origin": "No current DB data; only synthetic probe created and removed",
-    "production_database_accessed": false
+    "production_database_accessed": false,
+    "catalog_reference_database": "VerificationLegacyCatalog",
+    "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
+    "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
+    "design_boundary": "Legacy references are characterization only; VerificationMigration domain schema remains uncreated and will follow confirmed invariants, not old schema."
   }
 }

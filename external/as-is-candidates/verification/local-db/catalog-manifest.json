@@ -1,0 +1,711 @@
+{
+  "schema_version": "verification.local-catalog.v1",
+  "database": "VerificationLegacyCatalog",
+  "source_snapshot": "external/as-is-candidates/verification/read-only/snapshot.json",
+  "source_snapshot_sha256": "abe7997cb5e9a3b9105fea15d2d1a0842da92cbc81ac9d29f76f78c5f2603da0",
+  "model_manifest_sha256": "3cf766bb6f508e84a22332b7c0d4b5ece8edb8763fd7d1a2dfff63168ff92f59",
+  "tables": [
+    "QA_OPENDATA_STAT_AUDIT_FORM",
+    "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+    "QA_OPENDATA_STAT_AUDIT_RESULT",
+    "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+    "SBRD_UNIVERSITY_MTL",
+    "SBRD_UNIVERSITY_MTL_LOG",
+    "SBR_REPORT_DISPLAY",
+    "SBR_REPORT_DISPLAY_CONTACT",
+    "SBR_REPORT_DISPLAY_CONTACT_LOG",
+    "SBR_REPORT_DISPLAY_LOG",
+    "SBR_REPORT_GROUP",
+    "SBR_REPORT_GROUP_LOG",
+    "SBR_REPORT_OPERATOR",
+    "SBR_REPORT_OPERATOR_LOG",
+    "SYS_B_FILE",
+    "SYS_B_FILE_LOG",
+    "SYS_B_PERIOD",
+    "SYS_B_PERIOD_LOG",
+    "SYS_B_USER",
+    "SYS_B_USER_GROUP",
+    "SYS_B_USER_GROUP_LOG",
+    "SYS_B_USER_GROUP_MATCH",
+    "SYS_B_USER_GROUP_MATCH_LOG",
+    "SYS_B_USER_LOG",
+    "SYS_SEQ"
+  ],
+  "views": [
+    "QA_OPENDATA_STAT_AUDIT_FORM_VIEW",
+    "QA_OPENDATA_STAT_FORM_CURRENT_STATUS"
+  ],
+  "unique_constraints": [
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_FORM",
+      "columns": [
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "SECTION",
+          "descending": false
+        },
+        {
+          "name": "FORM_KEY",
+          "descending": false
+        },
+        {
+          "name": "CHECK_STATUS",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_FORM] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_FORM] UNIQUE NONCLUSTERED ([PERIOD_KEY] ASC, [SECTION] ASC, [FORM_KEY] ASC, [CHECK_STATUS] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_FORM_LOG",
+      "columns": [
+        {
+          "name": "QA_OPENDATA_STAT_KEY",
+          "descending": false
+        },
+        {
+          "name": "QA_OPENDATA_STAT_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "SECTION",
+          "descending": false
+        },
+        {
+          "name": "FORM_KEY",
+          "descending": false
+        },
+        {
+          "name": "CHECK_STATUS",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_FORM_LOG] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_FORM_LOG] UNIQUE NONCLUSTERED ([QA_OPENDATA_STAT_KEY] ASC, [QA_OPENDATA_STAT_SERIAL_KEY] ASC, [PERIOD_KEY] ASC, [SECTION] ASC, [FORM_KEY] ASC, [CHECK_STATUS] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "columns": [
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "SECTION",
+          "descending": false
+        },
+        {
+          "name": "UNIVERSTIY_KEY",
+          "descending": false
+        },
+        {
+          "name": "ITEM_TYPE",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_NOTIFY] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_NOTIFY] UNIQUE NONCLUSTERED ([PERIOD_KEY] ASC, [SECTION] ASC, [UNIVERSTIY_KEY] ASC, [ITEM_TYPE] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG",
+      "columns": [
+        {
+          "name": "AUDIT_NOTIFY_KEY",
+          "descending": false
+        },
+        {
+          "name": "AUDIT_NOTIFY_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "SECTION",
+          "descending": false
+        },
+        {
+          "name": "UNIVERSTIY_KEY",
+          "descending": false
+        },
+        {
+          "name": "ITEM_TYPE",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG] UNIQUE NONCLUSTERED ([AUDIT_NOTIFY_KEY] ASC, [AUDIT_NOTIFY_SERIAL_KEY] ASC, [PERIOD_KEY] ASC, [SECTION] ASC, [UNIVERSTIY_KEY] ASC, [ITEM_TYPE] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_RESULT",
+      "columns": [
+        {
+          "name": "AUDIT_RESULT_KEY",
+          "descending": false
+        },
+        {
+          "name": "AUDIT_RESULT_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "QA_OPENDATA_STAT_KEY",
+          "descending": false
+        },
+        {
+          "name": "ERROR_ID",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_RESULT] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_RESULT] UNIQUE NONCLUSTERED ([AUDIT_RESULT_KEY] ASC, [AUDIT_RESULT_SERIAL_KEY] ASC, [QA_OPENDATA_STAT_KEY] ASC, [ERROR_ID] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG",
+      "columns": [
+        {
+          "name": "AUDIT_RESULT_KEY",
+          "descending": false
+        },
+        {
+          "name": "AUDIT_RESULT_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "QA_OPENDATA_STAT_KEY",
+          "descending": false
+        },
+        {
+          "name": "ERROR_ID",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_RESULT_LOG] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG] UNIQUE NONCLUSTERED ([AUDIT_RESULT_KEY] ASC, [AUDIT_RESULT_SERIAL_KEY] ASC, [QA_OPENDATA_STAT_KEY] ASC, [ERROR_ID] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "columns": [
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "descending": false
+        },
+        {
+          "name": "SECTION",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_SIGNATURE] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_SIGNATURE] UNIQUE NONCLUSTERED ([PERIOD_KEY] ASC, [UNIVERSITY_KEY] ASC, [SECTION] ASC);"
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "name": "UK_QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG",
+      "columns": [
+        {
+          "name": "AUDIT_SIGNATURE_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG] ADD CONSTRAINT [UK_QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG] UNIQUE NONCLUSTERED ([AUDIT_SIGNATURE_SERIAL_KEY] ASC, [PERIOD_KEY] ASC, [UNIVERSITY_KEY] ASC);"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "name": "UK_SBRD_UNIVERSITY_MTL",
+      "columns": [
+        {
+          "name": "UNIVERSITY_KEY",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBRD_UNIVERSITY_MTL] ADD CONSTRAINT [UK_SBRD_UNIVERSITY_MTL] UNIQUE NONCLUSTERED ([UNIVERSITY_KEY] ASC);"
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL_LOG",
+      "name": "UK_SBRD_UNIVERSITY_MTL_LOG",
+      "columns": [
+        {
+          "name": "UNIVERSITY_KEY",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBRD_UNIVERSITY_MTL_LOG] ADD CONSTRAINT [UK_SBRD_UNIVERSITY_MTL_LOG] UNIQUE NONCLUSTERED ([UNIVERSITY_KEY] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY",
+      "name": "UK_SBR_REPORT_DISPLAY",
+      "columns": [
+        {
+          "name": "REPORT_DISPLAY_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DISPLAY_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_ID",
+          "descending": false
+        },
+        {
+          "name": "REPORT_NAME",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DESC",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_DISPLAY] ADD CONSTRAINT [UK_SBR_REPORT_DISPLAY] UNIQUE NONCLUSTERED ([REPORT_DISPLAY_KEY] ASC, [REPORT_DISPLAY_SERIAL_KEY] ASC, [REPORT_ID] ASC, [REPORT_NAME] ASC, [REPORT_DESC] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY_CONTACT",
+      "name": "UK_SBR_REPORT_DISPLAY_CONTACT",
+      "columns": [
+        {
+          "name": "DISPLAY_CONTACT_KEY",
+          "descending": false
+        },
+        {
+          "name": "DISPLAY_CONTACT_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DISPLAY_KEY",
+          "descending": false
+        },
+        {
+          "name": "CONTACT",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_DISPLAY_CONTACT] ADD CONSTRAINT [UK_SBR_REPORT_DISPLAY_CONTACT] UNIQUE NONCLUSTERED ([DISPLAY_CONTACT_KEY] ASC, [DISPLAY_CONTACT_SERIAL_KEY] ASC, [REPORT_DISPLAY_KEY] ASC, [CONTACT] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY_CONTACT_LOG",
+      "name": "UK_SBR_REPORT_DISPLAY_CONTACT_LOG",
+      "columns": [
+        {
+          "name": "DISPLAY_CONTACT_KEY",
+          "descending": false
+        },
+        {
+          "name": "DISPLAY_CONTACT_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DISPLAY_KEY",
+          "descending": false
+        },
+        {
+          "name": "CONTACT",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_DISPLAY_CONTACT_LOG] ADD CONSTRAINT [UK_SBR_REPORT_DISPLAY_CONTACT_LOG] UNIQUE NONCLUSTERED ([DISPLAY_CONTACT_KEY] ASC, [DISPLAY_CONTACT_SERIAL_KEY] ASC, [REPORT_DISPLAY_KEY] ASC, [CONTACT] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_DISPLAY_LOG",
+      "name": "UK_SBR_REPORT_DISPLAY_LOG",
+      "columns": [
+        {
+          "name": "REPORT_DISPLAY_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DISPLAY_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_ID",
+          "descending": false
+        },
+        {
+          "name": "REPORT_NAME",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DESC",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_DISPLAY_LOG] ADD CONSTRAINT [UK_SBR_REPORT_DISPLAY_LOG] UNIQUE NONCLUSTERED ([REPORT_DISPLAY_KEY] ASC, [REPORT_DISPLAY_SERIAL_KEY] ASC, [REPORT_ID] ASC, [REPORT_NAME] ASC, [REPORT_DESC] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_GROUP",
+      "name": "UK_SBR_REPORT_GROUP",
+      "columns": [
+        {
+          "name": "REPORT_GROUP_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_GROUP_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "GROUP_ID",
+          "descending": false
+        },
+        {
+          "name": "GROUP_NAME",
+          "descending": false
+        },
+        {
+          "name": "GROUP_DESC",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_GROUP] ADD CONSTRAINT [UK_SBR_REPORT_GROUP] UNIQUE NONCLUSTERED ([REPORT_GROUP_KEY] ASC, [REPORT_GROUP_SERIAL_KEY] ASC, [GROUP_ID] ASC, [GROUP_NAME] ASC, [GROUP_DESC] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_GROUP_LOG",
+      "name": "UK_SBR_REPORT_GROUP_LOG",
+      "columns": [
+        {
+          "name": "REPORT_GROUP_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_GROUP_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "GROUP_ID",
+          "descending": false
+        },
+        {
+          "name": "GROUP_NAME",
+          "descending": false
+        },
+        {
+          "name": "GROUP_DESC",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_GROUP_LOG] ADD CONSTRAINT [UK_SBR_REPORT_GROUP_LOG] UNIQUE NONCLUSTERED ([REPORT_GROUP_KEY] ASC, [REPORT_GROUP_SERIAL_KEY] ASC, [GROUP_ID] ASC, [GROUP_NAME] ASC, [GROUP_DESC] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_OPERATOR",
+      "name": "UK_SBR_REPORT_OPERATOR",
+      "columns": [
+        {
+          "name": "REPORT_OPERATOR_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_OPERATOR_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DISPLAY_KEY",
+          "descending": false
+        },
+        {
+          "name": "OPERATOR_KEY",
+          "descending": false
+        },
+        {
+          "name": "OPERATOR_TYPE",
+          "descending": false
+        },
+        {
+          "name": "OPERATOR_STATUS",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_OPERATOR] ADD CONSTRAINT [UK_SBR_REPORT_OPERATOR] UNIQUE NONCLUSTERED ([REPORT_OPERATOR_KEY] ASC, [REPORT_OPERATOR_SERIAL_KEY] ASC, [REPORT_DISPLAY_KEY] ASC, [OPERATOR_KEY] ASC, [OPERATOR_TYPE] ASC, [OPERATOR_STATUS] ASC);"
+    },
+    {
+      "table": "SBR_REPORT_OPERATOR_LOG",
+      "name": "UK_SBR_REPORT_OPERATOR_LOG",
+      "columns": [
+        {
+          "name": "REPORT_OPERATOR_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "REPORT_DISPLAY_KEY",
+          "descending": false
+        },
+        {
+          "name": "OPERATOR_KEY",
+          "descending": false
+        },
+        {
+          "name": "OPERATOR_TYPE",
+          "descending": false
+        },
+        {
+          "name": "OPERATOR_STATUS",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SBR_REPORT_OPERATOR_LOG] ADD CONSTRAINT [UK_SBR_REPORT_OPERATOR_LOG] UNIQUE NONCLUSTERED ([REPORT_OPERATOR_SERIAL_KEY] ASC, [REPORT_DISPLAY_KEY] ASC, [OPERATOR_KEY] ASC, [OPERATOR_TYPE] ASC, [OPERATOR_STATUS] ASC);"
+    },
+    {
+      "table": "SYS_B_FILE",
+      "name": "UK_SYS_B_FILE",
+      "columns": [
+        {
+          "name": "DATA_KEY",
+          "descending": false
+        },
+        {
+          "name": "FILE_ID",
+          "descending": false
+        },
+        {
+          "name": "FILE_NAME",
+          "descending": false
+        },
+        {
+          "name": "FILE_PATH",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_FILE] ADD CONSTRAINT [UK_SYS_B_FILE] UNIQUE NONCLUSTERED ([DATA_KEY] ASC, [FILE_ID] ASC, [FILE_NAME] ASC, [FILE_PATH] ASC);"
+    },
+    {
+      "table": "SYS_B_FILE_LOG",
+      "name": "UK_SYS_B_FILE_LOG",
+      "columns": [
+        {
+          "name": "FILE_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "DATA_KEY",
+          "descending": false
+        },
+        {
+          "name": "FILE_ID",
+          "descending": false
+        },
+        {
+          "name": "FILE_NAME",
+          "descending": false
+        },
+        {
+          "name": "FILE_PATH",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_FILE_LOG] ADD CONSTRAINT [UK_SYS_B_FILE_LOG] UNIQUE NONCLUSTERED ([FILE_SERIAL_KEY] ASC, [DATA_KEY] ASC, [FILE_ID] ASC, [FILE_NAME] ASC, [FILE_PATH] ASC);"
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "name": "UK_SYS_B_PERIOD",
+      "columns": [
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "PERIOD_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "YEAR",
+          "descending": false
+        },
+        {
+          "name": "SEMESTER",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_PERIOD] ADD CONSTRAINT [UK_SYS_B_PERIOD] UNIQUE NONCLUSTERED ([PERIOD_KEY] ASC, [PERIOD_SERIAL_KEY] ASC, [YEAR] ASC, [SEMESTER] ASC);"
+    },
+    {
+      "table": "SYS_B_PERIOD_LOG",
+      "name": "UK_SYS_B_PERIOD_LOG",
+      "columns": [
+        {
+          "name": "PERIOD_KEY",
+          "descending": false
+        },
+        {
+          "name": "PERIOD_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "YEAR",
+          "descending": false
+        },
+        {
+          "name": "SEMESTER",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_PERIOD_LOG] ADD CONSTRAINT [UK_SYS_B_PERIOD_LOG] UNIQUE NONCLUSTERED ([PERIOD_KEY] ASC, [PERIOD_SERIAL_KEY] ASC, [YEAR] ASC, [SEMESTER] ASC);"
+    },
+    {
+      "table": "SYS_B_USER",
+      "name": "UK_SYS_B_USER",
+      "columns": [
+        {
+          "name": "USER_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_ID",
+          "descending": false
+        },
+        {
+          "name": "E_MAIL",
+          "descending": false
+        },
+        {
+          "name": "IP_ADR",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_USER] ADD CONSTRAINT [UK_SYS_B_USER] UNIQUE NONCLUSTERED ([USER_KEY] ASC, [USER_SERIAL_KEY] ASC, [USER_ID] ASC, [E_MAIL] ASC, [IP_ADR] ASC);"
+    },
+    {
+      "table": "SYS_B_USER_GROUP",
+      "name": "UK_SYS_B_USER_GROUP",
+      "columns": [
+        {
+          "name": "USER_GROUP_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_ID",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_USER_GROUP] ADD CONSTRAINT [UK_SYS_B_USER_GROUP] UNIQUE NONCLUSTERED ([USER_GROUP_KEY] ASC, [USER_GROUP_SERIAL_KEY] ASC, [USER_GROUP_ID] ASC);"
+    },
+    {
+      "table": "SYS_B_USER_GROUP_LOG",
+      "name": "UK_SYS_B_USER_GROUP_LOG",
+      "columns": [
+        {
+          "name": "USER_GROUP_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_ID",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_USER_GROUP_LOG] ADD CONSTRAINT [UK_SYS_B_USER_GROUP_LOG] UNIQUE NONCLUSTERED ([USER_GROUP_KEY] ASC, [USER_GROUP_SERIAL_KEY] ASC, [USER_GROUP_ID] ASC);"
+    },
+    {
+      "table": "SYS_B_USER_GROUP_MATCH",
+      "name": "UK_SYS_B_USER_GROUP_MATCH",
+      "columns": [
+        {
+          "name": "USER_GROUP_MATCH_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_MATCH_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_KEY",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_USER_GROUP_MATCH] ADD CONSTRAINT [UK_SYS_B_USER_GROUP_MATCH] UNIQUE NONCLUSTERED ([USER_GROUP_MATCH_KEY] ASC, [USER_GROUP_MATCH_SERIAL_KEY] ASC, [USER_KEY] ASC, [USER_GROUP_KEY] ASC);"
+    },
+    {
+      "table": "SYS_B_USER_GROUP_MATCH_LOG",
+      "name": "UK_SYS_B_USER_GROUP_MATCH_LOG",
+      "columns": [
+        {
+          "name": "USER_GROUP_MATCH_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_MATCH_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_GROUP_KEY",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_USER_GROUP_MATCH_LOG] ADD CONSTRAINT [UK_SYS_B_USER_GROUP_MATCH_LOG] UNIQUE NONCLUSTERED ([USER_GROUP_MATCH_KEY] ASC, [USER_GROUP_MATCH_SERIAL_KEY] ASC, [USER_KEY] ASC, [USER_GROUP_KEY] ASC);"
+    },
+    {
+      "table": "SYS_B_USER_LOG",
+      "name": "UK_SYS_B_USER_LOG",
+      "columns": [
+        {
+          "name": "USER_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_SERIAL_KEY",
+          "descending": false
+        },
+        {
+          "name": "USER_ID",
+          "descending": false
+        },
+        {
+          "name": "E_MAIL",
+          "descending": false
+        },
+        {
+          "name": "IP_ADR",
+          "descending": false
+        }
+      ],
+      "sql": "ALTER TABLE dbo.[SYS_B_USER_LOG] ADD CONSTRAINT [UK_SYS_B_USER_LOG] UNIQUE NONCLUSTERED ([USER_KEY] ASC, [USER_SERIAL_KEY] ASC, [USER_ID] ASC, [E_MAIL] ASC, [IP_ADR] ASC);"
+    }
+  ],
+  "source_data_imported": false,
+  "limitations": [
+    "Model columns/PK plus captured unique keys; not a full live database restore.",
+    "Two views retain historical repository definitions; eight extra modules not installed.",
+    "No jobs, external dependencies or physical source files copied.",
+    "No API/business acceptance implied."
+  ]
+}

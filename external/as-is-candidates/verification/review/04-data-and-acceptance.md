@@ -6,6 +6,18 @@ status: candidate；本稿不建立正式新表、不修改舊DB。既有 [20個
 
 最新[M16/M17](decisions-withdrawal-and-batch.md)核定核章前撤回與批次部分成功；逐筆交易、批次結果持久化及撤回歷史的設計與驗收更新如下。
 
+## 遷移設計原則：現況證據與新系統判準分開
+
+使用者再次確認：「舊的是目前的處理方式，不代表是對的，依照合理設計的方式遷移。」這延續原先以能力、職責、核心邏輯等價、驗證與流程優先的要求；不是要求逐表、逐語句或逐個歷史異常重製。
+
+- 新系統以已確認 M01–M20、BR 與 AC 作為正確性判準，保留必要能力與資料追溯。舊輸出只作 characterization；差異須說明哪些能力保留、哪些缺陷或耦合改善，以及新判準的依據。
+- 以期別、階段、學校／內部目標及表冊界定任務；目前有效完成、回報歷史、問題備註、核章要求／提交、授權與稽核各自承擔明確責任。內部目標粒度仍依 X08，不從舊表缺欄位自行推定。
+- 不沿用「以操作人目前組織代替學校歸屬」「以歷史結果列數代替完成表數」「依資料庫當年度固定查 First」「以備註字樣推斷正確與否」作為新業務規則。資料修正仍由資料單位另外處理，遷移不擅自修復現行資料。
+- 舊 PK／UK 的可寫入行為不決定新領域唯一性、版本或交易邊界。邏輯約束以下表為準，再由相應 WI 選擇能可靠保障它的持久化設計；未決業務裁定及驗收門檻仍須完成。
+- 本地 `VerificationLegacyReference`／`VerificationLegacyCatalog` 只用於對照與風險重現。新 API 的 `VerificationMigration` 尚未套用舊表設計；不能將參考庫測試通過標為新設計驗收。
+
+依據：[實際唯讀基線](../read-only/README.md)、[額外 module 語意](../read-only/module-analysis.md)、[本地對照庫](../local-db/README.md)。本節明確化設計取捨原則，不更改 M01–M20、18 條 BR、32 個 AC 或既有順序與放行條件。
+
 ## L5：舊資料映射與新持久化責任
 
 | 舊物件 | 舊用途／鍵 | 新概念與必須保存的事實 | 未決與風險 |
@@ -42,7 +54,7 @@ status: candidate；本稿不建立正式新表、不修改舊DB。既有 [20個
 | AuditEvent | 實際subject、舊USER_KEY（若有）、操作、資源、前後版本、原因、request追蹤及時間 | 與核心成功操作同交易；避免將token、全文檔案或其他秘密寫入 |
 | IdempotencyRecord | 主體＋操作＋目標＋requestId、語意payload雜湊、成功回應、到期 | 與成功操作一致保存；到期不刪來源批次及業務唯一約束 |
 
-目前表模型的RPT_SEQ為實體PK、*_KEY為常用應用鍵；其unique/FK尚未現場證實。不能把*_SERIAL_KEY直接當SQL rowversion，也不能把文字TRX_DATE當已知UTC。資料型別、長度、collation、時間轉換及缺值規則需X01逐欄證實；禁止靜默截短或猜期別。
+原表模型的 RPT_SEQ 為主要實體 PK、*_KEY 為常用應用鍵。WI-01-0007 的[實際基線](../read-only/snapshot.json)已確認 29 表欄位／PK 比對一致、另有 28 個 UK；擷取的 31 物件範圍內未找到 FK／trigger，不代表全庫不存在。這些 UK 不保證新任務的業務唯一性，詳見本地合成對照；不能把 *_SERIAL_KEY 當 SQL rowversion，或將文字 TRX_DATE 當已知 UTC。時間轉換、缺值／歷史歸屬仍需 X01／Q08 證據，禁止靜默截短或猜期別。
 
 ### 進度公式提案
 
@@ -120,7 +132,7 @@ M16/M17的撤回、部分成功、長作業逐筆結果與重試亦尚未執行�
 
 ## 補充物件：SYS_B_FILE_LOG
 
-由SysFileService的帶LOG基類及SysFileLog Repository確認引用；不是僅按名稱推測。欄位取自`IP_Web.DataAccess.IP/IP.edmx` SSDL，現行DB尚未比對。以下由本輪分析擷取。
+由SysFileService的帶LOG基類及SysFileLog Repository確認引用；不是僅按名稱推測。以下欄位最初取自 `IP_Web.DataAccess.IP/IP.edmx` SSDL；後續 WI-01-0007 已完成現行 metadata 欄位／PK 比對，UK 另見實際基線及本地對照庫。
 
 SSDL Key：RPT_SEQ；這是模型快照，不是現行DB約束查詢。
 

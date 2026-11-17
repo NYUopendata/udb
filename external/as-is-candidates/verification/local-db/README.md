@@ -21,6 +21,7 @@
 | Database | 用途與權限 |
 |---|---|
 | `VerificationLegacyReference` | 依已分析模型建立 29 張表及 2 個 View；開發帳號為 db_datareader 並有 VIEW DEFINITION，沒有寫入權限。 |
+| `VerificationLegacyCatalog` | 另建的舊結構對照庫：相同 29 表／2 View，加上現行唯讀擷取的 28 個 unique constraint；開發帳號唯讀。只供重現舊限制與差異，不是新 API 設計。 |
 | `VerificationMigration` | 後續新 API／遷移可寫入目標；開發帳號為此庫的 db_owner。尚未建立產品領域 schema，待相應契約與 WI 門檻通過後實作。 |
 
 本輪未從現行資料庫匯入資料。參考庫是空的模型快照；必要的合成 fixture 或經核准的去識別化資料應另以可追溯輪次載入。開發帳號在本地參考庫的唯讀限制與現行 DB 的唯讀裁定是兩件事；不要調高現行 DB 權限來完成測試。
@@ -63,3 +64,20 @@ python3 external/as-is-candidates/verification/local-db/manage.py verify --resta
 [schema-manifest.json](schema-manifest.json) 列出全部 31 個模型物件與來源 SHA-256；[reference-schema.sql](reference-schema.sql) 為本地參考庫的重現產物，含 29 張表及 2 個 View。請透過 manage.py init 使用，不要套用至現行資料庫。
 
 欄位／PK／IDENTITY 取自既有 EF SSDL，View 取自歷史 ERD 文件；未虛構 FK、unique、check、trigger、job 或實際資料。它們仍須與現行唯讀 metadata 比對。原本 [simulation](../simulation/README.md) 的全合成行為測試及容器保留原樣，未混入本環境或重新標成驗收成果。
+
+## 現行鍵限制的獨立對照
+
+WI-01-0007 已取得 [31 物件唯讀基線](../read-only/snapshot.json)，其中模型欄位與 PK 比對一致，另有 28 個 unique constraint。WI-01-0009 使用 [catalog.py](catalog.py) 在同一專用容器建立 `VerificationLegacyCatalog`；原模型庫與 `VerificationMigration` 不套用這些舊限制。
+
+```sh
+python3 external/as-is-candidates/verification/local-db/catalog.py apply
+python3 external/as-is-candidates/verification/local-db/catalog.py verify
+```
+
+前置為 `manage.py up` 與 `manage.py init`。工具只連固定 loopback 容器、核對 container 身分及目標庫，沒有現行 DB 連線或任意目標參數。它綁定已審閱的來源 snapshot 與模型雜湊；若來源變動、既有欄位／constraint 不符，或待加鍵的表已含資料，即拒絕，不自動修資料。建庫後，表／View／UK 及本地帳號權限在同一交易初始化；失敗可保留空庫供恢復。重複 apply 不重建、不刪資料。
+
+[catalog-manifest.json](catalog-manifest.json) 記錄來源與 28 個鍵；[catalog-constraints.sql](catalog-constraints.sql) 是供審查的 DDL，應透過具目標檢查的工具套用。這是「模型欄位／PK＋現行 UK」的對照庫，不是完整現行資料庫還原。額外 8 個 module、job、實體檔案與現行資料未匯入。
+
+[catalog-checks.json](catalog-checks.json) 記錄 156 項檢查，包括 29 表欄位／collation／PK／UK、權限、重複套用及合成資料案例：同一期階段表冊但不同狀態可共存、相同學校表冊可有不同結果鍵，以及核章 NULL 階段的唯一限制。測試只寫本地 catalog 庫，fixture 交易結束 rollback，全部表維持無資料；SQL Server identity 計數器可能前進，不宣稱回到未執行前的計數值。
+
+使用者再次明確指定「舊的是目前的處理方式，不代表是對的，依照合理設計的方式遷移」。因此上述通過只證明能重現舊限制，不能作為新 API 正確性判準。新資料設計依[能力與持久化責任](../review/04-data-and-acceptance.md)，以穩定任務身分、有效回報與歷史、核章版本、授權及原子交易承接已確認需求；不把舊 UK、帳號歸屬公式或重複列數移植成業務規則。
