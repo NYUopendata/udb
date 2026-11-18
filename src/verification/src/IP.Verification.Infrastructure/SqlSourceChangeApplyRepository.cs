@@ -224,6 +224,11 @@ public sealed class SqlSourceChangeApplyRepository(IsolatedSqlDatabase database,
         if (root.HasSubmitted == true)
         {
             if (root.Evidence is null) return false;
+            var resourceName = $"verificationPeriods/{period}/schoolVerifications/{school}";
+            if (!VerificationResourceName.TryParse(resourceName, out var resource)) return false;
+            var pending = await SqlSourceChangeRecheckAuthorization.FindAsync(c, t, resource!, root.Requirement,
+                root.Evidence.Value, ct);
+            if (pending is not null) return true;
             Put(query, "@evidence", SqlDbType.UniqueIdentifier, root.Evidence.Value);
             Put(query, "@revision", SqlDbType.BigInt, root.Requirement);
         }

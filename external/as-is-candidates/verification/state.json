@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 50,
+  "state_revision": 51,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T19:03:50.724855+00:00",
+  "updated_at": "2026-11-18T19:15:02.794432+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-13-0007",
+    "active_round_id": "WI-13-0008",
     "active_work_item_id": "WI-13",
     "next_work_item_id": "WI-13",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_CONTINUOUS_SOURCE_CHANGE_AND_CONCURRENCY",
+      "kind": "IMPLEMENT_SOURCE_RECEIPT_RECONCILIATION",
       "target": "WI-13",
-      "description": "WI-13 補同校連續來源異動、結果不明收據對帳與來源／上傳並行競爭的隔離測試與交易保護；Q02/X03 未定前不開正式入口。"
+      "description": "WI-13 補來源不可用時的已套用收據獨立對帳，與來源先於核章提交時的過期上傳拒絕；Q02/X03 未定前不開正式入口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1712,7 +1712,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-13-0007.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0007.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json"
         ],
         "review_refs": []
       },
@@ -31136,8 +31137,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "cfae906555848c9845fd4c6420629ed14175e656",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -31190,12 +31191,150 @@
           "sha256": "e1122e8c5b9595d82b7b59767bcc36562a3f5078546a5b2f51054c0d36710ee8"
         }
       ]
+    },
+    {
+      "round_id": "WI-13-0008",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-13",
+      "started_at": "2026-11-18T19:06:22.880365+00:00",
+      "finished_at": "2026-11-18T19:15:02.794432+00:00",
+      "start_head": "cfae906555848c9845fd4c6420629ed14175e656",
+      "work_outcome": "COMPLETED",
+      "summary": "隔離 SQL 支援同校待重新核章期間的連續來源異動；未處理的歷次異動表冊維持重驗權限，舊批重送回原收據，核章與後續異動依提交順序生效。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0007.json"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 內連續供數異動、收據重送、來源與上傳並行競爭"
+        ],
+        "blocked_actions": [
+          "Q02/X03 未定前不接正式來源、不開公開入口、不寫正式資料或宣稱正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "cfae906555848c9845fd4c6420629ed14175e656"
+        },
+        {
+          "id": "continuous-source-expected-red",
+          "status": "EXPECTED_FAILURE",
+          "details": "第二批因待重核章證據被拒。"
+        },
+        {
+          "id": "continuous-source-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1916,
+              "passed": 1916,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 969,
+              "passed": 969,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 13,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "formal-source-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI13-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-13-0008",
+        "expected_parent": "cfae906555848c9845fd4c6420629ed14175e656",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json",
+          "src/verification/contracts/source-change-recheck-and-reseal.md",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeRecheckAuthorization.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json",
+        "src/verification/contracts/source-change-recheck-and-reseal.md",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeRecheckAuthorization.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q02/X03: 來源系統或資料單位、異動配對與前後版本鏈、資料可見時點及衍生表冊責任"
+      ],
+      "work_finished_at": "2026-11-18T19:15:02.794432+00:00",
+      "remaining_work": [
+        "正式來源識別、版本鏈、可見時點與衍生表冊責任 Q02/X03 未補；本輪只以隔離 SQL 合成來源驗證，沒有正式入口。",
+        "來源暫時不可用時尚無獨立的已套用收據查詢入口；結果不明僅驗證來源仍可讀時同批重送回傳原收據。",
+        "來源與上傳競爭測試證明上傳先提交的次序；來源先提交時的過期核章嘗試仍需專門驗證。正式業務驗收與獨立複核 NOT_RUN。",
+        "正式資料庫唯讀；本輪沒有寫入正式資料、沒有 push。"
+      ],
+      "next_action": "WI-13 補來源不可用時的已套用收據獨立對帳，與來源先於核章提交時的過期上傳拒絕；Q02/X03 未定前不開正式入口。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json",
+          "sha256": "943180dc7440b64ba50d293597358f93f17c4b73e19df287ad66221a77fb1d1d"
+        },
+        {
+          "path": "src/verification/contracts/source-change-recheck-and-reseal.md",
+          "sha256": "387ddbc2fea0c5256856c3157f0ac711b0dcb030e69bb0068c05c4edac79211d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+          "sha256": "33822a11a60b8112f0d065d76cfe88058532dcda53bf6206428dd87cf384e82c"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeRecheckAuthorization.cs",
+          "sha256": "41afdb0f30ef5dd48688cf1dde01401b66c014955b9edb33882b28120444fc5c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+          "sha256": "188283ee8460de992406100d88400ec3f0d4bebe1a95a7718a30983486b8f38b"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "7c2683af4ef222123cf61424693770f85d379d7d",
+    "sha": "cfae906555848c9845fd4c6420629ed14175e656",
     "kind": "round",
-    "round_id": "WI-13-0006"
+    "round_id": "WI-13-0007"
   },
   "completion": {
     "goal_complete": false,

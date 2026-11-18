@@ -87,31 +87,59 @@ internal static class SqlSourceChangeRecheckAuthorization
             && (initial ? observation.VerifiedAt == applied : observation.VerifiedAt >= applied);
         await rows.DisposeAsync();
         if (!valid) return null;
-        if (later && !await VerifyCheckAuditAsync(c, t, observation, school, parts[1], ct)) return null;
-        if (checkId is not null && !await IsChangedCheckAsync(c, t, school, checkId, receipt, ct)) return null;
+        if (later)
+        {
+            var auditCheck = await VerifyCheckAuditAsync(c, t, observation, school, parts[1], ct);
+            if (auditCheck is null || !await IsChangedCheckAsync(c, t, school, auditCheck,
+                observation.ObservedRequirementRevision, ct)) return null;
+        }
+        if (checkId is not null && !await IsChangedCheckAsync(c, t, school, checkId,
+            observation.ObservedRequirementRevision, ct)) return null;
         return receipt;
     }
 
     private static async Task<bool> IsChangedCheckAsync(SqlConnection c, SqlTransaction t,
-        VerificationTarget school, string checkId, Guid receipt, CancellationToken ct)
+        VerificationTarget school, string checkId, long observedRequirement, CancellationToken ct)
     {
         using var cmd = new SqlCommand("""
-            SELECT p.NewDataRevision,x.DataRevision FROM verification.SourceChangePair p
+            SELECT TOP (1) p.NewDataRevision,x.DataRevision,r.SourceEvidenceHash,r.ExpectedPairCount,
+                (SELECT COUNT(*) FROM verification.SourceChangePair q WHERE q.ReceiptId=r.ReceiptId),
+                (SELECT COUNT(*) FROM verification.AuditEvent a WHERE a.Operation='ApplySourceChange'
+                    AND a.ResourceName=@schoolName AND a.RequestId=r.ReceiptId
+                    AND a.OccurredAtUtc=r.AppliedAtUtc AND JSON_VALUE(a.Reason,'$.receiptId')=CONVERT(nvarchar(36),r.ReceiptId))
+            FROM verification.SourceChangePair p
+            JOIN verification.SourceChangeReceipt r ON r.ReceiptId=p.ReceiptId
             JOIN verification.ReportCheck x ON x.PeriodId=p.PeriodId AND x.SchoolId=p.SchoolId AND x.CheckId=p.CheckId
-            WHERE p.ReceiptId=@receipt AND p.PeriodId=@period AND p.SchoolId=@school AND p.CheckId=@check
+            WHERE p.PeriodId=@period AND p.SchoolId=@school AND p.CheckId=@check
+                AND p.AfterRequirementRevision>@signed AND p.AfterRequirementRevision<=@observed
+            ORDER BY p.AfterRequirementRevision DESC
             """, c, t);
-        cmd.Parameters.Add("@receipt", SqlDbType.UniqueIdentifier).Value = receipt;
         cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
         cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
         cmd.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = checkId;
+        cmd.Parameters.Add("@schoolName", SqlDbType.VarChar, 256).Value = school.Name;
+        cmd.Parameters.Add("@observed", SqlDbType.BigInt).Value = observedRequirement;
+        using (var latest = new SqlCommand("""
+            SELECT MAX(RequirementRevision) FROM verification.SignatureSubmission
+            WHERE PeriodId=@period AND SchoolId=@school
+            """, c, t))
+        {
+            latest.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            latest.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            var signed = await latest.ExecuteScalarAsync(ct);
+            if (signed is null or DBNull) return false;
+            cmd.Parameters.Add("@signed", SqlDbType.BigInt).Value = signed;
+        }
         await using var rows = await cmd.ExecuteReaderAsync(ct);
-        return await rows.ReadAsync(ct) && string.Equals(rows.GetString(0), rows.GetString(1), StringComparison.Ordinal);
+        return await rows.ReadAsync(ct) && string.Equals(rows.GetString(0), rows.GetString(1), StringComparison.Ordinal)
+            && ((byte[])rows[2]).Any(value => value != 0) && rows.GetInt32(3) > 0
+            && rows.GetInt32(3) == rows.GetInt32(4) && rows.GetInt32(5) == 1;
     }
 
-    private static async Task<bool> VerifyCheckAuditAsync(SqlConnection c, SqlTransaction t,
+    private static async Task<string?> VerifyCheckAuditAsync(SqlConnection c, SqlTransaction t,
         SignatureEvidenceObservation observation, VerificationTarget school, string auditText, CancellationToken ct)
     {
-        if (!Guid.TryParseExact(auditText, "N", out var audit)) return false;
+        if (!Guid.TryParseExact(auditText, "N", out var audit)) return null;
         using var cmd = new SqlCommand("""
             SELECT a.Operation,a.ResourceName,a.Reason,a.OccurredAtUtc,a.AfterVersion,
                 x.Version,x.CheckId,e.ObservedRequirementRevision,e.SubmittedRequirementRevision,
@@ -127,23 +155,23 @@ internal static class SqlSourceChangeRecheckAuthorization
         cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
         cmd.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = observation.EvidenceId;
         await using var rows = await cmd.ExecuteReaderAsync(ct);
-        if (!await rows.ReadAsync(ct)) return false;
+        if (!await rows.ReadAsync(ct)) return null;
         if (rows.GetString(0) is not ("RespondReportCheck" or "WithdrawReportCheck")
             || rows.GetString(1) != school.Name + "/reportChecks/" + rows.GetString(6)
             || rows.IsDBNull(2) || Utc(rows.GetDateTime(3)) != observation.VerifiedAt
             || !CryptographicOperations.FixedTimeEquals((byte[])rows[4], (byte[])rows[5])
             || rows.GetInt64(7) != observation.ObservedRequirementRevision || !rows.IsDBNull(8) || !rows.IsDBNull(9)
             || Utc(rows.GetDateTime(10)) != observation.VerifiedAt || rows.GetString(11) != observation.SourceRevision)
-            return false;
+            return null;
         try
         {
             using var json = JsonDocument.Parse(rows.GetString(2));
             return json.RootElement.TryGetProperty("beforeRequirementRevision", out var before)
                 && json.RootElement.TryGetProperty("afterRequirementRevision", out var after)
                 && before.GetInt64() == observation.ObservedRequirementRevision - 1
-                && after.GetInt64() == observation.ObservedRequirementRevision;
+                && after.GetInt64() == observation.ObservedRequirementRevision ? rows.GetString(6) : null;
         }
-        catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException) { return false; }
+        catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException) { return null; }
     }
 
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
