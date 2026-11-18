@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-16-0001",
+  "recorded_at": "2026-11-18T23:52:45.661969+00:00",
+  "evidence_level": "FIRST_STAGE_PUBLICATION_HANDOFF_PURE_PROJECTION",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "以完整可信期別名冊、各校檢核與核章事實、預定公開時間及版本建立第一階段純判定",
+    "尚未到日維持 Scheduled；到日全部完成僅產生 DueCompleteCandidate；到日有未完成維持 DueIncompletePolicyRequired；零校名冊待政策",
+    "拒絕不完整、跨期及過期快照，回傳階段、名冊及每校版本供未來交接對帳；不發布、不寫入、不推定 Second 時點"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_2276139d3d6e8f1060127ad8d2bd0be8f019f3c7",
+    "effective_red": "PASS_3_BEHAVIORAL_FAILS_WITH_COMPILED_STUB_BEFORE_IMPLEMENTATION",
+    "focused_general_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --no-restore --filter FullyQualifiedName~FirstPublicationHandoffTests",
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0
+    },
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "isolated_sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1869,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": "NOT_RUN_NO_SQL_SOURCE_CHANGED",
+    "formal_publication_handoff_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "沒有可信的預定公開時間、全期名冊讀取端與發布方接收契約；合成純投影不是正式 API 或交接成功。",
+    "Q10 的未完成發布範圍與 Second 時點／放行者未核定；X08 的 Second 任務及發布交接證據仍缺。",
+    "正式 IdentityServer、資料庫和發布方未接合，WI-16 AC21 與獨立複核未通過。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

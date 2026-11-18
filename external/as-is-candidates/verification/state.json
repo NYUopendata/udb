@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 77,
+  "state_revision": 78,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:46:19.961932+00:00",
+  "updated_at": "2026-11-18T23:52:45.661969+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-15-0007",
-    "active_work_item_id": "WI-15",
+    "active_round_id": "WI-16-0001",
+    "active_work_item_id": "WI-16",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_WI16_INDEPENDENT_SLICE",
-      "target": "WI-16",
-      "description": "接續 WI-16 可獨立的稽核／操作觀測子成果；WI-15 待 Q07/X05 後接續待辦入列與派送。"
+      "kind": "CONTINUE_WI17_READ_ONLY_INVENTORY",
+      "target": "WI-17",
+      "description": "接續 WI-17 的歷史資料及附件唯讀盤點與可回退的隔離搬移演練；WI-16 待 Q10/X08 後才做真實交接。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1484,6 +1484,55 @@
         "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
         "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
         "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json"
+      ]
+    },
+    {
+      "id": "WI16-POLICY-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-16"
+      ],
+      "source_refs": [
+        "Q10"
+      ],
+      "category": "BUSINESS_DECISION",
+      "can_investigate_autonomously": false,
+      "description": "到公開日仍未完成的發布範圍、Second 實際發布時點與放行者未核定。",
+      "required_resolution": "業務與發布方核定未完成學校處理範圍、Second 發布時點及放行責任，才可實作交接及驗收 AC21 全分支。",
+      "owner_roles": [
+        "業務放行者",
+        "發布維護"
+      ],
+      "observed_rounds": [
+        "WI-16-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json"
+      ]
+    },
+    {
+      "id": "WI16-RECEIVER-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-16"
+      ],
+      "source_refs": [
+        "X08"
+      ],
+      "category": "EXTERNAL_EVIDENCE",
+      "can_investigate_autonomously": true,
+      "description": "發布方接收契約、版本對帳、重送及失敗證據與 Second 任務邊界仍缺。",
+      "required_resolution": "取得發布維護者的接收契約、隔離端點、版本與冪等語意、故障回復證據及 Second 任務來源；只在隔離環境接合。",
+      "owner_roles": [
+        "發布維護",
+        "作業小組",
+        "API"
+      ],
+      "observed_rounds": [
+        "WI-16-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json"
       ]
     }
   ],
@@ -2239,23 +2288,38 @@
     },
     {
       "id": "WI-16",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
         "source_refs": [
+          "WI-11",
+          "WI-13",
+          "WI-14",
           "Q10",
           "X08"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "src/verification/contracts/second-stage-progress.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json"
+        ],
+        "scope": "純判定可先進行；正式發布交接及 AC21 全分支仍待 Q10/X08。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-16-0001"
+      ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "PUBLICATION_POLICY_AND_RECEIVER_PENDING",
+        "message": "第一階段純判定可用；發布範圍及接收契約未核定，不能實際交接或結案。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-17",
@@ -35466,8 +35530,8 @@
           "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
           "src/verification/tests/IP.Verification.Api.Tests/ReminderCreateHttpTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "2276139d3d6e8f1060127ad8d2bd0be8f019f3c7",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-15-0007.json",
@@ -35512,12 +35576,143 @@
           "sha256": "7b24bade802138ee2deb92b5e55bf7a2ec9a3ae6ca15d29497e8a9f10dbdcef7"
         }
       ]
+    },
+    {
+      "round_id": "WI-16-0001",
+      "kind": "API_IMPLEMENTATION",
+      "work_item_id": "WI-16",
+      "started_at": "2026-11-18T23:52:45.661969+00:00",
+      "finished_at": "2026-11-18T23:52:45.661969+00:00",
+      "start_head": "2276139d3d6e8f1060127ad8d2bd0be8f019f3c7",
+      "work_outcome": "PARTIAL",
+      "summary": "第一階段公開交接純判定區分未到日、到日全完成、到日未完成與資料不可信；四項情境及一般 1869 例通過，Q10/X08 仍阻擋實際交接。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-13",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/second-stage-progress.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/work-items/work-items.md"
+        ],
+        "allowed_actions": [
+          "不觸及外部發布的第一階段純判定",
+          "合成業務情境驗證"
+        ],
+        "blocked_actions": [
+          "正式發布交接 API",
+          "未完成範圍放行",
+          "Second 實際發布時點決定",
+          "WI-16 結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "2276139d3d6e8f1060127ad8d2bd0be8f019f3c7"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "failed": 3
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "isolated-sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-first-publication",
+          "status": "PASS",
+          "passed": 4
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1869
+        },
+        {
+          "id": "full-isolated-sql",
+          "status": "NOT_RUN",
+          "reason": "No SQL source changed"
+        },
+        {
+          "id": "formal-publication-handoff-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI16-POLICY-01",
+        "WI16-RECEIVER-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-16-0001",
+        "expected_parent": "2276139d3d6e8f1060127ad8d2bd0be8f019f3c7",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/publication-handoff.md",
+          "src/verification/src/IP.Verification.Application/Progress/FirstPublicationHandoff.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/FirstPublicationHandoffTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/contracts/publication-handoff.md",
+        "src/verification/src/IP.Verification.Application/Progress/FirstPublicationHandoff.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/FirstPublicationHandoffTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "沿 state.json 接續 WI-01～WI-21，不擴張尚未核定的發布範圍。",
+      "work_finished_at": "2026-11-18T23:52:45.661969+00:00",
+      "remaining_work": [
+        "Q10 未完成範圍、Second 發布時點及放行者；X08 發布接收與 Second 任務證據",
+        "可信完整名冊與預定公開時間讀取、正式 API／接收交接、版本重驗與稽核、故障重送、AC21 驗收及獨立複核"
+      ],
+      "next_action": "接續 WI-17 的歷史資料及附件唯讀盤點與可回退的隔離搬移演練；WI-16 待 Q10/X08 後才做真實交接。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json",
+          "sha256": "80c9be80a04c0c5165cd2da41900bb9082ac8fa0eeb161c7e9a7a21629b2b266"
+        },
+        {
+          "path": "src/verification/contracts/publication-handoff.md",
+          "sha256": "1c5688d1b58b28e0ff80b73b6ba3b41c2056391c7fd0fb9fbe260d487a462daa"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Progress/FirstPublicationHandoff.cs",
+          "sha256": "731cfa9d267f0169988c62761b826286add4914351fb0b9fff7dfd9d4e6d5113"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/FirstPublicationHandoffTests.cs",
+          "sha256": "21e01ec40b9528334c92684f101df04166fd52f1f0a0683dc979d0215378a669"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "f0880686d97919e9d838e989d76f5ef4036909f1",
+    "sha": "2276139d3d6e8f1060127ad8d2bd0be8f019f3c7",
     "kind": "round",
-    "round_id": "WI-08-0011"
+    "round_id": "WI-15-0007"
   },
   "completion": {
     "goal_complete": false,
