@@ -18,7 +18,7 @@ public static class PeriodWritePolicy
 
 // Persistence contracts, not HTTP commands. The caller must authorize the management capability.
 public sealed record ReportConfigSnapshot(string Name, string ReportId, string Stage, string State,
-    string ETag, DateTimeOffset? ClosedAt);
+    string ETag, DateTimeOffset? ClosedAt, int? DisplayOrder = null, DateTimeOffset? CreateTime = null);
 public sealed record CloseReportConfig(string Name, string ETag, string Reason, Guid? RequestId);
 public sealed record ClosedReportConfig(ReportConfigSnapshot Config, VerificationActor Actor, string Reason);
 public enum ConfigCloseStatus { Committed, Replayed, NotFound, VersionConflict, AlreadyClosed, RequestIdReused }

@@ -35,7 +35,7 @@ public sealed class ReportConfigsController(ReportConfigurationService service) 
         {
             ConfigurationCommandStatus.Success => Ok(new ReportConfigResource(result.Resource!.Name,
                 "reports/" + result.Resource.ReportId, result.Resource.Stage, result.Resource.State, result.Resource.ETag,
-                result.Resource.ClosedAt)),
+                result.Resource.ClosedAt ?? result.Resource.CreateTime, result.Resource.DisplayOrder, result.Resource.CreateTime)),
             ConfigurationCommandStatus.Denied => StatusCode(403, ApiErrors.PermissionDenied()),
             ConfigurationCommandStatus.AccessUnavailable => StatusCode(503, ApiErrors.AccessUnavailable()),
             ConfigurationCommandStatus.InvalidRequest => BadRequest(ApiErrors.InvalidRequest()),
@@ -51,4 +51,6 @@ public sealed class ReportConfigsController(ReportConfigurationService service) 
 
 public sealed record CloseReportConfigBody(string? Etag, string? Reason, Guid? RequestId);
 public sealed record ReportConfigResource(string Name, string Report, string Section, string State, string Etag,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? UpdateTime);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? UpdateTime,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? DisplayOrder,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? CreateTime);

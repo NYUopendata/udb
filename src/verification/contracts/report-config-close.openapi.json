@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Verification report configuration Get and Close candidate",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "WI-07 implemented Get and Close routes; isolated environment only. Create, List, production IdentityServer and catalog acceptance remain pending."
   },
   "security": [
@@ -322,10 +322,21 @@
             "type": "string",
             "format": "date-time",
             "readOnly": true,
-            "description": "Close SQL UTC time when known. Omitted for OPEN schema-v2 rows, which have no saved creation/update time."
+            "description": "Close SQL UTC time when CLOSED, otherwise actual creation time when saved. Omitted only when unknown for older OPEN rows."
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "Actual SQL creation time for newly created configurations; omitted for legacy candidate rows with unknown creation metadata."
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Saved display order when known; omitted for older rows, never invented during migration."
           }
         },
-        "description": "Current Get and Close resource subset; no fabricated displayOrder or catalog metadata."
+        "description": "Current Get and Close subset, with creation metadata only when saved. Create HTTP and formal catalog mapping are pending."
       },
       "Error": {
         "type": "object",

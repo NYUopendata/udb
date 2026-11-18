@@ -227,17 +227,79 @@ public sealed class SchemaMigrationTests
         await t.RollbackAsync();
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(bool injectFailure)
+    {
+        var db = Database(); var migrator = new SchemaMigrator(db);
+        await migrator.ApplyAsync(); await migrator.RevertEmptyAsync();
+        await using var c = await db.OpenAsync();
+        await Execute(c, "EXEC('CREATE SCHEMA verification')");
+        foreach (var file in new[] { "001-first-stage.sql", "002-period-and-config.sql" })
+        {
+            using var stream = typeof(SchemaMigrator).Assembly.GetManifestResourceStream("IP.Verification.Infrastructure.Migrations." + file)!;
+            using var reader = new StreamReader(stream); await Execute(c, await reader.ReadToEndAsync());
+        }
+        await Execute(c, """
+            INSERT verification.SchemaMigration(Version,ScriptHash,SchemaHash) VALUES
+            (1,'D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F','B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B'),
+            (2,'5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1','BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88');
+            INSERT verification.VerificationStage(PeriodId,Stage,OpenTimeUtc,CloseTimeUtc) VALUES('fixture-v2','first','2026-01-01','2026-02-01');
+            INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage,State,ClosedAtUtc) VALUES
+            ('fixture-v2','c1','r1','first','OPEN',NULL),('fixture-v2','c2','r2','first','CLOSED','2026-01-02');
+            """);
+        async Task<string> Preserved()
+        {
+            using var command = c.CreateCommand(); command.CommandText = "SELECT PeriodId,ConfigId,ReportId,Stage,State,ClosedAtUtc,Version FROM verification.ReportConfig ORDER BY ConfigId FOR JSON PATH,INCLUDE_NULL_VALUES";
+            return (string)(await command.ExecuteScalarAsync())!;
+        }
+        var before = await Preserved();
+        try
+        {
+            if (injectFailure)
+            {
+                await Execute(c, """
+                    CREATE TRIGGER verification_wi07_v3_fault ON DATABASE FOR ALTER_TABLE AS
+                    BEGIN
+                        IF EVENTDATA().value('(/EVENT_INSTANCE/SchemaName)[1]','nvarchar(128)')='verification'
+                           AND EVENTDATA().value('(/EVENT_INSTANCE/ObjectName)[1]','nvarchar(128)')='ReportConfig'
+                            THROW 51012,'Synthetic v3 migration fault',1;
+                    END
+                    """);
+                try
+                {
+                    var error = await Assert.ThrowsAsync<SqlException>(() => migrator.ApplyAsync());
+                    Assert.Contains(error.Errors.Cast<SqlError>(), x => x.Number == 51012);
+                    Assert.Equal(before, await Preserved());
+                    using var columns = c.CreateCommand(); columns.CommandText = "SELECT COUNT(*) FROM sys.columns WHERE object_id=OBJECT_ID('verification.ReportConfig') AND name='CreatedAtUtc'";
+                    Assert.Equal(0, (int)(await columns.ExecuteScalarAsync())!);
+                }
+                finally { await Execute(c, "DROP TRIGGER verification_wi07_v3_fault ON DATABASE"); }
+            }
+            await migrator.ApplyAsync(); await AssertReady(db); Assert.Equal(before, await Preserved());
+            using var metadata = c.CreateCommand(); metadata.CommandText = "SELECT COUNT(*) FROM verification.ReportConfig WHERE PeriodId='fixture-v2' AND DisplayOrder IS NULL AND CreatedAtUtc IS NULL AND CatalogRevision IS NULL";
+            Assert.Equal(2, (int)(await metadata.ExecuteScalarAsync())!);
+            var version = await MigrationRecord(db); await migrator.ApplyAsync(); Assert.Equal(version, await MigrationRecord(db));
+        }
+        finally
+        {
+            await Execute(c, "DELETE verification.ReportConfig WHERE PeriodId='fixture-v2'; DELETE verification.VerificationStage WHERE PeriodId='fixture-v2';");
+            await migrator.ApplyAsync();
+        }
+    }
+
     private static async Task AssertReady(IsolatedSqlDatabase db)
     {
         await using var c = await db.OpenAsync(); Assert.Equal(8, await CountTables(c));
-        using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=2";
+        using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=3";
         Assert.Equal(1, (int)(await command.ExecuteScalarAsync())!);
     }
 
     private static async Task<string> MigrationRecord(IsolatedSqlDatabase db)
     {
         await using var c = await db.OpenAsync(); using var command = c.CreateCommand();
-        command.CommandText = "SELECT CONCAT(ScriptHash,':',SchemaHash,':',CONVERT(varchar(40),AppliedAtUtc,126)) FROM verification.SchemaMigration WHERE Version=2";
+        command.CommandText = "SELECT CONCAT(ScriptHash,':',SchemaHash,':',CONVERT(varchar(40),AppliedAtUtc,126)) FROM verification.SchemaMigration WHERE Version=3";
         return (string)(await command.ExecuteScalarAsync())!;
     }
 

@@ -1,0 +1,534 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0005",
+  "recorded_at": "2026-11-18T00:53:26.087409+00:00",
+  "evidence_level": "APPLICATION_CREATE_REAL_ISOLATED_SQL_WITH_SYNTHETIC_CATALOG_AND_GRANTS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/create-report-config.md",
+      "sha256": "6ebf51855f411fae5d47eb2fcd29b18fb3e05c8e0c4b1056a091aad1b19ff900"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Catalog/ConfigurationCatalog.cs",
+      "sha256": "ac56824b88a80506dec9b9160ba9e282241101fed8576ab8007e7a42402adbfd"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ReportConfigCreationService.cs",
+      "sha256": "503c7a4249e2287ac1a0b11d5c9e0213956aff7cb827d74779103f702af08417"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReportConfigCreation.cs",
+      "sha256": "0023a7b83388ffbc26f1130e3fee6e8e3f9cd6e457804e38ca4aa19b148124c1"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs",
+      "sha256": "4814be3d05a359d388b1fe99b3866ed8f07d89bcc3971731455325a4d42094cc"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/003-config-creation-metadata.sql",
+      "sha256": "bbb46ae6161cad78c221b71eba9375d7fb459586278398d4eef6b4b4f50e25ae"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "40bf901cd84c21175e2813649da1068c44d5014c2a3d547f08a6f82c08bbbf4a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+      "sha256": "34e0a9f39bc75b43e905aee53824aa3d4c49399cdcce09c5bd0e7aaf794555d9"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "sha256": "59225af4986eaa4df283afa99ceeb69bc03abfc1ffc9d2ac5f328cf0835ad11e"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "sha256": "d3c4a2bc04b33b3736d33dff56f673624e575ef2b38f46a40c4b928d1802fa19"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "sha256": "57bf35bdcacf14728615c0faca0ab4b4861a27d1fd123e058a98f8e6e2f02c07"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "3dbed6a474a5ddd05fc03feebc168429aa4c208c93dda4db7045da7b05b8a600"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "a1d74ed9f49fa3e2254c59a1ecede421d2cf655b296a8bc175fa35a9ddb3a093"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "79b4e221e102ad343ac7b5d52cef9e10181ddecdcd09a73b305e86bc84ea6c2c"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "8d95b5663107a6604673c96c425d54d2efd5ffe95f50319faf29e55bc99db18b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+      "sha256": "e681d0ff1956d0bc3cc453afb6653435c470fc47f4bf64b0242a88216f21d20d"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "sha256": "f19aa2a263a5de32a377a02e204d0c535768097d17d8d20f12b8701d76f53451"
+    },
+    {
+      "path": "src/verification/contracts/get-report-config.md",
+      "sha256": "fddf9902ce0df5df936163eb102dfd180db48ca3fbb4cc545d12df1f5621e449"
+    },
+    {
+      "path": "src/verification/contracts/report-config-close.openapi.json",
+      "sha256": "91ed59f4fb018906663e98dfaa0073e598d38e6dab5e6558a3f8b19dae477726"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_and_dependencies_unchanged": true,
+    "local_markdown_links": 4,
+    "original_v1_v2_hashes_preserved": true,
+    "new_schema_version": 3,
+    "result": "PASS"
+  },
+  "initial_red_attempt": {
+    "status": "COMPILE_FAILED_NOT_VALID_RED",
+    "reason": "CS9113 unused primary-constructor parameters in temporary stub; corrected before recording behavioral RED.",
+    "exit_code": 1
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~ReportConfigCreationTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 22,
+        "executed": 22,
+        "passed": 0,
+        "failed": 22,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"wrong-stage\", expected: CatalogIneligible)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"unavailable\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Omitted_id_has_stable_server_name_for_same_request_id",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"unselectable\", expected: CatalogIneligible)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"inactive\", expected: CatalogIneligible)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"stage\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"read-only\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"period-mismatch\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"report-mismatch\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Trusted_catalog_binds_period_report_and_stage_before_create(stage: \"first\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"no-grant\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"id\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"request-id\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"missing\", expected: CatalogNotFound)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"parent\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"other-period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Historical_receipt_is_resolved_before_changed_or_unavailable_catalog(status: RequestIdReused, expected: RequestIdReused)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"no-revision\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"report\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Trusted_catalog_binds_period_report_and_stage_before_create(stage: \"second\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Historical_receipt_is_resolved_before_changed_or_unavailable_catalog(status: Replayed, expected: Success)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "22件可編譯但未實作的建立用例以NotImplementedException失敗。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "counters": {
+      "total": 237,
+      "executed": 237,
+      "passed": 237,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"other-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"missing\", expected: CatalogNotFound)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Trusted_catalog_binds_period_report_and_stage_before_create(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"inactive\", expected: CatalogIneligible)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Historical_receipt_is_resolved_before_changed_or_unavailable_catalog(status: RequestIdReused, expected: RequestIdReused)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"parent\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"no-grant\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.GetReportConfigTests.Created_configuration_exposes_known_creation_metadata_without_guessing_old_rows",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"unavailable\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"request-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"report\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"report-mismatch\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Invalid_input_is_rejected_without_source_or_repository(field: \"stage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"wrong-stage\", expected: CatalogIneligible)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Omitted_id_has_stable_server_name_for_same_request_id",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"read-only\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"unselectable\", expected: CatalogIneligible)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Trusted_catalog_binds_period_report_and_stage_before_create(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"no-revision\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Untrusted_or_ineligible_catalog_never_creates(variant: \"period-mismatch\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Historical_receipt_is_resolved_before_changed_or_unavailable_catalog(status: Replayed, expected: Success)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigCreationTests.Denied_caller_never_probes_catalog_or_receipt(scenario: \"school\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql_initial_failed": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0005-sql",
+    "exit_code": 1,
+    "counters": {
+      "total": 88,
+      "executed": 88,
+      "passed": 7,
+      "failed": 81,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cause": "SQL compiles same-batch constraint before newly added DisplayOrder/CreatedAtUtc/CatalogRevision columns are visible.",
+    "fix": "Static EXEC DDL compiles constraint only after ALTER ADD; transaction and script hash verification retained. First failed v3 script was never recorded as applied."
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0005-sql-final",
+    "exit_code": 0,
+    "counters": {
+      "total": 90,
+      "executed": 90,
+      "passed": 90,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Expired_receipt_does_not_override_unique_setting_or_repeat_creation",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Same_request_id_changed_target_is_reuse_and_other_actor_does_not_receive_receipt",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Duplicate_concurrent_create_has_one_config_audit_and_receipt",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(injectFailure: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Duplicate_id_or_report_is_conflict_and_other_stage_can_use_same_report(sameId: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Period_before_open_can_be_configured_without_opening_school_work",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Application_creates_config_with_real_sql_audit_metadata_and_no_school_completion(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Creation_receipt_remains_original_after_close_while_get_returns_current_metadata",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Duplicate_id_or_report_is_conflict_and_other_stage_can_use_same_report(sameId: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Missing_policy_expired_window_or_unbound_checks_do_not_create(variant: \"missing\", expected: StageMissing)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Missing_policy_expired_window_or_unbound_checks_do_not_create(variant: \"expired\", expected: PeriodClosed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(injectFailure: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Missing_policy_expired_window_or_unbound_checks_do_not_create(variant: \"unbound-check\", expected: UnboundChecks)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Application_creates_config_with_real_sql_audit_metadata_and_no_school_completion(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigCreationTests.Last_step_sql_fault_rolls_back_config_audit_and_receipt_then_original_request_retries",
+        "outcome": "Passed"
+      }
+    ],
+    "path": "Application Create -> exact parent authorization -> receipt lookup -> trusted catalog contract -> guarded SQL create + audit + receipt transaction",
+    "assertions": [
+      "First/Second creation stores actor, real SQL UTC creation time, display order and catalog revision; no school progress/completion rows added.",
+      "Same request concurrent replay produces one config/audit/receipt; changed target or payload is rejected within parent scope.",
+      "Missing stage, expired period, orphan checks and duplicate ID or same-stage report do not create; pre-open configuration is allowed.",
+      "Real IdempotencyRecord trigger failure rolls back config and audit; original request retries successfully.",
+      "Expiry does not override unique config; another subject cannot obtain receipt.",
+      "Close preserves creation metadata; Create replay stays original OPEN while Get sees current CLOSED.",
+      "v2 OPEN/CLOSED upgrade preserves original values/rowversions and leaves unknown metadata null, including DDL failure and retry."
+    ]
+  },
+  "openapi": {
+    "command": "/tmp/verification-contract-venv/bin/python src/verification/tools/validate_contract.py",
+    "exit_code": 0,
+    "result": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    }
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 3,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      }
+    ]
+  },
+  "limitations": [
+    "正式Identity／session／權限與目錄尚未接合；Application與SQL測試的grant／catalog為合成替身。",
+    "HTTP Create、DI與候選傳輸契約尚未接上；既有Get／Close已輸出保存的建立metadata。",
+    "建立設定只保存設定，不代表已完成學校適用集合、核章失效及管理者確認解鎖的後續交易；不新增學校完成。",
+    "初始階段期程管理、List／全校進度仍待實作；缺期程不自行造值。",
+    "外部目錄版本查驗至SQL commit間無分散式原子性保證，正式adapter的來源新鮮度／一致性仍待驗證。",
+    "22案Application有效RED以外，追加SQL、migration與metadata HTTP案例沒有個別RED。",
+    "完整WI-07與正式接合、即時X09及獨立複核未完成，維持PARTIAL。"
+  ],
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

@@ -4,7 +4,7 @@
 
 沿用JWT/session管線、精確資源parser及目前帳號／指派查詢。新增ReadReportConfig能力，必須獨立授權；只有Close能力不能Get，只有讀權也不能Close。此入口是設定管理讀取，School分類不放行；其餘分類也不從角色自動給權。HTTP filter與Application各驗當前權限，撤權後不查業務存在性。無權403，授權後查無404，來源未設定503，未預期錯誤安全500；皆no-store。正式權限來源仍未接合。
 
-回傳name、report、section、state、etag。schema v2的OPEN設定沒有保存建立／更新時間，因此未知updateTime省略，不以當下時間或0001年造值；CLOSED的updateTime取實際Close UTC時間，與Close回應相同。displayOrder及目錄完整資訊仍待建立切片；report仍是持久化新ID的候選參照。這是目前可實作的資源子集，不聲稱完整03規格均已交付。
+回傳name、report、section、state、etag。schema v2的OPEN設定沒有保存建立／更新時間，因此未知updateTime省略，不以當下時間或0001年造值；CLOSED的updateTime取實際Close UTC時間，與Close回應相同。WI-07-0005的schema v3新增建立metadata：新建列回displayOrder、createTime，OPEN的updateTime取createTime；既有未知列仍省略。目錄完整資訊仍待接合；report仍是持久化新ID的候選參照。這是目前可實作的資源子集，不聲稱完整03規格均已交付。
 
 Get是單次Repository讀取，不更新rowversion、歷史、核章、AuditEvent或IdempotencyRecord。後續Close必須攜帶取回的etag並重新驗權／版本；讀取不預約操作權，不承諾與之後命令間沒有並行異動。Get回目前狀態；Close冪等重送回原保存結果，兩種語意不同。
 

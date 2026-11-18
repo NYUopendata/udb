@@ -32,6 +32,16 @@ public sealed class GetReportConfigTests
         Assert.Equal(1, repo.Reads); Assert.Equal(Name, repo.LastName); Assert.Equal(0, repo.Writes);
     }
 
+    [Fact]
+    public async Task Created_configuration_exposes_known_creation_metadata_without_guessing_old_rows()
+    {
+        var created = DateTimeOffset.Parse("2026-11-18T02:00:00Z");
+        var json = await Run(Source(), new ReadProbe { Snapshot = new(Name, "r1", "first", "OPEN", Tag, null, 7, created) }, 200);
+        Assert.Equal(7, json.GetProperty("displayOrder").GetInt32());
+        Assert.Equal(created, json.GetProperty("createTime").GetDateTimeOffset());
+        Assert.Equal(created, json.GetProperty("updateTime").GetDateTimeOffset());
+    }
+
     [Theory]
     [InlineData("close-only")]
     [InlineData("school")]

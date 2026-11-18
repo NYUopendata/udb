@@ -151,14 +151,16 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
 
     private static async Task<ReportConfigSnapshot?> Read(SqlConnection c, SqlTransaction? t, ReportConfigName name, bool write, CancellationToken token)
     {
-        using var command = new SqlCommand("SELECT ReportId,Stage,State,Version,ClosedAtUtc FROM verification.ReportConfig "
+        using var command = new SqlCommand("SELECT ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc FROM verification.ReportConfig "
             + (write ? "WITH(XLOCK,HOLDLOCK) " : "") + "WHERE PeriodId=@period AND ConfigId=@config", c, t);
         command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
         command.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
         await using var reader = await command.ExecuteReaderAsync(token);
         if (!await reader.ReadAsync(token)) return null;
         return new(name.Name, reader.GetString(0), reader.GetString(1), reader.GetString(2), ETag((byte[])reader[3]),
-            reader.IsDBNull(4) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(4), DateTimeKind.Utc)));
+            reader.IsDBNull(4) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(4), DateTimeKind.Utc)),
+            reader.IsDBNull(5) ? null : reader.GetInt32(5),
+            reader.IsDBNull(6) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(6), DateTimeKind.Utc)));
     }
     private static string ETag(byte[] bytes) => "\"" + Convert.ToBase64String(bytes) + "\"";
 }
