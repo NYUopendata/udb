@@ -1,0 +1,550 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0010",
+  "recorded_at": "2026-11-18T01:52:03.468064+00:00",
+  "evidence_level": "APPLICATION_AND_ISOLATED_SQL_WITH_SYNTHETIC_GRANTS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/configuration-lists.md",
+      "sha256": "97530f6e21cd6811c390424e70e47f531c8054b67a3d6eb8ba5b936a5d6c76ea"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "12c71ba3d0d284449480a49d0450c46f274eef44fa3fa0da2ea0734e119a0cc2"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "d6f894d0ba477c40314343e9b90f42674200cb553c3af73bea065982d6e7c58e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "360854861f2443a640699f0e74d35905d46090533e248d37e3407ffa38e9074d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ConfigurationListService.cs",
+      "sha256": "3d29d83555a28ad4896cdaf2c07b1b82880c3a7cf27891b84d9f1a14823f12ac"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ConfigurationLists.cs",
+      "sha256": "cdf3343071b80e88b5655ee5234880bea6c4f74a5f38cc530df4a1c795e5a8af"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/AesPageTokenCodec.cs",
+      "sha256": "db20e84e71d756b9c8bf69a32b24c66a47a7a86cc9783b2b648cb0105421b524"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlConfigurationListRepository.cs",
+      "sha256": "89e7c505629047734e92aeded55d14a3ba82486ffa84b1f2391538243c063ce0"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "sha256": "e3bc8b77fea72555e2559e26c7a340be17a2036407187ffb98f0b7e9a42b1f3d"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "sha256": "16a0a894fed07317d7c04f7df35d4523e99600e92f347bb1a15dd3400a51f30e"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "2c64642fb8880d32c32cc55fc544a62254b349b22fc99323f62141f83805d71c"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 18,
+    "schema_v4_and_migration_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~ConfigurationListTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 35,
+        "executed": 35,
+        "passed": 0,
+        "failed": 35,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 999, count: 3)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Stage_collection_obeys_participation_per_item(role: School, expected: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"tampered\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"scope\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"\", order: \"report\", size: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"no-list\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 3, count: 3)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Whitelisted_descending_order_uses_documented_tie_breaker(order: \"name desc\", first: \"c4\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Stage_collection_obeys_participation_per_item(role: Workgroup, expected: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"identity\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 0, count: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Stable_order_null_last_and_resized_next_page_reach_end_without_duplicates",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"parent\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 1, count: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Repository_scope_violation_is_not_exposed_to_caller",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"state = \\\"OPEN\\\" AND state = \\\"OPEN\\\"\", order: \"\", size: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"source-failure\", expected: AccessUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"inactive\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"\", order: \"\", size: -1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"other-parent\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"order\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"state = \\\"other\\\"\", order: \"\", size: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"school\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"state = \\\"OPEN\\\" OR state = \\\"CLOSED\\\"\", order: \"\", size: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Persistence_failure_is_not_empty_success",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"filter\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.List_capability_only_does_not_imply_any_resource_read",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"unknown = \\\"x\\\"\", order: \"\", size: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"expired\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"actor\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Revoked_list_capability_is_not_replaced_by_a_valid_token",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Allowed_filters_apply_before_pagination",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Read_scope_is_exact_deduplicated_and_resolved_in_one_snapshot",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Whitelisted_descending_order_uses_documented_tie_breaker(order: \"displayOrder desc,name\", first: \"c4\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"\", order: \"name; DROP TABLE x\", size: 1)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "35件因清單Application與集合授權尚未實作拋出NotImplementedException失敗。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger trx;LogFileName=api.trx --results-directory /tmp/verification-wi07-0010-all",
+    "exit_code": 0,
+    "counters": {
+      "total": 427,
+      "executed": 427,
+      "passed": 427,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"order\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"identity\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Corruption_and_noncanonical_encodings_are_rejected(variant: \"changed\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 1, count: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Whitelisted_descending_order_uses_documented_tie_breaker(order: \"displayOrder desc,name\", first: \"c4\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 3, count: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"parent\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"state = \\\"other\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"expired\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"\", order: \"report\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Read_scope_is_exact_deduplicated_and_resolved_in_one_snapshot",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Stage_collection_obeys_participation_per_item(role: Workgroup, expected: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.List_capability_only_does_not_imply_any_resource_read",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Corruption_and_noncanonical_encodings_are_rejected(variant: \"padding\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"scope\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"no-list\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"school\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"source-failure\", expected: AccessUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Corruption_and_noncanonical_encodings_are_rejected(variant: \"whitespace\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Persistence_failure_is_not_empty_success",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Stage_collection_obeys_participation_per_item(role: School, expected: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"inactive\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"actor\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"unknown = \\\"x\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"tampered\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"state = \\\"OPEN\\\" AND state = \\\"OPEN\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 0, count: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Ciphertext_is_url_safe_nondeterministic_and_round_trips_only_with_same_key",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Whitelisted_descending_order_uses_documented_tie_breaker(order: \"name desc\", first: \"c4\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"\", order: \"name; DROP TABLE x\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Stable_order_null_last_and_resized_next_page_reach_end_without_duplicates",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Page_size_defaults_and_caps_follow_explicit_policy(size: 999, count: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Repository_scope_violation_is_not_exposed_to_caller",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Token_cannot_change_context_or_outlive_expiry(variant: \"filter\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"state = \\\"OPEN\\\" OR state = \\\"CLOSED\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Allowed_filters_apply_before_pagination",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Collection_denial_precedes_query_and_storage(variant: \"other-parent\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Invalid_query_does_not_reach_storage(filter: \"\", order: \"\", size: -1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListTests.Revoked_list_capability_is_not_replaced_by_a_valid_token",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Empty_plaintext_round_trips_but_cannot_be_a_list_cursor",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Key_is_copied_and_invalid_key_length_is_rejected",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PageTokenCodecTests.Corruption_and_noncanonical_encodings_are_rejected(variant: \"truncated\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0010-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 148,
+      "executed": 148,
+      "passed": 148,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListSqlTests.Repository_rejects_scope_mismatch_before_query(variant: \"injection\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListSqlTests.Repository_rejects_scope_mismatch_before_query(variant: \"cross-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListSqlTests.Application_sql_and_encrypted_cursor_page_only_current_authorized_configs",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListSqlTests.Stages_can_page_with_same_codec_but_not_reuse_report_config_token",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListSqlTests.Repository_rejects_scope_mismatch_before_query(variant: \"wrong-kind\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListSqlTests.Exact_names_and_parent_limit_sql_rows_and_preserve_unknown_metadata",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Application current grant snapshot -> actual AES token -> exact scoped SqlConfigurationListRepository -> dedicated SQL read transaction. No list HTTP route or formal source.",
+    "assertions": [
+      "Exact parent and server-readable names limit rows; cross-period/wrong-kind/injection scope rejected.",
+      "Unknown order/create metadata remains null; duplicate grants do not duplicate rows.",
+      "Actual encrypted cursor pages configs and stages; changed current readable scope invalidates old token and new request sees only current scope.",
+      "Config token cannot be reused for stages; revoked collection grant denies continuation.",
+      "Config snapshots and audit counts unchanged by reads; all fixture rows removed after tests."
+    ]
+  },
+  "api_design_reference": {
+    "sources": [
+      "https://google.aip.dev/132",
+      "https://google.aip.dev/158"
+    ],
+    "checked_at": "2026-11-18",
+    "status": "CANDIDATE_WITH_DOCUMENTED_LOCAL_PERMISSION_FILTERING_DIFFERENCE"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 4,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪為Application與隔離SQL清單用例；List HTTP、DI與OpenAPI尚未接合。",
+    "授權來源為替身；正式IdentityServer／授權來源與業務驗收未完成。",
+    "每頁讀入所有已授權設定再分頁；尚未量測正式規模效能；跨頁不保證固定快照，不可用清單分頁累加全校分母。",
+    "預設頁量、上限、token期限與共用金鑰需明確配置；測試值非正式部署裁定，金鑰持久化／輪替尚未接合。",
+    "依本地契約逐筆讀權過濾清單，明列與AIP-132成功List相同可見集合原則的差異，不宣稱完整AIP符合。",
+    "35項用例有效RED後通過；7項codec及6項SQL新增案例未逐案RED。",
+    "全校適用集合、進度讀取及核章失效／管理者一併解鎖仍待完成。",
+    "正式業務驗收與獨立複核NOT_RUN；WI-07維持PARTIAL。"
+  ],
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "list_http_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

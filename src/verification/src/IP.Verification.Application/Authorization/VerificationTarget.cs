@@ -39,7 +39,8 @@ public sealed record VerificationTarget
         VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
             => Kind == VerificationTargetKind.ReportCheck,
         VerificationOperation.RespondInternalCheck => Kind == VerificationTargetKind.InternalCheck,
-        VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage => Kind == VerificationTargetKind.Period,
+        VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage
+            or VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs => Kind == VerificationTargetKind.Period,
         VerificationOperation.ReadVerificationStage => Kind == VerificationTargetKind.Stage,
         VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig => Kind == VerificationTargetKind.ReportConfig,
         _ => false
