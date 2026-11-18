@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T12:02:36.863985+00:00",
+  "updated_at": "2026-11-18T12:09:35.944088+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,23 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-10-0002",
+    "active_round_id": "WI-10-0003",
     "active_work_item_id": "WI-10",
     "next_work_item_id": "WI-10",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SUMMARY_GET_HTTP",
+      "kind": "REFINE_REPORT_CHECK_HTTP_TESTS",
       "target": "WI-10",
-      "description": "接續WI-10 summary Get HTTP契約與入口，沿精確校期DownloadSignatureSummary授權與已驗全校SQL快照，驗證狀態碼、版本與真實HTTP／SQL接合；實際下載／renderer及資料包仍待Q06/X04，不以內容讀取當產檔完成。"
+      "description": "依test-audit-general.md T01–T04精簡ReportCheckApiTests：保留HTTP正反代表與撤權／跨校／零越權讀寫，減少重複角色／授權參數列並替換固定呼叫次數／欄位總數斷言；提供原案例→存續覆蓋對照與針對性錯誤驗證，完成後接續WI-10 summary HTTP。"
+    },
+    "progress_reporting_policy": {
+      "primary": [
+        "delivered_capabilities",
+        "verified_business_scenarios",
+        "remaining_acceptance_conditions"
+      ],
+      "test_case_counts": "REGRESSION_EVIDENCE_ONLY_NOT_FUNCTION_COUNT_OR_COMPLETION_PERCENTAGE",
+      "source_round": "WI-10-0003"
     }
   },
   "authorization": {
@@ -1343,7 +1352,8 @@
         "status": "PARTIAL",
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0003.json"
         ],
         "review_refs": []
       },
@@ -1361,7 +1371,8 @@
       },
       "round_ids": [
         "WI-10-0001",
-        "WI-10-0002"
+        "WI-10-0002",
+        "WI-10-0003"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -23063,7 +23074,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-10",
       "started_at": "2026-11-18T11:51:53.626899+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T12:06:13.232351+00:00",
       "start_head": "f9b4a4e2adb18f0699140971369c30c8acbad248",
       "work_outcome": "COMPLETED",
       "summary": "完成核章總表同交易SQL完整快照及Application接合。27個新SQL案例，一般1839／SQL873通過，校期鎖定保留、並行提交／回滾、取消／逾時恢復皆驗證；HTTP與輸出未交付，WI-10仍PARTIAL。",
@@ -23348,8 +23359,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -23390,12 +23401,148 @@
           "sha256": "c2a171ee9b9e34990d375eff9fff48276790d32761c6fc47e0ec88fcc14d8a09"
         }
       ]
+    },
+    {
+      "round_id": "WI-10-0003",
+      "kind": "EVIDENCE_REVIEW",
+      "work_item_id": "WI-10",
+      "started_at": "2026-11-18T12:06:13.232351+00:00",
+      "finished_at": null,
+      "start_head": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+      "work_outcome": "COMPLETED",
+      "summary": "完成1839展開案例→517方法／38類別的全量來源清冊，以及授權矩陣／實作耦合的有限語意審查；定位下一批七個HTTP參數列精簡候選，未刪測試。一般建置／回歸通過，SQL前輪證據沿用；WI-10仍PARTIAL。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08",
+          "WI-09"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json"
+        ],
+        "allowed_actions": [
+          "以既有TRX與來源建立可重現清冊，抽查重複矩陣、實作耦合及保留風險，制定後續精簡判準"
+        ],
+        "blocked_actions": [
+          "本輪不變更業務規則或刪除測試，不把名稱相似視為等價覆蓋",
+          "不宣稱全517方法均已完成語意或獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3"
+        },
+        {
+          "id": "test-inventory-source-reconciliation",
+          "status": "PASS",
+          "details": {
+            "expanded_cases": 1839,
+            "methods": 517,
+            "classes": 38,
+            "source_files": 38
+          }
+        },
+        {
+          "id": "targeted-semantic-review",
+          "status": "PARTIAL",
+          "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md"
+        },
+        {
+          "id": "general-build-and-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1839,
+            "executed": 1839,
+            "passed": 1839,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "sql-regression",
+          "status": "REUSED_PASS_NOT_RERUN",
+          "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json"
+        },
+        {
+          "id": "documents-and-specifications",
+          "status": "PASS",
+          "details": {
+            "status": "PASS",
+            "local_links": 10,
+            "specification_hashes": 8,
+            "work_item_ids_dependencies_unchanged": true,
+            "setup_commit": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985"
+          }
+        },
+        {
+          "id": "test-refinement-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-10-0003",
+        "expected_parent": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-audit-general.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-10-0003.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-audit-general.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_EVIDENCE_CHANGED_NEXT_ACTION",
+      "recovery_action": "前輪對使用者疑慮查證TRX與具體測試，確定存在層間矩陣重疊與實作耦合候選；本輪將查證結果保存並制定精簡次序。",
+      "user_steering": "一般測試1839個我覺得數量太誇張，有問題",
+      "work_finished_at": "2026-11-18T12:09:35.944088+00:00",
+      "remaining_work": [
+        "本輪是完整數量／來源清冊及有限語意抽查；沒有宣稱517方法全部經過語意或獨立審查。",
+        "T01/T02七個HTTP參數列為下一批候選，尚未刪除；不保證未執行的精簡已通過，也不設定任意總數目標。",
+        "保留代表性HTTP接合與底層規則矩陣，越權零讀寫、撤權、資料一致性與SQL恢復驗證不因數量削減。",
+        "產品與測試來源完全未改；本輪一般build/test重跑，前輪SQL873回歸僅沿用並校驗來源與證據。",
+        "summary HTTP、正式輸出、正式IdentityServer與獨立／業務驗收仍待；WI-10 PARTIAL，goal未完成。"
+      ],
+      "next_action": "依test-audit-general.md T01–T04精簡ReportCheckApiTests：保留HTTP正反代表與撤權／跨校／零越權讀寫，減少重複角色／授權參數列並替換固定呼叫次數／欄位總數斷言；提供原案例→存續覆蓋對照與針對性錯誤驗證，完成後接續WI-10 summary HTTP。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-10-0003.json",
+          "sha256": "b51daaac32431681c0143b0485121027a56b92db321810a126bdee91e036d317"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-audit-general.json",
+          "sha256": "c6585cf4a35de9cbaee92171dbb51bca07740faf018957b04bd63dbf3288f0f3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md",
+          "sha256": "d831894ec4c6cba29742e87e6484f561e4fe659bf902493c3436fcc5c08cab70"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "f9b4a4e2adb18f0699140971369c30c8acbad248",
+    "sha": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
     "kind": "round",
-    "round_id": "WI-10-0001"
+    "round_id": "WI-10-0002"
   },
   "completion": {
     "goal_complete": false,

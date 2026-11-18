@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0003",
+  "recorded_at": "2026-11-18T12:09:35.944088+00:00",
+  "evidence_level": "TEST_INVENTORY_AND_TARGETED_SOURCE_REVIEW_NOT_BUSINESS_ACCEPTANCE",
+  "user_steering": "一般測試1839個我覺得數量太誇張，有問題",
+  "baseline_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+  "inventory": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-audit-general.json",
+    "sha256": "c6585cf4a35de9cbaee92171dbb51bca07740faf018957b04bd63dbf3288f0f3",
+    "totals": {
+      "expanded_cases": 1839,
+      "methods": 517,
+      "classes": 38,
+      "source_files": 38
+    },
+    "all_methods_uniquely_resolved_to_sources": true,
+    "all_test_source_hashes_verified": true,
+    "semantic_scope": "Targeted clusters documented in test-audit-general.md, not all517 methods.",
+    "generator": "import json,re,hashlib,subprocess,xml.etree.ElementTree as ET\nfrom collections import defaultdict\nfrom pathlib import Path\nbase=Path('src/verification/tests/IP.Verification.Api.Tests')\ntrx=Path('/tmp/verification-wi10-0002-green/api.trx');ns={'t':'http://microsoft.com/schemas/VisualStudio/TeamTest/2010'}\nroot=ET.parse(trx).getroot();methods=defaultdict(list)\nfor row in root.findall('t:Results/t:UnitTestResult',ns):methods[row.attrib['testName'].split('(')[0]].append(row.attrib)\nsources={p:p.read_text() for p in sorted(base.glob('*.cs'))};records=[]\nfor fullname,cases in sorted(methods.items()):\n classname,method=fullname.rsplit('.',1);short=classname.rsplit('.',1)[1];matches=[]\n for p,code in sources.items():\n  if not re.search(r'\\bclass\\s+'+re.escape(short)+r'\\b',code):continue\n  for m in re.finditer(r'public\\s+(?:async\\s+)?(?:Task(?:<[^>]+>)?|void)\\s+'+re.escape(method)+r'\\s*\\(',code):matches.append((p,code[:m.start()].count('\\n')+1))\n assert len(matches)==1,(fullname,matches)\n p,line=matches[0];records.append({'class':short,'method':method,'source':str(p),'line':line,'expanded_cases':len(cases),'passed':sum(x['outcome']=='Passed' for x in cases),'semantic_review':'NOT_FULLY_REVIEWED'})\nclasses=[]\nfor name in sorted(set(x['class'] for x in records)):\n rows=[x for x in records if x['class']==name];classes.append({'class':name,'methods':len(rows),'expanded_cases':sum(x['expanded_cases'] for x in rows),'sources':sorted(set(x['source'] for x in rows))})\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\naudit={'schema_version':'verification.test-inventory.v1','baseline_commit':'2f7b9e012f521818b744ea7e19c3ca339f7b61e3','scope':'IP.Verification.Api.Tests executed general suite; not SQL suite or formal business acceptance','input_trx':{'path':str(trx),'sha256':sha(trx)},'count_semantics':'xUnit expanded executed cases; method key is fully qualified name before first parameter opening parenthesis; every method resolved to one current source declaration. Counts are not independent business rules.','totals':{'expanded_cases':sum(x['expanded_cases'] for x in records),'methods':len(records),'classes':len(classes),'source_files':len(sources)},'sources':[{'path':str(p),'sha256':sha(p)} for p in sources],'classes':classes,'methods':records,'limitations':['Complete count/source inventory only. Semantic duplication decisions require assertions, boundary and surviving coverage review.','Mixed classes contain Application and HTTP methods; no layer count is inferred from class names.','No test has been removed, merged, skipped or disabled by this audit.']}\nassert audit['totals']['expanded_cases']==1839 and len(records)==517 and len(classes)==38\nout=Path('external/as-is-candidates/verification/implementation-evidence/test-audit-general.json');out.write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\\n');print(json.dumps(audit['totals']))\n"
+  },
+  "review": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md",
+    "sha256": "d831894ec4c6cba29742e87e6484f561e4fe659bf902493c3436fcc5c08cab70",
+    "findings": [
+      "Role/scope matrix overlap across common authorization, Application and HTTP.",
+      "Exact positive authorization-call counts couple assertions to implementation; zero unauthorized reads/writes remains meaningful.",
+      "Object property counts and redundant name fragments are refinement candidates, subject to output contract.",
+      "Snapshot and SQL correctness matrices are not declared redundant from similar names."
+    ],
+    "decisions": "T01-T06 in report; next batch narrows ReportCheck HTTP representatives and replaces brittle assertions.",
+    "removed_tests": 0,
+    "skipped_tests": 0,
+    "changed_product_files": 0
+  },
+  "build": {
+    "command": "dotnet build src/verification/Verification.slnx --nologo",
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "general_regression": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0003-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1839,
+      "executed": 1839,
+      "passed": 1839,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "same_case_names_as_previous_round": true,
+    "scope": "Confirms unchanged existing suite; does not prove duplicate-removal safety because no tests were removed."
+  },
+  "sql_regression": {
+    "status": "REUSED_PASS_NOT_RERUN",
+    "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json",
+    "evidence_sha256": "a205f2144efc50af146f8c028d7fca8215ad0d48cf14ef649eb520c1360c72b8",
+    "previous_counters": {
+      "total": 873,
+      "executed": 873,
+      "passed": 873,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "No changes anywhere under src/verification; prior guarded SQL, HTTP and process test evidence/hash remains applicable. No container access this round."
+  },
+  "document_checks": {
+    "status": "PASS",
+    "local_links": 10,
+    "specification_hashes": 8,
+    "work_item_ids_dependencies_unchanged": true,
+    "setup_commit": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985"
+  },
+  "limitations": [
+    "本輪是完整數量／來源清冊及有限語意抽查；沒有宣稱517方法全部經過語意或獨立審查。",
+    "T01/T02七個HTTP參數列為下一批候選，尚未刪除；不保證未執行的精簡已通過，也不設定任意總數目標。",
+    "保留代表性HTTP接合與底層規則矩陣，越權零讀寫、撤權、資料一致性與SQL恢復驗證不因數量削減。",
+    "產品與測試來源完全未改；本輪一般build/test重跑，前輪SQL873回歸僅沿用並校驗來源與證據。",
+    "summary HTTP、正式輸出、正式IdentityServer與獨立／業務驗收仍待；WI-10 PARTIAL，goal未完成。"
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

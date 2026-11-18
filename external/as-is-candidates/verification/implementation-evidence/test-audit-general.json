@@ -1,0 +1,5137 @@
+{
+  "schema_version": "verification.test-inventory.v1",
+  "baseline_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+  "scope": "IP.Verification.Api.Tests executed general suite; not SQL suite or formal business acceptance",
+  "input_trx": {
+    "path": "/tmp/verification-wi10-0002-green/api.trx",
+    "sha256": "48fa283a99cfa9409235961c7827e6c5dfa50a058b080fbb4eb6273a66e5aa67"
+  },
+  "count_semantics": "xUnit expanded executed cases; method key is fully qualified name before first parameter opening parenthesis; every method resolved to one current source declaration. Counts are not independent business rules.",
+  "totals": {
+    "expanded_cases": 1839,
+    "methods": 517,
+    "classes": 38,
+    "source_files": 38
+  },
+  "sources": [
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "sha256": "2307537c07cdff77134a209e6d00db2cb112407812bb4ffb76d053dbe1a88cc8"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "sha256": "fdd6249c8f2e49b236346342ae1aec22cd2485c6446eaa7256cf2293297ed11b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "sha256": "d556e3a77d740dbdf37fe23b51a1b114a14c72e9d28cdb707ba6dbf72b5f0af5"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "sha256": "270725fddc0639780a860c21c7a081d02b9ac76d9e0ec5d7cbc1fd02be7c38e0"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "sha256": "a6ea55a0ad1c739771b4a3f77eaa6c7cefcaba18a7607d3d3205a5f35e86a2ec"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "sha256": "594a746022e20013b284583e69551458bcf037a03380197609ed8f15885f50d7"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "sha256": "a77f623bed9e7dfd6b48c6884b657a593649f168f711c8c4a1647d3b7ba997b7"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "sha256": "42d4d544acaa8bcb4176d5dac48099ba620866bf279f99f71eb76dbe4ad1d5a5"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "sha256": "0c28ee5ff382e62c64278b91667cac08b19e177e5996376ccd763757afc951c1"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "sha256": "e3bc8b77fea72555e2559e26c7a340be17a2036407187ffb98f0b7e9a42b1f3d"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "sha256": "ea7f3d4a76a4573caa31e2925ba4d602eb971400f0958e6d6070ce492844817c"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "sha256": "f19aa2a263a5de32a377a02e204d0c535768097d17d8d20f12b8701d76f53451"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "sha256": "95ae7ef9c0886b7024165c4a41fb81da52f02e2308ddff20bcb8c62c577f70f6"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "sha256": "5edd42c64f36a35ca72242f96c20776d2961ff87cf20b67366dec4a238ab4401"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "sha256": "02a562cad74537070fef984dfdcbe000eb5b9f36365913fe7b8c3c7179b87f78"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "sha256": "9ec7ae29bab63078c4f0fb5242a64bbd45b59b82df7bdf9860e6006850820b83"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "sha256": "b3384921bb897395f909a4853de55850918db8260953523045d5169833f87a39"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "sha256": "79e588155244f55858b16183331d69ccb31e779cd474c36150d2406e061197f3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "sha256": "5f0d563a0286fc51f96def30f26622d7cf1ed13ec6097ee2234f202e6f123264"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "sha256": "34c34182848f9118f74f41d12574240357405d09dab34826f162ba2e0744a6a8"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "sha256": "6191ea80216d44ce693a1ccd593e3fbd14712ce8437149b5be8d3b5cc23842ec"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "sha256": "97f613dd781f5a4738a2bf5bc0109985906ff73da4c19eab261941d6988681af"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "sha256": "989f416396947278460a0f26df49f3013da65ba504d3aea1e1ae3beacca60503"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "sha256": "79cda6e741935dac9d52b462b93b1b14059e06969bf612125448867f09d7a897"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "sha256": "23689a95756b8d83e955a4eb8e644718bb28da0d65a4b8d6a124a215312a48eb"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "sha256": "d3c4a2bc04b33b3736d33dff56f673624e575ef2b38f46a40c4b928d1802fa19"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "sha256": "c3862e5860845e226118a36085f496b4b0a0ef09f97937d7cc40d70f6a65c59a"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "sha256": "348ef7557437af93d1fac94047514c0b1f2a0bad9d07a1c15c113b82a266213f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "sha256": "84e1695d14ab37b1c813af38e94b8bf72c749a6fbaa6ee353c56841292330e6f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ResourceNameTests.cs",
+      "sha256": "28dd6cba3d4425063f6bd32a4e0bc65abea793fd989e4aea2101bd03c1f24a93"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "sha256": "4ae9a63a0902980f4b2a1f0a03df2e45a32b34daa2935f07725444d35795d3ec"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "sha256": "ef14995f10445a0e8dbba69ea74ddee1ced036e4a538b9a11d0746e32cd8cf90"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "sha256": "dcd876bcb0bb6c3828e02a0b819a8c2e1ef61d635f070a817aff26a47e6d4a8b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "sha256": "9e9d3a22367601ddf9726e1095c8fb595aecc8cc1aa8c0cc9e714189cae5ac44"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "sha256": "6f5f78bd9e6ac06a77c373e400118073b8c042e35bfeb236d47553e36c1e2264"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "sha256": "0d9312be42bce6e0467a2615e56427a91fafbb8bffbeb0dbe37bc64984d81ada"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "sha256": "58f76c479acdaf0e40eca2e549898a3c05a8f12625a97a3b4e07623079f3fb48"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "sha256": "78cfc49e53aaa9bed25223fd582a9753338ff0e7c889f8b7b1c1f954d5e7e915"
+    }
+  ],
+  "classes": [
+    {
+      "class": "BatchAdmissionApiTests",
+      "methods": 13,
+      "expanded_cases": 33,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs"
+      ]
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "methods": 15,
+      "expanded_cases": 27,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs"
+      ]
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "methods": 14,
+      "expanded_cases": 48,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs"
+      ]
+    },
+    {
+      "class": "BatchOperationListTests",
+      "methods": 16,
+      "expanded_cases": 52,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs"
+      ]
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "methods": 15,
+      "expanded_cases": 79,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs"
+      ]
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "methods": 16,
+      "expanded_cases": 57,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs"
+      ]
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "methods": 16,
+      "expanded_cases": 56,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs"
+      ]
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "methods": 21,
+      "expanded_cases": 106,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs"
+      ]
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "methods": 13,
+      "expanded_cases": 42,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs"
+      ]
+    },
+    {
+      "class": "ConfigurationListTests",
+      "methods": 13,
+      "expanded_cases": 35,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs"
+      ]
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "methods": 12,
+      "expanded_cases": 35,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs"
+      ]
+    },
+    {
+      "class": "GetReportConfigTests",
+      "methods": 11,
+      "expanded_cases": 24,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs"
+      ]
+    },
+    {
+      "class": "HostContractTests",
+      "methods": 4,
+      "expanded_cases": 6,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs"
+      ]
+    },
+    {
+      "class": "IdentityTests",
+      "methods": 8,
+      "expanded_cases": 40,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs"
+      ]
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "methods": 32,
+      "expanded_cases": 121,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs"
+      ]
+    },
+    {
+      "class": "PageTokenCodecTests",
+      "methods": 4,
+      "expanded_cases": 7,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs"
+      ]
+    },
+    {
+      "class": "PeriodPolicyTests",
+      "methods": 5,
+      "expanded_cases": 15,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs"
+      ]
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "methods": 17,
+      "expanded_cases": 59,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs"
+      ]
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "methods": 12,
+      "expanded_cases": 32,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs"
+      ]
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "methods": 12,
+      "expanded_cases": 74,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs"
+      ]
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "methods": 13,
+      "expanded_cases": 56,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs"
+      ]
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "methods": 12,
+      "expanded_cases": 48,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs"
+      ]
+    },
+    {
+      "class": "ReportCheckListTests",
+      "methods": 19,
+      "expanded_cases": 69,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs"
+      ]
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "methods": 15,
+      "expanded_cases": 85,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs"
+      ]
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "methods": 10,
+      "expanded_cases": 29,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs"
+      ]
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "methods": 6,
+      "expanded_cases": 22,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs"
+      ]
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "methods": 9,
+      "expanded_cases": 62,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs"
+      ]
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "methods": 21,
+      "expanded_cases": 70,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs"
+      ]
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "methods": 13,
+      "expanded_cases": 55,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs"
+      ]
+    },
+    {
+      "class": "ResourceNameTests",
+      "methods": 3,
+      "expanded_cases": 21,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/ResourceNameTests.cs"
+      ]
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "methods": 14,
+      "expanded_cases": 32,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs"
+      ]
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "methods": 14,
+      "expanded_cases": 40,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs"
+      ]
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "methods": 17,
+      "expanded_cases": 52,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs"
+      ]
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "methods": 19,
+      "expanded_cases": 49,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs"
+      ]
+    },
+    {
+      "class": "SchoolProgressTests",
+      "methods": 13,
+      "expanded_cases": 25,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs"
+      ]
+    },
+    {
+      "class": "StageApiTests",
+      "methods": 15,
+      "expanded_cases": 52,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs"
+      ]
+    },
+    {
+      "class": "StageConfigurationTests",
+      "methods": 18,
+      "expanded_cases": 61,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs"
+      ]
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "methods": 17,
+      "expanded_cases": 63,
+      "sources": [
+        "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Accepted_post_returns_pending_standard_operation_with_verified_actor_and_exact_selection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 20,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Admission_failure_maps_without_fabricated_operation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 67,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Anonymous_never_reaches_source_or_admission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 53,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Body_actor_and_parent_do_not_override_verified_route_context",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 32,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Confirmed_admission_survives_late_revocation_but_replay_requires_current_permission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 74,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Current_parent_permission_precedes_body_and_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 47,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Dependencies_return_safe_errors",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 71,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Disabled_execution_rejects_without_creating_orphaned_work",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 60,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 81,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Missing_item_business_fields_are_deferred_and_null_comment_is_normalized",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 27,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Non_school_roles_cannot_submit_even_with_parent_grant",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 43,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Query_overrides_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 57,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchAdmissionApiTests",
+      "method": "Structural_errors_reject_before_admission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "line": 36,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Already_finished_operation_is_read_without_running_any_item",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 116,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Cancellation_before_work_and_after_read_never_executes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 159,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Corrupt_input_journal_stops_before_any_execution",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 153,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Current_item_grant_revocation_records_only_that_item_denied",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 87,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Dependency_outages_and_unexpected_execution_faults_do_not_become_rollback_or_retry",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 166,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Different_subject_cannot_run_original_request_and_legacy_remapping_keeps_original_author",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 108,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Exact_current_parent_grant_and_school_are_required_before_read",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 73,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Executes_original_order_with_fresh_revisions_and_safe_finished_projection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 55,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Invalid_claimed_commit_throws_and_never_runs_next_item",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 142,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Known_final_commit_is_not_relabelled_by_late_cancel_or_revoke",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 102,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Non_school_cannot_execute_even_with_grants",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 66,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Noncommitted_execution_outcomes_stop_without_retry_or_next_item",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 135,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Parent_revocation_after_commit_stops_later_writes_without_erasing_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 95,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Read_rechecks_current_parent_even_for_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 81,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchExecutionServiceTests",
+      "method": "Unknown_running_item_is_not_retried_but_other_pending_item_can_finish",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "line": 123,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Anonymous_does_not_access_grants_or_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 121,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Cancellation_reaches_repository_and_next_poll_recovers",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 157,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Denied_reader_cannot_probe_name_or_query_or_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 113,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Exact_parent_read_grant_allows_different_author_and_each_role",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 109,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Get_rejects_query_overrides",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 125,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Item_failures_use_canonical_status_inside_any_not_http_codes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 100,
+      "expanded_cases": 13,
+      "passed": 13,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Noncanonical_operation_id_is_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 129,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Operation_failure_preserves_known_counts_and_unknown_items",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 77,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Partial_and_all_failure_are_normal_done_results_with_original_indexes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 57,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Pending_is_official_operation_with_typed_metadata_and_no_result",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 44,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Read_failures_are_safe_http_errors_distinct_from_operation_error",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 139,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Revocation_after_read_hides_result_and_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 133,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Unconfigured_storage_is_unavailable_without_fallback_or_writes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 146,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationApiTests",
+      "method": "Unimplemented_standard_methods_require_current_scope_and_never_mutate",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "line": 150,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Cancellation_before_or_during_repository_is_not_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 108,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Cursor_is_bound_to_actor_scope_filter_and_original_expiry",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 67,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Empty_parent_collection_and_missing_parent_are_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 101,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Filter_and_size_follow_current_state_without_reordering",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 63,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Http_explicit_parent_scope_allows_each_role",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 130,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Http_identity_and_scope_protect_unconfigured_endpoint",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 133,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Http_maps_safe_errors",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 137,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Http_partial_success_is_unimplemented_and_current_denial_wins",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 126,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Http_rejects_unsupported_ambiguous_or_invalid_parameters",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 123,
+      "expanded_cases": 11,
+      "passed": 11,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Http_returns_official_list_message_with_nested_any_and_next_page",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 114,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Invalid_or_unimplemented_request_fails_after_authorization_before_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 82,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Invalid_page_and_journal_never_become_partial_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 94,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Known_outages_are_safe",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 105,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Later_page_does_not_extend_expiry_and_expiry_during_read_is_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 74,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Navigation_preserves_original_upper_and_order_across_newer_admission_and_progress",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 55,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchOperationListTests",
+      "method": "Revocation_after_read_hides_data_and_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "line": 90,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "All_failed_is_normal_completion_and_never_retries_previous_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 120,
+      "expanded_cases": 13,
+      "passed": 13,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Committed_attempt_restores_original_receipt_without_replaying_even_if_receipt_cache_expired",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 89,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Confirmed_failed_attempt_is_terminal_while_other_items_can_continue",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 108,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Confirmed_success_remains_historical_after_later_withdrawal_and_only_pending_revalidates",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 58,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Fenced_proof_of_no_commit_returns_only_that_attempt_to_pending_for_current_validation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 100,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Historical_replay_can_have_old_legacy_key_but_same_authenticated_issuer_and_subject",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 135,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Inconsistent_item_states_are_not_silently_repaired",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 178,
+      "expanded_cases": 13,
+      "passed": 13,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 216,
+      "expanded_cases": 14,
+      "passed": 14,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Large_original_revision_is_preserved_without_arithmetic_or_reopening_terminal_work",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 141,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Missing_or_explicit_unknown_evidence_holds_only_running_item_and_does_not_fake_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 80,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "New_batch_runs_exact_selected_indices_in_original_order_and_preserves_input",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 72,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Per_item_invalid_fields_stay_in_accepted_journal_for_individual_failure_not_whole_batch_rejection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 127,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 199,
+      "expanded_cases": 11,
+      "passed": 11,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Structural_corruption_stops_whole_batch_and_returns_no_execution_plan",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 154,
+      "expanded_cases": 17,
+      "passed": 17,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondRecoveryTests",
+      "method": "Ten_selected_checks_recover_nine_success_one_failure_at_original_index_without_reexecution",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "line": 45,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Explicit_parent_read_allows_current_reader_not_only_original_author",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 56,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Individual_bad_fields_defer_to_execution_and_null_comment_normalizes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 104,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Invalid_authorization_denies_before_body_and_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 67,
+      "expanded_cases": 9,
+      "passed": 9,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Invalid_created_receipt_throws_without_claiming_rollback",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 166,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Invalid_read_snapshot_fails_closed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 178,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Known_admission_failures_are_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 221,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Known_created_commit_survives_late_cancel_and_revoke",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 132,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Known_dependency_outage_is_safe_and_unexpected_exception_propagates",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 227,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Malformed_structure_stops_after_current_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 88,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Only_school_admits_even_with_explicit_grant",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 48,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Precancel_stops_all_access",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 149,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Read_rechecks_permission_even_for_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 125,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Replay_and_read_honor_late_cancellation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 141,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Revocation_after_noncreated_admission_hides_result",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 117,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Same_subject_replay_keeps_original_legacy_mapping_and_safe_projection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 156,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "BatchRespondServiceTests",
+      "method": "Terminal_counts_keep_original_index_and_safe_success_resource",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "line": 197,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Continuation_token_cannot_change_order_or_bypass_revocation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 103,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Every_role_needs_explicit_history_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 46,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Explicit_policy_and_storage_are_required",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 97,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Failures_map_to_safe_standard_errors",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 90,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Get_rejects_query_overrides",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 84,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Get_returns_immutable_resource_and_original_author_with_exact_int64_string",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 22,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "History_denial_precedes_query_validation_and_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 50,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Invalid_parent_stops_before_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 81,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Known_empty_history_is_not_missing_parent",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 100,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "List_paginates_numeric_versions_and_keeps_boundary_while_new_responses_arrive",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 34,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Noncanonical_response_revision_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 77,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Request_cancellation_reaches_history_repository_and_client_recovers",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 111,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Revocation_after_storage_hides_data_and_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 67,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Revocation_between_http_filter_and_application_stops_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 63,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Unauthenticated_history_reads_never_reach_scope_or_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 59,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseApiTests",
+      "method": "Unsupported_or_repeated_list_query_never_reaches_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "line": 73,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Access_outage_after_read_never_discloses_history",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 90,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Bounded_pages_preserve_numeric_order_allow_size_changes_and_ignore_new_appends",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 109,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Cancellation_wins_over_success_or_storage_outage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 211,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Canonical_history_names_keep_int64_identity",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 25,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Each_role_requires_its_explicit_history_capability",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 48,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Get_int64_max_and_historical_text_are_not_limited_by_new_command_input_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 192,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Get_returns_original_history_without_current_account_or_assignment_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 38,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Invalid_resource_shapes_never_reach_authorization_or_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 217,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Invalid_snapshot_does_not_become_partial_history_or_false_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 170,
+      "expanded_cases": 22,
+      "passed": 22,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Known_dependency_faults_remain_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 199,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Known_parent_absence_is_not_an_empty_history",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 97,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Never_responded_parent_is_known_empty_and_future_revision_is_not_found",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 100,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "No_inferred_or_cross_scope_history_authority_and_denial_precedes_existence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 57,
+      "expanded_cases": 13,
+      "passed": 13,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Page_size_uses_explicit_policy_and_caps_without_reading_all_history",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 128,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Rejects_aliases_overflow_and_other_scopes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 34,
+      "expanded_cases": 15,
+      "passed": 15,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Revocation_during_get_or_list_hides_rows_and_known_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 82,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Sequence_rollback_while_paging_is_not_successful_end_of_history",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 186,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Token_cannot_change_binding_or_continue_after_expiry",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 140,
+      "expanded_cases": 11,
+      "passed": 11,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Token_reuse_needs_current_grant_and_expiry_is_not_extended_by_next_page",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 158,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Unexpected_storage_failure_is_not_swallowed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 207,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CheckResponseReadTests",
+      "method": "Unsupported_queries_and_invalid_tokens_stop_before_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "line": 132,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Application_reauthorizes_after_http_filter",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 90,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Authorization_precedes_invalid_query",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 76,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Collection_permission_does_not_grant_any_rows",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 109,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Filter_and_order_reach_existing_application",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 46,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Invalid_enabled_configuration_fails_startup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 146,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Invalid_or_ambiguous_queries_do_not_read_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 66,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Missing_identity_stops_before_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 132,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Page_size_defaults_and_caps_are_explicit",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 42,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Product_lists_preserve_resources_and_resize_next_page",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 21,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Stage_list_enforces_participation_and_resource_shape",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 99,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Token_never_bypasses_current_context",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 117,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Unconfigured_dependencies_are_not_an_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 129,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListApiTests",
+      "method": "Unexpected_storage_failure_is_sanitized",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "line": 135,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Allowed_filters_apply_before_pagination",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 89,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Collection_denial_precedes_query_and_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 43,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Invalid_query_does_not_reach_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 104,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "List_capability_only_does_not_imply_any_resource_read",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 15,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Page_size_defaults_and_caps_follow_explicit_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 63,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Persistence_failure_is_not_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 161,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Read_scope_is_exact_deduplicated_and_resolved_in_one_snapshot",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 24,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Repository_scope_violation_is_not_exposed_to_caller",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 155,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Revoked_list_capability_is_not_replaced_by_a_valid_token",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 136,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Stable_order_null_last_and_resized_next_page_reach_end_without_duplicates",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 70,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Stage_collection_obeys_participation_per_item",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 146,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Token_cannot_change_context_or_outlive_expiry",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 118,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ConfigurationListTests",
+      "method": "Whitelisted_descending_order_uses_documented_tie_breaker",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 82,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Catalog_errors_are_safe_and_have_no_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 116,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Create_uses_route_parent_query_identity_and_server_actor_then_returns_resource",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 22,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Default_catalog_refuses_create_when_other_dependencies_are_supplied",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 122,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Default_persistence_refuses_create",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 125,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Denied_request_does_not_validate_body_or_probe_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 41,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Duplicate_config_is_disclosed_only_with_read_permission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 105,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Invalid_resource_body_never_writes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 63,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "No_token_never_reads_source_or_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 131,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Omitted_id_is_generated_and_request_id_in_resource_body_is_not_authority",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 85,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Query_id_format_and_ambiguity_are_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 78,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Repository_outcomes_are_standard_errors",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 96,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "CreateReportConfigApiTests",
+      "method": "Unexpected_repository_failure_is_safe",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "line": 128,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Absent_identity_stops_before_source_and_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 80,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Created_configuration_exposes_known_creation_metadata_without_guessing_old_rows",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 36,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Direct_application_get_cannot_bypass_scope_or_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 128,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Get_rechecks_grants_between_http_filter_and_application",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 102,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Get_requires_its_own_exact_effective_grant_before_existence_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 53,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Get_returns_current_resource_and_version_without_manufacturing_update_time",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 21,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Non_school_classification_still_requires_explicit_read_capability",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 73,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Read_permission_does_not_authorize_close",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 110,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Unavailable_access_source_does_not_probe_existence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 87,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Unconfigured_persistence_returns_unavailable",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 94,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "GetReportConfigTests",
+      "method": "Unexpected_repository_failure_is_safe",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/GetReportConfigTests.cs",
+      "line": 98,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "HostContractTests",
+      "method": "Anonymous_unknown_routes_require_identity",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "line": 27,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "HostContractTests",
+      "method": "Invalid_json_uses_same_error_contract_without_echoing_input",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "line": 55,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "HostContractTests",
+      "method": "Liveness_does_not_claim_business_or_dependency_readiness",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "line": 15,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "HostContractTests",
+      "method": "Unhandled_exception_never_returns_internal_details",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "line": 38,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Authenticated_actor_without_required_policy_receives_safe_forbidden",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 111,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Authenticated_unknown_route_returns_404_after_identity_validation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 122,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Invalid_security_configuration_prevents_startup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 141,
+      "expanded_cases": 9,
+      "passed": 9,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Rejects_invalid_identity_before_session_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 61,
+      "expanded_cases": 19,
+      "passed": 19,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Revocation_is_observed_on_next_request_without_session_cache",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 97,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Session_revocation_or_dependency_failure_never_accepts_offline_signature",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 85,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Session_transport_disables_redirects_and_shared_cookies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 150,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "IdentityTests",
+      "method": "Valid_signed_token_requires_active_session_and_preserves_subject_and_legacy_key",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "line": 23,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Access_revoked_or_unavailable_while_loading_source_prevents_create",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 163,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Atomic_repository_preconditions_are_explicit_failures_without_resource",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 208,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Cancellation_is_propagated_without_create",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 260,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Classified_dependency_failure_is_not_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 249,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Concurrent_replay_can_return_original_summary_without_matching_new_source",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 238,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Denied_callers_never_read_source_or_receipt_even_with_invalid_request_id",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 47,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Established_empty_roster_is_distinct_from_unknown_source",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 144,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Explicit_management_capability_passes_full_source_including_zero_applicable_school",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 23,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Historical_receipt_skips_unavailable_current_source_but_still_requires_current_access",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 191,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_authorization_precedes_malformed_body_and_any_dependency",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 75,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_initialization_preconditions_have_safe_canonical_errors",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 106,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_initialize_returns_original_summary_with_server_actor_and_body_request_id",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 21,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 55,
+      "expanded_cases": 15,
+      "passed": 15,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_invalid_initialization_configuration_prevents_startup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 152,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_invalid_period_is_rejected_before_permission_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 146,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_optional_request_id_does_not_create_a_client_identity",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 36,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_query_cannot_replace_body_request_id_or_route_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 62,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_replay_returns_original_summary_even_when_source_is_unavailable",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 133,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_revocation_between_filter_source_and_write_is_rechecked",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 92,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_unauthenticated_request_never_looks_up_authorization_or_source",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 143,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_unconfigured_dependencies_fail_closed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 129,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_unexpected_source_error_is_sanitized",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 140,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Http_unverified_source_is_unavailable_without_writes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "line": 117,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Invalid_commit_result_cannot_be_reported_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 224,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Invalid_requests_do_not_reach_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 69,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Malformed_repository_protocol_is_never_reported_as_a_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 290,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Same_report_can_have_different_school_data_revisions_and_source_age_boundary_is_inclusive",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 153,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Slow_final_authorization_cannot_spend_source_freshness_unnoticed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 172,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Source_collections_are_copied_before_final_authorization_await",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 180,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Unconfigured_source_fails_closed_and_policy_has_no_implicit_age",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 277,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Unexpected_source_error_is_not_misclassified_as_persistence_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 269,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "InitialSchoolAssignmentTests",
+      "method": "Unknown_incomplete_or_inconsistent_source_never_writes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "line": 109,
+      "expanded_cases": 28,
+      "passed": 28,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PageTokenCodecTests",
+      "method": "Ciphertext_is_url_safe_nondeterministic_and_round_trips_only_with_same_key",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 197,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PageTokenCodecTests",
+      "method": "Corruption_and_noncanonical_encodings_are_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 212,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PageTokenCodecTests",
+      "method": "Empty_plaintext_round_trips_but_cannot_be_a_list_cursor",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 223,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PageTokenCodecTests",
+      "method": "Key_is_copied_and_invalid_key_length_is_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "line": 229,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PeriodPolicyTests",
+      "method": "Closed_report_blocks_writes_before_period_deadline",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "line": 34,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PeriodPolicyTests",
+      "method": "Config_names_are_exact",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "line": 44,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PeriodPolicyTests",
+      "method": "Missing_or_invalid_configuration_never_opens_the_period",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "line": 26,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PeriodPolicyTests",
+      "method": "Offset_changes_do_not_change_the_instant",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "line": 22,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PeriodPolicyTests",
+      "method": "Open_is_inclusive_and_close_is_exclusive",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "line": 18,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Any_historical_submission_requires_separate_unlock_policy_even_if_current_signature_is_obsolete",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 156,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Early_close_stops_both_mutations_without_reversing_completion",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 99,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Etag_is_exact_and_required_for_both_commands",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 108,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Inconsistent_read_dependencies_cannot_be_used_to_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 181,
+      "expanded_cases": 14,
+      "passed": 14,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Known_absence_or_removed_assignment_is_not_current_work",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 160,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Malformed_internal_command_cannot_create_transition",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 129,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Missing_or_mismatched_submission_history_never_means_unlocked",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 146,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "New_response_after_completed_check_appends_history_instead_of_overwriting_it",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 40,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "New_response_to_changed_data_uses_current_version_without_reusing_old_completion",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 48,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Noncompleted_or_stale_completion_cannot_be_withdrawn",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 71,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Requirement_counter_exhaustion_never_wraps",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 204,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Respond_after_withdraw_never_reuses_a_historical_response_number",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 63,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Respond_completes_only_target_and_preserves_exact_comment_and_data",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 31,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Respond_requires_exact_data_revision",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 118,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Response_counter_exhaustion_blocks_new_response_but_does_not_block_withdraw",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 211,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Window_is_open_inclusive_and_close_exclusive_at_database_time",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 88,
+      "expanded_cases": 10,
+      "passed": 10,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "PreUploadReportCheckPolicyTests",
+      "method": "Withdraw_preserves_sequence_and_history_but_invalidates_current_response_and_summary",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "line": 54,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Client_cancellation_reaches_repository_and_same_client_can_read_again",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 125,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Errors_distinguish_absence_unknown_data_and_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 106,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Explicit_role_read_does_not_add_write_actions",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 70,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Get_returns_resource_itself_and_only_valid_history_reference",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 21,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Int64_response_counter_is_not_rounded_to_javascript_number",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 39,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Invalid_resource_name_rejected_before_source_or_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 82,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "No_query_fields_are_accepted_as_request_overrides",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 79,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Read_grant_required_before_storage_and_query_validation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 53,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Revocation_after_filter_stops_application_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 88,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Revocation_after_lookup_hides_success_and_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 93,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Unauthenticated_stops_before_source_and_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 85,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckApiTests",
+      "method": "Unconfigured_policy_or_storage_fails_closed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "line": 121,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Authorized_invalid_payload_is_rejected_before_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 94,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Cancellation_before_or_during_authorization_prevents_repository_entry",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 169,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Dependency_failures_and_cancellation_remain_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 156,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Exact_school_operation_passes_verified_actor_and_input_once",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 20,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Invalid_authorization_cannot_read_receipt_or_learn_body_validation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 34,
+      "expanded_cases": 17,
+      "passed": 17,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Late_cancellation_and_revocation_do_not_relabel_known_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 179,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Malformed_persisted_success_never_becomes_a_valid_response",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 190,
+      "expanded_cases": 15,
+      "passed": 15,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Malformed_target_or_operation_stops_before_access_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 75,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Optional_comment_is_empty_and_200_scalars_whitespace_and_opaque_revision_are_preserved",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 117,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Replay_still_needs_current_operation_permission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 64,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Transaction_rejections_do_not_become_success_or_expose_a_resource",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 148,
+      "expanded_cases": 10,
+      "passed": 10,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandTests",
+      "method": "Withdraw_cannot_carry_response_content_or_reuse_respond_permission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "line": 128,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Atomic_outcomes_map_to_documented_resource_or_canonical_error",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 136,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Custom_commands_reject_query_fields",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 69,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Dependency_failure_and_invalid_result_are_safe_errors",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 143,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Input_binding_and_application_validation_do_not_reach_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 74,
+      "expanded_cases": 9,
+      "passed": 9,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Invalid_body_is_safe_400_without_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 65,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Malformed_unicode_json_string_is_client_error_not_server_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 93,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Missing_comment_and_request_id_support_quick_check_but_do_not_invent_replay_id",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 48,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Non_school_role_cannot_proxy_even_with_explicit_operation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 102,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Optional_comment_preserves_empty_and_whitespace_without_actor_override",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 40,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Product_route_uses_verified_actor_and_canonical_resource_without_claiming_read_permission",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 24,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Revocation_between_filter_and_application_stops_receipt_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 117,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Scope_and_operation_denial_precede_malformed_body",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 106,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckCommandsApiTests",
+      "method": "Withdraw_ignores_unrecognized_body_fields_without_writing_response_content",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+      "line": 54,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_authorization_precedes_invalid_query_and_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 52,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_cancellation_reaches_repository_and_same_client_recovers",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 107,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_cursor_rejects_context_changes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 75,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_default_size_resize_filter_and_order_use_the_same_collection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 35,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_empty_read_scope_does_not_skip_full_membership_validation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 68,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_invalid_or_duplicate_query_never_reaches_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 48,
+      "expanded_cases": 16,
+      "passed": 16,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_invalid_parent_and_missing_identity_stop_before_sources",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 101,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_preserves_get_shape_effective_states_and_verified_actor",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 20,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_reauthorizes_after_filter_and_after_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 84,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_roles_still_require_individual_read_intersection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 62,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_safe_errors_never_disclose_partial_rows",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 94,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListApiTests",
+      "method": "List_http_unconfigured_dependencies_fail_closed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "line": 98,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Cancellation_during_storage_failure_has_priority",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 206,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Changed_individual_scope_during_read_requires_restart",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 197,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Collection_capability_required_before_repository_and_invalid_query",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 64,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Collection_scope_intersects_individual_grants_in_same_school_and_period",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 22,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Cursor_cannot_be_reused_with_changed_context_or_membership",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 121,
+      "expanded_cases": 9,
+      "passed": 9,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Cursor_expiry_is_fixed_and_does_not_slide_on_next_page",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 139,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Default_group_report_name_order_and_effective_states_are_shared_with_get",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 32,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Dependency_and_absence_results_are_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 203,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Foreign_period_config_filter_does_not_broaden_parent_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 96,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Inconsistent_snapshots_never_return_partial_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 168,
+      "expanded_cases": 16,
+      "passed": 16,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Invalid_filter_or_order_does_not_read_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 93,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Known_empty_assignment_or_empty_authorized_intersection_is_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 50,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Pagination_has_opaque_scope_bound_tokens_and_allows_page_resize",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 105,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Parent_must_be_one_school_verification",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 102,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Personal_scope_does_not_reduce_full_membership_and_removed_grants_do_not_add_rows",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 41,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Revocation_during_read_hides_result_including_known_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 194,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "State_updates_between_pages_return_current_facts_without_fixed_snapshot_claim",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 145,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Unexpected_storage_error_is_not_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 209,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckListTests",
+      "method": "Whitelisted_filter_and_order_apply_after_complete_snapshot_validation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "line": 79,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Cancellation_wins_over_read_success_and_dependency_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 274,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Current_response_requires_matching_data_and_immutable_history",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 20,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Exact_read_scope_is_required_before_existence_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 83,
+      "expanded_cases": 9,
+      "passed": 9,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Exactly_maximum_age_and_opaque_revision_preserved",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 240,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Existing_role_rules_allow_explicit_read_grants_without_granting_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 106,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Failure_categories_do_not_become_successful_empty_data",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 256,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Initial_pending_zero_response_counter_is_readable_without_signature_evidence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 34,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Known_removed_check_is_absent_from_current_work_but_history_is_preserved",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 64,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Other_resource_shapes_fail_before_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 132,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Revocation_or_outage_during_read_prevents_success_and_absence_disclosure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 118,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Slow_read_cannot_reuse_expired_snapshot",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 247,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Snapshot_age_is_explicit_and_checked_after_dependency",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 234,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Time_window_and_early_close_do_not_rewrite_check_completion",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 47,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Unexpected_errors_are_not_translated_to_known_absence_or_dependency_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 265,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportCheckReadTests",
+      "method": "Unknown_incomplete_or_inconsistent_snapshot_is_not_current_completion",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "line": 180,
+      "expanded_cases": 41,
+      "passed": 41,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Access_source_failure_does_not_touch_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 81,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Application_rechecks_access_when_called_without_http_filter",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 103,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Close_requires_explicit_management_grant_and_school_role_cannot_close",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 24,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Denial_precedes_body_validation_and_persistence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 44,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Invalid_input_has_no_repository_call",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 75,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Missing_token_stops_before_grant_source_and_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 88,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Repository_failure_is_safe_and_not_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 99,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Repository_results_use_resource_or_standard_error",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 65,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Unconfigured_persistence_returns_safe_unavailable",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 95,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigApiTests",
+      "method": "Unknown_or_incomplete_sql_mode_refuses_startup_without_exposing_configuration",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+      "line": 114,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "method": "Denied_caller_never_probes_catalog_or_receipt",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "line": 32,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "method": "Historical_receipt_is_resolved_before_changed_or_unavailable_catalog",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "line": 83,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "method": "Invalid_input_is_rejected_without_source_or_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "line": 66,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "method": "Omitted_id_has_stable_server_name_for_same_request_id",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "line": 92,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "method": "Trusted_catalog_binds_period_report_and_stage_before_create",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "line": 17,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigCreationTests",
+      "method": "Untrusted_or_ineligible_catalog_never_creates",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigCreationTests.cs",
+      "line": 54,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Denial_precedes_body_query_and_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 109,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Dependencies_and_identity_fail_closed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 136,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Display_order_requires_json_int32_or_null",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 89,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Immutable_fields_become_current_binding_assertions",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 46,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Invalid_body_rejected_without_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 80,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Invalid_query_does_not_call_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 66,
+      "expanded_cases": 13,
+      "passed": 13,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Only_explicit_non_school_update_capability_is_accepted",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 97,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Query_mask_presence_and_resource_body_reach_application_without_losing_zero",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 33,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateApiTests",
+      "method": "Storage_statuses_map_to_resource_or_safe_error",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "line": 127,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Access_outage_or_cancel_prevents_repository_entry",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 128,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Atomic_precondition_failures_return_no_resource",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 115,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Cancellation_after_authorization_takes_priority_over_outage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 134,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Display_update_preserves_returned_stage_state_and_creation_metadata",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 121,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Exact_non_school_capability_supplies_verified_actor_to_atomic_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 15,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Explicit_empty_mask_ignores_populated_fields_but_still_checks_version_in_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 41,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Invalid_mask_paths_fail_before_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 80,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Invalid_noncanonical_etag_is_not_a_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 101,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Invalid_target_stops_before_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 107,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Late_cancellation_does_not_change_known_commit_into_claimed_rollback",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 150,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Mask_preserves_unselected_fields_and_normalizes_duplicates",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 66,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 23,
+      "expanded_cases": 10,
+      "passed": 10,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Omitted_mask_infers_immutable_fields_for_locked_row_comparison",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 60,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Omitted_mask_uses_presence_including_explicit_zero_without_inventing_a_default",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 35,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Output_only_mask_paths_do_not_request_state_or_metadata_mutations",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 73,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Repository_contract_violation_is_not_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 157,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Selected_immutable_fields_cannot_be_cleared_or_malformed",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 94,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Selected_missing_scalar_explicitly_clears_to_zero",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 49,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Storage_failure_cancel_and_programming_error_remain_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 141,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Wildcard_combination_and_null_mask_entry_are_invalid",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 85,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ReportConfigUpdateTests",
+      "method": "Wildcard_uses_mutable_field_and_asserts_supplied_immutable_binding",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "line": 54,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Application_boundary_rejects_operation_target_mismatch_without_source_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 200,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Authorization_denial_precedes_body_validation_and_action",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 177,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Cross_school_request_cannot_override_route_scope_with_query_or_body",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 93,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Duplicate_equivalent_assignments_do_not_require_arbitrary_selection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 109,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Enforces_business_responsibility_even_when_source_grants_the_operation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 37,
+      "expanded_cases": 16,
+      "passed": 16,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Exact_active_actor_operation_and_resource_are_all_required",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 62,
+      "expanded_cases": 17,
+      "passed": 17,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Internal_names_do_not_reuse_school_completion_identity",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 188,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Invalid_scopes_never_reach_access_source",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 169,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Missing_token_stops_before_access_source",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 158,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Revoked_assignment_is_rechecked_on_next_request",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 137,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Source_failure_denies_before_action_and_is_not_an_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 118,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Unconfigured_real_source_refuses_access",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 124,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceAuthorizationTests",
+      "method": "Workgroup_must_hold_the_exact_internal_task",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "line": 102,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceNameTests",
+      "method": "Enforces_documented_identifier_length_boundary",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceNameTests.cs",
+      "line": 46,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceNameTests",
+      "method": "Parses_exact_scope_without_decoding_or_normalizing",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceNameTests.cs",
+      "line": 12,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "ResourceNameTests",
+      "method": "Rejects_ambiguous_or_other_resource_shapes",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/ResourceNameTests.cs",
+      "line": 39,
+      "expanded_cases": 16,
+      "passed": 16,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Authorization_precedes_existence_and_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 67,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Authorized_absence_is_not_unknown_evidence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 88,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Each_role_requires_exact_explicit_school_progress_grant",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 79,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Get_returns_full_school_resource_without_personal_report_details",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 22,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Individual_read_grants_do_not_limit_school_counts",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 55,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Invalid_enabled_policy_refuses_startup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 116,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Invalid_resource_name_is_rejected_before_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 110,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Missing_configuration_is_not_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 104,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Missing_identity_stops_before_source_and_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 85,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Period_reason_preserves_unfinished_facts",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 48,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Revoke_between_http_filter_and_application_stops_read",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 82,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Safe_storage_failure_hides_sql_details",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 107,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Unknown_or_stale_facts_are_unavailable_without_counts",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 95,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressApiTests",
+      "method": "Zero_applicability_is_not_a_color_and_has_no_signature_requirement",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "line": 38,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Authorization_precedes_invalid_query_and_source_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 52,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Collection_capability_alone_returns_known_empty_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 63,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Cursor_binds_current_scope_query_and_roster",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 71,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Filter_order_and_no_matches_return_expected_complete_envelope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 39,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Http_list_preserves_all_five_states_get_shape_and_server_actor",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 20,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Invalid_parent_is_rejected_before_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 92,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Invalid_queries_do_not_reach_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 48,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Missing_identity_is_rejected_before_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 89,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Pagination_defaults_caps_resizes_and_does_not_trust_previous_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 32,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Revocation_after_filter_or_during_read_is_rechecked",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 67,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Role_does_not_broaden_scope_and_school_remains_own_school",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 60,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Unconfigured_dependencies_are_unavailable_not_an_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 83,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Unexpected_storage_fault_is_sanitized",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 86,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListApiTests",
+      "method": "Unknown_or_stale_data_does_not_return_partial_rows",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "line": 79,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Cancellation_precedes_authorization_and_roster",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 159,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Collection_authorization_precedes_invalid_query_and_source_read",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 77,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Collection_permission_does_not_implicitly_grant_school_data",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 59,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Cursor_is_bound_to_current_actor_query_scope_and_roster",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 127,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Explicit_page_policy_defaults_and_caps",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 44,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Explicit_whitelisted_sort_has_stable_name_tie_break",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 50,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Filters_apply_to_same_get_projection_before_pagination",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 56,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Full_roster_includes_unstarted_and_zero_schools_and_matches_get_projection",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 19,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Incomplete_or_untrusted_collection_is_not_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 105,
+      "expanded_cases": 12,
+      "passed": 12,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Invalid_query_does_not_read_roster",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 90,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Missing_persistence_is_not_an_empty_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 145,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Permissions_changed_while_reading_prevent_return_of_stale_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 139,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Progress_changes_can_be_seen_on_next_page_without_changing_roster_cursor",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 148,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Revoked_collection_capability_cannot_be_replaced_by_saved_cursor",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 134,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "School_list_grant_restricts_rows_to_its_single_school",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 65,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Slow_source_does_not_refresh_old_observation_time",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 142,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressListTests",
+      "method": "Stable_statistical_code_tie_break_and_page_resize_reach_end",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "line": 33,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "At_deadline_completion_is_preserved_and_unfinished_reason_is_added",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 57,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Before_open_reports_window_without_discarding_progress",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 67,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Cancellation_precedes_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 207,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Current_complete_school_snapshot_projects_four_school_matrix",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 20,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Denial_precedes_lookup_and_does_not_disclose_existence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 94,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Dependency_duration_counts_toward_snapshot_age",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 192,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Distinguishes_dependency_failure_and_known_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 184,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Each_read_rechecks_current_authorization",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 111,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Exact_age_limit_and_equivalent_offset_are_accepted_without_claiming_wall_clock_freshness",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 172,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Freshness_threshold_requires_positive_explicit_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 218,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 136,
+      "expanded_cases": 10,
+      "passed": 10,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Individual_three_readable_reports_do_not_reduce_ten_report_school_denominator",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 33,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Known_zero_assignment_needs_no_signature_and_is_not_a_color",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 45,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Non_school_names_rejected_before_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 122,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Out_of_policy_snapshot_time_has_no_progress_resource",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 156,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Stage_scope_must_match_school_period_and_first",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 165,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Unexpected_repository_error_is_not_misreported_as_absence_or_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 213,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Window_uses_snapshot_instant_and_half_open_period",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 79,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressReadTests",
+      "method": "Zero_applicability_at_deadline_is_not_incomplete",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "line": 199,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "All_items_requiring_recheck_are_zero_progress_even_if_previously_submitted",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 60,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Current_signature_with_incomplete_checks_is_inconsistent",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 73,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Duplicate_check_and_duplicate_report_cannot_inflate_completion",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 95,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Four_school_acceptance_matrix_and_expired_signature",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 16,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Known_empty_set_does_not_require_signature_lookup",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 34,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Known_zero_applicability_requires_neither_color_nor_signature",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 26,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Missing_unknown_and_partial_snapshots_never_become_zero_or_green",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 103,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Mixed_revision_or_signature_scope_never_becomes_green",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 119,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Projection_is_repeatable_and_does_not_mutate_input",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 130,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Recheck_and_withdrawn_items_reduce_effective_completion_without_changing_denominator",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 49,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Rejects_cross_period_school_stage_or_non_check_row",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 88,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "Rejects_non_school_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 81,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "SchoolProgressTests",
+      "method": "School_denominator_includes_reports_outside_personal_list",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs",
+      "line": 39,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Authorization_precedes_body_validation_and_dependencies",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 96,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Authorized_missing_get_is_404",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 141,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Catalog_errors_leave_repository_without_creation",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 115,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Create_uses_route_query_and_trusted_actor_and_returns_fixed_stage_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 21,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Existing_stage_is_disclosed_only_with_read_capability",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 121,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Fixed_stage_id_is_required_and_query_ids_are_unambiguous",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 87,
+      "expanded_cases": 9,
+      "passed": 9,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Get_observes_participation_and_does_not_invent_unknown_creation_metadata",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 131,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Missing_identity_stops_before_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 150,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 60,
+      "expanded_cases": 13,
+      "passed": 13,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Request_id_reuse_is_standard_invalid_argument",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 156,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Required_fields_and_strict_time_order_are_validated",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 74,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Supported_explicit_instants_are_preserved_without_rounding",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 39,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Unconfigured_catalog_rejects_create",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 147,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Unconfigured_storage_rejects_create",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 144,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageApiTests",
+      "method": "Unexpected_sql_error_is_safe",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "line": 153,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Authorized_missing_read_returns_not_found_without_catalog_or_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 180,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Broken_repository_contract_is_never_a_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 127,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Cancellation_does_not_create_or_become_success",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 188,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Catalog_binding_and_eligibility_are_required_for_new_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 91,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Corrupt_read_snapshot_is_not_returned_as_valid_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 234,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Create_denial_precedes_catalog_receipt_and_write",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 43,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Existing_policy_is_not_overwritten_and_conflict_requires_read_capability",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 114,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Fixed_stage_names_are_canonical",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 207,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 153,
+      "expanded_cases": 5,
+      "passed": 5,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Initial_policy_uses_explicit_instants_and_trusted_actor_and_period_revision",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 23,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Invalid_get_target_does_not_query_access_or_storage",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 223,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Invalid_policy_never_reaches_catalog_or_repository",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 69,
+      "expanded_cases": 8,
+      "passed": 8,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Management_is_an_explicit_capability_not_an_administrator_role_requirement",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 213,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Read_denial_never_discloses_missing_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 168,
+      "expanded_cases": 6,
+      "passed": 6,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Receipt_is_resolved_after_current_auth_before_catalog",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 100,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Repository_cannot_substitute_different_policy_in_success_receipt",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 248,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Storage_unavailable_is_typed_and_never_fabricates_policy",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 139,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "StageConfigurationTests",
+      "method": "Unconfigured_period_catalog_refuses_to_infer_dates_or_eligibility",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "line": 196,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Cancellation_does_not_become_success_or_dependency_failure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 104,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Changed_semantic_snapshot_rejects_old_version_and_issues_new_version",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 36,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Complete_school_summary_contains_all_current_versions_and_exact_comments_without_actor_disclosure",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 13,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Download_validation_requires_nonblank_etag",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 75,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Exact_freshness_boundary_accepted_but_slow_read_can_expire_it",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 96,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 56,
+      "expanded_cases": 7,
+      "passed": 7,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Existing_school_only_summary_rule_is_not_broadened",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 63,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 79,
+      "expanded_cases": 19,
+      "passed": 19,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Known_zero_applicable_reports_requires_no_signature",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 32,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Missing_dependency_and_known_absence_are_distinct",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 100,
+      "expanded_cases": 3,
+      "passed": 3,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Nine_of_ten_complete_cannot_use_three_visible_completed_checks_as_school_denominator",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 19,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Only_canonical_school_summary_name_is_accepted",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 71,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Revocation_during_read_hides_snapshot_and_absence",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 67,
+      "expanded_cases": 4,
+      "passed": 4,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Same_content_keeps_etag_across_observation_time_input_order_and_other_reader",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 49,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Stale_or_future_snapshot_rejected_after_read",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 93,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Unexpected_repository_fault_propagates",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 107,
+      "expanded_cases": 1,
+      "passed": 1,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    },
+    {
+      "class": "VerificationSummaryReadTests",
+      "method": "Withdrawn_or_changed_data_is_incomplete_even_with_old_history",
+      "source": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "line": 26,
+      "expanded_cases": 2,
+      "passed": 2,
+      "semantic_review": "NOT_FULLY_REVIEWED"
+    }
+  ],
+  "limitations": [
+    "Complete count/source inventory only. Semantic duplication decisions require assertions, boundary and surviving coverage review.",
+    "Mixed classes contain Application and HTTP methods; no layer count is inferred from class names.",
+    "No test has been removed, merged, skipped or disabled by this audit."
+  ]
+}
