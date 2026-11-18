@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0006",
+  "recorded_at": "2026-11-18T12:35:58.514901+00:00",
+  "evidence_level": "EXISTING_APPLICATION_TEST_ASSERTION_REFINEMENT",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-refinement-read-services.md",
+      "sha256": "e7d2a15c7c965b49efa6e55b4b5281d3e0cf7d7bc4d429265b246aa478cfb36a"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "sha256": "0abfe110738d298eea41ee33ff765ce372bae137ebb60584ff1c85c214a001a3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "sha256": "eb89d535e4fd1a844c9bd55b6de82524de0d58cf3421e28845cff14e10894150"
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "removed_assertions": 4
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "removed_assertions": 2
+    }
+  ],
+  "case_names_and_parameters_unchanged": true,
+  "zero_dependency_assertions_unchanged": true,
+  "documents": {
+    "local_links": 8,
+    "specification_hashes": 8
+  },
+  "build": {
+    "command": "dotnet build src/verification/Verification.slnx --nologo",
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0006-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1847,
+      "executed": 1847,
+      "passed": 1847,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "case_set_equal_to": "WI-10-0005"
+  },
+  "sql_regression": {
+    "status": "REUSED_PASS_NOT_RERUN",
+    "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0005.json",
+    "counters": {
+      "total": 876,
+      "executed": 876,
+      "passed": 876,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "Product, SQL tests, contracts and tools unchanged; this round changes only two general test source files and documents."
+  },
+  "red": "NOT_APPLICABLE_TEST_ASSERTION_REFINEMENT_NO_NEW_PRODUCT_LOGIC",
+  "mutation_testing": "NOT_RUN_THIS_ROUND",
+  "independent_review": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "database_accessed": false,
+  "push_performed": false,
+  "limitations": [
+    "No claim that all tests have been semantically reviewed.",
+    "Passing regression and unchanged case set do not prove all defect detection is sufficient.",
+    "WI-10 actual output, formal sources and independent acceptance remain incomplete."
+  ]
+}

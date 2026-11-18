@@ -12,8 +12,8 @@ public sealed class VerificationSummaryReadTests
     [Fact]
     public async Task Complete_school_summary_contains_all_current_versions_and_exact_comments_without_actor_disclosure()
     {
-        var f=new Fixture();var result=await f.Get();Assert.Equal(VerificationSummaryOutcome.Success,result.Outcome);var view=result.Resource!;Assert.Equal(Name,view.Name);Assert.Equal(10,view.Entries.Count);Assert.Equal(17,view.SignatureRequirementRevision);Assert.Equal(Now,view.GeneratedTime);Assert.Equal("schoolVerifications",view.Name.Split('/')[2]);Assert.Equal("s01",view.School);Assert.Equal("p115",view.Period);
-        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal("資料:007 ' \"",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(" 原始意見\r\n😀 ",x.Comment);});Assert.Equal(2,f.Access.Calls);Assert.Equal(School,f.Repo.LastName);
+        var f=new Fixture();var result=await f.Get();Assert.Equal(VerificationSummaryOutcome.Success,result.Outcome);var view=result.Resource!;Assert.Equal(Name,view.Name);Assert.Equal(10,view.Entries.Count);Assert.Equal(17,view.SignatureRequirementRevision);Assert.Equal(Now,view.GeneratedTime);Assert.Equal("s01",view.School);Assert.Equal("p115",view.Period);
+        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal("資料:007 ' \"",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(" 原始意見\r\n😀 ",x.Comment);});Assert.Equal(School,f.Repo.LastName);
     }
     [Fact]
     public async Task Nine_of_ten_complete_cannot_use_three_visible_completed_checks_as_school_denominator()

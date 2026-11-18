@@ -26,7 +26,7 @@ public sealed class ReportCheckReadTests
         var result = await f.Get(); Assert.Equal(ReportCheckReadOutcome.Success, result.Outcome);
         Assert.Equal(new ReportCheckView(Name, Config, s.Check.DataRevision, 7, state,
             state == CheckProgressState.Completed ? Name + "/responses/7" : null, "check-version"), result.Resource);
-        Assert.Equal(2, f.Access.Calls); Assert.Equal(1, f.Repo.Calls); Assert.Equal(Name, f.Repo.LastName);
+        Assert.Equal(Name, f.Repo.LastName);
         Assert.Equal(s, f.Repo.Snapshot); // Read never rewrites completion, history, signature or the school denominator.
     }
 
@@ -67,7 +67,7 @@ public sealed class ReportCheckReadTests
         f.Repo.Snapshot = s with { Applicability = s.Applicability! with { ContainsCheck = false, ExpectedCount = remaining, ActualCount = remaining } };
         var before = f.Repo.Snapshot; var result = await f.Get();
         Assert.Equal(ReportCheckReadOutcome.NotFound, result.Outcome); Assert.Null(result.Resource);
-        Assert.Equal(before, f.Repo.Snapshot); Assert.NotNull(f.Repo.Snapshot.CurrentResponse); Assert.Equal(2, f.Access.Calls);
+        Assert.Equal(before, f.Repo.Snapshot); Assert.NotNull(f.Repo.Snapshot.CurrentResponse);
     }
 
     [Theory]
@@ -120,7 +120,7 @@ public sealed class ReportCheckReadTests
         var f = new Fixture(); if (absent) f.Repo.Snapshot = null;
         f.Repo.OnRead = () => { f.Access.Grants = []; f.Access.Unavailable = unavailable; };
         var result = await f.Get(); Assert.Equal(unavailable ? ReportCheckReadOutcome.AccessUnavailable : ReportCheckReadOutcome.Denied, result.Outcome);
-        Assert.Null(result.Resource); Assert.Equal(2, f.Access.Calls);
+        Assert.Null(result.Resource);
     }
 
     [Theory]
