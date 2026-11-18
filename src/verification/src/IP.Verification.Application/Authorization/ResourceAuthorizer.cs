@@ -49,7 +49,7 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
         if (!grant.Active || !Enum.IsDefined(grant.Role) || grant.Operation != operation
             || !string.Equals(grant.ResourceName, target.Name, StringComparison.Ordinal)) return false;
         if (operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig or VerificationOperation.CreateReportConfig
-            or VerificationOperation.CreateVerificationStage or VerificationOperation.ListReportConfigs)
+            or VerificationOperation.CreateVerificationStage or VerificationOperation.ListReportConfigs or VerificationOperation.InitializeSchoolAssignments)
             return grant.Role != BusinessRole.School;
         if (operation is VerificationOperation.ReadVerificationStage or VerificationOperation.ListVerificationStages or VerificationOperation.ListSchoolVerifications)
         {
