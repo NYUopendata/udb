@@ -49,10 +49,22 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
     private sealed record SchoolCapture(string SchoolName, SchoolRoot Root, ManifestRow? Manifest,
         List<ReportProgressFact> Rows, List<object> Versions, bool Valid, SignatureEvidenceObservation? Observation, bool HasSubmissionEvidence);
 
-    private static async Task<SchoolCapture?> CaptureSchool(SqlConnection connection, SqlTransaction transaction,
-        VerificationResourceName school, Dictionary<string, ConfigRow> configs, CancellationToken cancellationToken)
+    // Caller holds the serializable stage -> configs -> school lock sequence. The ETag is the
+    // same complete school projection returned by GET; signature trust is checked before entry.
+    internal static async Task<SchoolProgressReadSnapshot?> ReadWithinTransactionAsync(SqlConnection connection,
+        SqlTransaction transaction, VerificationResourceName school, CancellationToken cancellationToken)
     {
-        var root = await Root(connection, transaction, school, cancellationToken);
+        var stage = await Stage(connection, transaction, school.Period, cancellationToken);
+        var configs = await Configs(connection, transaction, school.Period, cancellationToken);
+        var captured = await CaptureSchool(connection, transaction, school, configs, cancellationToken, write: true);
+        return captured is null ? null : Snapshot(captured, stage,
+            await ObservationTime(connection, transaction, cancellationToken));
+    }
+
+    private static async Task<SchoolCapture?> CaptureSchool(SqlConnection connection, SqlTransaction transaction,
+        VerificationResourceName school, Dictionary<string, ConfigRow> configs, CancellationToken cancellationToken, bool write = false)
+    {
+        var root = await Root(connection, transaction, school, cancellationToken, write);
         if (root is null) return null;
         SignatureEvidenceObservation? observation = null;
         var schoolName = school.Name;
@@ -170,9 +182,10 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
         while (await r.ReadAsync(token)) rows.Add(r.GetString(0), new("verificationPeriods/" + period + "/reportConfigs/" + r.GetString(1), r.GetString(2), Convert.ToHexString((byte[])r[3])));
         return rows;
     }
-    private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName school, CancellationToken token)
+    private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName school, CancellationToken token, bool write = false)
     {
-        using var cmd = Command(c, t, "SELECT RequirementRevision,Version,CurrentApplicabilityRevision,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", school);
+        using var cmd = Command(c, t, "SELECT RequirementRevision,Version,CurrentApplicabilityRevision,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification "
+            + (write ? "WITH(UPDLOCK,HOLDLOCK) " : "") + "WHERE PeriodId=@period AND SchoolId=@school", school);
         await using var r = await cmd.ExecuteReaderAsync(token);
         return await r.ReadAsync(token) ? new(r.GetInt64(0), Convert.ToHexString((byte[])r[1]), r.IsDBNull(2) ? null : r.GetInt64(2), r.IsDBNull(3) ? null : r.GetGuid(3), r.IsDBNull(4) ? null : r.GetBoolean(4)) : null;
     }

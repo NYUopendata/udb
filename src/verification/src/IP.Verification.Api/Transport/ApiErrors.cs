@@ -75,6 +75,10 @@ internal static class ApiErrors
         "Complete all applicable first-stage checks before uploading the signature group.", "須先完成全校第一階段所有適用表冊的檢核，才能上傳核章檔。");
     public static ApiErrorEnvelope SignatureLocked() => Create(400, "FAILED_PRECONDITION", "SIGNATURE_LOCKED",
         "Signature submission has already ended this school operation.", "本校已完成核章上傳並結束作業。");
+    public static ApiErrorEnvelope UnlockUnavailable() => Create(503, "UNAVAILABLE", "UNLOCK_UNAVAILABLE",
+        "School unlock creation is not available.", "學校解鎖服務目前無法使用。");
+    public static ApiErrorEnvelope UnlockNotSigned() => Create(400, "FAILED_PRECONDITION", "UNLOCK_NOT_SIGNED",
+        "Only a currently signed school can be unlocked.", "只有目前已完成核章的學校才能解除鎖定。");
     public static ApiErrorEnvelope SignatureFilesUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_FILES_UNAVAILABLE",
         "The complete signature file group could not be saved or read.", "核章檔案整組尚未完成保存或讀回確認。");
     public static ApiErrorEnvelope SignatureFilesInvalid() => Create(500, "DATA_LOSS", "SIGNATURE_FILES_INVALID",

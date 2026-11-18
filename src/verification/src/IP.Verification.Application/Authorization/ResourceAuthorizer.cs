@@ -60,6 +60,8 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
                 && school!.Check is null;
         }
         if (operation == VerificationOperation.RespondInternalCheck) return grant.Role == BusinessRole.Workgroup;
+        if (operation == VerificationOperation.CreateUnlockGrant)
+            return grant.Role is BusinessRole.Workgroup or BusinessRole.SystemAdministrator;
         var schoolOnly = operation is VerificationOperation.BatchRespondReportChecks or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
             or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature;
         if (schoolOnly && grant.Role != BusinessRole.School) return false;
