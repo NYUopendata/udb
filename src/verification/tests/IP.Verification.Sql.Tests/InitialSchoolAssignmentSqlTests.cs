@@ -38,10 +38,10 @@ public sealed partial class InitialSchoolAssignmentSqlTests
         var reader = new SqlSchoolProgressReadRepository(f.Db, new UnconfiguredSignatureEvidenceVerifier());
         var known = await reader.ReadAsync(f.SchoolName(schools), default);
         Assert.Equal(SchoolProgressState.NoChecksRequired, SchoolProgress.Evaluate(known!.Facts).State);
-        var unknown = await reader.ReadAsync(f.SchoolName(1), default);
-        Assert.Equal(reports, unknown!.Facts.Reports!.Count); Assert.All(unknown.Facts.Reports, r => Assert.Equal(CheckProgressState.Pending, r.State));
-        Assert.Equal(SchoolProgressState.DataUnavailable, SchoolProgress.Evaluate(unknown.Facts).State);
-        Assert.Null(unknown.Facts.Signature);
+        var pending = await reader.ReadAsync(f.SchoolName(1), default);
+        Assert.Equal(reports, pending!.Facts.Reports!.Count); Assert.All(pending.Facts.Reports, r => Assert.Equal(CheckProgressState.Pending, r.State));
+        Assert.Equal(SchoolProgressState.NotStarted, SchoolProgress.Evaluate(pending.Facts).State);
+        Assert.Equal(new SignatureProgressFact(f.SchoolName(1), 1, null), pending.Facts.Signature);
     }
 
     [Fact]

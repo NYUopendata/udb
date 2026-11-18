@@ -16,7 +16,7 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
         cancellationToken.ThrowIfCancellationRequested();
         if (!VerificationResourceName.TryParse(schoolName, out var school) || school!.School is null || school.Check is not null)
             throw new ArgumentException("A canonical school verification name is required.");
-        SchoolProgressReadSnapshot snapshot; SignatureEvidenceObservation? observation;
+        SchoolProgressReadSnapshot snapshot; SignatureEvidenceObservation? observation; bool? hasSubmitted; bool hasSubmissionEvidence;
         try
         {
             await using (var connection = await database.OpenAsync(cancellationToken))
@@ -28,7 +28,7 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
                 var captured = await CaptureSchool(connection, transaction, school, configs, cancellationToken);
                 if (captured is null) return null;
                 snapshot = Snapshot(captured, stage, await ObservationTime(connection, transaction, cancellationToken));
-                observation = captured.Observation;
+                observation = captured.Observation; hasSubmitted = captured.Root.HasSubmitted; hasSubmissionEvidence = captured.HasSubmissionEvidence;
                 await transaction.CommitAsync(cancellationToken);
             }
         }
@@ -43,11 +43,11 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
             // No automatic retry: callers must reauthorize and obtain a fresh complete snapshot.
             throw new VerificationPersistenceUnavailableException();
         }
-        return await ConfirmSignature(snapshot, observation, cancellationToken);
+        return await ConfirmSignature(snapshot, observation, hasSubmitted, hasSubmissionEvidence, cancellationToken);
     }
 
     private sealed record SchoolCapture(string SchoolName, SchoolRoot Root, ManifestRow? Manifest,
-        List<ReportProgressFact> Rows, List<object> Versions, bool Valid, SignatureEvidenceObservation? Observation);
+        List<ReportProgressFact> Rows, List<object> Versions, bool Valid, SignatureEvidenceObservation? Observation, bool HasSubmissionEvidence);
 
     private static async Task<SchoolCapture?> CaptureSchool(SqlConnection connection, SqlTransaction transaction,
         VerificationResourceName school, Dictionary<string, ConfigRow> configs, CancellationToken cancellationToken)
@@ -89,7 +89,17 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
         }
         if (root.Signature is { } evidence)
             observation = await Evidence(connection, transaction, school, evidence, cancellationToken);
-        return new(schoolName, root, manifest, rows, versions, valid, observation);
+        var hasSubmissionEvidence = false;
+        if (root.HasSubmitted is false)
+        {
+            // A native absence assertion cannot override any retained submission history, even without a current pointer.
+            using var history = Command(connection, transaction, """
+                SELECT TOP(1) 1 FROM verification.SchoolSignatureEvidence
+                WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL
+                """, school);
+            hasSubmissionEvidence = await history.ExecuteScalarAsync(cancellationToken) is not null;
+        }
+        return new(schoolName, root, manifest, rows, versions, valid, observation, hasSubmissionEvidence);
     }
 
     private static SchoolProgressReadSnapshot Snapshot(SchoolCapture captured, StageSnapshot? stage, DateTimeOffset observedAt)
@@ -100,7 +110,7 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
             && manifest.ExpectedCount == captured.Rows.Count;
         var facts = new SchoolProgressFacts(schoolName, root.Requirement, manifest?.ExpectedCount ?? -1, valid ? captured.Rows.ToArray() : null, null);
         var etag = "\"" + Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
-            { schoolName, root, stage, manifest, versions, observation }))) + "\"";
+            { schoolName, root, stage, manifest, versions, observation, captured.HasSubmissionEvidence }))) + "\"";
         return new(facts, etag, observedAt, stage);
     }
 
@@ -111,9 +121,16 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
     }
 
     private async Task<SchoolProgressReadSnapshot> ConfirmSignature(SchoolProgressReadSnapshot snapshot,
-        SignatureEvidenceObservation? observation, CancellationToken cancellationToken)
+        SignatureEvidenceObservation? observation, bool? hasSubmitted, bool hasSubmissionEvidence, CancellationToken cancellationToken)
     {
         var facts = snapshot.Facts; var schoolName = facts.Name; var stage = snapshot.FirstStage; var observedAt = snapshot.SnapshotTime;
+        if (hasSubmitted is false)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            // This is a read fact, not an external observation or permission to mutate a submitted school.
+            return snapshot with { Facts = facts with { Signature = hasSubmissionEvidence
+                ? null : new SignatureProgressFact(schoolName, facts.RequirementRevision, null) } };
+        }
         // Confirm the exact captured source assertion after releasing SQL locks. Never combine it with a newer DB read.
         // Application checks snapshot age after this potentially slow step. The verifier must bound external calls.
         if (facts.Reports is { Count: > 0 } && observation is not null && stage is not null
@@ -134,7 +151,7 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
     private static bool IsSourceUnavailable(SqlException error)
         => error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
 
-    private sealed record SchoolRoot(long Requirement, string Version, long? Applicability, Guid? Signature);
+    private sealed record SchoolRoot(long Requirement, string Version, long? Applicability, Guid? Signature, bool? HasSubmitted);
     private sealed record ManifestRow(int ExpectedCount, DateTimeOffset EstablishedAt, string SourceRevision);
     private sealed record ConfigRow(string Name, string State, string Version);
     private static async Task<StageSnapshot?> Stage(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
@@ -155,9 +172,9 @@ public sealed partial class SqlSchoolProgressReadRepository(IsolatedSqlDatabase 
     }
     private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName school, CancellationToken token)
     {
-        using var cmd = Command(c, t, "SELECT RequirementRevision,Version,CurrentApplicabilityRevision,CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", school);
+        using var cmd = Command(c, t, "SELECT RequirementRevision,Version,CurrentApplicabilityRevision,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", school);
         await using var r = await cmd.ExecuteReaderAsync(token);
-        return await r.ReadAsync(token) ? new(r.GetInt64(0), Convert.ToHexString((byte[])r[1]), r.IsDBNull(2) ? null : r.GetInt64(2), r.IsDBNull(3) ? null : r.GetGuid(3)) : null;
+        return await r.ReadAsync(token) ? new(r.GetInt64(0), Convert.ToHexString((byte[])r[1]), r.IsDBNull(2) ? null : r.GetInt64(2), r.IsDBNull(3) ? null : r.GetGuid(3), r.IsDBNull(4) ? null : r.GetBoolean(4)) : null;
     }
     private static async Task<ManifestRow?> Manifest(SqlConnection c, SqlTransaction t, VerificationResourceName school, long revision, CancellationToken token)
     {

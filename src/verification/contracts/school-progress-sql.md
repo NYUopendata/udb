@@ -2,6 +2,8 @@
 
 WI-07-0014 將 [Application 讀取用例](school-progress-read.md) 接到 [schema v5](progress-snapshot-persistence.md)。這是專用容器的候選 Repository；WI-07-0015 已接合[產品 HTTP／DI](school-progress-http.md)，正式授權與核章檔案來源仍待完成。
 
+WI-08-0006 已新增[原生未曾核章事實的 Get／List 整合](native-submission-progress.md)：新初始化的可信 false 及無已提交歷史可直接支持未核章進度，不再要求補造外部觀測。下文核章觀測路徑與驗證數字保留為 WI-07 基線；舊資料及已提交作業仍須外部確認，原生新作業的新增規則與證據以上述文件為準。
+
 ## 完整集合與一致性
 
 只接受第一階段校期資源名稱。Application 先查目前校級讀權；Repository 不接收個人可讀表冊清單，分母永遠使用該校目前的完整適用集合。取得順序為 First 期程、該期 First 設定、SchoolVerification、目前集合及成員／有效回報、目前核章觀測。SQL Serializable 交易在讀取完成並取得 SQL UTC 觀測時間後提交。鎖定順序配合既有 Respond／Close；個別讀取結果不跨交易拼接。

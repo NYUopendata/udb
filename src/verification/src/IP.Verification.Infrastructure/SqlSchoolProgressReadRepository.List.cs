@@ -72,7 +72,8 @@ public sealed partial class SqlSchoolProgressReadRepository
         {
             cancellationToken.ThrowIfCancellationRequested();
             var entry = snapshots[i];
-            snapshots[i] = entry with { Snapshot = await ConfirmSignature(entry.Snapshot, captured[i].School.Observation, cancellationToken) };
+            snapshots[i] = entry with { Snapshot = await ConfirmSignature(entry.Snapshot, captured[i].School.Observation,
+                captured[i].School.Root.HasSubmitted, captured[i].School.HasSubmissionEvidence, cancellationToken) };
         }
         cancellationToken.ThrowIfCancellationRequested();
         return new(parent, rosterRevision, snapshots.Count, observedAt, snapshots.ToArray());
